@@ -8,7 +8,9 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 - **Make your own reel**: the reference lists the named spots by kind of place, with the feature each one needs, and says how `[x, y]` points are measured. It adds the spots `stool`, `stool-2`, `plot` and `path-0` to `path-4`, which were missing. It lists every action field (`at`, `into`, `what`, `parts`, `on`), gives a JSON example for each gag and for the `built` key, and says that a prop-puppet bobs until the end of the scene.
 - **Make your own reel**: the first example makes its person from a cast block, and the guide explains cast blocks before preset looks. The reference describes what each preset look is drawn as, says how a child's size and a moustache are limited, and explains how to draw the cast sheets with `StageRender --cast-sheet`.
 
-## [1.0.0] - 2026-11-29
+## [0.1.0] - 2026-11-29
+
+Not published. The first public release will be 1.0.0 (D-0013).
 
 ### Added
 - **Make your own reel**: a guide in Help and in `docs/MAKING-A-REEL.md`, with one example reel that checks clean. Its reference is generated from the engine, so it matches what the app reads.

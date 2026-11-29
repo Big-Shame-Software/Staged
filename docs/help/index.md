@@ -1,6 +1,6 @@
 ---
 title: Staged Help
-verified_version: 1.0.0
+verified_version: 0.1.0
 macos: "27.0.1"
 status: reviewed
 ---
@@ -19,4 +19,4 @@ Choose a page:
 
 The credit for each bundled reel is under **Help ▸ Credits**. It is read from each reel as it is bundled, so a new reel adds its own credit.
 
-Written for Staged 1.0.0 on macOS 27.0.1.
+Written for Staged 0.1.0 on macOS 27.0.1.

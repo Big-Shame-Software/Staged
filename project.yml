@@ -43,7 +43,7 @@ targets:
       properties:
         CFBundleName: Staged
         CFBundleDisplayName: Staged
-        CFBundleShortVersionString: "1.0.0"
+        CFBundleShortVersionString: "0.1.0"
         CFBundleIconName: Staged
         CFBundleVersion: "2"
         LSMinimumSystemVersion: "27.0"

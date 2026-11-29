@@ -1,6 +1,6 @@
 ---
 title: Manual checks
-verified_version: 1.0.0
+verified_version: 0.1.0
 macos: "27.0.1"
 status: reviewed
 ---
@@ -9,7 +9,7 @@ status: reviewed
 
 These need a person. Tick a check in Help ▸ Manual Checks… when it passes.
 
-## 1. Owner checks before 1.0
+## 1. Owner checks before 0.1.0
 
 - [x] **Drag a file onto the window and onto the Dock icon** (added 2026-11-23; passed 2026-11-25)
   - Do: drag a `.reel` or `.json` reel onto the Staged window, then drag another onto the Dock icon.
@@ -53,7 +53,7 @@ These need a person. Tick a check in Help ▸ Manual Checks… when it passes.
   - Do: open Staged, look in the reel list under **Examples**, and play *The Window* from its first scene to its end.
   - Look for: *The Window* listed after *The Last Roll*, and the reel plays to its end with the moon crossing the cuts.
 
-## 3. Before 1.0.0 is tagged
+## 3. Before 0.1.0 was set
 
 - [x] **Dark and tinted icon** (added 2026-11-23; passed 2026-11-25)
   - Do: switch the system to dark appearance, then to tinted, and look at Staged in the Dock and in a Finder list view. Switch back afterwards.

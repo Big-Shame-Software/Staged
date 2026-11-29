@@ -1,13 +1,13 @@
 ---
 title: Limitations
-verified_version: 1.0.0
+verified_version: 0.1.0
 macos: "27.0.1"
 status: reviewed
 ---
 
 # Limitations
 
-Written for Staged 1.0.0 on macOS 27.0.1. These limits apply to this version.
+Written for Staged 0.1.0 on macOS 27.0.1. These limits apply to this version.
 
 - **macOS:** Staged needs macOS 27 or later. It was checked on macOS 27.0.1.
 - **How it ships:** there is no prebuilt download, so you build the app from its source. It is not signed with a developer ID and is not notarized.

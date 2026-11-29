@@ -18,7 +18,7 @@ Made by: user
 ## D-0002 — All the 1.0 features ship in 1.0.0
 
 Date: 2026-11-25
-Status: Implemented
+Status: Superseded by D-0013
 Approval: User-approved
 Made by: user
 
@@ -57,7 +57,7 @@ Made by: user
 ## D-0005 — Nothing sits
 
 Date: 2026-11-25
-Status: Implemented
+Status: Superseded by D-0015
 Approval: User-approved
 Made by: user
 
@@ -109,7 +109,7 @@ Made by: user
 ## D-0009 — A house stays a pass or claim feature; other plots are reported
 
 Date: 2026-11-28
-Status: Implemented
+Status: Superseded by D-0018
 Approval: Agent-selected, not user-approved
 Made by: lead
 
@@ -157,3 +157,146 @@ Made by: user
 **Alternatives:** Simpler straight-arm poses, or listing the missing poses as a limitation.
 **Consequences:** Pictures change in reels where a cast person does one of these actions. The preset looks are drawn as before.
 **Verified:** The poses were picked from rendered samples, and the changed pictures were approved. `CastPoseTests.swift`.
+
+## D-0013 — The current build is 0.1.0; 1.0.0 is the first public release
+
+Date: 2026-11-28
+Status: Implemented
+Approval: User-approved
+Made by: user
+
+**Decision:** The build that was prepared as 1.0.0 is renumbered 0.1.0 and is not published. The first public release is 1.0.0. Supersedes D-0002.
+**Why:** The engine works, but one setting is not enough for people to make reels of their own.
+**Alternatives:** Publish the current build as 1.0.0, or publish it as 0.1.0.
+**Consequences:** The marketing version, the CHANGELOG and the Help stamps say 0.1.0. The build number is unchanged. No push or tag until 1.0.0.
+**Verified:** `project.yml`, `Info.plist`, `CHANGELOG.md` and `docs/help/*.md` say 0.1.0.
+
+## D-0014 — Releases ship as themed sets, starting with a city street in 1.0
+
+Date: 2026-11-28
+Status: Proposed
+Approval: User-approved
+Made by: user
+
+**Decision:** 1.0.0 ships a city street set: an urban exterior with a range of buildings, the people who use it, vehicles and street furniture. Each later minor release adds one themed set: places, set pieces, people, animals or vehicles, and one new action, with an original example reel and a catalogue page in Help.
+**Why:** A release people can name and use, rather than one large drop.
+**Alternatives:** One release with every environment.
+**Consequences:** A reel made for one version keeps playing in every later version. A set adds; it does not change what earlier sets draw.
+**Verified:** Not yet: this is the plan.
+
+## D-0015 — Figures sit
+
+Date: 2026-11-28
+Status: Proposed
+Approval: User-approved
+Made by: user
+
+**Decision:** People can sit and lie on set pieces that offer a seat or a bed. The seated and lying poses are drawn new and approved from rendered samples before they ship. Supersedes D-0005.
+**Why:** Benches, cafés, offices, homes and vehicles need people who sit.
+**Alternatives:** Keep every figure standing.
+**Consequences:** `sit` is drawn sitting where there is a seat. Older reels that use `sit` will draw differently, and their pictures are checked again.
+**Verified:** Not yet.
+
+## D-0016 — Three more inks: white, navy and orange
+
+Date: 2026-11-28
+Status: Proposed
+Approval: User-approved
+Made by: user
+
+**Decision:** The ink list gains white, navy and orange, for clothing first (shirts, uniforms, work wear).
+**Why:** The city roles need a white shirt, a navy uniform and orange work wear.
+**Alternatives:** Make do with the current seven inks.
+**Consequences:** The brand palette and the reference's ink lists change.
+**Verified:** Not yet.
+
+## D-0017 — Set pieces are data, built from a small alphabet of shapes
+
+Date: 2026-11-28
+Status: Proposed
+Approval: User-approved
+Made by: user
+
+**Decision:** Every set piece, building and prop is a recipe: a list of simple shapes, and of other recipes, with inks, layers, the spots it offers and where a person can sit or lie on it. Recipes can take traits and a seed for variation. The recipe format is public, and a reel or a user library can add recipes of its own.
+**Why:** Hundreds of pieces cannot each be hand-written in code. Reuse (one window, one wheel) gives breadth, and users can extend the library.
+**Alternatives:** Draw each piece in Swift.
+**Consequences:** The current pieces are rewritten as recipes and must draw as before. `--check` validates recipes.
+**Verified:** Not yet.
+
+## D-0018 — Places are built from parts
+
+Date: 2026-11-28
+Status: Proposed
+Approval: User-approved
+Made by: user
+
+**Decision:** A place is a frame (a room, a building front or street, open land, or a vehicle interior), a backdrop, set pieces placed in order or at a position, materials, time and weather, and later an era and modifiers. The cabin, hall, pass and claim become presets of this system. Supersedes D-0009.
+**Why:** The fixed layouts draw the cabin on the cliff in every outdoor place, so users cannot set a scene anywhere else.
+**Alternatives:** Add more fixed layouts.
+**Consequences:** Every existing reel must draw as before. A house can stand on any outdoor place.
+**Verified:** Not yet.
+
+## D-0019 — A reel maker inside Staged, from 1.0
+
+Date: 2026-11-28
+Status: Proposed
+Approval: User-approved
+Made by: user
+
+**Decision:** Staged gains File ▸ New Reel: a document window with Edit and Play modes, a library of places, pieces, people, animals and vehicles, an inspector for traits, a timeline of actions per actor, and the check shown as you edit. The `.reel` file stays the source; reels written by hand still work.
+**Why:** Making a reel should not require writing JSON.
+**Alternatives:** Text files only, or a separate editor app.
+**Consequences:** New sets appear in the library without editor code, because pieces are data.
+**Verified:** Not yet.
+
+## D-0020 — A guide to scripting reels with a language model
+
+Date: 2026-11-28
+Status: Proposed
+Approval: User-approved
+Made by: user
+
+**Decision:** Help includes a guide to writing a reel with a chat language model: what to give it (the reference and the format), a step-by-step method from outline to scenes to the file, and checking and fixing the result with the check. It names no particular service.
+**Why:** Many people will draft a reel that way, and Staged itself is built with that help.
+**Alternatives:** Leave it to users.
+**Consequences:** The reference and format must be complete and plain enough to hand to a model.
+**Verified:** Not yet.
+
+## D-0021 — 1.0 includes an adaptation of Street Scene (1929)
+
+Date: 2026-11-28
+Status: Proposed
+Approval: User-approved
+Made by: user
+
+**Decision:** 1.0.0 bundles a reel adapted from Elmer Rice's play *Street Scene* (1929), set outside a city apartment building, with its dialogue shown on screen, and a guide to how it was made.
+**Why:** The play is set on a single city street, with a large cast at windows, steps and sidewalk, over an evening, a night and a day: a full test of the city street set.
+**Alternatives:** An original story, as for *The Window*.
+**Consequences:** Reels need text on screen. Open: the play is in the public domain in the United States (published before 1931); its author died in 1967, so in places where copyright lasts the author's life plus 70 years it stays protected until 2037. How to handle that is not decided.
+**Verified:** Rights status read from the Wikisource edition page (2026-11-28).
+
+## D-0022 — Street Scene ships with its dialogue, under a public-domain notice
+
+Date: 2026-11-29
+Status: Proposed
+Approval: User-approved
+Made by: user
+
+**Decision:** The *Street Scene* reel (D-0021) uses the play's own dialogue, on the basis that the play is in the public domain in the United States. A notice goes with it: on the reel's credit line, in Help ▸ Credits, on the Limitations page and in the README. Draft wording: "Adapted from *Street Scene* (1929) by Elmer Rice, which is in the public domain in the United States. It may still be under copyright elsewhere, including the UK and the EU, until the end of 2037. Check its status where you live before you share or show this reel."
+**Why:** The play was published in 1929, before 1931; its author died in 1967, so terms of life plus 70 years still apply in some countries.
+**Alternatives:** Paraphrase the dialogue (the story would still be protected in those countries), or write an original story instead.
+**Consequences:** Settles the open rights question in D-0021. The notice is checked as part of the 1.0.0 release.
+**Verified:** Rights status read from the Wikisource edition page (2026-11-28). The notice does not exist yet.
+
+## D-0023 — How Street Scene is shown: text, length and period language
+
+Date: 2026-11-29
+Status: Proposed
+Approval: User-approved
+Made by: user
+
+**Decision:** Reels can show three kinds of text: speech balloons, title cards and captions. *Street Scene* uses balloons for dialogue, title cards for acts and times of day, and captions for offscreen sounds. The bundled reel is abridged to about 45 to 60 minutes: the Maurrant storyline, Rose and Sam, and the neighbourhood around them, in the play's own lines. Dialect spellings are rewritten in standard spelling throughout. When a character says something bigoted, a mark appears on them for that moment (devil ears: an anti-halo), so the behaviour is called out where it happens. A note in the credits and in the guide to how the reel was made says what was changed and why.
+**Why:** Balloons show who is speaking in a crowd at windows and on the stoop. The full play's dialogue would run for hours at reading pace. The demo keeps the play's portrait of prejudice on the street without repeating 1929 dialect writing, and marks the prejudice instead of hiding it.
+**Alternatives:** Title cards only, balloons only or captions only; the full play as three reels, or a 20 to 30 minute version; keeping the dialect and remarks as written with a note, or cutting the remarks.
+**Consequences:** The format and engine need text on screen (balloon placement that avoids faces and other balloons) and a timed mark on an actor. The devil-ears mark is new art for approval. The abridgment, the respelling and each marked line are listed in the making-of guide.
+**Verified:** Not yet.

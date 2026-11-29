@@ -1,13 +1,13 @@
 ---
 title: Quick Start
-verified_version: 1.0.0
+verified_version: 0.1.0
 macos: "27.0.1"
 status: reviewed
 ---
 
 # Quick Start
 
-Written for Staged 1.0.0 on macOS 27.0.1.
+Written for Staged 0.1.0 on macOS 27.0.1.
 
 The first time you open Staged, it shows the first reel, **The Cabin on the Cliff**, and starts playing. After that, it usually returns to where you left off, paused.
 

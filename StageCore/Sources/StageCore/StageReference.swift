@@ -14,33 +14,65 @@ public enum StageReference {
         public let scenes: Int
     }
 
-    static let anchorNotes: [(name: String, meaning: String)] = [
-        ("off-left", "just off the left edge of the picture; where a person starts or leaves"),
-        ("off-right", "just off the right edge of the picture"),
-        ("edge", "the edge of the ground at the left of an outdoor place"),
-        ("door", "the cabin door, or the door of a room"),
-        ("window", "the window"),
-        ("cabin-floor", "the floor just inside the cabin door"),
-        ("cliff-top", "the top of the cliff, where a person stands before the cabin"),
-        ("stove", "the stove"),
-        ("table", "the middle of the table"),
-        ("table-top", "the top of the table, for props set on it"),
-        ("boot-plate", "the plate at the left end of the table"),
-        ("fork-at", "the place on the table where a fork can stand"),
-        ("roll-at", "the place on the table where a bread roll can sit"),
-        ("bar", "the bar"),
-        ("dance-floor", "the middle of the dance floor"),
-        ("dance-1", "the first dancer's place on the dance floor"),
-        ("dance-2", "the second dancer's place on the dance floor"),
-        ("dance-3", "the third dancer's place on the dance floor"),
-        ("sluice", "the sluice box at the claim"),
-        ("stake", "the claim stake"),
-        ("mine-door", "the mine entrance"),
+    /// The named spots, grouped by the kind of place that has them. `needs` is the feature a spot comes with ("" when the
+    /// place always has it). Kept in step with the anchors StageKit.build sets for each kind of place.
+    static let anchorGroups: [(heading: String, spots: [(name: String, meaning: String, needs: String)])] = [
+        ("Every place", [
+            ("off-left", "just off the left edge of the picture; where a person starts or leaves", ""),
+            ("off-right", "just off the right edge of the picture", ""),
+            ("edge", "the left of the picture, on the ground", ""),
+        ]),
+        ("A room (`interior` `true`, kind `cabin` or `hall`)", [
+            ("door", "the door of the room; without the feature `door`, a spot at the right of the room", ""),
+            ("stove", "the stove", "stove"),
+            ("table", "the floor in front of the middle of the table", "table"),
+            ("table-top", "the top of the table, for props set on it", "table"),
+            ("boot-plate", "the plate at the left end of the table", "table"),
+            ("fork-at", "the place on the table where a fork can stand", "table"),
+            ("roll-at", "the place on the table where a bread roll can sit", "table"),
+            ("stool", "the first stool", "stool"),
+            ("stool-2", "the second stool, when the place lists `stool` twice", "stool"),
+            ("window", "the window", "window"),
+            ("bar", "the bar", "bar"),
+            ("dance-floor", "the middle of the dance floor", "dance-floor"),
+            ("dance-1", "the first dancer's place on the dance floor", "dance-floor"),
+            ("dance-2", "the second dancer's place on the dance floor", "dance-floor"),
+            ("dance-3", "the third dancer's place on the dance floor", "dance-floor"),
+        ]),
+        ("Outside a cabin (`interior` `false`, kind `cabin` or `hall`)", [
+            ("cliff-top", "the top of the cliff, where a person stands before the cabin", ""),
+            ("cabin-floor", "the cliff top under the middle of the cabin", ""),
+            ("door", "the cabin door", "door"),
+            ("window", "the cabin window", "window"),
+        ]),
+        ("A pass or a claim (kind `pass` or `claim`)", [
+            ("plot", "the plot where a house is built", "plot"),
+            ("door", "the door of the house on the plot", "plot"),
+            ("path-0", "the foot of the slope; `path-1` to `path-4` go up it, left to right", "slope"),
+            ("mine-door", "the mine entrance", "mine"),
+            ("sluice", "the sluice box", "sluice"),
+            ("stake", "the claim stake", "stake"),
+        ]),
+    ]
+
+    /// Every named spot, once (the anchorGroups flattened).
+    static var anchorNames: [String] {
+        var seen = Set<String>()
+        return anchorGroups.flatMap { $0.spots.map { $0.name } }.filter { seen.insert($0).inserted }
+    }
+
+    /// What each preset look is drawn as. Every name in StagePerson.looks has one (ReferenceTests).
+    static let lookNotes: [String: String] = [
+        "prospector": "a man in an ochre tunic, with a battered ochre brim hat and a short beard",
+        "partner": "a big man, 1.6 times the usual height, in a grey tunic, with a grey fur cap and a thick grey beard",
+        "dolly": "a figure in a dark plum tunic, with a red pointed cap and a blue feather",
+        "silas": "a figure in a grey tunic, with a red pointed cap and a blue feather",
+        "dancer": "a figure in a blue tunic, with a red pointed cap and a blue feather, a little shorter than the others",
     ]
 
     static let propNotes: [(name: String, look: String)] = [
         ("fork", "a fork standing on the table"),
-        ("chicken", "an Emberley chicken, about a man's height, wearing a brim hat"),
+        ("chicken", "a chicken, about a man's height, wearing a brim hat"),
         ("roll", "a small bread roll"),
         ("boot", "a boot on a plate"),
     ]
@@ -93,7 +125,7 @@ public enum StageReference {
         out.append("- **title**: optional. Shown in the list of scenes.")
         out.append("- **beat**: optional. A number for your own order; the app does not use it.")
         out.append("- **place**: the name of a place in `places`.")
-        out.append("- **actors**: people in the scene, each with a look (below). Names are yours to choose.")
+        out.append("- **actors**: who is in the scene: a name you choose for each, and a cast block, a preset look or a dog (see Actors).")
         out.append("- **start**: where each actor begins: a named spot, or `[x, y]`.")
         out.append("- **actions**: what the actors do, in order (see Action fields).")
         out.append("- **props**: things on the scene: `id`, `prop` (below), and `at` (a named spot).")
@@ -107,8 +139,12 @@ public enum StageReference {
         out.append("")
         out.append("- **actor**: one of the scene's actors.")
         out.append("- **verb**: one of the verbs below.")
-        out.append("- **to**: a named spot, or `[x, y]`.")
+        out.append("- **to**: a named spot, or `[x, y]`. Every action needs one, `stand` included; an action with no spot is not acted.")
+        out.append("- **at**: the same as `to`. Use one or the other.")
         out.append("- **seconds**: how long the action takes. Default 3, and at most \(Int(StagePlay.maxActionSeconds)).")
+        out.append("- **into**: for `enter` only. An interior place the actor goes into (see Going indoors).")
+        out.append("- **what**, **parts**: for `build` only (see Builds).")
+        out.append("- **on**: not used. Nothing sits, so a `sit` with `on` is reported by `--check`.")
         out.append("")
         out.append("### Verbs")
         out.append("")
@@ -120,15 +156,13 @@ public enum StageReference {
         out.append("")
         out.append("A verb the app does not know is walked instead, and logged.")
         out.append("")
-        out.append("### Looks")
+        out.append("### Actors")
         out.append("")
-        for name in StagePerson.looks.keys.sorted() {
-            out.append("- `\(name)`")
-        }
+        out.append("An actor is one of three things: a person made from a `cast` block (below), one of the preset looks, or a dog (see Animals and extras). The names are yours to choose. For a person of your own, use a cast block.")
         out.append("")
         out.append("### Cast traits")
         out.append("")
-        out.append("An actor's value is a look name, or an object with a `cast` block of traits, for example")
+        out.append("A person made from traits, for example")
         out.append("`\"mira\": { \"cast\": { \"build\": \"woman\", \"hair\": \"bob\", \"bottom\": \"skirt\" } }`.")
         out.append("A trait left out takes its default. An unknown value is reported by `--check`; the reel still plays with the default.")
         out.append("Reels that use a `cast` block name the format `\(CastReel.format)` in their `format` field.")
@@ -137,15 +171,38 @@ public enum StageReference {
             out.append("- `\(t.name)`: \(t.values); default `\(t.fallback)`")
         }
         out.append("")
+        out.append("Any build takes any hair, bottom and hat. A `child` is drawn at about three quarters of the height of the other builds, before `scale`. A `moustache` on a `woman` or a `child` is reported by `--check`, and the person is drawn without one. A cast person's poses for eat, take, give, fight, use and build are drawn with elbows and hands.")
+        out.append("")
+        out.append("To see the traits drawn, run `StageRender --cast-sheet <folder>`. It writes pictures of every build, the hair styles, the five skin tones, the moustache and the preset looks into that folder.")
+        out.append("")
+        out.append("### Preset looks")
+        out.append("")
+        out.append("The preset looks are the people of *The Cabin on the Cliff*, drawn in their own way. An actor's value is the look's name, for example `\"sam\": \"prospector\"`. They do not take traits. Their poses for the actions are simpler than a cast person's.")
+        out.append("")
+        for name in StagePerson.looks.keys.sorted() {
+            out.append("- `\(name)`: \(lookNotes[name] ?? "a preset look").")
+        }
+        out.append("")
+        out.append("A look name the app does not know is reported by `--check`.")
+        out.append("")
         out.append("### Props")
         out.append("")
         for p in propNotes { out.append("- `\(p.name)`: \(p.look).") }
         out.append("")
         out.append("### Named spots")
         out.append("")
-        out.append("Names a scene can use for `start`, `to`, and a prop's `at`. A name the place does not have is dropped and logged; the rest of the scene still plays.")
+        out.append("Names a scene can use for `start`, `to`, and a prop's `at`. Which spots a scene has depends on its place: its kind, whether it is `interior`, and its features. A spot the place does not have is dropped and logged, and the rest of the scene still plays, so check the list for your kind of place.")
         out.append("")
-        for a in anchorNotes { out.append("- `\(a.name)`: \(a.meaning).") }
+        out.append("In place of a name you can give a point, `[x, y]`. `x` runs from left to right: `off-left` is at -260 and `off-right` at 2300. `y` runs from top to bottom, and the ground line is at \(Int(StageKit.horizon)). A gag's `pivot` uses the same points.")
+        for g in anchorGroups {
+            out.append("")
+            out.append("\(g.heading):")
+            out.append("")
+            for a in g.spots {
+                let needs = a.needs.isEmpty ? "" : " Needs the feature `\(a.needs)`."
+                out.append("- `\(a.name)`: \(a.meaning).\(needs)")
+            }
+        }
         out.append("")
         out.append("### Sky")
         out.append("")
@@ -168,7 +225,13 @@ public enum StageReference {
         out.append("- **at**: the place's `plot` spot (a `pass` or `claim` place with the feature `plot`).")
         out.append("- **seconds**: the whole build. The builder walks to the plot for a quarter of it, then works on each part in turn, walking from one part's spot to the next. The walls take the place's `material`: log, plank or stone.")
         out.append("")
-        out.append("A part a scene starts with, or one an earlier scene in the same place built, stands at the start of the scene. A scene can also start with parts standing under a `built` key, which names the place and its parts, for example `built` with the place's own name, such as `yard`, and the parts `walls` and `roof`.")
+        out.append("A part an earlier scene in the same place built stands at the start of the scene. A scene can also start with parts already standing, under a `built` key. It names the scene's own place, and lists the parts. For a scene whose place is `yard`:")
+        out.append("")
+        out.append("```json")
+        out.append("\"built\": { \"yard\": [\"base\", \"walls\", \"roof\"] }")
+        out.append("```")
+        out.append("")
+        out.append("A part that is not in the list above is dropped and logged.")
         out.append("")
         out.append("### Animals and extras")
         out.append("")
@@ -185,9 +248,25 @@ public enum StageReference {
         out.append("")
         out.append("### Gags")
         out.append("")
-        out.append("- **tilt**: `gag` `tilt`, `target` `cabin` (outdoors) or `room` (indoors), `from` (seconds), `period` (seconds to ease), `angle` (radians; `0.1` is a slight lean), `pivot` `[x, y]`.")
-        out.append("- **seen-as**: `gag` `seen-as`, `actor`, `as` (a prop name), `from` and `to` (seconds).")
-        out.append("- **prop-puppet**: `gag` `prop-puppet`, `props` (prop names), `at` (one named spot per prop), `from`, `period`, `amp` (pixels).")
+        out.append("A scene's `gags` is a list. Times are seconds from the start of the scene.")
+        out.append("")
+        out.append("- **tilt**: things turn about a point, ease to an angle, and hold it to the end of the scene. `target` is `cabin` (the cabin, outside a cabin) or `room` (the whole room, indoors). `pivot` is the point they turn about, `[x, y]` (see Named spots). `angle` is in radians: `0.07` is a slight lean, and a minus value leans the other way. `from` (default 0) is when the turn starts, and `period` (default 1) is how long it takes to reach `angle`.")
+        out.append("")
+        out.append("```json")
+        out.append("{ \"gag\": \"tilt\", \"target\": \"cabin\", \"pivot\": [1280, 1250], \"angle\": 0.07, \"from\": 2, \"period\": 3 }")
+        out.append("```")
+        out.append("")
+        out.append("- **seen-as**: one actor is drawn as a prop from `from` to `to`, then as themselves again. `actor` is one of the scene's actors, and `as` is a prop name (see Props).")
+        out.append("")
+        out.append("```json")
+        out.append("{ \"gag\": \"seen-as\", \"actor\": \"sam\", \"as\": \"chicken\", \"from\": 0, \"to\": 6 }")
+        out.append("```")
+        out.append("")
+        out.append("- **prop-puppet**: props bob up and down on the spot, one after another, from `from` to the end of the scene. `props` lists prop names, and `at` gives one named spot for each, in the same order. `period` (default 1) is the seconds for one bob, and `amp` (default 10) is how high they bob, in the same units as `[x, y]`.")
+        out.append("")
+        out.append("```json")
+        out.append("{ \"gag\": \"prop-puppet\", \"props\": [\"fork\", \"roll\"], \"at\": [\"fork-at\", \"roll-at\"], \"from\": 0, \"period\": 1.2, \"amp\": 10 }")
+        out.append("```")
         out.append("")
         out.append("### Shots")
         out.append("")

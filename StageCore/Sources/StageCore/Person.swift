@@ -1,6 +1,6 @@
 import CoreGraphics
 
-// The Emberley person for the Staged cast: one body and three head styles, with the looks of our own roles. The
+// The simple-shape person for the Staged cast: one body and three head styles, with the looks of our own roles. The
 // drawing is the same geometry the slice figures use (feet at 0, head near -72, about 77 tall before the figure scale),
 // so the Staged figures keep their accepted look. Other roles belong to the host and are drawn there.
 public enum StagePerson {

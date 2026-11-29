@@ -1,6 +1,6 @@
 import CoreGraphics
 
-// The props the Staged staging uses, drawn by the engine in Emberley shapes: the fork, the chicken, the bread roll and
+// The props the Staged staging uses, drawn by the engine in simple shapes: the fork, the chicken, the bread roll and
 // the boot on its plate. Unknown names return nil, and the host draws them. No story content.
 
 public enum StageProps {
@@ -13,7 +13,7 @@ public enum StageProps {
                     M(polyP([pt(x - 5, y - 34), pt(x - 5, y - 44)], closed: false), layer: 5, sortY: y + 0.3, line: 2),
                     M(polyP([pt(x, y - 34), pt(x, y - 44)], closed: false), layer: 5, sortY: y + 0.3, line: 2),
                     M(polyP([pt(x + 5, y - 34), pt(x + 5, y - 44)], closed: false), layer: 5, sortY: y + 0.3, line: 2)]
-        case "chicken":   // an Emberley chicken, about a man's height: a round body, a comb, a wattle, a short beak, a
+        case "chicken":   // a chicken, about a man's height: a round body, a comb, a wattle, a short beak, a
                           // stubby wing, two thin legs, and Wilf's brim hat on its head, so it is still him
             return [M(ovalP(x, y - 44, 26, 18), fill: .paper, layer: 6, sortY: y),                 // the body
                     M(polyP([pt(x + 22, y - 52), pt(x + 40, y - 46), pt(x + 24, y - 40)]), fill: .paper, layer: 6, sortY: y), // the tail

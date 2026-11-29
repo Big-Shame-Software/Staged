@@ -2,7 +2,7 @@ import AppKit
 import CoreGraphics
 import Foundation
 
-// MARK: - Textile family (Phase 2b): lattices and bands of Emberley motifs, with the block-print wobble of the other families.
+// MARK: - Textile family (Phase 2b): lattices and bands of small motifs, with the block-print wobble of the other families.
 //
 // Diaper (a half-drop lattice of a motif), stripes (bands, with an optional pin line), border (a running band of small motifs),
 // fringe (short strokes), ermine (three-tail spots on a pale ground), candy (diagonal stripes on a pale ground), icing (a

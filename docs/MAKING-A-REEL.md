@@ -21,12 +21,13 @@ You need a text editor that keeps plain text, such as TextEdit set to plain text
 
 ### The smallest reel
 
-A reel needs a title, a credit line, and one scene. Copy this into a new file and save it as `my-first.reel`:
+A reel needs a title, a credit line, a format and one scene. Copy this into a new file and save it as `my-first.reel`:
 
 ```json
 {
   "title": "The Empty Cup",
   "credit": "An original by you",
+  "format": "staging/1",
   "places": {
     "kitchen": {
       "name": "kitchen",
@@ -44,7 +45,7 @@ A reel needs a title, a credit line, and one scene. Copy this into a new file an
       "id": "one",
       "title": "Sam walks to the table",
       "place": "kitchen",
-      "actors": { "sam": "prospector" },
+      "actors": { "sam": { "cast": { "build": "man", "hat": "brim" } } },
       "start": { "sam": "off-left" },
       "actions": [
         { "actor": "sam", "verb": "walk", "to": "table", "seconds": 4 }
@@ -58,12 +59,13 @@ What each part does:
 
 - **title** is the name shown in the list of reels.
 - **credit** is the line under the title. Say what the reel is based on, or who made it.
+- **format** says which version of the reel format the file is written in. Use `staging/1`.
 - **places** holds the places the scenes use. Here there is one, called `kitchen`.
 - **scenes** is the list of scenes, in order. Here there is one, called `one`.
 
 Open the file in Staged with **File ▸ Open…** (⌘O). It appears under **Opened** in the list of reels, paused. Then press **Space** to play it.
 
-You should see: the title and credit in the sidebar, and one scene. Sam walks from the left edge to the table over four seconds.
+You should see: the title and credit in the sidebar, and one scene. Sam, a man in a brim hat, walks from the left edge to the table over four seconds.
 
 ### Scenes in order
 
@@ -91,19 +93,31 @@ You should see: the place's features in the picture when the scene plays. Try a 
 
 ### People and verbs
 
-A person is an actor in a scene. Give each actor a name you choose, and a look from the list in the reference. Then give the actor a `start` (where they begin) and a list of `actions`.
+A person is an actor in a scene. Give each actor a name you choose, and say what they look like with a `cast` block. Then give the actor a `start` (where they begin) and a list of `actions`.
 
-To make a person of your own, give the actor a `cast` block instead of a look name. The block lists traits, such as the build, the skin tone, the hair and the clothes. Leave out a trait to take its default. Every trait takes only the values in the reference, so `--check` reports any other value, and the reel plays with the default in its place. A `scale` outside its range is different: it is brought to the nearest end of the range, and listed as a fallback. Here is a woman with a bob and a skirt:
+A `cast` block lists traits: the build, the skin tone, the hair, the facial hair, the clothes, the hat and the size. Leave out a trait to take its default. **Cast traits** in the reference lists every trait, its values and its default. Every trait takes only those values, so `--check` reports any other value, and the reel plays with the default in its place. A `scale` outside its range is different: it is brought to the nearest end of the range, and listed as a fallback. Here is a woman with a bob and a skirt:
 
 ```json
 "actors": { "mira": { "cast": { "build": "woman", "hair": "bob", "bottom": "skirt" } } }
 ```
 
-A reel that uses a `cast` block names its format in the `format` field, as the reference says. A reel with only look names needs no change.
+Some traits limit others. A `child` is drawn smaller than the other builds. A moustache is for a `man` or a `neutral` build only; on a woman or a child, `--check` reports it and the person is drawn without one.
+
+To see what the traits look like before you write them, draw the cast sheets. Build the check tool first, as **Checking a reel** below describes, then run this from the Staged folder:
+
+```bash
+StageCore/.build/release/StageRender --cast-sheet cast-sheets
+```
+
+You should see: a `cast-sheets` folder holding pictures of every build, the hair styles, the five skin tones, the moustache and the preset looks.
+
+There are two other kinds of actor. A dog is described further down. The **preset looks**, such as `prospector`, are the people of *The Cabin on the Cliff*. You can name one in place of a cast block, as in `"sam": "prospector"`, but a preset does not take traits. The reference describes each one.
 
 Each action has one verb. Walk, enter, eat, stand, use, take, give and fight are the verbs the app draws. Nothing sits: a sit is read, and drawn standing. Other words that mean the same thing also work, such as `tiptoe` for walk, or `pause` for stand. A misspelled verb close to a known one is read as that one. Any other verb the app does not know makes the actor walk, and Staged logs it. The `build` verb and the dog's `wag` are described further down.
 
 Give every action a spot in `to` (or `at`), including `stand`. The person does not act on an action that has no spot.
+
+The spots a scene has depend on its place. A room with a `table` has `table` and `table-top`; outside a cabin there is `cliff-top`; every place has `off-left`, `off-right` and `edge`. **Named spots** in the reference lists them by kind of place, with the feature each one needs. A spot the place does not have is dropped, so the person stays where they are.
 
 Actions for one actor happen one after another. Actions for different actors happen at the same time.
 
@@ -124,7 +138,15 @@ You should see: the same three scenes as before, with Mira and Tom drawn from th
 
 A gag is a built-in effect: a thing that tilts, a person who is drawn as a prop for a while, or props that bob up and down. Gags are optional. A gag goes in the scene's `gags` list.
 
-The reference below gives the fields for each gag. The effects are not tied to one story: a tilt can show a ship in a storm just as well as a cabin on a cliff.
+Here a cabin leans over the drop. Two seconds into the scene it starts to turn about a point on the cliff top, and three seconds later it holds a slight lean:
+
+```json
+"gags": [
+  { "gag": "tilt", "target": "cabin", "pivot": [1280, 1250], "angle": 0.07, "from": 2, "period": 3 }
+]
+```
+
+The reference below gives the fields of each gag, with an example of each. The effects are not tied to one story: a tilt can show a ship in a storm just as well as a cabin on a cliff.
 
 You should see: the effect while the scene plays, at the times you set in the gag.
 
@@ -292,7 +314,7 @@ Materials: `log`, `plank`, `stone`, `rock`. Grounds: `snow`, `plank`, `rock`, `e
 - **title**: optional. Shown in the list of scenes.
 - **beat**: optional. A number for your own order; the app does not use it.
 - **place**: the name of a place in `places`.
-- **actors**: people in the scene, each with a look (below). Names are yours to choose.
+- **actors**: who is in the scene: a name you choose for each, and a cast block, a preset look or a dog (see Actors).
 - **start**: where each actor begins: a named spot, or `[x, y]`.
 - **actions**: what the actors do, in order (see Action fields).
 - **props**: things on the scene: `id`, `prop` (below), and `at` (a named spot).
@@ -306,8 +328,12 @@ A scene lasts as long as its busiest actor's actions added together.
 
 - **actor**: one of the scene's actors.
 - **verb**: one of the verbs below.
-- **to**: a named spot, or `[x, y]`.
+- **to**: a named spot, or `[x, y]`. Every action needs one, `stand` included; an action with no spot is not acted.
+- **at**: the same as `to`. Use one or the other.
 - **seconds**: how long the action takes. Default 3, and at most 3600.
+- **into**: for `enter` only. An interior place the actor goes into (see Going indoors).
+- **what**, **parts**: for `build` only (see Builds).
+- **on**: not used. Nothing sits, so a `sit` with `on` is reported by `--check`.
 
 ### Verbs
 
@@ -325,17 +351,13 @@ A scene lasts as long as its busiest actor's actions added together.
 
 A verb the app does not know is walked instead, and logged.
 
-### Looks
+### Actors
 
-- `dancer`
-- `dolly`
-- `partner`
-- `prospector`
-- `silas`
+An actor is one of three things: a person made from a `cast` block (below), one of the preset looks, or a dog (see Animals and extras). The names are yours to choose. For a person of your own, use a cast block.
 
 ### Cast traits
 
-An actor's value is a look name, or an object with a `cast` block of traits, for example
+A person made from traits, for example
 `"mira": { "cast": { "build": "woman", "hair": "bob", "bottom": "skirt" } }`.
 A trait left out takes its default. An unknown value is reported by `--check`; the reel still plays with the default.
 Reels that use a `cast` block name the format `staging/1` in their `format` field.
@@ -352,38 +374,74 @@ Reels that use a `cast` block name the format `staging/1` in their `format` fiel
 - `hatInk`: plum, ochre, grey, red, blue, green, purple; default `red`
 - `scale`: a number from 0.8 to 1.6; default `1`
 
+Any build takes any hair, bottom and hat. A `child` is drawn at about three quarters of the height of the other builds, before `scale`. A `moustache` on a `woman` or a `child` is reported by `--check`, and the person is drawn without one. A cast person's poses for eat, take, give, fight, use and build are drawn with elbows and hands.
+
+To see the traits drawn, run `StageRender --cast-sheet <folder>`. It writes pictures of every build, the hair styles, the five skin tones, the moustache and the preset looks into that folder.
+
+### Preset looks
+
+The preset looks are the people of *The Cabin on the Cliff*, drawn in their own way. An actor's value is the look's name, for example `"sam": "prospector"`. They do not take traits. Their poses for the actions are simpler than a cast person's.
+
+- `dancer`: a figure in a blue tunic, with a red pointed cap and a blue feather, a little shorter than the others.
+- `dolly`: a figure in a dark plum tunic, with a red pointed cap and a blue feather.
+- `partner`: a big man, 1.6 times the usual height, in a grey tunic, with a grey fur cap and a thick grey beard.
+- `prospector`: a man in an ochre tunic, with a battered ochre brim hat and a short beard.
+- `silas`: a figure in a grey tunic, with a red pointed cap and a blue feather.
+
+A look name the app does not know is reported by `--check`.
+
 ### Props
 
 - `fork`: a fork standing on the table.
-- `chicken`: an Emberley chicken, about a man's height, wearing a brim hat.
+- `chicken`: a chicken, about a man's height, wearing a brim hat.
 - `roll`: a small bread roll.
 - `boot`: a boot on a plate.
 
 ### Named spots
 
-Names a scene can use for `start`, `to`, and a prop's `at`. A name the place does not have is dropped and logged; the rest of the scene still plays.
+Names a scene can use for `start`, `to`, and a prop's `at`. Which spots a scene has depends on its place: its kind, whether it is `interior`, and its features. A spot the place does not have is dropped and logged, and the rest of the scene still plays, so check the list for your kind of place.
+
+In place of a name you can give a point, `[x, y]`. `x` runs from left to right: `off-left` is at -260 and `off-right` at 2300. `y` runs from top to bottom, and the ground line is at 1690. A gag's `pivot` uses the same points.
+
+Every place:
 
 - `off-left`: just off the left edge of the picture; where a person starts or leaves.
 - `off-right`: just off the right edge of the picture.
-- `edge`: the edge of the ground at the left of an outdoor place.
-- `door`: the cabin door, or the door of a room.
-- `window`: the window.
-- `cabin-floor`: the floor just inside the cabin door.
+- `edge`: the left of the picture, on the ground.
+
+A room (`interior` `true`, kind `cabin` or `hall`):
+
+- `door`: the door of the room; without the feature `door`, a spot at the right of the room.
+- `stove`: the stove. Needs the feature `stove`.
+- `table`: the floor in front of the middle of the table. Needs the feature `table`.
+- `table-top`: the top of the table, for props set on it. Needs the feature `table`.
+- `boot-plate`: the plate at the left end of the table. Needs the feature `table`.
+- `fork-at`: the place on the table where a fork can stand. Needs the feature `table`.
+- `roll-at`: the place on the table where a bread roll can sit. Needs the feature `table`.
+- `stool`: the first stool. Needs the feature `stool`.
+- `stool-2`: the second stool, when the place lists `stool` twice. Needs the feature `stool`.
+- `window`: the window. Needs the feature `window`.
+- `bar`: the bar. Needs the feature `bar`.
+- `dance-floor`: the middle of the dance floor. Needs the feature `dance-floor`.
+- `dance-1`: the first dancer's place on the dance floor. Needs the feature `dance-floor`.
+- `dance-2`: the second dancer's place on the dance floor. Needs the feature `dance-floor`.
+- `dance-3`: the third dancer's place on the dance floor. Needs the feature `dance-floor`.
+
+Outside a cabin (`interior` `false`, kind `cabin` or `hall`):
+
 - `cliff-top`: the top of the cliff, where a person stands before the cabin.
-- `stove`: the stove.
-- `table`: the middle of the table.
-- `table-top`: the top of the table, for props set on it.
-- `boot-plate`: the plate at the left end of the table.
-- `fork-at`: the place on the table where a fork can stand.
-- `roll-at`: the place on the table where a bread roll can sit.
-- `bar`: the bar.
-- `dance-floor`: the middle of the dance floor.
-- `dance-1`: the first dancer's place on the dance floor.
-- `dance-2`: the second dancer's place on the dance floor.
-- `dance-3`: the third dancer's place on the dance floor.
-- `sluice`: the sluice box at the claim.
-- `stake`: the claim stake.
-- `mine-door`: the mine entrance.
+- `cabin-floor`: the cliff top under the middle of the cabin.
+- `door`: the cabin door. Needs the feature `door`.
+- `window`: the cabin window. Needs the feature `window`.
+
+A pass or a claim (kind `pass` or `claim`):
+
+- `plot`: the plot where a house is built. Needs the feature `plot`.
+- `door`: the door of the house on the plot. Needs the feature `plot`.
+- `path-0`: the foot of the slope; `path-1` to `path-4` go up it, left to right. Needs the feature `slope`.
+- `mine-door`: the mine entrance. Needs the feature `mine`.
+- `sluice`: the sluice box. Needs the feature `sluice`.
+- `stake`: the claim stake. Needs the feature `stake`.
 
 ### Sky
 
@@ -406,7 +464,13 @@ A reel named `staging/1` may build a house, one part at a time, with the `build`
 - **at**: the place's `plot` spot (a `pass` or `claim` place with the feature `plot`).
 - **seconds**: the whole build. The builder walks to the plot for a quarter of it, then works on each part in turn, walking from one part's spot to the next. The walls take the place's `material`: log, plank or stone.
 
-A part a scene starts with, or one an earlier scene in the same place built, stands at the start of the scene. A scene can also start with parts standing under a `built` key, which names the place and its parts, for example `built` with the place's own name, such as `yard`, and the parts `walls` and `roof`.
+A part an earlier scene in the same place built stands at the start of the scene. A scene can also start with parts already standing, under a `built` key. It names the scene's own place, and lists the parts. For a scene whose place is `yard`:
+
+```json
+"built": { "yard": ["base", "walls", "roof"] }
+```
+
+A part that is not in the list above is dropped and logged.
 
 ### Animals and extras
 
@@ -423,9 +487,25 @@ A part a scene starts with, or one an earlier scene in the same place built, sta
 
 ### Gags
 
-- **tilt**: `gag` `tilt`, `target` `cabin` (outdoors) or `room` (indoors), `from` (seconds), `period` (seconds to ease), `angle` (radians; `0.1` is a slight lean), `pivot` `[x, y]`.
-- **seen-as**: `gag` `seen-as`, `actor`, `as` (a prop name), `from` and `to` (seconds).
-- **prop-puppet**: `gag` `prop-puppet`, `props` (prop names), `at` (one named spot per prop), `from`, `period`, `amp` (pixels).
+A scene's `gags` is a list. Times are seconds from the start of the scene.
+
+- **tilt**: things turn about a point, ease to an angle, and hold it to the end of the scene. `target` is `cabin` (the cabin, outside a cabin) or `room` (the whole room, indoors). `pivot` is the point they turn about, `[x, y]` (see Named spots). `angle` is in radians: `0.07` is a slight lean, and a minus value leans the other way. `from` (default 0) is when the turn starts, and `period` (default 1) is how long it takes to reach `angle`.
+
+```json
+{ "gag": "tilt", "target": "cabin", "pivot": [1280, 1250], "angle": 0.07, "from": 2, "period": 3 }
+```
+
+- **seen-as**: one actor is drawn as a prop from `from` to `to`, then as themselves again. `actor` is one of the scene's actors, and `as` is a prop name (see Props).
+
+```json
+{ "gag": "seen-as", "actor": "sam", "as": "chicken", "from": 0, "to": 6 }
+```
+
+- **prop-puppet**: props bob up and down on the spot, one after another, from `from` to the end of the scene. `props` lists prop names, and `at` gives one named spot for each, in the same order. `period` (default 1) is the seconds for one bob, and `amp` (default 10) is how high they bob, in the same units as `[x, y]`.
+
+```json
+{ "gag": "prop-puppet", "props": ["fork", "roll"], "at": ["fork-at", "roll-at"], "from": 0, "period": 1.2, "amp": 10 }
+```
 
 ### Shots
 

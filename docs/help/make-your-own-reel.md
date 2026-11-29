@@ -19,12 +19,13 @@ You need a text editor that keeps plain text, such as TextEdit set to plain text
 
 ### The smallest reel
 
-A reel needs a title, a credit line, and one scene. Copy this into a new file and save it as `my-first.reel`:
+A reel needs a title, a credit line, a format and one scene. Copy this into a new file and save it as `my-first.reel`:
 
 ```json
 {
   "title": "The Empty Cup",
   "credit": "An original by you",
+  "format": "staging/1",
   "places": {
     "kitchen": {
       "name": "kitchen",
@@ -42,7 +43,7 @@ A reel needs a title, a credit line, and one scene. Copy this into a new file an
       "id": "one",
       "title": "Sam walks to the table",
       "place": "kitchen",
-      "actors": { "sam": "prospector" },
+      "actors": { "sam": { "cast": { "build": "man", "hat": "brim" } } },
       "start": { "sam": "off-left" },
       "actions": [
         { "actor": "sam", "verb": "walk", "to": "table", "seconds": 4 }
@@ -56,12 +57,13 @@ What each part does:
 
 - **title** is the name shown in the list of reels.
 - **credit** is the line under the title. Say what the reel is based on, or who made it.
+- **format** says which version of the reel format the file is written in. Use `staging/1`.
 - **places** holds the places the scenes use. Here there is one, called `kitchen`.
 - **scenes** is the list of scenes, in order. Here there is one, called `one`.
 
 Open the file in Staged with **File ▸ Open…** (⌘O). It appears under **Opened** in the list of reels, paused. Then press **Space** to play it.
 
-You should see: the title and credit in the sidebar, and one scene. Sam walks from the left edge to the table over four seconds.
+You should see: the title and credit in the sidebar, and one scene. Sam, a man in a brim hat, walks from the left edge to the table over four seconds.
 
 ### Scenes in order
 
@@ -89,19 +91,31 @@ You should see: the place's features in the picture when the scene plays. Try a 
 
 ### People and verbs
 
-A person is an actor in a scene. Give each actor a name you choose, and a look from the list in the reference. Then give the actor a `start` (where they begin) and a list of `actions`.
+A person is an actor in a scene. Give each actor a name you choose, and say what they look like with a `cast` block. Then give the actor a `start` (where they begin) and a list of `actions`.
 
-To make a person of your own, give the actor a `cast` block instead of a look name. The block lists traits, such as the build, the skin tone, the hair and the clothes. Leave out a trait to take its default. Every trait takes only the values in the reference, so `--check` reports any other value, and the reel plays with the default in its place. A `scale` outside its range is different: it is brought to the nearest end of the range, and listed as a fallback. Here is a woman with a bob and a skirt:
+A `cast` block lists traits: the build, the skin tone, the hair, the facial hair, the clothes, the hat and the size. Leave out a trait to take its default. **Cast traits** in the reference lists every trait, its values and its default. Every trait takes only those values, so `--check` reports any other value, and the reel plays with the default in its place. A `scale` outside its range is different: it is brought to the nearest end of the range, and listed as a fallback. Here is a woman with a bob and a skirt:
 
 ```json
 "actors": { "mira": { "cast": { "build": "woman", "hair": "bob", "bottom": "skirt" } } }
 ```
 
-A reel that uses a `cast` block names its format in the `format` field, as the reference says. A reel with only look names needs no change.
+Some traits limit others. A `child` is drawn smaller than the other builds. A moustache is for a `man` or a `neutral` build only; on a woman or a child, `--check` reports it and the person is drawn without one.
+
+To see what the traits look like before you write them, draw the cast sheets. Build the check tool first, as **Checking a reel** below describes, then run this from the Staged folder:
+
+```bash
+StageCore/.build/release/StageRender --cast-sheet cast-sheets
+```
+
+You should see: a `cast-sheets` folder holding pictures of every build, the hair styles, the five skin tones, the moustache and the preset looks.
+
+There are two other kinds of actor. A dog is described further down. The **preset looks**, such as `prospector`, are the people of *The Cabin on the Cliff*. You can name one in place of a cast block, as in `"sam": "prospector"`, but a preset does not take traits. The reference describes each one.
 
 Each action has one verb. Walk, enter, eat, stand, use, take, give and fight are the verbs the app draws. Nothing sits: a sit is read, and drawn standing. Other words that mean the same thing also work, such as `tiptoe` for walk, or `pause` for stand. A misspelled verb close to a known one is read as that one. Any other verb the app does not know makes the actor walk, and Staged logs it. The `build` verb and the dog's `wag` are described further down.
 
 Give every action a spot in `to` (or `at`), including `stand`. The person does not act on an action that has no spot.
+
+The spots a scene has depend on its place. A room with a `table` has `table` and `table-top`; outside a cabin there is `cliff-top`; every place has `off-left`, `off-right` and `edge`. **Named spots** in the reference lists them by kind of place, with the feature each one needs. A spot the place does not have is dropped, so the person stays where they are.
 
 Actions for one actor happen one after another. Actions for different actors happen at the same time.
 
@@ -122,7 +136,15 @@ You should see: the same three scenes as before, with Mira and Tom drawn from th
 
 A gag is a built-in effect: a thing that tilts, a person who is drawn as a prop for a while, or props that bob up and down. Gags are optional. A gag goes in the scene's `gags` list.
 
-The reference below gives the fields for each gag. The effects are not tied to one story: a tilt can show a ship in a storm just as well as a cabin on a cliff.
+Here a cabin leans over the drop. Two seconds into the scene it starts to turn about a point on the cliff top, and three seconds later it holds a slight lean:
+
+```json
+"gags": [
+  { "gag": "tilt", "target": "cabin", "pivot": [1280, 1250], "angle": 0.07, "from": 2, "period": 3 }
+]
+```
+
+The reference below gives the fields of each gag, with an example of each. The effects are not tied to one story: a tilt can show a ship in a storm just as well as a cabin on a cliff.
 
 You should see: the effect while the scene plays, at the times you set in the gag.
 

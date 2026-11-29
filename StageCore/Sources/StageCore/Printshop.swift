@@ -29,7 +29,7 @@ public enum PrintPattern: String, CaseIterable {
     case ashlar, rubble, flags, herringbone, planks, framing
     // Phase 2a, organic: ground and nature (Printshop+Organic, below)
     case grass, earth, sand, strata, ripples, bark, thatch
-    // Phase 2b, textile: lattices and bands of Emberley motifs (PrintshopTextile.swift)
+    // Phase 2b, textile: lattices and bands of small motifs (PrintshopTextile.swift)
     case diaper, stripes, border, fringe, ermine, candy, icing, gumdrops
 
     public var family: String {
@@ -48,7 +48,7 @@ public enum PrintPattern: String, CaseIterable {
         case .herringbone: return "herringbone"
         case .planks: return "planks (old boards)"
         case .framing: return "timber framing"
-        case .grass: return "grass (Emberley tufts)"
+        case .grass: return "grass (tufts)"
         case .earth: return "earth (dots, dashes, pebbles)"
         case .sand: return "sand (stipple, ripples)"
         case .strata: return "strata (rock bands)"
@@ -914,7 +914,7 @@ extension Printshop {
         return bend
     }
 
-    /// Grass: Emberley tufts (the layout is cached; each frame bends them with the wind). The base stays planted.
+    /// Grass: tufts (the layout is cached; each frame bends them with the wind). The base stays planted.
     public static func grassTufts(_ m: inout [Mark], _ R: CGRect, _ L: Int, _ ink: Ink, _ sy: CGFloat, _ rng: inout PrintRNG,
                            _ a: CGPoint, _ b: CGPoint) {
         let key = "\(R)|\(sy)|\(L)|\(rng.s)"

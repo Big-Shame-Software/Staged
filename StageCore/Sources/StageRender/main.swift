@@ -1,0 +1,66 @@
+import Foundation
+import CoreGraphics
+import StageCore
+
+// StageRender: renders every scene of a staging file with NO host (the default hooks only). It is the parity
+// check's other side: a host that renders the same scenes at the same times can compare its pictures with these.
+// usage: StageRender <staging.json> <outdir>
+let args = CommandLine.arguments
+// --reference: the reference as Markdown (the guide's generated part). --check <file>: the problems and fallbacks of one reel.
+if args.count == 2 && args[1] == "--reference" {
+    print(StageReference.markdown(), terminator: "")
+    exit(0)
+}
+if args.count == 3 && args[1] == "--check" {
+    let c = StageReference.check(args[2])
+    for p in c.problems { print("problem: \(p)") }
+    for f in c.fallbacks { print(f) }
+    print(c.problems.isEmpty ? "ok: \(c.scenes) scene(s), no problems, \(c.fallbacks.count) fallback(s)"
+                             : "not ok: \(c.problems.count) problem(s), \(c.fallbacks.count) fallback(s)")
+    exit(c.problems.isEmpty ? 0 : 1)
+}
+// --cast-sheet <dir>: the cast trait study images, drawn by StageCore (cast plan, Phase 2)
+if args.count == 3 && args[1] == "--cast-sheet" {
+    try FileManager.default.createDirectory(atPath: args[2], withIntermediateDirectories: true)
+    CastSheet.write(to: args[2])
+    print("wrote the cast sheets to \(args[2])")
+    exit(0)
+}
+// --clock S (optional, after the two paths): the reel clock for every still, in seconds. By default each still is drawn at
+// its scene's place on the reel clock, the way the player draws it (the reel's moon sits where it would at that time).
+var rest = Array(args.dropFirst())
+var clockOverride: Double? = nil
+if let k = rest.firstIndex(of: "--clock") {
+    guard rest.count > k + 1, let v = Double(rest[k + 1]) else {
+        FileHandle.standardError.write(Data("StageRender: --clock needs a number of seconds\n".utf8))
+        exit(2)
+    }
+    clockOverride = v
+    rest.removeSubrange(k...(k + 1))
+}
+guard rest.count == 2 else {
+    FileHandle.standardError.write(Data("usage: StageRender <staging.json> <outdir> [--clock S] | StageRender --check <reel> | StageRender --reference | StageRender --cast-sheet <dir>\n".utf8))
+    exit(2)
+}
+do {
+    let ids = try StageRunner.open(rest[0])
+    try FileManager.default.createDirectory(atPath: rest[1], withIntermediateDirectories: true)
+    var fails = 0
+    for (i, id) in ids.enumerated() {
+        // a fixed time per scene: the middle of the scene's own time, at least half a second
+        let t = max(0.5, StageRunner.duration(sceneIndex: i) / 2)
+        let clock = clockOverride ?? StageRunner.reelTime(sceneIndex: i, localT: t)
+        if let img = StageRunner.image(sceneIndex: i, t: t, clock: clock) {
+            writePNG(img, to: rest[1] + "/" + id + ".png")
+            print("ok   \(id)  t=\(t)  clock=\(clock)")
+        } else {
+            print("FAIL \(id)")
+            fails += 1
+        }
+    }
+    print("scenes: \(ids.count), failed: \(fails)")
+    exit(fails == 0 ? 0 : 1)
+} catch {
+    FileHandle.standardError.write(Data("StageRender: \(error)\n".utf8))
+    exit(2)
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Staged icon, 16 pt master (hand-drawn for small sizes). Same shapes as icon B, simplified:
+     plum frame, cyan curtain on the viewer's right, cream spotlight. No highlight arc, no valance stripes.
+     Icon Composer draws one layered image for every size, so this master is kept as the reference for small sizes. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <rect x="0" y="0" width="16" height="16" fill="#FF2D6F"/>
+  <rect x="2" y="2" width="12" height="12" rx="1" fill="#2A0B1E"/>
+  <rect x="3" y="3" width="8" height="10" fill="#0E2E1C"/>
+  <rect x="11" y="3" width="2" height="10" fill="#22C7D9"/>
+  <ellipse cx="7" cy="12" rx="3.5" ry="1" fill="#FFF4DE"/>
+</svg>

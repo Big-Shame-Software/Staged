@@ -1,0 +1,169 @@
+{
+  "format": "staging/1",
+  "title": "Night Sky (test)",
+  "credit": "A test reel for the moon",
+  "sky": [
+    {
+      "object": "moon",
+      "shape": "crescent",
+      "from": "low-left",
+      "to": "low-right",
+      "over": "reel"
+    }
+  ],
+  "places": {
+    "night-field": {
+      "name": "night-field",
+      "interior": false,
+      "kind": "pass",
+      "material": "rock",
+      "ground": "grass",
+      "weather": "clear",
+      "time": "night",
+      "features": [
+        "peaks",
+        "stake"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "n1",
+      "title": "Night 1",
+      "place": "night-field",
+      "actors": {
+        "ola": {
+          "cast": {
+            "build": "child",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "dress",
+            "bottomInk": "blue"
+          }
+        },
+        "bram": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        }
+      },
+      "start": {
+        "ola": "off-left",
+        "bram": "off-right"
+      },
+      "actions": [
+        {
+          "actor": "ola",
+          "verb": "walk",
+          "to": "edge",
+          "seconds": 20
+        },
+        {
+          "actor": "bram",
+          "verb": "walk",
+          "to": "stake",
+          "seconds": 20
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "title": "Night 2",
+      "place": "night-field",
+      "actors": {
+        "ola": {
+          "cast": {
+            "build": "child",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "dress",
+            "bottomInk": "blue"
+          }
+        },
+        "bram": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        }
+      },
+      "start": {
+        "ola": "off-left",
+        "bram": "off-right"
+      },
+      "actions": [
+        {
+          "actor": "ola",
+          "verb": "walk",
+          "to": "edge",
+          "seconds": 20
+        },
+        {
+          "actor": "bram",
+          "verb": "walk",
+          "to": "stake",
+          "seconds": 20
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "title": "Night 3",
+      "place": "night-field",
+      "actors": {
+        "ola": {
+          "cast": {
+            "build": "child",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "dress",
+            "bottomInk": "blue"
+          }
+        },
+        "bram": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        }
+      },
+      "start": {
+        "ola": "off-left",
+        "bram": "off-right"
+      },
+      "actions": [
+        {
+          "actor": "ola",
+          "verb": "walk",
+          "to": "edge",
+          "seconds": 20
+        },
+        {
+          "actor": "bram",
+          "verb": "walk",
+          "to": "stake",
+          "seconds": 20
+        }
+      ]
+    }
+  ]
+}

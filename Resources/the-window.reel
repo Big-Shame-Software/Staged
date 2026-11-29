@@ -1,0 +1,381 @@
+{
+  "format": "staging/1",
+  "title": "The Window",
+  "credit": "An original by Big Shame Software",
+  "sky": [
+    {
+      "object": "moon",
+      "shape": "crescent",
+      "from": "low-left",
+      "to": "low-right",
+      "over": "reel"
+    }
+  ],
+  "places": {
+    "yard": {
+      "name": "yard",
+      "interior": false,
+      "kind": "pass",
+      "material": "plank",
+      "ground": "grass",
+      "weather": "clear",
+      "time": "night",
+      "features": [
+        "peaks",
+        "plot"
+      ]
+    },
+    "kitchen": {
+      "name": "kitchen",
+      "interior": true,
+      "kind": "hall",
+      "material": "plank",
+      "ground": "plank",
+      "weather": "clear",
+      "time": "night",
+      "features": [
+        "door",
+        "window"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "w1",
+      "title": "The house",
+      "place": "yard",
+      "actors": {
+        "tom": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        },
+        "rex": {
+          "kind": "dog"
+        }
+      },
+      "start": {
+        "tom": "off-left",
+        "rex": "off-right"
+      },
+      "actions": [
+        {
+          "actor": "tom",
+          "verb": "build",
+          "what": "house",
+          "parts": [
+            "base",
+            "walls",
+            "window",
+            "door",
+            "roof",
+            "chimney"
+          ],
+          "at": "plot",
+          "seconds": 14
+        },
+        {
+          "actor": "rex",
+          "verb": "walk",
+          "to": "edge",
+          "seconds": 10
+        },
+        {
+          "actor": "rex",
+          "verb": "stand",
+          "to": "edge",
+          "seconds": 4
+        },
+        {
+          "actor": "tom",
+          "verb": "stand",
+          "to": "plot",
+          "seconds": 18
+        }
+      ],
+      "extras": [
+        {
+          "kind": "birds",
+          "count": 3,
+          "every": 40
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "title": "Mira goes in",
+      "place": "yard",
+      "actors": {
+        "mira": {
+          "cast": {
+            "build": "woman",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "skirt",
+            "bottomInk": "green"
+          }
+        },
+        "rex": {
+          "kind": "dog"
+        },
+        "tom": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        }
+      },
+      "start": {
+        "mira": "off-left",
+        "rex": "edge",
+        "tom": "plot"
+      },
+      "actions": [
+        {
+          "actor": "mira",
+          "verb": "enter",
+          "to": "door",
+          "into": "kitchen",
+          "seconds": 6
+        },
+        {
+          "actor": "rex",
+          "verb": "stand",
+          "to": "edge",
+          "seconds": 6
+        },
+        {
+          "actor": "tom",
+          "verb": "stand",
+          "to": "plot",
+          "seconds": 6
+        }
+      ],
+      "extras": [
+        {
+          "kind": "smoke",
+          "from": "chimney"
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "title": "Inside",
+      "place": "kitchen",
+      "actors": {
+        "mira": {
+          "cast": {
+            "build": "woman",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "skirt",
+            "bottomInk": "green"
+          }
+        }
+      },
+      "start": {
+        "mira": "door"
+      },
+      "door": {
+        "open": 6.0,
+        "close": 9.0,
+        "fade": 1.5
+      },
+      "actions": [
+        {
+          "actor": "mira",
+          "verb": "stand",
+          "to": "door",
+          "seconds": 16
+        }
+      ]
+    },
+    {
+      "id": "w4",
+      "title": "The window",
+      "place": "yard",
+      "actors": {
+        "rex": {
+          "kind": "dog"
+        },
+        "tom": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        }
+      },
+      "start": {
+        "rex": "edge",
+        "tom": "plot"
+      },
+      "actions": [
+        {
+          "actor": "rex",
+          "verb": "stand",
+          "to": "edge",
+          "seconds": 18
+        },
+        {
+          "actor": "tom",
+          "verb": "stand",
+          "to": "plot",
+          "seconds": 18
+        }
+      ],
+      "extras": [
+        {
+          "kind": "birds",
+          "count": 3,
+          "every": 40
+        },
+        {
+          "kind": "smoke",
+          "from": "chimney"
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "title": "The dog keeps watch",
+      "place": "yard",
+      "actors": {
+        "rex": {
+          "kind": "dog"
+        },
+        "tom": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        }
+      },
+      "start": {
+        "rex": "edge",
+        "tom": "plot"
+      },
+      "actions": [
+        {
+          "actor": "rex",
+          "verb": "wag",
+          "to": "edge",
+          "seconds": 16
+        },
+        {
+          "actor": "tom",
+          "verb": "stand",
+          "to": "plot",
+          "seconds": 16
+        }
+      ],
+      "extras": [
+        {
+          "kind": "birds",
+          "count": 3,
+          "every": 40
+        }
+      ]
+    },
+    {
+      "id": "w6",
+      "title": "Stars in the window",
+      "place": "kitchen",
+      "actors": {
+        "mira": {
+          "cast": {
+            "build": "woman",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "skirt",
+            "bottomInk": "green"
+          }
+        }
+      },
+      "start": {
+        "mira": "door"
+      },
+      "actions": [
+        {
+          "actor": "mira",
+          "verb": "stand",
+          "to": "door",
+          "seconds": 24
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "title": "The moon crosses",
+      "place": "yard",
+      "actors": {
+        "tom": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        },
+        "rex": {
+          "kind": "dog"
+        }
+      },
+      "start": {
+        "tom": "plot",
+        "rex": "edge"
+      },
+      "actions": [
+        {
+          "actor": "tom",
+          "verb": "stand",
+          "to": "plot",
+          "seconds": 30
+        },
+        {
+          "actor": "rex",
+          "verb": "stand",
+          "to": "edge",
+          "seconds": 30
+        }
+      ],
+      "extras": [
+        {
+          "kind": "birds",
+          "count": 3,
+          "every": 40
+        },
+        {
+          "kind": "smoke",
+          "from": "chimney"
+        }
+      ]
+    }
+  ]
+}

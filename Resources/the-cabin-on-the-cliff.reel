@@ -1,0 +1,596 @@
+{
+  "format": "staging/1.1",
+  "title": "The Cabin on the Cliff",
+  "credit": "After Charles Chaplin's The Gold Rush (1925)",
+  "film": "The Gold Rush",
+  "places": {
+    "cabin-outside": {
+      "name": "cabin-outside",
+      "interior": false,
+      "kind": "cabin",
+      "material": "log",
+      "ground": "snow",
+      "weather": "storm",
+      "time": "day",
+      "features": [
+        "cliff-edge",
+        "window",
+        "door",
+        "peaks",
+        "drifts"
+      ]
+    },
+    "cabin-inside": {
+      "name": "cabin-inside",
+      "interior": true,
+      "kind": "cabin",
+      "material": "log",
+      "ground": "plank",
+      "weather": "clear",
+      "time": "day",
+      "features": [
+        "stove",
+        "table",
+        "stool",
+        "stool",
+        "window",
+        "door",
+        "lamp",
+        "bookshelf"
+      ]
+    },
+    "cabin-inside-storm": {
+      "name": "cabin-inside-storm",
+      "interior": true,
+      "kind": "cabin",
+      "material": "log",
+      "ground": "plank",
+      "weather": "storm",
+      "time": "day",
+      "features": [
+        "stove",
+        "table",
+        "stool",
+        "stool",
+        "window",
+        "door",
+        "lamp"
+      ]
+    },
+    "pass": {
+      "name": "pass",
+      "interior": false,
+      "kind": "pass",
+      "material": "rock",
+      "ground": "snow",
+      "weather": "snow",
+      "time": "day",
+      "features": [
+        "slope",
+        "peaks"
+      ]
+    },
+    "claim": {
+      "name": "claim",
+      "interior": false,
+      "kind": "claim",
+      "material": "rock",
+      "ground": "earth",
+      "weather": "clear",
+      "time": "day",
+      "features": [
+        "mine",
+        "sluice",
+        "stake",
+        "peaks"
+      ]
+    },
+    "hall": {
+      "name": "hall",
+      "interior": true,
+      "kind": "hall",
+      "material": "plank",
+      "ground": "plank",
+      "weather": "clear",
+      "time": "night",
+      "features": [
+        "bar",
+        "dance-floor",
+        "clock",
+        "lamp",
+        "window"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "beat1",
+      "title": "The storm and the cabin on the cliff",
+      "beat": 1,
+      "place": "cabin-outside",
+      "actors": {
+        "wilf": "prospector"
+      },
+      "start": {
+        "wilf": "cliff-top"
+      },
+      "actions": [
+        {
+          "actor": "wilf",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 8
+        }
+      ]
+    },
+    {
+      "id": "beat2",
+      "title": "Wilf comes in",
+      "beat": 2,
+      "place": "cabin-inside",
+      "actors": {
+        "wilf": "prospector"
+      },
+      "start": {
+        "wilf": "door"
+      },
+      "actions": [
+        {
+          "actor": "wilf",
+          "verb": "enter",
+          "to": "table",
+          "seconds": 4
+        },
+        {
+          "actor": "wilf",
+          "verb": "tiptoe",
+          "to": "table",
+          "seconds": 1
+        },
+        {
+          "actor": "wilf",
+          "verb": "sit",
+          "to": "stool",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "beat3",
+      "title": "The boot dinner",
+      "beat": 3,
+      "place": "cabin-inside",
+      "shot": "close",
+      "actors": {
+        "wilf": "prospector",
+        "hal": "partner"
+      },
+      "start": {
+        "wilf": "stool",
+        "hal": "stool-2"
+      },
+      "props": [
+        {
+          "id": "boot",
+          "prop": "boot",
+          "at": "boot-plate"
+        },
+        {
+          "id": "fork",
+          "prop": "fork",
+          "at": "fork-at"
+        }
+      ],
+      "actions": [
+        {
+          "actor": "wilf",
+          "verb": "sit",
+          "to": "stool",
+          "seconds": 2
+        },
+        {
+          "actor": "hal",
+          "verb": "sit",
+          "to": "stool-2",
+          "seconds": 2
+        },
+        {
+          "actor": "wilf",
+          "verb": "dine",
+          "to": "stool",
+          "seconds": 10
+        }
+      ]
+    },
+    {
+      "id": "beat4",
+      "title": "The door blows open",
+      "beat": 4,
+      "place": "cabin-inside-storm",
+      "door": {
+        "open": 0.5,
+        "close": 3.0,
+        "fade": 1.5
+      },
+      "actors": {
+        "wilf": "prospector",
+        "hal": "partner"
+      },
+      "start": {
+        "wilf": "stool",
+        "hal": "door"
+      },
+      "props": [
+        {
+          "id": "boot",
+          "prop": "boot",
+          "at": "boot-plate"
+        }
+      ],
+      "actions": [
+        {
+          "actor": "wilf",
+          "verb": "sit",
+          "to": "stool",
+          "seconds": 1
+        },
+        {
+          "actor": "hal",
+          "verb": "blown in",
+          "to": "stool-2",
+          "seconds": 4
+        },
+        {
+          "actor": "hal",
+          "verb": "sit",
+          "to": "stool-2",
+          "seconds": 1
+        }
+      ]
+    },
+    {
+      "id": "beat5",
+      "title": "The chicken chase",
+      "beat": 5,
+      "place": "cabin-inside",
+      "actors": {
+        "wilf": "prospector",
+        "hal": "partner"
+      },
+      "start": {
+        "wilf": "stool",
+        "hal": "stool-2"
+      },
+      "gags": [
+        {
+          "gag": "seen-as",
+          "actor": "wilf",
+          "as": "chicken",
+          "from": 0,
+          "to": 6
+        }
+      ],
+      "actions": [
+        {
+          "actor": "wilf",
+          "verb": "run",
+          "to": "door",
+          "seconds": 6
+        },
+        {
+          "actor": "hal",
+          "verb": "walk",
+          "to": "boot-plate",
+          "seconds": 2
+        },
+        {
+          "actor": "hal",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "beat6",
+      "title": "The forks and rolls dance",
+      "beat": 6,
+      "place": "cabin-inside",
+      "shot": "close",
+      "actors": {
+        "wilf": "prospector",
+        "hal": "partner"
+      },
+      "start": {
+        "wilf": "stool",
+        "hal": "stool-2"
+      },
+      "props": [
+        {
+          "id": "boot",
+          "prop": "boot",
+          "at": "boot-plate"
+        }
+      ],
+      "gags": [
+        {
+          "gag": "prop-puppet",
+          "props": [
+            "fork",
+            "roll"
+          ],
+          "at": [
+            "fork-at",
+            "roll-at"
+          ],
+          "from": 0,
+          "to": 8,
+          "period": 1.2,
+          "amp": 10
+        }
+      ],
+      "actions": [
+        {
+          "actor": "wilf",
+          "verb": "sit",
+          "to": "stool",
+          "seconds": 2
+        },
+        {
+          "actor": "hal",
+          "verb": "sit",
+          "to": "stool-2",
+          "seconds": 2
+        }
+      ]
+    },
+    {
+      "id": "beat7",
+      "title": "The cabin teeters",
+      "beat": 7,
+      "place": "cabin-outside",
+      "actors": {
+        "wilf": "prospector"
+      },
+      "start": {
+        "wilf": "cliff-top"
+      },
+      "gags": [
+        {
+          "gag": "tilt",
+          "target": "cabin",
+          "pivot": [
+            1280,
+            1250
+          ],
+          "angle": 0.07,
+          "start": 2,
+          "period": 3
+        }
+      ],
+      "actions": [
+        {
+          "actor": "wilf",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 6
+        }
+      ]
+    },
+    {
+      "id": "beat7b",
+      "title": "The room slopes",
+      "beat": 7,
+      "place": "cabin-inside",
+      "actors": {
+        "wilf": "prospector",
+        "hal": "partner"
+      },
+      "start": {
+        "wilf": "stool",
+        "hal": "stool-2"
+      },
+      "props": [
+        {
+          "id": "boot",
+          "prop": "boot",
+          "at": "boot-plate"
+        }
+      ],
+      "gags": [
+        {
+          "gag": "tilt",
+          "target": "room",
+          "pivot": [
+            -200,
+            1690
+          ],
+          "angle": -0.05,
+          "start": 1,
+          "period": 3
+        }
+      ],
+      "actions": [
+        {
+          "actor": "wilf",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 6
+        },
+        {
+          "actor": "hal",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 6
+        }
+      ]
+    },
+    {
+      "id": "beat8",
+      "title": "The pass",
+      "beat": 8,
+      "place": "pass",
+      "actors": {
+        "p1": "prospector",
+        "p2": "prospector",
+        "p3": "prospector",
+        "p4": "prospector",
+        "wilf": "prospector"
+      },
+      "start": {
+        "p1": "path-0",
+        "p2": "path-1",
+        "p3": "path-2",
+        "p4": "path-3",
+        "wilf": "path-4"
+      },
+      "actions": [
+        {
+          "actor": "p1",
+          "verb": "climb",
+          "to": "path-1",
+          "seconds": 6
+        },
+        {
+          "actor": "p2",
+          "verb": "climb",
+          "to": "path-2",
+          "seconds": 6
+        },
+        {
+          "actor": "p3",
+          "verb": "climb",
+          "to": "path-3",
+          "seconds": 6
+        },
+        {
+          "actor": "p4",
+          "verb": "climb",
+          "to": "path-4",
+          "seconds": 6
+        }
+      ]
+    },
+    {
+      "id": "beat9",
+      "title": "The claim",
+      "beat": 9,
+      "place": "claim",
+      "actors": {
+        "silas": "silas",
+        "hal": "partner",
+        "wilf": "prospector"
+      },
+      "start": {
+        "silas": "mine-door",
+        "hal": "sluice",
+        "wilf": "edge"
+      },
+      "actions": [
+        {
+          "actor": "silas",
+          "verb": "walk",
+          "to": "stake",
+          "seconds": 6
+        },
+        {
+          "actor": "wilf",
+          "verb": "walk",
+          "to": "stake",
+          "seconds": 8
+        }
+      ]
+    },
+    {
+      "id": "beat10",
+      "title": "The boom-town hall",
+      "beat": 10,
+      "place": "hall",
+      "shot": "middle",
+      "actors": {
+        "dolly": {
+          "cast": {
+            "build": "woman",
+            "hair": "bun",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "dress",
+            "bottomInk": "blue"
+          }
+        },
+        "d1": {
+          "cast": {
+            "build": "woman",
+            "hair": "bob",
+            "hairInk": "ochre",
+            "top": "green",
+            "bottom": "skirt",
+            "bottomInk": "purple"
+          }
+        },
+        "d2": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "plum",
+            "top": "grey",
+            "bottom": "trousers",
+            "bottomInk": "blue"
+          }
+        },
+        "d3": {
+          "cast": {
+            "build": "child",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        },
+        "wilf": "prospector"
+      },
+      "start": {
+        "dolly": "dance-floor",
+        "d1": "dance-1",
+        "d2": "dance-2",
+        "d3": "dance-3",
+        "wilf": "edge"
+      },
+      "props": [
+        {
+          "id": "lamp",
+          "prop": "lamp",
+          "at": "bar"
+        }
+      ],
+      "actions": [
+        {
+          "actor": "dolly",
+          "verb": "dance",
+          "to": "dance-floor",
+          "seconds": 8
+        },
+        {
+          "actor": "d1",
+          "verb": "dance",
+          "to": "dance-1",
+          "seconds": 8
+        },
+        {
+          "actor": "d2",
+          "verb": "dance",
+          "to": "dance-2",
+          "seconds": 8
+        },
+        {
+          "actor": "d3",
+          "verb": "dance",
+          "to": "dance-3",
+          "seconds": 8
+        }
+      ]
+    }
+  ]
+}

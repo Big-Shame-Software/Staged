@@ -1,0 +1,235 @@
+---
+title: Make your own reel
+verified_version: 1.0.0
+macos: "27.0.1"
+status: reviewed
+---
+
+# Make your own reel
+
+Written for Staged 1.0.0 on macOS 27.0.1.
+
+A reel is a short piece made of scenes, played in order. You write a reel as a plain text file. Staged opens it and plays it, one scene at a time.
+
+You can build a reel from any source: a silent film, a comic, a book, a family story, or something you made up. This guide uses a made-up example, and the examples in the app work the same way. Open **The Last Roll** under **Examples** to see a finished reel of three scenes. Read it beside this guide.
+
+You need a text editor that keeps plain text, such as TextEdit set to plain text, or any code editor. You do not need Xcode for this part.
+
+## Scenes
+
+### The smallest reel
+
+A reel needs a title, a credit line, and one scene. Copy this into a new file and save it as `my-first.reel`:
+
+```json
+{
+  "title": "The Empty Cup",
+  "credit": "An original by you",
+  "places": {
+    "kitchen": {
+      "name": "kitchen",
+      "interior": true,
+      "kind": "hall",
+      "material": "plank",
+      "ground": "plank",
+      "weather": "clear",
+      "time": "day",
+      "features": ["table", "stool", "window"]
+    }
+  },
+  "scenes": [
+    {
+      "id": "one",
+      "title": "Sam walks to the table",
+      "place": "kitchen",
+      "actors": { "sam": "prospector" },
+      "start": { "sam": "off-left" },
+      "actions": [
+        { "actor": "sam", "verb": "walk", "to": "table", "seconds": 4 }
+      ]
+    }
+  ]
+}
+```
+
+What each part does:
+
+- **title** is the name shown in the list of reels.
+- **credit** is the line under the title. Say what the reel is based on, or who made it.
+- **places** holds the places the scenes use. Here there is one, called `kitchen`.
+- **scenes** is the list of scenes, in order. Here there is one, called `one`.
+
+Open the file in Staged with **File ▸ Open…** (⌘O). It appears under **Opened** in the list of reels, paused. Then press **Space** to play it.
+
+You should see: the title and credit in the sidebar, and one scene. Sam walks from the left edge to the table over four seconds.
+
+### Scenes in order
+
+Add a scene by adding another item to the `scenes` list, after a comma. Each scene needs its own `id`, which can be any name you choose, as long as no two scenes share one.
+
+Each scene has a `place`, a list of `actors` (the people in it), a `start` for each actor, and a list of `actions`.
+
+A scene lasts as long as its busiest actor's actions added together. In the example, Sam's one action takes four seconds, so the scene lasts four seconds. If Sam walks for four seconds and then stands at the table for three, the scene lasts seven.
+
+You should see: while the reel plays, the scenes follow each other in order. Press the right arrow key, or choose a scene in the scene list, to jump to another scene.
+
+## Places and people
+
+### Places
+
+A place sets the scene's setting: whether it is indoors or out, the walls or rock, the ground, the weather, and the features. Each feature is one thing in the picture, such as a table, a stove or a window.
+
+Set `interior` to `true` for a room, and `false` for outdoors. A `pass` or a `claim` always draws outdoors, whatever `interior` says.
+
+Every place needs all of these fields: `name`, `interior`, `kind`, `material`, `ground`, `weather`, `time` and `features`. Use the same word for the place's `name` and its key in `places`.
+
+The reference below lists every word each field takes. In `material`, `ground` and `features`, a word the app does not know is matched to a close one, replaced with a usual one, or dropped, and Staged logs it. The reel still plays. The check described further down lists those words, so you can pick known ones. It does not report an unknown word in `kind`, `weather` or `time`, so copy those from the reference.
+
+You should see: the place's features in the picture when the scene plays. Try a `window` and a `stove` and look for them.
+
+### People and verbs
+
+A person is an actor in a scene. Give each actor a name you choose, and a look from the list in the reference. Then give the actor a `start` (where they begin) and a list of `actions`.
+
+To make a person of your own, give the actor a `cast` block instead of a look name. The block lists traits, such as the build, the skin tone, the hair and the clothes. Leave out a trait to take its default. Every trait takes only the values in the reference, so `--check` reports any other value, and the reel plays with the default in its place. A `scale` outside its range is different: it is brought to the nearest end of the range, and listed as a fallback. Here is a woman with a bob and a skirt:
+
+```json
+"actors": { "mira": { "cast": { "build": "woman", "hair": "bob", "bottom": "skirt" } } }
+```
+
+A reel that uses a `cast` block names its format in the `format` field, as the reference says. A reel with only look names needs no change.
+
+Each action has one verb. Walk, enter, eat, stand, use, take, give and fight are the verbs the app draws. Nothing sits: a sit is read, and drawn standing. Other words that mean the same thing also work, such as `tiptoe` for walk, or `pause` for stand. A misspelled verb close to a known one is read as that one. Any other verb the app does not know makes the actor walk, and Staged logs it. The `build` verb and the dog's `wag` are described further down.
+
+Give every action a spot in `to` (or `at`), including `stand`. The person does not act on an action that has no spot.
+
+Actions for one actor happen one after another. Actions for different actors happen at the same time.
+
+You should see: in the example reel **The Last Roll**, Mira walks to the table in the second scene and then takes the roll. Open that reel and watch it.
+
+The example reel shows cast blocks. Mira and Tom are not preset looks; each is written as a `cast` block, and the reel names its format at the top with `"format": "staging/1"`. Mira is a woman with a bob, plum hair and a blue skirt. Tom is a man with a short cut, a walrus moustache, a red brim hat and a darker skin tone than Mira's:
+
+```json
+"actors": {
+  "mira": { "cast": { "build": "woman", "hair": "bob", "hairInk": "plum", "bottom": "skirt", "bottomInk": "blue" } },
+  "tom": { "cast": { "build": "man", "skin": "tone4", "hair": "short", "hairInk": "plum", "facial": "moustache", "hat": "brim", "hatInk": "red", "bottomInk": "plum" } }
+}
+```
+
+You should see: the same three scenes as before, with Mira and Tom drawn from their traits. `StageRender --check` on the example reports no problems.
+
+### Gags
+
+A gag is a built-in effect: a thing that tilts, a person who is drawn as a prop for a while, or props that bob up and down. Gags are optional. A gag goes in the scene's `gags` list.
+
+The reference below gives the fields for each gag. The effects are not tied to one story: a tilt can show a ship in a storm just as well as a cabin on a cliff.
+
+You should see: the effect while the scene plays, at the times you set in the gag.
+
+## Playing it
+
+### Shots
+
+A shot is how close the picture is. A scene shows the middle shot unless it says `"shot": "close"`, which frames the scene tight.
+
+To show a shot for the whole reel, open the **Playback** menu and choose **Wide Shot**, **Middle Shot**, **Close Shot** or **Scene's Own Shot**, or use the **Shot** control under the picture. That choice is for your own viewing. The reel file does not set a wide shot.
+
+You should see: the picture change when you choose a different shot.
+
+### Checking a reel
+
+Before you open a reel, you can check it. The check tool is part of the Staged source. Build it once, from the Staged folder:
+
+```bash
+cd StageCore && swift build -c release --product StageRender
+```
+
+That command leaves you in the `StageCore` folder. Go back to the Staged folder, then check your reel. If the file is somewhere else, give its path in place of `my-first.reel`:
+
+```bash
+cd ..
+StageCore/.build/release/StageRender --check my-first.reel
+```
+
+It prints two kinds of line:
+
+- **problem**: something is wrong, and the reel will not play as you meant. Fix every problem before you open the file.
+- **fallback**: a word the app replaced or dropped. The reel still plays. Pick a word from the reference to remove it. A line about a plain placeholder dome counts as a fallback too.
+
+When the check passes, it ends with a line that starts with `ok:` and says how many scenes it found. The check exits with a status of 0 when there are no problems, and 1 when there are. A fallback alone does not stop it.
+
+You should see: `ok: 1 scene(s), no problems, 0 fallback(s)` for the example in this guide. Then open the file in Staged.
+
+### When something won't open
+
+Staged reads the file before it changes what you see. If the file does not read, Staged shows a message such as *my-first.reel could not be opened: the staging file has no scenes.* The reel on screen stays as it was. These are the problems the message can name:
+
+- **not a JSON object**: the file is valid JSON, but it is a list that starts with `[`. A reel starts with `{` and ends with `}`.
+- **place yard is not a block of fields**: a place (here, `yard`) is written as a single value. A place is a set of fields inside `{` and `}`.
+- **the staging file has no scenes**: the `scenes` list is missing or empty. Add at least one scene.
+- **scene needs an id and a known place**: a scene has no `id`, or its `place` does not match a name in `places`. Check the spelling of the place name.
+- **the file could not be read as a staging file**: the file is not valid JSON, or a place is missing a field or has one in the wrong form, such as a number where a word belongs. Check the braces, quotes and commas, then each place's fields.
+
+The check tool lists the problems it finds, and names the scene where a problem belongs to one, so run it after each change. It words some messages differently: for a file that is not valid JSON, it says **the file is not a JSON object**.
+
+You should see: after the fix, the reel opens with no message.
+
+### Borrowing from other works
+
+You can take traits and set-pieces from a work you like: a kind of character, a way a scene is set up, a plot beat. Make your own names, your own drawings and your own words.
+
+Do not copy frames, panels, pages, music, or a likeness of a real person from a work. Check the status of the work where you live before you publish a reel that is based on it. This guide does not give legal advice beyond that.
+
+You should see: the credit line name the work your reel is based on, or say that it is an original.
+
+## Night, the sky and building
+
+A place can be set at night with `"time": "night"`. The outdoor sky turns indigo, the grass darkens, and the windows of a house light up. A reel named `"format": "staging/1"` can also have a moon. It is drawn behind every outdoor scene and moves across the whole reel, so it keeps moving across the scene cuts:
+
+```json
+"sky": [ { "object": "moon", "shape": "crescent", "from": "low-left", "to": "low-right", "over": "reel" } ]
+```
+
+You should see: in a night reel, a crescent moon that moves from the left toward the right over the whole reel.
+
+A house is built from parts. Give a place of kind `pass` or `claim` the feature `plot`, then give a scene a build action:
+
+```json
+{ "actor": "tom", "verb": "build", "what": "house", "parts": ["base", "walls", "window", "door", "roof", "chimney"], "at": "plot", "seconds": 14 }
+```
+
+The builder walks to the plot, then puts the parts up one after another. Each part is traced like a pen drawing its outline, and its fill appears when the outline is complete. The walls take the place's `material`. A scene can also start with parts already standing, under a `built` key.
+
+You should see: the walls drawn line by line, the fill appearing once each part is traced, and the builder at the part they are working on.
+
+## Animals, extras and going inside
+
+A dog is an actor of its own: `"rex": { "kind": "dog" }`. Its verbs are walk, stand and `wag`, which swings its tail. Nothing sits: a sit is drawn standing.
+
+You should see: a dog that walks, stands and wags its tail.
+
+A scene can ask for extras, drawn in the picture. Birds fly across the sky, outdoors, every so many seconds. Smoke rises from a house chimney once the chimney is built:
+
+```json
+"extras": [ { "kind": "birds", "count": 3, "every": 40 }, { "kind": "smoke", "from": "chimney" } ]
+```
+
+You should see: a flock of gulls crossing the sky, and smoke rising from the chimney once it is built. The gulls are dark, so they are hard to make out against a night sky.
+
+To go into a house, give an `enter` action an `into` naming an interior place. The actor walks to the door and goes in: the door opens as they go, shuts after them, and they are no longer drawn. If the very next scene is at that interior, it starts them at its door.
+
+```json
+{ "actor": "mira", "verb": "enter", "to": "door", "into": "kitchen", "seconds": 4 }
+```
+
+You should see: Mira walk to the door, the door open, and then Mira gone; in the next scene, Mira stands at the kitchen door.
+
+At night, someone inside a house shows as a dark figure in the lit window of that house, in the outdoor scenes after they went in.
+
+You should see: a dark figure in the lit window of the house, after someone has gone in.
+
+## Reference
+
+The rest of this page lists every word the app reads. It is written from the app's own tables, so it matches what the drawing accepts.
+
+<!-- reference -->

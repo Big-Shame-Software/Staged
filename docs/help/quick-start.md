@@ -1,0 +1,44 @@
+---
+title: Quick Start
+verified_version: 1.0.0
+macos: "27.0.1"
+status: reviewed
+---
+
+# Quick Start
+
+Written for Staged 1.0.0 on macOS 27.0.1.
+
+The first time you open Staged, it shows the first reel, **The Cabin on the Cliff**, and starts playing. After that, it usually returns to where you left off, paused.
+
+## Play and pause
+
+These steps start with the reel playing. If it is paused, press **Space** once first.
+
+1. Press **Space**, or click **Pause** under the picture.
+    - You should see: the time beside the scrub bar stops, and the button reads **Play**.
+2. Press **Space** again, or click **Play**.
+    - You should see: the time moves on, and the button reads **Pause**.
+
+## Move between scenes
+
+1. Click a scene in the list on the left, such as **3. The boot dinner**.
+    - You should see: the picture jumps to that scene, and its title shows under the picture.
+2. Press the **Right Arrow** key for the next scene, or the **Left Arrow** key for the previous one.
+    - You should see: the list highlights the new scene.
+3. Drag the scrub bar to move through the whole film.
+    - You should see: the picture and the time follow the bar.
+
+## Change the speed
+
+1. Click **0.5×**, **1×**, **2×** or **4×** above the scrub bar.
+    - You should see: the chosen speed is filled in with the accent colour.
+
+## Change the shot
+
+1. Click the **Shot** pop-up menu under the picture and choose **Scene's own**, **Wide**, **Middle** or **Close**.
+    - You should see: the picture is drawn from that distance. **Scene's own** returns to the distance each scene was drawn at.
+
+## If something did not work
+
+The keys work only when the Staged window is the active window. Click the picture once, then try again.

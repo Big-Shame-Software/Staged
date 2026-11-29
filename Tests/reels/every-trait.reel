@@ -1,0 +1,913 @@
+{
+  "format": "staging/1",
+  "title": "Every Trait (with bad values)",
+  "credit": "A test reel: every trait, and bad values for --check",
+  "places": {
+    "kitchen": {
+      "name": "kitchen",
+      "interior": true,
+      "kind": "hall",
+      "material": "plank",
+      "ground": "plank",
+      "weather": "clear",
+      "time": "day",
+      "features": [
+        "stove",
+        "table",
+        "window",
+        "door",
+        "lamp"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "builds",
+      "title": "Every build",
+      "beat": 1,
+      "place": "kitchen",
+      "actors": {
+        "man": {
+          "cast": {
+            "build": "man",
+            "skin": "tone1",
+            "hair": "short",
+            "hairInk": "plum",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "plum",
+            "hat": "none"
+          }
+        },
+        "woman": {
+          "cast": {
+            "build": "woman",
+            "skin": "tone2",
+            "hair": "bob",
+            "hairInk": "ochre",
+            "top": "purple",
+            "bottom": "skirt",
+            "bottomInk": "blue"
+          }
+        },
+        "girl": {
+          "cast": {
+            "build": "child",
+            "skin": "tone3",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "green",
+            "bottom": "skirt",
+            "bottomInk": "purple"
+          }
+        },
+        "neutral": {
+          "cast": {
+            "build": "neutral",
+            "skin": "tone4",
+            "hair": "bald",
+            "top": "grey",
+            "bottom": "dress",
+            "bottomInk": "red"
+          }
+        }
+      },
+      "start": {
+        "man": "off-left",
+        "woman": "off-left",
+        "girl": "off-left",
+        "neutral": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "man",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        },
+        {
+          "actor": "woman",
+          "verb": "walk",
+          "to": "table",
+          "seconds": 3
+        },
+        {
+          "actor": "girl",
+          "verb": "walk",
+          "to": "window",
+          "seconds": 3
+        },
+        {
+          "actor": "neutral",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "tones-1",
+      "title": "Every skin tone (1 of 2)",
+      "beat": 2,
+      "place": "kitchen",
+      "actors": {
+        "tone1": {
+          "cast": {
+            "build": "man",
+            "skin": "tone1",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "blue",
+            "bottom": "trousers",
+            "bottomInk": "grey"
+          }
+        },
+        "tone2": {
+          "cast": {
+            "build": "man",
+            "skin": "tone2",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "blue",
+            "bottom": "trousers",
+            "bottomInk": "grey"
+          }
+        },
+        "tone3": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "blue",
+            "bottom": "trousers",
+            "bottomInk": "grey"
+          }
+        },
+        "tone4": {
+          "cast": {
+            "build": "man",
+            "skin": "tone4",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "blue",
+            "bottom": "trousers",
+            "bottomInk": "grey"
+          }
+        }
+      },
+      "start": {
+        "tone1": "off-left",
+        "tone2": "off-left",
+        "tone3": "off-left",
+        "tone4": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "tone1",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        },
+        {
+          "actor": "tone2",
+          "verb": "walk",
+          "to": "table",
+          "seconds": 3
+        },
+        {
+          "actor": "tone3",
+          "verb": "walk",
+          "to": "window",
+          "seconds": 3
+        },
+        {
+          "actor": "tone4",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "tones-2",
+      "title": "Every skin tone (2 of 2)",
+      "beat": 3,
+      "place": "kitchen",
+      "actors": {
+        "tone5": {
+          "cast": {
+            "build": "man",
+            "skin": "tone5",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "blue",
+            "bottom": "trousers",
+            "bottomInk": "grey"
+          }
+        }
+      },
+      "start": {
+        "tone5": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "tone5",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "hair-1",
+      "title": "Every hair style (1 of 2)",
+      "beat": 4,
+      "place": "kitchen",
+      "actors": {
+        "h-bald": {
+          "cast": {
+            "build": "man",
+            "hair": "bald",
+            "top": "ochre"
+          }
+        },
+        "h-short": {
+          "cast": {
+            "build": "man",
+            "hair": "short",
+            "hairInk": "ochre",
+            "top": "grey"
+          }
+        },
+        "h-long": {
+          "cast": {
+            "build": "woman",
+            "hair": "long",
+            "hairInk": "grey",
+            "top": "plum",
+            "bottom": "skirt",
+            "bottomInk": "green"
+          }
+        },
+        "h-bob": {
+          "cast": {
+            "build": "woman",
+            "hair": "bob",
+            "hairInk": "red",
+            "top": "blue",
+            "bottom": "skirt",
+            "bottomInk": "ochre"
+          }
+        }
+      },
+      "start": {
+        "h-bald": "off-left",
+        "h-short": "off-left",
+        "h-long": "off-left",
+        "h-bob": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "h-bald",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        },
+        {
+          "actor": "h-short",
+          "verb": "walk",
+          "to": "table",
+          "seconds": 3
+        },
+        {
+          "actor": "h-long",
+          "verb": "walk",
+          "to": "window",
+          "seconds": 3
+        },
+        {
+          "actor": "h-bob",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "hair-2",
+      "title": "Every hair style (2 of 2)",
+      "beat": 5,
+      "place": "kitchen",
+      "actors": {
+        "h-bun": {
+          "cast": {
+            "build": "neutral",
+            "hair": "bun",
+            "hairInk": "plum",
+            "top": "green"
+          }
+        }
+      },
+      "start": {
+        "h-bun": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "h-bun",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "clothes-1",
+      "title": "Every top, bottom and bottom ink (1 of 2)",
+      "beat": 6,
+      "place": "kitchen",
+      "actors": {
+        "t-ochre": {
+          "cast": {
+            "build": "man",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "purple"
+          }
+        },
+        "t-grey": {
+          "cast": {
+            "build": "man",
+            "top": "grey",
+            "bottom": "trousers",
+            "bottomInk": "green"
+          }
+        },
+        "t-blue": {
+          "cast": {
+            "build": "woman",
+            "top": "blue",
+            "bottom": "skirt",
+            "bottomInk": "grey"
+          }
+        },
+        "t-plum": {
+          "cast": {
+            "build": "woman",
+            "top": "plum",
+            "bottom": "skirt",
+            "bottomInk": "ochre"
+          }
+        }
+      },
+      "start": {
+        "t-ochre": "off-left",
+        "t-grey": "off-left",
+        "t-blue": "off-left",
+        "t-plum": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "t-ochre",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        },
+        {
+          "actor": "t-grey",
+          "verb": "walk",
+          "to": "table",
+          "seconds": 3
+        },
+        {
+          "actor": "t-blue",
+          "verb": "walk",
+          "to": "window",
+          "seconds": 3
+        },
+        {
+          "actor": "t-plum",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "clothes-2",
+      "title": "Every top, bottom and bottom ink (2 of 2)",
+      "beat": 7,
+      "place": "kitchen",
+      "actors": {
+        "t-green": {
+          "cast": {
+            "build": "neutral",
+            "top": "green",
+            "bottom": "dress",
+            "bottomInk": "plum"
+          }
+        },
+        "t-red": {
+          "cast": {
+            "build": "woman",
+            "top": "red",
+            "bottom": "dress",
+            "bottomInk": "blue"
+          }
+        }
+      },
+      "start": {
+        "t-green": "off-left",
+        "t-red": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "t-green",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        },
+        {
+          "actor": "t-red",
+          "verb": "walk",
+          "to": "table",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "hats-1",
+      "title": "Every hat and hat ink (1 of 2)",
+      "beat": 8,
+      "place": "kitchen",
+      "actors": {
+        "hat-none": {
+          "cast": {
+            "build": "man",
+            "hat": "none",
+            "top": "grey"
+          }
+        },
+        "hat-brim": {
+          "cast": {
+            "build": "man",
+            "hat": "brim",
+            "hatInk": "ochre",
+            "top": "grey"
+          }
+        },
+        "hat-cap": {
+          "cast": {
+            "build": "man",
+            "hat": "cap",
+            "hatInk": "red",
+            "top": "grey"
+          }
+        },
+        "hat-blue": {
+          "cast": {
+            "build": "man",
+            "hat": "cap",
+            "hatInk": "blue",
+            "top": "grey"
+          }
+        }
+      },
+      "start": {
+        "hat-none": "off-left",
+        "hat-brim": "off-left",
+        "hat-cap": "off-left",
+        "hat-blue": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "hat-none",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        },
+        {
+          "actor": "hat-brim",
+          "verb": "walk",
+          "to": "table",
+          "seconds": 3
+        },
+        {
+          "actor": "hat-cap",
+          "verb": "walk",
+          "to": "window",
+          "seconds": 3
+        },
+        {
+          "actor": "hat-blue",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "hats-2",
+      "title": "Every hat and hat ink (2 of 2)",
+      "beat": 9,
+      "place": "kitchen",
+      "actors": {
+        "hat-green": {
+          "cast": {
+            "build": "man",
+            "hat": "brim",
+            "hatInk": "green",
+            "top": "grey"
+          }
+        },
+        "hat-purple": {
+          "cast": {
+            "build": "man",
+            "hat": "cap",
+            "hatInk": "purple",
+            "top": "grey"
+          }
+        },
+        "hat-grey": {
+          "cast": {
+            "build": "man",
+            "hat": "brim",
+            "hatInk": "grey",
+            "top": "grey"
+          }
+        },
+        "hat-plum": {
+          "cast": {
+            "build": "man",
+            "hat": "cap",
+            "hatInk": "plum",
+            "top": "grey"
+          }
+        }
+      },
+      "start": {
+        "hat-green": "off-left",
+        "hat-purple": "off-left",
+        "hat-grey": "off-left",
+        "hat-plum": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "hat-green",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        },
+        {
+          "actor": "hat-purple",
+          "verb": "walk",
+          "to": "table",
+          "seconds": 3
+        },
+        {
+          "actor": "hat-grey",
+          "verb": "walk",
+          "to": "window",
+          "seconds": 3
+        },
+        {
+          "actor": "hat-plum",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "faces",
+      "title": "Facial hair and size",
+      "beat": 10,
+      "place": "kitchen",
+      "actors": {
+        "f-none": {
+          "cast": {
+            "build": "man",
+            "facial": "none",
+            "top": "ochre"
+          }
+        },
+        "f-short": {
+          "cast": {
+            "build": "man",
+            "facial": "moustache",
+            "top": "ochre",
+            "scale": 0.8
+          }
+        },
+        "f-full": {
+          "cast": {
+            "build": "neutral",
+            "facial": "moustache",
+            "top": "grey",
+            "scale": 1.6
+          }
+        }
+      },
+      "start": {
+        "f-none": "off-left",
+        "f-short": "off-left",
+        "f-full": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "f-none",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        },
+        {
+          "actor": "f-short",
+          "verb": "walk",
+          "to": "table",
+          "seconds": 3
+        },
+        {
+          "actor": "f-full",
+          "verb": "walk",
+          "to": "window",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "presets-1",
+      "title": "The five presets (1 of 2)",
+      "beat": 11,
+      "place": "kitchen",
+      "actors": {
+        "prospector": "prospector",
+        "partner": "partner",
+        "dolly": "dolly",
+        "silas": "silas"
+      },
+      "start": {
+        "prospector": "off-left",
+        "partner": "off-left",
+        "dolly": "off-left",
+        "silas": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "prospector",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        },
+        {
+          "actor": "partner",
+          "verb": "walk",
+          "to": "table",
+          "seconds": 3
+        },
+        {
+          "actor": "dolly",
+          "verb": "walk",
+          "to": "window",
+          "seconds": 3
+        },
+        {
+          "actor": "silas",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "presets-2",
+      "title": "The five presets (2 of 2)",
+      "beat": 12,
+      "place": "kitchen",
+      "actors": {
+        "dancer": "dancer"
+      },
+      "start": {
+        "dancer": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "dancer",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "bad-values-1",
+      "title": "Bad values (the checks report these) (1 of 4)",
+      "beat": 13,
+      "place": "kitchen",
+      "actors": {
+        "bad-build": {
+          "cast": {
+            "build": "robot",
+            "top": "ochre"
+          }
+        },
+        "bad-skin": {
+          "cast": {
+            "skin": "tone9"
+          }
+        },
+        "bad-hair": {
+          "cast": {
+            "hair": "mohawk"
+          }
+        },
+        "bad-hairink": {
+          "cast": {
+            "hairInk": "teal"
+          }
+        }
+      },
+      "start": {
+        "bad-build": "off-left",
+        "bad-skin": "off-left",
+        "bad-hair": "off-left",
+        "bad-hairink": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "bad-build",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        },
+        {
+          "actor": "bad-skin",
+          "verb": "walk",
+          "to": "table",
+          "seconds": 3
+        },
+        {
+          "actor": "bad-hair",
+          "verb": "walk",
+          "to": "window",
+          "seconds": 3
+        },
+        {
+          "actor": "bad-hairink",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "bad-values-2",
+      "title": "Bad values (the checks report these) (2 of 4)",
+      "beat": 14,
+      "place": "kitchen",
+      "actors": {
+        "bad-facial": {
+          "cast": {
+            "build": "woman",
+            "facial": "full",
+            "hair": "bob"
+          }
+        },
+        "bad-top": {
+          "cast": {
+            "top": "pink"
+          }
+        },
+        "bad-bottom": {
+          "cast": {
+            "bottom": "kilt"
+          }
+        },
+        "bad-bottominkx": {
+          "cast": {
+            "bottomInk": "teal"
+          }
+        }
+      },
+      "start": {
+        "bad-facial": "off-left",
+        "bad-top": "off-left",
+        "bad-bottom": "off-left",
+        "bad-bottominkx": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "bad-facial",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        },
+        {
+          "actor": "bad-top",
+          "verb": "walk",
+          "to": "table",
+          "seconds": 3
+        },
+        {
+          "actor": "bad-bottom",
+          "verb": "walk",
+          "to": "window",
+          "seconds": 3
+        },
+        {
+          "actor": "bad-bottominkx",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "bad-values-3",
+      "title": "Bad values (the checks report these) (3 of 4)",
+      "beat": 15,
+      "place": "kitchen",
+      "actors": {
+        "bad-hat": {
+          "cast": {
+            "hat": "crown"
+          }
+        },
+        "bad-hatink": {
+          "cast": {
+            "hatInk": "navy"
+          }
+        },
+        "bad-scale": {
+          "cast": {
+            "scale": 2.5
+          }
+        },
+        "bad-trait": {
+          "cast": {
+            "eyes": "blue"
+          }
+        }
+      },
+      "start": {
+        "bad-hat": "off-left",
+        "bad-hatink": "off-left",
+        "bad-scale": "off-left",
+        "bad-trait": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "bad-hat",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        },
+        {
+          "actor": "bad-hatink",
+          "verb": "walk",
+          "to": "table",
+          "seconds": 3
+        },
+        {
+          "actor": "bad-scale",
+          "verb": "walk",
+          "to": "window",
+          "seconds": 3
+        },
+        {
+          "actor": "bad-trait",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "bad-values-4",
+      "title": "Bad values (the checks report these) (4 of 4)",
+      "beat": 16,
+      "place": "kitchen",
+      "actors": {
+        "bad-value": 5,
+        "bad-preset": "wizard"
+      },
+      "start": {
+        "bad-value": "off-left",
+        "bad-preset": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "bad-value",
+          "verb": "walk",
+          "to": "stove",
+          "seconds": 3
+        },
+        {
+          "actor": "bad-preset",
+          "verb": "walk",
+          "to": "table",
+          "seconds": 3
+        }
+      ]
+    }
+  ]
+}

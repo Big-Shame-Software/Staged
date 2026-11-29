@@ -1,0 +1,327 @@
+{
+  "format": "staging/1",
+  "title": "Sit and Go In (test)",
+  "credit": "A test reel for seats and doors",
+  "places": {
+    "yard": {
+      "name": "yard",
+      "interior": false,
+      "kind": "pass",
+      "material": "plank",
+      "ground": "grass",
+      "weather": "clear",
+      "time": "night",
+      "features": [
+        "peaks",
+        "plot",
+        "bench",
+        "log"
+      ]
+    },
+    "hall": {
+      "name": "hall",
+      "interior": true,
+      "kind": "hall",
+      "material": "plank",
+      "ground": "plank",
+      "weather": "clear",
+      "time": "night",
+      "features": [
+        "stove",
+        "table",
+        "stool",
+        "window",
+        "door"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "e1",
+      "title": "Two sit on the ground, one on the bench",
+      "place": "yard",
+      "actors": {
+        "tom": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "plum",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "blue"
+          }
+        },
+        "ana": {
+          "cast": {
+            "build": "woman",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "skirt",
+            "bottomInk": "green"
+          }
+        },
+        "ben": {
+          "cast": {
+            "build": "man",
+            "skin": "tone4",
+            "hair": "bun",
+            "hairInk": "grey",
+            "top": "blue",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        },
+        "cy": {
+          "cast": {
+            "build": "woman",
+            "skin": "tone2",
+            "hair": "long",
+            "hairInk": "ochre",
+            "top": "purple",
+            "bottom": "dress",
+            "bottomInk": "red"
+          }
+        }
+      },
+      "start": {
+        "tom": "off-left",
+        "ana": "off-left",
+        "ben": "off-right",
+        "cy": "off-right"
+      },
+      "actions": [
+        {
+          "actor": "tom",
+          "verb": "build",
+          "what": "house",
+          "parts": [
+            "base",
+            "walls",
+            "window",
+            "door"
+          ],
+          "at": "plot",
+          "seconds": 12
+        },
+        {
+          "actor": "ana",
+          "verb": "walk",
+          "to": "edge",
+          "seconds": 3
+        },
+        {
+          "actor": "ana",
+          "verb": "sit",
+          "to": "edge",
+          "seconds": 4
+        },
+        {
+          "actor": "ben",
+          "verb": "walk",
+          "to": [
+            480,
+            1690
+          ],
+          "seconds": 2
+        },
+        {
+          "actor": "ben",
+          "verb": "sit",
+          "to": [
+            480,
+            1690
+          ],
+          "seconds": 4
+        },
+        {
+          "actor": "cy",
+          "verb": "sit",
+          "to": "bench",
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "title": "Ana and Ben go into the house",
+      "place": "yard",
+      "actors": {
+        "tom": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "plum",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "blue"
+          }
+        },
+        "ana": {
+          "cast": {
+            "build": "woman",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "skirt",
+            "bottomInk": "green"
+          }
+        },
+        "ben": {
+          "cast": {
+            "build": "man",
+            "skin": "tone4",
+            "hair": "bun",
+            "hairInk": "grey",
+            "top": "blue",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        },
+        "cy": {
+          "cast": {
+            "build": "woman",
+            "skin": "tone2",
+            "hair": "long",
+            "hairInk": "ochre",
+            "top": "purple",
+            "bottom": "dress",
+            "bottomInk": "red"
+          }
+        }
+      },
+      "start": {
+        "tom": "plot",
+        "ana": "edge",
+        "ben": "edge",
+        "cy": "bench"
+      },
+      "actions": [
+        {
+          "actor": "tom",
+          "verb": "stand",
+          "to": "plot",
+          "seconds": 8
+        },
+        {
+          "actor": "ana",
+          "verb": "enter",
+          "to": "door",
+          "into": "hall",
+          "seconds": 4
+        },
+        {
+          "actor": "ben",
+          "verb": "stand",
+          "to": "edge",
+          "seconds": 4
+        },
+        {
+          "actor": "ben",
+          "verb": "enter",
+          "to": "door",
+          "into": "hall",
+          "seconds": 4
+        },
+        {
+          "actor": "cy",
+          "verb": "sit",
+          "to": "bench",
+          "seconds": 8
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "title": "Inside the house",
+      "place": "hall",
+      "actors": {
+        "ana": {
+          "cast": {
+            "build": "woman",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "skirt",
+            "bottomInk": "green"
+          }
+        },
+        "ben": {
+          "cast": {
+            "build": "man",
+            "skin": "tone4",
+            "hair": "bun",
+            "hairInk": "grey",
+            "top": "blue",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        }
+      },
+      "start": {},
+      "actions": [
+        {
+          "actor": "ana",
+          "verb": "stand",
+          "to": "door",
+          "seconds": 4
+        },
+        {
+          "actor": "ben",
+          "verb": "stand",
+          "to": "door",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "title": "The window, at night",
+      "place": "yard",
+      "actors": {
+        "tom": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "plum",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "blue"
+          }
+        },
+        "cy": {
+          "cast": {
+            "build": "woman",
+            "skin": "tone2",
+            "hair": "long",
+            "hairInk": "ochre",
+            "top": "purple",
+            "bottom": "dress",
+            "bottomInk": "red"
+          }
+        }
+      },
+      "start": {
+        "tom": "plot",
+        "cy": "bench"
+      },
+      "actions": [
+        {
+          "actor": "tom",
+          "verb": "stand",
+          "to": "plot",
+          "seconds": 6
+        },
+        {
+          "actor": "cy",
+          "verb": "sit",
+          "to": "bench",
+          "seconds": 6
+        }
+      ]
+    }
+  ]
+}

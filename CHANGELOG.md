@@ -1,0 +1,40 @@
+# Changelog
+
+All notable changes to Staged are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the version numbers follow the Big Shame Software rules in `bss-version`.
+
+## [Unreleased]
+
+## [1.0.0] - 2026-11-29
+
+### Added
+- **Make your own reel**: a guide in Help and in `docs/MAKING-A-REEL.md`, with one example reel that checks clean. Its reference is generated from the engine, so it matches what the app reads.
+- An **Examples** section in the reel list, with *The Last Roll*, an original three-scene reel, and *The Window*, an original seven-scene reel of 142 seconds, both by Big Shame Software.
+- `StageRender --check <reel>` reports the problems and the words the app replaces in a reel, and exits non-zero on problems. `StageRender --reference` prints the reference.
+- Night outdoors: an indigo sky, a darker horizon band and darker grass; an exterior house's windows lit; interior windows show the night sky with stars.
+- A reel can have a **sky**: a moon drawn behind its outdoor scenes, moving across the whole reel, on the reel clock.
+- Cast blocks: a person's build, skin, hair, facial hair, clothes, hat and scale, in place of a look name (`staging/1`). A cast person has a pose for eating, taking and giving, fighting, and using or building.
+- Builds: a house built stroke by stroke from named parts (base, walls, roof, door, window, chimney, step, fence), with the `build` verb. The builder walks between the parts; walls take the place's material.
+- Animals and extras: a dog actor (walk, stand, wag); a flock of birds on the reel clock; smoke from a built chimney; snow that falls on the reel clock in a `staging/1` reel.
+- Going indoors: an enter with `into` takes the actor through the house door; the next interior starts them at its door; a silhouette shows in the lit window at night.
+- A reel's `--check` reports unknown words, bad counts and intervals, and things a scene cannot do, and the typos it reads.
+- Unit tests in `StageCore` (`swift test`).
+- Plays the bundled first reel, an original based on Chaplin's *The Gold Rush* (1925 cut). It has its own names and title, and no frames from the film.
+- A reel list with each reel's title and credit, and a scene list with each scene's title.
+- Play and pause (Space), previous and next scene (arrow keys), a scrub bar with scene ticks, speeds from 0.5× to 4×, and a shot (wide, middle, close, or the scene's own).
+- File ▸ Open… (⌘O), File ▸ Open Recent, and File ▸ Clear Opened List. Opening a `.reel` or a `.json` reel, by the menu, by dragging it onto the window, or from the Dock or Finder.
+- Opened files listed under **Opened**, found again after a move. A file that cannot be found is greyed and can be removed.
+- A message that names the file and the problem when a file cannot be opened. The current reel stays.
+- Remembered state: the last reel, its time and shot, and the window's frame and sidebar width. Relaunch returns paused. The speed is remembered only with the setting below.
+- Settings (⌘,): Keep playback speed when switching reels (off by default).
+- Staged Help (⌘?), with pages on the basics, your own reels, settings and limitations; Help ▸ Credits; About Staged.
+- Feedback items from the Gadgets package: Report a Problem…, and Suggest an Idea… (Note to StatusQué… in Debug builds).
+- An app icon (an Icon Composer file, light and dark).
+- Accessibility labels and identifiers on every control.
+
+### Changed
+- The minimum macOS version is 27.0.
+
+### Known issues
+- The 16 pt icon is only a blob; the curtain and spotlight do not read at that size.
+- Accessibility checks (the VoiceOver labels, read back from outside the app) are deferred to 2.0.
+- The app is ad hoc signed and not notarized.

@@ -1,0 +1,166 @@
+{
+  "format": "staging/1",
+  "title": "The Dog and the Smoke (test)",
+  "credit": "A test reel for the dog, birds and smoke",
+  "places": {
+    "yard": {
+      "name": "yard",
+      "interior": false,
+      "kind": "pass",
+      "material": "plank",
+      "ground": "grass",
+      "weather": "snow",
+      "time": "day",
+      "features": [
+        "peaks",
+        "plot"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "y1",
+      "title": "The builder and the dog",
+      "place": "yard",
+      "actors": {
+        "tom": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "plum",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "blue"
+          }
+        },
+        "mira": {
+          "cast": {
+            "build": "woman",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "skirt",
+            "bottomInk": "green"
+          }
+        },
+        "rex": {
+          "kind": "dog"
+        }
+      },
+      "start": {
+        "tom": "off-left",
+        "mira": "off-right",
+        "rex": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "tom",
+          "verb": "build",
+          "what": "house",
+          "parts": [
+            "base",
+            "walls",
+            "chimney",
+            "roof"
+          ],
+          "at": "plot",
+          "seconds": 12
+        },
+        {
+          "actor": "rex",
+          "verb": "walk",
+          "to": "edge",
+          "seconds": 6
+        },
+        {
+          "actor": "rex",
+          "verb": "sit",
+          "to": "edge",
+          "seconds": 4
+        },
+        {
+          "actor": "rex",
+          "verb": "wag",
+          "to": "edge",
+          "seconds": 4
+        },
+        {
+          "actor": "mira",
+          "verb": "walk",
+          "to": "edge",
+          "seconds": 2
+        },
+        {
+          "actor": "mira",
+          "verb": "stand",
+          "to": "edge",
+          "seconds": 12
+        }
+      ],
+      "extras": [
+        {
+          "kind": "birds",
+          "count": 3,
+          "every": 40
+        }
+      ]
+    },
+    {
+      "id": "y2",
+      "title": "The smoke",
+      "place": "yard",
+      "actors": {
+        "tom": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "plum",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "blue"
+          }
+        },
+        "rex": {
+          "kind": "dog"
+        }
+      },
+      "start": {
+        "tom": "plot",
+        "rex": "edge"
+      },
+      "actions": [
+        {
+          "actor": "rex",
+          "verb": "stand",
+          "to": "edge",
+          "seconds": 2
+        },
+        {
+          "actor": "rex",
+          "verb": "wag",
+          "to": "edge",
+          "seconds": 6
+        },
+        {
+          "actor": "tom",
+          "verb": "stand",
+          "to": "plot",
+          "seconds": 8
+        }
+      ],
+      "extras": [
+        {
+          "kind": "smoke",
+          "from": "chimney"
+        },
+        {
+          "kind": "birds",
+          "count": 3,
+          "every": 40
+        }
+      ]
+    }
+  ]
+}

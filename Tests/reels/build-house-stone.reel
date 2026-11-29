@@ -1,0 +1,110 @@
+{
+  "format": "staging/1",
+  "title": "Build the House (test)",
+  "credit": "A test reel for the house build",
+  "places": {
+    "plot-field": {
+      "name": "plot-field",
+      "interior": false,
+      "kind": "pass",
+      "material": "stone",
+      "ground": "grass",
+      "weather": "clear",
+      "time": "day",
+      "features": [
+        "peaks",
+        "plot"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "The builder puts up the house",
+      "place": "plot-field",
+      "actors": {
+        "tom": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "plum",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "blue"
+          }
+        },
+        "mira": {
+          "cast": {
+            "build": "woman",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "skirt",
+            "bottomInk": "green"
+          }
+        }
+      },
+      "start": {
+        "tom": "off-left",
+        "mira": "off-right"
+      },
+      "actions": [
+        {
+          "actor": "tom",
+          "verb": "build",
+          "what": "house",
+          "parts": [
+            "base",
+            "walls",
+            "roof",
+            "door"
+          ],
+          "at": "plot",
+          "seconds": 8
+        },
+        {
+          "actor": "mira",
+          "verb": "walk",
+          "to": "edge",
+          "seconds": 3
+        },
+        {
+          "actor": "mira",
+          "verb": "stand",
+          "to": "edge",
+          "seconds": 8
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "The finished house",
+      "place": "plot-field",
+      "actors": {
+        "tom": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "plum",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "blue"
+          }
+        }
+      },
+      "start": {
+        "tom": "plot"
+      },
+      "actions": [
+        {
+          "actor": "tom",
+          "verb": "stand",
+          "to": "plot",
+          "seconds": 6
+        }
+      ]
+    }
+  ]
+}

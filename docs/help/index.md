@@ -1,0 +1,22 @@
+---
+title: Staged Help
+verified_version: 1.0.0
+macos: "27.0.1"
+status: reviewed
+---
+
+# Staged Help
+
+Staged plays reels, one scene at a time. A reel can be built from any source: a silent film, a comic, a book, or something you made up. The first reel, *The Cabin on the Cliff*, is an original based on Chaplin's *The Gold Rush* (1925). It has our own names and title, and it uses no frames from the film.
+
+Choose a page:
+
+- [Quick Start](quick-start.html): open the reel, play it, move between scenes, change speed and shot.
+- [Your own reels](your-reels.html): open a reel file, and what a message about a file means.
+- [Make your own reel](make-your-own-reel.html): write a reel of your own, from any source, and check it.
+- [Settings](settings.html): the one setting, and what Staged remembers.
+- [Limitations](limitations.html): what the app does not do yet.
+
+The credit for each bundled reel is under **Help ▸ Credits**. It is read from each reel as it is bundled, so a new reel adds its own credit.
+
+Written for Staged 1.0.0 on macOS 27.0.1.

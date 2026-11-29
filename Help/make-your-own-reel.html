@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Make your own reel</title><style>
+:root { color-scheme: light dark; --plum: #2A0B1E; --cream: #FFF4DE; --dust: #8A7560; }
+body { font: 15px/1.5 -apple-system, system-ui, sans-serif; margin: 0; padding: 28px 36px; background: Canvas; color: CanvasText; }
+h1 { font-size: 26px; margin: 0 0 12px; }
+h2 { font-size: 18px; margin-top: 24px; }
+a { color: LinkText; }
+code { font-family: ui-monospace, SFMono-Regular, monospace; }
+.stamp { color: GrayText; font-size: 13px; }
+</style></head><body>
+<h1>Make your own reel</h1>
+<p>Written for Staged 1.0.0 on macOS 27.0.1.</p>
+<p>A reel is a short piece made of scenes, played in order. You write a reel as a plain text file. Staged opens it and plays it, one scene at a time.</p>
+<p>You can build a reel from any source: a silent film, a comic, a book, a family story, or something you made up. This guide uses a made-up example, and the examples in the app work the same way. Open <strong>The Last Roll</strong> under <strong>Examples</strong> to see a finished reel of three scenes. Read it beside this guide.</p>
+<p>You need a text editor that keeps plain text, such as TextEdit set to plain text, or any code editor. You do not need Xcode for this part.</p>
+<h2>Scenes</h2>
+<h3>The smallest reel</h3>
+<p>A reel needs a title, a credit line, and one scene. Copy this into a new file and save it as <code>my-first.reel</code>:</p>
+<p><code>json
+{
+  "title": "The Empty Cup",
+  "credit": "An original by you",
+  "places": {
+    "kitchen": {
+      "name": "kitchen",
+      "interior": true,
+      "kind": "hall",
+      "material": "plank",
+      "ground": "plank",
+      "weather": "clear",
+      "time": "day",
+      "features": ["table", "stool", "window"]
+    }
+  },
+  "scenes": [
+    {
+      "id": "one",
+      "title": "Sam walks to the table",
+      "place": "kitchen",
+      "actors": { "sam": "prospector" },
+      "start": { "sam": "off-left" },
+      "actions": [
+        { "actor": "sam", "verb": "walk", "to": "table", "seconds": 4 }
+      ]
+    }
+  ]
+}</code></p>
+<p>What each part does:</p>
+<ul>
+<li><strong>title</strong> is the name shown in the list of reels.</li>
+<li><strong>credit</strong> is the line under the title. Say what the reel is based on, or who made it.</li>
+<li><strong>places</strong> holds the places the scenes use. Here there is one, called <code>kitchen</code>.</li>
+<li><strong>scenes</strong> is the list of scenes, in order. Here there is one, called <code>one</code>.</li>
+</ul>
+<p>Open the file in Staged with <strong>File ▸ Open…</strong> (⌘O). It appears under <strong>Opened</strong> in the list of reels, paused. Then press <strong>Space</strong> to play it.</p>
+<p>You should see: the title and credit in the sidebar, and one scene. Sam walks from the left edge to the table over four seconds.</p>
+<h3>Scenes in order</h3>
+<p>Add a scene by adding another item to the <code>scenes</code> list, after a comma. Each scene needs its own <code>id</code>, which can be any name you choose, as long as no two scenes share one.</p>
+<p>Each scene has a <code>place</code>, a list of <code>actors</code> (the people in it), a <code>start</code> for each actor, and a list of <code>actions</code>.</p>
+<p>A scene lasts as long as its busiest actor's actions added together. In the example, Sam's one action takes four seconds, so the scene lasts four seconds. If Sam walks for four seconds and then stands at the table for three, the scene lasts seven.</p>
+<p>You should see: while the reel plays, the scenes follow each other in order. Press the right arrow key, or choose a scene in the scene list, to jump to another scene.</p>
+<h2>Places and people</h2>
+<h3>Places</h3>
+<p>A place sets the scene's setting: whether it is indoors or out, the walls or rock, the ground, the weather, and the features. Each feature is one thing in the picture, such as a table, a stove or a window.</p>
+<p>Set <code>interior</code> to <code>true</code> for a room, and <code>false</code> for outdoors. A <code>pass</code> or a <code>claim</code> always draws outdoors, whatever <code>interior</code> says.</p>
+<p>Every place needs all of these fields: <code>name</code>, <code>interior</code>, <code>kind</code>, <code>material</code>, <code>ground</code>, <code>weather</code>, <code>time</code> and <code>features</code>. Use the same word for the place's <code>name</code> and its key in <code>places</code>.</p>
+<p>The reference below lists every word each field takes. In <code>material</code>, <code>ground</code> and <code>features</code>, a word the app does not know is matched to a close one, replaced with a usual one, or dropped, and Staged logs it. The reel still plays. The check described further down lists those words, so you can pick known ones. It does not report an unknown word in <code>kind</code>, <code>weather</code> or <code>time</code>, so copy those from the reference.</p>
+<p>You should see: the place's features in the picture when the scene plays. Try a <code>window</code> and a <code>stove</code> and look for them.</p>
+<h3>People and verbs</h3>
+<p>A person is an actor in a scene. Give each actor a name you choose, and a look from the list in the reference. Then give the actor a <code>start</code> (where they begin) and a list of <code>actions</code>.</p>
+<p>To make a person of your own, give the actor a <code>cast</code> block instead of a look name. The block lists traits, such as the build, the skin tone, the hair and the clothes. Leave out a trait to take its default. Every trait takes only the values in the reference, so <code>--check</code> reports any other value, and the reel plays with the default in its place. A <code>scale</code> outside its range is different: it is brought to the nearest end of the range, and listed as a fallback. Here is a woman with a bob and a skirt:</p>
+<p><code>json
+"actors": { "mira": { "cast": { "build": "woman", "hair": "bob", "bottom": "skirt" } } }</code></p>
+<p>A reel that uses a <code>cast</code> block names its format in the <code>format</code> field, as the reference says. A reel with only look names needs no change.</p>
+<p>Each action has one verb. Walk, enter, eat, stand, use, take, give and fight are the verbs the app draws. Nothing sits: a sit is read, and drawn standing. Other words that mean the same thing also work, such as <code>tiptoe</code> for walk, or <code>pause</code> for stand. A misspelled verb close to a known one is read as that one. Any other verb the app does not know makes the actor walk, and Staged logs it. The <code>build</code> verb and the dog's <code>wag</code> are described further down.</p>
+<p>Give every action a spot in <code>to</code> (or <code>at</code>), including <code>stand</code>. The person does not act on an action that has no spot.</p>
+<p>Actions for one actor happen one after another. Actions for different actors happen at the same time.</p>
+<p>You should see: in the example reel <strong>The Last Roll</strong>, Mira walks to the table in the second scene and then takes the roll. Open that reel and watch it.</p>
+<p>The example reel shows cast blocks. Mira and Tom are not preset looks; each is written as a <code>cast</code> block, and the reel names its format at the top with <code>"format": "staging/1"</code>. Mira is a woman with a bob, plum hair and a blue skirt. Tom is a man with a short cut, a walrus moustache, a red brim hat and a darker skin tone than Mira's:</p>
+<p><code>json
+"actors": {
+  "mira": { "cast": { "build": "woman", "hair": "bob", "hairInk": "plum", "bottom": "skirt", "bottomInk": "blue" } },
+  "tom": { "cast": { "build": "man", "skin": "tone4", "hair": "short", "hairInk": "plum", "facial": "moustache", "hat": "brim", "hatInk": "red", "bottomInk": "plum" } }
+}</code></p>
+<p>You should see: the same three scenes as before, with Mira and Tom drawn from their traits. <code>StageRender --check</code> on the example reports no problems.</p>
+<h3>Gags</h3>
+<p>A gag is a built-in effect: a thing that tilts, a person who is drawn as a prop for a while, or props that bob up and down. Gags are optional. A gag goes in the scene's <code>gags</code> list.</p>
+<p>The reference below gives the fields for each gag. The effects are not tied to one story: a tilt can show a ship in a storm just as well as a cabin on a cliff.</p>
+<p>You should see: the effect while the scene plays, at the times you set in the gag.</p>
+<h2>Playing it</h2>
+<h3>Shots</h3>
+<p>A shot is how close the picture is. A scene shows the middle shot unless it says <code>"shot": "close"</code>, which frames the scene tight.</p>
+<p>To show a shot for the whole reel, open the <strong>Playback</strong> menu and choose <strong>Wide Shot</strong>, <strong>Middle Shot</strong>, <strong>Close Shot</strong> or <strong>Scene's Own Shot</strong>, or use the <strong>Shot</strong> control under the picture. That choice is for your own viewing. The reel file does not set a wide shot.</p>
+<p>You should see: the picture change when you choose a different shot.</p>
+<h3>Checking a reel</h3>
+<p>Before you open a reel, you can check it. The check tool is part of the Staged source. Build it once, from the Staged folder:</p>
+<p><code>bash
+cd StageCore &amp;&amp; swift build -c release --product StageRender</code></p>
+<p>That command leaves you in the <code>StageCore</code> folder. Go back to the Staged folder, then check your reel. If the file is somewhere else, give its path in place of <code>my-first.reel</code>:</p>
+<p><code>bash
+cd ..
+StageCore/.build/release/StageRender --check my-first.reel</code></p>
+<p>It prints two kinds of line:</p>
+<ul>
+<li><strong>problem</strong>: something is wrong, and the reel will not play as you meant. Fix every problem before you open the file.</li>
+<li><strong>fallback</strong>: a word the app replaced or dropped. The reel still plays. Pick a word from the reference to remove it. A line about a plain placeholder dome counts as a fallback too.</li>
+</ul>
+<p>When the check passes, it ends with a line that starts with <code>ok:</code> and says how many scenes it found. The check exits with a status of 0 when there are no problems, and 1 when there are. A fallback alone does not stop it.</p>
+<p>You should see: <code>ok: 1 scene(s), no problems, 0 fallback(s)</code> for the example in this guide. Then open the file in Staged.</p>
+<h3>When something won't open</h3>
+<p>Staged reads the file before it changes what you see. If the file does not read, Staged shows a message such as <em>my-first.reel could not be opened: the staging file has no scenes.</em> The reel on screen stays as it was. These are the problems the message can name:</p>
+<ul>
+<li><strong>not a JSON object</strong>: the file is valid JSON, but it is a list that starts with <code>[</code>. A reel starts with <code>{</code> and ends with <code>}</code>.</li>
+<li><strong>place yard is not a block of fields</strong>: a place (here, <code>yard</code>) is written as a single value. A place is a set of fields inside <code>{</code> and <code>}</code>.</li>
+<li><strong>the staging file has no scenes</strong>: the <code>scenes</code> list is missing or empty. Add at least one scene.</li>
+<li><strong>scene needs an id and a known place</strong>: a scene has no <code>id</code>, or its <code>place</code> does not match a name in <code>places</code>. Check the spelling of the place name.</li>
+<li><strong>the file could not be read as a staging file</strong>: the file is not valid JSON, or a place is missing a field or has one in the wrong form, such as a number where a word belongs. Check the braces, quotes and commas, then each place's fields.</li>
+</ul>
+<p>The check tool lists the problems it finds, and names the scene where a problem belongs to one, so run it after each change. It words some messages differently: for a file that is not valid JSON, it says <strong>the file is not a JSON object</strong>.</p>
+<p>You should see: after the fix, the reel opens with no message.</p>
+<h3>Borrowing from other works</h3>
+<p>You can take traits and set-pieces from a work you like: a kind of character, a way a scene is set up, a plot beat. Make your own names, your own drawings and your own words.</p>
+<p>Do not copy frames, panels, pages, music, or a likeness of a real person from a work. Check the status of the work where you live before you publish a reel that is based on it. This guide does not give legal advice beyond that.</p>
+<p>You should see: the credit line name the work your reel is based on, or say that it is an original.</p>
+<h2>Night, the sky and building</h2>
+<p>A place can be set at night with <code>"time": "night"</code>. The outdoor sky turns indigo, the grass darkens, and the windows of a house light up. A reel named <code>"format": "staging/1"</code> can also have a moon. It is drawn behind every outdoor scene and moves across the whole reel, so it keeps moving across the scene cuts:</p>
+<p><code>json
+"sky": [ { "object": "moon", "shape": "crescent", "from": "low-left", "to": "low-right", "over": "reel" } ]</code></p>
+<p>You should see: in a night reel, a crescent moon that moves from the left toward the right over the whole reel.</p>
+<p>A house is built from parts. Give a place of kind <code>pass</code> or <code>claim</code> the feature <code>plot</code>, then give a scene a build action:</p>
+<p><code>json
+{ "actor": "tom", "verb": "build", "what": "house", "parts": ["base", "walls", "window", "door", "roof", "chimney"], "at": "plot", "seconds": 14 }</code></p>
+<p>The builder walks to the plot, then puts the parts up one after another. Each part is traced like a pen drawing its outline, and its fill appears when the outline is complete. The walls take the place's <code>material</code>. A scene can also start with parts already standing, under a <code>built</code> key.</p>
+<p>You should see: the walls drawn line by line, the fill appearing once each part is traced, and the builder at the part they are working on.</p>
+<h2>Animals, extras and going inside</h2>
+<p>A dog is an actor of its own: <code>"rex": { "kind": "dog" }</code>. Its verbs are walk, stand and <code>wag</code>, which swings its tail. Nothing sits: a sit is drawn standing.</p>
+<p>You should see: a dog that walks, stands and wags its tail.</p>
+<p>A scene can ask for extras, drawn in the picture. Birds fly across the sky, outdoors, every so many seconds. Smoke rises from a house chimney once the chimney is built:</p>
+<p><code>json
+"extras": [ { "kind": "birds", "count": 3, "every": 40 }, { "kind": "smoke", "from": "chimney" } ]</code></p>
+<p>You should see: a flock of gulls crossing the sky, and smoke rising from the chimney once it is built. The gulls are dark, so they are hard to make out against a night sky.</p>
+<p>To go into a house, give an <code>enter</code> action an <code>into</code> naming an interior place. The actor walks to the door and goes in: the door opens as they go, shuts after them, and they are no longer drawn. If the very next scene is at that interior, it starts them at its door.</p>
+<p><code>json
+{ "actor": "mira", "verb": "enter", "to": "door", "into": "kitchen", "seconds": 4 }</code></p>
+<p>You should see: Mira walk to the door, the door open, and then Mira gone; in the next scene, Mira stands at the kitchen door.</p>
+<p>At night, someone inside a house shows as a dark figure in the lit window of that house, in the outdoor scenes after they went in.</p>
+<p>You should see: a dark figure in the lit window of the house, after someone has gone in.</p>
+<h2>Reference</h2>
+<p>The rest of this page lists every word the app reads. It is written from the app's own tables, so it matches what the drawing accepts.</p>
+<p>This reference is generated from the engine by <code>StageRender --reference</code>. Do not edit it by hand.</p>
+<h3>Reel fields</h3>
+<ul>
+<li><strong>title</strong>: the reel's title, shown in the list of reels.</li>
+<li><strong>credit</strong>: the line under the title: what the reel is based on, or who made it.</li>
+<li><strong>film</strong>: optional. The name of a film, shown in italics in Help ▸ Credits.</li>
+<li><strong>places</strong>: named places. Each name is used by the scenes (see Places).</li>
+<li><strong>scenes</strong>: the scenes, in order (see Scene fields).</li>
+<li><strong>format</strong>: <code>staging/1</code>. The older names <code>staging/1.1</code> and <code>staging/1.2</code> still read as aliases of it.</li>
+<li><strong>sky</strong>: optional, and only in a reel named <code>staging/1</code> (see Sky below).</li>
+</ul>
+<h3>Places</h3>
+<ul>
+<li><strong>name</strong>: the place's name. The key in <code>places</code> is the name the scenes use.</li>
+<li><strong>interior</strong>: <code>true</code> for a room, <code>false</code> for outdoors.</li>
+<li><strong>kind</strong>: <code>cabin</code>, <code>hall</code>, <code>pass</code> or <code>claim</code>. A <code>pass</code> or a <code>claim</code> always draws outdoors; any other kind draws indoors or outdoors by <code>interior</code>.</li>
+<li><strong>material</strong>: <code>log</code>, <code>plank</code>, <code>stone</code> or <code>rock</code>: the walls, or the rock outdoors.</li>
+<li><strong>ground</strong>: <code>snow</code>, <code>plank</code>, <code>rock</code>, <code>earth</code> or <code>grass</code>.</li>
+<li><strong>weather</strong>: <code>clear</code>, <code>snow</code> or <code>storm</code>. Drawn outdoors only; indoors the snow shows in the window.</li>
+<li><strong>time</strong>: <code>day</code>, <code>dusk</code> or <code>night</code>. <code>night</code> draws the outdoor sky dark, with a darker band along the horizon and darker grass, and an exterior house's windows lit; an interior window shows the night sky. <code>dusk</code> gives the outdoor sky a peach tint. <code>day</code> is the default look.</li>
+<li><strong>features</strong>: a list of feature words (below). Each one is placed in the order given.</li>
+</ul>
+<p>Feature words:</p>
+<ul>
+<li><code>stove</code>. Also read as: <code>fire</code>, <code>heater</code>, <code>oven</code>, <code>range</code>.</li>
+<li><code>table</code>. Also read as: <code>tables</code>.</li>
+<li><code>stool</code>. Also read as: <code>bench</code>, <code>chair</code>, <code>seat</code>, <code>stools</code>.</li>
+<li><code>window</code>. Also read as: <code>windows</code>.</li>
+<li><code>door</code>. Also read as: <code>door-frame</code>, <code>doors</code>.</li>
+<li><code>lamp</code>. Also read as: <code>candle</code>, <code>lamps</code>, <code>lantern</code>, <code>light</code>.</li>
+<li><code>cliff-edge</code>. Also read as: <code>cliff</code>, <code>drop</code>, <code>edge</code>, <code>overhang</code>.</li>
+<li><code>peaks</code>. Also read as: <code>hill</code>, <code>hills</code>, <code>mountain</code>, <code>mountains</code>.</li>
+<li><code>drifts</code>. Also read as: <code>mound</code>, <code>snowbank</code>, <code>snowdrift</code>, <code>snowdrifts</code>.</li>
+<li><code>plot</code>.</li>
+<li><code>slope</code>. Also read as: <code>climb</code>, <code>hill-slope</code>, <code>pass</code>, <code>steep</code>.</li>
+<li><code>mine</code>. Also read as: <code>adit</code>, <code>entrance</code>, <code>tunnel</code>.</li>
+<li><code>sluice</code>. Also read as: <code>flume</code>, <code>trough</code>.</li>
+<li><code>stake</code>. Also read as: <code>claim-post</code>, <code>marker</code>.</li>
+<li><code>bar</code>. Also read as: <code>counter</code>, <code>saloon</code>.</li>
+<li><code>dance-floor</code>. Also read as: <code>dancefloor</code>, <code>dancers</code>, <code>floor-patch</code>.</li>
+<li><code>clock</code>. Also read as: <code>watch</code>.</li>
+<li><code>bowl</code>. Also read as: <code>dish</code>, <code>plate</code>, <code>pot</code>.</li>
+<li><code>cheese</code>. Also read as: <code>wedge</code>.</li>
+<li><code>fiddle</code>. Also read as: <code>violin</code>.</li>
+<li><code>note</code>. Also read as: <code>letter</code>, <code>paper</code>.</li>
+<li><code>cupboard</code>. Also read as: <code>cabinet</code>, <code>dresser</code>.</li>
+<li><code>shelf</code>. Also read as: <code>ledge</code>.</li>
+<li><code>stairs</code>. Also read as: <code>staircase</code>, <code>steps</code>.</li>
+</ul>
+<p>Materials: <code>log</code>, <code>plank</code>, <code>stone</code>, <code>rock</code>. Grounds: <code>snow</code>, <code>plank</code>, <code>rock</code>, <code>earth</code>, <code>grass</code>.</p>
+<h3>Scene fields</h3>
+<ul>
+<li><strong>id</strong>: the scene's name. Each one is different within the reel.</li>
+<li><strong>title</strong>: optional. Shown in the list of scenes.</li>
+<li><strong>beat</strong>: optional. A number for your own order; the app does not use it.</li>
+<li><strong>place</strong>: the name of a place in <code>places</code>.</li>
+<li><strong>actors</strong>: people in the scene, each with a look (below). Names are yours to choose.</li>
+<li><strong>start</strong>: where each actor begins: a named spot, or <code>[x, y]</code>.</li>
+<li><strong>actions</strong>: what the actors do, in order (see Action fields).</li>
+<li><strong>props</strong>: things on the scene: <code>id</code>, <code>prop</code> (below), and <code>at</code> (a named spot).</li>
+<li><strong>shot</strong>: <code>close</code> frames the scene tight. Anything else draws the middle shot. The Shot control in the app can override it.</li>
+<li><strong>door</strong>: optional. <code>open</code> and <code>close</code> are the seconds the door opens and shuts; <code>fade</code> (default 1.5) is how long the snow in the doorway takes to fade after it shuts.</li>
+<li><strong>gags</strong>: optional. Built-in effects (below).</li>
+</ul>
+<p>A scene lasts as long as its busiest actor's actions added together.</p>
+<h3>Action fields</h3>
+<ul>
+<li><strong>actor</strong>: one of the scene's actors.</li>
+<li><strong>verb</strong>: one of the verbs below.</li>
+<li><strong>to</strong>: a named spot, or <code>[x, y]</code>.</li>
+<li><strong>seconds</strong>: how long the action takes. Default 3, and at most 3600.</li>
+</ul>
+<h3>Verbs</h3>
+<ul>
+<li><code>walk</code>. Also read as: <code>amble</code>, <code>clamber</code>, <code>climb</code>, <code>creep</code>, <code>dance</code>, <code>dash</code>, <code>hurry</code>, <code>march</code>, <code>pace</code>, <code>run</code>, <code>scramble</code>, <code>sneak</code>, <code>step</code>, <code>stroll</code>, <code>sway</code>, <code>tiptoe</code>.</li>
+<li><code>enter</code>. Also read as: <code>arrive</code>, <code>blow</code>, <code>blow in</code>, <code>blown in</code>, <code>come</code>, <code>come in</code>, <code>go in</code>, <code>step in</code>.</li>
+<li><code>sit</code>. Also read as: <code>perch</code>, <code>rest</code>, <code>seat</code>, <code>settle</code>.</li>
+<li><code>eat</code>. Also read as: <code>bite</code>, <code>boil</code>, <code>chew</code>, <code>devour</code>, <code>dine</code>, <code>feast</code>, <code>gnaw</code>, <code>munch</code>, <code>nibble</code>, <code>sup</code>.</li>
+<li><code>stand</code>. Also read as: <code>pause</code>, <code>stay</code>, <code>wait</code>.</li>
+<li><code>use</code>. Also read as: <code>light</code>, <code>open</code>, <code>operate</code>, <code>work</code>.</li>
+<li><code>take</code>. Also read as: <code>grab</code>, <code>lift</code>, <code>pick</code>, <code>snatch</code>.</li>
+<li><code>give</code>. Also read as: <code>hand</code>, <code>offer</code>, <code>pass</code>.</li>
+<li><code>fight</code>. Also read as: <code>brawl</code>, <code>hit</code>, <code>punch</code>, <code>struggle</code>, <code>wrestle</code>.</li>
+<li><code>build</code>. Also read as: <code>construct</code>, <code>frame</code>.</li>
+<li><code>wag</code>.</li>
+</ul>
+<p>A verb the app does not know is walked instead, and logged.</p>
+<h3>Looks</h3>
+<ul>
+<li><code>dancer</code></li>
+<li><code>dolly</code></li>
+<li><code>partner</code></li>
+<li><code>prospector</code></li>
+<li><code>silas</code></li>
+</ul>
+<h3>Cast traits</h3>
+<p>An actor's value is a look name, or an object with a <code>cast</code> block of traits, for example
+<code>"mira": { "cast": { "build": "woman", "hair": "bob", "bottom": "skirt" } }</code>.
+A trait left out takes its default. An unknown value is reported by <code>--check</code>; the reel still plays with the default.
+Reels that use a <code>cast</code> block name the format <code>staging/1</code> in their <code>format</code> field.</p>
+<ul>
+<li><code>build</code>: man, woman, child, neutral; default <code>man</code></li>
+<li><code>skin</code>: tone1, tone2, tone3, tone4, tone5; default <code>tone2</code></li>
+<li><code>hair</code>: bald, short, long, bob, bun; default <code>short</code></li>
+<li><code>hairInk</code>: plum, ochre, grey, red, blue, green, purple; default <code>plum</code></li>
+<li><code>facial</code>: none, moustache (man and neutral only); default <code>none</code></li>
+<li><code>top</code>: plum, ochre, grey, red, blue, green, purple; default <code>ochre</code></li>
+<li><code>bottom</code>: trousers, skirt, dress; default <code>trousers</code></li>
+<li><code>bottomInk</code>: plum, ochre, grey, red, blue, green, purple; default <code>plum</code></li>
+<li><code>hat</code>: none, brim, cap; default <code>none</code></li>
+<li><code>hatInk</code>: plum, ochre, grey, red, blue, green, purple; default <code>red</code></li>
+<li><code>scale</code>: a number from 0.8 to 1.6; default <code>1</code></li>
+</ul>
+<h3>Props</h3>
+<ul>
+<li><code>fork</code>: a fork standing on the table.</li>
+<li><code>chicken</code>: an Emberley chicken, about a man's height, wearing a brim hat.</li>
+<li><code>roll</code>: a small bread roll.</li>
+<li><code>boot</code>: a boot on a plate.</li>
+</ul>
+<h3>Named spots</h3>
+<p>Names a scene can use for <code>start</code>, <code>to</code>, and a prop's <code>at</code>. A name the place does not have is dropped and logged; the rest of the scene still plays.</p>
+<ul>
+<li><code>off-left</code>: just off the left edge of the picture; where a person starts or leaves.</li>
+<li><code>off-right</code>: just off the right edge of the picture.</li>
+<li><code>edge</code>: the edge of the ground at the left of an outdoor place.</li>
+<li><code>door</code>: the cabin door, or the door of a room.</li>
+<li><code>window</code>: the window.</li>
+<li><code>cabin-floor</code>: the floor just inside the cabin door.</li>
+<li><code>cliff-top</code>: the top of the cliff, where a person stands before the cabin.</li>
+<li><code>stove</code>: the stove.</li>
+<li><code>table</code>: the middle of the table.</li>
+<li><code>table-top</code>: the top of the table, for props set on it.</li>
+<li><code>boot-plate</code>: the plate at the left end of the table.</li>
+<li><code>fork-at</code>: the place on the table where a fork can stand.</li>
+<li><code>roll-at</code>: the place on the table where a bread roll can sit.</li>
+<li><code>bar</code>: the bar.</li>
+<li><code>dance-floor</code>: the middle of the dance floor.</li>
+<li><code>dance-1</code>: the first dancer's place on the dance floor.</li>
+<li><code>dance-2</code>: the second dancer's place on the dance floor.</li>
+<li><code>dance-3</code>: the third dancer's place on the dance floor.</li>
+<li><code>sluice</code>: the sluice box at the claim.</li>
+<li><code>stake</code>: the claim stake.</li>
+<li><code>mine-door</code>: the mine entrance.</li>
+</ul>
+<h3>Sky</h3>
+<p>A reel named <code>staging/1</code> may give a <code>sky</code> list. Each object is drawn behind every outdoor scene it covers, and moves along an arc across the whole reel, so it carries across the scene cuts.</p>
+<ul>
+<li><strong>object</strong>: <code>moon</code>.</li>
+<li><strong>shape</strong>: <code>full</code>, <code>half</code>, <code>crescent</code>; the default is <code>full</code>.</li>
+<li><strong>from</strong>, <strong>to</strong>: a spot: <code>low-left</code>, <code>low-right</code>, <code>high-left</code>, <code>high-right</code>. The object moves from <code>from</code> to <code>to</code> over the reel. The default is <code>low-left</code> to <code>low-right</code>.</li>
+<li><strong>over</strong>: <code>reel</code> (every scene; the default), or a list of scene ids.</li>
+</ul>
+<p>A word the app does not know is matched to a close one and logged; a word with no close match is reported by <code>--check</code>, and that object is not drawn. The sky is drawn in outdoor places only.</p>
+<h3>Builds</h3>
+<p>A reel named <code>staging/1</code> may build a house, one part at a time, with the <code>build</code> verb:</p>
+<ul>
+<li><strong>verb</strong>: <code>build</code>. Also read as <code>construct</code> and <code>frame</code>. Not the same as the cast trait <code>build</code>, which sets a person's shape.</li>
+<li><strong>what</strong>: <code>house</code>.</li>
+<li><strong>parts</strong>: the parts, in the order they are built: <code>base</code>, <code>walls</code>, <code>roof</code>, <code>door</code>, <code>window</code>, <code>chimney</code>, <code>step</code>, <code>fence</code>.</li>
+<li><strong>at</strong>: the place's <code>plot</code> spot (a <code>pass</code> or <code>claim</code> place with the feature <code>plot</code>).</li>
+<li><strong>seconds</strong>: the whole build. The builder walks to the plot for a quarter of it, then works on each part in turn, walking from one part's spot to the next. The walls take the place's <code>material</code>: log, plank or stone.</li>
+</ul>
+<p>A part a scene starts with, or one an earlier scene in the same place built, stands at the start of the scene. A scene can also start with parts standing under a <code>built</code> key, which names the place and its parts, for example <code>built</code> with the place's own name, such as <code>yard</code>, and the parts <code>walls</code> and <code>roof</code>.</p>
+<h3>Animals and extras</h3>
+<ul>
+<li><strong>a dog</strong>: an actor may be <code>{ "kind": "dog" }</code> instead of a look or a cast block. There is one dog look. Its verbs are walk, stand and <code>wag</code> (the tail swings); a sit is drawn standing. Eat, take, give, fight and use are for people: <code>--check</code> reports them for a dog.</li>
+<li><strong>extras</strong>: a scene may list <code>extras</code>, drawn in the picture. <code>{ "kind": "birds", "count": 3, "every": 40 }</code> sends a flock of gulls across the sky every 40 seconds (outdoor places only). A scene's birds entries have at most 50 birds between them, and flocks are at least 1 second apart. A scene has one smoke, a build lists each part once, and a place lists each feature once (two stools). <code>{ "kind": "smoke", "from": "chimney" }</code> sends smoke up from the built chimney of a house.</li>
+<li><strong>snow</strong>: in a reel named <code>staging/1</code>, the snow falls on the reel clock; in older reels it is a fixed picture.</li>
+</ul>
+<h3>Going indoors</h3>
+<ul>
+<li><strong>sit</strong>: nothing sits. A sit is drawn standing; the verb is kept so older reels still read. A sit with <code>on</code> is reported by <code>--check</code>.</li>
+<li><strong>enter</strong> with <code>into</code>: an interior place. On a <code>pass</code> or <code>claim</code> place with a house (the feature <code>plot</code>), the actor walks to the door (<code>to</code> <code>door</code>), the door opens as they go in, and they are no longer drawn once inside.</li>
+<li><strong>arriving</strong>: if the very next scene is at that interior, the actor starts at its door, unless the scene's <code>start</code> says otherwise.</li>
+<li><strong>the window</strong>: at night, someone inside a house shows as a dark silhouette in the lit window of that house, in the later outdoor scenes at that place. Nothing takes them out again yet.</li>
+</ul>
+<h3>Gags</h3>
+<ul>
+<li><strong>tilt</strong>: <code>gag</code> <code>tilt</code>, <code>target</code> <code>cabin</code> (outdoors) or <code>room</code> (indoors), <code>from</code> (seconds), <code>period</code> (seconds to ease), <code>angle</code> (radians; <code>0.1</code> is a slight lean), <code>pivot</code> <code>[x, y]</code>.</li>
+<li><strong>seen-as</strong>: <code>gag</code> <code>seen-as</code>, <code>actor</code>, <code>as</code> (a prop name), <code>from</code> and <code>to</code> (seconds).</li>
+<li><strong>prop-puppet</strong>: <code>gag</code> <code>prop-puppet</code>, <code>props</code> (prop names), <code>at</code> (one named spot per prop), <code>from</code>, <code>period</code>, <code>amp</code> (pixels).</li>
+</ul>
+<h3>Shots</h3>
+<ul>
+<li><code>close</code>: tight on the middle of the scene.</li>
+<li><code>middle</code>: the usual view, and the default for any other value.</li>
+<li><code>wide</code> is not written in a reel; the app's Shot control shows it.</li>
+</ul>
+</body></html>

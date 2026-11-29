@@ -1,0 +1,218 @@
+# Staged backlog
+
+## [x] rel-identity: Identity settings are the BSS ones {area: Release, tags: release, status: done, closed: 2026-11-25}
+Closed: bss-check.sh . clean (identity patterns, home paths, bundle IDs, N©! line, Unlicense).
+Bundle IDs io.github.big-shame-software.<App>, empty DEVELOPMENT_TEAM, ad hoc signing, N©! copyright line, Unlicense LICENSE. Not copied from a private project.
+Source: bss-release SKILL.md §A
+
+## [task] rel-repo: Repo uses the bot identity and pre-push hook {area: Release, tags: release, status: done, closed: 2026-11-24}
+Repo-local user.name, user.email, commit.gpgsign=false; bss-check.sh --install-hook done.
+Closed: local git config shows the big-shame-bot noreply email, user.name Big Shame Software and commit.gpgsign=false; .git/hooks/pre-push exists. Sync 2026-11-24.
+Source: bss-release SKILL.md §A
+
+## [x] rel-sanitize: Source, fixtures, comments and sample data sanitized {area: Release, tags: release, status: done, closed: 2026-11-25}
+Closed: bss-check.sh . clean: no identity strings or home paths in contents, names or binaries.
+No personal names, paths, real data or private notes (Spikes/, notes, PROJECT_STATUS). Sample data only.
+Source: bss-release SKILL.md §B.2
+
+## [x] rel-backlog: Backlog is clear for release {area: Release, tags: release, status: done, closed: 2026-11-28}
+Closed: no blocker or major bug open (2026-11-28); bug-fallback-log-grows and bug-render-id-path are minor and stay open.
+No open blocker or major bug; every UNVERIFIED item verified, failed, or open with a reason; no untracked or stale code markers; private backlog and .statusque are not in the repo.
+Source: StatusQué docs/BACKLOG-FORMAT.md
+
+## [x] rel-brand: Brand checklist passed {area: Release, tags: release, status: done, closed: 2026-11-25}
+Closed: Owner checked the dark and tinted icon and the 16 pt icon (passed 2026-11-25).
+Shelf confirmed and registered, icon, About window with the N©! line, empty states, bss-brand §12.
+Source: bss-brand
+
+## [x] rel-version: Version bumped and changelog written {area: Release, tags: release, status: done, closed: 2026-11-25}
+Closed: MARKETING_VERSION 1.0.0 in project.yml; CHANGELOG [1.0.0] dated; [Unreleased] empty.
+MARKETING_VERSION and build number, CHANGELOG.md entry, no Unreleased section left behind.
+Source: bss-version
+
+## [x] rel-tests: Tests pass in Debug {area: Release, tags: release, status: done, closed: 2026-11-25}
+Closed: 58 StageCore tests pass (swift test); Debug and Release builds succeed.
+All unit tests green, no new warnings.
+Source: bss-release SKILL.md §B.5
+
+## [x] rel-build: Release build from a neutral path {area: Release, tags: release, status: done, closed: 2026-11-25}
+Closed: scripts/release-build.sh --clean exit 0 on 2026-11-25 (Release, Staged.app bundle check passed).
+Built under /Users/Shared/bss-release, ad hoc signed, coverage off; bss-check.sh --app on the .app is clean (no username in the binary).
+Source: bss-release SKILL.md §B.5
+
+## [x] rel-screens: Screenshots taken with shot.sh {area: Release, tags: release, status: done, closed: 2026-11-28}
+Closed: docs/screenshots/main-window.png retaken with shot.sh: window only, bundled reels, colour profile stripped.
+Window only, sample data, ICC profile stripped from all art.
+Source: bss-release SKILL.md §B.6
+
+## [x] rel-readme: README written in the standard order {area: Release, tags: release, status: done, closed: 2026-11-25}
+Closed: barker-check on README.md: 0 findings (2026-11-25).
+Source only, requirements, what it doesn't do yet, how to help (issues only), credits and AI disclosure, versioning line, N©! footer. No invented facts; no [TODO: confirm] left.
+Source: bss-release SKILL.md §B.7
+
+## [x] rel-commit: One bot commit in UTC {area: Release, tags: release, status: done, closed: 2026-11-29}
+Closed: one commit, "Staged 1.0.0", by the bot, +0000 (2026-11-29).
+TZ=UTC git commit. Lightweight tag vX.Y.Z only.
+Source: bss-release SKILL.md §B.8
+
+## [x] rel-gate: bss-check.sh --push is clean {area: Release, tags: release, status: done, closed: 2026-11-25}
+Closed: bss-check.sh . --push clean; only warning: no origin remote yet (2026-11-25).
+The identity gate passes with no findings (source, settings, git, built app).
+Source: bss-release SKILL.md §B.9
+
+## [task] rel-push: Owner approved the push; gh user is big-shame-bot {area: Release, tags: release}
+Public action: ask first.
+Source: bss-release SKILL.md §B.10
+
+## [task] rel-a11y-inspector: Accessibility Inspector pass (owner, once) {area: Release, tags: 2.0}
+Moved to 2.0 as accessibility-2.0 (owner, 2026-11-25). Not a 1.0 release item.
+Owner checks with Accessibility Inspector: sidebar rows ("Scene 3, The boot dinner"), Play/Pause, Previous/Next scene, Speed 0.5×/1×/2×/4×, Scrub with its value, the picture's scene name, Shot. In-process accessibility queries cannot see SwiftUI's controls, so this is the check.
+Source: owner's answer
+
+## [x] rel-drag-check: Owner drags a file onto the window and onto the Dock icon, once {area: Release, tags: release, status: done, closed: 2026-11-25}
+Closed: Owner: drag onto the window and the Dock icon passed (2026-11-25).
+Drop onto the window opens the file in the Opened list; drop onto the Dock icon does the same. The self-test covers the window's drop handler; the real pointer drag is for the owner.
+Source: owner's review
+
+## [task] rel-org: Org profile updated if the app list changed {area: Release, tags: release}
+BigShame/org-profile, gated too.
+Source: bss-release SKILL.md §B.11
+
+## [x] rel-signing: Release signing: none (closed: won't do, owner) {area: Release, tags: release}
+The app is not sandboxed and is ad hoc signed today. Closed by the owner (2026-11-23): the app is released as code people compile. No hardened runtime, no notarization, no Developer ID. Builders choose the option that signs for their own Mac.
+Source: owner's review
+
+## [x] rel-temp-dep: Replace the temporary engine dependency with StageCore {area: Release, tags: release} (closed 2026-11-17)
+Phase 1 depended on an engine package outside this repo, by a local path. That was temporary.
+Closed: the app depends on the StageCore package in this repo, and nothing outside it.
+
+## [x] rel-release-script: Only scripts/release-build.sh makes shippable builds {area: Release, tags: release, status: done, closed: 2026-11-25}
+Closed: Every shippable build made by scripts/release-build.sh (2026-11-25).
+A shippable build comes only from `scripts/release-build.sh` (Release, under /Users/Shared/bss-release, the prefix maps for the home folder and the repo, coverage off, ends with bss-check --app). Debug builds keep source paths and must never be shipped. Run the script from clean before each release.
+Source: bss-release SKILL.md §B.5
+
+## [task] rel-minimum-27: Minimum macOS is 27.0 {area: Release, tags: release, status: done, closed: 2026-11-24}
+Raised from 13.0 on the owner's answer. Set in project.yml (deploymentTarget and LSMinimumSystemVersion) and StageCore's Package.swift. Needed because the Gadgets feedback package requires macOS 27. Before any release, check the Help limitations page says 27.
+Closed: project.yml (deploymentTarget, LSMinimumSystemVersion) and StageCore/Package.swift say 27.0, and docs/help/limitations.md says macOS 27 or later. Sync 2026-11-24.
+Source: owner's review
+
+## [x] rel-icon-appearances: Dark and tinted icon variants are not assigned {area: Release, tags: release, status: done, closed: 2026-11-25}
+Closed: Owner: dark and tinted icon passed (2026-11-25).
+The AppIcon catalogue has dark and tinted images, but Xcode reports them as unassigned (20 children) and uses only the light set. Fix with the macOS icon workflow (Icon Composer) or the current catalogue rules, then check light, dark and tinted in Finder and the Dock.
+Source: icon work, phase 6b
+
+## [x] rel-icon-16: The 16 pt icon is only a blob {area: Release, tags: release, status: done, closed: 2026-11-25}
+Closed: Owner: 16 pt icon check passed (2026-11-25); the known limit stays in the CHANGELOG.
+The curtain, valance and spotlight are lost at 16 pt. Accepted for now; simplify the 16 pt art if the owner asks.
+Source: icon work, phase 6b
+
+## [task] rel-vendor-gadgets: Vendor Gadgets into Packages/Gadgets before the repo goes public {area: Release, tags: release, status: done, closed: 2026-11-23}
+The app links Gadgets by path (`../Gadgets`) while it is private. A public repo cannot point outside itself, so vendor the package into `Packages/Gadgets` with a `GADGETS-VERSION` fingerprint, as the feedback-menus skill describes, before the repo goes public.
+Closed: commit 4d14fbb vendored it; project.yml points at Packages/Gadgets, which has a GADGETS-VERSION file (fingerprint ee6103c42ed1). Sync 2026-11-24.
+Source: owner's review
+
+## [x] rel-owner-checks: Accessibility, drag and icon owner checks done (Manual Checks) {area: Release, tags: release, status: done, closed: 2026-11-25}
+Closed: Owner checks passed (docs/manual-checks.md); accessibility moved to 2.0.
+The owner works through the Manual Checks list (`docs/manual-checks.md`): the spoken labels, drag onto the window and the Dock, and the About and Help read-through. Also check the icon's dark and tinted appearance in Finder and the Dock, which could not be switched from here.
+Source: owner's review
+
+## [task] cast-hijab: A hijab as a headwear value {area: Cast, tags: cast, later}
+Owner idea (2026-11-24, round 7): a hijab as a headwear value, based on the round-7 bib in the hair ink. Not for 1.0. The owner decides later whether it becomes a trait.
+Source: owner's note on the full-beard study, 2026-11-24
+
+## [x] rel-owner-check-guide: Owner follows "Make your own reel" from scratch, once {area: Release, tags: release, opened: 2026-11-23, status: done, closed: 2026-11-25}
+Closed: Owner: Make your own reel from scratch passed (2026-11-25).
+Manual Checks section 4: make a one-scene reel from the guide alone, run `StageRender --check`, open it in Staged. Note every unclear or wrong step. Record the result in Help ▸ Manual Checks.
+Source: docs/manual-checks.md § 4
+
+## [x] rel-owner-check-cast: Owner checks that a cast block draws the person it describes, once {area: Release, tags: release, opened: 2026-11-24, status: done, closed: 2026-11-25}
+Closed: Owner: cast block draws the person it describes, passed (2026-11-25).
+Manual Checks section 4: a `cast` block with a build, skin tone, hair style and clothing, in a reel with `"format": "staging/1.1"`. The check ends `ok:` and the person on screen has those traits.
+Source: docs/manual-checks.md § 4
+
+## [x] warn-printshop: Compiler warning in StageCore Printshop.swift {area: Engine, effort: S, opened: 2026-11-24, status: done, closed: 2026-11-28}
+Closed: a clean Release build shows no warning in Printshop.swift (2026-11-28).
+`variable 'pattern' was never mutated; consider changing to 'let'` at StageCore/Sources/StageCore/Printshop.swift:180. The Debug build also shows two warnings in the vendored Gadgets package (ManualChecksWindow.swift:137 and :239), which belong to Gadgets, not here. The release item rel-tests asks for no new warnings.
+Source: xcodebuild -scheme Staged build, 2026-11-24
+
+## [x] test-scheme: The Staged scheme has no test action {area: Engine, effort: S, opened: 2026-11-24, status: done, closed: 2026-11-28}
+Closed: `swift test` in StageCore/ is the documented command (README, Tests).
+`xcodebuild -scheme Staged test` stops with "Scheme Staged is not currently configured for the test action". The 8 unit tests live in StageCore and run with `swift test` in StageCore/. The app target has no tests of its own; the self-test is a launch flag. Decide whether the scheme should run StageCore's tests, so rel-tests has one command.
+Open: add StageCore's tests to the Staged scheme, or document `swift test` as the command.
+Source: xcodebuild output, 2026-11-24; project.yml
+
+## [x] readme-current: README does not mention the second reel or the guide {area: Docs, effort: S, opened: 2026-11-24, status: done, closed: 2026-11-28}
+Closed: README lists the three reels, the Make your own reel guide and cast blocks.
+README says "It has one bundled reel", but Resources and Examples now hold The Last Roll too, and the guide "Make your own reel" and cast blocks (format staging/1.1) are not mentioned. Update when 1.1 is cut, and recheck with barker-check.
+Source: README.md § What it doesn't do yet; CHANGELOG.md [Unreleased]
+
+## [idea] export-ios-live-wallpaper: Export a scene as an animated iOS lock-screen wallpaper {area: Export, tags: later, opened: 2026-11-25}
+Likely route: export a Live Photo pair (a still HEIC and a short MOV sharing one asset identifier). The owner AirDrops it or adds it to Photos, then sets it as the wallpaper on the iPhone. A Mac app can't set an iPhone's wallpaper.
+Unverified: the clip length, the size and the metadata iOS 27 needs for the motion to play on the lock screen. Third-party converters say a plain Live Photo doesn't always work as a wallpaper. Needs a test on a real iPhone before any work is planned.
+Needs a movie export first (Staged has none yet). Also consider a Mac screen saver from the same export.
+Public copy: do not promise this feature.
+Source: owner idea, 2026-11-25
+
+## [idea] phase5-come-out: Let an actor come out of a house, and end the window silhouette {area: Engine, tags: later, opened: 2026-11-25}
+Phase 5 lets actors go in (enter with into) and keeps them inside for the rest of the reel, so their silhouettes stay in the lit window. Coming out needs an exit action (enter with out, or a walk from the door), and a rule that removes the silhouette when they come out.
+Source: the 1.0 features plan, Phase 5 (coming out is in scope only if small; it is not, so it is here).
+
+## [task] accessibility-2.0: Check the spoken labels in Accessibility Inspector {area: Accessibility, tags: 2.0, opened: 2026-11-25}
+The 1.0 manual check (Accessibility Inspector reads each control: the scene rows, Play and Pause, Speed, the scrub bar, the scene name, Shot) is deferred to 2.0 by the owner. Source: docs/manual-checks.md, removed 2026-11-25.
+
+## [task] warn-person-dead: Compiler warning for dead seated code in Person.swift {area: Engine, effort: S, opened: 2026-11-28}
+`will never be executed` at StageCore/Sources/StageCore/Person.swift:64, left from when sitting was dropped (`seated` is always false).
+Source: scripts/release-build.sh --clean log, 2026-11-28
+
+## [x] bug-space-typing: Space is taken from text fields in the app's other windows {area: App, opened: 2026-11-28, status: done, closed: 2026-11-28}
+Closed: fixed in code; the owner's check in docs/manual-checks.md passed (2026-11-28).
+The local key monitor consumes an unmodified Space in every Staged window and toggles playback, so a space typed in Report a Problem or Suggest an Idea is likely lost. Read in code; not yet tried in the app.
+Source: Sources/StagedApp.swift (StagedApp.init)
+
+## [x] bug-listed-file-silent: A listed reel that no longer reads fails with no message {area: App, opened: 2026-11-28, status: done, closed: 2026-11-28}
+Closed: fixed in code; the owner's check in docs/manual-checks.md passed (2026-11-28).
+Opening a file already in the list, or choosing it, sets an error that is only shown when there is no frame. The list also keeps the old title after an edit. Read in code.
+Source: Sources/StagedApp.swift (openFile, open)
+
+## [x] bug-relaunch-example: Relaunch reopens the wrong example {area: App, opened: 2026-11-28, status: done, closed: 2026-11-28}
+Closed: fixed in code; the owner's check in docs/manual-checks.md passed (2026-11-28).
+Any example is saved as "example" and the first by title is restored, so quitting on The Window reopens The Last Roll at The Window's time. Read in code.
+Source: Sources/StagedApp.swift (persistPosition, init)
+
+## [x] bug-crash-bad-reel: Some badly formed reels crash the app {area: Engine, opened: 2026-11-28, status: done, closed: 2026-11-28}
+Closed: the loader refuses a place that is not a block of fields and reports a short pivot; an enormous flock or tiny interval is limited. BadReelTests.
+A `places` entry that is a string raises an uncaught exception, a gag `pivot` with one number traps, and an enormous bird `count` stalls the check. Reproduced with StageRender --check (exit 134 and 133).
+Source: StageCore/Sources/StageCore/StagePlay.swift (load)
+
+## [x] bug-cast-poses: Cast people have no action poses {area: Cast, opened: 2026-11-28, status: done, closed: 2026-11-28}
+Closed: poses chosen and the changed pictures approved by the owner (2026-11-28). CastPoseTests.
+A person made from a cast block draws eat, use and stand identically (reproduced: identical pictures). Only walk and run move the legs. The Last Roll and The Window use cast people.
+Source: StageCore/Sources/StageCore/Cast.swift (CastDraw.marks)
+
+## [x] bug-plot-places: The plot feature works only in pass and claim places {area: Engine, opened: 2026-11-28, status: done, closed: 2026-11-28}
+Closed: --check reports a plot outside a pass or claim place, and the guide and reference say which places take a house. BadReelTests.
+An outdoor cabin or hall place with `plot` gets no house, and --check says ok with a fallback. The guide and reference say any outdoor place. Reproduced with StageRender.
+Source: StageCore/Sources/StageCore/StageKit.swift (outdoors, exterior)
+
+## [x] bug-arrival-next-only: An actor starts at the door only in the very next scene {area: Engine, opened: 2026-11-28, status: done, closed: 2026-11-28}
+Closed: the guide and reference now say the very next scene.
+The guide and reference say the next scene at that interior; the code looks only at the scene immediately after. Read in code.
+Source: StageCore/Sources/StageCore/StageSeat.swift (arrivals)
+
+## [x] bug-help-title: Staged Help keeps the Credits title {area: App, opened: 2026-11-28, status: done, closed: 2026-11-28}
+Closed: fixed in code; the owner's check in docs/manual-checks.md passed (2026-11-28).
+After Help ▸ Credits, Staged Help may keep the title "Staged Credits". Reported from a code read; not checked.
+Source: Sources/AboutAndHelp.swift
+
+## [bug] bug-fallback-log-grows: The fallback log grows during playback {area: Engine, opened: 2026-11-28}
+Some fallbacks are logged on every drawn frame, and the log is cleared only when a reel is opened, so a long play of a reel with a bad anchor or an interior keeps using more memory. Read in code.
+Source: StageCore/Sources/StageCore/StageKit.swift, StagePlay.swift (point)
+
+## [bug] bug-render-id-path: StageRender writes outside its output folder for an odd scene id {area: Tool, opened: 2026-11-28}
+The still's file name is the scene id, so an id containing "../" writes elsewhere. The app is not affected. Read in code.
+Source: StageCore/Sources/StageRender/main.swift
+
+## [bug] bug-birds-night: Gulls are hard to see in a night sky {area: Art, opened: 2026-11-28}
+The flock is drawn in a dark ink, so on the night sky it nearly disappears. The guide says so for now. Seen in rendered night scenes.
+Source: StageCore/Sources/StageCore/StageExtras.swift
+

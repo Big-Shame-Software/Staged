@@ -1,0 +1,1013 @@
+import SwiftUI
+import AppKit
+import UniformTypeIdentifiers
+import StageCore
+import BSSFeedback
+
+// Staged: the app. One window plays a reel (the bundled first reel, or a staging file the owner opens): a reel list
+// with titles and credits, a scene list, play and pause, a scrub bar with scene ticks, speeds from 0.5x to 4x, previous and
+// next scene, and a shot (wide, middle, close, or the scene's own). Keys and menu items carry the same shortcuts. Every
+// control has an accessibility label and a stable identifier. Settings, Help, Credits and About sit beside it. The drawing
+// and the staging road are StageCore; no story content lives in the app.
+
+/// One player for the window and the menus, so both show and change the same state.
+let player = Player()
+
+#if DEBUG
+/// Debug only: the event log. Each line is a time, the source of the action (key, button, scrub, menu, selftest), the action,
+/// and the clock. It goes to stdout, and to the file named by `--log <path>` when one is given.
+let debugLogPath: String? = {
+    let a = CommandLine.arguments
+    guard let i = a.firstIndex(of: "--log"), a.count > i + 1 else { return nil }
+    return a[i + 1]
+}()
+
+func debugLog(_ line: @autoclosure () -> String) {
+    let s = String(format: "%.3f ", Date().timeIntervalSince1970) + line() + "\n"
+    print(s, terminator: "")
+    fflush(stdout)
+    guard let p = debugLogPath else { return }
+    if let h = FileHandle(forWritingAtPath: p) {
+        h.seekToEndOfFile()
+        h.write(Data(s.utf8))
+        h.closeFile()
+    } else {
+        try? s.write(toFile: p, atomically: false, encoding: .utf8)
+    }
+}
+#else
+@inline(__always) func debugLog(_ line: @autoclosure () -> String) {}
+#endif
+
+@main
+struct StagedApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
+    init() {
+        // Space and the plain arrow keys reach the window before any focused control (the scene list takes arrows for its
+        // own selection, a button takes space), so the transport keys are read here. Keys with a modifier pass through.
+        // Only in the player's own window: a space or an arrow typed in another window belongs to that window.
+        NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            let plain = event.modifierFlags.intersection(.deviceIndependentFlagsMask).isEmpty
+            guard plain, let main = player.window, event.window === main else { return event }
+            switch event.keyCode {
+            case 49: player.togglePlay("key"); return nil          // space
+            case 123: player.step(by: -1, "key"); return nil       // left arrow: previous scene
+            case 124: player.step(by: 1, "key"); return nil        // right arrow: next scene
+            default: return event
+            }
+        }
+        #if DEBUG
+        if CommandLine.arguments.contains("--ax-dump") { AXDump.start() }
+        else if CommandLine.arguments.contains("--selftest") { SelfTest.start() }
+        #endif
+    }
+
+    var body: some Scene {
+        // One window: a file opened from Finder, the Dock or Open is shown in this window, not in a new one.
+        Window("Staged", id: "main") {
+            PlayerView(player: player)
+        }
+        .defaultSize(width: 1280, height: 800)
+        .commands { ReelCommands(player: player) }
+        .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button("About Staged") { AboutWindow.show() }
+            }
+            CommandGroup(replacing: .help) {
+                Button("Staged Help") { HelpWindow.show() }
+                    .keyboardShortcut("?", modifiers: .command)
+                Button("Credits") { HelpWindow.showCredits() }
+            }
+        }
+        .commands { FeedbackCommands(app: "Staged") }
+        .commands { PlaybackCommands(player: player) }
+        Settings {
+            SettingsView()
+        }
+    }
+}
+
+/// The Playback menu. Its Space and arrow shortcuts work only while the player's window is the key window: a menu
+/// shortcut with no modifier would otherwise take those keys from a text field in another window.
+struct PlaybackCommands: Commands {
+    @ObservedObject var player: Player
+
+    var body: some Commands {
+        CommandMenu("Playback") {
+            Button(player.playing ? "Pause" : "Play") { player.togglePlay("menu") }
+                .keyboardShortcut(.space, modifiers: [])
+                .disabled(!player.windowIsKey)
+            Divider()
+            Button("Previous Scene") { player.step(by: -1, "menu") }
+                .keyboardShortcut(.leftArrow, modifiers: [])
+                .disabled(!player.windowIsKey)
+            Button("Next Scene") { player.step(by: 1, "menu") }
+                .keyboardShortcut(.rightArrow, modifiers: [])
+                .disabled(!player.windowIsKey)
+            Divider()
+            Button("Wide Shot") { player.setShot(.wide, "menu") }
+                .keyboardShortcut("1", modifiers: .command)
+            Button("Middle Shot") { player.setShot(.middle, "menu") }
+                .keyboardShortcut("2", modifiers: .command)
+            Button("Close Shot") { player.setShot(.close, "menu") }
+                .keyboardShortcut("3", modifiers: .command)
+            Button("Scene's Own Shot") { player.setShot(nil, "menu") }
+                .keyboardShortcut("0", modifiers: .command)
+        }
+    }
+}
+
+/// Settings (⌘,): one setting, off by default.
+struct SettingsView: View {
+    @AppStorage(keepSpeedKey) private var keepSpeed = false
+
+    var body: some View {
+        Form {
+            Toggle("Keep playback speed when switching reels", isOn: $keepSpeed)
+                .accessibilityIdentifier("settings.keepSpeed")
+        }
+        .padding(20)
+        .frame(width: 420)
+    }
+}
+
+/// The film as one timeline: the scenes in file order. The clock runs at the chosen speed and stops at the end.
+/// Each action names its source ("key", "button", "menu", "scrub", "selftest") for the debug event log.
+/// The setting "Keep playback speed when switching reels" (Settings, ⌘,). Off by default.
+let keepSpeedKey = "staged.keepSpeed"
+
+/// Where a reel is listed: the app's own bundled reels, a DEBUG-only test file named by `--reel`, or files the owner opened.
+enum ReelSection: Int, CaseIterable {
+    case bundled, examples, test, opened
+    var heading: String {
+        switch self {
+        case .bundled: return "Bundled"
+        case .examples: return "Examples"
+        case .test: return "Test (debug only)"
+        case .opened: return "Opened"
+        }
+    }
+}
+
+/// One reel in the library: a staging file.
+struct ReelEntry: Identifiable {
+    let path: String
+    let section: ReelSection
+    let title: String
+    let credit: String
+    let recordID: String?            // opened files: the id stored in Remembered
+    let bookmark: Data?              // opened files: how to find the file again after a move
+    let missing: Bool                // opened file that could not be found at launch
+    var id: String { recordID ?? path }
+    var bundled: Bool { section == .bundled }
+    /// Shipped with the app (the bundled reel or an example): never listed in Open Recent.
+    var appOwned: Bool { section == .bundled || section == .examples }
+    /// How this reel is remembered as the last one open. Examples are told apart by their file name, which stays the
+    /// same when the app moves.
+    var savedKey: String? {
+        switch section {
+        case .bundled: return "bundled"
+        case .examples: return "example:" + (path as NSString).lastPathComponent
+        case .opened: return recordID
+        case .test: return nil
+        }
+    }
+
+    init(path: String, section: ReelSection, recordID: String? = nil, bookmark: Data? = nil) {
+        self.path = path
+        self.section = section
+        self.recordID = recordID
+        self.bookmark = bookmark
+        missing = false
+        let t = StageRunner.field("title", path: path)
+        title = t.isEmpty ? (path as NSString).lastPathComponent : t
+        credit = StageRunner.field("credit", path: path)
+    }
+
+    /// An opened file that is not where it was: greyed in the list, with its name.
+    init(missingName: String, path: String, recordID: String, bookmark: Data) {
+        self.path = path
+        section = .opened
+        self.recordID = recordID
+        self.bookmark = bookmark
+        missing = true
+        title = "Can't find \(missingName)"
+        credit = ""
+    }
+}
+
+/// Drop a file onto the window (or onto a drop target in a Debug self-test). Used by the window and by the self-test.
+func handleDrop(_ providers: [NSItemProvider], _ p: Player, _ source: String = "drop") -> Bool {
+    guard let provider = providers.first else { return false }
+    _ = provider.loadObject(ofClass: URL.self) { url, error in
+        debugLog("\(source): dropped \(url?.lastPathComponent ?? "no file URL\(error.map { " (\($0.localizedDescription))" } ?? "")")")
+        if let url { DispatchQueue.main.async { p.openFile(url, source) } }
+    }
+    return true
+}
+
+/// The owner's own reel type (declared in project.yml); a plain staging `.json` opens too.
+let reelType = UTType(exportedAs: "io.github.big-shame-software.Staged.reel")
+
+/// Opening from the Dock icon, from Finder and from "Open With" comes through here.
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func application(_ application: NSApplication, open urls: [URL]) {
+        for u in urls { player.openFile(u, "open") }
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        player.persistPosition()
+    }
+}
+
+/// File ▸ Open… (⌘O), Open Recent and Clear Opened List. Recents are the system's own list (NSDocumentController).
+struct ReelCommands: Commands {
+    @ObservedObject var player: Player
+
+    var body: some Commands {
+        CommandGroup(replacing: .newItem) {
+            Button("Open…") { ReelCommands.showOpenPanel(player) }
+                .keyboardShortcut("o", modifiers: .command)
+            Menu("Open Recent") {
+                ForEach(player.recents, id: \.self) { url in
+                    Button(url.lastPathComponent) { player.openFile(url, "recent") }
+                }
+                Divider()
+                Button("Clear Menu") { NSDocumentController.shared.clearRecentDocuments(nil); player.refreshRecents() }
+                    .disabled(player.recents.isEmpty)
+            }
+            Button("Clear Opened List") { player.clearOpened("menu") }
+        }
+        #if DEBUG
+        CommandGroup(after: .help) {
+            Button("Reset Staged State") { player.resetAllState() }
+        }
+        #endif
+    }
+
+    static func showOpenPanel(_ p: Player) {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [reelType, .json]
+        panel.allowsMultipleSelection = false
+        panel.canChooseDirectories = false
+        if panel.runModal() == .OK, let url = panel.url { p.openFile(url, "open") }
+    }
+}
+
+final class Player: ObservableObject {
+    @Published var playing = true
+    @Published var speed: Double = 1
+    @Published var shot: StageShot? = nil          // nil: each scene's own shot
+    @Published private(set) var names: [String] = []
+    @Published private(set) var titles: [String] = []
+    @Published private(set) var timeline = StageTimeline(durations: [])
+    @Published private(set) var error: String? = nil
+    @Published private(set) var entries: [ReelEntry] = []
+    @Published private(set) var current: ReelEntry? = nil
+    @Published private(set) var recents: [URL] = []
+    /// A message for the owner (a file that would not open). Shown in an alert; cleared when dismissed.
+    @Published var message: String? = nil
+    /// The player's window, once it exists, and whether it is the key window.
+    weak var window: NSWindow?
+    @Published var windowIsKey = true
+    private var base: Double = 0
+    private var startDate: Date? = Date()
+
+    init() {
+        var list: [ReelEntry] = []
+        if let url = Bundle.main.url(forResource: "the-cabin-on-the-cliff", withExtension: "reel") {
+            list.append(ReelEntry(path: url.path, section: .bundled))
+        }
+        // every other reel in the bundle is an example, sorted by its title
+        let examples = (Bundle.main.urls(forResourcesWithExtension: "reel", subdirectory: nil) ?? [])
+            .filter { $0.lastPathComponent != "the-cabin-on-the-cliff.reel" }
+            .sorted { StageRunner.field("title", path: $0.path) < StageRunner.field("title", path: $1.path) }
+        for url in examples {
+            list.append(ReelEntry(path: url.path, section: .examples))
+        }
+        #if DEBUG
+        debugLog("reel list: \(list.count) reels (bundled \(list.filter { $0.section == .bundled }.count), examples \(list.filter { $0.section == .examples }.count))")
+        #endif
+        #if DEBUG
+        if let i = CommandLine.arguments.firstIndex(of: "--reel"), CommandLine.arguments.count > i + 1 {
+            list.append(ReelEntry(path: CommandLine.arguments[i + 1], section: .test))
+        }
+        #endif
+        // Opened files from last time: found by their bookmark, or listed as missing.
+        for r in Remembered.records() {
+            var stale = false
+            if let url = try? URL(resolvingBookmarkData: r.bookmark, options: [], relativeTo: nil, bookmarkDataIsStale: &stale),
+               FileManager.default.fileExists(atPath: url.path) {
+                list.append(ReelEntry(path: url.standardizedFileURL.path, section: .opened, recordID: r.id, bookmark: (try? url.bookmarkData())))
+                debugLog("start: opened file found: \(url.lastPathComponent)\(stale ? " (bookmark refreshed)" : "")")
+            } else {
+                list.append(ReelEntry(missingName: r.name, path: r.path, recordID: r.id, bookmark: r.bookmark))
+                debugLog("start: opened file missing: \(r.name)")
+            }
+        }
+        entries = list
+        // Start where the owner left off. A missing or unknown last reel opens the bundled reel, with no alert.
+        let saved = UserDefaults.standard.string(forKey: Remembered.lastReelKey)
+        let last = saved.flatMap { key in list.first(where: { $0.savedKey == key && !$0.missing }) }
+        let bundled = list.first(where: { $0.bundled })
+        if let l = last, open(l, "start", persist: false) {
+            restorePosition()                              // paused, at the saved time, shot and (if kept) speed
+        } else {
+            // a first launch, or a last reel that is gone or no longer reads (which has set its message)
+            if let b = bundled {
+                open(b, "start", persist: false)
+            } else {
+                error = "The bundled staging file is missing."
+            }
+            playing = true
+            startDate = Date()
+        }
+        refreshRecents()
+        saveOpenedRecords()
+    }
+
+    /// The saved time, shot and speed, applied after a reel is opened. The film starts paused.
+    private func restorePosition() {
+        let t = UserDefaults.standard.double(forKey: Remembered.timeKey)
+        base = min(max(0, t), timeline.total)
+        startDate = nil
+        playing = false
+        switch UserDefaults.standard.string(forKey: Remembered.shotKey) {
+        case "wide": shot = .wide
+        case "middle": shot = .middle
+        case "close": shot = .close
+        default: shot = nil
+        }
+        if UserDefaults.standard.bool(forKey: keepSpeedKey) {
+            let s = UserDefaults.standard.double(forKey: Remembered.speedKey)
+            if [0.5, 1, 2, 4].contains(s) { speed = s }
+        }
+        debugLog("start: restored \(fmt(base)), paused, shot \(shot.map { "\($0)" } ?? "scene's own"), speed \(speed)x")
+    }
+
+    /// Saves the open file list (bookmarks, so a moved file still resolves). Missing entries keep their old bookmark.
+    func saveOpenedRecords() {
+        let recs: [Remembered.Record] = entries.filter { $0.section == .opened }.compactMap { e in
+            guard let rid = e.recordID, let bm = e.bookmark else { return nil }
+            return Remembered.Record(id: rid, name: (e.path as NSString).lastPathComponent, path: e.path, bookmark: bm)
+        }
+        Remembered.saveRecords(recs)
+    }
+
+    /// Saves where the owner is: the reel, the time, the shot and (for the setting) the speed.
+    func persistPosition() {
+        if let key = current?.savedKey { Remembered.set(key, Remembered.lastReelKey) }
+        Remembered.set(playing ? now(Date()) : base, Remembered.timeKey)
+        Remembered.set(shot.map { "\($0)" }, Remembered.shotKey)
+        Remembered.set(speed, Remembered.speedKey)
+    }
+
+    func refreshRecents() {
+        recents = NSDocumentController.shared.recentDocumentURLs
+    }
+
+    /// Opens a staging file the owner chose (Open, Open Recent, drag and drop, the Dock icon). A file already listed is
+    /// selected, not listed twice. A file that will not read shows a message and leaves the current reel as it is.
+    func openFile(_ url: URL, _ source: String) {
+        let path = url.standardizedFileURL.path
+        if let existing = entries.first(where: { $0.path == path && !$0.missing }) {
+            guard open(existing, source) else { return }     // it has set its message; the current reel stays
+            if !existing.appOwned { NSDocumentController.shared.noteNewRecentDocumentURL(url) }   // the app's own reels are not "recent"
+            refreshRecents()
+            return
+        }
+        do {
+            _ = try StageRunner.open(path)                 // reads and checks the file; a failure changes nothing
+        } catch {
+            report(error, path: path, source)
+            return
+        }
+        // A missing entry at this path is replaced by the file found there, keeping its place in the list.
+        let old = entries.first(where: { $0.path == path && $0.missing })
+        let rid = old?.recordID ?? UUID().uuidString
+        entries.removeAll { $0.path == path && $0.missing }
+        let entry = ReelEntry(path: path, section: .opened, recordID: rid, bookmark: (try? url.bookmarkData()))
+        entries.append(entry)
+        saveOpenedRecords()
+        open(entry, source)
+        NSDocumentController.shared.noteNewRecentDocumentURL(url)
+        refreshRecents()
+        message = nil                                       // a good open clears an earlier message that is still waiting
+    }
+
+    /// Removes one opened file from the list. If it was the reel on screen, the bundled reel opens instead.
+    func removeOpened(_ e: ReelEntry) {
+        guard e.section == .opened else { return }
+        let wasOnScreen = current?.id == e.id
+        entries.removeAll { $0.id == e.id }
+        saveOpenedRecords()
+        debugLog("list: removed \(e.title)")
+        if wasOnScreen, let b = entries.first(where: { $0.bundled }) { open(b, "list") }
+    }
+
+    /// File ▸ Clear Opened List: every opened file leaves the list and Open Recent. The bundled reel stays.
+    func clearOpened(_ source: String) {
+        let wasOpened = current?.section == .opened
+        entries.removeAll { $0.section == .opened }
+        saveOpenedRecords()
+        NSDocumentController.shared.clearRecentDocuments(nil)
+        refreshRecents()
+        debugLog("\(source): cleared the opened list")
+        if wasOpened, let b = entries.first(where: { $0.bundled }) { open(b, source) }
+    }
+
+    #if DEBUG
+    /// Debug only: a clean start. Removes every "staged." key, clears the list, and opens the bundled reel. Saving
+    /// stays off for the rest of this run, so the reset is what `defaults read` shows afterwards.
+    func resetAllState() {
+        Remembered.resetAll()
+        entries.removeAll { $0.section == .opened }
+        NSDocumentController.shared.clearRecentDocuments(nil)
+        refreshRecents()
+        if let b = entries.first(where: { $0.bundled }) { open(b, "reset", persist: false) }
+        shot = nil
+        debugLog("reset: staged state removed")
+    }
+    #endif
+
+    /// Opens a reel from the library. Everything resets: time, scene, shot and playing (paused). Speed resets to 1× unless
+    /// the setting keeps it. The previous reel stays on screen if the new one cannot be read.
+    /// Returns false, with a message set, when the file will not read.
+    @discardableResult
+    func open(_ e: ReelEntry, _ source: String, persist: Bool = true) -> Bool {
+        var ids: [String] = []
+        do { ids = try StageRunner.open(e.path) } catch {
+            report(error, path: e.path, source)
+            return false
+        }
+        let keep = UserDefaults.standard.bool(forKey: keepSpeedKey)
+        names = ids
+        titles = ids.indices.map { StageRunner.title(sceneIndex: $0) }
+        timeline = StageTimeline(durations: ids.indices.map { max(1, StageRunner.duration(sceneIndex: $0)) })
+        error = nil
+        // read the title and credit again: the file may have changed since it was listed
+        let fresh = ReelEntry(path: e.path, section: e.section, recordID: e.recordID, bookmark: e.bookmark)
+        if let i = entries.firstIndex(where: { $0.id == e.id }) { entries[i] = fresh }
+        current = fresh
+        base = 0
+        startDate = nil
+        playing = false
+        shot = nil
+        if !keep { speed = 1 }
+        debugLog("\(source): open \"\(e.title)\" with \(ids.count) scenes, \(fmt(timeline.total)); speed \(speed)x (keep speed \(keep))")
+        if persist { persistPosition() }                     // at launch the saved position is read first, then restored
+        return true
+    }
+
+    /// The alert for a file that will not read.
+    private func report(_ error: Error, path: String, _ source: String) {
+        let problem = (error as? StageRunnerError)?.message ?? "\(error)"
+        let name = (path as NSString).lastPathComponent
+        message = "\(name) could not be opened: \(problem)."
+        debugLog("\(source): \(name) could not be opened: \(problem)")
+    }
+
+    /// The position on the film at a date: the clock at the chosen speed, stopped at the end.
+    func now(_ date: Date) -> Double {
+        guard playing, let s = startDate else { return base }
+        let t = timeline.advance(from: base, by: date.timeIntervalSince(s), speed: speed)
+        if t >= timeline.total {
+            base = timeline.total
+            startDate = nil
+            playing = false
+            debugLog("clock reached the end at \(fmt(timeline.total)); stopped")
+            return timeline.total
+        }
+        return t
+    }
+
+    /// Freezes the clock at the current position (before a speed change or a seek).
+    private func freeze() {
+        base = now(Date())
+        startDate = playing ? Date() : nil
+    }
+
+    func togglePlay(_ source: String = "button") {
+        if playing {
+            freeze()
+            startDate = nil
+            playing = false
+            debugLog("\(source): pause at \(fmt(base))")
+        } else {
+            if base >= timeline.total {
+                base = 0                                    // deliberate: play at the end starts the film again
+                debugLog("\(source): play at the end; restart from 0")
+            }
+            startDate = Date()
+            playing = true
+            debugLog("\(source): play from \(fmt(base)) at \(speed)x")
+        }
+        persistPosition()
+    }
+
+    func setSpeed(_ s: Double, _ source: String = "button") {
+        let before = now(Date())
+        freeze()
+        speed = s
+        debugLog("\(source): speed \(s)x at \(fmt(before))")
+        persistPosition()
+    }
+
+    func seek(to t: Double, _ source: String = "scrub") {
+        base = min(max(0, t), timeline.total)
+        if playing { startDate = Date() }
+        debugLog("\(source): seek to \(fmt(base))")
+        persistPosition()
+    }
+
+    /// Jumps to the start of the scene `n` places away from the one playing now (clamped to the film).
+    func step(by n: Int, _ source: String = "button") {
+        let here = timeline.index(at: now(Date()))
+        let target = min(max(0, here + n), max(0, timeline.count - 1))
+        seek(to: timeline.start(of: target), source)
+        debugLog("\(source): scene \(here + 1) to scene \(target + 1)")
+    }
+
+    func select(scene i: Int, _ source: String = "button") {
+        seek(to: timeline.start(of: i), source)
+        debugLog("\(source): selected scene \(i + 1)")
+    }
+
+    func setShot(_ s: StageShot?, _ source: String = "button") {
+        shot = s
+        debugLog("\(source): shot \(s.map { "\($0)" } ?? "scene's own")")
+        persistPosition()
+    }
+
+    /// The frame at the film time t: the scene playing there, drawn at the shot in effect.
+    func frame(at t: Double) -> (image: CGImage?, scene: Int) {
+        guard timeline.count > 0 else { return (nil, 0) }
+        let i = timeline.index(at: t)
+        return (StageRunner.image(sceneIndex: i, t: timeline.localTime(at: t), shot: shot, clock: t), i)
+    }
+
+    /// The scene's title as shown on screen. A scene with no title is "Scene N"; the internal id is never shown.
+    func label(_ i: Int) -> String {
+        guard titles.indices.contains(i) else { return "" }
+        return titles[i].isEmpty ? "Scene \(i + 1)" : titles[i]
+    }
+
+    /// "Scene 3, The boot dinner": the name VoiceOver reads for a scene.
+    func accessibleName(_ i: Int) -> String {
+        guard titles.indices.contains(i) else { return "" }
+        return titles[i].isEmpty ? "Scene \(i + 1)" : "Scene \(i + 1), \(titles[i])"
+    }
+
+    private func fmt(_ t: Double) -> String { String(format: "%.2f s", t) }
+}
+
+/// Reports the window a view is in, as soon as it is in one.
+final class WindowWatcher: NSView {
+    var found: ((NSWindow) -> Void)?
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        // after this layout pass, so a restored frame is not overwritten by the window's first sizing
+        if let w = window { DispatchQueue.main.async { [weak self] in self?.found?(w) } }
+    }
+}
+
+/// The window's frame, kept under "staged.windowFrame" and restored at launch if it is still on a screen. It also tells
+/// the player which window is its own, and whether that window is the key window.
+struct WindowFrameKeeper: NSViewRepresentable {
+    final class Box {
+        var window: NSWindow?
+        var observers: [NSObjectProtocol] = []
+
+        func attach(_ w: NSWindow) {
+            player.window = w
+            player.windowIsKey = w.isKeyWindow
+            guard window !== w else { return }
+            window = w
+            observers.forEach { NotificationCenter.default.removeObserver($0) }
+            if let s = UserDefaults.standard.string(forKey: Remembered.frameKey) {
+                let r = NSRectFromString(s)
+                if r.width > 300, r.height > 300, NSScreen.screens.contains(where: { $0.visibleFrame.intersects(r) }) {
+                    w.setFrame(r, display: true)
+                }
+            }
+            let save: (Notification) -> Void = { [weak w] _ in
+                if let w { Remembered.set(NSStringFromRect(w.frame), Remembered.frameKey) }
+            }
+            let center = NotificationCenter.default
+            observers = [
+                center.addObserver(forName: NSWindow.didMoveNotification, object: w, queue: .main, using: save),
+                center.addObserver(forName: NSWindow.didEndLiveResizeNotification, object: w, queue: .main, using: save),
+                center.addObserver(forName: NSWindow.didBecomeKeyNotification, object: w, queue: .main) { _ in player.windowIsKey = true },
+                center.addObserver(forName: NSWindow.didResignKeyNotification, object: w, queue: .main) { _ in player.windowIsKey = false },
+            ]
+        }
+    }
+
+    func makeCoordinator() -> Box { Box() }
+
+    func makeNSView(context: Context) -> WindowWatcher {
+        let view = WindowWatcher()
+        let box = context.coordinator
+        view.found = { box.attach($0) }
+        return view
+    }
+
+    func updateNSView(_ nsView: WindowWatcher, context: Context) {}
+}
+
+struct PlayerView: View {
+    @ObservedObject var player: Player
+    @AppStorage(Remembered.sidebarKey) private var sidebarWidth: Double = 220
+    @State private var dragStart: Double? = nil
+
+    /// The line between the sidebar and the picture. Dragging it changes the sidebar's width, kept for the next launch.
+    private var sidebarDivider: some View {
+        Rectangle()
+            .fill(Color(nsColor: .separatorColor))
+            .frame(width: 1)
+            .padding(.horizontal, 2)
+            .contentShape(Rectangle().inset(by: -3))
+            .onHover { inside in if inside { NSCursor.resizeLeftRight.push() } else { NSCursor.pop() } }
+            .gesture(
+                DragGesture()
+                    .onChanged { v in
+                        let start = dragStart ?? sidebarWidth
+                        dragStart = start
+                        sidebarWidth = min(max(start + v.translation.width, 180), 380)
+                    }
+                    .onEnded { _ in dragStart = nil }
+            )
+    }
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 12, paused: !player.playing)) { tl in
+            let t = player.now(tl.date)
+            let frame = player.frame(at: t)
+            HStack(spacing: 0) {
+                VStack(spacing: 0) {
+                    library()
+                    Divider()
+                    sceneList(current: frame.scene)
+                }
+                .frame(width: sidebarWidth)
+                sidebarDivider
+                Divider()
+                VStack(spacing: 12) {
+                    picture(frame.image, scene: frame.scene)
+                    caption(frame.scene)
+                    transport(t)
+                }
+                .padding(16)
+            }
+        }
+        .frame(minWidth: 860, minHeight: 640)
+        .navigationTitle(player.current?.title ?? "Staged")
+        .onDrop(of: [.fileURL], isTargeted: nil) { providers in handleDrop(providers, player) }
+        .background(WindowFrameKeeper())
+        .alert("Staged", isPresented: Binding(get: { player.message != nil }, set: { if !$0 { player.message = nil } })) {
+            Button("OK") { player.message = nil }
+        } message: {
+            Text(player.message ?? "")
+        }
+    }
+
+    /// The reel's title and credit, then the library: Bundled reels, and a Test section in Debug builds only.
+    private func library() -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if let c = player.current {
+                Text(c.title)
+                    .font(.headline)
+                    .lineLimit(2)
+                    .accessibilityIdentifier("reel.title")
+                if !c.credit.isEmpty {
+                    Text(c.credit)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("reel.credit")
+                }
+            }
+            List {
+                // Test entries exist only in DEBUG builds (see Player.init), so Release shows Bundled and Opened only.
+                ForEach(ReelSection.allCases, id: \.self) { section in
+                    if player.entries.contains(where: { $0.section == section }) {
+                        Section(section.heading) {
+                            ForEach(player.entries.filter { $0.section == section }) { reelRow($0) }
+                        }
+                    }
+                }
+            }
+            .listStyle(.sidebar)
+            .frame(height: libraryHeight)
+        }
+        .padding(10)
+    }
+
+    /// The library is only as tall as its rows and headings, so the reel list and the scene list read as one sidebar.
+    private var libraryHeight: CGFloat {
+        let sections = Set(player.entries.map { $0.section }).count
+        let rows = CGFloat(player.entries.count) * 42 + CGFloat(sections) * 34 + 16
+        return min(rows, 330)                                // more reels than fit: the list scrolls
+    }
+
+    private func reelRow(_ e: ReelEntry) -> some View {
+        let chosen = player.current?.id == e.id
+        return Button { if !e.missing { player.open(e, "list") } } label: {    // a file that cannot be found is greyed, not chosen
+            HStack {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(e.title)
+                        .font(.system(size: 13, weight: chosen ? .bold : .regular))
+                        .foregroundStyle(e.missing ? Color.secondary : Color.primary)
+                        .lineLimit(1)
+                    if e.section == .opened {                // the file name tells two copies of one reel apart
+                        Text((e.path as NSString).lastPathComponent)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+                }
+                Spacer()
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.vertical, 3)
+        .padding(.horizontal, 6)
+        .background(chosen ? Color.accentColor.opacity(0.25) : Color.clear)
+        .cornerRadius(5)
+        .accessibilityLabel("Reel, \(e.title)")
+        .accessibilityAddTraits(chosen ? .isSelected : [])
+        .accessibilityIdentifier("reel.\(e.section == .bundled ? "bundled" : e.section == .examples ? "example" : e.section == .test ? "test" : "opened")")
+        .help(e.missing ? "This file was not found. Remove it from the list." : e.title)
+        .contextMenu {
+            if e.section == .opened {
+                Button("Remove from Opened List") { player.removeOpened(e) }
+            }
+        }
+    }
+
+    private func sceneList(current: Int) -> some View {
+        List {
+            ForEach(player.names.indices, id: \.self) { i in
+                Button {
+                    player.select(scene: i, "list")
+                } label: {
+                    HStack {
+                        Text("\(i + 1). \(player.label(i))")
+                            .font(.system(size: 14, weight: i == current ? .bold : .regular))
+                        Spacer()
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .padding(.vertical, 4)
+                .padding(.horizontal, 6)
+                .background(i == current ? Color.accentColor.opacity(0.25) : Color.clear)
+                .cornerRadius(5)
+                .accessibilityLabel(player.accessibleName(i))
+                .accessibilityAddTraits(i == current ? .isSelected : [])
+                .accessibilityIdentifier("scene.\(i + 1)")
+                .help(player.label(i))
+            }
+        }
+        .listStyle(.sidebar)
+    }
+
+    /// The scene fills the free space at its own 4:3 aspect; nothing else is drawn over it.
+    private func picture(_ img: CGImage?, scene: Int) -> some View {
+        GeometryReader { geo in
+            let w = min(geo.size.width, geo.size.height * 4.0 / 3.0)
+            let h = w * 3.0 / 4.0
+            VStack {
+                Spacer(minLength: 0)
+                if let img {
+                    Image(decorative: img, scale: 1)
+                        .resizable()
+                        .interpolation(.high)
+                        .frame(width: w, height: h)
+                        .border(Color.black, width: 2)
+                } else {
+                    Text(player.error ?? "No frame to show.")
+                        .foregroundStyle(.secondary)
+                        .frame(width: w, height: h)
+                }
+                Spacer(minLength: 0)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(player.accessibleName(scene))
+            .accessibilityIdentifier("picture")
+        }
+        .frame(minHeight: 300)
+    }
+
+    /// The scene's caption, under the picture. The credit line is under the reel title in the sidebar.
+    private func caption(_ scene: Int) -> some View {
+        Text(player.label(scene))
+            .font(.headline)
+    }
+
+    private func transport(_ t: Double) -> some View {
+        VStack(spacing: 8) {
+            HStack(spacing: 12) {
+                Button { player.step(by: -1, "button") } label: { Text("◀ Previous") }
+                    .accessibilityLabel("Previous scene")
+                    .accessibilityIdentifier("transport.previous")
+                Button { player.togglePlay("button") } label: { Text(player.playing ? "Pause" : "Play").frame(width: 60) }
+                    .accessibilityLabel(player.playing ? "Pause" : "Play")
+                    .accessibilityIdentifier("transport.play")
+                Button { player.step(by: 1, "button") } label: { Text("Next ▶") }
+                    .accessibilityLabel("Next scene")
+                    .accessibilityIdentifier("transport.next")
+                Spacer()
+                HStack(spacing: 4) {
+                    speedButton(0.5, "0.5×", "speed.0.5x")
+                    speedButton(1, "1×", "speed.1x")
+                    speedButton(2, "2×", "speed.2x")
+                    speedButton(4, "4×", "speed.4x")
+                }
+                Picker("Shot", selection: Binding(get: { player.shot }, set: { player.setShot($0, "button") })) {
+                    Text("Scene's own").tag(StageShot?.none)
+                    Text("Wide").tag(StageShot?.some(.wide))
+                    Text("Middle").tag(StageShot?.some(.middle))
+                    Text("Close").tag(StageShot?.some(.close))
+                }
+                .frame(width: 170)
+                .accessibilityLabel("Shot")
+                .accessibilityIdentifier("shot")
+            }
+            HStack(spacing: 12) {
+                Slider(value: Binding(get: { t }, set: { player.seek(to: $0, "scrub") }), in: 0...max(1, player.timeline.total))
+                    .accessibilityLabel("Scrub")
+                    .accessibilityValue("\(Int(t)) of \(Int(player.timeline.total)) seconds")
+                    .accessibilityIdentifier("transport.scrub")
+                Text(String(format: "%3.0f / %.0f s", t, player.timeline.total))
+                    .monospacedDigit()
+                    .frame(width: 110, alignment: .trailing)
+            }
+            sceneTicks()
+        }
+    }
+
+    /// A speed button; the chosen speed is filled and marked selected for VoiceOver.
+    private func speedButton(_ s: Double, _ text: String, _ id: String) -> some View {
+        let chosen = player.speed == s
+        return Button { player.setSpeed(s, "button") } label: {
+            Text(text)
+                .frame(minWidth: 40)
+                .padding(.vertical, 4)
+                .background(chosen ? Color.accentColor : Color.secondary.opacity(0.15))
+                .foregroundStyle(chosen ? Color.white : Color.primary)
+                .cornerRadius(5)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Speed \(text)")
+        .accessibilityAddTraits(chosen ? .isSelected : [])
+        .accessibilityIdentifier(id)
+    }
+
+    /// One tick per scene start (and one at the end), along the scrub bar's length.
+    private func sceneTicks() -> some View {
+        GeometryReader { geo in
+            Canvas { ctx, size in
+                let total = max(1, player.timeline.total)
+                for s in player.timeline.starts + [player.timeline.total] {
+                    let x = CGFloat(s / total) * size.width
+                    var p = Path()
+                    p.move(to: CGPoint(x: x, y: 0))
+                    p.addLine(to: CGPoint(x: x, y: size.height))
+                    ctx.stroke(p, with: .color(.secondary), lineWidth: 1)
+                }
+            }
+        }
+        .frame(height: 6)
+        .accessibilityHidden(true)
+    }
+}
+
+#if DEBUG
+/// Debug only: `Staged --ax-dump --log <path>` walks the app's windows through accessibilityChildren(), writes each
+/// element's role, identifier, label and value to the event log, and exits. It reads only; it changes no setting.
+enum AXDump {
+    static func start() { poll(0) }
+
+    /// Waits for the window to exist (up to 20 s), then dumps it once.
+    static func poll(_ tries: Int) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            if NSApp.windows.contains(where: { $0.contentView != nil }) || tries >= 40 {
+                dump()
+            } else {
+                poll(tries + 1)
+            }
+        }
+    }
+
+    static func dump() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            debugLog("ax windows: \(NSApp.windows.count)")
+            for w in NSApp.windows {
+                debugLog("ax window: \(w.title) visible=\(w.isVisible)")
+                if let root = w.contentView { walk(root, 1) }
+            }
+            debugLog("ax dump done")
+            exit(0)
+        }
+    }
+
+    static func walk(_ el: Any, _ depth: Int) {
+        guard depth < 60, let a = el as? NSAccessibilityProtocol else { return }
+        let role = a.accessibilityRole()?.rawValue ?? "-"
+        let id = a.accessibilityIdentifier() ?? ""
+        let label = a.accessibilityLabel() ?? "-"
+        let value = a.accessibilityValue().map { "\($0)" } ?? "-"
+        debugLog("ax \(String(repeating: "  ", count: depth))\(role) id=\(id.isEmpty ? "-" : id) label=\(label) value=\(value)")
+        // SwiftUI reports its controls through the navigation-order children; plain children can be empty.
+        var kids = a.accessibilityChildren() ?? []
+        if kids.isEmpty { kids = a.accessibilityChildrenInNavigationOrder() ?? [] }
+        for c in kids { walk(c, depth + 1) }
+    }
+}
+
+/// Debug only: `Staged --selftest [--log <path>]` runs each control's player action in turn, prints the state after each,
+/// then runs the pause-at-end-then-Space case five times, and exits. It sends no key events and presses no buttons; the GUI
+/// checks do that from outside, through accessibility.
+enum SelfTest {
+    static func state(_ label: String) {
+        let t = player.now(Date())
+        let scene = player.timeline.index(at: t) + 1
+        let shot = player.shot.map { "\($0)" } ?? "own"
+        debugLog("selftest \(label): reel=\(player.current?.title ?? "-") t=\(String(format: "%.2f", t)) scene=\(scene) shot=\(shot) speed=\(player.speed) playing=\(player.playing) keepSpeed=\(UserDefaults.standard.bool(forKey: keepSpeedKey))")
+    }
+
+    static func start() {
+        var steps: [(String, () -> Void)] = [
+            ("start", {}),
+            ("pause", { player.togglePlay("selftest") }),
+            ("resume", { player.togglePlay("selftest") }),
+            ("next scene", { player.step(by: 1, "selftest") }),
+            ("previous scene", { player.step(by: -1, "selftest") }),
+            ("speed 0.5", { player.setSpeed(0.5, "selftest") }),
+            ("speed 2", { player.setSpeed(2, "selftest") }),
+            ("speed 4", { player.setSpeed(4, "selftest") }),
+            ("speed 1", { player.setSpeed(1, "selftest") }),
+            ("list scene 3", { player.select(scene: 2, "selftest") }),
+            ("scrub to 10 s", { player.seek(to: 10, "selftest") }),
+            ("shot wide", { player.setShot(.wide, "selftest") }),
+            ("shot middle", { player.setShot(.middle, "selftest") }),
+            ("shot close", { player.setShot(.close, "selftest") }),
+            ("shot own", { player.setShot(nil, "selftest") }),
+        ]
+        // Switching reels, both ways, with the speed setting off and then on. The setting is cleared at the end, so the
+        // owner's default (off) is left as it was.
+        if let bundled = player.entries.first(where: { $0.bundled }), let test = player.entries.first(where: { $0.section == .test }) {
+            steps += [
+                ("setting off: speed 2, scene 3, close shot", {
+                    UserDefaults.standard.set(false, forKey: keepSpeedKey)
+                    player.setSpeed(2, "selftest"); player.select(scene: 2, "selftest"); player.setShot(.close, "selftest")
+                }),
+                ("setting off: switch to the test reel", { player.open(test, "selftest") }),
+                ("setting off: switch back to the bundled reel", { player.open(bundled, "selftest") }),
+                ("setting on: speed 2, then switch to the test reel", {
+                    UserDefaults.standard.set(true, forKey: keepSpeedKey)
+                    player.setSpeed(2, "selftest"); player.open(test, "selftest")
+                }),
+                ("setting on: switch back to the bundled reel", { player.open(bundled, "selftest") }),
+                ("setting cleared: back to the default (off), speed 1", {
+                    UserDefaults.standard.removeObject(forKey: keepSpeedKey)
+                    player.setSpeed(1, "selftest")
+                }),
+            ]
+        } else {
+            debugLog("selftest: no test reel given (--reel <path>); reel switching not run")
+        }
+        // `--selftest --drop <file>`: the same drop handler the window uses, given a file URL as a drop would give it.
+        if let i = CommandLine.arguments.firstIndex(of: "--drop"), CommandLine.arguments.count > i + 1 {
+            let fileURL = URL(fileURLWithPath: CommandLine.arguments[i + 1])
+            steps.append(("drop a file onto the window", {
+                _ = handleDrop([NSItemProvider(object: fileURL as NSURL)], player, "selftest")
+            }))
+        }
+        for k in 1...5 {
+            steps.append(("end case \(k): seek to the end", {
+                player.seek(to: player.timeline.total, "selftest")
+                _ = player.now(Date())                      // the clock reaches the end and stops, as on screen
+            }))
+            steps.append(("end case \(k): space after the end", { player.togglePlay("selftest") }))
+        }
+        var i = 0
+        func next() {
+            guard i < steps.count else {
+                debugLog("selftest done")
+                exit(0)
+            }
+            let (label, act) = steps[i]
+            i += 1
+            act()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { state(label); next() }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { next() }
+    }
+}
+#endif

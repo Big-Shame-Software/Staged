@@ -1,0 +1,197 @@
+{
+  "format": "staging/1",
+  "title": "Long Walk, 8 minutes (test)",
+  "credit": "A timing test reel",
+  "places": {
+    "field": {
+      "name": "field",
+      "interior": false,
+      "kind": "pass",
+      "material": "rock",
+      "ground": "grass",
+      "weather": "clear",
+      "time": "day",
+      "features": [
+        "peaks",
+        "slope",
+        "stake"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "Walk 1",
+      "place": "field",
+      "actors": {
+        "ola": {
+          "cast": {
+            "build": "child",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "dress",
+            "bottomInk": "blue"
+          }
+        },
+        "bram": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        }
+      },
+      "start": {
+        "ola": "off-left",
+        "bram": "off-right"
+      },
+      "actions": [
+        {
+          "actor": "ola",
+          "verb": "walk",
+          "to": "edge",
+          "seconds": 80
+        },
+        {
+          "actor": "ola",
+          "verb": "walk",
+          "to": "stake",
+          "seconds": 80
+        },
+        {
+          "actor": "bram",
+          "verb": "walk",
+          "to": "stake",
+          "seconds": 80
+        },
+        {
+          "actor": "bram",
+          "verb": "walk",
+          "to": "edge",
+          "seconds": 80
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Walk 2",
+      "place": "field",
+      "actors": {
+        "ola": {
+          "cast": {
+            "build": "child",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "dress",
+            "bottomInk": "blue"
+          }
+        },
+        "bram": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        }
+      },
+      "start": {
+        "ola": "off-left",
+        "bram": "off-right"
+      },
+      "actions": [
+        {
+          "actor": "ola",
+          "verb": "walk",
+          "to": "edge",
+          "seconds": 80
+        },
+        {
+          "actor": "ola",
+          "verb": "walk",
+          "to": "stake",
+          "seconds": 80
+        },
+        {
+          "actor": "bram",
+          "verb": "walk",
+          "to": "stake",
+          "seconds": 80
+        },
+        {
+          "actor": "bram",
+          "verb": "walk",
+          "to": "edge",
+          "seconds": 80
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Walk 3",
+      "place": "field",
+      "actors": {
+        "ola": {
+          "cast": {
+            "build": "child",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "dress",
+            "bottomInk": "blue"
+          }
+        },
+        "bram": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "grey",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        }
+      },
+      "start": {
+        "ola": "off-left",
+        "bram": "off-right"
+      },
+      "actions": [
+        {
+          "actor": "ola",
+          "verb": "walk",
+          "to": "edge",
+          "seconds": 80
+        },
+        {
+          "actor": "ola",
+          "verb": "walk",
+          "to": "stake",
+          "seconds": 80
+        },
+        {
+          "actor": "bram",
+          "verb": "walk",
+          "to": "stake",
+          "seconds": 80
+        },
+        {
+          "actor": "bram",
+          "verb": "walk",
+          "to": "edge",
+          "seconds": 80
+        }
+      ]
+    }
+  ]
+}

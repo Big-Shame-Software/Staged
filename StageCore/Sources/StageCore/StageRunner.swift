@@ -1,0 +1,118 @@
+import Foundation
+import CoreGraphics
+
+// The public face of the staging road for the Staged app: open a staging file, play its scenes in order, and draw any
+// frame of any scene. The fallback log is the same log the headless commands print. the host and the lead content is not
+// involved here: the road takes whatever staging file it is given.
+public enum StageRunner {
+    private static var scenes: [StageScene] = []
+    private static var titles: [String] = []
+    private static var skies: [StageSky] = []
+    private static var reelTotal: Double = 0
+    private static var reelIs12 = false   // a staging/1 reel (or an alias): its snow follows the reel clock (Phase 4)
+
+    /// Opens a staging file. Returns the scene ids in file order, or throws with a readable message.
+    /// A failed open leaves the level that was playing untouched. The message names the problem only, not the path.
+    public static func open(_ path: String) throws -> [String] {
+        stageFallbackLog.removeAll()
+        stageCastProblems.removeAll()
+        let loaded: [StageScene]
+        do {
+            loaded = try StagePlay.load(path).scenes
+        } catch {
+            throw StageRunnerError(message: (error as? StageError)?.message ?? "the file could not be read as a staging file")
+        }
+        guard !loaded.isEmpty else { throw StageRunnerError(message: "the staging file has no scenes") }
+        scenes = loaded
+        titles = sceneTitles(path)
+        // the reel's sky block (staging/1.2) and the reel's length, which the sky's arc is measured against
+        skies = []
+        if let data = FileManager.default.contents(atPath: path),
+           let top = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+            // the snow moves only in staging/1 and staging/1.2 reels; the other alias keeps the fixed snow of older reels
+            reelIs12 = [StageSkyBlock.format, "staging/1.2"].contains(top["format"] as? String ?? "")
+            let parsed = StageSkyBlock.parse(top)
+            skies = parsed.skies
+            stageCastProblems += parsed.problems
+            stageFallbackLog += parsed.fallbacks
+        }
+        reelTotal = loaded.reduce(0) { $0 + StagePlay.duration($1) }
+        return scenes.map { $0.id }
+    }
+
+    /// The optional "title" of each scene, in file order ("" where a scene has none). Read beside the scene loader, so it
+    /// does not change how a scene is drawn.
+    private static func sceneTitles(_ path: String) -> [String] {
+        guard let data = FileManager.default.contents(atPath: path),
+              let top = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let list = top["scenes"] as? [[String: Any]] else { return [] }
+        return list.map { $0["title"] as? String ?? "" }
+    }
+
+    /// The scene's title, or "" if it has none.
+    public static func title(sceneIndex i: Int) -> String {
+        titles.indices.contains(i) ? titles[i] : ""
+    }
+
+    /// A top-level text field of a staging file ("title", "credit"), or "" if absent. It never changes how a scene is drawn.
+    public static func field(_ key: String, path: String) -> String {
+        guard let data = FileManager.default.contents(atPath: path),
+              let top = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return "" }
+        return top[key] as? String ?? ""
+    }
+
+    /// Seconds a scene takes (its longest actor's action time).
+    public static func duration(sceneIndex i: Int) -> Double {
+        guard scenes.indices.contains(i) else { return 0 }
+        return StagePlay.duration(scenes[i])
+    }
+
+    /// The frame of a scene at scene time t, or nil if it cannot be drawn. `clock` is the reel clock (time since the reel
+    /// started): the reel's sky is drawn only when it is given.
+    public static func image(sceneIndex i: Int, t: Double, shot: StageShot? = nil, clock: Double? = nil) -> CGImage? {
+        guard scenes.indices.contains(i) else { return nil }
+        return StagePlay.image(scenes[i], t: t, shot: shot, clock: clock, sky: skies, reelTotal: reelTotal,
+                               builtBefore: builtBefore(sceneIndex: i), animateSnow: reelIs12,
+                               arrivals: StageSeat.arrivals(scenes, i), inside: StageSeat.inside(scenes, i))
+    }
+
+    /// The house parts standing before scene i: those built by the earlier scenes at the same place, and those the
+    /// earlier scenes and this scene's "built" key start with. A pure function of the reel, so scrubbing agrees.
+    public static func builtBefore(sceneIndex i: Int) -> Set<String> {
+        guard scenes.indices.contains(i) else { return [] }
+        let place = scenes[i].place.name
+        var out = Set<String>()
+        for j in 0..<i where scenes[j].place.name == place {
+            out.formUnion(StageHouse.builtBy(scenes[j]))
+        }
+        return out
+    }
+
+    /// The film as one timeline: each scene at least a second long, the same rule the app's player uses.
+    public static func timeline() -> StageTimeline {
+        StageTimeline(durations: scenes.indices.map { max(1, duration(sceneIndex: $0)) })
+    }
+
+    /// The reel clock (time since the reel started) of scene i at its local time t.
+    public static func reelTime(sceneIndex i: Int, localT t: Double) -> Double {
+        timeline().reelClock(scene: i, local: t)
+    }
+
+    /// The frame at a reel time, drawn the way the player draws it: the scene playing there, its local time, and the
+    /// reel clock. The app and StageRender both draw through here, so the same reel time gives the same picture.
+    public static func frame(atReelTime c: Double, shot: StageShot? = nil) -> (image: CGImage?, scene: Int) {
+        let tl = timeline()
+        guard tl.count > 0 else { return (nil, 0) }
+        let i = tl.index(at: c)
+        return (image(sceneIndex: i, t: tl.localTime(at: c), shot: shot, clock: c), i)
+    }
+
+    /// Every fallback logged so far, in order (verbs and words replaced or dropped, and the print choices).
+    public static var fallbackLog: [String] { stageFallbackLog }
+    /// The problems in the cast blocks of the last file opened (an unknown trait value, for one): the reel still plays.
+    public static var castProblems: [String] { stageCastProblems }
+}
+
+public struct StageRunnerError: Error {
+    public let message: String
+}

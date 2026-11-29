@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Staged app icon, direction B (owner's choice, 2026-11-23). Vector source: bss-brand §7 construction.
+     Background Hot Magenta; one plum-outlined hero (the proscenium frame); cream highlight top-left; no text.
+     Curtain pulled to the viewer's right (stage left is the audience's right). Light variant.
+     Simplified for 32 pt: one solid valance bar, no inner scallop lines. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- background: Hot Magenta, full bleed -->
+  <rect width="1024" height="1024" fill="#2A0B1E"/>
+  <!-- proscenium frame: Plum Ink, 70% of the width -->
+  <rect x="150" y="150" width="724" height="724" rx="36" fill="#2A0B1E"/>
+  <!-- stage opening: CRT Green -->
+  <rect x="200" y="200" width="624" height="604" fill="#0E2E1C"/>
+  <!-- stage floor: Dust -->
+  <rect x="200" y="804" width="624" height="120" fill="#8A7560"/>
+  <!-- spotlight on the floor: Cream -->
+  <ellipse cx="450" cy="796" rx="170" ry="48" fill="#FFF4DE"/>
+  <!-- rainbow stripe across the top of the arch, four equal bands in order -->
+  <rect x="200" y="200" width="156" height="34" fill="#FF2D6F"/>
+  <rect x="356" y="200" width="156" height="34" fill="#FF7A1F"/>
+  <rect x="512" y="200" width="156" height="34" fill="#FFD43B"/>
+  <rect x="668" y="200" width="156" height="34" fill="#22C7D9"/>
+  <!-- curtain pulled to the viewer's right, Aqua Cyan, with a scalloped valance -->
+  <path d="M 824 234 L 824 804 L 690 804 L 690 234 Z" fill="#22C7D9" stroke="#2A0B1E" stroke-width="12"/>
+  <rect x="680" y="200" width="154" height="58" fill="#FFD43B" stroke="#2A0B1E" stroke-width="12"/>
+  <!-- the proscenium's own outline in Plum Ink, on top -->
+  <rect x="200" y="200" width="624" height="604" fill="none" stroke="#2A0B1E" stroke-width="12"/>
+  <!-- highlight: one cream stroke, top-left -->
+  <path d="M 150 300 Q 150 150 300 150" fill="none" stroke="#FFF4DE" stroke-width="34" stroke-linecap="round"/>
+</svg>

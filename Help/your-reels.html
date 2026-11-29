@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your own reels</title><style>
+:root { color-scheme: light dark; --plum: #2A0B1E; --cream: #FFF4DE; --dust: #8A7560; }
+body { font: 15px/1.5 -apple-system, system-ui, sans-serif; margin: 0; padding: 28px 36px; background: Canvas; color: CanvasText; }
+h1 { font-size: 26px; margin: 0 0 12px; }
+h2 { font-size: 18px; margin-top: 24px; }
+a { color: LinkText; }
+code { font-family: ui-monospace, SFMono-Regular, monospace; }
+.stamp { color: GrayText; font-size: 13px; }
+</style></head><body>
+<h1>Your own reels</h1>
+<p>Staged can open a reel file of its own. There are two kinds: a file ending in <code>.reel</code>, and a plain reel file ending in <code>.json</code>.</p>
+<h2>Open a reel</h2>
+<ol>
+<li>Choose <strong>File ▸ Open…</strong>, or press <strong>⌘O</strong>.<ul>
+<li>You should see: a file dialog. Choose a <code>.reel</code> or <code>.json</code> file, then click <strong>Open</strong>.</li>
+</ul>
+</li>
+<li>Or drag a file onto the Staged window, or onto the Staged icon in the Dock.<ul>
+<li>You should see: the file appears under <strong>Opened</strong> in the list on the left, with its first scene shown, paused. Press <strong>Space</strong> to play it.</li>
+</ul>
+</li>
+</ol>
+<p>The file is listed under <strong>Opened</strong> after you open it. A reel that is already listed is selected, not listed twice.</p>
+<h2>Open a file you used before</h2>
+<ol>
+<li>Choose <strong>File ▸ Open Recent</strong>, then the file's name.<ul>
+<li>You should see: the file opens. <strong>Clear Menu</strong> empties this list.</li>
+</ul>
+</li>
+</ol>
+<h2>Remove a file from the list</h2>
+<ol>
+<li>Right-click the file under <strong>Opened</strong>, then choose <strong>Remove from Opened List</strong>.<ul>
+<li>You should see: the file leaves the list. The file itself is not deleted.</li>
+</ul>
+</li>
+</ol>
+<p>To remove every opened file at once, choose <strong>File ▸ Clear Opened List</strong>. This also empties <strong>Open Recent</strong>. The bundled reel and the examples stay.</p>
+<h2>If a file cannot be opened</h2>
+<p>Staged shows a message that names the file and says what is wrong with it. For example:</p>
+<ul>
+<li><strong>the file could not be read as a staging file</strong>: the file is not valid JSON, or it holds a number far too large to read, or a place in it is missing a field or has one in the wrong form.</li>
+<li><strong>not a JSON object</strong>: the file is valid JSON, but it is a list and not a reel.</li>
+<li><strong>place yard is not a block of fields</strong>: a place (here, <code>yard</code>) is written as a single value. A place is a set of fields inside <code>{</code> and <code>}</code>.</li>
+<li><strong>the staging file has no scenes</strong>: the file has no scenes to play.</li>
+<li><strong>scene needs an id and a known place</strong>: a scene has no <code>id</code>, or its place is missing or is not one the file defines.</li>
+</ul>
+<p>The message does not change anything else. The reel on screen stays as it was, and Staged keeps running. Fix the file, then open it again.</p>
+<h2>If a file cannot be found</h2>
+<p>When Staged starts, it looks for each file under <strong>Opened</strong>, and can find a file you have moved. A file it cannot find stays under <strong>Opened</strong>, greyed, with <strong>Can't find</strong> and the file's name. You cannot choose it. Right-click it to remove it from the list.</p>
+</body></html>

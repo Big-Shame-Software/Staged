@@ -1,0 +1,222 @@
+{
+  "format": "staging/1",
+  "title": "House and Inside (samples)",
+  "credit": "A test reel for the house samples",
+  "places": {
+    "yard": {
+      "name": "yard",
+      "interior": false,
+      "kind": "pass",
+      "material": "plank",
+      "ground": "grass",
+      "weather": "clear",
+      "time": "night",
+      "features": [
+        "peaks",
+        "plot"
+      ]
+    },
+    "kitchen": {
+      "name": "kitchen",
+      "interior": true,
+      "kind": "hall",
+      "material": "plank",
+      "ground": "plank",
+      "weather": "clear",
+      "time": "day",
+      "features": [
+        "door"
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "h1",
+      "title": "The house",
+      "place": "yard",
+      "actors": {
+        "tom": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "plum",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "blue"
+          }
+        }
+      },
+      "start": {
+        "tom": "off-left"
+      },
+      "actions": [
+        {
+          "actor": "tom",
+          "verb": "build",
+          "what": "house",
+          "parts": [
+            "base",
+            "walls",
+            "window",
+            "door",
+            "roof",
+            "chimney"
+          ],
+          "at": "plot",
+          "seconds": 14
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "title": "Ana goes in",
+      "place": "yard",
+      "actors": {
+        "ana": {
+          "cast": {
+            "build": "woman",
+            "hair": "bob",
+            "hairInk": "plum",
+            "top": "red",
+            "bottom": "skirt",
+            "bottomInk": "green"
+          }
+        },
+        "tom": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "plum",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "blue"
+          }
+        }
+      },
+      "start": {
+        "ana": "off-left",
+        "tom": "plot"
+      },
+      "actions": [
+        {
+          "actor": "ana",
+          "verb": "enter",
+          "to": "door",
+          "into": "kitchen",
+          "seconds": 4
+        },
+        {
+          "actor": "tom",
+          "verb": "stand",
+          "to": "plot",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "title": "The window, at night",
+      "place": "yard",
+      "actors": {
+        "tom": {
+          "cast": {
+            "build": "man",
+            "skin": "tone3",
+            "hair": "short",
+            "hairInk": "plum",
+            "top": "ochre",
+            "bottom": "trousers",
+            "bottomInk": "blue"
+          }
+        }
+      },
+      "start": {
+        "tom": "plot"
+      },
+      "actions": [
+        {
+          "actor": "tom",
+          "verb": "stand",
+          "to": "plot",
+          "seconds": 6
+        }
+      ]
+    },
+    {
+      "id": "kA",
+      "title": "Inside, A: in at the door",
+      "place": "kitchen",
+      "actors": {
+        "ben": {
+          "cast": {
+            "build": "man",
+            "skin": "tone4",
+            "hair": "bun",
+            "hairInk": "grey",
+            "top": "blue",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        }
+      },
+      "start": {
+        "ben": "door"
+      },
+      "door": {
+        "open": 0.5,
+        "close": 3.0,
+        "fade": 1.5
+      },
+      "actions": [
+        {
+          "actor": "ben",
+          "verb": "stand",
+          "to": "door",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "kB",
+      "title": "Inside, B: walks in",
+      "place": "kitchen",
+      "actors": {
+        "ben": {
+          "cast": {
+            "build": "man",
+            "skin": "tone4",
+            "hair": "bun",
+            "hairInk": "grey",
+            "top": "blue",
+            "bottom": "trousers",
+            "bottomInk": "plum"
+          }
+        }
+      },
+      "start": {
+        "ben": "off-right"
+      },
+      "door": {
+        "open": 0.5,
+        "close": 4.0,
+        "fade": 1.5
+      },
+      "actions": [
+        {
+          "actor": "ben",
+          "verb": "walk",
+          "to": "door",
+          "seconds": 3
+        },
+        {
+          "actor": "ben",
+          "verb": "stand",
+          "to": "door",
+          "seconds": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "format": "staging/1",
+  "title": "The Last Roll",
+  "credit": "An original by Big Shame Software",
+  "places": {
+    "lane": {
+      "name": "lane",
+      "interior": false,
+      "kind": "hall",
+      "material": "log",
+      "ground": "earth",
+      "weather": "clear",
+      "time": "day",
+      "features": ["peaks", "drifts"]
+    },
+    "kitchen": {
+      "name": "kitchen",
+      "interior": true,
+      "kind": "hall",
+      "material": "plank",
+      "ground": "plank",
+      "weather": "clear",
+      "time": "day",
+      "features": ["stove", "table", "window", "door", "lamp"]
+    }
+  },
+  "scenes": [
+    {
+      "id": "lane",
+      "title": "Mira goes up the lane",
+      "beat": 1,
+      "place": "lane",
+      "actors": { "mira": { "cast": { "build": "woman", "hair": "bob", "hairInk": "plum", "bottom": "skirt", "bottomInk": "blue" } } },
+      "start": { "mira": "off-left" },
+      "actions": [
+        { "actor": "mira", "verb": "walk", "to": "edge", "seconds": 5 }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "title": "Mira takes the last roll",
+      "beat": 2,
+      "place": "kitchen",
+      "shot": "close",
+      "actors": { "mira": { "cast": { "build": "woman", "hair": "bob", "hairInk": "plum", "bottom": "skirt", "bottomInk": "blue" } } },
+      "start": { "mira": "door" },
+      "actions": [
+        { "actor": "mira", "verb": "walk", "to": "table", "seconds": 4 },
+        { "actor": "mira", "verb": "take", "to": "roll-at", "seconds": 2 }
+      ],
+      "props": [
+        { "id": "roll", "prop": "roll", "at": "roll-at" }
+      ]
+    },
+    {
+      "id": "doorway",
+      "title": "Tom asks for it back",
+      "beat": 3,
+      "place": "kitchen",
+      "actors": { "mira": { "cast": { "build": "woman", "hair": "bob", "hairInk": "plum", "bottom": "skirt", "bottomInk": "blue" } }, "tom": { "cast": { "build": "man", "skin": "tone4", "hair": "short", "hairInk": "plum", "facial": "moustache", "hat": "brim", "hatInk": "red", "bottomInk": "plum" } } },
+      "start": { "mira": "table", "tom": "door" },
+      "actions": [
+        { "actor": "tom", "verb": "walk", "to": "table", "seconds": 4 },
+        { "actor": "mira", "verb": "give", "to": "table", "seconds": 2 }
+      ]
+    }
+  ]
+}

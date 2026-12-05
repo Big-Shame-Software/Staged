@@ -1,0 +1,13 @@
+{
+  "format": "recipe/1",
+  "name": "cabin-door",
+  "about": "The cabin's wooden door, standing on the cliff top.",
+  "group": "building",
+  "size": [80, 210],
+  "parts": [
+    { "part": "door", "shapes": [
+      { "rect": [-40, 0, 80, 210], "fill": "wood", "layer": 7, "sortY": 1400 }
+    ] }
+  ],
+  "spots": { "door": [0, 0] }
+}

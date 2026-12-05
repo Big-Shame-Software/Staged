@@ -1,0 +1,12 @@
+{
+  "format": "recipe/1",
+  "name": "fiddle",
+  "about": "A small ochre fiddle body, sitting on a table top.",
+  "group": "prop",
+  "size": [32, 22],
+  "parts": [
+    { "part": "fiddle", "shapes": [
+      { "oval": [0, 11, 16, 11], "fill": "ochre", "layer": 5 }
+    ] }
+  ]
+}

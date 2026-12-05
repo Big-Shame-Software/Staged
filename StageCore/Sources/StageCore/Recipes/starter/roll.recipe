@@ -1,0 +1,10 @@
+{
+  "format": "recipe/1",
+  "name": "roll",
+  "about": "A small bread roll.",
+  "group": "prop",
+  "size": [20, 14],
+  "parts": [
+    { "part": "roll", "shapes": [ { "oval": [0, 7, 10, 7], "fill": "ochre", "layer": 5 } ] }
+  ]
+}

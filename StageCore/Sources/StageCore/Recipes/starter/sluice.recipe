@@ -1,0 +1,15 @@
+{
+  "format": "recipe/1",
+  "name": "sluice",
+  "about": "A wooden sluice trough on two plum posts, over the stream.",
+  "group": "building",
+  "size": [420, 130],
+  "parts": [
+    { "part": "sluice", "shapes": [
+      { "rect": [0, 100, 420, 30], "fill": "ochre", "layer": 4, "sortY": 1590 },
+      { "rect": [10, 0, 14, 100], "fill": "plum", "layer": 4, "sortY": 1590 },
+      { "rect": [390, 0, 14, 100], "fill": "plum", "layer": 4, "sortY": 1590 }
+    ] }
+  ],
+  "spots": { "sluice": [220, 0] }
+}

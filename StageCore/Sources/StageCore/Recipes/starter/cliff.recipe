@@ -1,0 +1,13 @@
+{
+  "format": "recipe/1",
+  "name": "cliff",
+  "about": "A grey rock cliff with a flat top, falling away under the cabin's right end.",
+  "group": "scenery",
+  "size": [560, 440],
+  "parts": [
+    { "part": "cliff", "shapes": [
+      { "poly": [[0, 0], [60, 440], [580, 440], [500, 270], [560, 0]], "fill": "grey", "layer": 2 }
+    ] }
+  ],
+  "spots": { "cliff-top": [90, 440] }
+}

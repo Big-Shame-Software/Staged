@@ -1,0 +1,14 @@
+{
+  "format": "recipe/1",
+  "name": "cabin",
+  "about": "The cabin's grey roof on the cliff top, with a paper snow cap when the ground is snow.",
+  "group": "building",
+  "size": [640, 240],
+  "parts": [
+    { "part": "roof", "shapes": [
+      { "poly": [[-320, 370], [0, 610], [320, 370]], "fill": "grey", "layer": 5, "sortY": 900 },
+      { "poly": [[-132, 538], [0, 610], [132, 538]], "fill": "paper", "layer": 6, "sortY": 905, "when": { "ground": "snow" } }
+    ] }
+  ],
+  "spots": { "cabin-floor": [0, 0] }
+}

@@ -1,0 +1,13 @@
+{
+  "format": "recipe/1",
+  "name": "cliff-edge",
+  "about": "Two posts running at an angle from under the cabin's logs down to the cliff face, over the drop.",
+  "group": "scenery",
+  "size": [315, 160],
+  "parts": [
+    { "part": "edge", "shapes": [
+      { "line": [[160, 0], [-47, -100]], "layer": 3, "sortY": 1400, "weight": 2.4 },
+      { "line": [[240, 0], [-75, -160]], "layer": 3, "sortY": 1400, "weight": 2.4 }
+    ] }
+  ]
+}

@@ -82,48 +82,10 @@ public enum StageHouse {
     /// marks: its fill (drawn only when complete) and its outline (traced by `t`).
     public static func marks(_ part: String, at a: CGPoint, material: Ink, trim t: CGFloat,
                              doorOpen: Bool = false, lit: Bool = false) -> [Mark] {
-        let complete: CGFloat = t >= 1 ? 1 : 0
-        var shape: CGPath
-        var ink: Ink? = nil
-        switch part {
-        case "base":
-            shape = rectP(a.x - 170, a.y - 22, 340, 22); ink = .grey
-        case "walls":
-            // traced from the bottom left, up the left side, across the top and down the right: the bottom edge sits on
-            // the base, so it is drawn last and hidden
-            shape = polyP([pt(a.x - 130, a.y - 22), pt(a.x - 130, a.y - 372), pt(a.x + 130, a.y - 372), pt(a.x + 130, a.y - 22)])
-            ink = material
-        case "roof":
-            shape = polyP([pt(a.x - 150, a.y - 372), pt(a.x, a.y - 520), pt(a.x + 150, a.y - 372)]); ink = .red
-        case "door":
-            shape = rectP(a.x - 30, a.y - 204, 60, 182); ink = doorOpen ? .plum : .umber
-        case "window":
-            shape = rectP(a.x + 40, a.y - 180, 60, 60); ink = lit ? .lit : .sky
-        case "chimney":
-            shape = rectP(a.x + 70, a.y - 520, 36, 150); ink = .grey
-        case "step":
-            shape = rectP(a.x - 44, a.y, 88, 10); ink = .grey
-        case "fence":
-            // posts and a rail, lines only
-            let p = CGMutablePath()
-            for k in 0..<7 {
-                let x = a.x - 300 + CGFloat(k) * 40
-                p.move(to: pt(x, a.y)); p.addLine(to: pt(x, a.y - 90))
-            }
-            p.move(to: pt(a.x - 300, a.y - 70)); p.addLine(to: pt(a.x - 300 + 6 * 40, a.y - 70))
-            var outline = M(p, fill: nil, stroke: .plum, layer: 5, sortY: a.y)
-            outline.trim = t
-            return [outline]
-        default:
-            return []
-        }
-        let sortY = a.y - 200
-        var outline = M(shape, fill: nil, stroke: .plum, layer: 5, sortY: sortY)
-        outline.trim = t
-        guard let fill = ink else { return [outline] }
-        var body = M(shape, fill: fill, stroke: nil, layer: 5, sortY: sortY)
-        body.trim = complete
-        return [body, outline]   // the fill is drawn first, so the outline sits on top of it
+        // the house is the bundled recipe "house" (its parts in stacking order); this draws the one part, `t` of the way
+        let ctx = RecipeContext(values: ["wall": RecipeDraw.inkName(material), "open": doorOpen ? "yes" : "no",
+                                         "lit": lit ? "yes" : "no"])
+        return RecipeDraw.draw(RecipePiece(recipe: "house", base: a, trims: [part: t]), ctx).marks
     }
 }
 

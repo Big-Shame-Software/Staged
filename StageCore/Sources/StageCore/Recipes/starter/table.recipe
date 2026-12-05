@@ -1,0 +1,21 @@
+{
+  "format": "recipe/1",
+  "name": "table",
+  "about": "A small table, its top at 0.45 of a standing man, on two legs.",
+  "group": "furniture",
+  "size": [300, "0.45h"],
+  "parts": [
+    { "part": "table", "shapes": [
+      { "rect": [-150, "0.45h-14", 300, 14], "fill": "ochre", "layer": 4, "sort": "0.45h-14" },
+      { "rect": [-130, 0, 20, "0.45h-14"], "fill": "plum", "layer": 4, "sort": "0.45h-14" },
+      { "rect": [110, 0, 20, "0.45h-14"], "fill": "plum", "layer": 4, "sort": "0.45h-14" }
+    ] }
+  ],
+  "spots": {
+    "table": [0, 0],
+    "table-top": [0, "0.45h"],
+    "boot-plate": [-110, "0.45h"],
+    "fork-at": [-70, "0.45h"],
+    "roll-at": [0, "0.45h"]
+  }
+}

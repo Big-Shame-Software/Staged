@@ -1,0 +1,13 @@
+{
+  "format": "recipe/1",
+  "name": "dance-floor",
+  "about": "A pale patch of floor on the floor line, where the dancers stand.",
+  "group": "scenery",
+  "size": [900, 46],
+  "parts": [
+    { "part": "floor", "shapes": [
+      { "rect": [0, -46, 900, 46], "fill": "paper", "layer": 2, "sort": -1 }
+    ] }
+  ],
+  "spots": { "dance-floor": [450, 0], "dance-1": [160, 0], "dance-2": [360, 0], "dance-3": [640, 0] }
+}

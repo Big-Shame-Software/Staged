@@ -1,0 +1,14 @@
+{
+  "format": "recipe/1",
+  "name": "clock",
+  "about": "A round paper clock face with two plum hands, on the back wall.",
+  "group": "prop",
+  "size": [90, 90],
+  "parts": [
+    { "part": "clock", "shapes": [
+      { "oval": [0, 1125, 45, 45], "fill": "paper", "layer": 5, "sortY": 1400 },
+      { "line": [[0, 1125], [0, 1154]], "layer": 5, "sortY": 1400, "weight": 2 },
+      { "line": [[0, 1125], [21, 1115]], "layer": 5, "sortY": 1400, "weight": 2 }
+    ] }
+  ]
+}

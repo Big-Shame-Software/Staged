@@ -1,0 +1,15 @@
+{
+  "format": "recipe/1",
+  "name": "cabin-window",
+  "about": "A small square window in the cabin wall, lit at night and paper-white by day.",
+  "group": "building",
+  "size": [90, 84],
+  "parts": [
+    { "part": "window", "shapes": [
+      { "rect": [-45, 0, 90, 84], "fill": "lit", "when": { "time": "night" }, "layer": 7, "sortY": 1400 },
+      { "rect": [-45, 0, 90, 84], "fill": "paper", "unless": { "time": "night" }, "layer": 7, "sortY": 1400 },
+      { "rect": [-45, 0, 90, 84], "layer": 7, "sortY": 1400 }
+    ] }
+  ],
+  "spots": { "window": [0, 42] }
+}

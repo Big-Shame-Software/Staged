@@ -1,0 +1,15 @@
+{
+  "format": "recipe/1",
+  "name": "drifts",
+  "about": "Four low snow drifts on the ground line; drawn only when the ground is snow.",
+  "group": "scenery",
+  "size": [2250, 44],
+  "parts": [
+    { "part": "drifts", "shapes": [
+      { "mound": [180, 0, 260, 44], "fill": "paper", "layer": 2, "sort": -10, "when": { "ground": "snow" } },
+      { "mound": [520, 0, 180, 30], "fill": "paper", "layer": 2, "sort": -10, "when": { "ground": "snow" } },
+      { "mound": [1700, 0, 240, 40], "fill": "paper", "layer": 2, "sort": -10, "when": { "ground": "snow" } },
+      { "mound": [2050, 0, 200, 32], "fill": "paper", "layer": 2, "sort": -10, "when": { "ground": "snow" } }
+    ] }
+  ]
+}

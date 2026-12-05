@@ -1,0 +1,15 @@
+{
+  "format": "recipe/1",
+  "name": "stool",
+  "about": "A stool with an ochre seat on two plum legs, its seat at 0.27 of a standing man.",
+  "group": "furniture",
+  "size": [90, "0.27h"],
+  "parts": [
+    { "part": "stool", "shapes": [
+      { "rect": [0, "0.27h-14", 90, 14], "fill": "ochre", "layer": 4, "sort": "0.27h-14" },
+      { "rect": [8, 0, 14, "0.27h-14"], "fill": "plum", "layer": 4, "sort": "0.27h-14" },
+      { "rect": [68, 0, 14, "0.27h-14"], "fill": "plum", "layer": 4, "sort": "0.27h-14" }
+    ] }
+  ],
+  "spots": { "stool": [45, 0] }
+}

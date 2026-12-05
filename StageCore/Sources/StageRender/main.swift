@@ -38,15 +38,40 @@ if let k = rest.firstIndex(of: "--clock") {
     clockOverride = v
     rest.removeSubrange(k...(k + 1))
 }
+// --samples N (optional): N stills per scene instead of one, at 0 and evenly through the scene to just before its end,
+// each at its own place on the reel clock. Files are <scene>@<k>.png. The parity check compares these before and after.
+var samples = 0
+if let k = rest.firstIndex(of: "--samples") {
+    guard rest.count > k + 1, let v = Int(rest[k + 1]), v >= 2, v <= 200 else {
+        FileHandle.standardError.write(Data("StageRender: --samples needs a whole number from 2 to 200\n".utf8))
+        exit(2)
+    }
+    samples = v
+    rest.removeSubrange(k...(k + 1))
+}
 guard rest.count == 2 else {
-    FileHandle.standardError.write(Data("usage: StageRender <staging.json> <outdir> [--clock S] | StageRender --check <reel> | StageRender --reference | StageRender --cast-sheet <dir>\n".utf8))
+    FileHandle.standardError.write(Data("usage: StageRender <staging.json> <outdir> [--clock S] [--samples N] | StageRender --check <reel> | StageRender --reference | StageRender --cast-sheet <dir>\n".utf8))
     exit(2)
 }
 do {
     let ids = try StageRunner.open(rest[0])
     try FileManager.default.createDirectory(atPath: rest[1], withIntermediateDirectories: true)
     var fails = 0
-    for (i, id) in ids.enumerated() {
+    for (i, id) in ids.enumerated() where samples > 0 {
+        let d = StageRunner.duration(sceneIndex: i)
+        for k in 0..<samples {
+            let t = k == samples - 1 ? max(0, d - 0.01) : d * Double(k) / Double(samples - 1)
+            let clock = clockOverride ?? StageRunner.reelTime(sceneIndex: i, localT: t)
+            if let img = StageRunner.image(sceneIndex: i, t: t, clock: clock) {
+                writePNG(img, to: rest[1] + "/" + id + "@" + String(k) + ".png")
+            } else {
+                print("FAIL \(id) t=\(t)")
+                fails += 1
+            }
+        }
+        print("ok   \(id)  \(samples) stills")
+    }
+    for (i, id) in ids.enumerated() where samples == 0 {
         // a fixed time per scene: the middle of the scene's own time, at least half a second
         let t = max(0.5, StageRunner.duration(sceneIndex: i) / 2)
         let clock = clockOverride ?? StageRunner.reelTime(sceneIndex: i, localT: t)

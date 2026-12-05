@@ -300,3 +300,29 @@ Made by: user
 **Alternatives:** Title cards only, balloons only or captions only; the full play as three reels, or a 20 to 30 minute version; keeping the dialect and remarks as written with a note, or cutting the remarks.
 **Consequences:** The format and engine need text on screen (balloon placement that avoids faces and other balloons) and a timed mark on an actor. The devil-ears mark is new art for approval. The abridgment, the respelling and each marked line are listed in the making-of guide.
 **Verified:** Not yet.
+
+## D-0024 — The 1.0 reel format (`staging/2`) and the recipe format (`recipe/1`)
+
+Date: 2026-11-29
+Status: Proposed
+Approval: User-approved
+Made by: lead (spec), approved by user
+
+**Decision:** 1.0 adds the reel format `staging/2`, which stays the format for every 1.x release; sets only add words, and a reel may say which version it `needs`. Every `staging/1` reel draws exactly as in 0.1.0. Set pieces are `recipe/1` files: shapes from the engine's existing path helpers and Printshop prints, with reuse, repeats, traits and seeds, and the spots, seats, windows, doors and buildable parts they give a scene. Recipes can be bundled, carried in a reel, or kept in a user library, and `StageRender --recipe` draws one. In a recipe, heights count up from the base (`[x, up]`); reels keep `y` counting down. Places have a frame (`street`, `room`, `open`) with bands, a row placed in order and pieces placed at a position, `morning` light and lit or dark windows; `era` and `modifiers` are reserved words. One `building` recipe with traits covers the Process City building types plus brownstone and tenement. Scenes gain script order (`"order": "script"`, with `with` and `after`), balloons from `say` and `think`, title cards, captions, cuts between shots, crowds and a timed `horns` mark. New verbs: sit on a seat, leave, window, carry, put, drive, stop, park, board, alight. Vehicles are actors, with an `old` and a `new` look. The street's middle shot is closer than the 0.1.0 outdoor shot. A bigoted line marked with horns also gets a short caption the first time in a reel, pointing to the note in the credits. The text face is chosen later from three candidates.
+**Why:** One format for all of 1.x keeps every reel playable in every later version. Pieces as data make them extensible by users and writable by a language model, which a one-off drawing function is not. Script order is the natural way to write a long play's dialogue.
+**Alternatives:** A new format per set; recipes in Swift; `y` counting down in recipes too (every height negative); per-actor clocks with waits for dialogue; one timeless vehicle look; keeping the 0.1.0 outdoor shot width.
+**Consequences:** The 0.1.0 pieces are rewritten as recipes under a pixel-parity gate; the log wall, peaks, drifts and snow stay as built-in parts to keep parity. New poses, the horns, vehicles, inks and the text face each need approval in Lightbox. The reel maker writes the same JSON a person would. The full spec is kept privately with the release plan; its public parts become the generated reference and a guide to recipes.
+**Verified:** Not yet: nothing is implemented.
+
+## D-0025 — Recipe details settled while building the engine
+
+Date: 2026-11-29
+Status: Implemented
+Approval: User-approved (2026-12-05)
+Made by: lead
+
+**Decision:** Amendments to D-0024's recipe format. In a recipe, `parts` is an ordered list. The outline ink is `stroke`. Draw order is given by `layer` and `sort` (counted up from the base) or `sortY`. Numbers may be written in standing heights (`"0.45h-14"`). `unless` joins `when`, and both can test the place's time, ground, weather, material and door as well as the piece's traits. A `traced` shape is a fill plus an outline drawn stroke by stroke. Three more shapes from the engine's helpers: `lines`, `mound` and `asterisk`. Frames (sky, ground, printed walls and floors, weather) and the log walls stay engine code; there are no built-in parts. Every recipe is bounded: at most 6 deep, 4,000 shapes drawn and 20,000 shapes visited per piece, counts held to safe ranges, and non-finite numbers refused, so a recipe from outside the app can't crash or stall a frame. `StageRender --samples N` draws N stills per scene, and `scripts/check-parity.sh` compares every bundled and test reel's stills, and the cast sheets, with `Tests/parity/0.1.0.md5`.
+**Why:** The 0.1.0 pieces must draw pixel for pixel as before (the chunk 2 gate). That needs exact draw order, ordered parts, the host's figure height for furniture, and the house's stroke-by-stroke build. A JSON object has no order, and `line` was both a shape and a field.
+**Alternatives:** A `depth` word only (can't reproduce 0.1.0's order); furniture heights as fixed numbers (wrong for a host with a different figure); built-in parts that call Swift (they would hide drawing in code and give a user recipe a way to run long loops).
+**Consequences:** Recipe authors see layer and sort numbers. A friendlier `depth` can be added later as shorthand. The 0.1.0 manifest is a permanent check that old reels never change.
+**Verified:** All 32 0.1.0 pieces (props, furniture, scenery, the house) are drawn from recipes. `swift test` gives 74 passed and 0 failed, including tests for hostile recipes. `check-parity.sh` gives 744 of 744 stills identical. HulotDemo stage parity is 11 of 11, the guard has 0 mismatches in 111, and Gate 3 passes. The Debug app build bundles the recipes. An independent review found crash and hang paths for untrusted recipes; they are fixed and tested. On 2026-12-05 the owner played the three bundled reels in the Debug build and found they look as before.

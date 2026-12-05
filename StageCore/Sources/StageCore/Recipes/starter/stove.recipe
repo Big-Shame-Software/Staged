@@ -1,0 +1,18 @@
+{
+  "format": "recipe/1",
+  "name": "stove",
+  "about": "A pot-bellied stove on four short legs, with a glowing door and a flue to the ceiling.",
+  "group": "furniture",
+  "size": [52, "0.6h"],
+  "parts": [
+    { "part": "stove", "shapes": [
+      { "oval": [0, "0.3h+4", 23, "0.3h-4"], "fill": "plum", "layer": 4 },
+      { "rect": [-26, "0.6h-2", 52, 16], "fill": "plum", "layer": 4 },
+      { "rect": [-18, 0, 12, 8], "fill": "plum", "layer": 4 },
+      { "rect": [6, 0, 12, 8], "fill": "plum", "layer": 4 },
+      { "rect": [-22, "0.09h", 44, "0.18h"], "fill": "ochre", "layer": 5 },
+      { "rect": [-7, "0.6h+14", 14, "-0.6h+2676"], "fill": "plum", "stroke": "none", "layer": 4, "sortY": 1000 }
+    ] }
+  ],
+  "spots": { "stove": [0, 0] }
+}

@@ -1,0 +1,37 @@
+{
+  "format": "recipe/1",
+  "name": "house",
+  "about": "A small house built on the plot in parts: a base, walls, a roof, a door, a window, a chimney, a step and a fence.",
+  "group": "building",
+  "size": [340, 520],
+  "parts": [
+    { "part": "base", "shapes": [
+      { "rect": [-170, 0, 340, 22], "fill": "grey", "traced": true, "layer": 5, "sort": 200 }
+    ] },
+    { "part": "walls", "shapes": [
+      { "poly": [[-130, 22], [-130, 372], [130, 372], [130, 22]], "fill": "$wall", "traced": true, "layer": 5, "sort": 200 }
+    ] },
+    { "part": "roof", "shapes": [
+      { "poly": [[-150, 372], [0, 520], [150, 372]], "fill": "red", "traced": true, "layer": 5, "sort": 200 }
+    ] },
+    { "part": "door", "shapes": [
+      { "rect": [-30, 22, 60, 182], "fill": "plum", "when": { "open": "yes" }, "traced": true, "layer": 5, "sort": 200 },
+      { "rect": [-30, 22, 60, 182], "fill": "umber", "unless": { "open": "yes" }, "traced": true, "layer": 5, "sort": 200 }
+    ] },
+    { "part": "window", "shapes": [
+      { "rect": [40, 120, 60, 60], "fill": "lit", "when": { "lit": "yes" }, "traced": true, "layer": 5, "sort": 200 },
+      { "rect": [40, 120, 60, 60], "fill": "sky", "unless": { "lit": "yes" }, "traced": true, "layer": 5, "sort": 200 }
+    ] },
+    { "part": "chimney", "shapes": [
+      { "rect": [70, 370, 36, 150], "fill": "grey", "traced": true, "layer": 5, "sort": 200 }
+    ] },
+    { "part": "step", "shapes": [
+      { "rect": [-44, -10, 88, 10], "fill": "grey", "traced": true, "layer": 5, "sort": 200 }
+    ] },
+    { "part": "fence", "shapes": [
+      { "lines": [[[-300, 0], [-300, 90]], [[-260, 0], [-260, 90]], [[-220, 0], [-220, 90]], [[-180, 0], [-180, 90]],
+                  [[-140, 0], [-140, 90]], [[-100, 0], [-100, 90]], [[-60, 0], [-60, 90]], [[-300, 70], [-60, 70]]],
+        "layer": 5, "sort": 0 }
+    ] }
+  ]
+}

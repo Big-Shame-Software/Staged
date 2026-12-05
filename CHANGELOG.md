@@ -4,7 +4,11 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+### Added
+- `StageRender --samples N` draws N stills of every scene instead of one. `scripts/check-parity.sh` uses it to check that every bundled and test reel, and the cast sheets, still draw the same pixels as in 0.1.0.
+
 ### Changed
+- The furniture, props, scenery and the built house are drawn from recipe files bundled with the app (format `recipe/1`), in place of code. Every reel draws exactly as before.
 - **Make your own reel**: the reference lists the named spots by kind of place, with the feature each one needs, and says how `[x, y]` points are measured. It adds the spots `stool`, `stool-2`, `plot` and `path-0` to `path-4`, which were missing. It lists every action field (`at`, `into`, `what`, `parts`, `on`), gives a JSON example for each gag and for the `built` key, and says that a prop-puppet bobs until the end of the scene.
 - **Make your own reel**: the first example makes its person from a cast block, and the guide explains cast blocks before preset looks. The reference describes what each preset look is drawn as, says how a child's size and a moustache are limited, and explains how to draw the cast sheets with `StageRender --cast-sheet`.
 

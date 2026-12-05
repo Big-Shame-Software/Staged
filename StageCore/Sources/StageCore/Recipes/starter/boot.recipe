@@ -1,0 +1,13 @@
+{
+  "format": "recipe/1",
+  "name": "boot",
+  "about": "A boot on a plate.",
+  "group": "prop",
+  "size": [48, 34],
+  "parts": [
+    { "part": "plate", "shapes": [ { "oval": [0, -4, 24, 6], "fill": "paper", "layer": 5 } ] },
+    { "part": "boot", "shapes": [
+      { "poly": [[-12, 24], [2, 24], [4, 6], [16, 2], [16, -2], [-12, -2]], "fill": "ochre", "layer": 5, "sort": -0.2 }
+    ] }
+  ]
+}

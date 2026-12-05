@@ -1,0 +1,12 @@
+{
+  "format": "recipe/1",
+  "name": "cheese",
+  "about": "A wedge of ochre cheese, sitting on a table top.",
+  "group": "prop",
+  "size": [40, 16],
+  "parts": [
+    { "part": "cheese", "shapes": [
+      { "poly": [[-20, 0], [20, 0], [20, -16]], "fill": "ochre", "layer": 5 }
+    ] }
+  ]
+}

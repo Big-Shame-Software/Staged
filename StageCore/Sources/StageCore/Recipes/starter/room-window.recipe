@@ -1,0 +1,37 @@
+{
+  "format": "recipe/1",
+  "name": "room-window",
+  "about": "A window high on the back wall, split by a bar, with snow falling past it and stars at night.",
+  "group": "building",
+  "size": [320, 340],
+  "parts": [
+    { "part": "window", "shapes": [
+      { "rect": [0, 790, 320, 340], "fill": "night-sky", "when": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "rect": [0, 790, 320, 340], "fill": "paper", "unless": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "oval": [270, 964, 3.5, 3.5], "fill": "paper", "stroke": "none", "when": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "oval": [72, 898, 3.5, 3.5], "fill": "paper", "stroke": "none", "when": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "oval": [45, 953, 3.5, 3.5], "fill": "paper", "stroke": "none", "when": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "oval": [263, 917, 3.5, 3.5], "fill": "paper", "stroke": "none", "when": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "oval": [223, 1058, 3.5, 3.5], "fill": "paper", "stroke": "none", "when": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "oval": [283, 1048, 3.5, 3.5], "fill": "paper", "stroke": "none", "when": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "oval": [242, 913, 3.5, 3.5], "fill": "paper", "stroke": "none", "when": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "oval": [39, 1003, 3.5, 3.5], "fill": "paper", "stroke": "none", "when": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "oval": [125, 939, 3.5, 3.5], "fill": "paper", "stroke": "none", "when": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "oval": [73, 1084, 3.5, 3.5], "fill": "paper", "stroke": "none", "when": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "oval": [277, 996, 3.5, 3.5], "fill": "paper", "stroke": "none", "when": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "oval": [82, 1036, 3.5, 3.5], "fill": "paper", "stroke": "none", "when": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "oval": [248, 999, 3.5, 3.5], "fill": "paper", "stroke": "none", "when": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "oval": [219, 1039, 3.5, 3.5], "fill": "paper", "stroke": "none", "when": { "time": "night" }, "layer": 5, "sortY": 1400 },
+      { "rect": [0, 790, 320, 340], "layer": 5, "sortY": 1400 },
+      { "line": [[160, 1130], [160, 790]], "layer": 5, "sortY": 1400 },
+      { "asterisk": [30, 1090, 14, 3], "layer": 6, "sortY": 100000, "weight": 1.2 },
+      { "asterisk": [70, 993, 14, 3], "layer": 6, "sortY": 100000, "weight": 1.2 },
+      { "asterisk": [110, 896, 14, 3], "layer": 6, "sortY": 100000, "weight": 1.2 },
+      { "asterisk": [150, 1029, 14, 3], "layer": 6, "sortY": 100000, "weight": 1.2 },
+      { "asterisk": [190, 932, 14, 3], "layer": 6, "sortY": 100000, "weight": 1.2 },
+      { "asterisk": [230, 1065, 14, 3], "layer": 6, "sortY": 100000, "weight": 1.2 },
+      { "asterisk": [270, 968, 14, 3], "layer": 6, "sortY": 100000, "weight": 1.2 }
+    ] }
+  ],
+  "spots": { "window": [160, 790] }
+}

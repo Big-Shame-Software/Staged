@@ -1,0 +1,13 @@
+{
+  "format": "recipe/1",
+  "name": "cupboard",
+  "about": "A tall plum cupboard on the back wall, on the floor, with an ochre door seam.",
+  "group": "furniture",
+  "size": [180, "1.3h"],
+  "parts": [
+    { "part": "cupboard", "shapes": [
+      { "rect": [0, 0, 180, "1.3h"], "fill": "plum", "layer": 4 },
+      { "line": [[90, "1.3h"], [90, 0]], "stroke": "ochre", "layer": 5, "weight": 2 }
+    ] }
+  ]
+}

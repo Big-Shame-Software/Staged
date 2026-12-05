@@ -8,7 +8,7 @@ let package = Package(
     platforms: [.macOS("27.0")],
     products: [.library(name: "StageCore", targets: ["StageCore"])],
     targets: [
-        .target(name: "StageCore"),
+        .target(name: "StageCore", resources: [.copy("Recipes")]),   // the bundled recipes (recipe/1)
         .executableTarget(name: "StageRender", dependencies: ["StageCore"]),   // the parity tool: renders with no host
         .testTarget(name: "StageCoreTests", dependencies: ["StageCore"]),
     ]

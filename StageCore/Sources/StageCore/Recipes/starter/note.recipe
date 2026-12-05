@@ -1,0 +1,12 @@
+{
+  "format": "recipe/1",
+  "name": "note",
+  "about": "A sheet of paper, lying on a table top.",
+  "group": "prop",
+  "size": [28, 16],
+  "parts": [
+    { "part": "note", "shapes": [
+      { "rect": [-14, 0, 28, 16], "fill": "paper", "layer": 5 }
+    ] }
+  ]
+}

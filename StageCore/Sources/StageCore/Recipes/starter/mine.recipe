@@ -1,0 +1,17 @@
+{
+  "format": "recipe/1",
+  "name": "mine",
+  "about": "A grey hill with a timbered mine entrance cut into it.",
+  "group": "building",
+  "size": [1200, 1050],
+  "parts": [
+    { "part": "mine", "shapes": [
+      { "poly": [[0, 0], [100, 930], [600, 1050], [1000, 910], [1200, 0]], "fill": "grey", "layer": 2 },
+      { "rect": [320, 0, 160, 500], "fill": "plum", "layer": 3 },
+      { "rect": [300, 0, 20, 500], "fill": "ochre", "layer": 4 },
+      { "rect": [480, 0, 20, 500], "fill": "ochre", "layer": 4 },
+      { "rect": [290, 498, 220, 24], "fill": "ochre", "layer": 4 }
+    ] }
+  ],
+  "spots": { "mine-door": [400, 0] }
+}

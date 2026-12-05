@@ -186,6 +186,16 @@ public enum StageKit {
         return m
     }
 
+    /// Draws a bundled recipe at `base` into the kit's marks, with the place's context (time, ground, weather, material,
+    /// the door, and the standing height). Each spot the recipe gives becomes an anchor: under its own name, or under
+    /// the name `rename` gives it.
+    public static func piece(_ name: String, at base: CGPoint, _ p: PlaceSpec, doorOpen: Bool = false, rename: [String: String] = [:],
+                             _ m: inout [Mark], _ a: inout [String: CGPoint]) {
+        let out = RecipeDraw.draw(RecipePiece(recipe: name, base: base), RecipeContext.of(p, doorOpen: doorOpen))
+        m.append(contentsOf: out.marks)
+        for (k, v) in out.spots { a[rename[k] ?? k] = v }
+    }
+
     /// Records one feature: the bounds of the marks drawn since `from`, measured.
     public static func measure(_ name: String, _ m: [Mark], from: Int, support: CGFloat, _ placed: inout [PlacedFeature]) {
         guard from < m.count else { return }
@@ -207,14 +217,12 @@ public enum StageKit {
             measure("peaks", m, from: s, support: horizon, &placed)
         }
         // the cliff: a rock with its top flat at y 1250, falling away under the cabin's right end
-        let top: CGFloat = 1250, edge: CGFloat = 1280
-        m.append(M(polyP([CGPoint(x: 700, y: horizon), CGPoint(x: 760, y: top), CGPoint(x: edge, y: top),
-                          CGPoint(x: 1200, y: 1420), CGPoint(x: 1260, y: horizon)]), fill: .grey, layer: 2, sortY: horizon))
+        let top: CGFloat = 1250
+        piece("cliff", at: CGPoint(x: 700, y: horizon), p, &m, &a)
         if feats.contains("cliff-edge") {
             // the drop: two posts run at an angle from under the logs down to the cliff face; sky under the overhang
             let s = m.count
-            m.append(M(polyP([CGPoint(x: 1440, y: top), CGPoint(x: 1233, y: 1350)], closed: false), fill: nil, stroke: .plum, layer: 3, sortY: 1400, line: 2.4))
-            m.append(M(polyP([CGPoint(x: 1520, y: top), CGPoint(x: 1205, y: 1410)], closed: false), fill: nil, stroke: .plum, layer: 3, sortY: 1400, line: 2.4))
+            piece("cliff-edge", at: CGPoint(x: 1280, y: top), p, &m, &a)
             measure("cliff-edge overhang x 1280-1560 over sky (deliberate)", m, from: s, support: top, &placed)
             placed[placed.count - 1].deliberate = true
         }
@@ -225,27 +233,19 @@ public enum StageKit {
         measure("cabin logs", m, from: s0, support: top, &placed)
         // roof with a snow cap
         let s1 = m.count
-        m.append(M(polyP([CGPoint(x: cx0 - 40, y: wallTop), CGPoint(x: 1280, y: 640), CGPoint(x: cx1 + 40, y: wallTop)]), fill: .grey, layer: 5, sortY: 900))
-        if snow {
-            m.append(M(polyP([CGPoint(x: 1148, y: 712), CGPoint(x: 1280, y: 640), CGPoint(x: 1412, y: 712)]), fill: .paper, layer: 6, sortY: 905))
-        }
+        piece("cabin", at: CGPoint(x: 1280, y: top), p, &m, &a)     // the roof and its snow cap; sets cabin-floor
         measure("roof", m, from: s1, support: wallTop, &placed)
         if feats.contains("door") {
             let s = m.count
-            m.append(M(rectP(1080, 1040, 80, top - 1040), fill: .wood, layer: 7, sortY: 1400))
-            a["door"] = CGPoint(x: 1120, y: top)
+            piece("cabin-door", at: CGPoint(x: 1120, y: top), p, &m, &a)
             measure("door", m, from: s, support: top, &placed)
         }
         if feats.contains("window") {
             let s = m.count
-            m.append(M(rectP(1360, 960, 90, 84), fill: p.time == "night" ? .lit : .paper, layer: 7, sortY: 1400))
-            m.append(M(rectP(1360, 960, 90, 84), fill: nil, layer: 7, sortY: 1400))
-            a["window"] = CGPoint(x: 1405, y: 1002)
+            piece("cabin-window", at: CGPoint(x: 1405, y: 1044), p, &m, &a)
             measure("window", m, from: s, support: 1044, &placed)
         }
         if feats.contains("drifts") { let s = m.count; drifts(&m, snow: snow); measure("drifts", m, from: s, support: horizon, &placed) }
-        a["cabin-floor"] = CGPoint(x: 1280, y: top)
-        a["cliff-top"] = CGPoint(x: 790, y: top)
     }
 
     // MARK: interior: logs on the wall, a plank floor; stove, table, stools, door, window and lamp placed by rule
@@ -273,9 +273,6 @@ public enum StageKit {
     public static func interior(_ p: PlaceSpec, _ doorOpen: Bool, _ m: inout [Mark], _ a: inout [String: CGPoint], _ placed: inout [PlacedFeature]) {
         let h = StageHooks.standingHeight("prospector") ?? 115.5   // the reference figure: the prospector, a standing man
         let tableTop = horizon - 0.45 * h                     // table top at 0.45 of a standing man
-        let seatTop = horizon - 0.27 * h                      // stool seat at 0.27
-        let stoveH = 0.6 * h                                  // stove body at 0.6
-        let doorH = 1.25 * h                                  // door at 1.25
         // walls: the material word chooses the print. Plank and stone go through Printshop's rule table; logs are the
         // kit's own drawing, because Printshop has no log print. Every choice is logged.
         let s0 = m.count
@@ -308,126 +305,62 @@ public enum StageKit {
             case "stove":
                 // rule: against the left wall, on the floor: a round body on four short legs, a glowing door, and a flue
                 // that runs unbroken from the top of the body to the ceiling
-                let cx: CGFloat = 330
-                let bodyTop = horizon - stoveH
-                // pot-bellied: a round body, taller than it is wide, with short legs
-                m.append(M(CGPath(ellipseIn: CGRect(x: cx - 23, y: bodyTop, width: 46, height: stoveH - 8), transform: nil), fill: .plum, layer: 4, sortY: horizon))
-                m.append(M(rectP(cx - 26, bodyTop - 14, 52, 16), fill: .plum, layer: 4, sortY: horizon))
-                for lx in [cx - 18, cx + 6] { m.append(M(rectP(lx, horizon - 8, 12, 8), fill: .plum, layer: 4, sortY: horizon)) }
-                m.append(M(rectP(cx - 22, bodyTop + 0.55 * stoveH, 44, 0.3 * stoveH), fill: .ochre, layer: 5, sortY: horizon))
-                m.append(M(rectP(cx - 7, -1000, 14, bodyTop - 14 + 1000), fill: .plum, stroke: nil, layer: 4, sortY: 1000))
-                a["stove"] = CGPoint(x: cx, y: horizon)
+                // pot-bellied: a round body, taller than it is wide, with short legs (recipe: stove, heights from h)
+                piece("stove", at: CGPoint(x: 330, y: horizon), p, &m, &a)
                 measure("stove", m, from: s, support: horizon, &placed)
             case "table":
-                // rule: a small table at the centre of the floor, its top at 0.45 of a standing man
-                let x0: CGFloat = 1000, x1: CGFloat = 1300
-                m.append(M(rectP(x0, tableTop, x1 - x0, 14), fill: .ochre, layer: 4, sortY: tableTop + 14))
-                m.append(M(rectP(x0 + 20, tableTop + 14, 20, horizon - tableTop - 14), fill: .plum, layer: 4, sortY: tableTop + 14))
-                m.append(M(rectP(x1 - 40, tableTop + 14, 20, horizon - tableTop - 14), fill: .plum, layer: 4, sortY: tableTop + 14))
-                a["table"] = CGPoint(x: (x0 + x1) / 2, y: horizon)
-                a["table-top"] = CGPoint(x: (x0 + x1) / 2, y: tableTop)
-                a["boot-plate"] = CGPoint(x: x0 + 40, y: tableTop)       // in front of the man at the left end
-                a["fork-at"] = CGPoint(x: x0 + 80, y: tableTop)
-                a["roll-at"] = CGPoint(x: x0 + 150, y: tableTop)
+                // rule: a small table at the centre of the floor, its top at 0.45 of a standing man (recipe: table)
+                piece("table", at: CGPoint(x: 1150, y: horizon), p, &m, &a)
                 measure("table", m, from: s, support: horizon, &placed)
             case "stool":
                 // rule: tucked at a table end, one each side; the seat at 0.27 of a standing man
                 stoolCount += 1
                 let sx: CGFloat = stoolCount == 1 ? 930 : 1260
-                m.append(M(rectP(sx, seatTop, 90, 14), fill: .ochre, layer: 4, sortY: seatTop + 14))
-                m.append(M(rectP(sx + 8, seatTop + 14, 14, horizon - seatTop - 14), fill: .plum, layer: 4, sortY: seatTop + 14))
-                m.append(M(rectP(sx + 68, seatTop + 14, 14, horizon - seatTop - 14), fill: .plum, layer: 4, sortY: seatTop + 14))
                 let key = stoolCount == 1 ? "stool" : "stool-2"
-                a[key] = CGPoint(x: sx + 45, y: horizon)
+                piece("stool", at: CGPoint(x: sx, y: horizon), p, rename: ["stool": key], &m, &a)   // recipe: stool
                 measure(key, m, from: s, support: horizon, &placed)
             case "window":
                 // rule: high on the back wall, above the table, snow showing outside: the only snow indoors, besides a door wedge
-                let x: CGFloat = 1300, y: CGFloat = 560, w: CGFloat = 320, hh: CGFloat = 340
-                // at night the pane shows the dark outside; the snow still falls in it
-                m.append(M(rectP(x, y, w, hh), fill: p.time == "night" ? .nightSky : .paper, layer: 5, sortY: 1400))
-                if p.time == "night" {
-                    // stars in the night pane: a few small dots from a fixed seed, so every frame of the reel agrees
-                    var k2: UInt64 = 0x57A25
-                    for _ in 0..<14 {
-                        k2 = k2 &* 6364136223846793005 &+ 1442695040888963407
-                        let sx = x + 20 + CGFloat((k2 >> 33) % UInt64(w - 40))
-                        let sy = y + 20 + CGFloat((k2 >> 13) % UInt64(hh - 40))
-                        m.append(M(ovalP(sx, sy, 3.5, 3.5), fill: .paper, stroke: nil, layer: 5, sortY: 1400))
-                    }
-                }
-                m.append(M(rectP(x, y, w, hh), fill: nil, layer: 5, sortY: 1400))
-                m.append(M(polyP([CGPoint(x: x + w / 2, y: y), CGPoint(x: x + w / 2, y: y + hh)], closed: false), fill: nil, layer: 5, sortY: 1400))
-                for k in 0..<7 { snowflake(&m, CGPoint(x: x + 30 + CGFloat(k) * 40, y: y + 40 + CGFloat((k * 97) % 230)), size: 14, layer: 6) }
-                a["window"] = CGPoint(x: x + w / 2, y: y + hh)
-                measure("window", m, from: s, support: y + hh, &placed)
+                // at night the pane shows the dark outside (stars, recipe: room-window); the snow still falls in it
+                piece("room-window", at: CGPoint(x: 1300, y: horizon), p, &m, &a)
+                measure("window", m, from: s, support: 900, &placed)
             case "door":
                 // rule: on the right-hand wall, standing on the floor, at 1.25 of a standing man; open or shut
-                let x: CGFloat = 1820, y = horizon - doorH
-                if doorOpen {
-                    m.append(M(rectP(x, y, 150, doorH), fill: .plum, layer: 4, sortY: horizon))             // the opening
-                    m.append(M(rectP(x, y, 40, doorH), fill: .wood, layer: 4, sortY: horizon + 1))         // the door, swung in
-                    m.append(M(rectP(x, y, 40, doorH), fill: nil, layer: 4, sortY: horizon + 1))
-                    a["door"] = CGPoint(x: x + 60, y: horizon)
-                } else {
-                    m.append(M(rectP(x, y, 150, doorH), fill: .wood, layer: 4, sortY: horizon))
-                    m.append(M(rectP(x, y, 150, doorH), fill: nil, layer: 4, sortY: horizon))
-                    m.append(M(polyP([CGPoint(x: x + 120, y: horizon - 0.5 * doorH), CGPoint(x: x + 120, y: horizon - 0.45 * doorH)], closed: false), fill: nil, layer: 4, sortY: horizon))
-                    a["door"] = CGPoint(x: x + 75, y: horizon)
-                }
+                // the opening (plum) and the door swung in (wood) when open; the shut door with its handle line (recipe: room-door)
+                piece("room-door", at: CGPoint(x: 1820, y: horizon), p, doorOpen: doorOpen, &m, &a)
+                a["door"] = CGPoint(x: 1820 + (doorOpen ? 60 : 75), y: horizon)   // the door's spot depends on the door's state
                 measure("door", m, from: s, support: horizon, &placed)
             case "bar":
                 // rule: a counter along the back wall, standing on the floor, with posts at both ends
-                m.append(M(rectP(1450, 1380, 600, 40), fill: .ochre, layer: 4, sortY: 1420))
-                m.append(M(rectP(1470, 1420, 18, horizon - 1420), fill: .plum, layer: 4, sortY: 1420))
-                m.append(M(rectP(2012, 1420, 18, horizon - 1420), fill: .plum, layer: 4, sortY: 1420))
-                a["bar"] = CGPoint(x: 1750, y: horizon)
+                piece("bar", at: CGPoint(x: 1450, y: horizon), p, &m, &a)
                 measure("bar", m, from: s, support: horizon, &placed)
             case "dance-floor":
                 // rule: a pale floor patch on the floor line, the dancers stand on it
-                m.append(M(rectP(600, horizon, 900, 46), fill: .paper, layer: 2, sortY: horizon + 1))
-                a["dance-floor"] = CGPoint(x: 1050, y: horizon)
-                a["dance-1"] = CGPoint(x: 760, y: horizon); a["dance-2"] = CGPoint(x: 960, y: horizon); a["dance-3"] = CGPoint(x: 1240, y: horizon)
+                piece("dance-floor", at: CGPoint(x: 600, y: horizon), p, &m, &a)   // the pale patch; sets the dancer spots
                 measure("dance floor", m, from: s, support: horizon + 46, &placed)
             case "bowl", "cheese", "fiddle", "note":
-                // rule: a small thing on the table top, at the table's left end; each is one small shape
-                let x: CGFloat = 1040, y = tableTop
-                switch f {
-                case "bowl":   m.append(M(CGPath(ellipseIn: CGRect(x: x - 22, y: y - 14, width: 44, height: 16), transform: nil), fill: .paper, layer: 5, sortY: y))
-                case "cheese": m.append(M(polyP([CGPoint(x: x - 20, y: y), CGPoint(x: x + 20, y: y), CGPoint(x: x + 20, y: y - 16)]), fill: .ochre, layer: 5, sortY: y))
-                case "fiddle": m.append(M(CGPath(ellipseIn: CGRect(x: x - 16, y: y - 22, width: 32, height: 22), transform: nil), fill: .ochre, layer: 5, sortY: y))
-                default:       m.append(M(rectP(x - 14, y - 16, 28, 16), fill: .paper, layer: 5, sortY: y))
-                }
+                // rule: a small thing on the table top, at the table's left end; each is one small shape (recipe: the name)
+                piece(f, at: CGPoint(x: 1040, y: tableTop), p, &m, &a)
                 measure(f, m, from: s, support: tableTop, &placed)
             case "cupboard":
-                // rule: a tall cupboard on the back wall, on the floor, to the right of the stove
-                m.append(M(rectP(1600, horizon - 1.3 * h, 180, 1.3 * h), fill: .plum, layer: 4, sortY: horizon))
-                m.append(M(polyP([CGPoint(x: 1690, y: horizon - 1.3 * h), CGPoint(x: 1690, y: horizon)], closed: false), fill: nil, stroke: .ochre, layer: 5, sortY: horizon, line: 2))
+                // rule: a tall cupboard on the back wall, on the floor, to the right of the stove (recipe: cupboard)
+                piece("cupboard", at: CGPoint(x: 1600, y: horizon), p, &m, &a)
                 measure("cupboard", m, from: s, support: horizon, &placed)
             case "shelf":
-                // rule: a plank shelf on the back wall, high on the left, with two small things on it
-                let y = horizon - 1.2 * h
-                m.append(M(rectP(60, y, 300, 12), fill: .ochre, layer: 5, sortY: y))
-                m.append(M(rectP(90, y - 20, 22, 20), fill: .paper, layer: 5, sortY: y))
-                m.append(M(rectP(240, y - 26, 26, 26), fill: .red, layer: 5, sortY: y))
-                measure("shelf", m, from: s, support: y + 12, &placed)
+                // rule: a plank shelf on the back wall, high on the left, with two small things on it (recipe: shelf)
+                piece("shelf", at: CGPoint(x: 60, y: horizon), p, &m, &a)
+                measure("shelf", m, from: s, support: horizon - 1.2 * h + 12, &placed)
             case "stairs":
-                // rule: a flight of steps on the right, rising from the floor, stepped rectangles
-                for k in 0..<6 {
-                    let top = horizon - CGFloat(k + 1) * 42
-                    m.append(M(rectP(1700 + CGFloat(k) * 40, top, 40 + 0, horizon - top), fill: .wood, layer: 4, sortY: horizon))
-                }
+                // rule: a flight of steps on the right, rising from the floor, stepped rectangles (recipe: stairs)
+                piece("stairs", at: CGPoint(x: 1700, y: horizon), p, &m, &a)
                 measure("stairs", m, from: s, support: horizon, &placed)
             case "clock":
-                // rule: on the back wall, above the bar: a round face with two hands
-                m.append(M(CGPath(ellipseIn: CGRect(x: 1080, y: 520, width: 90, height: 90), transform: nil), fill: .paper, layer: 5, sortY: 1400))
-                m.append(M(polyP([CGPoint(x: 1125, y: 565), CGPoint(x: 1125, y: 536)], closed: false), fill: nil, stroke: .plum, layer: 5, sortY: 1400, line: 2))
-                m.append(M(polyP([CGPoint(x: 1125, y: 565), CGPoint(x: 1146, y: 575)], closed: false), fill: nil, stroke: .plum, layer: 5, sortY: 1400, line: 2))
+                // rule: on the back wall, above the bar: a round face with two hands (recipe: clock)
+                piece("clock", at: CGPoint(x: 1125, y: horizon), p, &m, &a)
                 measure("clock", m, from: s, support: 610, &placed)
             case "lamp":
-                // rule: on the table top, the level's one red accent, at the table's right end
-                let x: CGFloat = 1200
-                m.append(M(rectP(x - 6, tableTop - 34, 12, 34), fill: .plum, layer: 5, sortY: tableTop))
-                m.append(M(ovalP(x, tableTop - 42, 18, 14), fill: .red, layer: 5, sortY: tableTop, accent: true))
+                // rule: on the table top, the level's one red accent, at the table's right end (recipe: lamp)
+                piece("lamp", at: CGPoint(x: 1200, y: tableTop), p, &m, &a)
                 measure("lamp", m, from: s, support: tableTop, &placed)
             default:
                 break
@@ -448,8 +381,7 @@ public enum StageKit {
         if feats.contains("slope") {
             // the pass: the slope rises from the left to the top right; the climbers stand on its top edge
             let s = m.count
-            m.append(M(polyP([CGPoint(x: -200, y: horizon), CGPoint(x: -200, y: 1260), CGPoint(x: 700, y: 1000), CGPoint(x: 1500, y: 520),
-                              CGPoint(x: 2200, y: 380), CGPoint(x: 2200, y: horizon)]), fill: .paper, layer: 2, sortY: horizon))
+            piece("slope", at: CGPoint(x: -200, y: horizon), p, &m, &a)
             measure("slope", m, from: s, support: horizon, &placed)
             for k in 0..<5 {
                 let x = CGFloat(100 + k * 260)
@@ -459,29 +391,19 @@ public enum StageKit {
         if feats.contains("mine") {
             // the mine: a hill with a timbered entrance
             let s = m.count
-            m.append(M(polyP([CGPoint(x: 900, y: horizon), CGPoint(x: 1000, y: 760), CGPoint(x: 1500, y: 640), CGPoint(x: 1900, y: 780), CGPoint(x: 2100, y: horizon)]), fill: .grey, layer: 2, sortY: horizon))
-            m.append(M(rectP(1220, 1190, 160, horizon - 1190), fill: .plum, layer: 3, sortY: horizon))
-            m.append(M(rectP(1200, 1190, 20, horizon - 1190), fill: .ochre, layer: 4, sortY: horizon))
-            m.append(M(rectP(1380, 1190, 20, horizon - 1190), fill: .ochre, layer: 4, sortY: horizon))
-            m.append(M(rectP(1190, 1168, 220, 24), fill: .ochre, layer: 4, sortY: horizon))
+            piece("mine", at: CGPoint(x: 900, y: horizon), p, &m, &a)
             measure("mine", m, from: s, support: horizon, &placed)
-            a["mine-door"] = CGPoint(x: 1300, y: horizon)
         }
         if feats.contains("sluice") {
             let s = m.count
-            m.append(M(rectP(1480, 1560, 420, 30), fill: .ochre, layer: 4, sortY: 1590))
-            m.append(M(rectP(1490, 1590, 14, horizon - 1590), fill: .plum, layer: 4, sortY: 1590))
-            m.append(M(rectP(1870, 1590, 14, horizon - 1590), fill: .plum, layer: 4, sortY: 1590))
+            piece("sluice", at: CGPoint(x: 1480, y: horizon), p, &m, &a)
             measure("sluice", m, from: s, support: horizon, &placed)
-            a["sluice"] = CGPoint(x: 1700, y: horizon)
         }
         if feats.contains("stake") {
             // the claim stake: a post with a red flag, the one red accent of the claim
             let s = m.count
-            m.append(M(rectP(1990, 1180, 12, horizon - 1180), fill: .plum, layer: 4, sortY: horizon))
-            m.append(M(polyP([CGPoint(x: 2002, y: 1180), CGPoint(x: 2060, y: 1200), CGPoint(x: 2002, y: 1222)]), fill: .red, layer: 5, sortY: 1200, accent: true))
+            piece("stake", at: CGPoint(x: 1990, y: horizon), p, &m, &a)
             measure("stake", m, from: s, support: horizon, &placed)
-            a["stake"] = CGPoint(x: 1996, y: horizon)
         }
         a["edge"] = CGPoint(x: 260, y: horizon)
     }
@@ -527,10 +449,9 @@ public enum StageKit {
 
     /// Drifts as low mounds: a dome on the ground line with a plum top line.
     public static func drifts(_ m: inout [Mark], snow: Bool) {
-        guard snow else { return }
-        for (x, w, h) in [(180.0, 260.0, 44.0), (520.0, 180.0, 30.0), (1700.0, 240.0, 40.0), (2050.0, 200.0, 32.0)] {
-            m.append(M(mound(CGFloat(x), CGFloat(w), CGFloat(h)), fill: .paper, layer: 2, sortY: horizon + 10))
-        }
+        // the bundled recipe "drifts": four mounds, drawn only on snow
+        m.append(contentsOf: RecipeDraw.draw(RecipePiece(recipe: "drifts", base: CGPoint(x: 0, y: horizon)),
+                                             RecipeContext(values: ["ground": snow ? "snow" : "none"])).marks)
     }
 
     /// A dome from (x0, horizon) to (x0 + w, horizon), peaking h above the ground line.
@@ -543,13 +464,9 @@ public enum StageKit {
     }
 
     public static func peaks(_ m: inout [Mark], snow: Bool) {
-        for (x0, x1, x2, top) in [(-200.0, 380.0, 700.0, 980.0), (1500.0, 1900.0, 2300.0, 860.0)] {
-            m.append(M(polyP([CGPoint(x: CGFloat(x0), y: horizon), CGPoint(x: CGFloat(x1), y: CGFloat(top)), CGPoint(x: CGFloat(x2), y: horizon)]), fill: .grey, layer: 1, sortY: 1000))
-            if snow {
-                let mid = CGFloat(x1), cap: CGFloat = CGFloat(top) + 90
-                m.append(M(polyP([CGPoint(x: mid - 150, y: cap), CGPoint(x: mid, y: CGFloat(top)), CGPoint(x: mid + 150, y: cap)]), fill: .paper, layer: 2, sortY: 1000))
-            }
-        }
+        // the bundled recipe "peaks": two peaks, each with a snow cap when the ground is snow
+        m.append(contentsOf: RecipeDraw.draw(RecipePiece(recipe: "peaks", base: CGPoint(x: 0, y: horizon)),
+                                             RecipeContext(values: ["ground": snow ? "snow" : "none"])).marks)
     }
 
     /// A three-arm snowflake (the Phase 4b asterisk, in paper with a plum hairline).

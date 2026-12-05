@@ -1,0 +1,17 @@
+{
+  "format": "recipe/1",
+  "name": "room-door",
+  "about": "A door in the right-hand wall, standing 1.25 of a standing man high; open, it shows the dark and the door swung in.",
+  "group": "building",
+  "size": [150, "1.25h"],
+  "parts": [
+    { "part": "door", "shapes": [
+      { "rect": [0, 0, 150, "1.25h"], "fill": "plum", "when": { "open": "yes" }, "layer": 4 },
+      { "rect": [0, 0, 40, "1.25h"], "fill": "wood", "when": { "open": "yes" }, "layer": 4, "sort": -1 },
+      { "rect": [0, 0, 40, "1.25h"], "when": { "open": "yes" }, "layer": 4, "sort": -1 },
+      { "rect": [0, 0, 150, "1.25h"], "fill": "wood", "unless": { "open": "yes" }, "layer": 4 },
+      { "rect": [0, 0, 150, "1.25h"], "unless": { "open": "yes" }, "layer": 4 },
+      { "line": [[120, "0.625h"], [120, "0.5625h"]], "unless": { "open": "yes" }, "layer": 4 }
+    ] }
+  ]
+}

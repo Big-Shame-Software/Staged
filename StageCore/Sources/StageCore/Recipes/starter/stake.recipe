@@ -1,0 +1,14 @@
+{
+  "format": "recipe/1",
+  "name": "stake",
+  "about": "A claim stake: a plum post with one red flag, the claim's red accent.",
+  "group": "prop",
+  "size": [70, 510],
+  "parts": [
+    { "part": "stake", "shapes": [
+      { "rect": [0, 0, 12, 510], "fill": "plum", "layer": 4 },
+      { "poly": [[12, 510], [70, 490], [12, 468]], "fill": "red", "layer": 5, "sortY": 1200, "accent": true }
+    ] }
+  ],
+  "spots": { "stake": [6, 0] }
+}

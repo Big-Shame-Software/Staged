@@ -1,0 +1,17 @@
+{
+  "format": "recipe/1",
+  "name": "stairs",
+  "about": "A flight of six wooden steps rising from the floor on the right.",
+  "group": "building",
+  "size": [240, 252],
+  "parts": [
+    { "part": "stairs", "shapes": [
+      { "rect": [0, 0, 40, 42], "fill": "wood", "layer": 4 },
+      { "rect": [40, 0, 40, 84], "fill": "wood", "layer": 4 },
+      { "rect": [80, 0, 40, 126], "fill": "wood", "layer": 4 },
+      { "rect": [120, 0, 40, 168], "fill": "wood", "layer": 4 },
+      { "rect": [160, 0, 40, 210], "fill": "wood", "layer": 4 },
+      { "rect": [200, 0, 40, 252], "fill": "wood", "layer": 4 }
+    ] }
+  ]
+}

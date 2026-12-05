@@ -60,11 +60,11 @@ Closed: bss-check.sh . --push clean; only warning: no origin remote yet (2026-11
 The identity gate passes with no findings (source, settings, git, built app).
 Source: bss-release SKILL.md §B.9
 
-## [task] rel-push: Owner approved the push; gh user is big-shame-bot {area: Release, tags: release}
+## [task] rel-push: Owner approved the push; gh user is big-shame-bot {area: Release, tags: release, lane: then}
 Public action: ask first.
 Source: bss-release SKILL.md §B.10
 
-## [task] rel-a11y-inspector: Accessibility Inspector pass (owner, once) {area: Release, tags: 2.0}
+## [task] rel-a11y-inspector: Accessibility Inspector pass (owner, once) {area: Release, tags: 2.0, lane: next}
 Moved to 2.0 as accessibility-2.0 (owner, 2026-11-25). Not a 1.0 release item.
 Owner checks with Accessibility Inspector: sidebar rows ("Scene 3, The boot dinner"), Play/Pause, Previous/Next scene, Speed 0.5×/1×/2×/4×, Scrub with its value, the picture's scene name, Shot. In-process accessibility queries cannot see SwiftUI's controls, so this is the check.
 Source: owner's answer
@@ -74,7 +74,7 @@ Closed: Owner: drag onto the window and the Dock icon passed (2026-11-25).
 Drop onto the window opens the file in the Opened list; drop onto the Dock icon does the same. The self-test covers the window's drop handler; the real pointer drag is for the owner.
 Source: owner's review
 
-## [task] rel-org: Org profile updated if the app list changed {area: Release, tags: release}
+## [task] rel-org: Org profile updated if the app list changed {area: Release, tags: release, lane: then}
 BigShame/org-profile, gated too.
 Source: bss-release SKILL.md §B.11
 
@@ -116,7 +116,7 @@ Closed: Owner checks passed (docs/manual-checks.md); accessibility moved to 2.0.
 The owner works through the Manual Checks list (`docs/manual-checks.md`): the spoken labels, drag onto the window and the Dock, and the About and Help read-through. Also check the icon's dark and tinted appearance in Finder and the Dock, which could not be switched from here.
 Source: owner's review
 
-## [task] cast-hijab: A hijab as a headwear value {area: Cast, tags: cast, later}
+## [task] cast-hijab: A hijab as a headwear value {area: Cast, tags: cast, later, lane: parked}
 Owner idea (2026-11-24, round 7): a hijab as a headwear value, based on the round-7 bib in the hair ink. Not for 1.0. The owner decides later whether it becomes a trait.
 Source: owner's note on the full-beard study, 2026-11-24
 
@@ -216,3 +216,7 @@ Source: StageCore/Sources/StageRender/main.swift
 The flock is drawn in a dark ink, so on the night sky it nearly disappears. The guide says so for now. Seen in rendered night scenes.
 Source: StageCore/Sources/StageCore/StageExtras.swift
 
+
+## [idea] recipe-depth-shorthand: A depth word (back, body, front) as shorthand for a recipe shape's layer and sort {area: Engine, tags: recipes, opened: 2026-12-05}
+Recipe shapes give their draw order with exact `layer` and `sort` numbers (D-0025). A friendlier `depth` word could stand for common settings. The owner asked for it to be decided by chunk 8 (docs), not in chunk 3.
+Source: owner's answer on D-0025, 2026-12-05

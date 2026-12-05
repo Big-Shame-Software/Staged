@@ -1,0 +1,13 @@
+{
+  "format": "recipe/1",
+  "name": "lamp",
+  "about": "A small lamp on the table top: a plum stand with a red shade, the room's one red accent.",
+  "group": "prop",
+  "size": [18, 48],
+  "parts": [
+    { "part": "lamp", "shapes": [
+      { "rect": [-6, 0, 12, 34], "fill": "plum", "layer": 5 },
+      { "oval": [0, 42, 18, 14], "fill": "red", "layer": 5, "accent": true }
+    ] }
+  ]
+}

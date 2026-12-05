@@ -1,0 +1,15 @@
+{
+  "format": "recipe/1",
+  "name": "peaks",
+  "about": "Two grey mountain peaks on the horizon, with snow caps when the ground is snow.",
+  "group": "scenery",
+  "size": [2500, 830],
+  "parts": [
+    { "part": "peaks", "shapes": [
+      { "poly": [[-200, 0], [380, 710], [700, 0]], "fill": "grey", "layer": 1, "sortY": 1000 },
+      { "poly": [[230, 620], [380, 710], [530, 620]], "fill": "paper", "layer": 2, "sortY": 1000, "when": { "ground": "snow" } },
+      { "poly": [[1500, 0], [1900, 830], [2300, 0]], "fill": "grey", "layer": 1, "sortY": 1000 },
+      { "poly": [[1750, 740], [1900, 830], [2050, 740]], "fill": "paper", "layer": 2, "sortY": 1000, "when": { "ground": "snow" } }
+    ] }
+  ]
+}

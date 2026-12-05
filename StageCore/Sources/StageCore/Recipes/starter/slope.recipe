@@ -1,0 +1,12 @@
+{
+  "format": "recipe/1",
+  "name": "slope",
+  "about": "A steep snowy slope rising from the left to the top right, where the climbers stand on its edge.",
+  "group": "scenery",
+  "size": [2600, 1310],
+  "parts": [
+    { "part": "slope", "shapes": [
+      { "poly": [[0, 0], [0, 430], [900, 690], [1700, 1170], [2400, 1310], [2400, 0]], "fill": "paper", "layer": 2 }
+    ] }
+  ]
+}

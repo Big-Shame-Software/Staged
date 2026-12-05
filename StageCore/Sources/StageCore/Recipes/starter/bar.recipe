@@ -1,0 +1,15 @@
+{
+  "format": "recipe/1",
+  "name": "bar",
+  "about": "A bar counter along the back wall, standing on the floor, with a post at each end.",
+  "group": "furniture",
+  "size": [600, 270],
+  "parts": [
+    { "part": "bar", "shapes": [
+      { "rect": [0, 270, 600, 40], "fill": "ochre", "layer": 4, "sortY": 1420 },
+      { "rect": [20, 0, 18, 270], "fill": "plum", "layer": 4, "sortY": 1420 },
+      { "rect": [562, 0, 18, 270], "fill": "plum", "layer": 4, "sortY": 1420 }
+    ] }
+  ],
+  "spots": { "bar": [300, 0] }
+}

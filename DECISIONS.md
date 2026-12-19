@@ -326,3 +326,16 @@ Made by: lead
 **Alternatives:** A `depth` word only (can't reproduce 0.1.0's order); furniture heights as fixed numbers (wrong for a host with a different figure); built-in parts that call Swift (they would hide drawing in code and give a user recipe a way to run long loops).
 **Consequences:** Recipe authors see layer and sort numbers. A friendlier `depth` can be added later as shorthand. The 0.1.0 manifest is a permanent check that old reels never change.
 **Verified:** All 32 0.1.0 pieces (props, furniture, scenery, the house) are drawn from recipes. `swift test` gives 74 passed and 0 failed, including tests for hostile recipes. `check-parity.sh` gives 744 of 744 stills identical. HulotDemo stage parity is 11 of 11, the guard has 0 mismatches in 111, and Gate 3 passes. The Debug app build bundles the recipes. An independent review found crash and hang paths for untrusted recipes; they are fixed and tested. On 2026-12-05 the owner played the three bundled reels in the Debug build and found they look as before.
+
+## D-0026 — Walking figures stride with the ground
+
+Date: 2026-12-19
+Status: Implemented
+Approval: User-approved
+Made by: user (the choice); lead (the change)
+
+**Decision:** A walking figure gets the distance it has walked so far in the scene: each walk, the walk to a door or plot, and a builder's moves between work spots. Its stride follows that distance at `sin(dist / (6k)) * 6`, where `k` is the figure's scale, so the foot that is down stops against the ground once a step and never slides back. A preset figure strides only when walking or running, as a cast figure already did. This overrides the part of D-0024 and D-0025 that says `staging/1` reels draw exactly as in 0.1.0: every reel's walking frames change. The parity manifest is captured again; it still checks that nothing else changes.
+**Why:** The distance was always 0, so walkers never moved their legs and both feet slid at the full walking speed. Earlier, a walk preview compared the old foot law (`dist / 14`) with a stride matched to the leg, and the owner picked the matched one.
+**Alternatives:** Stride only in `staging/2` reels and keep 0.1.0 parity; keep the old `dist / 14` law, under which the planted foot still slides (at its slowest, 25% of walking speed for a grown-up and 46% for a child).
+**Consequences:** 408 of the 744 parity stills changed, all of them walking frames, in every bundled and test reel; the cast sheets did not. The planted foot stops only for an instant each step; averaged over a step, it moves at about 36% of walking speed. Standing, bending and action poses draw as before.
+**Verified:** The owner picked "After" in the Lightbox deck `walk-stride-2026-12-19` (2026-12-19). `WalkStrideTests.swift` measures the slip: a planted foot's slowest point drops from 100% of walking speed to 0%, with no backward slide, for a grown-up, a child and every preset. `swift test` gives 78 passed and 0 failed. The parity manifest was captured again (744 stills). HulotDemo stage parity is 11 of 11, and the guard has 0 mismatches in 111.

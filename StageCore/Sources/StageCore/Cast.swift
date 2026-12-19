@@ -85,8 +85,9 @@ public enum CastDraw {
         }
         let hipY: CGFloat = -30, shY: CGFloat = -58
         let hc = pt(0, shY - r - 2)
-        // a stride for walking and running, feet apart for a fight, feet at 0 otherwise
-        let step: CGFloat = (pose == .walk || pose == .run) ? sin(dist / 14) * 6 : (pose == .swing ? -4 : 0)
+        // a stride for walking and running, feet apart for a fight, feet at 0 otherwise. A foot is 6 drawn units, so
+        // 6k stage units, from the hips at the stride's end: the phase runs at dist / 6k so the back foot keeps pace with the ground
+        let step: CGFloat = (pose == .walk || pose == .run) ? sin(dist / (6 * k)) * 6 : (pose == .swing ? -4 : 0)
         let bending = pose == .bend
 
         // legs, then the bottom that covers them

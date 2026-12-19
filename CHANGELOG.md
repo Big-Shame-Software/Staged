@@ -7,6 +7,9 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 ### Added
 - `StageRender --samples N` draws N stills of every scene instead of one. `scripts/check-parity.sh` uses it to check that every bundled and test reel, and the cast sheets, still draw the same pixels as in 0.1.0.
 
+### Fixed
+- Walking people move their legs. Before, the legs stayed still and the whole figure slid along the ground. Now the stride matches the distance walked, so the foot that is down stays planted instead of sliding back. This changes how walking looks in every reel (D-0026).
+
 ### Changed
 - The furniture, props, scenery and the built house are drawn from recipe files bundled with the app (format `recipe/1`), in place of code. Every reel draws exactly as before.
 - **Make your own reel**: the reference lists the named spots by kind of place, with the feature each one needs, and says how `[x, y]` points are measured. It adds the spots `stool`, `stool-2`, `plot` and `path-0` to `path-4`, which were missing. It lists every action field (`at`, `into`, `what`, `parts`, `on`), gives a JSON example for each gag and for the `built` key, and says that a prop-puppet bobs until the end of the scene.

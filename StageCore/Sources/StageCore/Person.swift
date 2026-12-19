@@ -52,8 +52,9 @@ public enum StagePerson {
         }
         let legInk: Ink = .plum
         let halfW = look.halfW
-        // a stride for walking, a lean for bending and bowing, arms by pose
-        let step = sin(dist / 14) * 6
+        // a stride for walking and running (the phase at dist / 6s, so the back foot keeps pace with the ground), a lean
+        // for bending and bowing, arms by pose
+        let step: CGFloat = (pose == .walk || pose == .run) ? sin(dist / (6 * s)) * 6 : 0
         let lean: CGFloat = pose == .bend ? 0.9 : (pose == .bow ? 0.35 : 0)
         // seated (sit, eat): the hips sit on a stool seat about 18 units up, the shoulders lower, the legs bent forward
         let seated = false   // no sitting: a sit or an eat stands, the arm up to the mouth for eating (the owner dropped all sitting)

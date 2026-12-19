@@ -153,6 +153,19 @@ extension StageHouse {
         return (spotX(parts[parts.count - 1]), false, 1)
     }
 
+    /// How far the builder has walked between work spots by action time t (stage units), for the stride's phase.
+    public static func walked(_ parts: [String], seconds dur: Double, t: Double) -> CGFloat {
+        let sch = schedule(parts, seconds: dur)
+        var sum: CGFloat = 0
+        for k in parts.indices where k > 0 {
+            let s = sch[k]
+            let gap = abs(spotX(parts[k]) - spotX(parts[k - 1]))
+            if t >= s.walkEnd { sum += gap }
+            else if t > s.walkStart, s.walkEnd > s.walkStart { sum += gap * CGFloat((t - s.walkStart) / (s.walkEnd - s.walkStart)) }
+        }
+        return sum
+    }
+
     /// The spot of the last part: where the builder stands when the action ends.
     public static func endOffset(_ parts: [String]) -> CGFloat {
         spotX(parts.last ?? "base")

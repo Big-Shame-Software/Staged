@@ -206,6 +206,8 @@ public enum StagePlay {
             var facing: CGFloat = 1
             var clock = 0.0
             var placed = false
+            var walked: CGFloat = 0        // stage units travelled so far this scene: the stride's phase
+            func length(_ p: CGPoint, _ q: CGPoint) -> CGFloat { hypot(q.x - p.x, q.y - p.y) }
             for a in scene.actions where a.actor == actor {
                 let (v, _) = resolveVerb(a.verb)
                 guard let to = point(a.target, anchors) else { continue }
@@ -219,7 +221,7 @@ public enum StagePlay {
                     if tl < dur {
                         let k = CGFloat(max(0, tl / dur))
                         pos = CGPoint(x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k)
-                        out.append(figure(actor, look, .walk, pos, facing))
+                        out.append(figure(actor, look, .walk, pos, facing, dist: walked + length(from, to) * k))
                     }
                     placed = true
                     break
@@ -232,15 +234,17 @@ public enum StagePlay {
                         if tl < travel {
                             let k = CGFloat(max(0, tl / travel))
                             pos = CGPoint(x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k)
-                            out.append(figure(actor, look, .walk, pos, facing))
+                            out.append(figure(actor, look, .walk, pos, facing, dist: walked + length(from, to) * k))
                         } else {
                             let b = StageHouse.builder(a.parts, seconds: dur, t: tl)
                             out.append(figure(actor, look, b.walking ? .walk : .bend,
-                                              CGPoint(x: to.x + b.x, y: to.y), b.facing))
+                                              CGPoint(x: to.x + b.x, y: to.y), b.facing,
+                                              dist: walked + length(from, to) + StageHouse.walked(a.parts, seconds: dur, t: tl)))
                         }
                         placed = true
                         break
                     }
+                    walked += length(from, to) + StageHouse.walked(a.parts, seconds: dur, t: dur)
                     pos = CGPoint(x: to.x + StageHouse.endOffset(a.parts), y: to.y)
                     clock += dur
                     continue
@@ -252,10 +256,11 @@ public enum StagePlay {
                     let k = CGFloat(max(0, (t - clock) / travel))
                     pos = CGPoint(x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k)
                     pose = seated && k >= 1 ? poseOf(a, v, look) : (seated ? .walk : poseOf(a, v, look))
-                    out.append(figure(actor, look, pose, pos, facing))
+                    out.append(figure(actor, look, pose, pos, facing, dist: walked + length(from, to) * k))
                     placed = true
                     break
                 }
+                walked += length(from, to)
                 pos = to
                 pose = poseOf(a, v, look)
                 clock += dur
@@ -266,10 +271,12 @@ public enum StagePlay {
         return out
     }
 
-    public static func figure(_ actor: String, _ look: String, _ pose: Pose, _ pos: CGPoint, _ facing: CGFloat) -> FrameObject {
+    /// `dist` is the stage units the actor has travelled so far in the scene; a walking figure's stride follows it.
+    public static func figure(_ actor: String, _ look: String, _ pose: Pose, _ pos: CGPoint, _ facing: CGFloat,
+                              dist: CGFloat = 0) -> FrameObject {
         FrameObject(id: ObjectID(actor), kind: look == "dog" ? .dog : .person, pose: pose, facing: facing,
                     variant: look == "dog" ? "dog" : "full:" + look,
-                    anchor: pos, dist: 0, speed: 0, visible: true)
+                    anchor: pos, dist: dist, speed: 0, visible: true)
     }
 
     public static func propObjects(_ scene: StageScene, anchors: [String: CGPoint]) -> [FrameObject] {

@@ -1,0 +1,177 @@
+{
+ "format": "house-recipe/1",
+ "name": "Kitchen chair",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#BB713B",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 36,
+  "h": 63
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "square-ended bar",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "rush",
+   "name": "wide-topped slab",
+   "path": "M0 0H100L90 100H12Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "strip",
+   "name": "slant-ended strip",
+   "path": "M12 0H100L88 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 482,
+     "y": 917,
+     "w": 5,
+     "h": 63,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 484.5,
+      "y": 948.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 486,
+     "y": 921,
+     "w": 13,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 492.5,
+      "y": 923.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 486,
+     "y": 934,
+     "w": 13,
+     "h": 4,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 492.5,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 495,
+     "y": 919,
+     "w": 4,
+     "h": 35,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 497,
+      "y": 936.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "rush",
+     "x": 482,
+     "y": 950,
+     "w": 36,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 953
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 510,
+     "y": 955,
+     "w": 5,
+     "h": 25,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 512.5,
+      "y": 967.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "strip",
+     "x": 485,
+     "y": 966,
+     "w": 27,
+     "h": 4,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 498.5,
+      "y": 968
+     }
+    }
+   ]
+  }
+ ]
+}

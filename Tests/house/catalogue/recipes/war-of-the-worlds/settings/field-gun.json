@@ -1,0 +1,269 @@
+{
+ "format": "house-recipe/1",
+ "name": "Field gun",
+ "kind": "vehicle",
+ "moves_by": "roll",
+ "body_colour": "#82844A",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 231,
+  "h": 96
+ },
+ "variants": [
+  "FIRE"
+ ],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ring",
+   "name": "round rim",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 13A37 37 0 1 0 50 87A37 37 0 1 0 50 13Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "spokes",
+   "name": "crossed spokes",
+   "path": "M43 0H57V33L80 10L90 20L67 43H100V57H67L90 80L80 90L57 67V100H43V67L20 90L10 80L33 57H0V43H33L10 20L20 10L43 33Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "teeth",
+   "name": "three broken points",
+   "path": "M0 100L4 35L27 58L41 0L60 52L84 18L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 449,
+     "y": 920,
+     "w": 91,
+     "h": 19,
+     "rotate": -5,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 494.5,
+      "y": 929.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 384,
+     "y": 947,
+     "w": 112,
+     "h": 13,
+     "rotate": -25,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 440,
+      "y": 953.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 385,
+     "y": 972,
+     "w": 32,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 401,
+      "y": 976
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 468,
+     "y": 897,
+     "w": 147,
+     "h": 19,
+     "rotate": -9,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 541.5,
+      "y": 906.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 600,
+     "y": 884,
+     "w": 14,
+     "h": 26,
+     "rotate": -9,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 607,
+      "y": 897
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ring",
+     "x": 458,
+     "y": 890,
+     "w": 88,
+     "h": 88,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 502,
+      "y": 934
+     }
+    },
+    {
+     "piece": "spokes",
+     "x": 466,
+     "y": 898,
+     "w": 72,
+     "h": 72,
+     "rotate": 13,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 502,
+      "y": 934
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ring",
+     "x": 446,
+     "y": 890,
+     "w": 90,
+     "h": 90,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 491,
+      "y": 935
+     }
+    },
+    {
+     "piece": "spokes",
+     "x": 454,
+     "y": 898,
+     "w": 74,
+     "h": 74,
+     "rotate": 4,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 491,
+      "y": 935
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 480,
+     "y": 924,
+     "w": 22,
+     "h": 22,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 491,
+      "y": 935
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 493,
+     "y": 929,
+     "w": 6,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 491,
+      "y": 935
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "FIRE",
+   "add": [
+    {
+     "piece": "teeth",
+     "x": 613,
+     "y": 869,
+     "w": 44,
+     "h": 52,
+     "rotate": 81,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 635,
+      "y": 895
+     }
+    }
+   ]
+  }
+ ]
+}

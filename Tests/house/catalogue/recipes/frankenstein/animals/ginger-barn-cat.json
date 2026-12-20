@@ -1,0 +1,240 @@
+{
+ "format": "house-recipe/1",
+ "name": "Ginger barn cat",
+ "kind": "animal",
+ "moves_by": "walk",
+ "body_colour": "#E47C2B",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 57,
+  "h": 33
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "cup",
+   "name": "round-bottom block",
+   "path": "M0 0 H100 V43 Q100 100 50 100 Q0 100 0 43 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0 A50 50 0 1 1 50 100 A50 50 0 1 1 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dome",
+   "name": "round-ended block",
+   "path": "M0 0 H40 Q100 0 100 50 Q100 100 40 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peaks",
+   "name": "two points",
+   "path": "M0 100 L8 5 L47 48 L87 0 L100 100 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "boot",
+   "name": "stick with a toe",
+   "path": "M0 0 H56 V79 Q100 79 100 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "curl",
+   "name": "thick curl",
+   "path": "M100 100 C36 100 0 76 0 39 C0 7 36 -8 63 6 C80 15 79 35 62 38 C45 30 31 34 31 48 C31 66 58 74 100 74 Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cup",
+     "x": 478,
+     "y": 960,
+     "w": 32,
+     "h": 13,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 494,
+      "y": 966.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 503,
+     "y": 953,
+     "w": 16,
+     "h": 15,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 507,
+      "y": 963
+     }
+    },
+    {
+     "piece": "dome",
+     "x": 514,
+     "y": 961,
+     "w": 8,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 507,
+      "y": 963
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peaks",
+     "x": 503,
+     "y": 949,
+     "w": 15,
+     "h": 9,
+     "rotate": 0,
+     "colour": "body",
+     "part": "face",
+     "pivot": {
+      "x": 507,
+      "y": 963
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "boot",
+     "x": 480,
+     "y": 967,
+     "w": 6,
+     "h": 13,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-back-far",
+     "pivot": {
+      "x": 482,
+      "y": 967
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 487,
+     "y": 969,
+     "w": 7,
+     "h": 11,
+     "rotate": 0,
+     "colour": "body",
+     "part": "leg-back-near",
+     "pivot": {
+      "x": 489,
+      "y": 969
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 498,
+     "y": 969,
+     "w": 6,
+     "h": 11,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-front-far",
+     "pivot": {
+      "x": 500,
+      "y": 969
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 505,
+     "y": 966,
+     "w": 7,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "leg-front-near",
+     "pivot": {
+      "x": 507,
+      "y": 966
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "curl",
+     "x": 465,
+     "y": 947,
+     "w": 17,
+     "h": 18,
+     "rotate": 0,
+     "colour": "body",
+     "part": "tail",
+     "pivot": {
+      "x": 480,
+      "y": 963
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 512,
+     "y": 956,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 507,
+      "y": 963
+     }
+    }
+   ]
+  }
+ ]
+}

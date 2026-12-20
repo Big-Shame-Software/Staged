@@ -1,0 +1,100 @@
+# The house-style catalogue
+
+Every drawing the house style has in use, one self-contained recipe each, so another program (Staged included) can
+draw them without reading HouseStyle's run folders or tools. This copy is exported from the house style's catalogue for Staged; it is generated, so edit nothing in it.
+
+## Files
+
+- `catalogue.json`: the index.
+- `recipes/<production>/<source>/<name>.json`: one recipe per drawing a production uses. `<source>` is `cast`,
+  `settings` (outdoor scenery and set pieces), `interiors` (furniture, fittings, props) or `animals`.
+- `recipes/examples/<name>.json`: the owner-approved house examples, which the drawing model is shown as samples.
+
+## catalogue.json
+
+```
+{ "format": "house-catalogue/1", "built": "<time>",
+  "productions": [ { "id": "turk-street", "folder": "productions/turk-street",
+                     "heads": "productions/turk-street/heads.json", "breakdown": "productions/turk-street/breakdown.md",
+                     "scenes": 11, "sources": { "cast": "<run folder>", ... },
+                     "drawings": [ { "name": "Tai", "kind": "person", "source": "cast",
+                                     "recipe": "recipes/turk-street/cast/tai.json", "size": {"w": 44, "h": 112},
+                                     "variants": [], "used_in": ["bedroom-quarres", ...],
+                                     "status": "approved" } ] } ],
+  "examples": [ { "name": "...", "kind": "...", "recipe": "recipes/examples/....json", "approved": "2026-12-18" } ] }
+```
+
+- `status` is `approved`, or `waiting on the owner (D-NNNN)` while a change the owner hasn't accepted yet is in
+  use; `DECISIONS.md` has the entry.
+- `licence` (on a production and on each of its recipes), when present, is the source story's licence and credit:
+  the drawings are adaptations and carry its terms (The Ant King: CC BY-NC-SA 2.0, credit the author, not for sale,
+  share alike).
+- `used_in` lists the production's frames (`scenes.json` ids) that draw it; empty means drawn but not placed yet.
+- Paths are relative to the HouseStyle folder (`recipe` paths to this folder).
+
+## A recipe
+
+```
+{ "format": "house-recipe/1", "name": "Tai", "kind": "person", "moves_by": "walk",
+  "body_colour": "#b08a5a", "canvas": [1000, 1000], "ground": 980,
+  "units": "staged (a grown-up is about 115)", "size": {"w": 44, "h": 112}, "variants": [],
+  "pieces": [ { "id": "bar", "name": "straight block", "path": "M0 0H100V100H0Z", "fill": true, "stroke_width": 0 } ],
+  "steps":  [ { "variant": false, "label": "",
+                "add": [ { "piece": "bar", "x": 480, "y": 900, "w": 40, "h": 50, "rotate": 0,
+                           "colour": "body", "part": "body", "pivot": {"x": 500, "y": 925} } ] } ],
+  "house_head": { "skin": "skin3", "top": "bowler" } }
+```
+
+**Units and placement.** A drawing lives on a 1000 by 1000 canvas in Staged's world units (a grown-up is about 115;
+a door 140), standing on the ground line `y = ground` (980). To place it in a scene, put its left edge at the scene x
+and its ground line at the scene y; `size` is its width and its height above the ground.
+
+**A piece** is one flat mark: an SVG path in a 100 by 100 box. `fill: true` fills it; otherwise it is a stroke of
+`stroke_width` box units (never thinner than 4 world units on screen).
+
+**A placed piece** (`add`): draw the piece's path scaled by `w/100` and `h/100`, rotated by `rotate` degrees about the
+centre of its `w` by `h` box, with the box's top-left at (`x`, `y`). In SVG:
+`<g transform="translate(x,y) rotate(rotate, w/2, h/2)"><path d="..." transform="scale(w/100, h/100)"/></g>`.
+
+**Colour.** `colour: "body"` (or `"accent"`) is `body_colour`; `"black"` is `#222`. The house look adds: a thin
+outline on coloured pieces (the colour at 55% brightness); pieces of a far limb (`*-far` parts) in the colour at 72%;
+a coloured piece lying on an earlier piece of the same colour in the darker shade. Night and dim rooms darken colours;
+see `HOUSE-STYLE.md` §10.
+
+**Steps.** Build steps (`variant: false`) in order make the finished drawing; draw pieces in step order (a
+`hair-back` piece first). A variant step (`variant: true`, with a `label` such as `LIT`, `FIRE`, `GLOW`) adds a detail
+to the finished drawing and is drawn only when that variant is wanted.
+
+**Parts and pivots** (the rig). Every piece names the one part it rides on and the point it turns about:
+- People: `body`, `head`, `arm-near`/`arm-far` (pivot at the shoulder; the stage bends them at the elbow, the middle of
+  the arm), `hand-*`, `leg-near`/`leg-far` (pivot at the hip; bent at the knee, the middle of the leg), `foot-*`,
+  `garment-body` (hangs from the body; legs swing behind it), `garment-arm-*`, `garment-leg-*` (a garment below the
+  knee turns with the shin, one above it stays with the thigh, one across it bends; D-0072). "Near" is the side toward
+  the viewer, drawn in front of the body. A grown-up's hips are 44 above the ground, shoulders 84, head centre 101.
+- Animals: `body`, `neck` (pivot at its base), `head`, `face`, `leg-front-near`, `leg-front-far`, `leg-back-near`,
+  `leg-back-far` (pivot at the top, bent at the middle), `foot-*`, `tail`; birds `leg-near`/`leg-far`,
+  `wing-near`/`wing-far` (D-0068). Animals keep their own drawn heads.
+- Props: a `grip` piece is where a hand holds it (a prop drawn into a person, such as a crutch, names its `grip` on
+  the person). Vehicles: `wheel` pieces turn about their centre, a pushed one has a `grip`, and a vehicle may carry
+  its riders' parts (`head`, `face`, `arm-*`, `hand-*`, `leg-*`, `foot-*`: a cyclist, rowers) or walk on legs (a
+  tripod's `leg-*` and `foot-*`). An animal may have still `detail` marks.
+- Scenery and buildings: `body` and `detail`, still.
+
+**The house head** (people only). Every person's drawn `head` piece is replaced by the house head, and their `face`,
+`hair`, `hair-back` and `hat` pieces are left out (D-0047, D-0076). `house_head` gives the `skin` (`skin1` to `skin5`)
+and the `top` (the hair or hat shape), plus `moustache` and `child` (a child's head is 1.25 times bigger, growing up
+from the neck) where set. The head is drawn centred on the head piece's box with that box's radius;
+the house style's `front_head.py` (`head_for_piece`) is the reference drawing, with the skin colours (`SKINS`) and
+every top shape (`TOPS`).
+
+## Checking
+
+`the house style's validate.py` checks every recipe against this file, and `catalogue.py` fails if one breaks it
+(an ERROR). It also lists house-rule findings (RULE: lines over 8 units on buildings, vehicles and furniture,
+possible black on black, pieces that touch nothing), which do not fail the build. `the house style's export.py`
+writes the copy for Staged into `export/staged/` (D-0089).
+
+## What the catalogue is not
+
+It holds the drawings, not the staging: where things stand in a frame, poses, cameras and motion are each
+production's `scenes.json` and the composer's, and acting and motion are Staged's work (D-0078).

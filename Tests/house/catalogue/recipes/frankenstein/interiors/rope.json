@@ -1,0 +1,191 @@
+{
+ "format": "house-recipe/1",
+ "name": "Rope",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#C18A42",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 39,
+  "h": 440
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ring",
+   "name": "thick ring",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 19A31 31 0 1 0 50 81A31 31 0 1 0 50 19Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 496,
+     "y": 570,
+     "w": 8,
+     "h": 220,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 680
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 496,
+     "y": 790,
+     "w": 8,
+     "h": 63,
+     "rotate": 0,
+     "colour": "body",
+     "part": "grip",
+     "pivot": {
+      "x": 500,
+      "y": 821.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 488,
+     "y": 837,
+     "w": 24,
+     "h": 22,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 848
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 489,
+     "y": 845,
+     "w": 22,
+     "h": 5,
+     "rotate": -12,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 847.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ring",
+     "x": 500,
+     "y": 560,
+     "w": 24,
+     "h": 24,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 512,
+      "y": 572
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 509,
+     "y": 569,
+     "w": 6,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 512,
+      "y": 572
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 510,
+     "y": 540,
+     "w": 4,
+     "h": 22,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 512,
+      "y": 551
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 521,
+     "y": 572,
+     "w": 6,
+     "h": 78,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 524,
+      "y": 611
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "format": "house-recipe/1",
+ "name": "Little Finch cottage",
+ "kind": "building",
+ "body_colour": "#E97747",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "pointed hill",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "arch",
+   "name": "round-top block",
+   "path": "M0 100V50A50 50 0 0 1 100 50V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "vee",
+   "name": "wide V",
+   "path": "M0 0H25L50 62L75 0H100L60 100H40Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 300,
+     "y": 772,
+     "w": 400,
+     "h": 208,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 876
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 270,
+     "y": 648,
+     "w": 460,
+     "h": 134,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 715
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 335,
+     "y": 817,
+     "w": 77,
+     "h": 77,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 373.5,
+      "y": 855.5
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 588,
+     "y": 817,
+     "w": 77,
+     "h": 77,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 626.5,
+      "y": 855.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "arch",
+     "x": 464,
+     "y": 838,
+     "w": 72,
+     "h": 142,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 909
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 325,
+     "y": 897,
+     "w": 97,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 373.5,
+      "y": 903
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 578,
+     "y": 897,
+     "w": 97,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 626.5,
+      "y": 903
+     }
+    }
+   ]
+  }
+ ],
+ "approved": {
+  "date": "2026-12-18",
+  "deck": "house-examples-2026-12-18-4"
+ }
+}

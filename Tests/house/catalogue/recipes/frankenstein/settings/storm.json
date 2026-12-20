@@ -1,0 +1,151 @@
+{
+ "format": "house-recipe/1",
+ "name": "Storm",
+ "kind": "scenery",
+ "moves_by": "still",
+ "body_colour": "#527AB5",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 268,
+  "h": 814
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "cloud",
+   "name": "three round humps",
+   "path": "M18 100C-6 100 -6 42 17 40Q19 9 39 21C52 -13 76 1 78 31C106 23 108 100 82 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "solid block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bolt",
+   "name": "lightning zigzag",
+   "path": "M54 0H100L59 37H87L9 100L37 55H10Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cloud",
+     "x": 366,
+     "y": 166,
+     "w": 268,
+     "h": 120,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 226
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 396,
+     "y": 275,
+     "w": 8,
+     "h": 105,
+     "rotate": 20,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 400,
+      "y": 327.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 429,
+     "y": 275,
+     "w": 8,
+     "h": 137,
+     "rotate": 20,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 433,
+      "y": 343.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 556,
+     "y": 275,
+     "w": 8,
+     "h": 143,
+     "rotate": 20,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 560,
+      "y": 346.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 594,
+     "y": 275,
+     "w": 8,
+     "h": 107,
+     "rotate": 20,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 598,
+      "y": 328.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bolt",
+     "x": 446,
+     "y": 265,
+     "w": 102,
+     "h": 201,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 497,
+      "y": 365.5
+     }
+    }
+   ]
+  }
+ ]
+}

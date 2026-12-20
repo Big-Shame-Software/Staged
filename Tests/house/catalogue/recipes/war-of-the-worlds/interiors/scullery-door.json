@@ -1,0 +1,294 @@
+{
+ "format": "house-recipe/1",
+ "name": "Scullery door",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#B76C41",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 85.0,
+  "h": 155
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "square-ended bar",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "strap",
+   "name": "point-ended strap",
+   "path": "M0 0H78L100 50L78 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "elbow",
+   "name": "square elbow",
+   "path": "M0 0H30V68H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 457.5,
+     "y": 825,
+     "w": 85,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 829
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 457.5,
+     "y": 832,
+     "w": 7.5,
+     "h": 148,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 461.25,
+      "y": 906
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 535,
+     "y": 832,
+     "w": 7.5,
+     "h": 148,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 538.75,
+      "y": 906
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 465,
+     "y": 833,
+     "w": 70,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 836.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 465,
+     "y": 840,
+     "w": 17,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 473.5,
+      "y": 910
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 482,
+     "y": 840,
+     "w": 18,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 491,
+      "y": 910
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 500,
+     "y": 840,
+     "w": 16,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 508,
+      "y": 910
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 516,
+     "y": 840,
+     "w": 19,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 525.5,
+      "y": 910
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "strap",
+     "x": 463,
+     "y": 855,
+     "w": 48,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 487,
+      "y": 859
+     }
+    },
+    {
+     "piece": "strap",
+     "x": 463,
+     "y": 954,
+     "w": 45,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 485.5,
+      "y": 958
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 460,
+     "y": 852,
+     "w": 6,
+     "h": 14,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 463,
+      "y": 859
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 460,
+     "y": 951,
+     "w": 6,
+     "h": 14,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 463,
+      "y": 958
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "elbow",
+     "x": 520,
+     "y": 898,
+     "w": 17,
+     "h": 15,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 528.5,
+      "y": 905.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 518,
+     "y": 893,
+     "w": 9,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 522.5,
+      "y": 897
+     }
+    }
+   ]
+  }
+ ]
+}

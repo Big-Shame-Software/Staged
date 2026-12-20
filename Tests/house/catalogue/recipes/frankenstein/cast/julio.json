@@ -1,0 +1,259 @@
+{
+ "format": "house-recipe/1",
+ "name": "Julio",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#e8dcb5",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 30,
+  "h": 86
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "soft-ended stick",
+   "path": "M30 0H70Q100 0 100 30V70Q100 100 70 100H30Q0 100 0 70V30Q0 0 30 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peakcap",
+   "name": "cap with a peak",
+   "path": "M0 83Q0 0 39 0Q73 0 78 64L100 73V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe",
+   "name": "turned-up shoe",
+   "path": "M0 0H43L51 36H79Q100 36 100 75V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 490,
+     "y": 897,
+     "w": 20,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 907
+     }
+    },
+    {
+     "piece": "round",
+     "x": 504,
+     "y": 906,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 500,
+      "y": 907
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 492,
+     "y": 915,
+     "w": 16,
+     "h": 35,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 932.5
+     }
+    },
+    {
+     "piece": "peakcap",
+     "x": 488,
+     "y": 894,
+     "w": 27,
+     "h": 11,
+     "rotate": -3,
+     "colour": "black",
+     "part": "hat",
+     "pivot": {
+      "x": 500,
+      "y": 907
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 503,
+     "y": 947,
+     "w": 6,
+     "h": 30,
+     "rotate": -5,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 948
+     }
+    },
+    {
+     "piece": "block",
+     "x": 491,
+     "y": 947,
+     "w": 6,
+     "h": 30,
+     "rotate": 5,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 948
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 507,
+     "y": 918,
+     "w": 6,
+     "h": 25,
+     "rotate": -15,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 507,
+      "y": 920
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 487,
+     "y": 918,
+     "w": 6,
+     "h": 25,
+     "rotate": 15,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 493,
+      "y": 920
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 504,
+     "y": 965,
+     "w": 8,
+     "h": 12,
+     "rotate": -5,
+     "colour": "black",
+     "part": "garment-leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 948
+     }
+    },
+    {
+     "piece": "block",
+     "x": 488,
+     "y": 965,
+     "w": 8,
+     "h": 12,
+     "rotate": 5,
+     "colour": "black",
+     "part": "garment-leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 948
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 504,
+     "y": 973,
+     "w": 13,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505,
+      "y": 948
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 488,
+     "y": 973,
+     "w": 13,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495,
+      "y": 948
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin2",
+  "top": "peak"
+ }
+}

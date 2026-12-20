@@ -1,0 +1,178 @@
+{
+ "format": "house-recipe/1",
+ "name": "Ladder",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#A86A37",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 60,
+  "h": 200
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "solid block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "rung",
+   "name": "round-ended stick",
+   "path": "M15 0H85Q100 0 100 50T85 100H15Q0 100 0 50T15 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 470,
+     "y": 780,
+     "w": 10,
+     "h": 200,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 475,
+      "y": 880
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "rung",
+     "x": 475,
+     "y": 797,
+     "w": 50,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 801.5
+     }
+    },
+    {
+     "piece": "rung",
+     "x": 475,
+     "y": 951,
+     "w": 50,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 955.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 520,
+     "y": 780,
+     "w": 10,
+     "h": 200,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 525,
+      "y": 880
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "rung",
+     "x": 475,
+     "y": 828,
+     "w": 50,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 832.5
+     }
+    },
+    {
+     "piece": "rung",
+     "x": 475,
+     "y": 920,
+     "w": 50,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 924.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "rung",
+     "x": 475,
+     "y": 859,
+     "w": 50,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 863.5
+     }
+    },
+    {
+     "piece": "rung",
+     "x": 475,
+     "y": 890,
+     "w": 50,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 894.5
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,393 @@
+{
+ "format": "house-recipe/1",
+ "name": "Villager",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#8c8a4a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 37,
+  "h": 115
+ },
+ "variants": [
+  "HAT",
+  "KERCHIEF",
+  "APRON",
+  "PITCHFORK"
+ ],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "soft-ended stick",
+   "path": "M30 0H70Q100 0 100 30V70Q100 100 70 100H30Q0 100 0 70V30Q0 0 30 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe",
+   "name": "turned-up shoe",
+   "path": "M0 0H43L51 36H79Q100 36 100 75V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare",
+   "name": "flared block",
+   "path": "M23 0H77L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dome",
+   "name": "half moon",
+   "path": "M0 100C0 42 22 0 50 0S100 42 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "scarf",
+   "name": "tied head cloth",
+   "path": "M0 100L16 52L8 22L31 32Q48-5 73 4Q99 12 100 57L38 54L28 100L17 77Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "fork",
+   "name": "three-pronged fork",
+   "path": "M0 0H15V19H42V0H58V19H85V0H100V22Q100 26 84 26H59V100H41V26H16Q0 26 0 22Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 486,
+     "y": 865,
+     "w": 28,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 879
+     }
+    },
+    {
+     "piece": "round",
+     "x": 505,
+     "y": 877,
+     "w": 5,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 500,
+      "y": 879
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 489,
+     "y": 890,
+     "w": 22,
+     "h": 48,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 914
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 510,
+     "y": 894,
+     "w": 7,
+     "h": 37,
+     "rotate": -15,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 509,
+      "y": 896
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 483,
+     "y": 894,
+     "w": 7,
+     "h": 37,
+     "rotate": 15,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 491,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 503,
+     "y": 933,
+     "w": 7,
+     "h": 43,
+     "rotate": -4,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "block",
+     "x": 490,
+     "y": 933,
+     "w": 7,
+     "h": 43,
+     "rotate": 4,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 501,
+     "y": 933,
+     "w": 11,
+     "h": 38,
+     "rotate": -4,
+     "colour": "black",
+     "part": "garment-leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "block",
+     "x": 488,
+     "y": 933,
+     "w": 11,
+     "h": 38,
+     "rotate": 4,
+     "colour": "black",
+     "part": "garment-leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 504,
+     "y": 972,
+     "w": 16,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 487,
+     "y": 972,
+     "w": 15,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "flare",
+     "x": 486,
+     "y": 897,
+     "w": 28,
+     "h": 34,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 914
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "HAT",
+   "add": [
+    {
+     "piece": "dome",
+     "x": 484,
+     "y": 861,
+     "w": 32,
+     "h": 14,
+     "rotate": 0,
+     "colour": "black",
+     "part": "hat",
+     "pivot": {
+      "x": 500,
+      "y": 879
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 478,
+     "y": 873,
+     "w": 44,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "hat",
+     "pivot": {
+      "x": 500,
+      "y": 879
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "KERCHIEF",
+   "add": [
+    {
+     "piece": "scarf",
+     "x": 474,
+     "y": 861,
+     "w": 41,
+     "h": 28,
+     "rotate": -4,
+     "colour": "black",
+     "part": "hat",
+     "pivot": {
+      "x": 500,
+      "y": 879
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "APRON",
+   "add": [
+    {
+     "piece": "flare",
+     "x": 490,
+     "y": 925,
+     "w": 34,
+     "h": 35,
+     "rotate": -4,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 507,
+      "y": 942.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "PITCHFORK",
+   "add": [
+    {
+     "piece": "fork",
+     "x": 508,
+     "y": 851,
+     "w": 23,
+     "h": 116,
+     "rotate": 3,
+     "colour": "black",
+     "part": "hand-far",
+     "pivot": {
+      "x": 509,
+      "y": 896
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin5",
+  "top": "short",
+  "variants": {
+   "HAT": {
+    "skin": "skin3",
+    "top": "straw"
+   },
+   "KERCHIEF": {
+    "skin": "skin2",
+    "top": "kerchief"
+   },
+   "APRON": {
+    "skin": "skin4",
+    "top": "long"
+   }
+  }
+ }
+}

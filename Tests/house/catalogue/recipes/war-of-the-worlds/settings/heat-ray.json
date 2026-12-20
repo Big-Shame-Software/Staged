@@ -1,0 +1,164 @@
+{
+ "format": "house-recipe/1",
+ "name": "Heat-ray",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#FFD34E",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 63,
+  "h": 156
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cup",
+   "name": "open U",
+   "path": "M0 0H16V58Q16 84 50 84Q84 84 84 58V0H100V60Q100 100 50 100Q0 100 0 60Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ring",
+   "name": "round rim",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 13A37 37 0 1 0 50 87A37 37 0 1 0 50 13Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 478,
+     "y": 925,
+     "w": 11,
+     "h": 56,
+     "rotate": 10,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 483.5,
+      "y": 953
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 489,
+     "y": 890,
+     "w": 10,
+     "h": 43,
+     "rotate": 18,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 494,
+      "y": 911.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cup",
+     "x": 470,
+     "y": 850,
+     "w": 63,
+     "h": 48,
+     "rotate": -7,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 501.5,
+      "y": 874
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 474,
+     "y": 824,
+     "w": 54,
+     "h": 54,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 501,
+      "y": 851
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 481,
+     "y": 920,
+     "w": 16,
+     "h": 16,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 489,
+      "y": 928
+     }
+    },
+    {
+     "piece": "ring",
+     "x": 480,
+     "y": 919,
+     "w": 18,
+     "h": 18,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 489,
+      "y": 928
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,358 @@
+{
+ "format": "house-recipe/1",
+ "name": "Cottage door",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#B96338",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 85.0,
+  "h": 155
+ },
+ "variants": [
+  "OPEN"
+ ],
+ "pieces": [
+  {
+   "id": "frame",
+   "name": "three-sided frame",
+   "path": "M0 100V0H100V100H91V7H9V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "plank",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "strap",
+   "name": "point-ended strap",
+   "path": "M0 0H18V22H80L100 50L80 78H18V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "round-ended stick",
+   "path": "M0 50Q0 0 12 0H88Q100 0 100 50Q100 100 88 100H12Q0 100 0 50Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "round",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "leaf",
+   "name": "slanting board",
+   "path": "M0 0L100 7V93L0 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "frame",
+     "x": 457.5,
+     "y": 825,
+     "w": 85,
+     "h": 155,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 902.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 465,
+     "y": 835,
+     "w": 70,
+     "h": 145,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 907.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 465,
+     "y": 840,
+     "w": 16,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 473,
+      "y": 910
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 483,
+     "y": 840,
+     "w": 15,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 490.5,
+      "y": 910
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 500,
+     "y": 840,
+     "w": 17,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 508.5,
+      "y": 910
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 519,
+     "y": 840,
+     "w": 16,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 527,
+      "y": 910
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "strap",
+     "x": 461,
+     "y": 852,
+     "w": 52,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 487,
+      "y": 858
+     }
+    },
+    {
+     "piece": "strap",
+     "x": 461,
+     "y": 950,
+     "w": 48,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 485,
+      "y": 956
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 523,
+     "y": 898,
+     "w": 8,
+     "h": 21,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 527,
+      "y": 908.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 510,
+     "y": 903,
+     "w": 29,
+     "h": 5,
+     "rotate": -5,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 524.5,
+      "y": 905.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 535,
+     "y": 899,
+     "w": 5,
+     "h": 13,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 537.5,
+      "y": 905.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 506,
+     "y": 901,
+     "w": 9,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 510.5,
+      "y": 905.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "OPEN",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 465,
+     "y": 835,
+     "w": 70,
+     "h": 145,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 907.5
+     }
+    },
+    {
+     "piece": "leaf",
+     "x": 434,
+     "y": 840,
+     "w": 32,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 450,
+      "y": 910
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 444,
+     "y": 844,
+     "w": 2,
+     "h": 132,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 445,
+      "y": 910
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 454,
+     "y": 847,
+     "w": 2,
+     "h": 126,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 455,
+      "y": 910
+     }
+    },
+    {
+     "piece": "round",
+     "x": 436,
+     "y": 904,
+     "w": 6,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 439,
+      "y": 907.5
+     }
+    }
+   ]
+  }
+ ]
+}

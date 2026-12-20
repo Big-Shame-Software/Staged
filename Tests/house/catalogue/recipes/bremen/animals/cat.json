@@ -1,0 +1,226 @@
+{
+ "format": "house-recipe/1",
+ "name": "Cat",
+ "kind": "animal",
+ "moves_by": "walk",
+ "body_colour": "#505463",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 68,
+  "h": 36
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0 A50 50 0 1 1 50 100 A50 50 0 1 1 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "hook",
+   "name": "upturned hook",
+   "path": "M100 68 C65 80 29 85 22 55 Q18 39 32 20 Q37 6 22 2 Q10 0 4 19 C-15 80 30 116 100 89 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "point",
+   "name": "sharp triangle",
+   "path": "M50 0 L100 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "boot",
+   "name": "straight stick with a paw",
+   "path": "M0 0 H53 V76 Q100 76 100 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 478,
+     "y": 959,
+     "w": 36,
+     "h": 15,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 496,
+      "y": 966.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 507,
+     "y": 951,
+     "w": 16,
+     "h": 16,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 510,
+      "y": 963
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "hook",
+     "x": 455,
+     "y": 944,
+     "w": 27,
+     "h": 25,
+     "rotate": 0,
+     "colour": "body",
+     "part": "tail",
+     "pivot": {
+      "x": 480,
+      "y": 964
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "point",
+     "x": 506,
+     "y": 946,
+     "w": 8,
+     "h": 10,
+     "rotate": -16,
+     "colour": "body",
+     "part": "face",
+     "pivot": {
+      "x": 510,
+      "y": 963
+     }
+    },
+    {
+     "piece": "point",
+     "x": 515,
+     "y": 945,
+     "w": 7,
+     "h": 11,
+     "rotate": 12,
+     "colour": "body",
+     "part": "face",
+     "pivot": {
+      "x": 510,
+      "y": 963
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "boot",
+     "x": 481,
+     "y": 967,
+     "w": 6,
+     "h": 13,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-back-far",
+     "pivot": {
+      "x": 482.5,
+      "y": 967
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 488,
+     "y": 969,
+     "w": 7,
+     "h": 11,
+     "rotate": 0,
+     "colour": "body",
+     "part": "leg-back-near",
+     "pivot": {
+      "x": 490,
+      "y": 969
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 501,
+     "y": 968,
+     "w": 6,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-front-far",
+     "pivot": {
+      "x": 502.5,
+      "y": 968
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 508,
+     "y": 965,
+     "w": 7,
+     "h": 15,
+     "rotate": 0,
+     "colour": "body",
+     "part": "leg-front-near",
+     "pivot": {
+      "x": 510,
+      "y": 965
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 516,
+     "y": 955,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 510,
+      "y": 963
+     }
+    }
+   ]
+  }
+ ]
+}

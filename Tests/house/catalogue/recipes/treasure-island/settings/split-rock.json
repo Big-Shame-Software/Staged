@@ -1,0 +1,151 @@
+{
+ "format": "house-recipe/1",
+ "name": "Split rock",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#8B9790",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 210,
+  "h": 142
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "crag",
+   "name": "chipped block",
+   "path": "M0 100L4 35L25 5L69 0L94 22L100 75L86 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cleft",
+   "name": "crooked split",
+   "path": "M0 0H100L57 41L87 56L20 100L45 62L11 46L39 24Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "roof triangle",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "crag",
+     "x": 396,
+     "y": 838,
+     "w": 121,
+     "h": 142,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 456.5,
+      "y": 909
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "crag",
+     "x": 490,
+     "y": 869,
+     "w": 116,
+     "h": 111,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 548,
+      "y": 924.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cleft",
+     "x": 481,
+     "y": 857,
+     "w": 40,
+     "h": 111,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 501,
+      "y": 912.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 551,
+     "y": 959,
+     "w": 13,
+     "h": 21,
+     "rotate": -19,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 557.5,
+      "y": 969.5
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 561,
+     "y": 951,
+     "w": 11,
+     "h": 29,
+     "rotate": 3,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 566.5,
+      "y": 965.5
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 570,
+     "y": 961,
+     "w": 13,
+     "h": 19,
+     "rotate": 24,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 576.5,
+      "y": 970.5
+     }
+    }
+   ]
+  }
+ ]
+}

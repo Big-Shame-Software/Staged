@@ -1,0 +1,234 @@
+{
+ "format": "house-recipe/1",
+ "name": "Street door",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#D59842",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 85,
+  "h": 165
+ },
+ "variants": [
+  "GLOW"
+ ],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "frame",
+   "name": "square rim",
+   "path": "M0 0H100V100H0ZM12 9V91H88V9Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "soft",
+   "name": "soft block",
+   "path": "M18 0H82Q100 0 100 18V82Q100 100 82 100H18Q0 100 0 82V18Q0 0 18 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 458,
+     "y": 815,
+     "w": 85,
+     "h": 12,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.5,
+      "y": 821
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 458,
+     "y": 825,
+     "w": 8,
+     "h": 155,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 462,
+      "y": 902.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 535,
+     "y": 825,
+     "w": 8,
+     "h": 155,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 539,
+      "y": 902.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 465,
+     "y": 827,
+     "w": 70,
+     "h": 153,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 903.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "frame",
+     "x": 470,
+     "y": 834,
+     "w": 60,
+     "h": 71,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 869.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "frame",
+     "x": 471,
+     "y": 917,
+     "w": 26,
+     "h": 54,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 484,
+      "y": 944
+     }
+    },
+    {
+     "piece": "frame",
+     "x": 503,
+     "y": 917,
+     "w": 26,
+     "h": 54,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 516,
+      "y": 944
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 478,
+     "y": 908,
+     "w": 26,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 491,
+      "y": 910.5
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 521,
+     "y": 906,
+     "w": 10,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 526,
+      "y": 911
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "GLOW",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 479,
+     "y": 842,
+     "w": 42,
+     "h": 55,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 869.5
+     }
+    }
+   ]
+  }
+ ]
+}

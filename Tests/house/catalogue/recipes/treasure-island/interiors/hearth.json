@@ -1,0 +1,337 @@
+{
+ "format": "house-recipe/1",
+ "name": "Hearth",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#E47B36",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 164,
+  "h": 115
+ },
+ "variants": [
+  "LIT"
+ ],
+ "pieces": [
+  {
+   "id": "plank",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stone",
+   "name": "sloping block",
+   "path": "M0 0H100L81 100H19Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bundle",
+   "name": "soft corner block",
+   "path": "M20 0H80Q100 0 100 20V80Q100 100 80 100H20Q0 100 0 80V20Q0 0 20 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stand",
+   "name": "bar and post",
+   "path": "M0 0H100V30H63V100H37V30H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "drop",
+   "name": "pointed drop",
+   "path": "M50 0Q59 24 85 53Q100 70 90 85Q80 100 50 100Q20 100 10 85Q0 70 15 53Q41 24 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 429,
+     "y": 884,
+     "w": 142,
+     "h": 34,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 901
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 429,
+     "y": 916,
+     "w": 25,
+     "h": 64,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 441.5,
+      "y": 948
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 546,
+     "y": 916,
+     "w": 25,
+     "h": 64,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 558.5,
+      "y": 948
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 454,
+     "y": 918,
+     "w": 92,
+     "h": 62,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 949
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 418,
+     "y": 865,
+     "w": 164,
+     "h": 19,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 874.5
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 423,
+     "y": 880,
+     "w": 154,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 883.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stone",
+     "x": 486,
+     "y": 889,
+     "w": 28,
+     "h": 29,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 903.5
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 429,
+     "y": 937,
+     "w": 25,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 441.5,
+      "y": 939
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 546,
+     "y": 947,
+     "w": 25,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 558.5,
+      "y": 949
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 424,
+     "y": 973,
+     "w": 152,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 976.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bundle",
+     "x": 459,
+     "y": 957,
+     "w": 44,
+     "h": 12,
+     "rotate": 9,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 481,
+      "y": 963
+     }
+    },
+    {
+     "piece": "bundle",
+     "x": 496,
+     "y": 955,
+     "w": 45,
+     "h": 13,
+     "rotate": -12,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 518.5,
+      "y": 961.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stand",
+     "x": 465,
+     "y": 958,
+     "w": 16,
+     "h": 20,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 473,
+      "y": 968
+     }
+    },
+    {
+     "piece": "stand",
+     "x": 520,
+     "y": 956,
+     "w": 17,
+     "h": 22,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 528.5,
+      "y": 967
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "LIT",
+   "add": [
+    {
+     "piece": "drop",
+     "x": 481,
+     "y": 939,
+     "w": 21,
+     "h": 25,
+     "rotate": -12,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 491.5,
+      "y": 951.5
+     }
+    },
+    {
+     "piece": "drop",
+     "x": 495,
+     "y": 931,
+     "w": 22,
+     "h": 33,
+     "rotate": 9,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 506,
+      "y": 947.5
+     }
+    }
+   ]
+  }
+ ]
+}

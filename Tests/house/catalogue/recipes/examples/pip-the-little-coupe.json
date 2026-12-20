@@ -1,0 +1,299 @@
+{
+ "format": "house-recipe/1",
+ "name": "Pip the little coupe",
+ "kind": "vehicle",
+ "body_colour": "#EA5545",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "slope",
+   "name": "sloping block",
+   "path": "M0 100L20 0H80L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ring",
+   "name": "thick ring",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 22A28 28 0 1 0 50 78A28 28 0 1 0 50 22Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "curl",
+   "name": "open curl",
+   "path": "M85 22A40 40 0 1 0 85 78",
+   "fill": false,
+   "stroke_width": 20
+  },
+  {
+   "id": "pill",
+   "name": "rounded stick",
+   "path": "M25 0H75A25 25 0 0 1 100 25V75A25 25 0 0 1 75 100H25A25 25 0 0 1 0 75V25A25 25 0 0 1 25 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 361,
+     "y": 918,
+     "w": 278,
+     "h": 39,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 937.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "slope",
+     "x": 401,
+     "y": 875,
+     "w": 164,
+     "h": 48,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 483,
+      "y": 899
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "slope",
+     "x": 416,
+     "y": 884,
+     "w": 62,
+     "h": 29,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 447,
+      "y": 898.5
+     }
+    },
+    {
+     "piece": "slope",
+     "x": 485,
+     "y": 884,
+     "w": 65,
+     "h": 29,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 517.5,
+      "y": 898.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pill",
+     "x": 350,
+     "y": 942,
+     "w": 31,
+     "h": 13,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 365.5,
+      "y": 948.5
+     }
+    },
+    {
+     "piece": "pill",
+     "x": 621,
+     "y": 942,
+     "w": 29,
+     "h": 13,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 635.5,
+      "y": 948.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ring",
+     "x": 612,
+     "y": 922,
+     "w": 19,
+     "h": 17,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 621.5,
+      "y": 930.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "curl",
+     "x": 368,
+     "y": 922,
+     "w": 17,
+     "h": 17,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 376.5,
+      "y": 930.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 486,
+     "y": 925,
+     "w": 23,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 497.5,
+      "y": 928
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 393,
+     "y": 930,
+     "w": 50,
+     "h": 50,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 418,
+      "y": 955
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 554,
+     "y": 930,
+     "w": 50,
+     "h": 50,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 579,
+      "y": 955
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 418,
+     "y": 942,
+     "w": 12,
+     "h": 12,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 418,
+      "y": 955
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 579,
+     "y": 942,
+     "w": 12,
+     "h": 12,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 579,
+      "y": 955
+     }
+    }
+   ]
+  }
+ ],
+ "approved": {
+  "date": "2026-12-18",
+  "deck": "house-examples-2026-12-18-4"
+ }
+}

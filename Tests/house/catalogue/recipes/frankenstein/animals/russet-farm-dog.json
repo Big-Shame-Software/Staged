@@ -1,0 +1,266 @@
+{
+ "format": "house-recipe/1",
+ "name": "Russet farm dog",
+ "kind": "animal",
+ "moves_by": "walk",
+ "body_colour": "#D57932",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 106,
+  "h": 61
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "soft bar",
+   "path": "M12 0 H88 Q100 0 100 12 V88 Q100 100 88 100 H12 Q0 100 0 88 V12 Q0 0 12 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "curl",
+   "name": "thick curl",
+   "path": "M100 100 C36 100 0 76 0 39 C0 7 36 -8 63 6 C80 15 79 35 62 38 C45 30 31 34 31 48 C31 66 58 74 100 74 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0 A50 50 0 1 1 50 100 A50 50 0 1 1 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dome",
+   "name": "round-ended block",
+   "path": "M0 0 H40 Q100 0 100 50 Q100 100 40 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "boot",
+   "name": "stick with a toe",
+   "path": "M0 0 H56 V79 Q100 79 100 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "drop",
+   "name": "teardrop",
+   "path": "M50 0 Q100 48 100 69 Q100 100 50 100 Q0 100 0 69 Q0 48 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 458,
+     "y": 939,
+     "w": 58,
+     "h": 23,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 487,
+      "y": 950.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "curl",
+     "x": 437,
+     "y": 919,
+     "w": 26,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "tail",
+     "pivot": {
+      "x": 460,
+      "y": 943
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 504,
+     "y": 919,
+     "w": 27,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 512,
+      "y": 941
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dome",
+     "x": 521,
+     "y": 932,
+     "w": 20,
+     "h": 13,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 512,
+      "y": 941
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "boot",
+     "x": 461,
+     "y": 955,
+     "w": 10,
+     "h": 25,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-back-far",
+     "pivot": {
+      "x": 464,
+      "y": 955
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 473,
+     "y": 954,
+     "w": 12,
+     "h": 26,
+     "rotate": 0,
+     "colour": "body",
+     "part": "leg-back-near",
+     "pivot": {
+      "x": 476.5,
+      "y": 954
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 496,
+     "y": 956,
+     "w": 9,
+     "h": 24,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-front-far",
+     "pivot": {
+      "x": 498.5,
+      "y": 956
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 507,
+     "y": 953,
+     "w": 12,
+     "h": 27,
+     "rotate": 0,
+     "colour": "body",
+     "part": "leg-front-near",
+     "pivot": {
+      "x": 510.5,
+      "y": 953
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "drop",
+     "x": 501,
+     "y": 920,
+     "w": 14,
+     "h": 24,
+     "rotate": 18,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 512,
+      "y": 941
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 536,
+     "y": 931,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 512,
+      "y": 941
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 521,
+     "y": 925,
+     "w": 5,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 512,
+      "y": 941
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+{
+ "format": "house-recipe/1",
+ "name": "Palace door",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#D58A43",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 100,
+  "h": 175
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "crest",
+   "name": "carved cap",
+   "path": "M0 100V64Q21 67 29 45L38 19L50 0L62 19L71 45Q79 67 100 64V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "panel",
+   "name": "hollow panel",
+   "path": "M0 0H100V100H0ZM13 8V92H87V8Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 462.5,
+     "y": 835,
+     "w": 75,
+     "h": 145,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 907.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 456,
+     "y": 830,
+     "w": 7,
+     "h": 150,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 459.5,
+      "y": 905
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 537,
+     "y": 830,
+     "w": 7,
+     "h": 150,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 540.5,
+      "y": 905
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 450,
+     "y": 825,
+     "w": 8,
+     "h": 155,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 454,
+      "y": 902.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 542,
+     "y": 825,
+     "w": 8,
+     "h": 155,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 546,
+      "y": 902.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 450,
+     "y": 828,
+     "w": 100,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 831.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "crest",
+     "x": 450,
+     "y": 805,
+     "w": 100,
+     "h": 24,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 817
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "panel",
+     "x": 469,
+     "y": 843,
+     "w": 28,
+     "h": 57,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 483,
+      "y": 871.5
+     }
+    },
+    {
+     "piece": "panel",
+     "x": 503,
+     "y": 843,
+     "w": 27,
+     "h": 57,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 516.5,
+      "y": 871.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "panel",
+     "x": 469,
+     "y": 918,
+     "w": 28,
+     "h": 53,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 483,
+      "y": 944.5
+     }
+    },
+    {
+     "piece": "panel",
+     "x": 503,
+     "y": 918,
+     "w": 27,
+     "h": 53,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 516.5,
+      "y": 944.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 520,
+     "y": 903,
+     "w": 12,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 526,
+      "y": 909
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 506,
+     "y": 906,
+     "w": 21,
+     "h": 5,
+     "rotate": -5,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 516.5,
+      "y": 908.5
+     }
+    }
+   ]
+  }
+ ]
+}

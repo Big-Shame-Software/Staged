@@ -1,0 +1,206 @@
+{
+ "format": "house-recipe/1",
+ "name": "Sea cliff",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#87939A",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 560,
+  "h": 229
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ledge",
+   "name": "jutting shelf",
+   "path": "M0 0H92L100 28L76 48L70 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "crag",
+   "name": "chipped block",
+   "path": "M0 100L4 35L25 5L69 0L94 22L100 75L86 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "wedge",
+   "name": "corner triangle",
+   "path": "M0 0L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 220,
+     "y": 751,
+     "w": 436,
+     "h": 229,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 438,
+      "y": 865.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ledge",
+     "x": 627,
+     "y": 751,
+     "w": 121,
+     "h": 125,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 687.5,
+      "y": 813.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "crag",
+     "x": 601,
+     "y": 824,
+     "w": 105,
+     "h": 156,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 653.5,
+      "y": 902
+     }
+    },
+    {
+     "piece": "ledge",
+     "x": 650,
+     "y": 876,
+     "w": 130,
+     "h": 104,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 715,
+      "y": 928
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "wedge",
+     "x": 652,
+     "y": 809,
+     "w": 60,
+     "h": 17,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 682,
+      "y": 817.5
+     }
+    },
+    {
+     "piece": "wedge",
+     "x": 655,
+     "y": 922,
+     "w": 81,
+     "h": 20,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 695.5,
+      "y": 932
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 567,
+     "y": 766,
+     "w": 9,
+     "h": 74,
+     "rotate": -12,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 571.5,
+      "y": 803
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 585,
+     "y": 835,
+     "w": 8,
+     "h": 94,
+     "rotate": -15,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 589,
+      "y": 882
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 455,
+     "y": 864,
+     "w": 8,
+     "h": 102,
+     "rotate": 10,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 459,
+      "y": 915
+     }
+    }
+   ]
+  }
+ ]
+}

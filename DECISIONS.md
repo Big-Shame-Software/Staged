@@ -339,3 +339,42 @@ Made by: user (the choice); lead (the change)
 **Alternatives:** Stride only in `staging/2` reels and keep 0.1.0 parity; keep the old `dist / 14` law, under which the planted foot still slides (at its slowest, 25% of walking speed for a grown-up and 46% for a child).
 **Consequences:** 408 of the 744 parity stills changed, all of them walking frames, in every bundled and test reel; the cast sheets did not. The planted foot stops only for an instant each step; averaged over a step, it moves at about 36% of walking speed. Standing, bending and action poses draw as before.
 **Verified:** The owner picked "After" in the Lightbox deck `walk-stride-2026-12-19` (2026-12-19). `WalkStrideTests.swift` measures the slip: a planted foot's slowest point drops from 100% of walking speed to 0%, with no backward slide, for a grown-up, a child and every preset. `swift test` gives 78 passed and 0 failed. The parity manifest was captured again (744 stills). HulotDemo stage parity is 11 of 11, and the guard has 0 mismatches in 111.
+
+## D-0027 — StageCore reads and draws HouseStyle's `house-recipe/1` drawings
+
+Date: 2026-12-19
+Status: Implemented
+Approval: User-approved (works, 2026-12-19); reading directly, with no conversion, is the owner's choice (HouseStyle D-0092)
+Made by: lead
+
+**Decision:** StageCore gets a strict reader for `house-recipe/1` (`HouseRecipe.swift`), an SVG path parser (`SVGPath.swift`: M L H V C S Q T A Z and their relative forms, arcs by the SVG spec's own endpoint-to-centre method, cut into Béziers of at most 90°), and a drawer (`HouseRecipeDraw.swift`) that works out marks in canvas units and then paints them. The reader refuses an unknown `format`, a missing field, an unknown piece or colour, a path that doesn't parse, a boolean or string where a number goes, and numbers that aren't finite; it accepts extra fields it doesn't use. It bounds what a file can ask for: 2 MB, 500 pieces, 200 steps, 4,000 placed pieces, 20,000 characters a path, numbers and points within 100,000 of 0 (in paths and on the canvas), sizes above 0, strokes at most 100 box units; the arc code also refuses to turn anything non-finite into a segment count. Build steps are drawn in order and a variant step only when its label is asked for. Draw order is render.py's: `hair-back`, then legs and feet, then the rest as added. On a person (`person` or `figure`) the first `head` piece is a plain disc in the house head's skin, painted last, and `face`, `hair`, `hair-back` and `hat` are left out; the house head itself is A2. `marks` takes each piece's transform from a `place` function, so the rig (A3) can move pieces without another drawing path. Nothing in `staging/1` or `recipe/1` changes.
+**Why:** HouseStyle's look depends on drawing exactly what its recipes say, in its order; a conversion to `recipe/1` would be a second copy to keep in step.
+**Alternatives:** Convert to `recipe/1` (ruled out by the owner); a lenient reader that skips unknown pieces as render.py does (a bad file would then draw wrong without a word).
+**Consequences:** 14.5 MB of fixtures in `Tests/house/` (HouseStyle's `export/staged/` catalogue, reference strips and MANIFEST, copied unchanged; their SHA-256s match the manifest). The reference frames are not copied yet (A7). The Ant King is not in the export and is not here.
+**Verified:** `swift test`: 90 passed, 0 failed, including `HouseRecipeTests` (parser commands, arcs, flags run together, bad paths, strict loader, transform, colour rules, order, variants, child heads) and the golden test (D-0029). All 245 exported recipes load. An independent review found that a path such as `A1 1 0 0 1 1e200 1e200` crashed the arc code (`Int(NaN)`); the bounds above fix it, and tests cover it. In the Lightbox deck `house-recipes-a1-2026-12-19` (2026-12-19) the owner rated all seven side-by-sides 5 of 5 ("the same"), noting "other than the head" on the two people (the house head is A2).
+
+## D-0028 — Two house looks: the strip's and the frame's
+
+Date: 2026-12-19
+Status: Implemented
+Approval: Agent-selected, not user-approved
+Made by: lead
+
+**Decision:** `HouseLook` has two presets. `.strip` is what HouseStyle's step strips (render.py) do, and what the golden test checks: a coloured piece touching (within canvas/200, measured on render.py's boxes) a piece from an earlier build step shown in the same colour takes the 72% shade; far parts are not darkened; outlines are 3.2 device pixels. `.frame` is what HouseStyle's frames do (stage_people.py, stage_animals.py): `*-far` parts at 72%, no shading for touching; outlines 2.8 device pixels. Both: `body` and `accent` are `body_colour`, `black` is #222, outlines are the shown colour at 55%, black pieces have none, strokes are at least 4 units, round caps and joins.
+**Why:** The contract (HouseStyle `staged/HANDOVER.md`, `FORMAT.md`) lists far parts at 72% and the same-colour shade together, but neither HouseStyle renderer applies both: the strips shade and the frames darken far parts. Matching the strips is how A1 is checked; the frames are what reels will look like.
+**Alternatives:** Apply both rules at once as the contract reads (matches neither renderer); only one look.
+**Consequences:** HouseStyle should say which is meant for `staging/2` reels. This is a rendering rule, not a change to `house-recipe/1`. Which look reels use is settled in A5.
+**Verified:** `.strip` by the golden test. `.frame` by unit test only; nothing compares it with HouseStyle's frames yet (A5, A7).
+
+## D-0029 — The golden test for house recipes and its tolerance
+
+Date: 2026-12-19
+Status: Implemented
+Approval: User-approved (works, 2026-12-19)
+Made by: lead
+
+**Decision:** `HouseGoldenTests` draws each of the 230 production recipes into a 440 by 480 panel laid out as render.py lays out its strip's last panel (the ink box over all steps padded 8% at the sides and top and 4% below, fitted and set on its bottom edge, at 2×, with the dashed ground line), and compares it with that panel of the reference PNG. The last step's variant is drawn when the strip ends on one. Each piece is placed with render.py's printed precision (translate, rotate and centre to 0.1, scale to 4 places, the viewBox to 0.1), which the test supplies through `place`. Not compared: the 3-pixel frame, the step number, and on a person the house head's area (from 2.4 head radii above its centre: a brim band 2.6 radii either side down to 0.2 below the centre, and the head and hair 1.8 radii either side down to 1.8 below). A pixel differs when a channel is off by more than 24 (less than the 28 a 72% shade moves the darkest body colour); a drawing passes when at most 0.5% of its ink pixels differ. `HOUSE_GOLDEN_OUT=<folder>` writes each comparison and `report.tsv`.
+**Why:** The tolerance was set once, after the printed precision was matched: at slack 24, 207 drawings differ in no pixel and the worst (war-of-the-worlds red-weed, anti-aliasing on thin strokes) in 19 of 24,119 (0.08%). 0.5% leaves room for anti-aliasing between Core Graphics and cairo without letting a misplaced piece through (pieces half a pixel off showed 2–6% before). Slack 16 brought red-weed to 0.46%, too near the line.
+**Alternatives:** 2% with a smaller head mask (passed, but would hide small errors); slack 48 (misses a shade on dark colours) or 16 (anti-aliasing nearly fails); comparing whole strips (the key band below each panel is a teaching aid, not the drawing).
+**Consequences:** On people, about 4 head radii round the head go unchecked until A2 draws the house head. Only each strip's last panel is compared, so a variant step is checked only where it ends its strip (28 drawings), and the `.frame` look not at all.
+**Verified:** 230 of 230 pass; 23 have any differing pixel, the worst 0.08%. No failures to list. The owner's deck ratings (D-0027) agree with the test on the seven drawings shown.

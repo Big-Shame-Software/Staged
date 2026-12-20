@@ -1,0 +1,124 @@
+{
+ "format": "house-recipe/1",
+ "name": "Gorse",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#81902F",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 128,
+  "h": 58
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "teeth",
+   "name": "three broken points",
+   "path": "M0 100L4 35L27 58L41 0L60 52L84 18L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "fork",
+   "name": "forked stick",
+   "path": "M0 0H17L50 47L83 0H100L58 63V100H42V63Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "teeth",
+     "x": 436,
+     "y": 935,
+     "w": 76,
+     "h": 45,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 474,
+      "y": 957.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "teeth",
+     "x": 486,
+     "y": 922,
+     "w": 66,
+     "h": 58,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 519,
+      "y": 951
+     }
+    },
+    {
+     "piece": "teeth",
+     "x": 528,
+     "y": 946,
+     "w": 36,
+     "h": 34,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 546,
+      "y": 963
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "fork",
+     "x": 466,
+     "y": 946,
+     "w": 23,
+     "h": 31,
+     "rotate": -12,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 477.5,
+      "y": 961.5
+     }
+    },
+    {
+     "piece": "fork",
+     "x": 509,
+     "y": 939,
+     "w": 25,
+     "h": 36,
+     "rotate": 13,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 521.5,
+      "y": 957
+     }
+    }
+   ]
+  }
+ ]
+}

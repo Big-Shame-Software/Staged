@@ -1,0 +1,199 @@
+{
+ "format": "house-recipe/1",
+ "name": "Side table",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#C84E3D",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 82,
+  "h": 79
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bottle",
+   "name": "bottle with shoulders",
+   "path": "M34 0H66V30Q100 38 100 55V100H0V55Q0 38 34 30Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 459,
+     "y": 930,
+     "w": 82,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 933.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 465,
+     "y": 937,
+     "w": 8,
+     "h": 43,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 469,
+      "y": 958.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 527,
+     "y": 937,
+     "w": 8,
+     "h": 43,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 531,
+      "y": 958.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 473,
+     "y": 963,
+     "w": 54,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 965.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bottle",
+     "x": 465,
+     "y": 905,
+     "w": 12,
+     "h": 25,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 471,
+      "y": 917.5
+     }
+    },
+    {
+     "piece": "bottle",
+     "x": 481,
+     "y": 901,
+     "w": 12,
+     "h": 29,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 487,
+      "y": 915.5
+     }
+    },
+    {
+     "piece": "bottle",
+     "x": 497,
+     "y": 907,
+     "w": 11,
+     "h": 23,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 502.5,
+      "y": 918.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 513,
+     "y": 913,
+     "w": 21,
+     "h": 17,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 523.5,
+      "y": 921.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 520,
+     "y": 904,
+     "w": 7,
+     "h": 11,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 523.5,
+      "y": 909.5
+     }
+    }
+   ]
+  }
+ ]
+}

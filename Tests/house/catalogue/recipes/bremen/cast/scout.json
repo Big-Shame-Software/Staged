@@ -1,0 +1,267 @@
+{
+ "format": "house-recipe/1",
+ "name": "Scout",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#64804a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 38,
+  "h": 116
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "soft",
+   "name": "soft-ended bar",
+   "path": "M28 0H72Q100 0 100 28V72Q100 100 72 100H28Q0 100 0 72V28Q0 0 28 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "rag",
+   "name": "three uneven points",
+   "path": "M0 0H100V75L78 50L60 100L39 47L14 87Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "square-ended bar",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "patch",
+   "name": "clipped square",
+   "path": "M22 0H81L100 26V77L72 100H17L0 71V19Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bag",
+   "name": "puffed band",
+   "path": "M14 0H86Q100 22 100 54Q100 79 80 100H20Q0 79 0 54Q0 22 14 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe",
+   "name": "low rounded mound",
+   "path": "M0 100V52Q0 0 28 0H48Q93 0 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 486,
+     "y": 864,
+     "w": 28,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 878
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 489,
+     "y": 890,
+     "w": 22,
+     "h": 46,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 913
+     }
+    },
+    {
+     "piece": "rag",
+     "x": 487,
+     "y": 926,
+     "w": 26,
+     "h": 15,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 933.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 511,
+     "y": 894,
+     "w": 7,
+     "h": 39,
+     "rotate": -13,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 510,
+      "y": 896
+     }
+    },
+    {
+     "piece": "block",
+     "x": 482,
+     "y": 894,
+     "w": 7,
+     "h": 39,
+     "rotate": 13,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 490,
+      "y": 896
+     }
+    },
+    {
+     "piece": "patch",
+     "x": 482,
+     "y": 909,
+     "w": 7,
+     "h": 10,
+     "rotate": 13,
+     "colour": "black",
+     "part": "garment-arm-near",
+     "pivot": {
+      "x": 490,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 503,
+     "y": 933,
+     "w": 7,
+     "h": 44,
+     "rotate": -5,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 490,
+     "y": 933,
+     "w": 7,
+     "h": 44,
+     "rotate": 5,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    },
+    {
+     "piece": "bag",
+     "x": 500.5,
+     "y": 934,
+     "w": 12,
+     "h": 24,
+     "rotate": -5,
+     "colour": "black",
+     "part": "garment-leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "bag",
+     "x": 487.5,
+     "y": 934,
+     "w": 12,
+     "h": 24,
+     "rotate": 5,
+     "colour": "black",
+     "part": "garment-leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shoe",
+     "x": 504,
+     "y": 973,
+     "w": 16,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 487,
+     "y": 973,
+     "w": 15,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin1",
+  "top": "peak"
+ }
+}

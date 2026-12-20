@@ -1,0 +1,322 @@
+{
+ "format": "house-recipe/1",
+ "name": "Silver's parrot",
+ "kind": "animal",
+ "moves_by": "walk",
+ "body_colour": "#398544",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 34.5,
+  "h": 28
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bowl",
+   "name": "deep round-bottom block",
+   "path": "M0 0 H100 V36 Q100 100 52 100 Q0 100 0 36 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pebble",
+   "name": "round pebble",
+   "path": "M48 0 C80 0 100 23 100 54 Q100 100 53 100 Q0 100 0 58 C0 25 18 0 48 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "taper",
+   "name": "long taper",
+   "path": "M0 0 H100 L54 100 L30 94 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "blade",
+   "name": "curved blade",
+   "path": "M0 100 Q8 27 62 4 Q100 0 100 34 Q87 80 0 100 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "paddle",
+   "name": "round-ended paddle",
+   "path": "M0 82 L44 12 Q58 0 76 0 Q100 0 100 32 Q100 62 66 76 L0 100 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "tip",
+   "name": "slanting wedge",
+   "path": "M0 100 L35 0 L100 39 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "hook",
+   "name": "heavy curved hook",
+   "path": "M0 0 Q100 0 100 55 Q100 84 60 100 Q73 67 43 61 L0 61 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "straight stick",
+   "path": "M0 0 H100 V100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stem",
+   "name": "round-ended stick",
+   "path": "M50 0 Q100 0 100 19 V81 Q100 100 50 100 Q0 100 0 81 V19 Q0 0 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "arch",
+   "name": "thick arch",
+   "path": "M0 100 V56 Q0 0 50 0 Q100 0 100 56 V100 H71 V62 Q71 37 50 37 Q29 37 29 62 V100 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "claw",
+   "name": "bent claw",
+   "path": "M0 100 Q0 0 45 0 Q100 0 100 100 H69 Q63 41 45 41 Q27 41 25 100 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0 A50 50 0 1 1 50 100 A50 50 0 1 1 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bowl",
+     "x": 490,
+     "y": 960,
+     "w": 18,
+     "h": 16,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 499,
+      "y": 968
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pebble",
+     "x": 497,
+     "y": 952,
+     "w": 14,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 503,
+      "y": 963
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "taper",
+     "x": 483,
+     "y": 967,
+     "w": 8,
+     "h": 28,
+     "rotate": 29,
+     "colour": "body",
+     "part": "tail",
+     "pivot": {
+      "x": 493.5,
+      "y": 969
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "blade",
+     "x": 484,
+     "y": 957.5,
+     "w": 17,
+     "h": 13,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wing-far",
+     "pivot": {
+      "x": 500,
+      "y": 962
+     }
+    },
+    {
+     "piece": "paddle",
+     "x": 485,
+     "y": 961,
+     "w": 18,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wing-near",
+     "pivot": {
+      "x": 501,
+      "y": 963
+     }
+    },
+    {
+     "piece": "tip",
+     "x": 485,
+     "y": 967,
+     "w": 10,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wing-near",
+     "pivot": {
+      "x": 501,
+      "y": 963
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "hook",
+     "x": 509,
+     "y": 955.5,
+     "w": 8.5,
+     "h": 10,
+     "rotate": 4,
+     "colour": "black",
+     "part": "head",
+     "pivot": {
+      "x": 503,
+      "y": 963
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 495,
+     "y": 973.5,
+     "w": 2.5,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-far",
+     "pivot": {
+      "x": 496.25,
+      "y": 973.5
+     }
+    },
+    {
+     "piece": "stem",
+     "x": 501,
+     "y": 973,
+     "w": 2.8,
+     "h": 5.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-near",
+     "pivot": {
+      "x": 502.4,
+      "y": 973
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "arch",
+     "x": 493.5,
+     "y": 976.8,
+     "w": 5.8,
+     "h": 3.2,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 496.25,
+      "y": 978
+     }
+    },
+    {
+     "piece": "claw",
+     "x": 500,
+     "y": 976.5,
+     "w": 6.5,
+     "h": 3.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 502.4,
+      "y": 978
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 504,
+     "y": 955.5,
+     "w": 3.5,
+     "h": 3.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 503,
+      "y": 963
+     }
+    }
+   ]
+  }
+ ]
+}

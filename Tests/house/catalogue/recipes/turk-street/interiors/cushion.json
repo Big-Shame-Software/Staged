@@ -1,0 +1,103 @@
+{
+ "format": "house-recipe/1",
+ "name": "Cushion",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#46985C",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 30,
+  "h": 19
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "soft",
+   "name": "soft block",
+   "path": "M18 0H82Q100 0 100 18V82Q100 100 82 100H18Q0 100 0 82V18Q0 0 18 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "puff",
+   "name": "pinched pad",
+   "path": "M2 3Q50 14 98 3Q87 50 98 97Q50 86 2 97Q13 50 2 3Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 488,
+     "y": 962,
+     "w": 24,
+     "h": 18,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 971
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "puff",
+     "x": 485,
+     "y": 961,
+     "w": 30,
+     "h": 19,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 970.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 497,
+     "y": 968,
+     "w": 6,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 970.5
+     }
+    }
+   ]
+  }
+ ]
+}

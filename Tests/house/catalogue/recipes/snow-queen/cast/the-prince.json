@@ -1,0 +1,272 @@
+{
+ "format": "house-recipe/1",
+ "name": "The Prince",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#c28e32",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 38,
+  "h": 113
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare",
+   "name": "spreading block",
+   "path": "M23 0H77L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "soft",
+   "name": "soft corner stick",
+   "path": "M22 0H78Q100 0 100 22V78Q100 100 78 100H22Q0 100 0 78V22Q0 0 22 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "fold",
+   "name": "folded fan",
+   "path": "M21 0H79L100 89L70 100L50 85L30 100L0 89Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe",
+   "name": "flat bottom bean",
+   "path": "M0 100V38Q0 0 31 0L76 24Q100 34 100 72V100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 487,
+     "y": 867,
+     "w": 27,
+     "h": 27,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500.5,
+      "y": 880.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "flare",
+     "x": 487,
+     "y": 891,
+     "w": 26,
+     "h": 45,
+     "rotate": 180,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 913.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 510,
+     "y": 894,
+     "w": 8,
+     "h": 36,
+     "rotate": -13,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 510,
+      "y": 896
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 482,
+     "y": 894,
+     "w": 8,
+     "h": 37,
+     "rotate": 13,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 490,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 502,
+     "y": 933,
+     "w": 7,
+     "h": 43,
+     "rotate": -3,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "block",
+     "x": 491,
+     "y": 933,
+     "w": 7,
+     "h": 43,
+     "rotate": 3,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 501,
+     "y": 934,
+     "w": 11,
+     "h": 23,
+     "rotate": -3,
+     "colour": "black",
+     "part": "garment-leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 488,
+     "y": 934,
+     "w": 11,
+     "h": 23,
+     "rotate": 3,
+     "colour": "black",
+     "part": "garment-leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "fold",
+     "x": 483,
+     "y": 922,
+     "w": 34,
+     "h": 22,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 933
+     }
+    },
+    {
+     "piece": "block",
+     "x": 497,
+     "y": 892,
+     "w": 6,
+     "h": 36,
+     "rotate": -33,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 910
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shoe",
+     "x": 504,
+     "y": 974,
+     "w": 16,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 488,
+     "y": 974,
+     "w": 15,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin3",
+  "top": "short"
+ }
+}

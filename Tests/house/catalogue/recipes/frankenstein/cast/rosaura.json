@@ -1,0 +1,266 @@
+{
+ "format": "house-recipe/1",
+ "name": "Rosaura",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#d98aa6",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 52,
+  "h": 124
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "soft-ended stick",
+   "path": "M30 0H70Q100 0 100 30V70Q100 100 70 100H30Q0 100 0 70V30Q0 0 30 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bunbase",
+   "name": "flat-topped hair",
+   "path": "M0 100V53Q0 0 29 0H71Q100 0 100 53V100L74 83H26Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe",
+   "name": "turned-up shoe",
+   "path": "M0 0H43L51 36H79Q100 36 100 75V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare",
+   "name": "flared block",
+   "path": "M23 0H77L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 486,
+     "y": 865,
+     "w": 28,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 879
+     }
+    },
+    {
+     "piece": "round",
+     "x": 505,
+     "y": 877,
+     "w": 5,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 500,
+      "y": 879
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 491,
+     "y": 890,
+     "w": 18,
+     "h": 48,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 914
+     }
+    },
+    {
+     "piece": "bunbase",
+     "x": 485,
+     "y": 864,
+     "w": 30,
+     "h": 13,
+     "rotate": 0,
+     "colour": "black",
+     "part": "hair",
+     "pivot": {
+      "x": 500,
+      "y": 879
+     }
+    },
+    {
+     "piece": "round",
+     "x": 495,
+     "y": 856,
+     "w": 10,
+     "h": 10,
+     "rotate": 0,
+     "colour": "black",
+     "part": "hair",
+     "pivot": {
+      "x": 500,
+      "y": 879
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 503,
+     "y": 934,
+     "w": 7,
+     "h": 42,
+     "rotate": -3,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "block",
+     "x": 490,
+     "y": 934,
+     "w": 7,
+     "h": 42,
+     "rotate": 3,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 504,
+     "y": 973,
+     "w": 17,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 488,
+     "y": 973,
+     "w": 16,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "flare",
+     "x": 474,
+     "y": 894,
+     "w": 52,
+     "h": 85,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 936.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 512,
+     "y": 895,
+     "w": 7,
+     "h": 36,
+     "rotate": -19,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 510,
+      "y": 896
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 481,
+     "y": 895,
+     "w": 7,
+     "h": 36,
+     "rotate": 19,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 490,
+      "y": 896
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin1",
+  "top": "bun"
+ }
+}

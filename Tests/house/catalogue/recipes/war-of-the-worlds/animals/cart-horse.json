@@ -1,0 +1,391 @@
+{
+ "format": "house-recipe/1",
+ "name": "Cart horse",
+ "kind": "animal",
+ "moves_by": "walk",
+ "body_colour": "#935331",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 210,
+  "h": 160
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "loaf",
+   "name": "round corner loaf",
+   "path": "M24 0 H76 Q100 0 100 35 V59 Q100 100 72 100 H29 Q0 100 0 58 V37 Q0 0 24 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare",
+   "name": "flared block",
+   "path": "M24 0 H76 L100 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cheek",
+   "name": "round cheek",
+   "path": "M46 0 Q89 0 99 37 Q100 70 76 91 Q54 100 32 98 Q0 89 0 51 Q0 6 46 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "snout",
+   "name": "blunt wedge",
+   "path": "M0 0 L81 14 Q100 18 100 48 V65 Q100 94 78 96 L0 100 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "tips",
+   "name": "two pointed tips",
+   "path": "M0 100 L5 8 L42 53 L79 0 L100 100 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "toe",
+   "name": "straight stick with toe",
+   "path": "M0 0 H74 V83 L100 94 V100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "post",
+   "name": "tapered post",
+   "path": "M0 0 H100 L83 100 H17 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe",
+   "name": "sloping shoe",
+   "path": "M12 0 H68 L100 81 V100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "crest",
+   "name": "three pointed fringe",
+   "path": "M0 0 H100 L94 100 L68 73 L53 100 L29 70 L12 95 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "brush",
+   "name": "curved brush",
+   "path": "M75 0 Q100 0 100 12 C46 31 90 67 37 100 L0 91 C39 60 1 20 75 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0 A50 50 0 1 1 50 100 A50 50 0 1 1 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bow",
+   "name": "bent cushion",
+   "path": "M18 0 Q35 0 36 12 Q35 68 89 77 Q100 80 100 91 Q97 100 84 100 Q0 91 0 13 Q1 1 18 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "belt",
+   "name": "straight band",
+   "path": "M0 0 H100 V100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "loaf",
+     "x": 412,
+     "y": 875,
+     "w": 126,
+     "h": 61,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 475,
+      "y": 905.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "flare",
+     "x": 500,
+     "y": 829,
+     "w": 56,
+     "h": 80,
+     "rotate": 28,
+     "colour": "body",
+     "part": "neck",
+     "pivot": {
+      "x": 511,
+      "y": 902
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cheek",
+     "x": 530,
+     "y": 826,
+     "w": 38,
+     "h": 38,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 543,
+      "y": 845
+     }
+    },
+    {
+     "piece": "snout",
+     "x": 543,
+     "y": 842,
+     "w": 46,
+     "h": 25,
+     "rotate": 36,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 543,
+      "y": 845
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tips",
+     "x": 532,
+     "y": 820,
+     "w": 20,
+     "h": 17,
+     "rotate": -8,
+     "colour": "body",
+     "part": "face",
+     "pivot": {
+      "x": 543,
+      "y": 845
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "toe",
+     "x": 419,
+     "y": 912,
+     "w": 17,
+     "h": 68,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-back-far",
+     "pivot": {
+      "x": 425,
+      "y": 912
+     }
+    },
+    {
+     "piece": "post",
+     "x": 439,
+     "y": 906,
+     "w": 19,
+     "h": 69,
+     "rotate": 0,
+     "colour": "body",
+     "part": "leg-back-near",
+     "pivot": {
+      "x": 448.5,
+      "y": 906
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 493,
+     "y": 915,
+     "w": 16,
+     "h": 65,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-front-far",
+     "pivot": {
+      "x": 499,
+      "y": 915
+     }
+    },
+    {
+     "piece": "post",
+     "x": 512,
+     "y": 907,
+     "w": 18,
+     "h": 68,
+     "rotate": 0,
+     "colour": "body",
+     "part": "leg-front-near",
+     "pivot": {
+      "x": 521,
+      "y": 907
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shoe",
+     "x": 440,
+     "y": 968,
+     "w": 21,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-back-near",
+     "pivot": {
+      "x": 448.5,
+      "y": 973
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 513,
+     "y": 969,
+     "w": 20,
+     "h": 11,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-front-near",
+     "pivot": {
+      "x": 521,
+      "y": 973
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "crest",
+     "x": 485,
+     "y": 847,
+     "w": 58,
+     "h": 18,
+     "rotate": -51,
+     "colour": "black",
+     "part": "neck",
+     "pivot": {
+      "x": 511,
+      "y": 902
+     }
+    },
+    {
+     "piece": "brush",
+     "x": 379,
+     "y": 879,
+     "w": 42,
+     "h": 81,
+     "rotate": 0,
+     "colour": "black",
+     "part": "tail",
+     "pivot": {
+      "x": 416,
+      "y": 885
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 552,
+     "y": 836,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 543,
+      "y": 845
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bow",
+     "x": 505,
+     "y": 864,
+     "w": 38,
+     "h": 57,
+     "rotate": -5,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 524,
+      "y": 892.5
+     }
+    },
+    {
+     "piece": "belt",
+     "x": 412,
+     "y": 903,
+     "w": 113,
+     "h": 6,
+     "rotate": 1,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 468.5,
+      "y": 906
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "format": "house-recipe/1",
+ "name": "Mirror splinter",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#389AD9",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 9,
+  "h": 12
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "p",
+   "name": "peak",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "s",
+   "name": "four point flash",
+   "path": "M50 0L62 38L100 50L62 62L50 100L38 62L0 50L38 38Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "p",
+     "x": 497,
+     "y": 971,
+     "w": 5,
+     "h": 9,
+     "rotate": 195,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 499.5,
+      "y": 975.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "s",
+     "x": 496,
+     "y": 968,
+     "w": 9,
+     "h": 9,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500.5,
+      "y": 972.5
+     }
+    }
+   ]
+  }
+ ]
+}

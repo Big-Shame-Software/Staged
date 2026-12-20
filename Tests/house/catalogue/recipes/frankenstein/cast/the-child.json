@@ -1,0 +1,219 @@
+{
+ "format": "house-recipe/1",
+ "name": "The Child",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#e0b84a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 28,
+  "h": 69
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "soft-ended stick",
+   "path": "M30 0H70Q100 0 100 30V70Q100 100 70 100H30Q0 100 0 70V30Q0 0 30 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "smock",
+   "name": "bell-shaped smock",
+   "path": "M29 0H71L89 29L78 37Q80 65 100 94Q50 106 0 94Q20 65 22 37L11 29Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 491.5,
+     "y": 911,
+     "w": 17,
+     "h": 17,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 919.5
+     }
+    },
+    {
+     "piece": "round",
+     "x": 503,
+     "y": 918,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 500,
+      "y": 919.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 493,
+     "y": 926,
+     "w": 14,
+     "h": 29,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 940.5
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 506,
+     "y": 928,
+     "w": 5,
+     "h": 21,
+     "rotate": -16,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 506,
+      "y": 930
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 489,
+     "y": 928,
+     "w": 5,
+     "h": 21,
+     "rotate": 16,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 494,
+      "y": 930
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 502,
+     "y": 952,
+     "w": 5,
+     "h": 25,
+     "rotate": -5,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 504,
+      "y": 954
+     }
+    },
+    {
+     "piece": "block",
+     "x": 493,
+     "y": 952,
+     "w": 5,
+     "h": 25,
+     "rotate": 5,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 496,
+      "y": 954
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 503,
+     "y": 975,
+     "w": 11,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 504,
+      "y": 954
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 491,
+     "y": 975,
+     "w": 10,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 496,
+      "y": 954
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "smock",
+     "x": 486,
+     "y": 929,
+     "w": 28,
+     "h": 33,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 945.5
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin2",
+  "top": "bob",
+  "child": true
+ }
+}

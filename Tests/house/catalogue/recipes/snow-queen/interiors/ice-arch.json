@@ -1,0 +1,294 @@
+{
+ "format": "house-recipe/1",
+ "name": "Ice arch",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#A1DDF2",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 302,
+  "h": 370
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "rise",
+   "name": "rising slab",
+   "path": "M0 72L100 0V32L30 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "fall",
+   "name": "falling slab",
+   "path": "M0 0L100 69V100H72L0 32Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "taper",
+   "name": "splayed block",
+   "path": "M17 0H83L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "lance",
+   "name": "crystal spear",
+   "path": "M50 0L100 30L79 100H16L0 35Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "sharp wedge",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 354,
+     "y": 713,
+     "w": 55,
+     "h": 267,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 381.5,
+      "y": 846.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "rise",
+     "x": 350,
+     "y": 610,
+     "w": 153,
+     "h": 151,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 426.5,
+      "y": 685.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "fall",
+     "x": 497,
+     "y": 610,
+     "w": 153,
+     "h": 148,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 573.5,
+      "y": 684
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 592,
+     "y": 711,
+     "w": 54,
+     "h": 269,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 619,
+      "y": 845.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "taper",
+     "x": 350,
+     "y": 739,
+     "w": 66,
+     "h": 241,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 383,
+      "y": 859.5
+     }
+    },
+    {
+     "piece": "taper",
+     "x": 584,
+     "y": 748,
+     "w": 66,
+     "h": 232,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 617,
+      "y": 864
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "lance",
+     "x": 349,
+     "y": 690,
+     "w": 30,
+     "h": 260,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 364,
+      "y": 820
+     }
+    },
+    {
+     "piece": "lance",
+     "x": 621,
+     "y": 694,
+     "w": 30,
+     "h": 248,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 636,
+      "y": 818
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 448,
+     "y": 677,
+     "w": 19,
+     "h": 60,
+     "rotate": 180,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 457.5,
+      "y": 707
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 466,
+     "y": 659,
+     "w": 24,
+     "h": 87,
+     "rotate": 180,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 478,
+      "y": 702.5
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 488,
+     "y": 647,
+     "w": 26,
+     "h": 108,
+     "rotate": 180,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 501,
+      "y": 701
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 512,
+     "y": 660,
+     "w": 20,
+     "h": 76,
+     "rotate": 180,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 522,
+      "y": 698
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 530,
+     "y": 673,
+     "w": 23,
+     "h": 69,
+     "rotate": 180,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 541.5,
+      "y": 707.5
+     }
+    }
+   ]
+  }
+ ]
+}

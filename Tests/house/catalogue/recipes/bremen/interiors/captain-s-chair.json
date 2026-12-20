@@ -1,0 +1,145 @@
+{
+ "format": "house-recipe/1",
+ "name": "Captain's chair",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#A95232",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 48,
+  "h": 65
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "plank",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "corner",
+   "name": "square elbow",
+   "path": "M0 0H100V32H31V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "round-ended stick",
+   "path": "M0 50Q0 0 12 0H88Q100 0 100 50Q100 100 88 100H12Q0 100 0 50Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 476,
+     "y": 915,
+     "w": 11,
+     "h": 65,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 481.5,
+      "y": 947.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 477,
+     "y": 950,
+     "w": 47,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.5,
+      "y": 954
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 512,
+     "y": 956,
+     "w": 9,
+     "h": 24,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 516.5,
+      "y": 968
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "corner",
+     "x": 484,
+     "y": 932,
+     "w": 31,
+     "h": 19,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 499.5,
+      "y": 941.5
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 508,
+     "y": 939,
+     "w": 6,
+     "h": 13,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 511,
+      "y": 945.5
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 480,
+     "y": 937,
+     "w": 42,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 501,
+      "y": 940
+     }
+    }
+   ]
+  }
+ ]
+}

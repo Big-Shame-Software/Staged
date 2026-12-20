@@ -1,0 +1,179 @@
+{
+ "format": "house-recipe/1",
+ "name": "Red shoes",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#E12E37",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 30,
+  "h": 15
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "b",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "d",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "n",
+   "name": "round arch",
+   "path": "M0 100V45C0 15 23 0 50 0S100 15 100 45V100H91V45C91 21 72 9 50 9S9 21 9 45V100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 486,
+     "y": 972,
+     "w": 12,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 492,
+      "y": 975
+     }
+    },
+    {
+     "piece": "b",
+     "x": 498,
+     "y": 970,
+     "w": 12,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 504,
+      "y": 973
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "d",
+     "x": 485,
+     "y": 970,
+     "w": 10,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 490,
+      "y": 975
+     }
+    },
+    {
+     "piece": "d",
+     "x": 505,
+     "y": 968,
+     "w": 10,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 510,
+      "y": 973
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 495,
+     "y": 976,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 497,
+      "y": 978
+     }
+    },
+    {
+     "piece": "b",
+     "x": 500,
+     "y": 974,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 502,
+      "y": 976
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "n",
+     "x": 491,
+     "y": 967,
+     "w": 7,
+     "h": 9,
+     "rotate": 15,
+     "colour": "black",
+     "part": "grip",
+     "pivot": {
+      "x": 494.5,
+      "y": 971.5
+     }
+    },
+    {
+     "piece": "n",
+     "x": 501,
+     "y": 965,
+     "w": 7,
+     "h": 9,
+     "rotate": -12,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 504.5,
+      "y": 969.5
+     }
+    }
+   ]
+  }
+ ]
+}

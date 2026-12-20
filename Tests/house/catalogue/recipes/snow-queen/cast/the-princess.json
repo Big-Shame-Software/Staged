@@ -1,0 +1,266 @@
+{
+ "format": "house-recipe/1",
+ "name": "The Princess",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#8959a5",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 66,
+  "h": 115
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare",
+   "name": "spreading block",
+   "path": "M23 0H77L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "soft",
+   "name": "soft corner stick",
+   "path": "M22 0H78Q100 0 100 22V78Q100 100 78 100H22Q0 100 0 78V22Q0 0 22 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe",
+   "name": "flat bottom bean",
+   "path": "M0 100V38Q0 0 31 0L76 24Q100 34 100 72V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bell",
+   "name": "bell hill",
+   "path": "M35 0H65Q98 28 100 94Q50 106 0 94Q2 28 35 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 486,
+     "y": 865,
+     "w": 28,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 879
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "flare",
+     "x": 487,
+     "y": 890,
+     "w": 26,
+     "h": 46,
+     "rotate": 180,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 913
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 510,
+     "y": 895,
+     "w": 6,
+     "h": 39,
+     "rotate": -16,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 508,
+      "y": 896
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 484,
+     "y": 895,
+     "w": 6,
+     "h": 40,
+     "rotate": 16,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 492,
+      "y": 896
+     }
+    },
+    {
+     "piece": "round",
+     "x": 504,
+     "y": 892,
+     "w": 18,
+     "h": 19,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-arm-far",
+     "pivot": {
+      "x": 508,
+      "y": 896
+     }
+    },
+    {
+     "piece": "round",
+     "x": 477,
+     "y": 892,
+     "w": 19,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-arm-near",
+     "pivot": {
+      "x": 492,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 502,
+     "y": 934,
+     "w": 6,
+     "h": 42,
+     "rotate": -2,
+     "colour": "black",
+     "part": "leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "block",
+     "x": 492,
+     "y": 934,
+     "w": 6,
+     "h": 42,
+     "rotate": 2,
+     "colour": "black",
+     "part": "leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 503,
+     "y": 974,
+     "w": 14,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 489,
+     "y": 974,
+     "w": 13,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bell",
+     "x": 467,
+     "y": 919,
+     "w": 66,
+     "h": 55,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 946.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 489,
+     "y": 918,
+     "w": 22,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 920
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin5",
+  "top": "long"
+ }
+}

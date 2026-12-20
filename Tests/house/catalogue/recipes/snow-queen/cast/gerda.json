@@ -1,0 +1,239 @@
+{
+ "format": "house-recipe/1",
+ "name": "Gerda",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#c44448",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 36,
+  "h": 82
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "soft",
+   "name": "soft corner stick",
+   "path": "M22 0H78Q100 0 100 22V78Q100 100 78 100H22Q0 100 0 78V22Q0 0 22 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cap",
+   "name": "round hill",
+   "path": "M0 100Q0 0 50 0Q100 0 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe",
+   "name": "flat bottom bean",
+   "path": "M0 100V38Q0 0 31 0L76 24Q100 34 100 72V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare",
+   "name": "spreading block",
+   "path": "M23 0H77L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 488,
+     "y": 898,
+     "w": 24,
+     "h": 24,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 910
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 491,
+     "y": 919,
+     "w": 18,
+     "h": 29,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 933.5
+     }
+    },
+    {
+     "piece": "cap",
+     "x": 485,
+     "y": 919,
+     "w": 30,
+     "h": 13,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 925.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 509,
+     "y": 922,
+     "w": 7,
+     "h": 25,
+     "rotate": -15,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 509,
+      "y": 922
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 484,
+     "y": 922,
+     "w": 7,
+     "h": 26,
+     "rotate": 15,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 491,
+      "y": 922
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 502,
+     "y": 946,
+     "w": 6,
+     "h": 31,
+     "rotate": -2,
+     "colour": "black",
+     "part": "leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 948
+     }
+    },
+    {
+     "piece": "block",
+     "x": 492,
+     "y": 946,
+     "w": 6,
+     "h": 31,
+     "rotate": 2,
+     "colour": "black",
+     "part": "leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 948
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 503,
+     "y": 975,
+     "w": 11,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505,
+      "y": 948
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 490,
+     "y": 975,
+     "w": 11,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495,
+      "y": 948
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "flare",
+     "x": 482,
+     "y": 938,
+     "w": 36,
+     "h": 29,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 952.5
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin3",
+  "top": "pony",
+  "child": true
+ }
+}

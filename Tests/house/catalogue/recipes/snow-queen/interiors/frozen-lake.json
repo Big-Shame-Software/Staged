@@ -1,0 +1,270 @@
+{
+ "format": "house-recipe/1",
+ "name": "Frozen lake",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#9EDBF3",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 510,
+  "h": 96
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "half",
+   "name": "half disc",
+   "path": "M0 100A50 100 0 0 1 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "sharp wedge",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "crack",
+   "name": "forked zigzag",
+   "path": "M0 42L31 48L48 28L42 0L50 0L56 25L81 15L84 23L56 35L39 52L68 58L100 95L95 100L64 68L30 57L0 52Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 348,
+     "y": 924,
+     "w": 304,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 931
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "half",
+     "x": 245,
+     "y": 888,
+     "w": 510,
+     "h": 46,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 911
+     }
+    },
+    {
+     "piece": "half",
+     "x": 245,
+     "y": 930,
+     "w": 510,
+     "h": 47,
+     "rotate": 180,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 953.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 271,
+     "y": 900,
+     "w": 73,
+     "h": 23,
+     "rotate": -9,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 307.5,
+      "y": 911.5
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 351,
+     "y": 884,
+     "w": 67,
+     "h": 18,
+     "rotate": -4,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 384.5,
+      "y": 893
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 575,
+     "y": 884,
+     "w": 83,
+     "h": 21,
+     "rotate": 6,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 616.5,
+      "y": 894.5
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 673,
+     "y": 902,
+     "w": 59,
+     "h": 22,
+     "rotate": 10,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 702.5,
+      "y": 913
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 284,
+     "y": 944,
+     "w": 80,
+     "h": 24,
+     "rotate": 185,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 324,
+      "y": 956
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 375,
+     "y": 963,
+     "w": 89,
+     "h": 17,
+     "rotate": 180,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 419.5,
+      "y": 971.5
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 606,
+     "y": 952,
+     "w": 92,
+     "h": 22,
+     "rotate": 174,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 652,
+      "y": 963
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "crack",
+     "x": 250,
+     "y": 907,
+     "w": 128,
+     "h": 48,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 314,
+      "y": 931
+     }
+    },
+    {
+     "piece": "crack",
+     "x": 621,
+     "y": 909,
+     "w": 128,
+     "h": 48,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 685,
+      "y": 933
+     }
+    },
+    {
+     "piece": "crack",
+     "x": 325,
+     "y": 899,
+     "w": 83,
+     "h": 32,
+     "rotate": 8,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 366.5,
+      "y": 915
+     }
+    },
+    {
+     "piece": "crack",
+     "x": 595,
+     "y": 939,
+     "w": 85,
+     "h": 29,
+     "rotate": 170,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 637.5,
+      "y": 953.5
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "format": "house-recipe/1",
+ "name": "Ritzberg",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#7a5233",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 58,
+  "h": 117
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "soft-ended stick",
+   "path": "M30 0H70Q100 0 100 30V70Q100 100 70 100H30Q0 100 0 70V30Q0 0 30 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe",
+   "name": "turned-up shoe",
+   "path": "M0 0H43L51 36H79Q100 36 100 75V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cloak",
+   "name": "sweeping cloak",
+   "path": "M35 0H78Q100 12 100 100H0Q24 68 24 23Q24 7 35 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dome",
+   "name": "half moon",
+   "path": "M0 100C0 42 22 0 50 0S100 42 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 494,
+     "y": 869,
+     "w": 28,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 508,
+      "y": 883
+     }
+    },
+    {
+     "piece": "round",
+     "x": 513,
+     "y": 882,
+     "w": 5,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 508,
+      "y": 883
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 491,
+     "y": 893,
+     "w": 22,
+     "h": 46,
+     "rotate": 9,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 502,
+      "y": 916
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 511,
+     "y": 897,
+     "w": 7,
+     "h": 36,
+     "rotate": -17,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 510,
+      "y": 899
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 486,
+     "y": 896,
+     "w": 7,
+     "h": 38,
+     "rotate": 12,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 493,
+      "y": 898
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 501,
+     "y": 934,
+     "w": 8,
+     "h": 42,
+     "rotate": -4,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 504,
+      "y": 936
+     }
+    },
+    {
+     "piece": "block",
+     "x": 488,
+     "y": 934,
+     "w": 8,
+     "h": 42,
+     "rotate": 5,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 494,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 503,
+     "y": 972,
+     "w": 16,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 504,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 485,
+     "y": 972,
+     "w": 16,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 494,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cloak",
+     "x": 473,
+     "y": 894,
+     "w": 44,
+     "h": 62,
+     "rotate": 2,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 495,
+      "y": 925
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dome",
+     "x": 492,
+     "y": 863,
+     "w": 32,
+     "h": 15,
+     "rotate": 5,
+     "colour": "black",
+     "part": "hat",
+     "pivot": {
+      "x": 508,
+      "y": 883
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 485,
+     "y": 876,
+     "w": 46,
+     "h": 5,
+     "rotate": 5,
+     "colour": "black",
+     "part": "hat",
+     "pivot": {
+      "x": 508,
+      "y": 883
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin4",
+  "top": "brim"
+ }
+}

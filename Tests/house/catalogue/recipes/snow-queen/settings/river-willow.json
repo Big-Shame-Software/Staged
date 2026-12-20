@@ -1,0 +1,220 @@
+{
+ "format": "house-recipe/1",
+ "name": "River willow",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#659B48",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 266,
+  "h": 279
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "b",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "q",
+   "name": "bent stem",
+   "path": "M0 100Q0 0 100 0V9Q10 9 10 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "z",
+   "name": "waving line",
+   "path": "M50 0C5 30 95 65 45 100",
+   "fill": false,
+   "stroke_width": 15
+  },
+  {
+   "id": "w",
+   "name": "corner wedge",
+   "path": "M0 0L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 480,
+     "y": 796,
+     "w": 27,
+     "h": 185,
+     "rotate": 12,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 493.5,
+      "y": 888.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "q",
+     "x": 380,
+     "y": 720,
+     "w": 136,
+     "h": 119,
+     "rotate": 90,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 448,
+      "y": 779.5
+     }
+    },
+    {
+     "piece": "q",
+     "x": 503,
+     "y": 701,
+     "w": 119,
+     "h": 127,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 562.5,
+      "y": 764.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "z",
+     "x": 365,
+     "y": 719,
+     "w": 44,
+     "h": 235,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 387,
+      "y": 836.5
+     }
+    },
+    {
+     "piece": "z",
+     "x": 398,
+     "y": 723,
+     "w": 46,
+     "h": 249,
+     "rotate": -2,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 421,
+      "y": 847.5
+     }
+    },
+    {
+     "piece": "z",
+     "x": 429,
+     "y": 736,
+     "w": 47,
+     "h": 195,
+     "rotate": 2,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 452.5,
+      "y": 833.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "z",
+     "x": 583,
+     "y": 704,
+     "w": 48,
+     "h": 257,
+     "rotate": -3,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 607,
+      "y": 832.5
+     }
+    },
+    {
+     "piece": "z",
+     "x": 552,
+     "y": 709,
+     "w": 45,
+     "h": 234,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 574.5,
+      "y": 826
+     }
+    },
+    {
+     "piece": "z",
+     "x": 521,
+     "y": 729,
+     "w": 45,
+     "h": 239,
+     "rotate": 2,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 543.5,
+      "y": 848.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "w",
+     "x": 450,
+     "y": 935,
+     "w": 30,
+     "h": 45,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 465,
+      "y": 957.5
+     }
+    }
+   ]
+  }
+ ]
+}

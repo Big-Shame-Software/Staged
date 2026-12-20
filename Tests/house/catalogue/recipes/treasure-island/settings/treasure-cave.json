@@ -1,0 +1,288 @@
+{
+ "format": "house-recipe/1",
+ "name": "Treasure cave",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#98734E",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 660,
+  "h": 378
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "crag",
+   "name": "chipped block",
+   "path": "M0 100L4 35L25 5L69 0L94 22L100 75L86 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "overhang",
+   "name": "broken lip",
+   "path": "M0 0H100V59L83 93L60 77L37 100L15 70L0 82Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "wedge",
+   "name": "corner triangle",
+   "path": "M0 0L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 285,
+     "y": 750,
+     "w": 430,
+     "h": 230,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 865
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "crag",
+     "x": 183,
+     "y": 702,
+     "w": 122,
+     "h": 278,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 244,
+      "y": 841
+     }
+    },
+    {
+     "piece": "crag",
+     "x": 691,
+     "y": 730,
+     "w": 127,
+     "h": 250,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 754.5,
+      "y": 855
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 242,
+     "y": 669,
+     "w": 516,
+     "h": 83,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 710.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "crag",
+     "x": 210,
+     "y": 630,
+     "w": 235,
+     "h": 92,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 327.5,
+      "y": 676
+     }
+    },
+    {
+     "piece": "crag",
+     "x": 395,
+     "y": 602,
+     "w": 245,
+     "h": 102,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 517.5,
+      "y": 653
+     }
+    },
+    {
+     "piece": "crag",
+     "x": 596,
+     "y": 638,
+     "w": 194,
+     "h": 94,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 693,
+      "y": 685
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "overhang",
+     "x": 177,
+     "y": 697,
+     "w": 177,
+     "h": 75,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 265.5,
+      "y": 734.5
+     }
+    },
+    {
+     "piece": "overhang",
+     "x": 631,
+     "y": 700,
+     "w": 199,
+     "h": 80,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 730.5,
+      "y": 740
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "wedge",
+     "x": 204,
+     "y": 790,
+     "w": 58,
+     "h": 23,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 233,
+      "y": 801.5
+     }
+    },
+    {
+     "piece": "wedge",
+     "x": 747,
+     "y": 841,
+     "w": 57,
+     "h": 19,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 775.5,
+      "y": 850.5
+     }
+    },
+    {
+     "piece": "wedge",
+     "x": 410,
+     "y": 649,
+     "w": 74,
+     "h": 17,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 447,
+      "y": 657.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "crag",
+     "x": 170,
+     "y": 907,
+     "w": 116,
+     "h": 73,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 228,
+      "y": 943.5
+     }
+    },
+    {
+     "piece": "crag",
+     "x": 718,
+     "y": 929,
+     "w": 104,
+     "h": 51,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 770,
+      "y": 954.5
+     }
+    }
+   ]
+  }
+ ]
+}

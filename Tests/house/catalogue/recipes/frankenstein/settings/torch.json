@@ -1,0 +1,103 @@
+{
+ "format": "house-recipe/1",
+ "name": "Torch",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#F08229",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 28,
+  "h": 61
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "solid block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cup",
+   "name": "tapered cup",
+   "path": "M0 0H100L73 100H27Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flame",
+   "name": "lick of fire",
+   "path": "M48 100C4 100 0 75 17 47L34 64Q50 43 43 0Q85 26 76 56L92 40C107 79 84 100 48 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 496,
+     "y": 946,
+     "w": 8,
+     "h": 34,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 963
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cup",
+     "x": 489,
+     "y": 940,
+     "w": 22,
+     "h": 13,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 946.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "flame",
+     "x": 486,
+     "y": 919,
+     "w": 28,
+     "h": 25,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 931.5
+     }
+    }
+   ]
+  }
+ ]
+}

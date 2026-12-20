@@ -1,0 +1,130 @@
+{
+ "format": "house-recipe/1",
+ "name": "Broken beam",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#A96036",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 227,
+  "h": 139
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "square-ended bar",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "fork",
+   "name": "split end",
+   "path": "M0 0L62 20L21 49L74 58L0 100H100V0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "strip",
+   "name": "slant-ended strip",
+   "path": "M12 0H100L88 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 393,
+     "y": 904,
+     "w": 224,
+     "h": 18,
+     "rotate": 32,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 505,
+      "y": 913
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "fork",
+     "x": 390,
+     "y": 841,
+     "w": 28,
+     "h": 18,
+     "rotate": 32,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 404,
+      "y": 850
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "strip",
+     "x": 465,
+     "y": 862,
+     "w": 7,
+     "h": 55,
+     "rotate": 25,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 468.5,
+      "y": 889.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 465,
+     "y": 887,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 468.5,
+      "y": 890.5
+     }
+    }
+   ]
+  }
+ ]
+}

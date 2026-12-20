@@ -1,0 +1,76 @@
+{
+ "format": "house-recipe/1",
+ "name": "Tear",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#168CE6",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 7.0,
+  "h": 10
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "tip",
+   "name": "drop point",
+   "path": "M0 100Q16 65 50 0Q64 46 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tip",
+     "x": 496.5,
+     "y": 970,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 973.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 496.5,
+     "y": 973.5,
+     "w": 7,
+     "h": 6.5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 976.75
+     }
+    }
+   ]
+  }
+ ]
+}

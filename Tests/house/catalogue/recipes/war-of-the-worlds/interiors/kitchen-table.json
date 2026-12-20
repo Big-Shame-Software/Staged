@@ -1,0 +1,164 @@
+{
+ "format": "house-recipe/1",
+ "name": "Kitchen table",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#D89548",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 122,
+  "h": 50
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "square-ended bar",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cup",
+   "name": "little U pull",
+   "path": "M0 0H23V47Q23 76 50 76Q77 76 77 47V0H100V48Q100 100 50 100Q0 100 0 48Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 439,
+     "y": 930,
+     "w": 122,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 933.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 453,
+     "y": 936,
+     "w": 6,
+     "h": 44,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 456,
+      "y": 958
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 540,
+     "y": 936,
+     "w": 6,
+     "h": 44,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 543,
+      "y": 958
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 445,
+     "y": 936,
+     "w": 7,
+     "h": 44,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 448.5,
+      "y": 958
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 548,
+     "y": 936,
+     "w": 7,
+     "h": 44,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 551.5,
+      "y": 958
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 451,
+     "y": 937,
+     "w": 98,
+     "h": 11,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 942.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cup",
+     "x": 493,
+     "y": 939,
+     "w": 14,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 942.5
+     }
+    }
+   ]
+  }
+ ]
+}

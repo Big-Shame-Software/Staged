@@ -1,0 +1,130 @@
+{
+ "format": "house-recipe/1",
+ "name": "Halter rope",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#BD872D",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 116,
+  "h": 36
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "r",
+   "name": "ring",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 15A35 35 0 1 0 50 85A35 35 0 1 0 50 15Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "u",
+   "name": "hanging curve",
+   "path": "M0 0Q50 160 100 0V20Q50 180 0 20Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "c",
+   "name": "open curl",
+   "path": "M88 12C50 -18 0 9 0 50S49 118 92 84L79 69C47 92 20 76 20 50S49 8 77 29Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "b",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "r",
+     "x": 443,
+     "y": 948,
+     "w": 20,
+     "h": 18,
+     "rotate": -9,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 453,
+      "y": 957
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "u",
+     "x": 459,
+     "y": 955,
+     "w": 79,
+     "h": 25,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 498.5,
+      "y": 967.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "c",
+     "x": 532,
+     "y": 944,
+     "w": 27,
+     "h": 27,
+     "rotate": 60,
+     "colour": "body",
+     "part": "grip",
+     "pivot": {
+      "x": 545.5,
+      "y": 957.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 458,
+     "y": 954,
+     "w": 5,
+     "h": 10,
+     "rotate": -30,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 460.5,
+      "y": 959
+     }
+    }
+   ]
+  }
+ ]
+}

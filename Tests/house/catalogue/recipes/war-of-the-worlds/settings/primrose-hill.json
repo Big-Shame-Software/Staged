@@ -1,0 +1,103 @@
+{
+ "format": "house-recipe/1",
+ "name": "Primrose Hill",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#91AF62",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 948,
+  "h": 195
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "ramp",
+   "name": "one-sided wedge",
+   "path": "M0 100L100 0V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bow",
+   "name": "low bow",
+   "path": "M0 100C4 38 24 0 52 0C79 0 96 42 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "wave",
+   "name": "winding stroke",
+   "path": "M8 94C8 55 92 70 92 35C92 16 65 7 46 7",
+   "fill": false,
+   "stroke_width": 12
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ramp",
+     "x": 26,
+     "y": 820,
+     "w": 687,
+     "h": 160,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 369.5,
+      "y": 900
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bow",
+     "x": 383,
+     "y": 785,
+     "w": 591,
+     "h": 195,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 678.5,
+      "y": 882.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "wave",
+     "x": 346,
+     "y": 843,
+     "w": 281,
+     "h": 137,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 486.5,
+      "y": 911.5
+     }
+    }
+   ]
+  }
+ ]
+}

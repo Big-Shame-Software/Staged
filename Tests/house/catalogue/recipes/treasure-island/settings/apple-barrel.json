@@ -1,0 +1,179 @@
+{
+ "format": "house-recipe/1",
+ "name": "Apple barrel",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#B86F34",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 62,
+  "h": 80
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "belly",
+   "name": "bowed block",
+   "path": "M10 0H90Q110 50 90 100H10Q-10 50 10 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round dab",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "belly",
+     "x": 469,
+     "y": 907,
+     "w": 62,
+     "h": 73,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 943.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 471,
+     "y": 900,
+     "w": 58,
+     "h": 18,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 909
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 475,
+     "y": 903,
+     "w": 50,
+     "h": 11,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 908.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 485,
+     "y": 917,
+     "w": 4,
+     "h": 61,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 487,
+      "y": 947.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 509,
+     "y": 917,
+     "w": 4,
+     "h": 61,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 511,
+      "y": 947.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 472,
+     "y": 921,
+     "w": 56,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 923.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 469,
+     "y": 944,
+     "w": 62,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 946.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 472,
+     "y": 968,
+     "w": 56,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 970.5
+     }
+    }
+   ]
+  }
+ ]
+}

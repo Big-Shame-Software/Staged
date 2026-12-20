@@ -1,0 +1,258 @@
+{
+ "format": "house-recipe/1",
+ "name": "The Villager",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#b45139",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 49,
+  "h": 110
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "soft-ended stick",
+   "path": "M0 13Q0 0 20 0H80Q100 0 100 13V87Q100 100 80 100H20Q0 100 0 87Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare",
+   "name": "flared block",
+   "path": "M24 0H76L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "scoop",
+   "name": "round-bottom patch",
+   "path": "M0 0H100V75Q96 100 50 100Q4 100 0 75Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "boot",
+   "name": "short boot corner",
+   "path": "M0 0H55V54H72Q100 54 100 85V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 488,
+     "y": 870,
+     "w": 26,
+     "h": 26,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 501,
+      "y": 883
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 489,
+     "y": 894,
+     "w": 23,
+     "h": 38,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.5,
+      "y": 913
+     }
+    },
+    {
+     "piece": "flare",
+     "x": 476,
+     "y": 923,
+     "w": 49,
+     "h": 41,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500.5,
+      "y": 943.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 503,
+     "y": 938,
+     "w": 7,
+     "h": 38,
+     "rotate": -3,
+     "colour": "black",
+     "part": "leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 938
+     }
+    },
+    {
+     "piece": "block",
+     "x": 490,
+     "y": 938,
+     "w": 7,
+     "h": 38,
+     "rotate": 4,
+     "colour": "black",
+     "part": "leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 938
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 509,
+     "y": 897,
+     "w": 8,
+     "h": 36,
+     "rotate": -13,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 510,
+      "y": 899
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 483,
+     "y": 897,
+     "w": 8,
+     "h": 37,
+     "rotate": 15,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 491,
+      "y": 899
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 487,
+     "y": 923,
+     "w": 27,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500.5,
+      "y": 925
+     }
+    },
+    {
+     "piece": "scoop",
+     "x": 497,
+     "y": 926,
+     "w": 19,
+     "h": 25,
+     "rotate": -6,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 506.5,
+      "y": 938.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "boot",
+     "x": 503,
+     "y": 966,
+     "w": 16,
+     "h": 14,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505,
+      "y": 938
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 487,
+     "y": 966,
+     "w": 16,
+     "h": 14,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495,
+      "y": 938
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin3",
+  "top": "kerchief"
+ }
+}

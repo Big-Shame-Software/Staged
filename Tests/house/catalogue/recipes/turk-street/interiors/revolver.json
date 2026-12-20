@@ -1,0 +1,179 @@
+{
+ "format": "house-recipe/1",
+ "name": "Revolver",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#77818A",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 19.0,
+  "h": 13
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "lean",
+   "name": "leaning block",
+   "path": "M25 0H100L75 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ring",
+   "name": "round rim",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 19A31 31 0 1 0 50 81A31 31 0 1 0 50 19Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "soft",
+   "name": "soft block",
+   "path": "M18 0H82Q100 0 100 18V82Q100 100 82 100H18Q0 100 0 82V18Q0 0 18 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "pointed wedge",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 493,
+     "y": 969,
+     "w": 16.5,
+     "h": 2.8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 501.25,
+      "y": 970.4
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "lean",
+     "x": 490.5,
+     "y": 971,
+     "w": 5.5,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "grip",
+     "pivot": {
+      "x": 493.25,
+      "y": 975.5
+     }
+    },
+    {
+     "piece": "ring",
+     "x": 495,
+     "y": 971,
+     "w": 6,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 498,
+      "y": 973.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 494,
+     "y": 968,
+     "w": 7,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 497.5,
+      "y": 971
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 495.5,
+     "y": 969.5,
+     "w": 4,
+     "h": 2,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 497.5,
+      "y": 970.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 507,
+     "y": 967.5,
+     "w": 2.5,
+     "h": 2,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 508.25,
+      "y": 968.5
+     }
+    },
+    {
+     "piece": "lean",
+     "x": 492,
+     "y": 967,
+     "w": 2.5,
+     "h": 3,
+     "rotate": -45,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 493.25,
+      "y": 968.5
+     }
+    }
+   ]
+  }
+ ]
+}

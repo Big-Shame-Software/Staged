@@ -1,0 +1,186 @@
+{
+ "format": "house-recipe/1",
+ "name": "Firs",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#24664D",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 336,
+  "h": 507
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "plain block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "tier",
+   "name": "sweeping bough",
+   "path": "M50 0Q63 35 100 89L73 84L80 100L50 89L20 100L27 84L0 89Q37 35 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 486,
+     "y": 592,
+     "w": 27,
+     "h": 388,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 499.5,
+      "y": 786
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tier",
+     "x": 404,
+     "y": 606,
+     "w": 191,
+     "h": 287,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 499.5,
+      "y": 749.5
+     }
+    },
+    {
+     "piece": "tier",
+     "x": 430,
+     "y": 473,
+     "w": 139,
+     "h": 255,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 499.5,
+      "y": 600.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tier",
+     "x": 333,
+     "y": 699,
+     "w": 153,
+     "h": 210,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 409.5,
+      "y": 804
+     }
+    },
+    {
+     "piece": "tier",
+     "x": 351,
+     "y": 603,
+     "w": 117,
+     "h": 194,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 409.5,
+      "y": 700
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 398,
+     "y": 884,
+     "w": 22,
+     "h": 96,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 409,
+      "y": 932
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tier",
+     "x": 512,
+     "y": 655,
+     "w": 157,
+     "h": 241,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 590.5,
+      "y": 775.5
+     }
+    },
+    {
+     "piece": "tier",
+     "x": 529,
+     "y": 538,
+     "w": 123,
+     "h": 222,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 590.5,
+      "y": 649
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 580,
+     "y": 870,
+     "w": 23,
+     "h": 110,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 591.5,
+      "y": 925
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "format": "house-recipe/1",
+ "name": "Rock passage",
+ "kind": "scenery",
+ "moves_by": "still",
+ "body_colour": "#687C92",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 900,
+  "h": 490
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shard",
+   "name": "broken stone",
+   "path": "M0 100L12 18L74 0L100 28L90 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "taper",
+   "name": "wide foot",
+   "path": "M20 0H80L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "wedge",
+   "name": "pointed wedge",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 220,
+     "y": 510,
+     "w": 560,
+     "h": 178,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 599
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shard",
+     "x": 50,
+     "y": 525,
+     "w": 320,
+     "h": 455,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 210,
+      "y": 752.5
+     }
+    },
+    {
+     "piece": "shard",
+     "x": 630,
+     "y": 515,
+     "w": 320,
+     "h": 465,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 790,
+      "y": 747.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shard",
+     "x": 255,
+     "y": 490,
+     "w": 298,
+     "h": 143,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 404,
+      "y": 561.5
+     }
+    },
+    {
+     "piece": "shard",
+     "x": 501,
+     "y": 498,
+     "w": 251,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 626.5,
+      "y": 568
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "taper",
+     "x": 293,
+     "y": 664,
+     "w": 414,
+     "h": 62,
+     "rotate": 180,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 695
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "wedge",
+     "x": 306,
+     "y": 681,
+     "w": 129,
+     "h": 116,
+     "rotate": 180,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 370.5,
+      "y": 739
+     }
+    },
+    {
+     "piece": "wedge",
+     "x": 563,
+     "y": 681,
+     "w": 131,
+     "h": 105,
+     "rotate": 180,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 628.5,
+      "y": 733.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shard",
+     "x": 248,
+     "y": 807,
+     "w": 130,
+     "h": 173,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 313,
+      "y": 893.5
+     }
+    },
+    {
+     "piece": "shard",
+     "x": 607,
+     "y": 833,
+     "w": 155,
+     "h": 147,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 684.5,
+      "y": 906.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "wedge",
+     "x": 121,
+     "y": 811,
+     "w": 37,
+     "h": 101,
+     "rotate": 15,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 139.5,
+      "y": 861.5
+     }
+    },
+    {
+     "piece": "wedge",
+     "x": 821,
+     "y": 639,
+     "w": 31,
+     "h": 114,
+     "rotate": -22,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 836.5,
+      "y": 696
+     }
+    }
+   ]
+  }
+ ]
+}

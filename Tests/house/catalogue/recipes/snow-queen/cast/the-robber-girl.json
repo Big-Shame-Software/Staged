@@ -1,0 +1,308 @@
+{
+ "format": "house-recipe/1",
+ "name": "The Robber Girl",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#a65331",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 46,
+  "h": 88
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "soft",
+   "name": "soft corner stick",
+   "path": "M22 0H78Q100 0 100 22V78Q100 100 78 100H22Q0 100 0 78V22Q0 0 22 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare",
+   "name": "spreading block",
+   "path": "M23 0H77L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "boot",
+   "name": "boot corner",
+   "path": "M0 0H60V65Q100 66 100 90V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "notch",
+   "name": "notched block",
+   "path": "M8 0H92L100 100L72 82L52 100L30 79L0 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "frame",
+   "name": "square frame",
+   "path": "M0 0H100V100H0ZM23 23V77H77V23Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 487,
+     "y": 892,
+     "w": 26,
+     "h": 26,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 905
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 486,
+     "y": 915,
+     "w": 28,
+     "h": 34,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 932
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 513,
+     "y": 919,
+     "w": 8,
+     "h": 28,
+     "rotate": -15,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 514,
+      "y": 920
+     }
+    },
+    {
+     "piece": "block",
+     "x": 479,
+     "y": 919,
+     "w": 8,
+     "h": 29,
+     "rotate": 15,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 486,
+      "y": 920
+     }
+    },
+    {
+     "piece": "flare",
+     "x": 509,
+     "y": 917,
+     "w": 14,
+     "h": 15,
+     "rotate": -15,
+     "colour": "body",
+     "part": "garment-arm-far",
+     "pivot": {
+      "x": 514,
+      "y": 920
+     }
+    },
+    {
+     "piece": "flare",
+     "x": 477,
+     "y": 917,
+     "w": 14,
+     "h": 16,
+     "rotate": 15,
+     "colour": "body",
+     "part": "garment-arm-near",
+     "pivot": {
+      "x": 486,
+      "y": 920
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 502,
+     "y": 946,
+     "w": 9,
+     "h": 30,
+     "rotate": -4,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 506,
+      "y": 948
+     }
+    },
+    {
+     "piece": "block",
+     "x": 489,
+     "y": 946,
+     "w": 9,
+     "h": 30,
+     "rotate": 4,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 494,
+      "y": 948
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 503,
+     "y": 961,
+     "w": 17,
+     "h": 19,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 506,
+      "y": 948
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 486,
+     "y": 961,
+     "w": 16,
+     "h": 19,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 494,
+      "y": 948
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "flare",
+     "x": 481,
+     "y": 941,
+     "w": 38,
+     "h": 17,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 949.5
+     }
+    },
+    {
+     "piece": "notch",
+     "x": 482,
+     "y": 933,
+     "w": 36,
+     "h": 18,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 942
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 484,
+     "y": 934,
+     "w": 32,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 938
+     }
+    },
+    {
+     "piece": "frame",
+     "x": 499,
+     "y": 932,
+     "w": 13,
+     "h": 12,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 505.5,
+      "y": 938
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin2",
+  "top": "bob",
+  "child": true
+ }
+}

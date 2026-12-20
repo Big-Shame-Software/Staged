@@ -1,0 +1,96 @@
+{
+ "format": "house-recipe/1",
+ "name": "Tow cord",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#574538",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 108,
+  "h": 16
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "r",
+   "name": "ring",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 15A35 35 0 1 0 50 85A35 35 0 1 0 50 15Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "u",
+   "name": "hanging curve",
+   "path": "M0 0Q50 160 100 0V20Q50 180 0 20Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "r",
+     "x": 446,
+     "y": 965,
+     "w": 15,
+     "h": 13,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 453.5,
+      "y": 971.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "u",
+     "x": 458,
+     "y": 970,
+     "w": 84,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 975
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "r",
+     "x": 539,
+     "y": 964,
+     "w": 15,
+     "h": 14,
+     "rotate": 0,
+     "colour": "black",
+     "part": "grip",
+     "pivot": {
+      "x": 546.5,
+      "y": 971
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+import CoreGraphics
+import Foundation
+
+// House-style recipes (format house-recipe/1, D-0027): one drawing from HouseStyle's catalogue, read as HouseStyle
+// writes it, with no conversion to Staged's own recipe/1. A drawing is a list of pieces (SVG paths in a 100 by 100
+// box) and build steps that place them on a 1000 by 1000 canvas standing on the ground line. This file reads them;
+// HouseRecipeDraw.swift draws them. The loader is strict: an unknown format, a missing field, an unknown piece or
+// colour, a bad path or a number that isn't finite is an error, never a guess.
+
+public enum HouseRecipeError: Error, Equatable, CustomStringConvertible {
+    case notJSON
+    case unknownFormat(String?)
+    case missing(String)
+    case bad(String)
+    case tooBig(String)
+
+    public var description: String {
+        switch self {
+        case .notJSON: return "not a JSON object"
+        case .unknownFormat(let f): return "unknown format \(f.map { "\"\($0)\"" } ?? "(none)"); this reads house-recipe/1"
+        case .missing(let k): return "missing \(k)"
+        case .bad(let k): return "bad \(k)"
+        case .tooBig(let k): return "too many \(k)"
+        }
+    }
+}
+
+/// The colour a placed piece is drawn in: the drawing's `body_colour` (`body` and `accent` alike), or `black` (#222).
+public enum HouseColour: String, Equatable { case body, accent, black }
+
+/// A house colour as 8-bit RGB, with HouseStyle's own darkening (each channel times `f`, rounded down).
+public struct HouseRGB: Equatable, Hashable {
+    public var r, g, b: Int
+    public init(r: Int, g: Int, b: Int) { self.r = r; self.g = g; self.b = b }
+    public static let ink = HouseRGB(r: 0x22, g: 0x22, b: 0x22)
+
+    /// `#rrggbb`; nil for anything else.
+    public init?(hex: String) {
+        let h = hex.hasPrefix("#") ? String(hex.dropFirst()) : ""
+        guard h.count == 6, h.allSatisfy(\.isHexDigit), let v = Int(h, radix: 16) else { return nil }
+        r = v >> 16 & 0xff; g = v >> 8 & 0xff; b = v & 0xff
+    }
+    public func darker(_ f: Double) -> HouseRGB {
+        HouseRGB(r: Int(Double(r) * f), g: Int(Double(g) * f), b: Int(Double(b) * f))
+    }
+    public var cgColor: CGColor {
+        CGColor(srgbRed: CGFloat(r) / 255, green: CGFloat(g) / 255, blue: CGFloat(b) / 255, alpha: 1)
+    }
+}
+
+/// One flat mark: an SVG path in a 100 by 100 box, filled or stroked `strokeWidth` box units wide.
+public struct HousePiece {
+    public let id: String
+    public let name: String
+    public let pathData: String
+    public let path: CGPath
+    public let fill: Bool
+    public let strokeWidth: CGFloat
+    /// The part of the box the path covers, as render.py measures it (HouseRecipeDraw.pathBox), worked out once.
+    public let box: CGRect
+
+    public init(id: String, name: String, pathData: String, fill: Bool, strokeWidth: CGFloat) throws {
+        self.id = id; self.name = name; self.pathData = pathData; self.fill = fill; self.strokeWidth = strokeWidth
+        path = try SVGPath.parse(pathData)
+        box = HouseRecipeDraw.pathBox(pathData, fill: fill, strokeWidth: strokeWidth)
+    }
+}
+
+/// A piece placed on the canvas: its 100 by 100 box scaled to `w` by `h`, turned `rotate` degrees about the box's
+/// centre, with the box's top-left at (`x`, `y`).
+public struct HousePlacement {
+    public let piece: String
+    public let x, y, w, h, rotate: CGFloat
+    public let colour: HouseColour
+    public let part: String
+    public let pivot: CGPoint
+
+    public init(piece: String, x: CGFloat, y: CGFloat, w: CGFloat, h: CGFloat, rotate: CGFloat, colour: HouseColour,
+                part: String, pivot: CGPoint) {
+        self.piece = piece; self.x = x; self.y = y; self.w = w; self.h = h; self.rotate = rotate
+        self.colour = colour; self.part = part; self.pivot = pivot
+    }
+
+    /// Box units to canvas units, as SVG's `translate(x,y) rotate(r, w/2, h/2) scale(w/100, h/100)`.
+    public var transform: CGAffineTransform {
+        CGAffineTransform(translationX: x + w / 2, y: y + h / 2)
+            .rotated(by: rotate * .pi / 180)
+            .translatedBy(x: -w / 2, y: -h / 2)
+            .scaledBy(x: w / 100, y: h / 100)
+    }
+}
+
+/// A build step (`variant` false) or a variant step, drawn only when its `label` (LIT, FIRE, GLOW…) is asked for.
+public struct HouseStep {
+    public let variant: Bool
+    public let label: String
+    public let add: [HousePlacement]
+
+    public init(variant: Bool, label: String, add: [HousePlacement]) { self.variant = variant; self.label = label; self.add = add }
+}
+
+/// A person's house head (A2 draws it; until then a plain disc in the skin colour).
+public struct HouseHeadSpec: Equatable {
+    public let skin: String
+    public let top: String?
+    public let moustache: Bool
+    public let child: Bool
+}
+
+public struct HouseRecipe {
+    public static let format = "house-recipe/1"
+    /// Bounds on a recipe from outside the app, so one can't stall a frame.
+    public static let maxPieces = 500, maxPlacements = 4000, maxSteps = 200, maxBytes = 2_000_000
+    /// Canvas positions and sizes are at most this far from 0 (the canvas is 1000); a piece is never thicker than its box.
+    public static let maxCoordinate: CGFloat = 100_000, maxStrokeWidth: CGFloat = 100
+
+    public let name: String
+    public let kind: String
+    public let bodyColour: HouseRGB
+    public let canvas: CGSize
+    public let ground: CGFloat
+    public let size: CGSize?
+    public let variants: [String]
+    public let pieces: [String: HousePiece]
+    public let pieceOrder: [String]
+    public let steps: [HouseStep]
+    public let houseHead: HouseHeadSpec?
+
+    /// People (and figures) get the house head in place of their drawn head, face, hair and hat.
+    public var isPerson: Bool { kind == "person" || kind == "figure" }
+
+    public init(data: Data) throws {
+        guard data.count <= HouseRecipe.maxBytes else { throw HouseRecipeError.tooBig("bytes") }
+        guard let o = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { throw HouseRecipeError.notJSON }
+        try self.init(json: o)
+    }
+
+    public init(json o: [String: Any]) throws {
+        let fmt = o["format"] as? String
+        guard fmt == HouseRecipe.format else { throw HouseRecipeError.unknownFormat(fmt) }
+        name = try str(o, "name")
+        kind = try str(o, "kind")
+        guard let bc = HouseRGB(hex: try str(o, "body_colour")) else { throw HouseRecipeError.bad("body_colour") }
+        bodyColour = bc
+        guard let cv = o["canvas"] as? [Any], cv.count == 2 else { throw HouseRecipeError.missing("canvas") }
+        let cw = try number(cv[0], "canvas"), ch = try number(cv[1], "canvas")
+        guard cw > 0, ch > 0, cw <= HouseRecipe.maxCoordinate, ch <= HouseRecipe.maxCoordinate else { throw HouseRecipeError.bad("canvas") }
+        canvas = CGSize(width: cw, height: ch)
+        ground = try number(o["ground"], "ground")
+        if let sz = o["size"] {
+            guard let d = sz as? [String: Any] else { throw HouseRecipeError.bad("size") }
+            size = CGSize(width: try number(d["w"], "size.w"), height: try number(d["h"], "size.h"))
+        } else { size = nil }
+        guard let vs = o["variants"] as? [String] else { throw HouseRecipeError.missing("variants") }
+        variants = vs
+
+        guard let ps = o["pieces"] as? [[String: Any]] else { throw HouseRecipeError.missing("pieces") }
+        guard ps.count <= HouseRecipe.maxPieces else { throw HouseRecipeError.tooBig("pieces") }
+        var pieces: [String: HousePiece] = [:], order: [String] = []
+        for p in ps {
+            let id = try str(p, "id")
+            guard pieces[id] == nil else { throw HouseRecipeError.bad("piece \(id): the id is used twice") }
+            let d = try str(p, "path")
+            guard let fill = p["fill"] as? Bool, isBool(p["fill"]) else { throw HouseRecipeError.missing("piece \(id) fill") }
+            let sw = try number(p["stroke_width"], "piece \(id) stroke_width")
+            guard sw >= 0, sw <= HouseRecipe.maxStrokeWidth else { throw HouseRecipeError.bad("piece \(id) stroke_width") }
+            do {
+                pieces[id] = try HousePiece(id: id, name: (p["name"] as? String) ?? id, pathData: d, fill: fill, strokeWidth: sw)
+            } catch { throw HouseRecipeError.bad("piece \(id) path: \(error)") }
+            order.append(id)
+        }
+        self.pieces = pieces; pieceOrder = order
+
+        guard let ss = o["steps"] as? [[String: Any]] else { throw HouseRecipeError.missing("steps") }
+        guard ss.count <= HouseRecipe.maxSteps else { throw HouseRecipeError.tooBig("steps") }
+        var steps: [HouseStep] = [], placed = 0
+        for (i, s) in ss.enumerated() {
+            guard let v = s["variant"] as? Bool, isBool(s["variant"]) else { throw HouseRecipeError.missing("step \(i + 1) variant") }
+            guard let label = s["label"] as? String else { throw HouseRecipeError.missing("step \(i + 1) label") }
+            guard let adds = s["add"] as? [[String: Any]] else { throw HouseRecipeError.missing("step \(i + 1) add") }
+            placed += adds.count
+            guard placed <= HouseRecipe.maxPlacements else { throw HouseRecipeError.tooBig("placed pieces") }
+            let list = try adds.map { a -> HousePlacement in
+                let at = "step \(i + 1) piece"
+                let pid = try str(a, "piece")
+                guard pieces[pid] != nil else { throw HouseRecipeError.bad("\(at) \(pid): no such piece") }
+                guard let c = HouseColour(rawValue: try str(a, "colour")) else { throw HouseRecipeError.bad("\(at) \(pid) colour") }
+                guard let pv = a["pivot"] as? [String: Any] else { throw HouseRecipeError.missing("\(at) \(pid) pivot") }
+                let w = try number(a["w"], "\(at) w"), h = try number(a["h"], "\(at) h")
+                guard w > 0, h > 0 else { throw HouseRecipeError.bad("\(at) \(pid) size") }
+                return HousePlacement(piece: pid, x: try number(a["x"], "\(at) x"), y: try number(a["y"], "\(at) y"),
+                                      w: w, h: h,
+                                      rotate: try number(a["rotate"], "\(at) rotate"), colour: c,
+                                      part: try str(a, "part"),
+                                      pivot: CGPoint(x: try number(pv["x"], "\(at) pivot"), y: try number(pv["y"], "\(at) pivot")))
+            }
+            steps.append(HouseStep(variant: v, label: label, add: list))
+        }
+        self.steps = steps
+
+        if let hh = o["house_head"] {
+            guard let d = hh as? [String: Any] else { throw HouseRecipeError.bad("house_head") }
+            houseHead = HouseHeadSpec(skin: (d["skin"] as? String) ?? "skin2", top: d["top"] as? String,
+                                      moustache: (d["moustache"] as? Bool) ?? false, child: (d["child"] as? Bool) ?? false)
+        } else { houseHead = nil }
+    }
+}
+
+private func str(_ o: [String: Any], _ k: String) throws -> String {
+    guard let s = o[k] as? String else { throw HouseRecipeError.missing(k) }
+    return s
+}
+
+private func isBool(_ any: Any?) -> Bool {
+    guard let n = any as? NSNumber else { return false }
+    return CFGetTypeID(n) == CFBooleanGetTypeID()
+}
+
+private func number(_ any: Any?, _ k: String) throws -> CGFloat {
+    guard let n = any as? NSNumber else { throw HouseRecipeError.missing(k) }
+    guard CFGetTypeID(n) != CFBooleanGetTypeID(), n.doubleValue.isFinite,
+          abs(n.doubleValue) <= Double(HouseRecipe.maxCoordinate) else { throw HouseRecipeError.bad(k) }
+    return CGFloat(n.doubleValue)
+}

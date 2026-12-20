@@ -1,0 +1,117 @@
+{
+ "format": "house-recipe/1",
+ "name": "Bremen sign",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#D59B50",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 110,
+  "h": 153
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "rough",
+   "name": "uneven stick",
+   "path": "M8 4L66 0L100 6L88 42L96 72L85 100H0L10 62L2 31Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "finger",
+   "name": "pointed board",
+   "path": "M0 0H77L100 50L77 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "rough",
+     "x": 470,
+     "y": 827,
+     "w": 25,
+     "h": 153,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 482.5,
+      "y": 903.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "finger",
+     "x": 445,
+     "y": 839,
+     "w": 110,
+     "h": 45,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 861.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 477,
+     "y": 847,
+     "w": 8,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 481,
+      "y": 851
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 479,
+     "y": 869,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 482.5,
+      "y": 872.5
+     }
+    }
+   ]
+  }
+ ]
+}

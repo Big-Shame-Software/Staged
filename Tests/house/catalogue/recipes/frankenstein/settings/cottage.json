@@ -1,0 +1,267 @@
+{
+ "format": "house-recipe/1",
+ "name": "Cottage",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#E46F39",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 410,
+  "h": 330
+ },
+ "variants": [
+  "FIRE"
+ ],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "solid block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "pointed roof",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "chimney",
+   "name": "stepped chimney",
+   "path": "M0 0H100V19H83V100H17V19H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flame",
+   "name": "lick of fire",
+   "path": "M48 100C4 100 0 75 17 47L34 64Q50 43 43 0Q85 26 76 56L92 40C107 79 84 100 48 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 325,
+     "y": 807,
+     "w": 350,
+     "h": 173,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 893.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 295,
+     "y": 650,
+     "w": 410,
+     "h": 166,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 733
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "chimney",
+     "x": 570,
+     "y": 666,
+     "w": 48,
+     "h": 111,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 594,
+      "y": 721.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 297,
+     "y": 807,
+     "w": 406,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 813
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 385,
+     "y": 842,
+     "w": 70,
+     "h": 138,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 420,
+      "y": 911
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 545,
+     "y": 852,
+     "w": 64,
+     "h": 62,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 577,
+      "y": 883
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 535,
+     "y": 911,
+     "w": 84,
+     "h": 10,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 577,
+      "y": 916
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 438,
+     "y": 902,
+     "w": 10,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 443,
+      "y": 907
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "FIRE",
+   "add": [
+    {
+     "piece": "flame",
+     "x": 415,
+     "y": 575,
+     "w": 96,
+     "h": 140,
+     "rotate": -8,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 463,
+      "y": 645
+     }
+    },
+    {
+     "piece": "flame",
+     "x": 500,
+     "y": 596,
+     "w": 74,
+     "h": 120,
+     "rotate": 8,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 537,
+      "y": 656
+     }
+    },
+    {
+     "piece": "flame",
+     "x": 547,
+     "y": 823,
+     "w": 60,
+     "h": 89,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 577,
+      "y": 867.5
+     }
+    }
+   ]
+  }
+ ]
+}

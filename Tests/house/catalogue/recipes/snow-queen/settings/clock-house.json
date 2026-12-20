@@ -1,0 +1,392 @@
+{
+ "format": "house-recipe/1",
+ "name": "Clock house",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#D79B44",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 418,
+  "h": 524
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "b",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "r",
+   "name": "ring",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 15A35 35 0 1 0 50 85A35 35 0 1 0 50 15Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "d",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "a",
+   "name": "round top",
+   "path": "M0 100V50A50 50 0 0 1 100 50V100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 296,
+     "y": 640,
+     "w": 408,
+     "h": 340,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 810
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 326,
+     "y": 588,
+     "w": 348,
+     "h": 56,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 616
+     }
+    },
+    {
+     "piece": "b",
+     "x": 365,
+     "y": 538,
+     "w": 270,
+     "h": 56,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 566
+     }
+    },
+    {
+     "piece": "b",
+     "x": 406,
+     "y": 487,
+     "w": 188,
+     "h": 56,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 515
+     }
+    },
+    {
+     "piece": "b",
+     "x": 453,
+     "y": 456,
+     "w": 94,
+     "h": 37,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 474.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "r",
+     "x": 430,
+     "y": 503,
+     "w": 140,
+     "h": 140,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 573
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 496,
+     "y": 530,
+     "w": 8,
+     "h": 46,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 553
+     }
+    },
+    {
+     "piece": "b",
+     "x": 494,
+     "y": 580,
+     "w": 39,
+     "h": 7,
+     "rotate": 36,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 513.5,
+      "y": 583.5
+     }
+    },
+    {
+     "piece": "d",
+     "x": 492,
+     "y": 565,
+     "w": 16,
+     "h": 16,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 573
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "a",
+     "x": 332,
+     "y": 694,
+     "w": 66,
+     "h": 80,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 365,
+      "y": 734
+     }
+    },
+    {
+     "piece": "a",
+     "x": 463,
+     "y": 694,
+     "w": 74,
+     "h": 80,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 734
+     }
+    },
+    {
+     "piece": "a",
+     "x": 601,
+     "y": 694,
+     "w": 64,
+     "h": 80,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 633,
+      "y": 734
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 321,
+     "y": 777,
+     "w": 88,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 365,
+      "y": 780
+     }
+    },
+    {
+     "piece": "b",
+     "x": 453,
+     "y": 777,
+     "w": 94,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 780
+     }
+    },
+    {
+     "piece": "b",
+     "x": 590,
+     "y": 777,
+     "w": 86,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 633,
+      "y": 780
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "a",
+     "x": 432,
+     "y": 835,
+     "w": 136,
+     "h": 145,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 907.5
+     }
+    },
+    {
+     "piece": "b",
+     "x": 497,
+     "y": 839,
+     "w": 6,
+     "h": 141,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 909.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 291,
+     "y": 653,
+     "w": 418,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 656.5
+     }
+    },
+    {
+     "piece": "b",
+     "x": 296,
+     "y": 809,
+     "w": 408,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 812
+     }
+    },
+    {
+     "piece": "d",
+     "x": 481,
+     "y": 922,
+     "w": 9,
+     "h": 9,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 485.5,
+      "y": 926.5
+     }
+    },
+    {
+     "piece": "d",
+     "x": 510,
+     "y": 922,
+     "w": 9,
+     "h": 9,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 514.5,
+      "y": 926.5
+     }
+    }
+   ]
+  }
+ ]
+}

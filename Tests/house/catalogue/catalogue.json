@@ -1,0 +1,3858 @@
+{
+ "format": "house-catalogue/1",
+ "built": "2026-12-19T22:50:09-07:00",
+ "about": "Every drawing in use in the house style, one self-contained recipe each; see FORMAT.md. Exported for Staged; productions with their own licence are not included.",
+ "productions": [
+  {
+   "id": "bremen",
+   "scenes": 9,
+   "drawings": [
+    {
+     "name": "Captain",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/bremen/cast/captain.json",
+     "size": {
+      "w": 62,
+      "h": 119
+     },
+     "variants": [],
+     "used_in": [
+      "concert",
+      "feast"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Scout",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/bremen/cast/scout.json",
+     "size": {
+      "w": 38,
+      "h": 116
+     },
+     "variants": [],
+     "used_in": [
+      "ashes",
+      "concert",
+      "feast",
+      "yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Third Robber",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/bremen/cast/third-robber.json",
+     "size": {
+      "w": 58,
+      "h": 110
+     },
+     "variants": [],
+     "used_in": [
+      "concert",
+      "feast"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Barn",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/bremen/settings/barn.json",
+     "size": {
+      "w": 510,
+      "h": 440
+     },
+     "variants": [],
+     "used_in": [
+      "farmyard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Henhouse",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/bremen/settings/henhouse.json",
+     "size": {
+      "w": 214,
+      "h": 153
+     },
+     "variants": [],
+     "used_in": [
+      "farmyard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Farm gate",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/bremen/settings/farm-gate.json",
+     "size": {
+      "w": 209,
+      "h": 86
+     },
+     "variants": [],
+     "used_in": [
+      "farmyard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Bremen sign",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/bremen/settings/bremen-sign.json",
+     "size": {
+      "w": 110,
+      "h": 153
+     },
+     "variants": [],
+     "used_in": [
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Willow",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/bremen/settings/willow.json",
+     "size": {
+      "w": 200,
+      "h": 289
+     },
+     "variants": [],
+     "used_in": [
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Firs",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/bremen/settings/firs.json",
+     "size": {
+      "w": 336,
+      "h": 507
+     },
+     "variants": [],
+     "used_in": [
+      "concert",
+      "forest",
+      "home",
+      "road",
+      "yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Oak",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/bremen/settings/oak.json",
+     "size": {
+      "w": 404,
+      "h": 528
+     },
+     "variants": [],
+     "used_in": [
+      "forest"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Forest cottage",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/bremen/settings/forest-cottage.json",
+     "size": {
+      "w": 458,
+      "h": 343
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "concert",
+      "forest",
+      "home",
+      "yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Straw",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/bremen/settings/straw.json",
+     "size": {
+      "w": 168,
+      "h": 23
+     },
+     "variants": [],
+     "used_in": [
+      "concert",
+      "home",
+      "yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Feast table",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/bremen/interiors/feast-table.json",
+     "size": {
+      "w": 250,
+      "h": 88
+     },
+     "variants": [
+      "BARE"
+     ],
+     "used_in": [
+      "feast",
+      "supper"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Bench",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/bremen/interiors/bench.json",
+     "size": {
+      "w": 160,
+      "h": 30
+     },
+     "variants": [],
+     "used_in": [
+      "feast",
+      "supper"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Captain's chair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/bremen/interiors/captain-s-chair.json",
+     "size": {
+      "w": 48,
+      "h": 65
+     },
+     "variants": [],
+     "used_in": [
+      "feast"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Candle stand",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/bremen/interiors/candle-stand.json",
+     "size": {
+      "w": 54,
+      "h": 133
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "feast",
+      "supper"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Casement",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/bremen/interiors/casement.json",
+     "size": {
+      "w": 115.0,
+      "h": 90
+     },
+     "variants": [],
+     "used_in": [
+      "feast",
+      "supper"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cottage door",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/bremen/interiors/cottage-door.json",
+     "size": {
+      "w": 85.0,
+      "h": 155
+     },
+     "variants": [
+      "OPEN"
+     ],
+     "used_in": [
+      "ashes",
+      "feast",
+      "supper"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Hearth",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/bremen/interiors/hearth.json",
+     "size": {
+      "w": 142,
+      "h": 116
+     },
+     "variants": [
+      "EMBERS"
+     ],
+     "used_in": [
+      "ashes",
+      "feast"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Donkey",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/bremen/animals/donkey.json",
+     "size": {
+      "w": 160,
+      "h": 143
+     },
+     "variants": [],
+     "used_in": [
+      "concert",
+      "farmyard",
+      "forest",
+      "home",
+      "road",
+      "supper",
+      "yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Hound",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/bremen/animals/hound.json",
+     "size": {
+      "w": 116,
+      "h": 62
+     },
+     "variants": [],
+     "used_in": [
+      "ashes",
+      "concert",
+      "farmyard",
+      "forest",
+      "home",
+      "road",
+      "supper"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cat",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/bremen/animals/cat.json",
+     "size": {
+      "w": 68,
+      "h": 36
+     },
+     "variants": [],
+     "used_in": [
+      "ashes",
+      "concert",
+      "farmyard",
+      "forest",
+      "home",
+      "road",
+      "supper"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Rooster",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/bremen/animals/rooster.json",
+     "size": {
+      "w": 67,
+      "h": 52
+     },
+     "variants": [],
+     "used_in": [
+      "concert",
+      "farmyard",
+      "forest",
+      "home",
+      "road",
+      "supper",
+      "yard"
+     ],
+     "status": "approved"
+    }
+   ]
+  },
+  {
+   "id": "frankenstein",
+   "scenes": 18,
+   "drawings": [
+    {
+     "name": "The Prince",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/frankenstein/cast/the-prince.json",
+     "size": {
+      "w": 38,
+      "h": 138
+     },
+     "variants": [],
+     "used_in": [
+      "gardens",
+      "gardens-staged",
+      "hall"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Frankenstein",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/frankenstein/cast/frankenstein.json",
+     "size": {
+      "w": 39,
+      "h": 116
+     },
+     "variants": [],
+     "used_in": [
+      "cottage",
+      "cottage-close",
+      "crags",
+      "crags-staged",
+      "pavilion",
+      "study"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Ritzberg",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/frankenstein/cast/ritzberg.json",
+     "size": {
+      "w": 58,
+      "h": 117
+     },
+     "variants": [],
+     "used_in": [
+      "cottage",
+      "cottage-close",
+      "cottage-in",
+      "crags",
+      "forest",
+      "forest-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Strutt",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/frankenstein/cast/strutt.json",
+     "size": {
+      "w": 42,
+      "h": 123
+     },
+     "variants": [],
+     "used_in": [
+      "cave",
+      "cellar",
+      "crags",
+      "gardens",
+      "passage",
+      "pavilion",
+      "pavilion-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Quadro",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/frankenstein/cast/quadro.json",
+     "size": {
+      "w": 45,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "gardens",
+      "gardens-staged",
+      "hall"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Julio",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/frankenstein/cast/julio.json",
+     "size": {
+      "w": 30,
+      "h": 86
+     },
+     "variants": [],
+     "used_in": [
+      "hall",
+      "landscape",
+      "landscape-staged",
+      "pavilion"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Monster",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/frankenstein/cast/the-monster.json",
+     "size": {
+      "w": 84,
+      "h": 164
+     },
+     "variants": [],
+     "used_in": [
+      "cave",
+      "cottage",
+      "cottage-close",
+      "cottage-in",
+      "crags",
+      "crags-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Rosaura",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/frankenstein/cast/rosaura.json",
+     "size": {
+      "w": 52,
+      "h": 124
+     },
+     "variants": [],
+     "used_in": [
+      "gardens",
+      "gardens-staged",
+      "hall"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Emmeline",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/frankenstein/cast/emmeline.json",
+     "size": {
+      "w": 44,
+      "h": 123
+     },
+     "variants": [],
+     "used_in": [
+      "cottage-in",
+      "crags",
+      "crags-staged",
+      "forest",
+      "forest-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Lisetta",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/frankenstein/cast/lisetta.json",
+     "size": {
+      "w": 50,
+      "h": 118
+     },
+     "variants": [],
+     "used_in": [
+      "gardens",
+      "gardens-staged",
+      "hall",
+      "pavilion",
+      "pavilion-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Child",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/frankenstein/cast/the-child.json",
+     "size": {
+      "w": 28,
+      "h": 69
+     },
+     "variants": [],
+     "used_in": [
+      "crags",
+      "forest",
+      "forest-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Villager",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/frankenstein/cast/villager.json",
+     "size": {
+      "w": 37,
+      "h": 115
+     },
+     "variants": [
+      "HAT",
+      "KERCHIEF",
+      "APRON",
+      "PITCHFORK"
+     ],
+     "used_in": [
+      "cave",
+      "crags",
+      "gardens",
+      "gardens-staged",
+      "hall",
+      "passage"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Villa entrance",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/frankenstein/settings/villa-entrance.json",
+     "size": {
+      "w": 582,
+      "h": 510
+     },
+     "variants": [],
+     "used_in": [
+      "gardens"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Pavilion",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/frankenstein/settings/pavilion.json",
+     "size": {
+      "w": 344,
+      "h": 374
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "gardens",
+      "pavilion",
+      "pavilion-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cottage",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/frankenstein/settings/cottage.json",
+     "size": {
+      "w": 410,
+      "h": 330
+     },
+     "variants": [
+      "FIRE"
+     ],
+     "used_in": [
+      "cottage",
+      "cottage-close"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "River",
+     "kind": "scenery",
+     "source": "settings",
+     "recipe": "recipes/frankenstein/settings/river.json",
+     "size": {
+      "w": 886,
+      "h": 50
+     },
+     "variants": [],
+     "used_in": [
+      "gardens",
+      "gardens-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Hills",
+     "kind": "scenery",
+     "source": "settings",
+     "recipe": "recipes/frankenstein/settings/hills.json",
+     "size": {
+      "w": 984,
+      "h": 261
+     },
+     "variants": [],
+     "used_in": [
+      "gardens",
+      "gardens-staged",
+      "landscape",
+      "landscape-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Garden trees",
+     "kind": "scenery",
+     "source": "settings",
+     "recipe": "recipes/frankenstein/settings/garden-trees.json",
+     "size": {
+      "w": 393,
+      "h": 372
+     },
+     "variants": [],
+     "used_in": [
+      "gardens",
+      "gardens-staged",
+      "landscape",
+      "landscape-staged",
+      "pavilion",
+      "pavilion-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Forest trees",
+     "kind": "scenery",
+     "source": "settings",
+     "recipe": "recipes/frankenstein/settings/forest-trees.json",
+     "size": {
+      "w": 573,
+      "h": 470
+     },
+     "variants": [],
+     "used_in": [
+      "cottage",
+      "cottage-close",
+      "forest",
+      "forest-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Storm",
+     "kind": "scenery",
+     "source": "settings",
+     "recipe": "recipes/frankenstein/settings/storm.json",
+     "size": {
+      "w": 268,
+      "h": 814
+     },
+     "variants": [],
+     "used_in": [
+      "forest",
+      "forest-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Etna crags",
+     "kind": "scenery",
+     "source": "settings",
+     "recipe": "recipes/frankenstein/settings/etna-crags.json",
+     "size": {
+      "w": 700,
+      "h": 912
+     },
+     "variants": [],
+     "used_in": [
+      "crags",
+      "crags-staged",
+      "landscape",
+      "landscape-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Boat",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/frankenstein/settings/boat.json",
+     "size": {
+      "w": 300,
+      "h": 96
+     },
+     "variants": [],
+     "used_in": [
+      "gardens",
+      "gardens-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Ladder",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/frankenstein/settings/ladder.json",
+     "size": {
+      "w": 60,
+      "h": 200
+     },
+     "variants": [],
+     "used_in": [
+      "cellar",
+      "pavilion",
+      "pavilion-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Torch",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/frankenstein/settings/torch.json",
+     "size": {
+      "w": 28,
+      "h": 61
+     },
+     "variants": [],
+     "used_in": [
+      "cottage",
+      "cottage-close",
+      "crags-staged",
+      "passage"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Lantern on a post",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/frankenstein/settings/lantern-on-a-post.json",
+     "size": {
+      "w": 78,
+      "h": 227
+     },
+     "variants": [],
+     "used_in": [
+      "gardens",
+      "gardens-staged",
+      "pavilion",
+      "pavilion-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Long table",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/long-table.json",
+     "size": {
+      "w": 240,
+      "h": 50
+     },
+     "variants": [
+      "COVERED",
+      "FEAST"
+     ],
+     "used_in": [
+      "hall",
+      "study"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Side table",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/side-table.json",
+     "size": {
+      "w": 82,
+      "h": 79
+     },
+     "variants": [],
+     "used_in": [
+      "study"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Brazier",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/brazier.json",
+     "size": {
+      "w": 74,
+      "h": 70
+     },
+     "variants": [
+      "FIRE"
+     ],
+     "used_in": [
+      "cave",
+      "study"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Folding doors",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/folding-doors.json",
+     "size": {
+      "w": 158,
+      "h": 164
+     },
+     "variants": [],
+     "used_in": [
+      "study"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Door",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/door.json",
+     "size": {
+      "w": 86,
+      "h": 155
+     },
+     "variants": [],
+     "used_in": [
+      "cottage-in"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Hatch door",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/hatch-door.json",
+     "size": {
+      "w": 68,
+      "h": 99
+     },
+     "variants": [],
+     "used_in": [
+      "cellar"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Fireplace",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/fireplace.json",
+     "size": {
+      "w": 124,
+      "h": 112
+     },
+     "variants": [
+      "FIRE"
+     ],
+     "used_in": [
+      "cottage-in"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Chair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/chair.json",
+     "size": {
+      "w": 45,
+      "h": 64
+     },
+     "variants": [],
+     "used_in": [
+      "cottage-in"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Stool",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/stool.json",
+     "size": {
+      "w": 42,
+      "h": 32
+     },
+     "variants": [],
+     "used_in": [
+      "cave"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Rough table",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/rough-table.json",
+     "size": {
+      "w": 180,
+      "h": 50
+     },
+     "variants": [],
+     "used_in": [
+      "cave"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Throne",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/throne.json",
+     "size": {
+      "w": 132,
+      "h": 110
+     },
+     "variants": [],
+     "used_in": [
+      "hall"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Arch",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/arch.json",
+     "size": {
+      "w": 352,
+      "h": 455
+     },
+     "variants": [],
+     "used_in": [
+      "hall"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Barrels",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/barrels.json",
+     "size": {
+      "w": 114,
+      "h": 105
+     },
+     "variants": [],
+     "used_in": [
+      "cellar"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cup",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/cup.json",
+     "size": {
+      "w": 14,
+      "h": 17
+     },
+     "variants": [],
+     "used_in": [
+      "cave",
+      "hall"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Gun",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/gun.json",
+     "size": {
+      "w": 25,
+      "h": 88
+     },
+     "variants": [],
+     "used_in": [
+      "cottage-in"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Rope",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/rope.json",
+     "size": {
+      "w": 39,
+      "h": 440
+     },
+     "variants": [],
+     "used_in": [
+      "cave"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Rock passage",
+     "kind": "scenery",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/rock-passage.json",
+     "size": {
+      "w": 900,
+      "h": 490
+     },
+     "variants": [],
+     "used_in": [
+      "passage"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cave",
+     "kind": "scenery",
+     "source": "interiors",
+     "recipe": "recipes/frankenstein/interiors/cave.json",
+     "size": {
+      "w": 950,
+      "h": 510
+     },
+     "variants": [],
+     "used_in": [
+      "cave"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Chestnut horse",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/frankenstein/animals/chestnut-horse.json",
+     "size": {
+      "w": 204,
+      "h": 164
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Blue meadow cow",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/frankenstein/animals/blue-meadow-cow.json",
+     "size": {
+      "w": 204,
+      "h": 134
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Orchard goat",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/frankenstein/animals/orchard-goat.json",
+     "size": {
+      "w": 100,
+      "h": 74
+     },
+     "variants": [],
+     "used_in": [
+      "landscape-staged"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Russet farm dog",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/frankenstein/animals/russet-farm-dog.json",
+     "size": {
+      "w": 106,
+      "h": 61
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Ginger barn cat",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/frankenstein/animals/ginger-barn-cat.json",
+     "size": {
+      "w": 57,
+      "h": 33
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Red garden hen",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/frankenstein/animals/red-garden-hen.json",
+     "size": {
+      "w": 55,
+      "h": 41
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Slate field crow",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/frankenstein/animals/slate-field-crow.json",
+     "size": {
+      "w": 45,
+      "h": 25
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    }
+   ]
+  },
+  {
+   "id": "snow-queen",
+   "scenes": 9,
+   "drawings": [
+    {
+     "name": "Kai",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/snow-queen/cast/kai.json",
+     "size": {
+      "w": 30,
+      "h": 84
+     },
+     "variants": [],
+     "used_in": [
+      "ice-hall",
+      "roofs",
+      "square"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Gerda",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/snow-queen/cast/gerda.json",
+     "size": {
+      "w": 36,
+      "h": 82
+     },
+     "variants": [],
+     "used_in": [
+      "castle",
+      "finland",
+      "ice-hall",
+      "lapland",
+      "palace",
+      "river",
+      "roofs"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Snow Queen",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/snow-queen/cast/the-snow-queen.json",
+     "size": {
+      "w": 60,
+      "h": 120
+     },
+     "variants": [],
+     "used_in": [
+      "square"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Garden Woman",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/snow-queen/cast/the-garden-woman.json",
+     "size": {
+      "w": 56,
+      "h": 110
+     },
+     "variants": [],
+     "used_in": [
+      "river"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Prince",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/snow-queen/cast/the-prince.json",
+     "size": {
+      "w": 38,
+      "h": 113
+     },
+     "variants": [],
+     "used_in": [
+      "palace"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Princess",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/snow-queen/cast/the-princess.json",
+     "size": {
+      "w": 66,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "palace"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Robber Girl",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/snow-queen/cast/the-robber-girl.json",
+     "size": {
+      "w": 46,
+      "h": 88
+     },
+     "variants": [],
+     "used_in": [
+      "castle"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Lapp Woman",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/snow-queen/cast/the-lapp-woman.json",
+     "size": {
+      "w": 62,
+      "h": 111
+     },
+     "variants": [],
+     "used_in": [
+      "lapland"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Finn Woman",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/snow-queen/cast/the-finn-woman.json",
+     "size": {
+      "w": 39,
+      "h": 116
+     },
+     "variants": [],
+     "used_in": [
+      "finland"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Kai Grown",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/snow-queen/cast/kai-grown.json",
+     "size": {
+      "w": 39,
+      "h": 118
+     },
+     "variants": [],
+     "used_in": [
+      "home"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Gerda Grown",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/snow-queen/cast/gerda-grown.json",
+     "size": {
+      "w": 46,
+      "h": 114
+     },
+     "variants": [],
+     "used_in": [
+      "home"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Kai's house",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/kai-s-house.json",
+     "size": {
+      "w": 370,
+      "h": 528
+     },
+     "variants": [],
+     "used_in": [
+      "home",
+      "roofs",
+      "square"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Gerda's house",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/gerda-s-house.json",
+     "size": {
+      "w": 369,
+      "h": 515
+     },
+     "variants": [],
+     "used_in": [
+      "home",
+      "roofs",
+      "square"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Rose bridge",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/rose-bridge.json",
+     "size": {
+      "w": 220,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "home",
+      "roofs"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Mirror splinter",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/mirror-splinter.json",
+     "size": {
+      "w": 9,
+      "h": 12
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Clock house",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/clock-house.json",
+     "size": {
+      "w": 418,
+      "h": 524
+     },
+     "variants": [],
+     "used_in": [
+      "square"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Snowdrift",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/snowdrift.json",
+     "size": {
+      "w": 192,
+      "h": 50
+     },
+     "variants": [],
+     "used_in": [
+      "finland",
+      "lapland",
+      "square"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "White sleigh",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/white-sleigh.json",
+     "size": {
+      "w": 289,
+      "h": 126
+     },
+     "variants": [],
+     "used_in": [
+      "square"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Little sled",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/little-sled.json",
+     "size": {
+      "w": 104,
+      "h": 24
+     },
+     "variants": [],
+     "used_in": [
+      "square"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Tow cord",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/tow-cord.json",
+     "size": {
+      "w": 108,
+      "h": 16
+     },
+     "variants": [],
+     "used_in": [
+      "square"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Flower cottage",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/flower-cottage.json",
+     "size": {
+      "w": 402,
+      "h": 326
+     },
+     "variants": [],
+     "used_in": [
+      "river"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Garden gate",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/garden-gate.json",
+     "size": {
+      "w": 252,
+      "h": 161
+     },
+     "variants": [],
+     "used_in": [
+      "river"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Red shoes",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/red-shoes.json",
+     "size": {
+      "w": 30,
+      "h": 15
+     },
+     "variants": [],
+     "used_in": [
+      "river"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Castle gate",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/castle-gate.json",
+     "size": {
+      "w": 468,
+      "h": 501
+     },
+     "variants": [],
+     "used_in": [
+      "castle"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Tether post",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/tether-post.json",
+     "size": {
+      "w": 44,
+      "h": 81
+     },
+     "variants": [],
+     "used_in": [
+      "castle"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Halter rope",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/halter-rope.json",
+     "size": {
+      "w": 116,
+      "h": 36
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Turf hut",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/turf-hut.json",
+     "size": {
+      "w": 384,
+      "h": 293
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "lapland"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Timber hut",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/timber-hut.json",
+     "size": {
+      "w": 380,
+      "h": 323
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "finland"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Woodpile",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/woodpile.json",
+     "size": {
+      "w": 124,
+      "h": 71
+     },
+     "variants": [],
+     "used_in": [
+      "finland"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Fir",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/fir.json",
+     "size": {
+      "w": 172,
+      "h": 334
+     },
+     "variants": [],
+     "used_in": [
+      "castle",
+      "lapland"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "River willow",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/river-willow.json",
+     "size": {
+      "w": 266,
+      "h": 279
+     },
+     "variants": [],
+     "used_in": [
+      "river"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Rose shoots",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/snow-queen/settings/rose-shoots.json",
+     "size": {
+      "w": 86,
+      "h": 83
+     },
+     "variants": [],
+     "used_in": [
+      "home"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Lily bed",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/snow-queen/interiors/lily-bed.json",
+     "size": {
+      "w": 136,
+      "h": 155
+     },
+     "variants": [],
+     "used_in": [
+      "palace"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Rose bed",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/snow-queen/interiors/rose-bed.json",
+     "size": {
+      "w": 145,
+      "h": 155
+     },
+     "variants": [],
+     "used_in": [
+      "palace"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Palace door",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/snow-queen/interiors/palace-door.json",
+     "size": {
+      "w": 100,
+      "h": 175
+     },
+     "variants": [],
+     "used_in": [
+      "palace"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Candle stand",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/snow-queen/interiors/candle-stand.json",
+     "size": {
+      "w": 92,
+      "h": 131
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "palace"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Ice arch",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/snow-queen/interiors/ice-arch.json",
+     "size": {
+      "w": 302,
+      "h": 370
+     },
+     "variants": [],
+     "used_in": [
+      "ice-hall"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Ice pillar",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/snow-queen/interiors/ice-pillar.json",
+     "size": {
+      "w": 62,
+      "h": 324
+     },
+     "variants": [],
+     "used_in": [
+      "ice-hall"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Frozen lake",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/snow-queen/interiors/frozen-lake.json",
+     "size": {
+      "w": 510,
+      "h": 96
+     },
+     "variants": [],
+     "used_in": [
+      "ice-hall"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Ice letters",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/snow-queen/interiors/ice-letters.json",
+     "size": {
+      "w": 156,
+      "h": 31
+     },
+     "variants": [],
+     "used_in": [
+      "ice-hall"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Tear",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/snow-queen/interiors/tear.json",
+     "size": {
+      "w": 7.0,
+      "h": 10
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Reindeer",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/snow-queen/animals/reindeer.json",
+     "size": {
+      "w": 162,
+      "h": 175
+     },
+     "variants": [],
+     "used_in": [
+      "castle",
+      "finland",
+      "lapland"
+     ],
+     "status": "approved"
+    }
+   ]
+  },
+  {
+   "id": "treasure-island",
+   "scenes": 9,
+   "drawings": [
+    {
+     "name": "Jim Hawkins",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/treasure-island/cast/jim-hawkins.json",
+     "size": {
+      "w": 29,
+      "h": 84
+     },
+     "variants": [],
+     "used_in": [
+      "barrel",
+      "benbow",
+      "cave",
+      "inn-map",
+      "lagoon",
+      "palms",
+      "quay",
+      "stockade"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Mrs. Hawkins",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/treasure-island/cast/mrs-hawkins.json",
+     "size": {
+      "w": 52,
+      "h": 112
+     },
+     "variants": [],
+     "used_in": [
+      "inn-map"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Billy Bones",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/treasure-island/cast/billy-bones.json",
+     "size": {
+      "w": 70,
+      "h": 117
+     },
+     "variants": [],
+     "used_in": [
+      "benbow"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Blind Pew",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/treasure-island/cast/blind-pew.json",
+     "size": {
+      "w": 48,
+      "h": 111
+     },
+     "variants": [],
+     "used_in": [
+      "benbow"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Squire Trelawney",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/treasure-island/cast/squire-trelawney.json",
+     "size": {
+      "w": 68,
+      "h": 120
+     },
+     "variants": [],
+     "used_in": [
+      "quay",
+      "stockade"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Doctor Livesey",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/treasure-island/cast/doctor-livesey.json",
+     "size": {
+      "w": 48,
+      "h": 114
+     },
+     "variants": [],
+     "used_in": [
+      "cave",
+      "quay",
+      "stockade"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Captain Smollett",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/treasure-island/cast/captain-smollett.json",
+     "size": {
+      "w": 60,
+      "h": 118
+     },
+     "variants": [],
+     "used_in": [
+      "quay",
+      "stockade"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Long John Silver",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/treasure-island/cast/long-john-silver.json",
+     "size": {
+      "w": 73,
+      "h": 120
+     },
+     "variants": [],
+     "used_in": [
+      "barrel",
+      "quay"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Ben Gunn",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/treasure-island/cast/ben-gunn.json",
+     "size": {
+      "w": 39,
+      "h": 113
+     },
+     "variants": [],
+     "used_in": [
+      "cave",
+      "palms"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Deckhand",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/treasure-island/cast/deckhand.json",
+     "size": {
+      "w": 52,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "barrel",
+      "lagoon"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Admiral Benbow",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/treasure-island/settings/admiral-benbow.json",
+     "size": {
+      "w": 448,
+      "h": 497
+     },
+     "variants": [],
+     "used_in": [
+      "benbow"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Sea cliff",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/treasure-island/settings/sea-cliff.json",
+     "size": {
+      "w": 560,
+      "h": 229
+     },
+     "variants": [],
+     "used_in": [
+      "benbow"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Stone quay",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/treasure-island/settings/stone-quay.json",
+     "size": {
+      "w": 697,
+      "h": 106
+     },
+     "variants": [],
+     "used_in": [
+      "quay"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Hispaniola",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/treasure-island/settings/hispaniola.json",
+     "size": {
+      "w": 899,
+      "h": 541
+     },
+     "variants": [
+      "ANCHORED"
+     ],
+     "used_in": [
+      "lagoon",
+      "quay",
+      "voyage"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Deck rail",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/treasure-island/settings/deck-rail.json",
+     "size": {
+      "w": 776,
+      "h": 530
+     },
+     "variants": [],
+     "used_in": [
+      "barrel"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Apple barrel",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/treasure-island/settings/apple-barrel.json",
+     "size": {
+      "w": 62,
+      "h": 80
+     },
+     "variants": [],
+     "used_in": [
+      "barrel"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Rowboat",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/treasure-island/settings/rowboat.json",
+     "size": {
+      "w": 314,
+      "h": 54
+     },
+     "variants": [],
+     "used_in": [
+      "lagoon"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Island hill",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/treasure-island/settings/island-hill.json",
+     "size": {
+      "w": 1000,
+      "h": 628
+     },
+     "variants": [],
+     "used_in": [
+      "lagoon",
+      "palms",
+      "stockade"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Sand spit",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/treasure-island/settings/sand-spit.json",
+     "size": {
+      "w": 722,
+      "h": 48
+     },
+     "variants": [],
+     "used_in": [
+      "lagoon"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Palm",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/treasure-island/settings/palm.json",
+     "size": {
+      "w": 210,
+      "h": 390
+     },
+     "variants": [],
+     "used_in": [
+      "lagoon",
+      "palms",
+      "stockade"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Split rock",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/treasure-island/settings/split-rock.json",
+     "size": {
+      "w": 210,
+      "h": 142
+     },
+     "variants": [],
+     "used_in": [
+      "palms"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Stockade",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/treasure-island/settings/stockade.json",
+     "size": {
+      "w": 900,
+      "h": 560
+     },
+     "variants": [],
+     "used_in": [
+      "stockade"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Treasure cave",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/treasure-island/settings/treasure-cave.json",
+     "size": {
+      "w": 660,
+      "h": 378
+     },
+     "variants": [],
+     "used_in": [
+      "cave"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Hearth",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/treasure-island/interiors/hearth.json",
+     "size": {
+      "w": 164,
+      "h": 115
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "inn-map"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Settle",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/treasure-island/interiors/settle.json",
+     "size": {
+      "w": 174,
+      "h": 64
+     },
+     "variants": [],
+     "used_in": [
+      "inn-map"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Inn table",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/treasure-island/interiors/inn-table.json",
+     "size": {
+      "w": 220,
+      "h": 50
+     },
+     "variants": [],
+     "used_in": [
+      "inn-map"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Candle",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/treasure-island/interiors/candle.json",
+     "size": {
+      "w": 20,
+      "h": 75
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "inn-map"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Inn door",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/treasure-island/interiors/inn-door.json",
+     "size": {
+      "w": 86,
+      "h": 155
+     },
+     "variants": [],
+     "used_in": [
+      "inn-map"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Casement",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/treasure-island/interiors/casement.json",
+     "size": {
+      "w": 92,
+      "h": 80
+     },
+     "variants": [],
+     "used_in": [
+      "inn-map"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Tapping stick",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/treasure-island/interiors/tapping-stick.json",
+     "size": {
+      "w": 14,
+      "h": 97
+     },
+     "variants": [],
+     "used_in": [
+      "benbow"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Sea chest",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/treasure-island/interiors/sea-chest.json",
+     "size": {
+      "w": 98,
+      "h": 49
+     },
+     "variants": [
+      "OPEN"
+     ],
+     "used_in": [
+      "inn-map"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Island map",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/treasure-island/interiors/island-map.json",
+     "size": {
+      "w": 50,
+      "h": 38
+     },
+     "variants": [],
+     "used_in": [
+      "inn-map"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Treasure chest",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/treasure-island/interiors/treasure-chest.json",
+     "size": {
+      "w": 92,
+      "h": 89
+     },
+     "variants": [],
+     "used_in": [
+      "cave"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Gold heap",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/treasure-island/interiors/gold-heap.json",
+     "size": {
+      "w": 80,
+      "h": 30
+     },
+     "variants": [],
+     "used_in": [
+      "cave"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Silver's parrot",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/treasure-island/animals/silver-s-parrot.json",
+     "size": {
+      "w": 34.5,
+      "h": 28
+     },
+     "variants": [],
+     "used_in": [
+      "barrel",
+      "quay"
+     ],
+     "status": "approved"
+    }
+   ]
+  },
+  {
+   "id": "turk-street",
+   "scenes": 11,
+   "drawings": [
+    {
+     "name": "The Detective",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/turk-street/cast/the-detective.json",
+     "size": {
+      "w": 46,
+      "h": 116
+     },
+     "variants": [],
+     "used_in": [
+      "bedroom-quarres",
+      "bedroom-standoff",
+      "hall",
+      "parlor-gun",
+      "parlor-punch",
+      "parlor-shot",
+      "parlor-tea",
+      "parlor-tied",
+      "street",
+      "street-night"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Mrs. Quarre",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/turk-street/cast/mrs-quarre.json",
+     "size": {
+      "w": 40,
+      "h": 114
+     },
+     "variants": [],
+     "used_in": [
+      "bedroom-quarres",
+      "parlor-gun",
+      "parlor-tea"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Thomas Quarre",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/turk-street/cast/thomas-quarre.json",
+     "size": {
+      "w": 44,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "bedroom-quarres",
+      "parlor-gun",
+      "parlor-tea"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Hook",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/turk-street/cast/hook.json",
+     "size": {
+      "w": 38,
+      "h": 126
+     },
+     "variants": [],
+     "used_in": [
+      "parlor-gun",
+      "parlor-punch",
+      "parlor-shot",
+      "parlor-tied"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Elvira",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/turk-street/cast/elvira.json",
+     "size": {
+      "w": 36,
+      "h": 117
+     },
+     "variants": [],
+     "used_in": [
+      "bedroom-quarres",
+      "bedroom-standoff",
+      "parlor-punch",
+      "parlor-tied"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Tai",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/turk-street/cast/tai.json",
+     "size": {
+      "w": 44,
+      "h": 112
+     },
+     "variants": [],
+     "used_in": [
+      "bedroom-quarres",
+      "bedroom-standoff",
+      "parlor-punch"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Newsboy",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/turk-street/cast/newsboy.json",
+     "size": {
+      "w": 41,
+      "h": 90
+     },
+     "variants": [],
+     "used_in": [
+      "street-night"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Row house",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/turk-street/settings/row-house.json",
+     "size": {
+      "w": 330,
+      "h": 492
+     },
+     "variants": [],
+     "used_in": [
+      "street",
+      "street-night"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Corner house",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/turk-street/settings/corner-house.json",
+     "size": {
+      "w": 356,
+      "h": 510
+     },
+     "variants": [],
+     "used_in": [
+      "street",
+      "street-night"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "House side",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/turk-street/settings/house-side.json",
+     "size": {
+      "w": 249,
+      "h": 500
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "court"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Tin roof",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/turk-street/settings/tin-roof.json",
+     "size": {
+      "w": 296,
+      "h": 477
+     },
+     "variants": [],
+     "used_in": [
+      "court"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Street lamp",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/turk-street/settings/street-lamp.json",
+     "size": {
+      "w": 60,
+      "h": 276
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "street",
+      "street-night"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Motor car",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/turk-street/settings/motor-car.json",
+     "size": {
+      "w": 282,
+      "h": 108
+     },
+     "variants": [],
+     "used_in": [
+      "street"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Pillowcase",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/turk-street/settings/pillowcase.json",
+     "size": {
+      "w": 33,
+      "h": 29
+     },
+     "variants": [],
+     "used_in": [
+      "court"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Tall lamp",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/tall-lamp.json",
+     "size": {
+      "w": 62,
+      "h": 168
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "parlor-gun",
+      "parlor-punch",
+      "parlor-shot",
+      "parlor-tea",
+      "parlor-tied"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Armchair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/armchair.json",
+     "size": {
+      "w": 68,
+      "h": 100
+     },
+     "variants": [],
+     "used_in": [
+      "parlor-gun",
+      "parlor-punch",
+      "parlor-shot",
+      "parlor-tea",
+      "parlor-tied"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Settee",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/settee.json",
+     "size": {
+      "w": 160,
+      "h": 75
+     },
+     "variants": [],
+     "used_in": [
+      "parlor-gun",
+      "parlor-tea"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Couch",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/couch.json",
+     "size": {
+      "w": 180,
+      "h": 47
+     },
+     "variants": [],
+     "used_in": [
+      "parlor-punch",
+      "parlor-shot"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Small table",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/small-table.json",
+     "size": {
+      "w": 56,
+      "h": 69
+     },
+     "variants": [],
+     "used_in": [
+      "parlor-punch",
+      "parlor-shot"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Tea table",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/tea-table.json",
+     "size": {
+      "w": 66,
+      "h": 71
+     },
+     "variants": [],
+     "used_in": [
+      "parlor-gun",
+      "parlor-tea",
+      "parlor-tied"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Curtained doorway",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/curtained-doorway.json",
+     "size": {
+      "w": 118,
+      "h": 175
+     },
+     "variants": [],
+     "used_in": [
+      "parlor-gun",
+      "parlor-punch",
+      "parlor-shot",
+      "parlor-tea",
+      "parlor-tied"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Street door",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/street-door.json",
+     "size": {
+      "w": 85,
+      "h": 165
+     },
+     "variants": [
+      "GLOW"
+     ],
+     "used_in": [
+      "hall"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Stairway",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/stairway.json",
+     "size": {
+      "w": 356,
+      "h": 302
+     },
+     "variants": [],
+     "used_in": [
+      "hall"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Door",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/door.json",
+     "size": {
+      "w": 85,
+      "h": 155
+     },
+     "variants": [],
+     "used_in": [
+      "bedroom-quarres",
+      "bedroom-standoff"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Bed",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/bed.json",
+     "size": {
+      "w": 132,
+      "h": 93
+     },
+     "variants": [],
+     "used_in": [
+      "bedroom-quarres",
+      "bedroom-standoff"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Bureau",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/bureau.json",
+     "size": {
+      "w": 82,
+      "h": 123
+     },
+     "variants": [],
+     "used_in": [
+      "bedroom-quarres",
+      "bedroom-standoff"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Window",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/window.json",
+     "size": {
+      "w": 80,
+      "h": 120
+     },
+     "variants": [],
+     "used_in": [
+      "bedroom-quarres",
+      "bedroom-standoff"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Revolver",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/revolver.json",
+     "size": {
+      "w": 19.0,
+      "h": 13
+     },
+     "variants": [],
+     "used_in": [
+      "bedroom-quarres",
+      "parlor-gun",
+      "parlor-shot",
+      "parlor-tied"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Pistol",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/pistol.json",
+     "size": {
+      "w": 14,
+      "h": 11
+     },
+     "variants": [],
+     "used_in": [
+      "bedroom-standoff",
+      "parlor-punch"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Travelling bag",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/travelling-bag.json",
+     "size": {
+      "w": 44,
+      "h": 30
+     },
+     "variants": [],
+     "used_in": [
+      "parlor-punch"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Bonds",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/bonds.json",
+     "size": {
+      "w": 34,
+      "h": 28
+     },
+     "variants": [],
+     "used_in": [
+      "hall"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Newspaper",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/newspaper.json",
+     "size": {
+      "w": 20,
+      "h": 26
+     },
+     "variants": [],
+     "used_in": [
+      "street-night"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cushion",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/cushion.json",
+     "size": {
+      "w": 30,
+      "h": 19
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Rope",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/turk-street/interiors/rope.json",
+     "size": {
+      "w": 52,
+      "h": 53.5
+     },
+     "variants": [],
+     "used_in": [
+      "parlor-tied"
+     ],
+     "status": "approved"
+    }
+   ]
+  },
+  {
+   "id": "war-of-the-worlds",
+   "scenes": 9,
+   "drawings": [
+    {
+     "name": "The Writer",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/war-of-the-worlds/cast/the-writer.json",
+     "size": {
+      "w": 36,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "common",
+      "hill",
+      "ray",
+      "scullery",
+      "thames",
+      "village"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Artilleryman",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/war-of-the-worlds/cast/the-artilleryman.json",
+     "size": {
+      "w": 45,
+      "h": 116
+     },
+     "variants": [],
+     "used_in": [
+      "thames",
+      "village"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Curate",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/war-of-the-worlds/cast/the-curate.json",
+     "size": {
+      "w": 32,
+      "h": 120
+     },
+     "variants": [],
+     "used_in": [
+      "scullery"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Brother",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/war-of-the-worlds/cast/the-brother.json",
+     "size": {
+      "w": 36,
+      "h": 117
+     },
+     "variants": [],
+     "used_in": [
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Carter",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/war-of-the-worlds/cast/the-carter.json",
+     "size": {
+      "w": 52,
+      "h": 114
+     },
+     "variants": [],
+     "used_in": [
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Traveller",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/war-of-the-worlds/cast/the-traveller.json",
+     "size": {
+      "w": 64,
+      "h": 118
+     },
+     "variants": [],
+     "used_in": [
+      "common",
+      "ray",
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Clerk",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/war-of-the-worlds/cast/the-clerk.json",
+     "size": {
+      "w": 46,
+      "h": 112
+     },
+     "variants": [],
+     "used_in": [
+      "common",
+      "ray",
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Villager",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/war-of-the-worlds/cast/the-villager.json",
+     "size": {
+      "w": 49,
+      "h": 110
+     },
+     "variants": [],
+     "used_in": [
+      "common",
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Boy",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/war-of-the-worlds/cast/the-boy.json",
+     "size": {
+      "w": 33,
+      "h": 85
+     },
+     "variants": [],
+     "used_in": [
+      "common",
+      "ray",
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Sand pit",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/sand-pit.json",
+     "size": {
+      "w": 668,
+      "h": 108
+     },
+     "variants": [],
+     "used_in": [
+      "common",
+      "pit",
+      "ray"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cylinder",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/cylinder.json",
+     "size": {
+      "w": 366,
+      "h": 232
+     },
+     "variants": [],
+     "used_in": [
+      "common",
+      "pit",
+      "ray"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cylinder lid",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/cylinder-lid.json",
+     "size": {
+      "w": 152,
+      "h": 210
+     },
+     "variants": [],
+     "used_in": [
+      "common"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Martian",
+     "kind": "figure",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/martian.json",
+     "size": {
+      "w": 133,
+      "h": 175
+     },
+     "variants": [
+      "DEAD"
+     ],
+     "used_in": [
+      "pit",
+      "ray"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Heat-ray",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/heat-ray.json",
+     "size": {
+      "w": 63,
+      "h": 156
+     },
+     "variants": [],
+     "used_in": [
+      "ray"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Fighting machine",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/fighting-machine.json",
+     "size": {
+      "w": 459,
+      "h": 600
+     },
+     "variants": [
+      "OPEN"
+     ],
+     "used_in": [
+      "hill",
+      "sea",
+      "thames",
+      "village"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Handling machine",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/handling-machine.json",
+     "size": {
+      "w": 334,
+      "h": 183
+     },
+     "variants": [],
+     "used_in": [
+      "pit"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Pine",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/pine.json",
+     "size": {
+      "w": 295,
+      "h": 370
+     },
+     "variants": [
+      "BURNING"
+     ],
+     "used_in": [
+      "common",
+      "ray"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Gorse",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/gorse.json",
+     "size": {
+      "w": 128,
+      "h": 58
+     },
+     "variants": [],
+     "used_in": [
+      "common",
+      "thames"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Heath fire",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/heath-fire.json",
+     "size": {
+      "w": 172,
+      "h": 78
+     },
+     "variants": [],
+     "used_in": [
+      "ray",
+      "village"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cottage",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/cottage.json",
+     "size": {
+      "w": 424,
+      "h": 334
+     },
+     "variants": [],
+     "used_in": [
+      "thames",
+      "village"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Ruined house",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/ruined-house.json",
+     "size": {
+      "w": 449,
+      "h": 480
+     },
+     "variants": [],
+     "used_in": [
+      "pit",
+      "village"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Village church",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/village-church.json",
+     "size": {
+      "w": 612,
+      "h": 737
+     },
+     "variants": [],
+     "used_in": [
+      "thames"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Field gun",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/field-gun.json",
+     "size": {
+      "w": 231,
+      "h": 96
+     },
+     "variants": [
+      "FIRE"
+     ],
+     "used_in": [
+      "thames"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "London terrace",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/london-terrace.json",
+     "size": {
+      "w": 716,
+      "h": 507
+     },
+     "variants": [],
+     "used_in": [
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Horse cart",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/horse-cart.json",
+     "size": {
+      "w": 399,
+      "h": 147
+     },
+     "variants": [],
+     "used_in": [
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Bicycle",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/bicycle.json",
+     "size": {
+      "w": 122,
+      "h": 74
+     },
+     "variants": [],
+     "used_in": [
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Travelling case",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/travelling-case.json",
+     "size": {
+      "w": 46,
+      "h": 31
+     },
+     "variants": [],
+     "used_in": [
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cloth bundle",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/cloth-bundle.json",
+     "size": {
+      "w": 42,
+      "h": 33
+     },
+     "variants": [],
+     "used_in": [
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Thunder Child",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/thunder-child.json",
+     "size": {
+      "w": 865,
+      "h": 190
+     },
+     "variants": [],
+     "used_in": [
+      "sea"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Passenger steamer",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/passenger-steamer.json",
+     "size": {
+      "w": 720,
+      "h": 180
+     },
+     "variants": [],
+     "used_in": [
+      "sea"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Red weed",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/red-weed.json",
+     "size": {
+      "w": 219,
+      "h": 97
+     },
+     "variants": [],
+     "used_in": [
+      "hill",
+      "pit"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Primrose Hill",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/primrose-hill.json",
+     "size": {
+      "w": 948,
+      "h": 195
+     },
+     "variants": [],
+     "used_in": [
+      "hill"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "London roofs",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/london-roofs.json",
+     "size": {
+      "w": 777,
+      "h": 270
+     },
+     "variants": [],
+     "used_in": [
+      "hill"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "London dome",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/london-dome.json",
+     "size": {
+      "w": 456,
+      "h": 600
+     },
+     "variants": [],
+     "used_in": [
+      "hill"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Church spire",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/church-spire.json",
+     "size": {
+      "w": 202,
+      "h": 910
+     },
+     "variants": [],
+     "used_in": [
+      "hill"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Broken fence",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/war-of-the-worlds/settings/broken-fence.json",
+     "size": {
+      "w": 263,
+      "h": 85
+     },
+     "variants": [],
+     "used_in": [
+      "village"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Kitchen table",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/war-of-the-worlds/interiors/kitchen-table.json",
+     "size": {
+      "w": 122,
+      "h": 50
+     },
+     "variants": [],
+     "used_in": [
+      "scullery"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Kitchen chair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/war-of-the-worlds/interiors/kitchen-chair.json",
+     "size": {
+      "w": 36,
+      "h": 63
+     },
+     "variants": [],
+     "used_in": [
+      "scullery"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Food cupboard",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/war-of-the-worlds/interiors/food-cupboard.json",
+     "size": {
+      "w": 96,
+      "h": 134
+     },
+     "variants": [],
+     "used_in": [
+      "scullery"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Scullery door",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/war-of-the-worlds/interiors/scullery-door.json",
+     "size": {
+      "w": 85.0,
+      "h": 155
+     },
+     "variants": [],
+     "used_in": [
+      "scullery"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Broken beam",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/war-of-the-worlds/interiors/broken-beam.json",
+     "size": {
+      "w": 227,
+      "h": 139
+     },
+     "variants": [],
+     "used_in": [
+      "scullery"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Breach",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/war-of-the-worlds/interiors/breach.json",
+     "size": {
+      "w": 140,
+      "h": 150
+     },
+     "variants": [],
+     "used_in": [
+      "scullery"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Brick heap",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/war-of-the-worlds/interiors/brick-heap.json",
+     "size": {
+      "w": 133,
+      "h": 51
+     },
+     "variants": [],
+     "used_in": [
+      "pit",
+      "scullery"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Water jug",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/war-of-the-worlds/interiors/water-jug.json",
+     "size": {
+      "w": 17,
+      "h": 71
+     },
+     "variants": [],
+     "used_in": [
+      "scullery"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Loaf",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/war-of-the-worlds/interiors/loaf.json",
+     "size": {
+      "w": 20,
+      "h": 61
+     },
+     "variants": [],
+     "used_in": [
+      "scullery"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cart horse",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/war-of-the-worlds/animals/cart-horse.json",
+     "size": {
+      "w": 210,
+      "h": 160
+     },
+     "variants": [],
+     "used_in": [
+      "road"
+     ],
+     "status": "approved"
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "name": "Blueberry freight truck",
+   "kind": "vehicle",
+   "recipe": "recipes/examples/blueberry-freight-truck.json",
+   "approved": "2026-12-18"
+  },
+  {
+   "name": "Mint first-aid van",
+   "kind": "vehicle",
+   "recipe": "recipes/examples/mint-first-aid-van.json",
+   "approved": "2026-12-18"
+  },
+  {
+   "name": "Pip the little coupe",
+   "kind": "vehicle",
+   "recipe": "recipes/examples/pip-the-little-coupe.json",
+   "approved": "2026-12-18"
+  },
+  {
+   "name": "Corner chemist",
+   "kind": "building",
+   "recipe": "recipes/examples/corner-chemist.json",
+   "approved": "2026-12-18"
+  },
+  {
+   "name": "The tall bell tower",
+   "kind": "building",
+   "recipe": "recipes/examples/the-tall-bell-tower.json",
+   "approved": "2026-12-18"
+  },
+  {
+   "name": "Little Finch cottage",
+   "kind": "building",
+   "recipe": "recipes/examples/little-finch-cottage.json",
+   "approved": "2026-12-18"
+  },
+  {
+   "name": "Robin the grown-up",
+   "kind": "person",
+   "recipe": "recipes/examples/robin-the-grown-up.json",
+   "approved": "2026-12-18"
+  },
+  {
+   "name": "Kit the child",
+   "kind": "person",
+   "recipe": "recipes/examples/kit-the-child.json",
+   "approved": "2026-12-18"
+  },
+  {
+   "name": "Chestnut horse",
+   "kind": "animal",
+   "recipe": "recipes/examples/chestnut-horse.json",
+   "approved": "2026-12-19"
+  },
+  {
+   "name": "Blue meadow cow",
+   "kind": "animal",
+   "recipe": "recipes/examples/blue-meadow-cow.json",
+   "approved": "2026-12-19"
+  },
+  {
+   "name": "Orchard goat",
+   "kind": "animal",
+   "recipe": "recipes/examples/orchard-goat.json",
+   "approved": "2026-12-19"
+  },
+  {
+   "name": "Russet farm dog",
+   "kind": "animal",
+   "recipe": "recipes/examples/russet-farm-dog.json",
+   "approved": "2026-12-19"
+  },
+  {
+   "name": "Ginger barn cat",
+   "kind": "animal",
+   "recipe": "recipes/examples/ginger-barn-cat.json",
+   "approved": "2026-12-19"
+  },
+  {
+   "name": "Red garden hen",
+   "kind": "animal",
+   "recipe": "recipes/examples/red-garden-hen.json",
+   "approved": "2026-12-19"
+  },
+  {
+   "name": "Slate field crow",
+   "kind": "animal",
+   "recipe": "recipes/examples/slate-field-crow.json",
+   "approved": "2026-12-19"
+  }
+ ]
+}

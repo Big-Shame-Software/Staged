@@ -1,0 +1,146 @@
+{
+ "format": "house-recipe/1",
+ "name": "Straw",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#E5AD32",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 168,
+  "h": 23
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "mound",
+   "name": "low rounded heap",
+   "path": "M0 100Q3 48 25 28Q48 0 66 12Q92 16 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stalk",
+   "name": "curving straw",
+   "path": "M0 80Q45 12 100 0L100 24Q49 38 5 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "mound",
+     "x": 435,
+     "y": 957,
+     "w": 119,
+     "h": 23,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 494.5,
+      "y": 968.5
+     }
+    },
+    {
+     "piece": "mound",
+     "x": 499,
+     "y": 960,
+     "w": 67,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 532.5,
+      "y": 970
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stalk",
+     "x": 416,
+     "y": 963,
+     "w": 61,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 446.5,
+      "y": 970
+     }
+    },
+    {
+     "piece": "stalk",
+     "x": 421,
+     "y": 961,
+     "w": 55,
+     "h": 13,
+     "rotate": 180,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 448.5,
+      "y": 967.5
+     }
+    },
+    {
+     "piece": "stalk",
+     "x": 530,
+     "y": 958,
+     "w": 54,
+     "h": 18,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 557,
+      "y": 967
+     }
+    },
+    {
+     "piece": "stalk",
+     "x": 536,
+     "y": 967,
+     "w": 43,
+     "h": 12,
+     "rotate": 180,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 557.5,
+      "y": 973
+     }
+    },
+    {
+     "piece": "stalk",
+     "x": 457,
+     "y": 966,
+     "w": 62,
+     "h": 11,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 488,
+      "y": 971.5
+     }
+    }
+   ]
+  }
+ ]
+}

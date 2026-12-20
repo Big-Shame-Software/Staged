@@ -1,0 +1,231 @@
+{
+ "format": "house-recipe/1",
+ "name": "Slate field crow",
+ "kind": "animal",
+ "body_colour": "#526E9D",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "soft bar",
+   "path": "M12 0 H88 Q100 0 100 12 V88 Q100 100 88 100 H12 Q0 100 0 88 V12 Q0 0 12 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0 A50 50 0 1 1 50 100 A50 50 0 1 1 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "point",
+   "name": "pointed wedge",
+   "path": "M50 0 L100 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "leaf",
+   "name": "pointed leaf",
+   "path": "M0 50 Q38 -38 100 50 Q38 138 0 50 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dome",
+   "name": "round-ended block",
+   "path": "M0 0 H40 Q100 0 100 50 Q100 100 40 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "boot",
+   "name": "stick with a toe",
+   "path": "M0 0 H56 V79 Q100 79 100 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dome",
+     "x": 486,
+     "y": 963,
+     "w": 23,
+     "h": 12,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 497.5,
+      "y": 969
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 502,
+     "y": 955,
+     "w": 12,
+     "h": 12,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 505,
+      "y": 964
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 474,
+     "y": 965,
+     "w": 16,
+     "h": 6,
+     "rotate": -12,
+     "colour": "black",
+     "part": "tail",
+     "pivot": {
+      "x": 488,
+      "y": 967
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "leaf",
+     "x": 486,
+     "y": 959,
+     "w": 19,
+     "h": 9,
+     "rotate": 8,
+     "colour": "black",
+     "part": "wing-far",
+     "pivot": {
+      "x": 503,
+      "y": 964
+     }
+    },
+    {
+     "piece": "leaf",
+     "x": 485,
+     "y": 965,
+     "w": 20,
+     "h": 10,
+     "rotate": -10,
+     "colour": "black",
+     "part": "wing-near",
+     "pivot": {
+      "x": 503,
+      "y": 966
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "point",
+     "x": 513,
+     "y": 958,
+     "w": 6,
+     "h": 10,
+     "rotate": 90,
+     "colour": "black",
+     "part": "head",
+     "pivot": {
+      "x": 505,
+      "y": 964
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "boot",
+     "x": 491,
+     "y": 972,
+     "w": 6,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-far",
+     "pivot": {
+      "x": 493,
+      "y": 972
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 500,
+     "y": 971,
+     "w": 7,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-near",
+     "pivot": {
+      "x": 502,
+      "y": 971
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 508,
+     "y": 957,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 505,
+      "y": 964
+     }
+    }
+   ]
+  }
+ ],
+ "approved": {
+  "date": "2026-12-19",
+  "deck": "animals-2026-12-19"
+ }
+}

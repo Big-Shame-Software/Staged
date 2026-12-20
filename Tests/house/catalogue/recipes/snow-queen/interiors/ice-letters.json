@@ -1,0 +1,173 @@
+{
+ "format": "house-recipe/1",
+ "name": "Ice letters",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#287CC5",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 156,
+  "h": 31
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "chip",
+   "name": "chipped stick",
+   "path": "M0 25L17 0H91L100 69L80 100H8Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "chip",
+     "x": 422,
+     "y": 958,
+     "w": 39,
+     "h": 10,
+     "rotate": -9,
+     "colour": "body",
+     "part": "grip",
+     "pivot": {
+      "x": 441.5,
+      "y": 963
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "chip",
+     "x": 457,
+     "y": 955,
+     "w": 28,
+     "h": 9,
+     "rotate": 13,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 471,
+      "y": 959.5
+     }
+    },
+    {
+     "piece": "chip",
+     "x": 482,
+     "y": 960,
+     "w": 27,
+     "h": 9,
+     "rotate": -12,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 495.5,
+      "y": 964.5
+     }
+    },
+    {
+     "piece": "chip",
+     "x": 506,
+     "y": 955,
+     "w": 25,
+     "h": 11,
+     "rotate": 18,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 518.5,
+      "y": 960.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "chip",
+     "x": 525,
+     "y": 963,
+     "w": 26,
+     "h": 10,
+     "rotate": -24,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 538,
+      "y": 968
+     }
+    },
+    {
+     "piece": "chip",
+     "x": 539,
+     "y": 950,
+     "w": 23,
+     "h": 10,
+     "rotate": 14,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 550.5,
+      "y": 955
+     }
+    },
+    {
+     "piece": "chip",
+     "x": 550,
+     "y": 959,
+     "w": 28,
+     "h": 10,
+     "rotate": -8,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 564,
+      "y": 964
+     }
+    },
+    {
+     "piece": "chip",
+     "x": 543,
+     "y": 968,
+     "w": 22,
+     "h": 10,
+     "rotate": 9,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 554,
+      "y": 973
+     }
+    },
+    {
+     "piece": "chip",
+     "x": 521,
+     "y": 949,
+     "w": 21,
+     "h": 9,
+     "rotate": -13,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 531.5,
+      "y": 953.5
+     }
+    }
+   ]
+  }
+ ]
+}

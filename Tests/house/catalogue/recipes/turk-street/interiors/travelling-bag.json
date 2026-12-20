@@ -1,0 +1,172 @@
+{
+ "format": "house-recipe/1",
+ "name": "Travelling bag",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#D2A066",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 44,
+  "h": 30
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "soft",
+   "name": "soft block",
+   "path": "M18 0H82Q100 0 100 18V82Q100 100 82 100H18Q0 100 0 82V18Q0 0 18 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "u",
+   "name": "thick U",
+   "path": "M0 0H22V60Q22 80 50 80Q78 80 78 60V0H100V62Q100 100 50 100Q0 100 0 62Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 478,
+     "y": 958,
+     "w": 44,
+     "h": 22,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 969
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "u",
+     "x": 491,
+     "y": 950,
+     "w": 18,
+     "h": 11,
+     "rotate": 180,
+     "colour": "black",
+     "part": "grip",
+     "pivot": {
+      "x": 500,
+      "y": 955.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 480,
+     "y": 960,
+     "w": 40,
+     "h": 3,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 961.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 485,
+     "y": 958,
+     "w": 4,
+     "h": 22,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 487,
+      "y": 969
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 511,
+     "y": 958,
+     "w": 4,
+     "h": 22,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 513,
+      "y": 969
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 496,
+     "y": 960,
+     "w": 8,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 964
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 498,
+     "y": 962,
+     "w": 4,
+     "h": 3,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 963.5
+     }
+    }
+   ]
+  }
+ ]
+}

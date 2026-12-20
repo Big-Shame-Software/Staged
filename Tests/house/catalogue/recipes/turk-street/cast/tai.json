@@ -1,0 +1,301 @@
+{
+ "format": "house-recipe/1",
+ "name": "Tai",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#b08a5a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 44,
+  "h": 112
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "coin",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pear",
+   "name": "round-sided block",
+   "path": "M31 0H69Q100 17 100 62Q100 100 73 100H27Q0 100 0 62Q0 17 31 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "soft-ended stick",
+   "path": "M50 0Q100 0 100 12V88Q100 100 50 100Q0 100 0 88V12Q0 0 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe",
+   "name": "low toe",
+   "path": "M0 0H42Q57 32 80 37Q100 43 100 78V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare",
+   "name": "flaring block",
+   "path": "M23 0H77L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "crown",
+   "name": "round crown",
+   "path": "M0 100V61Q0 0 50 0Q100 0 100 61V100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "coin",
+     "x": 487,
+     "y": 876,
+     "w": 26,
+     "h": 26,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 889
+     }
+    },
+    {
+     "piece": "coin",
+     "x": 505,
+     "y": 887,
+     "w": 4.5,
+     "h": 4.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 500,
+      "y": 889
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pear",
+     "x": 483,
+     "y": 899,
+     "w": 34,
+     "h": 43,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 920.5
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 513,
+     "y": 902,
+     "w": 8,
+     "h": 34,
+     "rotate": -13,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 513,
+      "y": 904
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 479,
+     "y": 902,
+     "w": 8,
+     "h": 35,
+     "rotate": 13,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 487,
+      "y": 904
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 503,
+     "y": 938,
+     "w": 8,
+     "h": 38,
+     "rotate": -4,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 506,
+      "y": 940
+     }
+    },
+    {
+     "piece": "block",
+     "x": 489,
+     "y": 938,
+     "w": 8,
+     "h": 38,
+     "rotate": 4,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 494,
+      "y": 940
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 504,
+     "y": 973,
+     "w": 16,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 506,
+      "y": 940
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 487,
+     "y": 973,
+     "w": 15,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 494,
+      "y": 940
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 501,
+     "y": 937,
+     "w": 12,
+     "h": 35,
+     "rotate": -4,
+     "colour": "black",
+     "part": "garment-leg-far",
+     "pivot": {
+      "x": 506,
+      "y": 940
+     }
+    },
+    {
+     "piece": "block",
+     "x": 487,
+     "y": 937,
+     "w": 12,
+     "h": 35,
+     "rotate": 4,
+     "colour": "black",
+     "part": "garment-leg-near",
+     "pivot": {
+      "x": 494,
+      "y": 940
+     }
+    },
+    {
+     "piece": "flare",
+     "x": 478,
+     "y": 901,
+     "w": 44,
+     "h": 57,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 929.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "crown",
+     "x": 485,
+     "y": 868,
+     "w": 30,
+     "h": 17,
+     "rotate": 0,
+     "colour": "black",
+     "part": "hat",
+     "pivot": {
+      "x": 500,
+      "y": 889
+     }
+    },
+    {
+     "piece": "block",
+     "x": 479,
+     "y": 883,
+     "w": 42,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "hat",
+     "pivot": {
+      "x": 500,
+      "y": 889
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin3",
+  "top": "bowler"
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "format": "house-recipe/1",
+ "name": "Bench",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#CF8443",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 160,
+  "h": 30
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "stick",
+   "name": "round-ended stick",
+   "path": "M0 50Q0 0 12 0H88Q100 0 100 50Q100 100 88 100H12Q0 100 0 50Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "slab",
+   "name": "wide-footed slab",
+   "path": "M13 0H87L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 420,
+     "y": 950,
+     "w": 160,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 953.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "slab",
+     "x": 434,
+     "y": 955,
+     "w": 17,
+     "h": 25,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 442.5,
+      "y": 967.5
+     }
+    },
+    {
+     "piece": "slab",
+     "x": 549,
+     "y": 955,
+     "w": 16,
+     "h": 25,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 557,
+      "y": 967.5
+     }
+    }
+   ]
+  }
+ ]
+}

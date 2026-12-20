@@ -1,0 +1,266 @@
+{
+ "format": "house-recipe/1",
+ "name": "Deckhand",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#63758a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 52,
+  "h": 115
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "soft",
+   "name": "soft-ended stick",
+   "path": "M18 0H82Q100 0 100 18V82Q100 100 82 100H18Q0 100 0 82V18Q0 0 18 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "square-ended bar",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "spread",
+   "name": "spreading block",
+   "path": "M19 0H81L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "fork",
+   "name": "split point",
+   "path": "M0 0H100L82 100L48 65L20 94Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "toe",
+   "name": "flat foot with round toe",
+   "path": "M0 0H46L60 31Q100 32 100 78V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 486,
+     "y": 865,
+     "w": 28,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 879
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 482,
+     "y": 891,
+     "w": 36,
+     "h": 44,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 913
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 516,
+     "y": 893,
+     "w": 10,
+     "h": 40,
+     "rotate": -12,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 517,
+      "y": 896
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 474,
+     "y": 893,
+     "w": 10,
+     "h": 40,
+     "rotate": 12,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 483,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 504,
+     "y": 932,
+     "w": 9,
+     "h": 44,
+     "rotate": -5,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 507,
+      "y": 936
+     }
+    },
+    {
+     "piece": "block",
+     "x": 487,
+     "y": 932,
+     "w": 9,
+     "h": 44,
+     "rotate": 5,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 493,
+      "y": 936
+     }
+    },
+    {
+     "piece": "spread",
+     "x": 500,
+     "y": 930,
+     "w": 20,
+     "h": 30,
+     "rotate": -5,
+     "colour": "black",
+     "part": "garment-leg-far",
+     "pivot": {
+      "x": 507,
+      "y": 936
+     }
+    },
+    {
+     "piece": "spread",
+     "x": 480,
+     "y": 930,
+     "w": 20,
+     "h": 29,
+     "rotate": 5,
+     "colour": "black",
+     "part": "garment-leg-near",
+     "pivot": {
+      "x": 493,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "spread",
+     "x": 478,
+     "y": 906,
+     "w": 44,
+     "h": 26,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 919
+     }
+    },
+    {
+     "piece": "fork",
+     "x": 494,
+     "y": 894,
+     "w": 18,
+     "h": 17,
+     "rotate": -9,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 503,
+      "y": 902.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "toe",
+     "x": 504,
+     "y": 971,
+     "w": 19,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 507,
+      "y": 936
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 482,
+     "y": 971,
+     "w": 18,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 493,
+      "y": 936
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin5",
+  "top": "kerchief"
+ }
+}

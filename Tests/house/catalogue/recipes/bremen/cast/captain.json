@@ -1,0 +1,315 @@
+{
+ "format": "house-recipe/1",
+ "name": "Captain",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#953e45",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 62,
+  "h": 119
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "chest",
+   "name": "broad shoulders",
+   "path": "M0 19Q0 0 22 0H78Q100 0 100 19L86 100H14Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "square-ended bar",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "boot",
+   "name": "upright L",
+   "path": "M0 0H58V68H79Q100 68 100 89V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare",
+   "name": "spreading wedge",
+   "path": "M23 0H77L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "frame",
+   "name": "square ring",
+   "path": "M0 0H100V100H0ZM25 25V75H75V25Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "soft",
+   "name": "soft-ended bar",
+   "path": "M28 0H72Q100 0 100 28V72Q100 100 72 100H28Q0 100 0 72V28Q0 0 28 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "tub",
+   "name": "round-bottom block",
+   "path": "M0 0H100V70Q100 100 67 100H33Q0 100 0 70Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 484,
+     "y": 861,
+     "w": 32,
+     "h": 32,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 877
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "chest",
+     "x": 479,
+     "y": 890,
+     "w": 42,
+     "h": 47,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 913.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 504,
+     "y": 933,
+     "w": 10,
+     "h": 43,
+     "rotate": -4,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 508,
+      "y": 936
+     }
+    },
+    {
+     "piece": "block",
+     "x": 486,
+     "y": 933,
+     "w": 10,
+     "h": 43,
+     "rotate": 4,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 492,
+      "y": 936
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 505,
+     "y": 955,
+     "w": 20,
+     "h": 25,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 508,
+      "y": 936
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 483,
+     "y": 955,
+     "w": 20,
+     "h": 25,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 492,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "flare",
+     "x": 472,
+     "y": 919,
+     "w": 56,
+     "h": 34,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 481,
+     "y": 918,
+     "w": 21,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 491.5,
+      "y": 922.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 513,
+     "y": 918,
+     "w": 6,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 516,
+      "y": 922.5
+     }
+    },
+    {
+     "piece": "frame",
+     "x": 500,
+     "y": 915,
+     "w": 15,
+     "h": 15,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 507.5,
+      "y": 922.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 521,
+     "y": 893,
+     "w": 9,
+     "h": 42,
+     "rotate": -17,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 519,
+      "y": 896
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 470,
+     "y": 893,
+     "w": 9,
+     "h": 42,
+     "rotate": 17,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 481,
+      "y": 896
+     }
+    },
+    {
+     "piece": "tub",
+     "x": 518,
+     "y": 893,
+     "w": 13,
+     "h": 32,
+     "rotate": -17,
+     "colour": "body",
+     "part": "garment-arm-far",
+     "pivot": {
+      "x": 519,
+      "y": 896
+     }
+    },
+    {
+     "piece": "tub",
+     "x": 469,
+     "y": 893,
+     "w": 13,
+     "h": 32,
+     "rotate": 17,
+     "colour": "body",
+     "part": "garment-arm-near",
+     "pivot": {
+      "x": 481,
+      "y": 896
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin3",
+  "top": "feather",
+  "moustache": true
+ }
+}

@@ -1,0 +1,314 @@
+{
+ "format": "house-recipe/1",
+ "name": "The Curate",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#615777",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 32,
+  "h": 120
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "column",
+   "name": "clipped-shoulder block",
+   "path": "M0 10L22 0H78L100 10V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare",
+   "name": "flared block",
+   "path": "M24 0H76L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "soft-ended stick",
+   "path": "M0 13Q0 0 20 0H80Q100 0 100 13V87Q100 100 80 100H20Q0 100 0 87Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe",
+   "name": "low round-toed shoe",
+   "path": "M0 0H40L54 28H72Q100 28 100 72V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 488,
+     "y": 860,
+     "w": 27,
+     "h": 27,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 501.5,
+      "y": 873.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "column",
+     "x": 490,
+     "y": 885,
+     "w": 21,
+     "h": 52,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.5,
+      "y": 911
+     }
+    },
+    {
+     "piece": "block",
+     "x": 494,
+     "y": 889,
+     "w": 16,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 502,
+      "y": 891.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 505,
+     "y": 885,
+     "w": 5,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 507.5,
+      "y": 887.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 502,
+     "y": 935,
+     "w": 6,
+     "h": 41,
+     "rotate": -3,
+     "colour": "black",
+     "part": "leg-far",
+     "pivot": {
+      "x": 504,
+      "y": 936
+     }
+    },
+    {
+     "piece": "block",
+     "x": 492,
+     "y": 935,
+     "w": 6,
+     "h": 41,
+     "rotate": 4,
+     "colour": "black",
+     "part": "leg-near",
+     "pivot": {
+      "x": 496,
+      "y": 936
+     }
+    },
+    {
+     "piece": "flare",
+     "x": 486,
+     "y": 929,
+     "w": 29,
+     "h": 30,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500.5,
+      "y": 944
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 508,
+     "y": 892,
+     "w": 7,
+     "h": 40,
+     "rotate": -9,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 509,
+      "y": 895
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 485,
+     "y": 892,
+     "w": 7,
+     "h": 41,
+     "rotate": 10,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 492,
+      "y": 895
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 504,
+     "y": 900,
+     "w": 3.5,
+     "h": 3.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 505.75,
+      "y": 901.75
+     }
+    },
+    {
+     "piece": "round",
+     "x": 504,
+     "y": 916,
+     "w": 3.5,
+     "h": 3.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 505.75,
+      "y": 917.75
+     }
+    },
+    {
+     "piece": "round",
+     "x": 504,
+     "y": 932,
+     "w": 3.5,
+     "h": 3.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 505.75,
+      "y": 933.75
+     }
+    },
+    {
+     "piece": "round",
+     "x": 504,
+     "y": 948,
+     "w": 3.5,
+     "h": 3.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 505.75,
+      "y": 949.75
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shoe",
+     "x": 503,
+     "y": 974,
+     "w": 14,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 504,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 489,
+     "y": 974,
+     "w": 13,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 496,
+      "y": 936
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin1",
+  "top": "bald"
+ }
+}

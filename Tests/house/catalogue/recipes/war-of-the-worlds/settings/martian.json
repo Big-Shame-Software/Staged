@@ -1,0 +1,401 @@
+{
+ "format": "house-recipe/1",
+ "name": "Martian",
+ "kind": "figure",
+ "moves_by": "still",
+ "body_colour": "#AD9182",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 133,
+  "h": 175
+ },
+ "variants": [
+  "DEAD"
+ ],
+ "pieces": [
+  {
+   "id": "dot",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "point",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 441,
+     "y": 805,
+     "w": 112,
+     "h": 83,
+     "rotate": 8,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 497,
+      "y": 846.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 460,
+     "y": 843,
+     "w": 96,
+     "h": 57,
+     "rotate": 5,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 864
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 476,
+     "y": 834,
+     "w": 30,
+     "h": 34,
+     "rotate": -8,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 491,
+      "y": 851
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 522,
+     "y": 836,
+     "w": 24,
+     "h": 31,
+     "rotate": 8,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 534,
+      "y": 851.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 490,
+     "y": 839,
+     "w": 9,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "face",
+     "pivot": {
+      "x": 494.5,
+      "y": 844
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 534,
+     "y": 841,
+     "w": 7,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "face",
+     "pivot": {
+      "x": 537.5,
+      "y": 845
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 505,
+     "y": 869,
+     "w": 26,
+     "h": 25,
+     "rotate": 165,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 518,
+      "y": 881.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 467,
+     "y": 880,
+     "w": 10,
+     "h": 49,
+     "rotate": 32,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 485,
+      "y": 884
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 490,
+     "y": 888,
+     "w": 11,
+     "h": 47,
+     "rotate": 12,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 500,
+      "y": 889
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 520,
+     "y": 887,
+     "w": 10,
+     "h": 46,
+     "rotate": -16,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 519,
+      "y": 888
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 543,
+     "y": 877,
+     "w": 10,
+     "h": 46,
+     "rotate": -32,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 536,
+      "y": 880
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 443,
+     "y": 919,
+     "w": 13,
+     "h": 49,
+     "rotate": 192,
+     "colour": "body",
+     "part": "hand-far",
+     "pivot": {
+      "x": 460,
+      "y": 924
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 481,
+     "y": 929,
+     "w": 13,
+     "h": 51,
+     "rotate": 185,
+     "colour": "body",
+     "part": "hand-far",
+     "pivot": {
+      "x": 491,
+      "y": 931
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 531,
+     "y": 928,
+     "w": 13,
+     "h": 49,
+     "rotate": 174,
+     "colour": "body",
+     "part": "hand-near",
+     "pivot": {
+      "x": 531,
+      "y": 930
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 562,
+     "y": 915,
+     "w": 12,
+     "h": 45,
+     "rotate": 167,
+     "colour": "body",
+     "part": "hand-near",
+     "pivot": {
+      "x": 559,
+      "y": 919
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 505,
+     "y": 892,
+     "w": 8,
+     "h": 40,
+     "rotate": -4,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 508,
+      "y": 893
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 500,
+     "y": 927,
+     "w": 12,
+     "h": 52,
+     "rotate": 190,
+     "colour": "body",
+     "part": "hand-near",
+     "pivot": {
+      "x": 510,
+      "y": 928
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "DEAD",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 455,
+     "y": 854,
+     "w": 112,
+     "h": 50,
+     "rotate": 12,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 864
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 481,
+     "y": 843,
+     "w": 23,
+     "h": 8,
+     "rotate": 12,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 492.5,
+      "y": 847
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 526,
+     "y": 843,
+     "w": 19,
+     "h": 8,
+     "rotate": 12,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 535.5,
+      "y": 847
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 474,
+     "y": 892,
+     "w": 7,
+     "h": 78,
+     "rotate": 0,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 477.5,
+      "y": 892
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 544,
+     "y": 893,
+     "w": 7,
+     "h": 81,
+     "rotate": 0,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 547.5,
+      "y": 893
+     }
+    }
+   ]
+  }
+ ]
+}

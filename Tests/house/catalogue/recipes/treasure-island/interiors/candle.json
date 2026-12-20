@@ -1,0 +1,152 @@
+{
+ "format": "house-recipe/1",
+ "name": "Candle",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#F0BC32",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 20,
+  "h": 75
+ },
+ "variants": [
+  "LIT"
+ ],
+ "pieces": [
+  {
+   "id": "cup",
+   "name": "shallow U",
+   "path": "M0 0H17V35Q17 65 37 65H63Q83 65 83 35V0H100V42Q100 100 64 100H36Q0 100 0 42Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "plank",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "loop",
+   "name": "round loop",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 23A27 27 0 1 0 50 77A27 27 0 1 0 50 23Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "drop",
+   "name": "pointed drop",
+   "path": "M50 0Q59 24 85 53Q100 70 90 85Q80 100 50 100Q20 100 10 85Q0 70 15 53Q41 24 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cup",
+     "x": 490,
+     "y": 924,
+     "w": 15,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 497.5,
+      "y": 927
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 494,
+     "y": 909,
+     "w": 7,
+     "h": 19,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 497.5,
+      "y": 918.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 496,
+     "y": 905,
+     "w": 3,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 497.5,
+      "y": 908
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "loop",
+     "x": 502,
+     "y": 921,
+     "w": 8,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "grip",
+     "pivot": {
+      "x": 506,
+      "y": 925
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "LIT",
+   "add": [
+    {
+     "piece": "drop",
+     "x": 492,
+     "y": 892,
+     "w": 11,
+     "h": 15,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 497.5,
+      "y": 899.5
+     }
+    }
+   ]
+  }
+ ]
+}

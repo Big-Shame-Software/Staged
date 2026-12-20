@@ -1,0 +1,199 @@
+{
+ "format": "house-recipe/1",
+ "name": "Island hill",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#589B59",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 1000,
+  "h": 628
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "dome",
+   "name": "round hill",
+   "path": "M0 100C0 45 19 0 50 0S100 45 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "crag",
+   "name": "chipped block",
+   "path": "M0 100L4 35L25 5L69 0L94 22L100 75L86 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "scallop",
+   "name": "three leafy bumps",
+   "path": "M0 100V59Q0 24 27 35Q39-18 63 19Q93 4 100 60V100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dome",
+     "x": 0,
+     "y": 437,
+     "w": 750,
+     "h": 543,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 375,
+      "y": 708.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dome",
+     "x": 473,
+     "y": 612,
+     "w": 527,
+     "h": 368,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 736.5,
+      "y": 796
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "crag",
+     "x": 285,
+     "y": 352,
+     "w": 190,
+     "h": 138,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 380,
+      "y": 421
+     }
+    },
+    {
+     "piece": "crag",
+     "x": 392,
+     "y": 390,
+     "w": 126,
+     "h": 110,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 455,
+      "y": 445
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "scallop",
+     "x": 166,
+     "y": 459,
+     "w": 212,
+     "h": 148,
+     "rotate": -22,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 272,
+      "y": 533
+     }
+    },
+    {
+     "piece": "scallop",
+     "x": 406,
+     "y": 468,
+     "w": 198,
+     "h": 142,
+     "rotate": 25,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 505,
+      "y": 539
+     }
+    },
+    {
+     "piece": "scallop",
+     "x": 65,
+     "y": 628,
+     "w": 185,
+     "h": 133,
+     "rotate": -33,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 157.5,
+      "y": 694.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "scallop",
+     "x": 633,
+     "y": 573,
+     "w": 199,
+     "h": 107,
+     "rotate": 4,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 732.5,
+      "y": 626.5
+     }
+    },
+    {
+     "piece": "scallop",
+     "x": 811,
+     "y": 661,
+     "w": 151,
+     "h": 122,
+     "rotate": 31,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 886.5,
+      "y": 722
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "format": "house-recipe/1",
+ "name": "Rose shoots",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#D83458",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 86,
+  "h": 83
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "q",
+   "name": "bent stem",
+   "path": "M0 100Q0 0 100 0V9Q10 9 10 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "f",
+   "name": "five petals",
+   "path": "M50 15C65 -5 91 3 83 31C107 30 105 61 83 65C99 86 71 105 51 84C34 108 5 91 17 66C-6 62 -4 32 18 31C8 6 36 -5 50 15Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "d",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "q",
+     "x": 456,
+     "y": 910,
+     "w": 53,
+     "h": 70,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 482.5,
+      "y": 945
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "q",
+     "x": 479,
+     "y": 919,
+     "w": 63,
+     "h": 59,
+     "rotate": 90,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 510.5,
+      "y": 948.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "f",
+     "x": 492,
+     "y": 897,
+     "w": 31,
+     "h": 31,
+     "rotate": 14,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 507.5,
+      "y": 912.5
+     }
+    },
+    {
+     "piece": "f",
+     "x": 466,
+     "y": 907,
+     "w": 29,
+     "h": 29,
+     "rotate": -15,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 480.5,
+      "y": 921.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "d",
+     "x": 504,
+     "y": 909,
+     "w": 8,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 508,
+      "y": 913
+     }
+    },
+    {
+     "piece": "d",
+     "x": 477,
+     "y": 918,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 480.5,
+      "y": 921.5
+     }
+    }
+   ]
+  }
+ ]
+}

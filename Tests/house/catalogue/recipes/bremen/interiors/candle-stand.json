@@ -1,0 +1,257 @@
+{
+ "format": "house-recipe/1",
+ "name": "Candle stand",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#F2BD32",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 54,
+  "h": 133
+ },
+ "variants": [
+  "LIT"
+ ],
+ "pieces": [
+  {
+   "id": "plank",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "splay",
+   "name": "two spreading legs",
+   "path": "M0 100L32 0H67L100 100H74L49 30L25 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "fork",
+   "name": "square-bottomed fork",
+   "path": "M0 0H16V49Q16 66 34 66H66Q84 66 84 49V0H100V53Q100 84 69 84H58V100H42V84H31Q0 84 0 53Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "round-ended stick",
+   "path": "M0 50Q0 0 12 0H88Q100 0 100 50Q100 100 88 100H12Q0 100 0 50Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flame",
+   "name": "pointed drop",
+   "path": "M58 0Q56 23 82 45Q100 61 96 78Q90 100 50 100Q11 100 5 76Q0 54 27 35Q45 20 58 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 497,
+     "y": 886,
+     "w": 6,
+     "h": 82,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 927
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "splay",
+     "x": 479,
+     "y": 961,
+     "w": 42,
+     "h": 19,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 970.5
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 497,
+     "y": 965,
+     "w": 6,
+     "h": 15,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 972.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "fork",
+     "x": 478,
+     "y": 871,
+     "w": 44,
+     "h": 23,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 882.5
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 473,
+     "y": 870,
+     "w": 17,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 481.5,
+      "y": 872.5
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 510,
+     "y": 870,
+     "w": 17,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 518.5,
+      "y": 872.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 476,
+     "y": 851,
+     "w": 11,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 481.5,
+      "y": 861
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 513,
+     "y": 854,
+     "w": 11,
+     "h": 17,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 518.5,
+      "y": 862.5
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 480,
+     "y": 847,
+     "w": 3,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 481.5,
+      "y": 849.5
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 517,
+     "y": 850,
+     "w": 3,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 518.5,
+      "y": 852.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "LIT",
+   "add": [
+    {
+     "piece": "flame",
+     "x": 476,
+     "y": 833,
+     "w": 11,
+     "h": 15,
+     "rotate": -7,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 481.5,
+      "y": 840.5
+     }
+    },
+    {
+     "piece": "flame",
+     "x": 513,
+     "y": 837,
+     "w": 10,
+     "h": 14,
+     "rotate": 5,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 518,
+      "y": 844
+     }
+    }
+   ]
+  }
+ ]
+}

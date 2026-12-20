@@ -1,0 +1,307 @@
+{
+ "format": "house-recipe/1",
+ "name": "The tall bell tower",
+ "kind": "building",
+ "body_colour": "#497DD1",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "pointed hill",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "arch",
+   "name": "round-top block",
+   "path": "M0 100V50A50 50 0 0 1 100 50V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ring",
+   "name": "thick ring",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 22A28 28 0 1 0 50 78A28 28 0 1 0 50 22Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "elbow",
+   "name": "square corner",
+   "path": "M0 0H28V72H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "tee",
+   "name": "cap and stem",
+   "path": "M0 0H100V28H63V100H37V28H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 385,
+     "y": 294,
+     "w": 230,
+     "h": 686,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 637
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 352,
+     "y": 220,
+     "w": 296,
+     "h": 125,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 282.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ring",
+     "x": 442,
+     "y": 224,
+     "w": 116,
+     "h": 116,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 282
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "elbow",
+     "x": 487,
+     "y": 247,
+     "w": 41,
+     "h": 43,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 507.5,
+      "y": 268.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "arch",
+     "x": 410,
+     "y": 408,
+     "w": 68,
+     "h": 86,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 444,
+      "y": 451
+     }
+    },
+    {
+     "piece": "arch",
+     "x": 522,
+     "y": 408,
+     "w": 68,
+     "h": 86,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 556,
+      "y": 451
+     }
+    },
+    {
+     "piece": "arch",
+     "x": 410,
+     "y": 621,
+     "w": 68,
+     "h": 86,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 444,
+      "y": 664
+     }
+    },
+    {
+     "piece": "arch",
+     "x": 522,
+     "y": 621,
+     "w": 68,
+     "h": 86,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 556,
+      "y": 664
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 461,
+     "y": 836,
+     "w": 78,
+     "h": 144,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 908
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tee",
+     "x": 397,
+     "y": 513,
+     "w": 94,
+     "h": 39,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 444,
+      "y": 532.5
+     }
+    },
+    {
+     "piece": "tee",
+     "x": 509,
+     "y": 513,
+     "w": 94,
+     "h": 39,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 556,
+      "y": 532.5
+     }
+    },
+    {
+     "piece": "tee",
+     "x": 397,
+     "y": 726,
+     "w": 94,
+     "h": 39,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 444,
+      "y": 745.5
+     }
+    },
+    {
+     "piece": "tee",
+     "x": 509,
+     "y": 726,
+     "w": 94,
+     "h": 39,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 556,
+      "y": 745.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 330,
+     "y": 78,
+     "w": 340,
+     "h": 151,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 153.5
+     }
+    }
+   ]
+  }
+ ],
+ "approved": {
+  "date": "2026-12-18",
+  "deck": "house-examples-2026-12-18-4"
+ }
+}

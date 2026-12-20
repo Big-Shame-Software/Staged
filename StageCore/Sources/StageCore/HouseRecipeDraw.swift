@@ -1,0 +1,247 @@
+import CoreGraphics
+import Foundation
+
+// Drawing a house-style recipe (house-recipe/1, D-0027) as HouseStyle draws it. The reference is HouseStyle's
+// render.py, which draws the step strips Staged's golden tests compare with (Tests/house/): the same placed-piece
+// transform, the same colours, the same order. Drawing is in two halves so the rig (A3) can move marks before they
+// are drawn: `marks` works out every mark in canvas units, `draw` paints them into a context whose user space is the
+// recipe's canvas (y down).
+
+/// Which of the house colour rules to apply. HouseStyle has two renderers and they differ (D-0028): its step strips
+/// (render.py) shade a piece that touches an earlier piece of its own colour and leave far parts alone; its frames
+/// (stage_people.py, stage_animals.py) darken far parts and don't shade touching pieces.
+public struct HouseLook: Equatable {
+    /// A coloured piece touching or lying on an earlier piece shown in the same colour is drawn at 72%.
+    public var shadeTouching: Bool
+    /// Pieces on a `*-far` part are drawn at 72%.
+    public var farParts: Bool
+    /// The outline round each coloured filled piece, in device pixels (it doesn't scale with the drawing).
+    public var outlinePixels: CGFloat
+    /// A stroked piece is never thinner than this, in canvas units.
+    public var minStroke: CGFloat
+
+    public init(shadeTouching: Bool, farParts: Bool, outlinePixels: CGFloat, minStroke: CGFloat = 4) {
+        self.shadeTouching = shadeTouching; self.farParts = farParts
+        self.outlinePixels = outlinePixels; self.minStroke = minStroke
+    }
+    /// render.py's step strips, the golden reference: outline 1.6 px at its 2× output.
+    public static let strip = HouseLook(shadeTouching: true, farParts: false, outlinePixels: 3.2)
+    /// HouseStyle's frames (compose.py): far parts darker, outline 1.4 px at its 2× output.
+    public static let frame = HouseLook(shadeTouching: false, farParts: true, outlinePixels: 2.8)
+}
+
+/// One mark ready to paint, in canvas units.
+public struct HouseMark {
+    public enum Paint: Equatable {
+        /// A filled shape, with an outline of `outline` (device pixels) in `edge` when it has one.
+        case fill(HouseRGB, edge: HouseRGB?)
+        /// A stroke `width` canvas units wide, round caps and joins.
+        case stroke(HouseRGB, width: CGFloat)
+    }
+    public let path: CGPath
+    public let paint: Paint
+    public let part: String
+    /// The placed piece it came from (`step`, index in the step's `add`), or nil for the stand-in head.
+    public let source: (step: Int, index: Int)?
+}
+
+public enum HouseRecipeDraw {
+    /// The parts the house head replaces on a person (HouseStyle D-0047).
+    public static let faceParts: Set<String> = ["face", "hair", "hair-back", "hat"]
+    /// The house head's skins (HouseStyle front_head.py).
+    public static let skins: [String: HouseRGB] = [
+        "skin1": HouseRGB(hex: "#f6dcc0")!, "skin2": HouseRGB(hex: "#e8b98c")!, "skin3": HouseRGB(hex: "#c98b5b")!,
+        "skin4": HouseRGB(hex: "#9a6038")!, "skin5": HouseRGB(hex: "#5c3a22")!,
+    ]
+    /// A child's house head is this much bigger, growing up from the neck (HouseStyle D-0048).
+    public static let childHead: CGFloat = 1.25
+
+    // MARK: which pieces
+
+    /// The placed pieces of the finished drawing, in step order: every build step, and the variant steps whose label
+    /// is in `variants`. Each comes with its step and index.
+    public static func placements(_ r: HouseRecipe, variants: Set<String> = []) -> [(step: Int, index: Int, add: HousePlacement)] {
+        var out: [(Int, Int, HousePlacement)] = []
+        for (si, s) in r.steps.enumerated() where !s.variant || variants.contains(s.label) {
+            for (ai, a) in s.add.enumerated() { out.append((si, ai, a)) }
+        }
+        return out.map { (step: $0.0, index: $0.1, add: $0.2) }
+    }
+
+    /// Drawing order: hair behind the head first, then legs and feet (behind garments, HouseStyle D-0086), then the
+    /// rest, each group in the order drawn.
+    static func rank(_ part: String) -> Int {
+        switch part {
+        case "hair-back": return 0
+        case "leg-near", "leg-far", "foot-near", "foot-far": return 1
+        default: return 2
+        }
+    }
+
+    // MARK: geometry (render.py's path_box and bbox, which the shade rule measures with)
+
+    /// The part of the 100 by 100 box a piece's path covers. As in render.py, only paths of absolute straight
+    /// segments are measured; curves, arcs and relative commands count as the whole box.
+    public static func pathBox(_ p: HousePiece) -> CGRect { p.box }
+
+    static let token = try! NSRegularExpression(pattern: "[A-Za-z]|-?\\d*\\.?\\d+(?:e-?\\d+)?")
+
+    static func pathBox(_ d: String, fill: Bool, strokeWidth: CGFloat) -> CGRect {
+        let whole = CGRect(x: 0, y: 0, width: 100, height: 100)
+        let noE = d.replacingOccurrences(of: "e", with: "")
+        if noE.range(of: "[a-zACSQT]", options: .regularExpression) != nil { return whole }
+        var xs: [CGFloat] = [], ys: [CGFloat] = [], cmd: Character? = nil, nums: [CGFloat] = []
+        for m in token.matches(in: d, range: NSRange(d.startIndex..., in: d)) {
+            let tok = String(d[Range(m.range, in: d)!])
+            if tok.count == 1, let c = tok.first, c.isLetter { cmd = Character(c.uppercased()); continue }
+            guard let v = Double(tok) else { continue }
+            nums.append(CGFloat(v))
+            switch cmd {
+            case "H": xs.append(nums.removeLast())
+            case "V": ys.append(nums.removeLast())
+            case "M", "L":
+                if nums.count == 2 { xs.append(nums[0]); ys.append(nums[1]); nums = [] }
+            default: break
+            }
+        }
+        guard let x0 = xs.min(), let x1 = xs.max(), let y0 = ys.min(), let y1 = ys.max() else { return whole }
+        let pad = fill ? 0 : strokeWidth / 2
+        let l = max(0, x0 - pad), t = max(0, y0 - pad), rr = min(100, x1 + pad), b = min(100, y1 + pad)
+        return CGRect(x: l, y: t, width: rr - l, height: b - t)
+    }
+
+    /// The canvas box a placed piece's ink covers after its turn (render.py's bbox).
+    public static func box(_ a: HousePlacement, in r: HouseRecipe) -> CGRect {
+        let pb = r.pieces[a.piece]?.box ?? CGRect(x: 0, y: 0, width: 100, height: 100)
+        let pts = [CGPoint(x: pb.minX, y: pb.minY), CGPoint(x: pb.maxX, y: pb.minY),
+                   CGPoint(x: pb.maxX, y: pb.maxY), CGPoint(x: pb.minX, y: pb.maxY)].map { $0.applying(a.transform) }
+        let xs = pts.map(\.x), ys = pts.map(\.y)
+        return CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
+    }
+
+    /// The drawing's ink box down to the ground line (render.py's extent): every step when `everything`, else the
+    /// finished drawing's build steps.
+    public static func extent(_ r: HouseRecipe, everything: Bool = true) -> CGRect {
+        let adds = r.steps.filter { everything || !$0.variant }.flatMap(\.add)
+        guard !adds.isEmpty else { return CGRect(x: 0, y: 0, width: r.canvas.width, height: r.ground) }
+        var u = adds.map { box($0, in: r) }.reduce(CGRect.null) { $0.union($1) }
+        if u.maxY < r.ground { u.size.height = r.ground - u.minY }
+        return u
+    }
+
+    // MARK: colour
+
+    static func base(_ a: HousePlacement, _ r: HouseRecipe) -> HouseRGB {
+        a.colour == .black ? .ink : r.bodyColour
+    }
+
+    /// Each placed piece's shown colour, keyed by (step, index), for every step whether drawn or not. Walks the
+    /// drawing in step order; a coloured piece whose box touches (within canvas/200) an earlier build step's piece
+    /// shown in the same colour takes the 72% shade, so neighbours alternate (render.py's shade_map).
+    public static func colours(_ r: HouseRecipe, look: HouseLook) -> [[HouseRGB]] {
+        var out: [[HouseRGB]] = []
+        var drawn: [(CGRect, HouseRGB)] = []
+        let g = r.canvas.width / 200
+        for s in r.steps {
+            var row: [HouseRGB] = []
+            for a in s.add {
+                var c = base(a, r)
+                if c != .ink {
+                    if look.farParts && a.part.hasSuffix("-far") { c = c.darker(0.72) }
+                    if look.shadeTouching {
+                        let b = box(a, in: r)
+                        let hit = drawn.contains { q, qc in
+                            qc == c && b.minX <= q.maxX + g && q.minX <= b.maxX + g && b.minY <= q.maxY + g && q.minY <= b.maxY + g
+                        }
+                        if hit { c = c.darker(0.72) }
+                    }
+                }
+                row.append(c)
+            }
+            if !s.variant { drawn += zip(s.add, row).map { (box($0.0, in: r), $0.1) } }
+            out.append(row)
+        }
+        return out
+    }
+
+    // MARK: marks and drawing
+
+    /// Every mark of the drawing in the order painted, in canvas units. A person's first `head` piece becomes a
+    /// plain disc in the house head's skin, painted last (the house head itself is A2), and their `face`, `hair`,
+    /// `hair-back` and `hat` pieces are left out.
+    ///
+    /// `place` gives each placed piece's box-to-canvas transform; the default is the piece's own (`transform`). The
+    /// rig (A3) moves pieces through it, and the golden test uses it to copy the reference's printed precision.
+    public static func marks(_ r: HouseRecipe, look: HouseLook = .strip, variants: Set<String> = [],
+                             place: (HousePlacement) -> CGAffineTransform = { $0.transform }) -> [HouseMark] {
+        let shown = placements(r, variants: variants)
+        let colour = colours(r, look: look)
+        let head = r.isPerson ? shown.first { $0.add.part == "head" } : nil
+        var out: [HouseMark] = []
+        let layered = shown.enumerated().sorted { (l, rr) in
+            let a = rank(l.element.add.part), b = rank(rr.element.add.part)
+            return a != b ? a < b : l.offset < rr.offset
+        }.map(\.element)
+        for e in layered {
+            let a = e.add
+            if r.isPerson && (faceParts.contains(a.part) || (head.map { $0.step == e.step && $0.index == e.index } ?? false)) { continue }
+            guard let p = r.pieces[a.piece] else { continue }
+            var t = place(a)
+            guard let path = p.path.copy(using: &t) else { continue }
+            let c = colour[e.step][e.index]
+            let paint: HouseMark.Paint
+            if p.fill {
+                paint = .fill(c, edge: c == .ink ? nil : c.darker(0.55))
+            } else {
+                paint = .stroke(c, width: max(p.strokeWidth * min(a.w, a.h) / 100, look.minStroke))
+            }
+            out.append(HouseMark(path: path, paint: paint, part: a.part, source: (e.step, e.index)))
+        }
+        if let h = head?.add {
+            let spec = r.houseHead
+            let skin = skins[spec?.skin ?? "skin2"] ?? skins["skin2"]!
+            let R = min(h.w, h.h) / 2, k = (spec?.child ?? false) ? childHead : 1
+            let c = CGPoint(x: h.x + h.w / 2, y: h.y + h.h / 2 - R * (k - 1))
+            let disc = CGPath(ellipseIn: CGRect(x: c.x - R * k, y: c.y - R * k, width: 2 * R * k, height: 2 * R * k), transform: nil)
+            out.append(HouseMark(path: disc, paint: .fill(skin, edge: skin.darker(0.55)), part: "head", source: nil))
+        }
+        return out
+    }
+
+    /// Paints marks into `ctx`, whose user space is the recipe's canvas (y down). Outlines are `look.outlinePixels`
+    /// device pixels wide whatever the scale.
+    public static func draw(_ marks: [HouseMark], in ctx: CGContext, look: HouseLook = .strip) {
+        let m = ctx.userSpaceToDeviceSpaceTransform
+        let pxPerUnit = sqrt(abs(m.a * m.d - m.b * m.c))
+        let outline = pxPerUnit > 0 ? look.outlinePixels / pxPerUnit : 0
+        ctx.saveGState()
+        ctx.setLineJoin(.round)
+        for mark in marks {
+            switch mark.paint {
+            case .fill(let c, let edge):
+                ctx.addPath(mark.path)
+                ctx.setFillColor(c.cgColor)
+                ctx.fillPath()
+                if let e = edge, outline > 0 {
+                    ctx.addPath(mark.path)
+                    ctx.setLineCap(.butt)
+                    ctx.setLineWidth(outline)
+                    ctx.setStrokeColor(e.cgColor)
+                    ctx.strokePath()
+                }
+            case .stroke(let c, let w):
+                ctx.addPath(mark.path)
+                ctx.setLineCap(.round)
+                ctx.setLineWidth(w)
+                ctx.setStrokeColor(c.cgColor)
+                ctx.strokePath()
+            }
+        }
+        ctx.restoreGState()
+    }
+
+    /// The finished drawing (with the variants asked for) painted into `ctx` (canvas units, y down).
+    public static func draw(_ r: HouseRecipe, in ctx: CGContext, look: HouseLook = .strip, variants: Set<String> = []) {
+        draw(marks(r, look: look, variants: variants), in: ctx, look: look)
+    }
+}

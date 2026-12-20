@@ -1,0 +1,158 @@
+{
+ "format": "house-recipe/1",
+ "name": "Sand pit",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#CE913D",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 668,
+  "h": 108
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bow",
+   "name": "low bow",
+   "path": "M0 100C4 38 24 0 52 0C79 0 96 42 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "roof",
+   "name": "sloping block",
+   "path": "M0 100L18 0H82L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "teeth",
+   "name": "three broken points",
+   "path": "M0 100L4 35L27 58L41 0L60 52L84 18L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bow",
+     "x": 172,
+     "y": 872,
+     "w": 656,
+     "h": 70,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 907
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 198,
+     "y": 896,
+     "w": 604,
+     "h": 62,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 927
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "roof",
+     "x": 166,
+     "y": 942,
+     "w": 668,
+     "h": 38,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 961
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "teeth",
+     "x": 176,
+     "y": 919,
+     "w": 224,
+     "h": 53,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 288,
+      "y": 945.5
+     }
+    },
+    {
+     "piece": "teeth",
+     "x": 369,
+     "y": 936,
+     "w": 231,
+     "h": 43,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 484.5,
+      "y": 957.5
+     }
+    },
+    {
+     "piece": "teeth",
+     "x": 577,
+     "y": 924,
+     "w": 244,
+     "h": 51,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 699,
+      "y": 949.5
+     }
+    }
+   ]
+  }
+ ]
+}

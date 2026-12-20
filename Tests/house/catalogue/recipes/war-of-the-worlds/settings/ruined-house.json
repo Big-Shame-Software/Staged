@@ -1,0 +1,391 @@
+{
+ "format": "house-recipe/1",
+ "name": "Ruined house",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#B76247",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 449,
+  "h": 480
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "roof",
+   "name": "sloping block",
+   "path": "M0 100L18 0H82L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "sash",
+   "name": "two panes",
+   "path": "M0 0H100V46H7V54H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "teeth",
+   "name": "three broken points",
+   "path": "M0 100L4 35L27 58L41 0L60 52L84 18L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 283,
+     "y": 609,
+     "w": 228,
+     "h": 371,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 397,
+      "y": 794.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 495,
+     "y": 607,
+     "w": 76,
+     "h": 119,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 533,
+      "y": 666.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 492,
+     "y": 760,
+     "w": 56,
+     "h": 87,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 520,
+      "y": 803.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 496,
+     "y": 899,
+     "w": 96,
+     "h": 81,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 544,
+      "y": 939.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "roof",
+     "x": 273,
+     "y": 528,
+     "w": 305,
+     "h": 96,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 425.5,
+      "y": 576
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 321,
+     "y": 500,
+     "w": 43,
+     "h": 66,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 342.5,
+      "y": 533
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 519,
+     "y": 570,
+     "w": 120,
+     "h": 8,
+     "rotate": 26,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 579,
+      "y": 574
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 543,
+     "y": 597,
+     "w": 94,
+     "h": 8,
+     "rotate": -12,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 590,
+      "y": 601
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 280,
+     "y": 767,
+     "w": 339,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 449.5,
+      "y": 771
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 527,
+     "y": 773,
+     "w": 141,
+     "h": 8,
+     "rotate": 5,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 597.5,
+      "y": 777
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 542,
+     "y": 786,
+     "w": 95,
+     "h": 8,
+     "rotate": 15,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 589.5,
+      "y": 790
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "sash",
+     "x": 345,
+     "y": 655,
+     "w": 68,
+     "h": 80,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 379,
+      "y": 695
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 338,
+     "y": 735,
+     "w": 82,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 379,
+      "y": 738.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 344,
+     "y": 840,
+     "w": 70,
+     "h": 140,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 379,
+      "y": 910
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 400,
+     "y": 907,
+     "w": 8,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 404,
+      "y": 911
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "teeth",
+     "x": 542,
+     "y": 907,
+     "w": 159,
+     "h": 73,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 621.5,
+      "y": 943.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 675,
+     "y": 959,
+     "w": 47,
+     "h": 21,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 698.5,
+      "y": 969.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 576,
+     "y": 902,
+     "w": 52,
+     "h": 23,
+     "rotate": -24,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 602,
+      "y": 913.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 564,
+     "y": 951,
+     "w": 42,
+     "h": 6,
+     "rotate": 12,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 585,
+      "y": 954
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 629,
+     "y": 945,
+     "w": 37,
+     "h": 6,
+     "rotate": -18,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 647.5,
+      "y": 948
+     }
+    }
+   ]
+  }
+ ]
+}

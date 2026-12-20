@@ -1,0 +1,116 @@
+{
+ "format": "house-recipe/1",
+ "name": "Fir",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#236B51",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 172,
+  "h": 334
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "b",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "t",
+   "name": "drooping point",
+   "path": "M0 100Q31 55 50 0Q69 55 100 100L69 88L50 100L31 88Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 490,
+     "y": 766,
+     "w": 20,
+     "h": 214,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 873
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "t",
+     "x": 414,
+     "y": 773,
+     "w": 172,
+     "h": 168,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 857
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "t",
+     "x": 429,
+     "y": 709,
+     "w": 142,
+     "h": 149,
+     "rotate": -2,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 783.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "t",
+     "x": 448,
+     "y": 646,
+     "w": 104,
+     "h": 131,
+     "rotate": 2,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 711.5
+     }
+    }
+   ]
+  }
+ ]
+}

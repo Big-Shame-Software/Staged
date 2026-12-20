@@ -1,0 +1,248 @@
+{
+ "format": "house-recipe/1",
+ "name": "Rowboat",
+ "kind": "vehicle",
+ "moves_by": "still",
+ "body_colour": "#BD8047",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 314,
+  "h": 54
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "wedge",
+   "name": "corner triangle",
+   "path": "M0 0L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "blade",
+   "name": "paddle end",
+   "path": "M0 34L28 34L45 5L92 0Q100 0 100 15V85Q100 100 92 100L45 95L28 66H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round dab",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 340,
+     "y": 943,
+     "w": 249,
+     "h": 37,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 464.5,
+      "y": 961.5
+     }
+    },
+    {
+     "piece": "wedge",
+     "x": 606,
+     "y": 926,
+     "w": 37,
+     "h": 71,
+     "rotate": 90,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 624.5,
+      "y": 961.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 386,
+     "y": 936,
+     "w": 43,
+     "h": 10,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 407.5,
+      "y": 941
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 493,
+     "y": 935,
+     "w": 46,
+     "h": 11,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 516,
+      "y": 940.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 402,
+     "y": 931,
+     "w": 35,
+     "h": 6,
+     "rotate": 18,
+     "colour": "black",
+     "part": "grip",
+     "pivot": {
+      "x": 419.5,
+      "y": 934
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 506,
+     "y": 930,
+     "w": 38,
+     "h": 6,
+     "rotate": 17,
+     "colour": "black",
+     "part": "grip",
+     "pivot": {
+      "x": 525,
+      "y": 933
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 430,
+     "y": 949,
+     "w": 83,
+     "h": 6,
+     "rotate": 18,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 471.5,
+      "y": 952
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 536,
+     "y": 947,
+     "w": 80,
+     "h": 6,
+     "rotate": 17,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 576,
+      "y": 950
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "blade",
+     "x": 504,
+     "y": 962,
+     "w": 43,
+     "h": 13,
+     "rotate": 18,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 525.5,
+      "y": 968.5
+     }
+    },
+    {
+     "piece": "blade",
+     "x": 608,
+     "y": 959,
+     "w": 46,
+     "h": 14,
+     "rotate": 17,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 631,
+      "y": 966
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 426,
+     "y": 934,
+     "w": 14,
+     "h": 14,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 433,
+      "y": 941
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 532,
+     "y": 933,
+     "w": 15,
+     "h": 15,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 539.5,
+      "y": 940.5
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "format": "house-recipe/1",
+ "name": "Travelling case",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#A36A3D",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 46,
+  "h": 31
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cup",
+   "name": "open U",
+   "path": "M0 0H16V58Q16 84 50 84Q84 84 84 58V0H100V60Q100 100 50 100Q0 100 0 60Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 477,
+     "y": 956,
+     "w": 46,
+     "h": 24,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 968
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 484,
+     "y": 956,
+     "w": 4,
+     "h": 24,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 486,
+      "y": 968
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 512,
+     "y": 956,
+     "w": 4,
+     "h": 24,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 514,
+      "y": 968
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cup",
+     "x": 491,
+     "y": 949,
+     "w": 18,
+     "h": 10,
+     "rotate": 180,
+     "colour": "black",
+     "part": "grip",
+     "pivot": {
+      "x": 500,
+      "y": 954
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 490,
+     "y": 961,
+     "w": 5,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 492.5,
+      "y": 964
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 505,
+     "y": 961,
+     "w": 5,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 507.5,
+      "y": 964
+     }
+    }
+   ]
+  }
+ ]
+}

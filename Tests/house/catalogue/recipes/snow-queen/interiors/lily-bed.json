@@ -1,0 +1,268 @@
+{
+ "format": "house-recipe/1",
+ "name": "Lily bed",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#F3C83E",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 136,
+  "h": 155
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "puff",
+   "name": "puffed cushion",
+   "path": "M0 5Q13 13 27 6Q52 0 76 7L100 0L95 29Q100 53 94 75L100 100L72 93Q51 100 27 94L0 100L6 71Q0 49 6 28Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "hook",
+   "name": "bending stem",
+   "path": "M0 100V38Q0 0 61 0Q100 0 100 25H92Q92 5 61 5Q8 5 8 38V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "leaf",
+   "name": "pointed petal",
+   "path": "M50 0Q100 19 94 48Q88 74 50 100Q9 74 5 46Q0 18 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 433,
+     "y": 946,
+     "w": 135,
+     "h": 22,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.5,
+      "y": 957
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 438,
+     "y": 966,
+     "w": 7,
+     "h": 14,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 441.5,
+      "y": 973
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 555,
+     "y": 965,
+     "w": 8,
+     "h": 15,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 559,
+      "y": 972.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 433,
+     "y": 963,
+     "w": 135,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500.5,
+      "y": 965.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "puff",
+     "x": 438,
+     "y": 933,
+     "w": 39,
+     "h": 18,
+     "rotate": -5,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 457.5,
+      "y": 942
+     }
+    },
+    {
+     "piece": "puff",
+     "x": 472,
+     "y": 940,
+     "w": 96,
+     "h": 18,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 520,
+      "y": 949
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "hook",
+     "x": 432,
+     "y": 825,
+     "w": 67,
+     "h": 125,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 465.5,
+      "y": 887.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "leaf",
+     "x": 464,
+     "y": 837,
+     "w": 24,
+     "h": 49,
+     "rotate": 51,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 476,
+      "y": 861.5
+     }
+    },
+    {
+     "piece": "leaf",
+     "x": 505,
+     "y": 837,
+     "w": 25,
+     "h": 47,
+     "rotate": -48,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 517.5,
+      "y": 860.5
+     }
+    },
+    {
+     "piece": "leaf",
+     "x": 479,
+     "y": 839,
+     "w": 23,
+     "h": 48,
+     "rotate": 20,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 490.5,
+      "y": 863
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "leaf",
+     "x": 496,
+     "y": 841,
+     "w": 23,
+     "h": 49,
+     "rotate": -26,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 507.5,
+      "y": 865.5
+     }
+    },
+    {
+     "piece": "leaf",
+     "x": 469,
+     "y": 843,
+     "w": 22,
+     "h": 51,
+     "rotate": 34,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 480,
+      "y": 868.5
+     }
+    },
+    {
+     "piece": "leaf",
+     "x": 486,
+     "y": 845,
+     "w": 23,
+     "h": 53,
+     "rotate": -4,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 497.5,
+      "y": 871.5
+     }
+    }
+   ]
+  }
+ ]
+}

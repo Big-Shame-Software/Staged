@@ -1,0 +1,103 @@
+{
+ "format": "house-recipe/1",
+ "name": "Loaf",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#DF933C",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 20,
+  "h": 61
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bowl",
+   "name": "round-bottomed block",
+   "path": "M0 0H100V52Q100 100 50 100Q0 100 0 52Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cap",
+   "name": "rounded cap",
+   "path": "M0 100V58Q0 0 50 0Q100 0 100 58V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cut",
+   "name": "round cut edge",
+   "path": "M0 0Q100 0 100 50Q100 100 0 100Q56 80 56 50Q56 20 0 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bowl",
+     "x": 490,
+     "y": 922,
+     "w": 20,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "grip",
+     "pivot": {
+      "x": 500,
+      "y": 926
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cap",
+     "x": 493,
+     "y": 919,
+     "w": 12,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 499,
+      "y": 921.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cut",
+     "x": 503,
+     "y": 922,
+     "w": 6,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 506,
+      "y": 925.5
+     }
+    }
+   ]
+  }
+ ]
+}

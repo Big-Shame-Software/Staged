@@ -1,0 +1,247 @@
+{
+ "format": "house-recipe/1",
+ "name": "Casement",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#B97942",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 115.0,
+  "h": 90
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "plank",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "frame",
+   "name": "three-sided frame",
+   "path": "M0 100V0H100V100H91V7H9V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pane",
+   "name": "slanting hollow frame",
+   "path": "M0 0L100 12V88L0 100ZM17 9V91L83 81V19Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "lead",
+   "name": "crossed glazing bars",
+   "path": "M43 0H57V45H100V55H57V100H43V55H0V45H43Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "round-ended stick",
+   "path": "M0 50Q0 0 12 0H88Q100 0 100 50Q100 100 88 100H12Q0 100 0 50Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 442.5,
+     "y": 971,
+     "w": 115,
+     "h": 9,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 975.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 471,
+     "y": 897,
+     "w": 58,
+     "h": 75,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 934.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "frame",
+     "x": 465,
+     "y": 890,
+     "w": 70,
+     "h": 82,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 931
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pane",
+     "x": 443,
+     "y": 892,
+     "w": 25,
+     "h": 78,
+     "rotate": 180,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 455.5,
+      "y": 931
+     }
+    },
+    {
+     "piece": "pane",
+     "x": 532,
+     "y": 893,
+     "w": 24,
+     "h": 77,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 544,
+      "y": 931.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "lead",
+     "x": 446,
+     "y": 901,
+     "w": 19,
+     "h": 60,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 455.5,
+      "y": 931
+     }
+    },
+    {
+     "piece": "lead",
+     "x": 535,
+     "y": 902,
+     "w": 18,
+     "h": 59,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 544,
+      "y": 931.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 461,
+     "y": 906,
+     "w": 10,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 466,
+      "y": 908.5
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 461,
+     "y": 951,
+     "w": 10,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 466,
+      "y": 953.5
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 529,
+     "y": 909,
+     "w": 10,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 534,
+      "y": 911.5
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 529,
+     "y": 949,
+     "w": 10,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 534,
+      "y": 951.5
+     }
+    }
+   ]
+  }
+ ]
+}

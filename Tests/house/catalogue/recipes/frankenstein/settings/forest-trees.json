@@ -1,0 +1,246 @@
+{
+ "format": "house-recipe/1",
+ "name": "Forest trees",
+ "kind": "scenery",
+ "moves_by": "still",
+ "body_colour": "#286650",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 573,
+  "h": 470
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "cloud",
+   "name": "three round humps",
+   "path": "M18 100C-6 100 -6 42 17 40Q19 9 39 21C52 -13 76 1 78 31C106 23 108 100 82 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "twist",
+   "name": "crooked trunk",
+   "path": "M14 100L36 73L15 52L53 30L29 0H59L83 33L45 54L67 73L91 100H59L48 86L39 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "solid block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cloud",
+     "x": 355,
+     "y": 510,
+     "w": 270,
+     "h": 218,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 490,
+      "y": 619
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cloud",
+     "x": 210,
+     "y": 594,
+     "w": 256,
+     "h": 190,
+     "rotate": -8,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 338,
+      "y": 689
+     }
+    },
+    {
+     "piece": "cloud",
+     "x": 535,
+     "y": 573,
+     "w": 248,
+     "h": 201,
+     "rotate": 9,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 659,
+      "y": 673.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "twist",
+     "x": 428,
+     "y": 669,
+     "w": 132,
+     "h": 311,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 494,
+      "y": 824.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "twist",
+     "x": 278,
+     "y": 731,
+     "w": 119,
+     "h": 249,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 337.5,
+      "y": 855.5
+     }
+    },
+    {
+     "piece": "twist",
+     "x": 598,
+     "y": 711,
+     "w": 126,
+     "h": 269,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 661,
+      "y": 845.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 402,
+     "y": 671,
+     "w": 17,
+     "h": 170,
+     "rotate": -43,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 410.5,
+      "y": 756
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 563,
+     "y": 666,
+     "w": 19,
+     "h": 182,
+     "rotate": 45,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 572.5,
+      "y": 757
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 281,
+     "y": 658,
+     "w": 111,
+     "h": 91,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 336.5,
+      "y": 703.5
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 610,
+     "y": 640,
+     "w": 113,
+     "h": 87,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 666.5,
+      "y": 683.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cloud",
+     "x": 366,
+     "y": 620,
+     "w": 240,
+     "h": 99,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 486,
+      "y": 669.5
+     }
+    }
+   ]
+  }
+ ]
+}

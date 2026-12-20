@@ -1,0 +1,288 @@
+{
+ "format": "house-recipe/1",
+ "name": "The Boy",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#4779ae",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 33,
+  "h": 85
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare",
+   "name": "flared block",
+   "path": "M24 0H76L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "notch",
+   "name": "square collar notch",
+   "path": "M0 0H31L63 47L84 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "soft-ended stick",
+   "path": "M0 13Q0 0 20 0H80Q100 0 100 13V87Q100 100 80 100H20Q0 100 0 87Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "boot",
+   "name": "short boot corner",
+   "path": "M0 0H55V54H72Q100 54 100 85V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "lace",
+   "name": "crossed strips",
+   "path": "M0 0H29L50 29L71 0H100L65 50L100 100H71L50 71L29 100H0L35 50Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 489,
+     "y": 895,
+     "w": 24,
+     "h": 24,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 501,
+      "y": 907
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "flare",
+     "x": 488,
+     "y": 917,
+     "w": 25,
+     "h": 33,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.5,
+      "y": 933.5
+     }
+    },
+    {
+     "piece": "notch",
+     "x": 487,
+     "y": 919,
+     "w": 21,
+     "h": 13,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 497.5,
+      "y": 925.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 509,
+     "y": 919,
+     "w": 6,
+     "h": 27,
+     "rotate": -14,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 509,
+      "y": 920
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 484,
+     "y": 919,
+     "w": 7,
+     "h": 28,
+     "rotate": 15,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 491,
+      "y": 920
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 503,
+     "y": 948,
+     "w": 5,
+     "h": 28,
+     "rotate": -4,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 949
+     }
+    },
+    {
+     "piece": "block",
+     "x": 492,
+     "y": 948,
+     "w": 5,
+     "h": 28,
+     "rotate": 5,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 949
+     }
+    },
+    {
+     "piece": "block",
+     "x": 502,
+     "y": 948,
+     "w": 8,
+     "h": 16,
+     "rotate": -4,
+     "colour": "black",
+     "part": "garment-leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 949
+     }
+    },
+    {
+     "piece": "block",
+     "x": 490,
+     "y": 948,
+     "w": 8,
+     "h": 17,
+     "rotate": 5,
+     "colour": "black",
+     "part": "garment-leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 949
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "boot",
+     "x": 503,
+     "y": 968,
+     "w": 14,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505,
+      "y": 949
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 489,
+     "y": 968,
+     "w": 13,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495,
+      "y": 949
+     }
+    },
+    {
+     "piece": "lace",
+     "x": 507,
+     "y": 970,
+     "w": 5,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505,
+      "y": 949
+     }
+    },
+    {
+     "piece": "lace",
+     "x": 492,
+     "y": 970,
+     "w": 5,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495,
+      "y": 949
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin4",
+  "top": "straw",
+  "child": true
+ }
+}

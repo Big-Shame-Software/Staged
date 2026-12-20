@@ -1,0 +1,205 @@
+{
+ "format": "house-recipe/1",
+ "name": "Throne",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#BE4350",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 132,
+  "h": 110
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "frame",
+   "name": "square doorway",
+   "path": "M0 100V0H100V100H89V9H11V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "band",
+   "name": "round bridge",
+   "path": "M0 100A50 100 0 0 1 100 100H84A34 68 0 0 0 16 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "tee",
+   "name": "cap on a post",
+   "path": "M0 0H100V25H63V100H37V25H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 434,
+     "y": 968,
+     "w": 132,
+     "h": 12,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 974
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "frame",
+     "x": 446,
+     "y": 941,
+     "w": 108,
+     "h": 27,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 954.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 451,
+     "y": 880,
+     "w": 98,
+     "h": 63,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 911.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "band",
+     "x": 449,
+     "y": 870,
+     "w": 102,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 884
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tee",
+     "x": 439,
+     "y": 916,
+     "w": 23,
+     "h": 35,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 450.5,
+      "y": 933.5
+     }
+    },
+    {
+     "piece": "tee",
+     "x": 538,
+     "y": 916,
+     "w": 23,
+     "h": 35,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 549.5,
+      "y": 933.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 452,
+     "y": 934,
+     "w": 48,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 476,
+      "y": 940
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 500,
+     "y": 934,
+     "w": 48,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 524,
+      "y": 940
+     }
+    }
+   ]
+  }
+ ]
+}

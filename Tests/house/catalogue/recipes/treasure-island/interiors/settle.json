@@ -1,0 +1,171 @@
+{
+ "format": "house-recipe/1",
+ "name": "Settle",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#B65C32",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 174,
+  "h": 64
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "plank",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "rim",
+   "name": "square frame",
+   "path": "M0 0H100V100H0ZM8 15V85H92V15Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "board",
+   "name": "stepped board",
+   "path": "M0 0H63V24H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 421,
+     "y": 916,
+     "w": 158,
+     "h": 35,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 933.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "rim",
+     "x": 434,
+     "y": 921,
+     "w": 61,
+     "h": 25,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 464.5,
+      "y": 933.5
+     }
+    },
+    {
+     "piece": "rim",
+     "x": 501,
+     "y": 921,
+     "w": 64,
+     "h": 25,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 533,
+      "y": 933.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "board",
+     "x": 414,
+     "y": 928,
+     "w": 20,
+     "h": 52,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 424,
+      "y": 954
+     }
+    },
+    {
+     "piece": "board",
+     "x": 566,
+     "y": 926,
+     "w": 20,
+     "h": 54,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 576,
+      "y": 953
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 413,
+     "y": 950,
+     "w": 174,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 954
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 434,
+     "y": 958,
+     "w": 132,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 960.5
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "format": "house-recipe/1",
+ "name": "Mint first-aid van",
+ "kind": "vehicle",
+ "body_colour": "#18AE91",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "arch",
+   "name": "round-top block",
+   "path": "M0 100V50A50 50 0 0 1 100 50V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cross",
+   "name": "plus",
+   "path": "M34 0H66V34H100V66H66V100H34V66H0V34H34Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 330,
+     "y": 838,
+     "w": 232,
+     "h": 114,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 446,
+      "y": 895
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "arch",
+     "x": 550,
+     "y": 864,
+     "w": 119,
+     "h": 88,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 609.5,
+      "y": 908
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "arch",
+     "x": 573,
+     "y": 875,
+     "w": 73,
+     "h": 39,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 609.5,
+      "y": 894.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cross",
+     "x": 408,
+     "y": 854,
+     "w": 64,
+     "h": 64,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 440,
+      "y": 886
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 362,
+     "y": 922,
+     "w": 58,
+     "h": 58,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 391,
+      "y": 951
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 585,
+     "y": 922,
+     "w": 58,
+     "h": 58,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 614,
+      "y": 951
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 388,
+     "y": 932,
+     "w": 7,
+     "h": 18,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 391,
+      "y": 951
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 611,
+     "y": 932,
+     "w": 7,
+     "h": 18,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 614,
+      "y": 951
+     }
+    }
+   ]
+  }
+ ],
+ "approved": {
+  "date": "2026-12-18",
+  "deck": "house-examples-2026-12-18-4"
+ }
+}

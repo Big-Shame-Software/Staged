@@ -1,0 +1,345 @@
+{
+ "format": "house-recipe/1",
+ "name": "Robin the grown-up",
+ "kind": "person",
+ "body_colour": "#DF565F",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "variants": [
+  "DRESS",
+  "PANTS",
+  "SLEEVES",
+  "STRIPES"
+ ],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "pointed hill",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "tee",
+   "name": "cap and stem",
+   "path": "M0 0H100V28H63V100H37V28H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pill",
+   "name": "rounded stick",
+   "path": "M25 0H75A25 25 0 0 1 100 25V75A25 25 0 0 1 75 100H25A25 25 0 0 1 0 75V25A25 25 0 0 1 25 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 486,
+     "y": 865,
+     "w": 28,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 879
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pill",
+     "x": 490,
+     "y": 890,
+     "w": 20,
+     "h": 48,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 914
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 503,
+     "y": 933,
+     "w": 7,
+     "h": 42,
+     "rotate": -4,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 490,
+     "y": 933,
+     "w": 7,
+     "h": 42,
+     "rotate": 4,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pill",
+     "x": 509,
+     "y": 894,
+     "w": 7,
+     "h": 35,
+     "rotate": -12,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 509,
+      "y": 896
+     }
+    },
+    {
+     "piece": "pill",
+     "x": 484,
+     "y": 894,
+     "w": 7,
+     "h": 35,
+     "rotate": 12,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 491,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pill",
+     "x": 504,
+     "y": 972,
+     "w": 15,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "pill",
+     "x": 487,
+     "y": 972,
+     "w": 15,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 505,
+     "y": 874,
+     "w": 5,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 500,
+      "y": 879
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "DRESS",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 480,
+     "y": 891,
+     "w": 40,
+     "h": 56,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 919
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "PANTS",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 501,
+     "y": 932,
+     "w": 11,
+     "h": 37,
+     "rotate": -4,
+     "colour": "black",
+     "part": "garment-leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 488,
+     "y": 932,
+     "w": 11,
+     "h": 37,
+     "rotate": 4,
+     "colour": "black",
+     "part": "garment-leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "SLEEVES",
+   "add": [
+    {
+     "piece": "pill",
+     "x": 507,
+     "y": 894,
+     "w": 10,
+     "h": 20,
+     "rotate": -12,
+     "colour": "black",
+     "part": "garment-arm-far",
+     "pivot": {
+      "x": 509,
+      "y": 896
+     }
+    },
+    {
+     "piece": "pill",
+     "x": 483,
+     "y": 894,
+     "w": 10,
+     "h": 20,
+     "rotate": 12,
+     "colour": "black",
+     "part": "garment-arm-near",
+     "pivot": {
+      "x": 491,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "STRIPES",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 490,
+     "y": 904,
+     "w": 20,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 906.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 490,
+     "y": 915,
+     "w": 20,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 917.5
+     }
+    }
+   ]
+  }
+ ],
+ "approved": {
+  "date": "2026-12-18",
+  "deck": "house-examples-2026-12-18-4"
+ }
+}

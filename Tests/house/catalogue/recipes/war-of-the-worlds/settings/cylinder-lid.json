@@ -1,0 +1,158 @@
+{
+ "format": "house-recipe/1",
+ "name": "Cylinder lid",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#986A49",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 152,
+  "h": 210
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "dot",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ring",
+   "name": "round rim",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 13A37 37 0 1 0 50 87A37 37 0 1 0 50 13Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 422,
+     "y": 770,
+     "w": 132,
+     "h": 210,
+     "rotate": -6,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 488,
+      "y": 875
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ring",
+     "x": 430,
+     "y": 770,
+     "w": 132,
+     "h": 208,
+     "rotate": -6,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 496,
+      "y": 874
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 442,
+     "y": 770,
+     "w": 132,
+     "h": 208,
+     "rotate": -6,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 508,
+      "y": 874
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ring",
+     "x": 449,
+     "y": 782,
+     "w": 118,
+     "h": 184,
+     "rotate": -6,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 508,
+      "y": 874
+     }
+    },
+    {
+     "piece": "ring",
+     "x": 474,
+     "y": 818,
+     "w": 68,
+     "h": 112,
+     "rotate": -6,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 508,
+      "y": 874
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 493,
+     "y": 856,
+     "w": 30,
+     "h": 36,
+     "rotate": -6,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 508,
+      "y": 874
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 501,
+     "y": 860,
+     "w": 21,
+     "h": 25,
+     "rotate": -6,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 511.5,
+      "y": 872.5
+     }
+    }
+   ]
+  }
+ ]
+}

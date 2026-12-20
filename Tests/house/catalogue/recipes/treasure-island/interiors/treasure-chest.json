@@ -1,0 +1,219 @@
+{
+ "format": "house-recipe/1",
+ "name": "Treasure chest",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#8A5A2E",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 92,
+  "h": 89
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "plank",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dome",
+   "name": "half round cap",
+   "path": "M0 100C0 40 20 0 50 0S100 40 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "button",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 455,
+     "y": 932,
+     "w": 90,
+     "h": 48,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 956
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dome",
+     "x": 456,
+     "y": 891,
+     "w": 88,
+     "h": 42,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 912
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dome",
+     "x": 462,
+     "y": 898,
+     "w": 76,
+     "h": 35,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 915.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 454,
+     "y": 932,
+     "w": 92,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 935
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 455,
+     "y": 974,
+     "w": 90,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 977
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 465,
+     "y": 932,
+     "w": 9,
+     "h": 48,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 469.5,
+      "y": 956
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 525,
+     "y": 932,
+     "w": 10,
+     "h": 48,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 530,
+      "y": 956
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 490,
+     "y": 936,
+     "w": 20,
+     "h": 20,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 946
+     }
+    },
+    {
+     "piece": "button",
+     "x": 496.5,
+     "y": 940,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 943.5
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 498,
+     "y": 945,
+     "w": 4,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 948.5
+     }
+    }
+   ]
+  }
+ ]
+}

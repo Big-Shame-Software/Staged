@@ -1,0 +1,316 @@
+{
+ "format": "house-recipe/1",
+ "name": "Cave",
+ "kind": "scenery",
+ "moves_by": "still",
+ "body_colour": "#766D89",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 950,
+  "h": 510
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shard",
+   "name": "broken stone",
+   "path": "M0 100L12 18L74 0L100 28L90 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "taper",
+   "name": "wide foot",
+   "path": "M20 0H80L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "wedge",
+   "name": "pointed wedge",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 65,
+     "y": 590,
+     "w": 870,
+     "h": 390,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 785
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shard",
+     "x": 25,
+     "y": 470,
+     "w": 440,
+     "h": 197,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 245,
+      "y": 568.5
+     }
+    },
+    {
+     "piece": "shard",
+     "x": 535,
+     "y": 470,
+     "w": 440,
+     "h": 197,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 755,
+      "y": 568.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 302,
+     "y": 498,
+     "w": 163,
+     "h": 104,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 383.5,
+      "y": 550
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 535,
+     "y": 498,
+     "w": 168,
+     "h": 104,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 619,
+      "y": 550
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "taper",
+     "x": 367,
+     "y": 470,
+     "w": 266,
+     "h": 37,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 488.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "wedge",
+     "x": 444,
+     "y": 520,
+     "w": 41,
+     "h": 20,
+     "rotate": 90,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 464.5,
+      "y": 530
+     }
+    },
+    {
+     "piece": "wedge",
+     "x": 515,
+     "y": 550,
+     "w": 40,
+     "h": 20,
+     "rotate": -90,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 535,
+      "y": 560
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shard",
+     "x": 25,
+     "y": 624,
+     "w": 152,
+     "h": 356,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 101,
+      "y": 802
+     }
+    },
+    {
+     "piece": "shard",
+     "x": 810,
+     "y": 644,
+     "w": 165,
+     "h": 336,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 892.5,
+      "y": 812
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "wedge",
+     "x": 115,
+     "y": 571,
+     "w": 94,
+     "h": 154,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 162,
+      "y": 648
+     }
+    },
+    {
+     "piece": "wedge",
+     "x": 238,
+     "y": 571,
+     "w": 40,
+     "h": 58,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 258,
+      "y": 600
+     }
+    },
+    {
+     "piece": "wedge",
+     "x": 772,
+     "y": 557,
+     "w": 118,
+     "h": 182,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 831,
+      "y": 648
+     }
+    },
+    {
+     "piece": "wedge",
+     "x": 690,
+     "y": 557,
+     "w": 64,
+     "h": 96,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 722,
+      "y": 605
+     }
+    },
+    {
+     "piece": "wedge",
+     "x": 61,
+     "y": 810,
+     "w": 123,
+     "h": 170,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 122.5,
+      "y": 895
+     }
+    },
+    {
+     "piece": "wedge",
+     "x": 830,
+     "y": 868,
+     "w": 96,
+     "h": 112,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 878,
+      "y": 924
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+# Compressed pixel data in this reference render happens to contain a short run of printable bytes that matches an
+# identity pattern. The file is HouseStyle's export, copied unchanged (Tests/house/MANIFEST.json); its chunks are
+# IHDR, bKGD, IDAT and IEND only, with no text. Checked 2026-12-19 (D-0029).
+Tests/house/reference/recipes/war-of-the-worlds/settings/cylinder.png

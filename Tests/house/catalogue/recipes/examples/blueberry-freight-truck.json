@@ -1,0 +1,239 @@
+{
+ "format": "house-recipe/1",
+ "name": "Blueberry freight truck",
+ "kind": "vehicle",
+ "body_colour": "#3985DA",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "slope",
+   "name": "sloping block",
+   "path": "M0 100L20 0H80L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "elbow",
+   "name": "square corner",
+   "path": "M0 0H28V72H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 218,
+     "y": 907,
+     "w": 564,
+     "h": 37,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 925.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 224,
+     "y": 757,
+     "w": 360,
+     "h": 154,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 404,
+      "y": 834
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "slope",
+     "x": 597,
+     "y": 785,
+     "w": 175,
+     "h": 127,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 684.5,
+      "y": 848.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "slope",
+     "x": 625,
+     "y": 801,
+     "w": 60,
+     "h": 61,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 655,
+      "y": 831.5
+     }
+    },
+    {
+     "piece": "slope",
+     "x": 691,
+     "y": 801,
+     "w": 52,
+     "h": 61,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 717,
+      "y": 831.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 260,
+     "y": 900,
+     "w": 80,
+     "h": 80,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 300,
+      "y": 940
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 353,
+     "y": 900,
+     "w": 80,
+     "h": 80,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 393,
+      "y": 940
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 650,
+     "y": 900,
+     "w": 80,
+     "h": 80,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 690,
+      "y": 940
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 300,
+     "y": 916,
+     "w": 17,
+     "h": 17,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 300,
+      "y": 940
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 393,
+     "y": 916,
+     "w": 17,
+     "h": 17,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 393,
+      "y": 940
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 690,
+     "y": 916,
+     "w": 17,
+     "h": 17,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 690,
+      "y": 940
+     }
+    }
+   ]
+  }
+ ],
+ "approved": {
+  "date": "2026-12-18",
+  "deck": "house-examples-2026-12-18-4"
+ }
+}

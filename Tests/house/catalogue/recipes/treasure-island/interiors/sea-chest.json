@@ -1,0 +1,325 @@
+{
+ "format": "house-recipe/1",
+ "name": "Sea chest",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#668BA4",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 98,
+  "h": 49
+ },
+ "variants": [
+  "OPEN"
+ ],
+ "pieces": [
+  {
+   "id": "plank",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "button",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "curl",
+   "name": "open C",
+   "path": "M100 0V23H49Q24 23 24 50Q24 77 49 77H100V100H46Q0 100 0 50Q0 0 46 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bundle",
+   "name": "soft corner block",
+   "path": "M20 0H80Q100 0 100 20V80Q100 100 80 100H20Q0 100 0 80V20Q0 0 20 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cross",
+   "name": "bold cross",
+   "path": "M34 0H66V34H100V66H66V100H34V66H0V34H34Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 458,
+     "y": 942,
+     "w": 84,
+     "h": 38,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 961
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 456,
+     "y": 931,
+     "w": 88,
+     "h": 12,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 937
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 456,
+     "y": 942,
+     "w": 88,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 944
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 458,
+     "y": 975,
+     "w": 84,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 977.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 468,
+     "y": 931,
+     "w": 9,
+     "h": 49,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 472.5,
+      "y": 955.5
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 524,
+     "y": 931,
+     "w": 9,
+     "h": 49,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 528.5,
+      "y": 955.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 490,
+     "y": 938,
+     "w": 20,
+     "h": 20,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 948
+     }
+    },
+    {
+     "piece": "button",
+     "x": 497,
+     "y": 945,
+     "w": 6,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 948
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "curl",
+     "x": 451,
+     "y": 948,
+     "w": 10,
+     "h": 20,
+     "rotate": 0,
+     "colour": "black",
+     "part": "grip",
+     "pivot": {
+      "x": 456,
+      "y": 958
+     }
+    },
+    {
+     "piece": "curl",
+     "x": 539,
+     "y": 949,
+     "w": 10,
+     "h": 18,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 544,
+      "y": 958
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "OPEN",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 457,
+     "y": 903,
+     "w": 86,
+     "h": 29,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 917.5
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 462,
+     "y": 908,
+     "w": 76,
+     "h": 29,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 922.5
+     }
+    },
+    {
+     "piece": "bundle",
+     "x": 466,
+     "y": 918,
+     "w": 40,
+     "h": 16,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 486,
+      "y": 926
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 469,
+     "y": 925,
+     "w": 31,
+     "h": 3,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 484.5,
+      "y": 926.5
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 510,
+     "y": 916,
+     "w": 20,
+     "h": 17,
+     "rotate": -8,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 520,
+      "y": 924.5
+     }
+    },
+    {
+     "piece": "cross",
+     "x": 512,
+     "y": 917,
+     "w": 16,
+     "h": 15,
+     "rotate": -8,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 520,
+      "y": 924.5
+     }
+    }
+   ]
+  }
+ ]
+}

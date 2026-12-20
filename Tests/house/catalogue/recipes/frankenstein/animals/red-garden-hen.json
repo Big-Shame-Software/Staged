@@ -1,0 +1,252 @@
+{
+ "format": "house-recipe/1",
+ "name": "Red garden hen",
+ "kind": "animal",
+ "moves_by": "walk",
+ "body_colour": "#D54E37",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 55,
+  "h": 41
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0 A50 50 0 1 1 50 100 A50 50 0 1 1 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "drop",
+   "name": "teardrop",
+   "path": "M50 0 Q100 48 100 69 Q100 100 50 100 Q0 100 0 69 Q0 48 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "leaf",
+   "name": "pointed leaf",
+   "path": "M0 50 Q38 -38 100 50 Q38 138 0 50 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "boot",
+   "name": "stick with a toe",
+   "path": "M0 0 H56 V79 Q100 79 100 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "point",
+   "name": "pointed wedge",
+   "path": "M50 0 L100 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peaks",
+   "name": "two points",
+   "path": "M0 100 L8 5 L47 48 L87 0 L100 100 Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 480,
+     "y": 951,
+     "w": 34,
+     "h": 22,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 497,
+      "y": 962
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "drop",
+     "x": 471,
+     "y": 943,
+     "w": 15,
+     "h": 23,
+     "rotate": -43,
+     "colour": "black",
+     "part": "tail",
+     "pivot": {
+      "x": 484,
+      "y": 960
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 504,
+     "y": 942,
+     "w": 16,
+     "h": 17,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 508,
+      "y": 955
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "leaf",
+     "x": 482,
+     "y": 947,
+     "w": 24,
+     "h": 13,
+     "rotate": 15,
+     "colour": "black",
+     "part": "wing-far",
+     "pivot": {
+      "x": 504,
+      "y": 954
+     }
+    },
+    {
+     "piece": "leaf",
+     "x": 483,
+     "y": 955,
+     "w": 24,
+     "h": 15,
+     "rotate": -10,
+     "colour": "black",
+     "part": "wing-near",
+     "pivot": {
+      "x": 505,
+      "y": 959
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "boot",
+     "x": 489,
+     "y": 969,
+     "w": 7,
+     "h": 11,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-far",
+     "pivot": {
+      "x": 491,
+      "y": 969
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 500,
+     "y": 968,
+     "w": 8,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-near",
+     "pivot": {
+      "x": 502,
+      "y": 968
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "point",
+     "x": 518,
+     "y": 947,
+     "w": 8,
+     "h": 9,
+     "rotate": 90,
+     "colour": "black",
+     "part": "head",
+     "pivot": {
+      "x": 508,
+      "y": 955
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peaks",
+     "x": 504,
+     "y": 939,
+     "w": 13,
+     "h": 8,
+     "rotate": -8,
+     "colour": "body",
+     "part": "face",
+     "pivot": {
+      "x": 508,
+      "y": 955
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 512,
+     "y": 946,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 508,
+      "y": 955
+     }
+    }
+   ]
+  }
+ ]
+}

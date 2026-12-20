@@ -1,0 +1,300 @@
+{
+ "format": "house-recipe/1",
+ "name": "Orchard goat",
+ "kind": "animal",
+ "moves_by": "walk",
+ "body_colour": "#39986B",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 100,
+  "h": 74
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "soft bar",
+   "path": "M12 0 H88 Q100 0 100 12 V88 Q100 100 88 100 H12 Q0 100 0 88 V12 Q0 0 12 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "boot",
+   "name": "stick with a toe",
+   "path": "M0 0 H56 V79 Q100 79 100 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "slope",
+   "name": "wide-bottom bar",
+   "path": "M28 0 H72 L100 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0 A50 50 0 1 1 50 100 A50 50 0 1 1 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dome",
+   "name": "round-ended block",
+   "path": "M0 0 H40 Q100 0 100 50 Q100 100 40 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peaks",
+   "name": "two points",
+   "path": "M0 100 L8 5 L47 48 L87 0 L100 100 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "drop",
+   "name": "teardrop",
+   "path": "M50 0 Q100 48 100 69 Q100 100 50 100 Q0 100 0 69 Q0 48 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "leaf",
+   "name": "pointed leaf",
+   "path": "M0 50 Q38 -38 100 50 Q38 138 0 50 Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 454,
+     "y": 935,
+     "w": 62,
+     "h": 24,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 485,
+      "y": 947
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "boot",
+     "x": 457,
+     "y": 952,
+     "w": 9,
+     "h": 28,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-back-far",
+     "pivot": {
+      "x": 459.5,
+      "y": 952
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 469,
+     "y": 951,
+     "w": 11,
+     "h": 29,
+     "rotate": 0,
+     "colour": "body",
+     "part": "leg-back-near",
+     "pivot": {
+      "x": 472,
+      "y": 951
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 496,
+     "y": 953,
+     "w": 9,
+     "h": 27,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-front-far",
+     "pivot": {
+      "x": 498.5,
+      "y": 953
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 508,
+     "y": 950,
+     "w": 11,
+     "h": 30,
+     "rotate": 0,
+     "colour": "body",
+     "part": "leg-front-near",
+     "pivot": {
+      "x": 511,
+      "y": 950
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "slope",
+     "x": 505,
+     "y": 920,
+     "w": 20,
+     "h": 29,
+     "rotate": 28,
+     "colour": "body",
+     "part": "neck",
+     "pivot": {
+      "x": 509,
+      "y": 944
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 515,
+     "y": 915,
+     "w": 21,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 520,
+      "y": 927
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dome",
+     "x": 526,
+     "y": 926,
+     "w": 17,
+     "h": 11,
+     "rotate": 16,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 520,
+      "y": 927
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peaks",
+     "x": 512,
+     "y": 906,
+     "w": 17,
+     "h": 15,
+     "rotate": -25,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 520,
+      "y": 927
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "drop",
+     "x": 528,
+     "y": 933,
+     "w": 8,
+     "h": 14,
+     "rotate": 180,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 520,
+      "y": 927
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "leaf",
+     "x": 443,
+     "y": 931,
+     "w": 17,
+     "h": 10,
+     "rotate": 42,
+     "colour": "body",
+     "part": "tail",
+     "pivot": {
+      "x": 456,
+      "y": 939
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 527,
+     "y": 920,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 520,
+      "y": 927
+     }
+    }
+   ]
+  }
+ ]
+}

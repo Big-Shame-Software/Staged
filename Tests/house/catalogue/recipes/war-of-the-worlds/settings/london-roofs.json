@@ -1,0 +1,352 @@
+{
+ "format": "house-recipe/1",
+ "name": "London roofs",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#708BA3",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 777,
+  "h": 270
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "roof",
+   "name": "sloping block",
+   "path": "M0 100L18 0H82L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 112,
+     "y": 824,
+     "w": 776,
+     "h": 156,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 902
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "roof",
+     "x": 111,
+     "y": 775,
+     "w": 212,
+     "h": 60,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 217,
+      "y": 805
+     }
+    },
+    {
+     "piece": "roof",
+     "x": 302,
+     "y": 753,
+     "w": 199,
+     "h": 82,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 401.5,
+      "y": 794
+     }
+    },
+    {
+     "piece": "roof",
+     "x": 479,
+     "y": 786,
+     "w": 221,
+     "h": 49,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 589.5,
+      "y": 810.5
+     }
+    },
+    {
+     "piece": "roof",
+     "x": 681,
+     "y": 763,
+     "w": 207,
+     "h": 72,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 784.5,
+      "y": 799
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 291,
+     "y": 757,
+     "w": 23,
+     "h": 81,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 302.5,
+      "y": 797.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 480,
+     "y": 743,
+     "w": 24,
+     "h": 92,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 492,
+      "y": 789
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 676,
+     "y": 758,
+     "w": 23,
+     "h": 80,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 687.5,
+      "y": 798
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 156,
+     "y": 739,
+     "w": 26,
+     "h": 66,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 169,
+      "y": 772
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 395,
+     "y": 724,
+     "w": 31,
+     "h": 64,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 410.5,
+      "y": 756
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 733,
+     "y": 731,
+     "w": 29,
+     "h": 61,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 747.5,
+      "y": 761.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 154,
+     "y": 725,
+     "w": 11,
+     "h": 23,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 159.5,
+      "y": 736.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 174,
+     "y": 725,
+     "w": 11,
+     "h": 23,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 179.5,
+      "y": 736.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 396,
+     "y": 710,
+     "w": 11,
+     "h": 22,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 401.5,
+      "y": 721
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 416,
+     "y": 710,
+     "w": 11,
+     "h": 22,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 421.5,
+      "y": 721
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 740,
+     "y": 717,
+     "w": 13,
+     "h": 22,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 746.5,
+      "y": 728
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 211,
+     "y": 796,
+     "w": 31,
+     "h": 31,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 226.5,
+      "y": 811.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 346,
+     "y": 782,
+     "w": 30,
+     "h": 34,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 361,
+      "y": 799
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 566,
+     "y": 805,
+     "w": 28,
+     "h": 27,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 580,
+      "y": 818.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 792,
+     "y": 787,
+     "w": 31,
+     "h": 33,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 807.5,
+      "y": 803.5
+     }
+    }
+   ]
+  }
+ ]
+}

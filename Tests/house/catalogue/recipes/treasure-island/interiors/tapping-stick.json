@@ -1,0 +1,103 @@
+{
+ "format": "house-recipe/1",
+ "name": "Tapping stick",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#70452E",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 14,
+  "h": 97
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "shaft",
+   "name": "tapered stick",
+   "path": "M0 0H100L72 100H28Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "plank",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "button",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shaft",
+     "x": 497,
+     "y": 891,
+     "w": 6,
+     "h": 85,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 933.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 496,
+     "y": 969,
+     "w": 8,
+     "h": 11,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 974.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "button",
+     "x": 493,
+     "y": 883,
+     "w": 14,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "grip",
+     "pivot": {
+      "x": 500,
+      "y": 890
+     }
+    }
+   ]
+  }
+ ]
+}

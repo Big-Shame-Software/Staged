@@ -1,6 +1,6 @@
 {
  "format": "house-catalogue/1",
- "built": "2026-12-19T23:13:34-07:00",
+ "built": "2026-12-20T10:16:38-07:00",
  "about": "Every drawing in use in the house style, one self-contained recipe each; see FORMAT.md. Exported for Staged; productions with their own licence are not included.",
  "productions": [
   {
@@ -1238,6 +1238,753 @@
      "size": {
       "w": 45,
       "h": 25
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    }
+   ]
+  },
+  {
+   "id": "plan-9",
+   "scenes": 9,
+   "drawings": [
+    {
+     "name": "The Narrator",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/the-narrator.json",
+     "size": {
+      "w": 43,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "introduction"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Ghoul Man",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/the-ghoul-man.json",
+     "size": {
+      "w": 73,
+      "h": 110
+     },
+     "variants": [],
+     "used_in": [
+      "patio"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Vampire Girl",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/the-vampire-girl.json",
+     "size": {
+      "w": 51,
+      "h": 119
+     },
+     "variants": [],
+     "used_in": [
+      "patio"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Inspector Clay",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/inspector-clay.json",
+     "size": {
+      "w": 70,
+      "h": 120
+     },
+     "variants": [],
+     "used_in": [
+      "search"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Jeff Trent",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/jeff-trent.json",
+     "size": {
+      "w": 53.0,
+      "h": 118
+     },
+     "variants": [],
+     "used_in": [
+      "plan-nine",
+      "search",
+      "sighting"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Paula Trent",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/paula-trent.json",
+     "size": {
+      "w": 45,
+      "h": 112
+     },
+     "variants": [],
+     "used_in": [
+      "patio"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Lieutenant Harper",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/lieutenant-harper.json",
+     "size": {
+      "w": 54,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "plan-nine",
+      "search"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Officer Kelton",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/officer-kelton.json",
+     "size": {
+      "w": 51,
+      "h": 116
+     },
+     "variants": [],
+     "used_in": [
+      "search"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Officer Larry",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/officer-larry.json",
+     "size": {
+      "w": 41,
+      "h": 113
+     },
+     "variants": [],
+     "used_in": [
+      "search"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Colonel Edwards",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/colonel-edwards.json",
+     "size": {
+      "w": 54,
+      "h": 117
+     },
+     "variants": [],
+     "used_in": [
+      "battery",
+      "plan-nine",
+      "search"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Eros",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/eros.json",
+     "size": {
+      "w": 48,
+      "h": 116
+     },
+     "variants": [],
+     "used_in": [
+      "order",
+      "plan-nine"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Tanna",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/tanna.json",
+     "size": {
+      "w": 38,
+      "h": 110
+     },
+     "variants": [],
+     "used_in": [
+      "order",
+      "plan-nine"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "The Ruler",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/the-ruler.json",
+     "size": {
+      "w": 73,
+      "h": 118
+     },
+     "variants": [],
+     "used_in": [
+      "order"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Government building",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/government-building.json",
+     "size": {
+      "w": 992,
+      "h": 854
+     },
+     "variants": [],
+     "used_in": [
+      "washington"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Gun ridge",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/gun-ridge.json",
+     "size": {
+      "w": 798,
+      "h": 107
+     },
+     "variants": [],
+     "used_in": [
+      "battery"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Army gun",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/army-gun.json",
+     "size": {
+      "w": 290,
+      "h": 124
+     },
+     "variants": [],
+     "used_in": [
+      "battery"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Ranch house",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/ranch-house.json",
+     "size": {
+      "w": 490,
+      "h": 308
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "patio"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Patio slab",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/patio-slab.json",
+     "size": {
+      "w": 312,
+      "h": 10
+     },
+     "variants": [],
+     "used_in": [
+      "patio"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Garden chair",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/garden-chair.json",
+     "size": {
+      "w": 57,
+      "h": 60
+     },
+     "variants": [],
+     "used_in": [
+      "patio"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Low fence",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/low-fence.json",
+     "size": {
+      "w": 240,
+      "h": 57
+     },
+     "variants": [],
+     "used_in": [
+      "patio"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cemetery hill",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/cemetery-hill.json",
+     "size": {
+      "w": 917,
+      "h": 158
+     },
+     "variants": [],
+     "used_in": [
+      "fire",
+      "patio",
+      "search"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Headstone",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/headstone.json",
+     "size": {
+      "w": 38,
+      "h": 55
+     },
+     "variants": [],
+     "used_in": [
+      "fire",
+      "patio",
+      "search"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Leaning cross",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/leaning-cross.json",
+     "size": {
+      "w": 42,
+      "h": 73
+     },
+     "variants": [],
+     "used_in": [
+      "fire",
+      "patio",
+      "search"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Mausoleum",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/mausoleum.json",
+     "size": {
+      "w": 272,
+      "h": 276
+     },
+     "variants": [],
+     "used_in": [
+      "fire",
+      "search"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cypress",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/cypress.json",
+     "size": {
+      "w": 82,
+      "h": 362
+     },
+     "variants": [],
+     "used_in": [
+      "fire",
+      "patio",
+      "search"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Police sedan",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/police-sedan.json",
+     "size": {
+      "w": 311,
+      "h": 106
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "fire",
+      "search"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Flying saucer",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/flying-saucer.json",
+     "size": {
+      "w": 560,
+      "h": 237
+     },
+     "variants": [
+      "LANDED",
+      "GLOW",
+      "FIRE"
+     ],
+     "used_in": [
+      "battery",
+      "fire",
+      "search",
+      "sighting",
+      "washington"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Grave mist",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/grave-mist.json",
+     "size": {
+      "w": 380,
+      "h": 47
+     },
+     "variants": [],
+     "used_in": [
+      "patio",
+      "search"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Dust heap",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/dust-heap.json",
+     "size": {
+      "w": 53,
+      "h": 11
+     },
+     "variants": [],
+     "used_in": [
+      "fire"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Police torch",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/police-torch.json",
+     "size": {
+      "w": 25,
+      "h": 11
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "search"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Narrator's desk",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/narrator-s-desk.json",
+     "size": {
+      "w": 168,
+      "h": 85
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "introduction"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Desk chair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/desk-chair.json",
+     "size": {
+      "w": 48,
+      "h": 64
+     },
+     "variants": [],
+     "used_in": [
+      "introduction"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Bookcase",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/bookcase.json",
+     "size": {
+      "w": 116,
+      "h": 144
+     },
+     "variants": [],
+     "used_in": [
+      "introduction"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Manuscript page",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/manuscript-page.json",
+     "size": {
+      "w": 17,
+      "h": 22
+     },
+     "variants": [],
+     "used_in": [
+      "introduction"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Flight windows",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/flight-windows.json",
+     "size": {
+      "w": 256,
+      "h": 85
+     },
+     "variants": [],
+     "used_in": [
+      "sighting"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Instrument panel",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/instrument-panel.json",
+     "size": {
+      "w": 250,
+      "h": 76
+     },
+     "variants": [],
+     "used_in": [
+      "sighting"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Pilot's seat",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/pilot-s-seat.json",
+     "size": {
+      "w": 47,
+      "h": 91
+     },
+     "variants": [],
+     "used_in": [
+      "sighting"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Control column",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/control-column.json",
+     "size": {
+      "w": 40,
+      "h": 72
+     },
+     "variants": [],
+     "used_in": [
+      "sighting"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Ruler's seat",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/ruler-s-seat.json",
+     "size": {
+      "w": 122,
+      "h": 132
+     },
+     "variants": [],
+     "used_in": [
+      "order"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Star port",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/star-port.json",
+     "size": {
+      "w": 88,
+      "h": 88
+     },
+     "variants": [],
+     "used_in": [
+      "order"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Earth screen",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/earth-screen.json",
+     "size": {
+      "w": 108,
+      "h": 150
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "order"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Saucer hatch",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/saucer-hatch.json",
+     "size": {
+      "w": 100,
+      "h": 170
+     },
+     "variants": [],
+     "used_in": [
+      "plan-nine"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Control desk",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/control-desk.json",
+     "size": {
+      "w": 214,
+      "h": 98
+     },
+     "variants": [],
+     "used_in": [
+      "plan-nine"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Relay cabinet",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/relay-cabinet.json",
+     "size": {
+      "w": 88,
+      "h": 145
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "plan-nine"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Hill screen",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/hill-screen.json",
+     "size": {
+      "w": 130,
+      "h": 86
+     },
+     "variants": [],
+     "used_in": [
+      "plan-nine"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Hand control",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/hand-control.json",
+     "size": {
+      "w": 14,
+      "h": 25
+     },
+     "variants": [],
+     "used_in": [
+      "plan-nine"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Service revolver",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/service-revolver.json",
+     "size": {
+      "w": 20,
+      "h": 14
      },
      "variants": [],
      "used_in": [],

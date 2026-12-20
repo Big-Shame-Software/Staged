@@ -562,3 +562,27 @@ Made by: user (to bundle); lead (how)
 - All six reels pass `StageRender --check` from inside the app bundle.
 - The running Debug app lists 9 reels (1 bundled, 2 examples, 6 house).
 - Not seen: playing a house reel from the app's sidebar.
+
+## D-0038 — Plan 9, and the metal wall, plate floor and window sill
+
+Date: 2026-12-20
+Status: Implemented
+Approval: User-approved (works, 2026-12-20)
+Made by: lead
+
+**Decision:** Plan 9, HouseStyle's seventh public-domain production, comes in from its export: 47 drawings, their reference strips and its house reel, `Tests/house/productions/plan-9.reel`. It is bundled with the other six (D-0037).
+- **Its rooms:** they use three new words, ported from stage_env.py's `room_background` as HouseStyle wrote them:
+  - the **metal** wall (#c3c8cf; HouseStyle D-0106): upright seams every 120, a 12-high rail at the wall line less 190, rivets every 40 on it;
+  - the **plate** floor (#aab0b8; D-0106): every row at the floor gaps, with joints every 220 + 40 per row, out of step row to row;
+  - a **sill** on a wall opening (D-0108): the window stops at its sill above the floor.
+- **Checks:** `check-bundled.sh` now expects as many house reels in the app as `Tests/house/productions/` holds.
+**Why:** The owner's go-ahead, to close HouseStyle's B4 chain (script, breakdown, production, reel).
+**Alternatives:** None considered: the words are HouseStyle's, and a port has to match them.
+**Consequences:** The bundled app now carries seven house reels. Like the rest of the scene port, the new words are only drawn in the full room pattern (treatment C).
+**Verified:**
+- Plan 9's reel passes `--check`, and its 9 frames match HouseStyle's to within 0.07%: the scene title, and hairline edges.
+- The golden test passes for all 277 drawings. Plan 9's Officer Kelton is the highest at 0.38%, where only the dashed ground line's dashes start in a different place.
+- All seven reels play, 74 scenes in all.
+- The gate passes.
+- `check-bundled.sh` passes on the built Debug app.
+- In Lightbox deck plan-9-staged-2026-12-20, the owner rated Plan 9's frames 5 of 5 ("the same").

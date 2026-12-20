@@ -3,13 +3,13 @@ import CoreGraphics
 import ImageIO
 @testable import StageCore
 
-/// A7 (D-0036): the six public-domain productions as house reels (Tests/house/productions/, HouseStyle's export,
+/// A7 (D-0036): the seven public-domain productions as house reels (Tests/house/productions/, HouseStyle's export,
 /// converted from each production's scenes.json). Every reel opens with no problems and every scene draws. With
 /// HOUSE_FRAMES pointing at HouseStyle's export/staged/reference/frames, each scene is also drawn at full size and
 /// compared with the frame compose.py drew; HOUSE_GOLDEN_OUT then gets side-by-sides and frames-report.tsv.
 final class HouseProductionTests: XCTestCase {
     static let dir = HouseGoldenTests.house.appendingPathComponent("productions")
-    static let productions = ["bremen", "frankenstein", "snow-queen", "treasure-island", "turk-street", "war-of-the-worlds"]
+    static let productions = ["bremen", "frankenstein", "snow-queen", "treasure-island", "turk-street", "war-of-the-worlds", "plan-9"]
 
     func testEveryProductionReelPlays() throws {
         var scenes = 0
@@ -24,7 +24,7 @@ final class HouseProductionTests: XCTestCase {
             }
             scenes += ids.count
         }
-        XCTAssertEqual(scenes, 65)
+        XCTAssertEqual(scenes, 74)
     }
 
     func testEveryFrameAgainstHouseStyle() throws {

@@ -1,0 +1,143 @@
+{
+ "format": "house-recipe/1",
+ "name": "Garden chair",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#28BDB5",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 57,
+  "h": 60
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "tube",
+   "name": "bent tube",
+   "path": "M8 8H73Q94 8 94 27V75Q94 93 75 93H5",
+   "fill": false,
+   "stroke_width": 10
+  },
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "scoop",
+   "name": "curved strip",
+   "path": "M0 0Q44 62 100 11L94 66Q45 100 6 57Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tube",
+     "x": 477,
+     "y": 934,
+     "w": 46,
+     "h": 47.4,
+     "rotate": 180,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 957.7
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 480,
+     "y": 920,
+     "w": 5,
+     "h": 33,
+     "rotate": -9,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 482.5,
+      "y": 936.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "scoop",
+     "x": 479,
+     "y": 945,
+     "w": 43,
+     "h": 13,
+     "rotate": -2,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.5,
+      "y": 951.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "scoop",
+     "x": 466,
+     "y": 927,
+     "w": 34,
+     "h": 14,
+     "rotate": 78,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 483,
+      "y": 934
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 513,
+     "y": 937,
+     "w": 4,
+     "h": 13,
+     "rotate": -8,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 515,
+      "y": 943.5
+     }
+    }
+   ]
+  }
+ ]
+}

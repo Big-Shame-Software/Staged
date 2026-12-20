@@ -1,0 +1,279 @@
+{
+ "format": "house-recipe/1",
+ "name": "Officer Kelton",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#385c85",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 51,
+  "h": 116
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "sun",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shield",
+   "name": "shield",
+   "path": "M0 0H100V47Q100 78 50 100Q0 78 0 47Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pouch",
+   "name": "bent pouch",
+   "path": "M0 0H100V28H78V86L40 100L14 84V26H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "toe",
+   "name": "sloping toe",
+   "path": "M0 0H42L55 32Q100 34 100 78V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "sun",
+     "x": 487,
+     "y": 864,
+     "w": 29,
+     "h": 29,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 501.5,
+      "y": 878.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 484,
+     "y": 891,
+     "w": 33,
+     "h": 44,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.5,
+      "y": 913
+     }
+    },
+    {
+     "piece": "block",
+     "x": 516,
+     "y": 894,
+     "w": 10,
+     "h": 40,
+     "rotate": -9,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 517,
+      "y": 896
+     }
+    },
+    {
+     "piece": "block",
+     "x": 475,
+     "y": 894,
+     "w": 10,
+     "h": 41,
+     "rotate": 9,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 484,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 503,
+     "y": 933,
+     "w": 12,
+     "h": 42,
+     "rotate": -2,
+     "colour": "black",
+     "part": "leg-far",
+     "pivot": {
+      "x": 509,
+      "y": 936
+     }
+    },
+    {
+     "piece": "block",
+     "x": 487,
+     "y": 933,
+     "w": 12,
+     "h": 42,
+     "rotate": 2,
+     "colour": "black",
+     "part": "leg-near",
+     "pivot": {
+      "x": 493,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 481,
+     "y": 893,
+     "w": 12,
+     "h": 4,
+     "rotate": -6,
+     "colour": "black",
+     "part": "garment-arm-near",
+     "pivot": {
+      "x": 484,
+      "y": 896
+     }
+    },
+    {
+     "piece": "block",
+     "x": 509,
+     "y": 893,
+     "w": 12,
+     "h": 4,
+     "rotate": 6,
+     "colour": "black",
+     "part": "garment-arm-far",
+     "pivot": {
+      "x": 517,
+      "y": 896
+     }
+    },
+    {
+     "piece": "shield",
+     "x": 489,
+     "y": 903,
+     "w": 9,
+     "h": 11,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 493.5,
+      "y": 908.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 483,
+     "y": 928,
+     "w": 35,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500.5,
+      "y": 932
+     }
+    },
+    {
+     "piece": "pouch",
+     "x": 478,
+     "y": 930,
+     "w": 12,
+     "h": 19,
+     "rotate": 8,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 484,
+      "y": 939.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "toe",
+     "x": 503,
+     "y": 972,
+     "w": 18,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 509,
+      "y": 936
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 485,
+     "y": 972,
+     "w": 17,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 493,
+      "y": 936
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin2",
+  "top": "peak"
+ }
+}

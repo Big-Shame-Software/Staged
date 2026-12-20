@@ -1,0 +1,171 @@
+{
+ "format": "house-recipe/1",
+ "name": "Cypress",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#285B49",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 82,
+  "h": 362
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "leaf",
+   "name": "pointed spindle",
+   "path": "M50 0Q86 23 95 55Q100 82 50 100Q0 82 5 55Q14 23 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "pointed wedge",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 491,
+     "y": 894,
+     "w": 18,
+     "h": 86,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 937
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "leaf",
+     "x": 458,
+     "y": 681,
+     "w": 82,
+     "h": 262,
+     "rotate": -1,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 499,
+      "y": 812
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "leaf",
+     "x": 471,
+     "y": 627,
+     "w": 54,
+     "h": 213,
+     "rotate": 2,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 498,
+      "y": 733.5
+     }
+    },
+    {
+     "piece": "leaf",
+     "x": 463,
+     "y": 733,
+     "w": 39,
+     "h": 166,
+     "rotate": -6,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 482.5,
+      "y": 816
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 511,
+     "y": 738,
+     "w": 26,
+     "h": 100,
+     "rotate": 5,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 524,
+      "y": 788
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 460,
+     "y": 796,
+     "w": 23,
+     "h": 83,
+     "rotate": -8,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 471.5,
+      "y": 837.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "leaf",
+     "x": 482,
+     "y": 618,
+     "w": 29,
+     "h": 117,
+     "rotate": -2,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 496.5,
+      "y": 676.5
+     }
+    }
+   ]
+  }
+ ]
+}

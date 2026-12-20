@@ -67,8 +67,10 @@ public enum HouseWorld {
     static let ground = ["day": c("#d2e8be"), "sunset": c("#d9dfb6"), "night": c("#1f3d2c"), "storm": c("#a9b89a")]
     static let road = ["day": c("#e8d6b8"), "night": c("#3a3348")]
     static let water = ["day": c("#9fc6e6"), "sunset": c("#a9c0d6"), "night": c("#2c3e66")]
-    static let walls = ["plaster": c("#efe4c8"), "stone": c("#e4e4ea"), "framing": c("#f2e2bc"), "rock": c("#4a4458"), "paper": c("#dccba4")]
-    static let floors = ["boards": c("#dcc39a"), "flags": c("#d3d3dc"), "earth": c("#d9c4a0"), "carpet": c("#a8645a")]
+    static let walls = ["plaster": c("#efe4c8"), "stone": c("#e4e4ea"), "framing": c("#f2e2bc"), "rock": c("#4a4458"), "paper": c("#dccba4"),
+                         "metal": c("#c3c8cf")]
+    static let floors = ["boards": c("#dcc39a"), "flags": c("#d3d3dc"), "earth": c("#d9c4a0"), "carpet": c("#a8645a"),
+                          "plate": c("#aab0b8")]
     static let post = c("#7a5a3a"), snowGround = c("#eef1f5"), snowRoad = c("#dde3ea"), rainColour = c("#527AB5")
 
     /// A table's colour for the time, or its day colour.
@@ -551,6 +553,12 @@ extension HouseScene {
                 let p = CGMutablePath(); p.move(to: pt(CGFloat(i), y)); p.addLine(to: pt(CGFloat(i) + 40, y - 10)); p.addLine(to: pt(CGFloat(i) + 70, y + 4))
                 out.append(w.line(p, HouseWorld.mix(wall, HouseRGB(hex: "#000000")!, 0.35), 3))
             }
+        case "metal":       // riveted panels (HouseStyle D-0106): upright seams, one rail, rivets on the rail
+            for x in prange(w.X0, w.X1, 120) {
+                out.append(w.line(pt(CGFloat(x), w.Y0 - 40), pt(CGFloat(x), WL), markW, 2.5))
+            }
+            out.append(w.rect(CGRect(x: w.x0, y: WL - 190, width: w.W, height: 12), HouseWorld.mix(wall, HouseRGB(hex: "#3a2e28")!, 0.18)))
+            for x in prange(w.X0 + 20, w.X1, 40) { out.append(w.circle(CGFloat(x), WL - 184, 2.5, markW)) }
         default: break
         }
         let gaps = [18, 24, 32, 42, 54, 68]
@@ -564,6 +572,19 @@ extension HouseScene {
                 for x in prange(w.X0 + (k % 2 == 1 ? step / 2 : 0), w.X1, step) {
                     let x2 = (Double(x) + Double(x - 900) * 0.04).rounded(.toNearestOrEven)
                     out.append(w.line(pt(CGFloat(x), CGFloat(y0)), pt(CGFloat(x2), CGFloat(y)), markF, 1.5))
+                }
+            }
+        }
+        if floorName == "plate" {   // deck plates (HouseStyle D-0106): every row, joints out of step row to row
+            var y = Int(WL)
+            for (k, g) in gaps.enumerated() {
+                y += g
+                if CGFloat(y) > Y1 { break }
+                out.append(w.line(pt(w.x0, CGFloat(y)), pt(w.x1, CGFloat(y)), markF, CGFloat(Double(String(format: "%.1f", 1.5 + Double(k) * 0.3))!)))
+                let step = 220 + 40 * k
+                for x in prange(w.X0 + (k % 2 == 1 ? step / 2 : 0), w.X1, step) {
+                    let x2 = (Double(x) + Double(x - 900) * 0.04).rounded(.toNearestOrEven)
+                    out.append(w.line(pt(CGFloat(x), CGFloat(y - g)), pt(CGFloat(x2), CGFloat(y)), markF, 1.5))
                 }
             }
         }
@@ -591,8 +612,9 @@ extension HouseScene {
         for o in (room["openings"] as? [[String: Any]]) ?? [] {
             guard let cx = num(o["cx"]), let ow = num(o["w"]), let sp = num(o["spring"]) else { continue }
             let hw = ow / 2, ry = num(o["ry"]) ?? hw
+            let sill = num(o["sill"]) ?? WL       // a window: the opening stops at its sill above the floor (D-0108)
             func f1(_ v: CGFloat) -> String { String(format: "%.1f", Double(v)) }
-            let d = "M\(f1(cx - hw)) \(WL) L\(f1(cx - hw)) \(f1(sp)) A\(f1(hw)) \(f1(ry)) 0 0 1 \(f1(cx + hw)) \(f1(sp)) L\(f1(cx + hw)) \(WL) Z"
+            let d = "M\(f1(cx - hw)) \(sill) L\(f1(cx - hw)) \(f1(sp)) A\(f1(hw)) \(f1(ry)) 0 0 1 \(f1(cx + hw)) \(f1(sp)) L\(f1(cx + hw)) \(sill) Z"
             guard let shape = try? SVGPath.parse(d) else { continue }
             let box = { (y: CGFloat, h: CGFloat, c: HouseRGB) -> HouseMark in
                 var m = w.rect(CGRect(x: self.r1(cx - hw - 5), y: self.r1(y), width: self.r1(2 * hw + 10), height: self.r1(h)), c)

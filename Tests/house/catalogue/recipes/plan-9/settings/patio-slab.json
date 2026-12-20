@@ -1,0 +1,89 @@
+{
+ "format": "house-recipe/1",
+ "name": "Patio slab",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#D2C8AF",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 312,
+  "h": 10
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 344,
+     "y": 970,
+     "w": 312,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 973.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 344,
+     "y": 977,
+     "w": 312,
+     "h": 3,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 978.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 522,
+     "y": 970,
+     "w": 4,
+     "h": 7,
+     "rotate": 11,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 524,
+      "y": 973.5
+     }
+    }
+   ]
+  }
+ ]
+}

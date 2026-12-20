@@ -1,0 +1,207 @@
+{
+ "format": "house-recipe/1",
+ "name": "Earth screen",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#329FD1",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 108,
+  "h": 150
+ },
+ "variants": [
+  "LIT"
+ ],
+ "pieces": [
+  {
+   "id": "b",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "fork",
+   "name": "forked upright",
+   "path": "M0 0H15L50 42L85 0H100L59 59V100H41V59Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "d",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "land",
+   "name": "craggy patch",
+   "path": "M4 22L38 0L73 12L100 37L78 52L74 76L48 100L34 68L8 58Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ring",
+   "name": "round rim",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 10A40 40 0 1 0 50 90A40 40 0 1 0 50 10Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 468,
+     "y": 973,
+     "w": 64,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 976.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "fork",
+     "x": 455,
+     "y": 893,
+     "w": 90,
+     "h": 82,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 934
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "d",
+     "x": 446,
+     "y": 830,
+     "w": 108,
+     "h": 108,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 884
+     }
+    },
+    {
+     "piece": "d",
+     "x": 452,
+     "y": 836,
+     "w": 96,
+     "h": 96,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 884
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "d",
+     "x": 466,
+     "y": 850,
+     "w": 68,
+     "h": 68,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 884
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "land",
+     "x": 471,
+     "y": 858,
+     "w": 29,
+     "h": 40,
+     "rotate": -12,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 485.5,
+      "y": 878
+     }
+    },
+    {
+     "piece": "land",
+     "x": 504,
+     "y": 872,
+     "w": 25,
+     "h": 36,
+     "rotate": 23,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 516.5,
+      "y": 890
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "LIT",
+   "add": [
+    {
+     "piece": "ring",
+     "x": 457,
+     "y": 841,
+     "w": 86,
+     "h": 86,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 884
+     }
+    }
+   ]
+  }
+ ]
+}

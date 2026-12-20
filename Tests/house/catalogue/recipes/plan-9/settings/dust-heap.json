@@ -1,0 +1,159 @@
+{
+ "format": "house-recipe/1",
+ "name": "Dust heap",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#A49F99",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 53,
+  "h": 11
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bank",
+   "name": "flat topped slope",
+   "path": "M0 100L19 0H81L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "half",
+   "name": "half circle",
+   "path": "M0 100C0 45 22 0 50 0S100 45 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bank",
+     "x": 481,
+     "y": 973,
+     "w": 38,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 976.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "half",
+     "x": 485,
+     "y": 969,
+     "w": 23,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 496.5,
+      "y": 972.5
+     }
+    },
+    {
+     "piece": "half",
+     "x": 502,
+     "y": 971,
+     "w": 14,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 509,
+      "y": 974
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 477,
+     "y": 976,
+     "w": 7,
+     "h": 4,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 480.5,
+      "y": 978
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 517,
+     "y": 976,
+     "w": 6,
+     "h": 4,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 520,
+      "y": 978
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 474,
+     "y": 977,
+     "w": 4,
+     "h": 3,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 476,
+      "y": 978.5
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 522,
+     "y": 977,
+     "w": 5,
+     "h": 3,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 524.5,
+      "y": 978.5
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,428 @@
+{
+ "format": "house-recipe/1",
+ "name": "Ranch house",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#E4AC61",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 490,
+  "h": 308
+ },
+ "variants": [
+  "LIT"
+ ],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "chip",
+   "name": "chipped end block",
+   "path": "M0 0H100L100 32L84 48L100 67V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "pointed wedge",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "tube",
+   "name": "bent tube",
+   "path": "M8 8H73Q94 8 94 27V75Q94 93 75 93H5",
+   "fill": false,
+   "stroke_width": 10
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 278,
+     "y": 761,
+     "w": 444,
+     "h": 219,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 870.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "chip",
+     "x": 315,
+     "y": 674,
+     "w": 47,
+     "h": 96,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 338.5,
+      "y": 722
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 309,
+     "y": 672,
+     "w": 59,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 338.5,
+      "y": 676
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 315,
+     "y": 696,
+     "w": 47,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 338.5,
+      "y": 698.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 315,
+     "y": 716,
+     "w": 39,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 334.5,
+      "y": 718.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 336,
+     "y": 680,
+     "w": 5,
+     "h": 16,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 338.5,
+      "y": 688
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 325,
+     "y": 701,
+     "w": 5,
+     "h": 15,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 327.5,
+      "y": 708.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 255,
+     "y": 703,
+     "w": 490,
+     "h": 69,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 737.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 255,
+     "y": 767,
+     "w": 490,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 771
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 304,
+     "y": 828,
+     "w": 194,
+     "h": 89,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 401,
+      "y": 872.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 526,
+     "y": 835,
+     "w": 78,
+     "h": 145,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 565,
+      "y": 907.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 610,
+     "y": 835,
+     "w": 78,
+     "h": 145,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 649,
+      "y": 907.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 298,
+     "y": 917,
+     "w": 206,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 401,
+      "y": 920.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 523,
+     "y": 828,
+     "w": 168,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 607,
+      "y": 831.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 346,
+     "y": 828,
+     "w": 5,
+     "h": 89,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 348.5,
+      "y": 872.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 451,
+     "y": 828,
+     "w": 5,
+     "h": 89,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 453.5,
+      "y": 872.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tube",
+     "x": 585,
+     "y": 892,
+     "w": 18,
+     "h": 32,
+     "rotate": 180,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 594,
+      "y": 908
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "LIT",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 309,
+     "y": 833,
+     "w": 33,
+     "h": 79,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 325.5,
+      "y": 872.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 355,
+     "y": 833,
+     "w": 92,
+     "h": 79,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 401,
+      "y": 872.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 460,
+     "y": 833,
+     "w": 33,
+     "h": 79,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 476.5,
+      "y": 872.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 532,
+     "y": 841,
+     "w": 66,
+     "h": 133,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 565,
+      "y": 907.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 616,
+     "y": 841,
+     "w": 66,
+     "h": 133,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 649,
+      "y": 907.5
+     }
+    },
+    {
+     "piece": "tube",
+     "x": 585,
+     "y": 892,
+     "w": 18,
+     "h": 32,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 594,
+      "y": 908
+     }
+    }
+   ]
+  }
+ ]
+}

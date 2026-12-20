@@ -1,0 +1,124 @@
+{
+ "format": "house-recipe/1",
+ "name": "Hand control",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#E14C38",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 14,
+  "h": 25
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "b",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "d",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 493,
+     "y": 964,
+     "w": 14,
+     "h": 16,
+     "rotate": 0,
+     "colour": "body",
+     "part": "grip",
+     "pivot": {
+      "x": 500,
+      "y": 972
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 495,
+     "y": 957,
+     "w": 2.5,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 496.25,
+      "y": 961
+     }
+    },
+    {
+     "piece": "d",
+     "x": 494,
+     "y": 955,
+     "w": 5,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 496.5,
+      "y": 957.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "d",
+     "x": 494,
+     "y": 965,
+     "w": 12,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 971
+     }
+    },
+    {
+     "piece": "d",
+     "x": 496,
+     "y": 967,
+     "w": 8,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 971
+     }
+    }
+   ]
+  }
+ ]
+}

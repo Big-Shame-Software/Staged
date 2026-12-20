@@ -1,0 +1,138 @@
+{
+ "format": "house-recipe/1",
+ "name": "Service revolver",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#687F91",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 20,
+  "h": 14
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "b",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "hook",
+   "name": "bent handle",
+   "path": "M22 0H100V29H73Q54 30 51 48L42 86Q39 100 22 100H0L13 34Q16 12 22 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "u",
+   "name": "round bend",
+   "path": "M0 0H19V59Q19 81 50 81Q81 81 81 59V0H100V60Q100 100 50 100Q0 100 0 60Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "soft",
+   "name": "soft corner block",
+   "path": "M16 0H84Q100 0 100 16V84Q100 100 84 100H16Q0 100 0 84V16Q0 0 16 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 494,
+     "y": 967,
+     "w": 16,
+     "h": 4,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 502,
+      "y": 969
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "hook",
+     "x": 490,
+     "y": 969,
+     "w": 10,
+     "h": 11,
+     "rotate": 0,
+     "colour": "body",
+     "part": "grip",
+     "pivot": {
+      "x": 495,
+      "y": 974.5
+     }
+    },
+    {
+     "piece": "u",
+     "x": 496,
+     "y": 970,
+     "w": 7,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 499.5,
+      "y": 973
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 494,
+     "y": 966,
+     "w": 8,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 498,
+      "y": 969.5
+     }
+    },
+    {
+     "piece": "b",
+     "x": 496,
+     "y": 968,
+     "w": 4,
+     "h": 2,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 498,
+      "y": 969
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,835 @@
+{
+ "format": "staging/2",
+ "title": "Plan 9 from Outer Space",
+ "credit": "HouseStyle's sample production of Plan 9 from Outer Space, from the public-domain story.",
+ "catalogue": "../catalogue",
+ "places": {
+  "introduction": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "paper",
+    "floor": "boards"
+   }
+  },
+  "sighting": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "metal",
+    "floor": "plate",
+    "openings": [
+     {
+      "cx": 888,
+      "w": 206,
+      "spring": 1500,
+      "ry": 4,
+      "sill": 1578
+     }
+    ],
+    "view": {
+     "time": "night"
+    }
+   }
+  },
+  "washington": {
+   "frame": "open",
+   "time": "day"
+  },
+  "battery": {
+   "frame": "open",
+   "time": "sunset"
+  },
+  "order": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "metal",
+    "floor": "plate"
+   }
+  },
+  "patio": {
+   "frame": "open",
+   "time": "night"
+  },
+  "search": {
+   "frame": "open",
+   "time": "night"
+  },
+  "plan-nine": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "metal",
+    "floor": "plate"
+   }
+  },
+  "fire": {
+   "frame": "open",
+   "time": "night"
+  }
+ },
+ "scenes": [
+  {
+   "id": "introduction",
+   "title": "The narrator's account",
+   "place": "introduction",
+   "time": "dim",
+   "camera": {
+    "x": 380,
+    "y": 1380,
+    "w": 760
+   },
+   "pieces": [
+    {
+     "use": "plan-9/interiors/bookcase",
+     "x": 470,
+     "y": 1700
+    },
+    {
+     "use": "plan-9/interiors/desk-chair",
+     "x": 820,
+     "y": 1745
+    },
+    {
+     "use": "plan-9/interiors/narrator-s-desk",
+     "x": 720,
+     "y": 1775,
+     "variant": "LIT",
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "the-narrator": {
+     "use": "plan-9/cast/the-narrator",
+     "holds": {
+      "use": "plan-9/interiors/manuscript-page",
+      "hand": "near"
+     }
+    }
+   },
+   "start": {
+    "the-narrator": [
+     790,
+     1745
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-narrator",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "arm-near": 70,
+      "elbow-near": 30
+     }
+    }
+   ]
+  },
+  {
+   "id": "sighting",
+   "title": "A disc beside the airliner",
+   "place": "sighting",
+   "time": "lit",
+   "camera": {
+    "x": 440,
+    "y": 1370,
+    "w": 760
+   },
+   "pieces": [
+    {
+     "use": "plan-9/settings/flying-saucer",
+     "x": 840,
+     "y": 1556,
+     "scale": 0.2
+    },
+    {
+     "use": "plan-9/interiors/flight-windows",
+     "x": 760,
+     "y": 1580
+    },
+    {
+     "use": "plan-9/interiors/instrument-panel",
+     "x": 760,
+     "y": 1745
+    },
+    {
+     "use": "plan-9/interiors/pilot-s-seat",
+     "x": 640,
+     "y": 1760
+    },
+    {
+     "use": "plan-9/interiors/control-column",
+     "x": 700,
+     "y": 1765,
+     "layer": 2
+    }
+   ],
+   "actors": {
+    "jeff-trent": {
+     "use": "plan-9/cast/jeff-trent",
+     "layer": 1
+    }
+   },
+   "start": {
+    "jeff-trent": [
+     642,
+     1760
+    ]
+   },
+   "actions": [
+    {
+     "actor": "jeff-trent",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "sit",
+      "arm-near": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "washington",
+   "title": "Discs over Washington",
+   "place": "washington",
+   "time": "day",
+   "camera": {
+    "x": 130,
+    "y": 860,
+    "w": 1500
+   },
+   "pieces": [
+    {
+     "use": "plan-9/settings/government-building",
+     "x": 420,
+     "y": 1690
+    },
+    {
+     "use": "plan-9/settings/flying-saucer",
+     "x": 250,
+     "y": 1220,
+     "scale": 0.35,
+     "layer": 1
+    },
+    {
+     "use": "plan-9/settings/flying-saucer",
+     "x": 700,
+     "y": 1140,
+     "scale": 0.35,
+     "layer": 1
+    },
+    {
+     "use": "plan-9/settings/flying-saucer",
+     "x": 1150,
+     "y": 1220,
+     "scale": 0.35,
+     "layer": 1
+    }
+   ]
+  },
+  {
+   "id": "battery",
+   "title": "The guns fire on the discs",
+   "place": "battery",
+   "time": "sunset",
+   "camera": {
+    "x": 380,
+    "y": 1220,
+    "w": 1060
+   },
+   "pieces": [
+    {
+     "use": "plan-9/settings/gun-ridge",
+     "x": 420,
+     "y": 1690
+    },
+    {
+     "use": "plan-9/settings/flying-saucer",
+     "x": 600,
+     "y": 1480,
+     "scale": 0.3,
+     "variant": "GLOW",
+     "glow": true
+    },
+    {
+     "use": "plan-9/settings/flying-saucer",
+     "x": 1050,
+     "y": 1420,
+     "scale": 0.3,
+     "variant": "GLOW",
+     "glow": true
+    },
+    {
+     "use": "plan-9/settings/army-gun",
+     "x": 560,
+     "y": 1760
+    },
+    {
+     "use": "plan-9/settings/army-gun",
+     "x": 1050,
+     "y": 1760
+    }
+   ],
+   "actors": {
+    "colonel-edwards": {
+     "use": "plan-9/cast/colonel-edwards"
+    }
+   },
+   "start": {
+    "colonel-edwards": [
+     880,
+     1770
+    ]
+   },
+   "actions": [
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "point"
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "title": "The ruler gives the order",
+   "place": "order",
+   "time": "dim",
+   "camera": {
+    "x": 400,
+    "y": 1370,
+    "w": 860
+   },
+   "pieces": [
+    {
+     "use": "plan-9/interiors/star-port",
+     "x": 470,
+     "y": 1560
+    },
+    {
+     "use": "plan-9/interiors/ruler-s-seat",
+     "x": 760,
+     "y": 1760
+    },
+    {
+     "use": "plan-9/interiors/earth-screen",
+     "x": 1060,
+     "y": 1745,
+     "variant": "LIT"
+    }
+   ],
+   "actors": {
+    "the-ruler": {
+     "use": "plan-9/cast/the-ruler",
+     "layer": 1
+    },
+    "eros": {
+     "use": "plan-9/cast/eros"
+    },
+    "tanna": {
+     "use": "plan-9/cast/tanna"
+    }
+   },
+   "start": {
+    "the-ruler": [
+     790,
+     1762
+    ],
+    "eros": [
+     560,
+     1760
+    ],
+    "tanna": [
+     650,
+     1775
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-ruler",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit",
+     "facing": "left"
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "listen"
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "patio",
+   "title": "Ghouls by the patio",
+   "place": "patio",
+   "time": "night",
+   "camera": {
+    "x": 160,
+    "y": 1180,
+    "w": 1380
+   },
+   "pieces": [
+    {
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 820,
+     "y": 1600
+    },
+    {
+     "use": "plan-9/settings/headstone",
+     "x": 920,
+     "y": 1470
+    },
+    {
+     "use": "plan-9/settings/leaning-cross",
+     "x": 1010,
+     "y": 1470
+    },
+    {
+     "use": "plan-9/settings/headstone",
+     "x": 1100,
+     "y": 1470,
+     "flip": true
+    },
+    {
+     "use": "plan-9/settings/leaning-cross",
+     "x": 1200,
+     "y": 1470
+    },
+    {
+     "use": "plan-9/settings/headstone",
+     "x": 1300,
+     "y": 1470
+    },
+    {
+     "use": "plan-9/settings/cypress",
+     "x": 1420,
+     "y": 1600
+    },
+    {
+     "use": "plan-9/settings/ranch-house",
+     "x": 180,
+     "y": 1640,
+     "variant": "LIT"
+    },
+    {
+     "use": "plan-9/settings/patio-slab",
+     "x": 260,
+     "y": 1660
+    },
+    {
+     "use": "plan-9/settings/garden-chair",
+     "x": 560,
+     "y": 1690
+    },
+    {
+     "use": "plan-9/settings/low-fence",
+     "x": 760,
+     "y": 1690
+    },
+    {
+     "use": "plan-9/settings/grave-mist",
+     "x": 820,
+     "y": 1760,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "paula-trent": {
+     "use": "plan-9/cast/paula-trent"
+    },
+    "the-vampire-girl": {
+     "use": "plan-9/cast/the-vampire-girl"
+    },
+    "the-ghoul-man": {
+     "use": "plan-9/cast/the-ghoul-man"
+    }
+   },
+   "start": {
+    "paula-trent": [
+     470,
+     1700
+    ],
+    "the-vampire-girl": [
+     1050,
+     1690
+    ],
+    "the-ghoul-man": [
+     900,
+     1720
+    ]
+   },
+   "actions": [
+    {
+     "actor": "paula-trent",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "recoil"
+    },
+    {
+     "actor": "the-vampire-girl",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "advance",
+     "facing": "left"
+    },
+    {
+     "actor": "the-ghoul-man",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "advance",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "title": "The search party in the cemetery",
+   "place": "search",
+   "time": "night",
+   "camera": {
+    "x": 80,
+    "y": 1240,
+    "w": 1500
+   },
+   "pieces": [
+    {
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 200,
+     "y": 1600
+    },
+    {
+     "use": "plan-9/settings/flying-saucer",
+     "x": 1150,
+     "y": 1590,
+     "scale": 0.7,
+     "variant": "LANDED"
+    },
+    {
+     "use": "plan-9/settings/mausoleum",
+     "x": 820,
+     "y": 1610
+    },
+    {
+     "use": "plan-9/settings/cypress",
+     "x": 720,
+     "y": 1610
+    },
+    {
+     "use": "plan-9/settings/headstone",
+     "x": 300,
+     "y": 1500
+    },
+    {
+     "use": "plan-9/settings/leaning-cross",
+     "x": 400,
+     "y": 1500
+    },
+    {
+     "use": "plan-9/settings/headstone",
+     "x": 520,
+     "y": 1500,
+     "flip": true
+    },
+    {
+     "use": "plan-9/settings/leaning-cross",
+     "x": 640,
+     "y": 1500
+    },
+    {
+     "use": "plan-9/settings/police-sedan",
+     "x": 100,
+     "y": 1800,
+     "variant": "LIT"
+    },
+    {
+     "use": "plan-9/settings/grave-mist",
+     "x": 650,
+     "y": 1780,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "lieutenant-harper": {
+     "use": "plan-9/cast/lieutenant-harper",
+     "holds": {
+      "use": "plan-9/settings/police-torch",
+      "hand": "near"
+     }
+    },
+    "officer-kelton": {
+     "use": "plan-9/cast/officer-kelton"
+    },
+    "officer-larry": {
+     "use": "plan-9/cast/officer-larry"
+    },
+    "jeff-trent": {
+     "use": "plan-9/cast/jeff-trent"
+    },
+    "colonel-edwards": {
+     "use": "plan-9/cast/colonel-edwards"
+    },
+    "inspector-clay": {
+     "use": "plan-9/cast/inspector-clay"
+    }
+   },
+   "start": {
+    "lieutenant-harper": [
+     470,
+     1720
+    ],
+    "officer-kelton": [
+     380,
+     1730
+    ],
+    "officer-larry": [
+     560,
+     1740
+    ],
+    "jeff-trent": [
+     650,
+     1735
+    ],
+    "colonel-edwards": [
+     740,
+     1745
+    ],
+    "inspector-clay": [
+     960,
+     1730
+    ]
+   },
+   "actions": [
+    {
+     "actor": "lieutenant-harper",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "point"
+    },
+    {
+     "actor": "officer-kelton",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "officer-larry",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff-trent",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "advance",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "plan-nine",
+   "title": "Inside the saucer",
+   "place": "plan-nine",
+   "time": "lit",
+   "camera": {
+    "x": 250,
+    "y": 1350,
+    "w": 1050
+   },
+   "pieces": [
+    {
+     "use": "plan-9/interiors/saucer-hatch",
+     "x": 330,
+     "y": 1662
+    },
+    {
+     "use": "plan-9/interiors/hill-screen",
+     "x": 780,
+     "y": 1560
+    },
+    {
+     "use": "plan-9/interiors/relay-cabinet",
+     "x": 1120,
+     "y": 1710,
+     "variant": "LIT"
+    },
+    {
+     "use": "plan-9/interiors/control-desk",
+     "x": 700,
+     "y": 1765
+    }
+   ],
+   "actors": {
+    "colonel-edwards": {
+     "use": "plan-9/cast/colonel-edwards"
+    },
+    "jeff-trent": {
+     "use": "plan-9/cast/jeff-trent"
+    },
+    "lieutenant-harper": {
+     "use": "plan-9/cast/lieutenant-harper"
+    },
+    "eros": {
+     "use": "plan-9/cast/eros",
+     "holds": {
+      "use": "plan-9/interiors/hand-control",
+      "hand": "near"
+     }
+    },
+    "tanna": {
+     "use": "plan-9/cast/tanna"
+    }
+   },
+   "start": {
+    "colonel-edwards": [
+     470,
+     1760
+    ],
+    "jeff-trent": [
+     400,
+     1770
+    ],
+    "lieutenant-harper": [
+     330,
+     1775
+    ],
+    "eros": [
+     950,
+     1760
+    ],
+    "tanna": [
+     1040,
+     1765
+    ]
+   },
+   "actions": [
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "advance"
+    },
+    {
+     "actor": "jeff-trent",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "lieutenant-harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "arm-near": 95,
+      "elbow-near": 10
+     },
+     "facing": "left"
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "fire",
+   "title": "The burning disc",
+   "place": "fire",
+   "time": "night",
+   "camera": {
+    "x": 120,
+    "y": 1060,
+    "w": 1400
+   },
+   "pieces": [
+    {
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 400,
+     "y": 1610
+    },
+    {
+     "use": "plan-9/settings/mausoleum",
+     "x": 800,
+     "y": 1620
+    },
+    {
+     "use": "plan-9/settings/cypress",
+     "x": 1150,
+     "y": 1620
+    },
+    {
+     "use": "plan-9/settings/headstone",
+     "x": 480,
+     "y": 1510
+    },
+    {
+     "use": "plan-9/settings/leaning-cross",
+     "x": 600,
+     "y": 1510
+    },
+    {
+     "use": "plan-9/settings/headstone",
+     "x": 700,
+     "y": 1510,
+     "flip": true
+    },
+    {
+     "use": "plan-9/settings/leaning-cross",
+     "x": 1080,
+     "y": 1510
+    },
+    {
+     "use": "plan-9/settings/flying-saucer",
+     "x": 780,
+     "y": 1330,
+     "scale": 0.5,
+     "variant": "FIRE",
+     "glow": true
+    },
+    {
+     "use": "plan-9/settings/police-sedan",
+     "x": 160,
+     "y": 1800,
+     "variant": "LIT"
+    },
+    {
+     "use": "plan-9/settings/dust-heap",
+     "x": 620,
+     "y": 1760
+    },
+    {
+     "use": "plan-9/settings/dust-heap",
+     "x": 740,
+     "y": 1770
+    },
+    {
+     "use": "plan-9/settings/dust-heap",
+     "x": 880,
+     "y": 1765
+    }
+   ]
+  }
+ ]
+}

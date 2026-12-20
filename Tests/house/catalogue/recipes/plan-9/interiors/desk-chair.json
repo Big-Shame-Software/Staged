@@ -1,0 +1,165 @@
+{
+ "format": "house-recipe/1",
+ "name": "Desk chair",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#BE5B3E",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 48,
+  "h": 64
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "b",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "soft",
+   "name": "soft corner block",
+   "path": "M16 0H84Q100 0 100 16V84Q100 100 84 100H16Q0 100 0 84V16Q0 0 16 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "curl",
+   "name": "open curl",
+   "path": "M100 0V19H53Q20 19 20 50Q20 81 53 81H100V100H50Q0 100 0 50Q0 0 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 496,
+     "y": 954,
+     "w": 8,
+     "h": 21,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 964.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 478,
+     "y": 949,
+     "w": 46,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 501,
+      "y": 954
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "curl",
+     "x": 476,
+     "y": 916,
+     "w": 18,
+     "h": 39,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 485,
+      "y": 935.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "b",
+     "x": 478,
+     "y": 973,
+     "w": 23,
+     "h": 5,
+     "rotate": -11,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 489.5,
+      "y": 975.5
+     }
+    },
+    {
+     "piece": "b",
+     "x": 499,
+     "y": 973,
+     "w": 24,
+     "h": 5,
+     "rotate": 11,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 511,
+      "y": 975.5
+     }
+    },
+    {
+     "piece": "b",
+     "x": 488,
+     "y": 974,
+     "w": 13,
+     "h": 4,
+     "rotate": -17,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 494.5,
+      "y": 976
+     }
+    },
+    {
+     "piece": "b",
+     "x": 500,
+     "y": 974,
+     "w": 12,
+     "h": 4,
+     "rotate": 17,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 506,
+      "y": 976
+     }
+    }
+   ]
+  }
+ ]
+}

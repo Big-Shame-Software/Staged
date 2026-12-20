@@ -688,6 +688,14 @@ struct PlayerView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("reel.credit")
                 }
+                // a drawing that carries its story's licence shows it with the reel (house reels, D-0035)
+                ForEach(StageRunner.licences, id: \.self) { licence in
+                    Text("Drawings: \(licence)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("reel.licence")
+                }
             }
             List {
                 // Test entries exist only in DEBUG builds (see Player.init), so Release shows Bundled and Opened only.

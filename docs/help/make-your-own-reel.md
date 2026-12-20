@@ -250,6 +250,63 @@ At night, someone inside a house shows as a dark figure in the lit window of tha
 
 You should see: a dark figure in the lit window of the house, after someone has gone in.
 
+## House reels
+
+A house reel draws its people, animals and things from a catalogue of drawings, the house style Staged shares with HouseStyle. It uses the format `staging/2`, and its places have a `frame`. Everything else on this page still works the same in a `staging/1` reel.
+
+### A catalogue
+
+A catalogue is a folder with a `recipes` folder inside it. Each drawing in it has a path of three names: the production, the source and the drawing's own name, for example `treasure-island/cast/jim-hawkins`. Put `"catalogue"` at the top of the reel, with the catalogue folder's path from the reel's own folder:
+
+```json
+"catalogue": "../catalogue"
+```
+
+### The smallest house reel
+
+```json
+{
+  "format": "staging/2",
+  "title": "The Candle",
+  "credit": "An original by you",
+  "catalogue": "../catalogue",
+  "places": {
+    "inn": { "frame": "room", "time": "lit", "room": { "wall": "stone", "floor": "flags" } }
+  },
+  "scenes": [
+    {
+      "id": "one",
+      "place": "inn",
+      "camera": { "x": 360, "y": 1360, "w": 880 },
+      "actors": {
+        "jim": { "use": "treasure-island/cast/jim-hawkins",
+                 "holds": { "use": "treasure-island/interiors/candle", "hand": "near", "glow": true } }
+      },
+      "start": { "jim": [400, 1780] },
+      "actions": [
+        { "actor": "jim", "verb": "walk", "to": [650, 1780], "seconds": 3 },
+        { "actor": "jim", "verb": "stand", "seconds": 2, "pose": "point" }
+      ]
+    }
+  ]
+}
+```
+
+What the new words do:
+
+- **frame** is the kind of place: `open` land, a `street`, or a `room`. **time** is `day`, `sunset`, `night`, `storm`, `dim` or `lit`.
+- **use** names a drawing in the catalogue. A person always gets the house head.
+- **pieces** are things that stand still in the scene, each with a `use`, an `x` and a `y`. The `x` is the drawing's left edge and the `y` is where it stands.
+- **holds** puts a prop in a person's `near` or `far` hand, by the prop's own grip. A prop with `"glow": true` lights up.
+- **on** stands a piece, or an actor's `start`, on top of another piece, following its outline, curves and all. For example: `"start": { "tai": { "on": "couch", "x": 700 } }`.
+- **pose** holds a person in one of the house poses, such as `point`, `plead` or `kneel`, while they `stand`.
+
+You should see: Jim walks into the room with a lit candle, stops, and points.
+
+### Licences
+
+Some drawings come from stories with a licence of their own. When a reel uses one, its licence shows under the reel's credit. Staged's own catalogue only holds drawings it may share.
+
 ## Reference
 
 The rest of this page lists every word the app reads. It is written from the app's own tables, so it matches what the drawing accepts.

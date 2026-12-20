@@ -1,0 +1,23 @@
+{
+  "format": "staging/2",
+  "title": "House reel: on",
+  "credit": "A test reel from the test catalogue.",
+  "catalogue": "../catalogue",
+  "places": { "parlour": { "frame": "room", "time": "day", "room": { "wall": "paper", "floor": "carpet" } } },
+  "scenes": [
+    {
+      "id": "couch", "place": "parlour",
+      "camera": { "x": 400, "y": 1400, "w": 800 },
+      "pieces": [
+        { "id": "couch", "use": "turk-street/interiors/couch", "x": 560, "y": 1745 }
+      ],
+      "actors": {
+        "tai": { "use": "turk-street/cast/tai", "layer": 1 }
+      },
+      "start": { "tai": { "on": "couch", "x": 620 } },
+      "actions": [
+        { "actor": "tai", "verb": "stand", "seconds": 2 }
+      ]
+    }
+  ]
+}

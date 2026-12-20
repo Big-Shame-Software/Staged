@@ -1,0 +1,24 @@
+{
+  "format": "staging/2",
+  "title": "House reel: holds",
+  "credit": "A test reel from the test catalogue.",
+  "catalogue": "../catalogue",
+  "places": { "inn": { "frame": "room", "time": "lit", "room": { "wall": "stone", "floor": "flags" } } },
+  "scenes": [
+    {
+      "id": "grip", "place": "inn",
+      "camera": { "x": 360, "y": 1360, "w": 880 },
+      "actors": {
+        "jim": { "use": "treasure-island/cast/jim-hawkins",
+                 "holds": { "use": "treasure-island/interiors/island-map", "hand": "near" } },
+        "mrs": { "use": "treasure-island/cast/mrs-hawkins",
+                 "holds": { "use": "treasure-island/interiors/candle", "hand": "far", "glow": true } }
+      },
+      "start": { "jim": [500, 1780], "mrs": [800, 1770] },
+      "actions": [
+        { "actor": "jim", "verb": "stand", "seconds": 3, "pose": { "arm-near": 75, "elbow-near": 20 } },
+        { "actor": "mrs", "verb": "stand", "seconds": 3, "pose": { "arm-far": 60, "elbow-far": 40 } }
+      ]
+    }
+  ]
+}

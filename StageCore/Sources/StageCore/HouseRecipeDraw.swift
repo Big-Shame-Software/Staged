@@ -23,6 +23,9 @@ public struct HouseLook: Equatable {
     /// When set, a stroke's width is drawn at this many device pixels per unit of its width, whatever the zoom
     /// (HouseStyle's scenes keep their 2× strokes in a close camera shot); otherwise it scales with the drawing.
     public var strokePixelsPerUnit: CGFloat? = nil
+    /// The output's device pixels over the pixels the look is written for: the outlines, the head's pens and
+    /// `strokePixelsPerUnit` are all multiplied by it. 1 draws as HouseStyle does; a smaller picture uses less.
+    public var pixelScale: CGFloat = 1
 
     public init(shadeTouching: Bool, farParts: Bool, outlinePixels: CGFloat, minStroke: CGFloat = 4) {
         self.shadeTouching = shadeTouching; self.farParts = farParts
@@ -240,7 +243,7 @@ public enum HouseRecipeDraw {
     public static func draw(_ marks: [HouseMark], in ctx: CGContext, look: HouseLook = .scene) {
         let m = ctx.userSpaceToDeviceSpaceTransform
         let pxPerUnit = sqrt(abs(m.a * m.d - m.b * m.c))
-        let outline = pxPerUnit > 0 ? look.outlinePixels / pxPerUnit : 0
+        let outline = pxPerUnit > 0 ? look.outlinePixels * look.pixelScale / pxPerUnit : 0
         ctx.saveGState()
         ctx.setLineJoin(.round)
         for mark in marks {
@@ -261,7 +264,7 @@ public enum HouseRecipeDraw {
             case .stroke(let c, let w):
                 ctx.addPath(mark.path)
                 ctx.setLineCap(.round)
-                ctx.setLineWidth(look.strokePixelsPerUnit.map { pxPerUnit > 0 ? w * $0 / pxPerUnit : w } ?? w)
+                ctx.setLineWidth(look.strokePixelsPerUnit.map { pxPerUnit > 0 ? w * ($0 * look.pixelScale) / pxPerUnit : w } ?? w)
                 ctx.setStrokeColor(c.cgColor)
                 ctx.strokePath()
             case .pen(let fill, let stroke, let px, let round):
@@ -275,7 +278,7 @@ public enum HouseRecipeDraw {
                     ctx.setLineJoin(round ? .round : .miter)
                     ctx.setMiterLimit(4)
                     ctx.setLineCap(round ? .round : .butt)
-                    ctx.setLineWidth(px / pxPerUnit)
+                    ctx.setLineWidth(px * look.pixelScale / pxPerUnit)
                     ctx.setStrokeColor(s.cgColor)
                     ctx.strokePath()
                     ctx.setLineJoin(.round)

@@ -116,8 +116,10 @@ public struct HouseFrame {
     public var size: CGSize
     public var marks: [HouseMark] = []
 
-    /// Paints the frame into `ctx`, a bitmap of `size` pixels (y up, as CoreGraphics bitmaps are).
-    public func draw(in ctx: CGContext) {
+    /// Paints the frame into `ctx`, a bitmap of `size` pixels (y up, as CoreGraphics bitmaps are). `pixelScale` is
+    /// the bitmap's device pixels per unit over HouseStyle's own for this frame; it scales the outlines and pens,
+    /// which are measured in device pixels. At 1 the frame is drawn exactly as HouseStyle draws it.
+    public func draw(in ctx: CGContext, pixelScale: CGFloat = 1) {
         ctx.saveGState()
         let W = size.width, H = size.height
         ctx.translateBy(x: 0, y: H); ctx.scaleBy(x: 1, y: -1)
@@ -126,14 +128,18 @@ public struct HouseFrame {
         ctx.translateBy(x: (W - viewBox.width * k) / 2, y: (H - viewBox.height * k) / 2)
         ctx.scaleBy(x: k, y: k)
         ctx.translateBy(x: -viewBox.minX, y: -viewBox.minY)
-        HouseRecipeDraw.draw(marks, in: ctx, look: .sceneFrame)
+        var look = HouseLook.sceneFrame
+        look.pixelScale = pixelScale
+        HouseRecipeDraw.draw(marks, in: ctx, look: look)
         ctx.restoreGState()
     }
 }
 
 extension HouseScene {
     /// The frame as compose.py draws it. `drawing` finds a catalogue drawing by its path.
-    public func render(_ drawing: (String) throws -> HouseRecipe) throws -> HouseFrame {
+    /// `layoutOnly` stops once the camera, the items' places and the frame's size are settled (and any that cannot be
+    /// are refused), without making the marks: a reel's cheap check that a scene can be drawn.
+    public func render(_ drawing: (String) throws -> HouseRecipe, layoutOnly: Bool = false) throws -> HouseFrame {
         var items = self.items
         var recipes: [Int: HouseRecipe] = [:]
         func r(_ i: Int) throws -> HouseRecipe {
@@ -205,6 +211,7 @@ extension HouseScene {
         guard frame.size.width >= 1, frame.size.height >= 1, frame.size.width <= 16_384, frame.size.height <= 16_384 else {
             throw HouseRecipeError.tooBig("frame pixels")
         }
+        if layoutOnly { return frame }
         // compose.py prints the viewBox to one place; rain and snow take it unrounded
         let vb = frame.viewBox, rawViewBox = vb
         frame.viewBox = CGRect(x: r1(vb.minX), y: r1(vb.minY), width: r1(vb.width), height: r1(vb.height))
@@ -268,7 +275,8 @@ extension HouseScene {
         }
         if r.kind == "animal" {
             var pose = HouseAnimalPose()
-            if let p = it["pose"] as? String { pose = try HouseAnimalPose(named: p) }
+            if let p = it["_pose"] as? HouseAnimalPose { pose = p }       // a reel's computed pose (HouseReel); a scene file can't write one
+            else if let p = it["pose"] as? String { pose = try HouseAnimalPose(named: p) }
             else if var d = it["pose"] as? [String: Any] {
                 if let n = d.removeValue(forKey: "name") as? String { pose = try HouseAnimalPose(named: n, keys: d) }
                 else { pose = try HouseAnimalPose(keys: d) }
@@ -278,7 +286,8 @@ extension HouseScene {
         } else {
             var pose = HousePose()
             func joints(_ d: [String: Any]) -> [String: Double] { d.compactMapValues { num($0).map(Double.init) } }
-            if let p = it["pose"] as? String { pose = try HousePose(named: p) }
+            if let p = it["_pose"] as? HousePose { pose = p }
+            else if let p = it["pose"] as? String { pose = try HousePose(named: p) }
             else if var d = it["pose"] as? [String: Any] {
                 if let n = d.removeValue(forKey: "name") as? String { pose = try HousePose(named: n, joints: joints(d)) }
                 else { pose = try HousePose(joints: joints(d)) }

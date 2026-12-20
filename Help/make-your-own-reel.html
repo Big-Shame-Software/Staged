@@ -158,6 +158,51 @@ StageCore/.build/release/StageRender --check my-first.reel</code></p>
 <p>You should see: Mira walk to the door, the door open, and then Mira gone; in the next scene, Mira stands at the kitchen door.</p>
 <p>At night, someone inside a house shows as a dark figure in the lit window of that house, in the outdoor scenes after they went in.</p>
 <p>You should see: a dark figure in the lit window of the house, after someone has gone in.</p>
+<h2>House reels</h2>
+<p>A house reel draws its people, animals and things from a catalogue of drawings, the house style Staged shares with HouseStyle. It uses the format <code>staging/2</code>, and its places have a <code>frame</code>. Everything else on this page still works the same in a <code>staging/1</code> reel.</p>
+<h3>A catalogue</h3>
+<p>A catalogue is a folder with a <code>recipes</code> folder inside it. Each drawing in it has a path of three names: the production, the source and the drawing's own name, for example <code>treasure-island/cast/jim-hawkins</code>. Put <code>"catalogue"</code> at the top of the reel, with the catalogue folder's path from the reel's own folder:</p>
+<p><code>json
+"catalogue": "../catalogue"</code></p>
+<h3>The smallest house reel</h3>
+<p><code>json
+{
+  "format": "staging/2",
+  "title": "The Candle",
+  "credit": "An original by you",
+  "catalogue": "../catalogue",
+  "places": {
+    "inn": { "frame": "room", "time": "lit", "room": { "wall": "stone", "floor": "flags" } }
+  },
+  "scenes": [
+    {
+      "id": "one",
+      "place": "inn",
+      "camera": { "x": 360, "y": 1360, "w": 880 },
+      "actors": {
+        "jim": { "use": "treasure-island/cast/jim-hawkins",
+                 "holds": { "use": "treasure-island/interiors/candle", "hand": "near", "glow": true } }
+      },
+      "start": { "jim": [400, 1780] },
+      "actions": [
+        { "actor": "jim", "verb": "walk", "to": [650, 1780], "seconds": 3 },
+        { "actor": "jim", "verb": "stand", "seconds": 2, "pose": "point" }
+      ]
+    }
+  ]
+}</code></p>
+<p>What the new words do:</p>
+<ul>
+<li><strong>frame</strong> is the kind of place: <code>open</code> land, a <code>street</code>, or a <code>room</code>. <strong>time</strong> is <code>day</code>, <code>sunset</code>, <code>night</code>, <code>storm</code>, <code>dim</code> or <code>lit</code>.</li>
+<li><strong>use</strong> names a drawing in the catalogue. A person always gets the house head.</li>
+<li><strong>pieces</strong> are things that stand still in the scene, each with a <code>use</code>, an <code>x</code> and a <code>y</code>. The <code>x</code> is the drawing's left edge and the <code>y</code> is where it stands.</li>
+<li><strong>holds</strong> puts a prop in a person's <code>near</code> or <code>far</code> hand, by the prop's own grip. A prop with <code>"glow": true</code> lights up.</li>
+<li><strong>on</strong> stands a piece, or an actor's <code>start</code>, on top of another piece, following its outline, curves and all. For example: <code>"start": { "tai": { "on": "couch", "x": 700 } }</code>.</li>
+<li><strong>pose</strong> holds a person in one of the house poses, such as <code>point</code>, <code>plead</code> or <code>kneel</code>, while they <code>stand</code>.</li>
+</ul>
+<p>You should see: Jim walks into the room with a lit candle, stops, and points.</p>
+<h3>Licences</h3>
+<p>Some drawings come from stories with a licence of their own. When a reel uses one, its licence shows under the reel's credit. Staged's own catalogue only holds drawings it may share.</p>
 <h2>Reference</h2>
 <p>The rest of this page lists every word the app reads. It is written from the app's own tables, so it matches what the drawing accepts.</p>
 <p>This reference is generated from the engine by <code>StageRender --reference</code>. Do not edit it by hand.</p>
@@ -391,4 +436,29 @@ Reels that use a <code>cast</code> block name the format <code>staging/1</code> 
 <li><code>middle</code>: the usual view, and the default for any other value.</li>
 <li><code>wide</code> is not written in a reel; the app's Shot control shows it.</li>
 </ul>
+<h3>House reels (<code>staging/2</code>)</h3>
+<p>A reel named <code>staging/2</code> whose places have a <code>frame</code> is a house reel: HouseStyle's world, with drawings from a catalogue. A <code>staging/2</code> reel with no framed place is read as before. Every field is checked: an unknown field is reported and ignored, a bad item is left out and reported, and a reel with no scene that can be drawn does not open.</p>
+<ul>
+<li><strong>format</strong>: <code>staging/2</code>. <strong>title</strong>, <strong>credit</strong>, <strong>needs</strong>: text. <strong>places</strong>, <strong>scenes</strong>: below.</li>
+<li><strong>catalogue</strong>: a folder holding <code>recipes/</code>, relative to the reel file. Without it, the folders the app has set are searched in order.</li>
+<li><strong>a drawing</strong> is named by <code>use</code>, as <code>production/source/name</code> (for example <code>turk-street/cast/tai</code>): lower case letters, digits and hyphens, three names. Anything else is refused. A missing drawing is reported and its item left out.</li>
+<li><strong>licence</strong>: a drawing may carry the licence and credit of the story it comes from. The app lists the distinct licences of every drawing the reel uses, pieces, actors and held props alike.</li>
+</ul>
+<p>Places: <code>frame</code>, <code>time</code>, <code>env</code>, <code>room</code>, <code>rain</code>, <code>snowfall</code>.</p>
+<ul>
+<li><strong>frame</strong>: <code>open</code>, <code>street</code>, <code>room</code>; the default is <code>open</code>.</li>
+<li><strong>time</strong>: <code>day</code>, <code>sunset</code>, <code>night</code>, <code>storm</code>, <code>dim</code>, <code>lit</code>; the default is <code>day</code>. A scene may give its own <code>time</code>.</li>
+<li><strong>env</strong>, <strong>room</strong>, <strong>rain</strong>, <strong>snowfall</strong>: as HouseStyle's scenes write them (the water, road and kerb of an outdoor place, the wall, floor and openings of a room, the weather).</li>
+</ul>
+<p>Scene fields: <code>id</code>, <code>title</code>, <code>place</code>, <code>time</code>, <code>camera</code>, <code>pieces</code>, <code>actors</code>, <code>start</code>, <code>actions</code>. An <code>id</code> is different within the reel.</p>
+<ul>
+<li><strong>camera</strong>: <code>{ "x": 360, "y": 1360, "w": 880 }</code>, or <code>{ "fit": [ids] }</code> (with an optional <code>pad</code>), where an id names a piece or an actor. The picture shows exactly what the camera frames, in its own shape, as HouseStyle composes it.</li>
+<li><strong>pieces</strong>: things that stand still. Keys: <code>id</code>, <code>use</code>, <code>x</code>, <code>y</code>, <code>scale</code>, <code>flip</code>, <code>variant</code>, <code>glow</code>, <code>layer</code>, <code>on</code>, <code>sink</code>, <code>skip</code>, <code>solid</code>, <code>lean</code>, <code>head</code>. <code>x</code> is the drawing's left edge and <code>y</code> its ground line, in world units (a grown-up is about 115 tall). <code>on</code> names another piece's <code>id</code> and stands on its outline, <code>sink</code> units into it.</li>
+<li><strong>actors</strong>: a name for each, and a block with <code>use</code>, <code>scale</code>, <code>variant</code>, <code>head</code>, <code>glow</code>, <code>layer</code>, <code>holds</code>. <code>use</code> is any drawing: a person, a figure or an animal. <code>holds</code> is <code>{ "use": …, "hand": "near" or "far", "glow": … }</code> and is for people only.</li>
+<li><strong>start</strong>: each actor's place: <code>[x, y]</code>, or <code>{ "on": a piece's id, "x": … }</code> to stand on that piece's outline.</li>
+<li><strong>actions</strong>: in order for each actor, with <code>actor</code>, <code>verb</code>, <code>to</code>, <code>seconds</code>, <code>pose</code>, <code>facing</code>. <code>seconds</code> defaults to 3 and is at most 3600. <code>facing</code> is <code>left</code> or <code>right</code>.</li>
+</ul>
+<p>A verb is read by meaning, as in <code>staging/1</code>. One that reads as <code>walk</code>, <code>enter</code> or <code>run</code> walks from where the actor is to <code>to</code>, in a straight line over <code>seconds</code>, facing the way it goes; every other verb stands where the actor is, in the action's <code>pose</code>, or upright with none. An actor stands in its last pose and facing before its first action and after its last. A scene lasts as long as its busiest actor's actions added together, and at least 1 second.</p>
+<p>Person poses: <code>advance</code>, <code>climb</code>, <code>kneel</code>, <code>listen</code>, <code>plead</code>, <code>point</code>, <code>recoil</code>, <code>shelter</code>, <code>sit</code>, <code>threaten</code>. A pose is a name, or <code>{ "name": …, joint: degrees }</code>; the joints are <code>arm-far</code>, <code>arm-near</code>, <code>drop</code>, <code>elbow-far</code>, <code>elbow-near</code>, <code>knee-far</code>, <code>knee-near</code>, <code>lean</code>, <code>leg-far</code>, <code>leg-near</code>.</p>
+<p>Animal poses: <code>alert</code>, <code>fly</code>, <code>graze</code>, <code>lie</code>, <code>peck</code>, <code>run</code>, <code>sit</code>, <code>sniff</code>, <code>stand</code>, <code>walk</code>. The joints are <code>head</code>, <code>knee-back-far</code>, <code>knee-back-near</code>, <code>knee-far</code>, <code>knee-front-far</code>, <code>knee-front-near</code>, <code>knee-near</code>, <code>leg-back-far</code>, <code>leg-back-near</code>, <code>leg-far</code>, <code>leg-front-far</code>, <code>leg-front-near</code>, <code>leg-near</code>, <code>neck</code>, <code>pitch</code>, <code>tail</code>, <code>wing-far</code>, <code>wing-near</code>, and <code>neck</code> may be <code>reach</code>, <code>pitch</code> may be <code>sit</code>.</p>
 </body></html>

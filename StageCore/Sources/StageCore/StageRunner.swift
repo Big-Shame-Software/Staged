@@ -9,6 +9,7 @@ public enum StageRunner {
     private static var titles: [String] = []
     private static var skies: [StageSky] = []
     private static var reelTotal: Double = 0
+    private static var house: HouseReel? = nil   // set while a house reel (staging/2 with framed places) is open
     private static var reelIs12 = false   // a staging/1 reel (or an alias): its snow follows the reel clock (Phase 4)
 
     /// Opens a staging file. Returns the scene ids in file order, or throws with a readable message.
@@ -16,6 +17,18 @@ public enum StageRunner {
     public static func open(_ path: String) throws -> [String] {
         stageFallbackLog.removeAll()
         stageCastProblems.removeAll()
+        if HouseReel.peekIsHouseReel(path) {
+            do {
+                let reel = try HouseReel(path: path)
+                house = reel
+                scenes = []; titles = reel.sceneTitles; skies = []; reelTotal = 0; reelIs12 = false
+                stageCastProblems += reel.problems
+                stageFallbackLog += reel.fallbacks
+                return reel.sceneIDs
+            } catch {
+                throw StageRunnerError(message: (error as? StageError)?.message ?? "the file could not be read as a staging file")
+            }
+        }
         let loaded: [StageScene]
         do {
             loaded = try StagePlay.load(path).scenes
@@ -23,6 +36,7 @@ public enum StageRunner {
             throw StageRunnerError(message: (error as? StageError)?.message ?? "the file could not be read as a staging file")
         }
         guard !loaded.isEmpty else { throw StageRunnerError(message: "the staging file has no scenes") }
+        house = nil
         scenes = loaded
         titles = sceneTitles(path)
         // the reel's sky block (staging/1.2) and the reel's length, which the sky's arc is measured against
@@ -63,6 +77,7 @@ public enum StageRunner {
 
     /// Seconds a scene takes (its longest actor's action time).
     public static func duration(sceneIndex i: Int) -> Double {
+        if let h = house { return h.duration(scene: i) }
         guard scenes.indices.contains(i) else { return 0 }
         return StagePlay.duration(scenes[i])
     }
@@ -70,6 +85,7 @@ public enum StageRunner {
     /// The frame of a scene at scene time t, or nil if it cannot be drawn. `clock` is the reel clock (time since the reel
     /// started): the reel's sky is drawn only when it is given.
     public static func image(sceneIndex i: Int, t: Double, shot: StageShot? = nil, clock: Double? = nil) -> CGImage? {
+        if let h = house { return h.image(scene: i, t: t) }
         guard scenes.indices.contains(i) else { return nil }
         return StagePlay.image(scenes[i], t: t, shot: shot, clock: clock, sky: skies, reelTotal: reelTotal,
                                builtBefore: builtBefore(sceneIndex: i), animateSnow: reelIs12,
@@ -79,7 +95,7 @@ public enum StageRunner {
     /// The house parts standing before scene i: those built by the earlier scenes at the same place, and those the
     /// earlier scenes and this scene's "built" key start with. A pure function of the reel, so scrubbing agrees.
     public static func builtBefore(sceneIndex i: Int) -> Set<String> {
-        guard scenes.indices.contains(i) else { return [] }
+        guard house == nil, scenes.indices.contains(i) else { return [] }
         let place = scenes[i].place.name
         var out = Set<String>()
         for j in 0..<i where scenes[j].place.name == place {
@@ -90,7 +106,7 @@ public enum StageRunner {
 
     /// The film as one timeline: each scene at least a second long, the same rule the app's player uses.
     public static func timeline() -> StageTimeline {
-        StageTimeline(durations: scenes.indices.map { max(1, duration(sceneIndex: $0)) })
+        StageTimeline(durations: (0..<(house?.sceneCount ?? scenes.count)).map { max(1, duration(sceneIndex: $0)) })
     }
 
     /// The reel clock (time since the reel started) of scene i at its local time t.
@@ -106,6 +122,10 @@ public enum StageRunner {
         let i = tl.index(at: c)
         return (image(sceneIndex: i, t: tl.localTime(at: c), shot: shot, clock: c), i)
     }
+
+    /// The distinct licences of the drawings the open reel uses (a house reel's catalogue drawings), in first-use
+    /// order; empty for a staging/1 reel.
+    public static var licences: [String] { house?.licences ?? [] }
 
     /// Every fallback logged so far, in order (verbs and words replaced or dropped, and the print choices).
     public static var fallbackLog: [String] { stageFallbackLog }

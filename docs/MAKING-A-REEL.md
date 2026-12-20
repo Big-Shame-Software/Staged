@@ -252,6 +252,63 @@ At night, someone inside a house shows as a dark figure in the lit window of tha
 
 You should see: a dark figure in the lit window of the house, after someone has gone in.
 
+## House reels
+
+A house reel draws its people, animals and things from a catalogue of drawings, the house style Staged shares with HouseStyle. It uses the format `staging/2`, and its places have a `frame`. Everything else on this page still works the same in a `staging/1` reel.
+
+### A catalogue
+
+A catalogue is a folder with a `recipes` folder inside it. Each drawing in it has a path of three names: the production, the source and the drawing's own name, for example `treasure-island/cast/jim-hawkins`. Put `"catalogue"` at the top of the reel, with the catalogue folder's path from the reel's own folder:
+
+```json
+"catalogue": "../catalogue"
+```
+
+### The smallest house reel
+
+```json
+{
+  "format": "staging/2",
+  "title": "The Candle",
+  "credit": "An original by you",
+  "catalogue": "../catalogue",
+  "places": {
+    "inn": { "frame": "room", "time": "lit", "room": { "wall": "stone", "floor": "flags" } }
+  },
+  "scenes": [
+    {
+      "id": "one",
+      "place": "inn",
+      "camera": { "x": 360, "y": 1360, "w": 880 },
+      "actors": {
+        "jim": { "use": "treasure-island/cast/jim-hawkins",
+                 "holds": { "use": "treasure-island/interiors/candle", "hand": "near", "glow": true } }
+      },
+      "start": { "jim": [400, 1780] },
+      "actions": [
+        { "actor": "jim", "verb": "walk", "to": [650, 1780], "seconds": 3 },
+        { "actor": "jim", "verb": "stand", "seconds": 2, "pose": "point" }
+      ]
+    }
+  ]
+}
+```
+
+What the new words do:
+
+- **frame** is the kind of place: `open` land, a `street`, or a `room`. **time** is `day`, `sunset`, `night`, `storm`, `dim` or `lit`.
+- **use** names a drawing in the catalogue. A person always gets the house head.
+- **pieces** are things that stand still in the scene, each with a `use`, an `x` and a `y`. The `x` is the drawing's left edge and the `y` is where it stands.
+- **holds** puts a prop in a person's `near` or `far` hand, by the prop's own grip. A prop with `"glow": true` lights up.
+- **on** stands a piece, or an actor's `start`, on top of another piece, following its outline, curves and all. For example: `"start": { "tai": { "on": "couch", "x": 700 } }`.
+- **pose** holds a person in one of the house poses, such as `point`, `plead` or `kneel`, while they `stand`.
+
+You should see: Jim walks into the room with a lit candle, stops, and points.
+
+### Licences
+
+Some drawings come from stories with a licence of their own. When a reel uses one, its licence shows under the reel's credit. Staged's own catalogue only holds drawings it may share.
+
 ## Reference
 
 The rest of this page lists every word the app reads. It is written from the app's own tables, so it matches what the drawing accepts.
@@ -512,3 +569,32 @@ A scene's `gags` is a list. Times are seconds from the start of the scene.
 - `close`: tight on the middle of the scene.
 - `middle`: the usual view, and the default for any other value.
 - `wide` is not written in a reel; the app's Shot control shows it.
+
+### House reels (`staging/2`)
+
+A reel named `staging/2` whose places have a `frame` is a house reel: HouseStyle's world, with drawings from a catalogue. A `staging/2` reel with no framed place is read as before. Every field is checked: an unknown field is reported and ignored, a bad item is left out and reported, and a reel with no scene that can be drawn does not open.
+
+- **format**: `staging/2`. **title**, **credit**, **needs**: text. **places**, **scenes**: below.
+- **catalogue**: a folder holding `recipes/`, relative to the reel file. Without it, the folders the app has set are searched in order.
+- **a drawing** is named by `use`, as `production/source/name` (for example `turk-street/cast/tai`): lower case letters, digits and hyphens, three names. Anything else is refused. A missing drawing is reported and its item left out.
+- **licence**: a drawing may carry the licence and credit of the story it comes from. The app lists the distinct licences of every drawing the reel uses, pieces, actors and held props alike.
+
+Places: `frame`, `time`, `env`, `room`, `rain`, `snowfall`.
+
+- **frame**: `open`, `street`, `room`; the default is `open`.
+- **time**: `day`, `sunset`, `night`, `storm`, `dim`, `lit`; the default is `day`. A scene may give its own `time`.
+- **env**, **room**, **rain**, **snowfall**: as HouseStyle's scenes write them (the water, road and kerb of an outdoor place, the wall, floor and openings of a room, the weather).
+
+Scene fields: `id`, `title`, `place`, `time`, `camera`, `pieces`, `actors`, `start`, `actions`. An `id` is different within the reel.
+
+- **camera**: `{ "x": 360, "y": 1360, "w": 880 }`, or `{ "fit": [ids] }` (with an optional `pad`), where an id names a piece or an actor. The picture shows exactly what the camera frames, in its own shape, as HouseStyle composes it.
+- **pieces**: things that stand still. Keys: `id`, `use`, `x`, `y`, `scale`, `flip`, `variant`, `glow`, `layer`, `on`, `sink`, `skip`, `solid`, `lean`, `head`. `x` is the drawing's left edge and `y` its ground line, in world units (a grown-up is about 115 tall). `on` names another piece's `id` and stands on its outline, `sink` units into it.
+- **actors**: a name for each, and a block with `use`, `scale`, `variant`, `head`, `glow`, `layer`, `holds`. `use` is any drawing: a person, a figure or an animal. `holds` is `{ "use": …, "hand": "near" or "far", "glow": … }` and is for people only.
+- **start**: each actor's place: `[x, y]`, or `{ "on": a piece's id, "x": … }` to stand on that piece's outline.
+- **actions**: in order for each actor, with `actor`, `verb`, `to`, `seconds`, `pose`, `facing`. `seconds` defaults to 3 and is at most 3600. `facing` is `left` or `right`.
+
+A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` or `run` walks from where the actor is to `to`, in a straight line over `seconds`, facing the way it goes; every other verb stands where the actor is, in the action's `pose`, or upright with none. An actor stands in its last pose and facing before its first action and after its last. A scene lasts as long as its busiest actor's actions added together, and at least 1 second.
+
+Person poses: `advance`, `climb`, `kneel`, `listen`, `plead`, `point`, `recoil`, `shelter`, `sit`, `threaten`. A pose is a name, or `{ "name": …, joint: degrees }`; the joints are `arm-far`, `arm-near`, `drop`, `elbow-far`, `elbow-near`, `knee-far`, `knee-near`, `lean`, `leg-far`, `leg-near`.
+
+Animal poses: `alert`, `fly`, `graze`, `lie`, `peck`, `run`, `sit`, `sniff`, `stand`, `walk`. The joints are `head`, `knee-back-far`, `knee-back-near`, `knee-far`, `knee-front-far`, `knee-front-near`, `knee-near`, `leg-back-far`, `leg-back-near`, `leg-far`, `leg-front-far`, `leg-front-near`, `leg-near`, `neck`, `pitch`, `tail`, `wing-far`, `wing-near`, and `neck` may be `reach`, `pitch` may be `sit`.

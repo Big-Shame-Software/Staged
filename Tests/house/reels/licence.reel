@@ -1,0 +1,13 @@
+{
+  "format": "staging/2",
+  "title": "House reel: licence",
+  "credit": "A test reel with a made-up licence, from the test folder.",
+  "catalogue": "licensed",
+  "places": { "yard": { "frame": "open", "time": "day" } },
+  "scenes": [
+    {
+      "id": "stone", "place": "yard",
+      "pieces": [ { "use": "test/settings/licensed-stone", "x": 400, "y": 1700 } ]
+    }
+  ]
+}

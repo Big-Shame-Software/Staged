@@ -274,17 +274,56 @@ public enum StageReference {
         out.append("- `middle`: the usual view, and the default for any other value.")
         out.append("- `wide` is not written in a reel; the app's Shot control shows it.")
         out.append("")
+        out += houseReelSection()
         return out.joined(separator: "\n")
+    }
+
+    /// The house reels' part of the reference (a `staging/2` reel with framed places), from the loader's own tables.
+    static func houseReelSection() -> [String] {
+        func list(_ xs: [String]) -> String { xs.map { "`\($0)`" }.joined(separator: ", ") }
+        var out: [String] = []
+        out.append("### House reels (`staging/2`)")
+        out.append("")
+        out.append("A reel named `\(HouseReel.format)` whose places have a `frame` is a house reel: HouseStyle's world, with drawings from a catalogue. A `staging/2` reel with no framed place is read as before. Every field is checked: an unknown field is reported and ignored, a bad item is left out and reported, and a reel with no scene that can be drawn does not open.")
+        out.append("")
+        out.append("- **format**: `\(HouseReel.format)`. **title**, **credit**, **needs**: text. **places**, **scenes**: below.")
+        out.append("- **catalogue**: a folder holding `recipes/`, relative to the reel file. Without it, the folders the app has set are searched in order.")
+        out.append("- **a drawing** is named by `use`, as `production/source/name` (for example `turk-street/cast/tai`): lower case letters, digits and hyphens, three names. Anything else is refused. A missing drawing is reported and its item left out.")
+        out.append("- **licence**: a drawing may carry the licence and credit of the story it comes from. The app lists the distinct licences of every drawing the reel uses, pieces, actors and held props alike.")
+        out.append("")
+        out.append("Places: \(list(HouseReel.placeKeys)).")
+        out.append("")
+        out.append("- **frame**: \(list(HouseReel.frames)); the default is `open`.")
+        out.append("- **time**: \(list(HouseReel.times)); the default is `day`. A scene may give its own `time`.")
+        out.append("- **env**, **room**, **rain**, **snowfall**: as HouseStyle's scenes write them (the water, road and kerb of an outdoor place, the wall, floor and openings of a room, the weather).")
+        out.append("")
+        out.append("Scene fields: \(list(HouseReel.sceneKeys)). An `id` is different within the reel.")
+        out.append("")
+        out.append("- **camera**: `{ \"x\": 360, \"y\": 1360, \"w\": 880 }`, or `{ \"fit\": [ids] }` (with an optional `pad`), where an id names a piece or an actor. The picture shows exactly what the camera frames, in its own shape, as HouseStyle composes it.")
+        out.append("- **pieces**: things that stand still. Keys: \(list(HouseReel.pieceKeys)). `x` is the drawing's left edge and `y` its ground line, in world units (a grown-up is about 115 tall). `on` names another piece's `id` and stands on its outline, `sink` units into it.")
+        out.append("- **actors**: a name for each, and a block with \(list(HouseReel.actorKeys)). `use` is any drawing: a person, a figure or an animal. `holds` is `{ \"use\": …, \"hand\": \"near\" or \"far\", \"glow\": … }` and is for people only.")
+        out.append("- **start**: each actor's place: `[x, y]`, or `{ \"on\": a piece's id, \"x\": … }` to stand on that piece's outline.")
+        out.append("- **actions**: in order for each actor, with \(list(HouseReel.actionKeys)). `seconds` defaults to \(Int(HouseReel.defaultSeconds)) and is at most \(Int(StagePlay.maxActionSeconds)). `facing` is `left` or `right`.")
+        out.append("")
+        out.append("A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` or `run` walks from where the actor is to `to`, in a straight line over `seconds`, facing the way it goes; every other verb stands where the actor is, in the action's `pose`, or upright with none. An actor stands in its last pose and facing before its first action and after its last. A scene lasts as long as its busiest actor's actions added together, and at least 1 second.")
+        out.append("")
+        out.append("Person poses: \(list(HousePose.named.keys.sorted())). A pose is a name, or `{ \"name\": …, joint: degrees }`; the joints are \(list(HousePose.jointNames.sorted())).")
+        out.append("")
+        out.append("Animal poses: \(list(HouseAnimalPose.named.keys.sorted())). The joints are \(list(HouseAnimalPose.jointNames.sorted())), and `neck` may be `reach`, `pitch` may be `sit`.")
+        out.append("")
+        return out
     }
 
     /// Checks one reel file: its structure (`problems`), then a load and a draw of every scene (its fallbacks).
     public static func check(_ path: String) -> Check {
+        if HouseReel.peekIsHouseReel(path) { return HouseReel.check(path) }      // read safely: never a FIFO or a device
         guard let data = FileManager.default.contents(atPath: path) else {
             return Check(problems: ["the file cannot be read"], fallbacks: [], scenes: 0)
         }
         guard let top = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             return Check(problems: ["the file is not a JSON object"], fallbacks: [], scenes: 0)
         }
+        if HouseReel.isHouseReel(top) { return HouseReel.check(path) }
         var problems: [String] = []
         // the cast problems are found while the file loads (below); the shared reader gives the same actors as the loader
         var placeholders: [String] = []   // names the kit does not draw: drawn as a plain dome, so a fallback, not a problem

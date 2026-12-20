@@ -1,0 +1,26 @@
+
+{
+  "format": "staging/2",
+  "title": "The Candle",
+  "credit": "An original by you",
+  "catalogue": "../catalogue",
+  "places": {
+    "inn": { "frame": "room", "time": "lit", "room": { "wall": "stone", "floor": "flags" } }
+  },
+  "scenes": [
+    {
+      "id": "one",
+      "place": "inn",
+      "camera": { "x": 360, "y": 1360, "w": 880 },
+      "actors": {
+        "jim": { "use": "treasure-island/cast/jim-hawkins",
+                 "holds": { "use": "treasure-island/interiors/candle", "hand": "near", "glow": true } }
+      },
+      "start": { "jim": [400, 1780] },
+      "actions": [
+        { "actor": "jim", "verb": "walk", "to": [650, 1780], "seconds": 3 },
+        { "actor": "jim", "verb": "stand", "seconds": 2, "pose": "point" }
+      ]
+    }
+  ]
+}

@@ -480,3 +480,41 @@ Staged does not print the scene's title in the header band, as HouseStyle's fram
 - Treatment A and C skies, the placeholder sky, and the rejected night rim (D-0061) are not ported.
 - A scene from outside the app is bounded where compose.py trusts its own files: every number within ±100,000, a scale above 0 and up to 100, a camera at least 10 wide, weather density 0.01 to 100, at most 500 items, a frame at most 16,384 pixels a side and 20,000 units tall. An `on` naming a missing item or one without a ground point, an empty `fit`, or a scene where everything stands on something else is an error. An empty rain or snow table is no weather, and a repeated id names the last item, as in Python.
 **Verified:** Scene golden test: 10 of 10 frames, the worst with 0.11% of pixels differing. Nearly all of that is the title text. The rest is hairline edges on slanted columns and 99 pixels on a held map in a dim room. CRC-32 and the random numbers (`random`, `uniform`, `choice`) were checked against CPython's values. An independent review (Sonnet) found traps on hostile scene JSON and a stroke rule leaking into `.scene`; both are fixed, with tests that the hostile scenes are refused. Lightbox deck house-world-a5-2026-12-20: the owner rated all six frames (one per production) 5 of 5, "the same".
+
+## D-0035 — House reels: the house words in `staging/2`
+
+Date: 2026-12-20
+Status: Implemented
+Approval: Agent-selected, not user-approved
+Made by: lead (design); implementation-specialist (Sonnet) builds it
+
+**Decision:** A `staging/2` reel whose places have a `frame` is a **house reel**. `StageRunner` opens it with a new `HouseReel` and draws it with A5's `HouseScene`. Every other reel, and all of `staging/1`, takes the path it took before.
+- **Places** take HouseScene's world: `frame` (open, street, room), `time` (day, sunset, night, storm, dim, lit), `env`, `room`, `rain`, `snowfall`. A scene may override `time`.
+- **Pieces and actors name catalogue drawings:** `"use": "<production>/<source>/<name>"`, from the reel's own `catalogue` folder or the host's list. An item's `x` is the drawing's left edge and `y` its ground line, as in HouseStyle.
+- **Actors hold props** by their grip (`holds`, near or far hand). They stand on another drawing's outline, arcs included (`on`, and `start` with `on`).
+- **Licences:** a drawing's `licence` is collected and shown with the reel.
+- **Actions:** `walk` (the A3/A4 matched walk, facing the way it goes) and `stand` with an optional house `pose`. Other verbs are read by meaning and stand.
+- **Frames** are drawn at the player's size (1280 wide, in the frame's own shape, so the player shows exactly HouseStyle's view), with HouseStyle's device-pixel widths scaled to match (`HouseLook.pixelScale`).
+- **Checking:** `--check` and the generated reference cover the house words.
+- **Not in this step:** the rest of D-0024's `staging/2` (recipe/1 pieces, buildings, script order, balloons, cards) is unchanged by this. Its words, when written in a house reel, are reported as not in this version.
+**Why:** Step A6. The words come from HouseStyle's plan, and the shape fits D-0024's place and scene blocks (a place with a `frame`, pieces placed at a position). HouseStyle's converter (A7) can then write a production's scenes almost one to one: per-scene pieces, poses held by `stand`.
+**Alternatives:** Build all of D-0024's `staging/2` first (months of work, not this step). Use `house-scene/1` itself as the reel format (no motion, no actors, and not the format D-0024 promises).
+**Consequences:** House reels draw on the house path only; mixing a 0.1.0 place with house drawings in one scene isn't offered. The app has no export, so "kept with any export" has nothing to apply to yet. HouseStyle's `status` (approved only in a finished reel) isn't checked yet.
+- **Safety:** a reel and its drawings are read only as plain files within their size limits, with symlinks resolved. A drawing must resolve inside its catalogue's `recipes/`, and `use` is three lower-case names. Floods are capped: 500 items a scene, 20,000 across the reel, and 200 problems listed. Every number is bounded, and a scale runs from 0.001 to 100.
+- **App:** the sidebar shows each licence under the reel's credit ("Drawings: …").
+**Verified:**
+- **HouseReelTests (12):**
+  - a reel scene draws pixel-identical to HouseScene at full size;
+  - the walk moves;
+  - a held prop sits at the hand;
+  - feet stand on a piece's outline (±3);
+  - licences are listed;
+  - opening a `staging/1` reel after a house reel leaves nothing behind;
+  - outline width scales with the output (2.8 px at scale 1, 1.4 at 0.5);
+  - every bad reel in the brief is refused or reported, symlinks and FIFOs included;
+  - a 500-scene reel opens in under a second in a debug build.
+- **Test reels:** four, one per word (`use`, `holds`, `on`, `licence`), plus the guide's own example (`guide.reel`). Each passes `StageRender --check` and renders.
+- **Reference:** `StageRender --reference` is unchanged for `staging/1`.
+- **Gate:** passes, with 744 of 744 parity stills identical.
+- **Not yet seen:** the licence line in the running app.
+- **Reviews:** the implementation was reviewed independently (Sonnet). Its findings (open-time floods, symlinks, the trial render's cost, unchecked fields and weak tests) are fixed.

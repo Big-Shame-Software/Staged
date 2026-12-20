@@ -178,6 +178,9 @@ public struct HouseRecipe {
     public let pieceOrder: [String]
     public let steps: [HouseStep]
     public let houseHead: HouseHeadSpec?
+    /// The source story's licence and credit, when the drawing carries one (a string, or an object's string values
+    /// joined); nil when it has none.
+    public let licence: String?
 
     /// People (and figures) get the house head in place of their drawn head, face, hair and hat.
     public var isPerson: Bool { kind == "person" || kind == "figure" }
@@ -255,6 +258,14 @@ public struct HouseRecipe {
             guard let d = hh as? [String: Any] else { throw HouseRecipeError.bad("house_head") }
             houseHead = try HouseHeadSpec(json: d)
         } else { houseHead = nil }
+
+        if let l = o["licence"] {
+            if let s = l as? String { licence = s.isEmpty ? nil : s }
+            else if let d = l as? [String: Any] {
+                let j = d.keys.sorted().compactMap { d[$0] as? String }.filter { !$0.isEmpty }.joined(separator: "; ")
+                licence = j.isEmpty ? nil : j
+            } else { throw HouseRecipeError.bad("licence") }
+        } else { licence = nil }
     }
 }
 

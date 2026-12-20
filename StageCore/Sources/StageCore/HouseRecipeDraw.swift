@@ -48,6 +48,12 @@ public struct HouseMark {
     public let part: String
     /// The placed piece it came from (`step`, index in the step's `add`), or nil for the house head.
     public let source: (step: Int, index: Int)?
+    /// Only what falls inside this shape is painted (a limb split at its elbow or knee, HouseRig).
+    public var clip: CGPath? = nil
+
+    public init(path: CGPath, paint: Paint, part: String, source: (step: Int, index: Int)?, clip: CGPath? = nil) {
+        self.path = path; self.paint = paint; self.part = part; self.source = source; self.clip = clip
+    }
 }
 
 public enum HouseRecipeDraw {
@@ -193,14 +199,8 @@ public enum HouseRecipeDraw {
             guard let p = r.pieces[a.piece] else { continue }
             var t = place(a)
             guard let path = p.path.copy(using: &t) else { continue }
-            let c = colour[e.step][e.index]
-            let paint: HouseMark.Paint
-            if p.fill {
-                paint = .fill(c, edge: c == .ink ? nil : c.darker(0.55))
-            } else {
-                paint = .stroke(c, width: max(p.strokeWidth * min(a.w, a.h) / 100, look.minStroke))
-            }
-            out.append(HouseMark(path: path, paint: paint, part: a.part, source: (e.step, e.index)))
+            out.append(HouseMark(path: path, paint: paint(p, a, colour[e.step][e.index], look: look), part: a.part,
+                                 source: (e.step, e.index)))
         }
         if let h = head?.add {
             let spec = (r.houseHead ?? HouseHeadSpec()).resolved(variants: r.variants.filter(variants.contains))
@@ -214,6 +214,13 @@ public enum HouseRecipeDraw {
         return out
     }
 
+    /// How a placed piece is painted in colour `c`: filled and outlined at 55% (black isn't outlined), or a stroke
+    /// never thinner than the look's minimum.
+    static func paint(_ p: HousePiece, _ a: HousePlacement, _ c: HouseRGB, look: HouseLook) -> HouseMark.Paint {
+        p.fill ? .fill(c, edge: c == .ink ? nil : c.darker(0.55))
+               : .stroke(c, width: max(p.strokeWidth * min(a.w, a.h) / 100, look.minStroke))
+    }
+
     /// Paints marks into `ctx`, whose user space is the recipe's canvas (y down). Outlines are `look.outlinePixels`
     /// device pixels wide whatever the scale.
     public static func draw(_ marks: [HouseMark], in ctx: CGContext, look: HouseLook = .scene) {
@@ -223,6 +230,8 @@ public enum HouseRecipeDraw {
         ctx.saveGState()
         ctx.setLineJoin(.round)
         for mark in marks {
+            if let clip = mark.clip { ctx.saveGState(); ctx.addPath(clip); ctx.clip() }
+            defer { if mark.clip != nil { ctx.restoreGState() } }
             switch mark.paint {
             case .fill(let c, let edge):
                 ctx.addPath(mark.path)

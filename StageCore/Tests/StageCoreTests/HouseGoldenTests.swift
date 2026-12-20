@@ -27,11 +27,6 @@ final class HouseGoldenTests: XCTestCase {
     // render.py's strip layout, in its layout units (the PNG is twice this)
     static let RENDER: CGFloat = 2, DRAW_W: CGFloat = 220, DRAW_H: CGFloat = 240, PAD: CGFloat = 10, TOP: CGFloat = 28
 
-    /// Reference strips HouseStyle drew without the production's heads file, so their people wear the default house
-    /// head (skin2, short) instead of the one their recipe names (D-0031). Those are compared drawn with the default
-    /// head; the test fails once the references are redrawn, so this list can't outlive the fault.
-    static let staleHeads = ["recipes/frankenstein/cast/"]
-
     struct Result { let name: String; let path: String; let diff: Int; let ink: Int; var share: Double { Double(diff) / Double(max(ink, 1)) } }
 
     func testEveryExportedRecipeMatchesItsReference() throws {
@@ -43,19 +38,11 @@ final class HouseGoldenTests: XCTestCase {
             let pid = p["id"] as! String
             for d in p["drawings"] as! [[String: Any]] {
                 let rel = d["recipe"] as! String                              // recipes/<production>/<source>/<name>.json
-                let data = try Data(contentsOf: Self.house.appendingPathComponent("catalogue").appendingPathComponent(rel))
-                var recipe = try HouseRecipe(data: data)
+                let recipe = try HouseRecipe(data: Data(contentsOf: Self.house.appendingPathComponent("catalogue").appendingPathComponent(rel)))
                 let ref = Self.house.appendingPathComponent("reference").appendingPathComponent(rel)
                     .deletingPathExtension().appendingPathExtension("png")
                 XCTAssertTrue(rel.hasPrefix("recipes/\(pid)/"))
                 let key = String(rel.dropFirst("recipes/".count).dropLast(5))
-                if Self.staleHeads.contains(where: rel.hasPrefix) {
-                    let real = try compare(recipe, reference: ref, key: key, out: nil)
-                    XCTAssertGreaterThan(real.share, Self.tolerance, "\(key): its reference now shows its own house head; drop it from staleHeads")
-                    var js = try JSONSerialization.jsonObject(with: data) as! [String: Any]
-                    js["house_head"] = nil
-                    recipe = try HouseRecipe(json: js)
-                }
                 results.append(try compare(recipe, reference: ref, key: key, out: out))
             }
         }

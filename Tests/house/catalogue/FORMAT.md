@@ -86,7 +86,10 @@ to the finished drawing and is drawn only when that variant is wanted.
 and the `top` (the hair or hat shape), plus `moustache` and `child` (a child's head is 1.25 times bigger, growing up
 from the neck) where set. The head is drawn centred on the head piece's box with that box's radius;
 the house style's `front_head.py` (`head_for_piece`) is the reference drawing, with the skin colours (`SKINS`) and
-every top shape (`TOPS`).
+every top shape (`TOPS`). An extra drawn in several versions (a villager with a hat, a kerchief or an apron) may carry
+`variants`: a map from a variant label to the fields that change, such as `{"HAT": {"skin": "skin3", "top": "straw"}}`.
+When that variant is drawn, its fields replace the plain head's; a scene may then give one extra its own head on top
+(D-0063; `stage_people.py` merges them in that order).
 
 ## Checking
 

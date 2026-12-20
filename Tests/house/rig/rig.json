@@ -1,0 +1,217 @@
+{
+ "format": "house-rig-refs/1",
+ "size": [
+  320,
+  360
+ ],
+ "scale": 2,
+ "paper": "#f4efe1",
+ "ground_y": 320,
+ "left_x": 110,
+ "about": "Made by scripts/house-rig-refs.py with HouseStyle's stage_people.py (_item_svg, as compose.py draws an item) in daylight, rendered with rsvg-convert.",
+ "cases": [
+  {
+   "id": "jim-hawkins-stand",
+   "recipe": "treasure-island/cast/jim-hawkins",
+   "pose": null
+  },
+  {
+   "id": "jim-hawkins-recoil",
+   "recipe": "treasure-island/cast/jim-hawkins",
+   "pose": "recoil"
+  },
+  {
+   "id": "jim-hawkins-plead",
+   "recipe": "treasure-island/cast/jim-hawkins",
+   "pose": "plead"
+  },
+  {
+   "id": "jim-hawkins-threaten",
+   "recipe": "treasure-island/cast/jim-hawkins",
+   "pose": "threaten"
+  },
+  {
+   "id": "jim-hawkins-shelter",
+   "recipe": "treasure-island/cast/jim-hawkins",
+   "pose": "shelter"
+  },
+  {
+   "id": "jim-hawkins-advance",
+   "recipe": "treasure-island/cast/jim-hawkins",
+   "pose": "advance"
+  },
+  {
+   "id": "jim-hawkins-point",
+   "recipe": "treasure-island/cast/jim-hawkins",
+   "pose": "point"
+  },
+  {
+   "id": "jim-hawkins-listen",
+   "recipe": "treasure-island/cast/jim-hawkins",
+   "pose": "listen"
+  },
+  {
+   "id": "jim-hawkins-climb",
+   "recipe": "treasure-island/cast/jim-hawkins",
+   "pose": "climb"
+  },
+  {
+   "id": "jim-hawkins-kneel",
+   "recipe": "treasure-island/cast/jim-hawkins",
+   "pose": "kneel"
+  },
+  {
+   "id": "jim-hawkins-sit",
+   "recipe": "treasure-island/cast/jim-hawkins",
+   "pose": "sit"
+  },
+  {
+   "id": "strutt-stand",
+   "recipe": "frankenstein/cast/strutt",
+   "pose": null
+  },
+  {
+   "id": "strutt-recoil",
+   "recipe": "frankenstein/cast/strutt",
+   "pose": "recoil"
+  },
+  {
+   "id": "strutt-plead",
+   "recipe": "frankenstein/cast/strutt",
+   "pose": "plead"
+  },
+  {
+   "id": "strutt-threaten",
+   "recipe": "frankenstein/cast/strutt",
+   "pose": "threaten"
+  },
+  {
+   "id": "strutt-shelter",
+   "recipe": "frankenstein/cast/strutt",
+   "pose": "shelter"
+  },
+  {
+   "id": "strutt-advance",
+   "recipe": "frankenstein/cast/strutt",
+   "pose": "advance"
+  },
+  {
+   "id": "strutt-point",
+   "recipe": "frankenstein/cast/strutt",
+   "pose": "point"
+  },
+  {
+   "id": "strutt-listen",
+   "recipe": "frankenstein/cast/strutt",
+   "pose": "listen"
+  },
+  {
+   "id": "strutt-climb",
+   "recipe": "frankenstein/cast/strutt",
+   "pose": "climb"
+  },
+  {
+   "id": "strutt-kneel",
+   "recipe": "frankenstein/cast/strutt",
+   "pose": "kneel"
+  },
+  {
+   "id": "strutt-sit",
+   "recipe": "frankenstein/cast/strutt",
+   "pose": "sit"
+  },
+  {
+   "id": "tai-stand",
+   "recipe": "turk-street/cast/tai",
+   "pose": null
+  },
+  {
+   "id": "tai-recoil",
+   "recipe": "turk-street/cast/tai",
+   "pose": "recoil"
+  },
+  {
+   "id": "tai-plead",
+   "recipe": "turk-street/cast/tai",
+   "pose": "plead"
+  },
+  {
+   "id": "tai-threaten",
+   "recipe": "turk-street/cast/tai",
+   "pose": "threaten"
+  },
+  {
+   "id": "tai-shelter",
+   "recipe": "turk-street/cast/tai",
+   "pose": "shelter"
+  },
+  {
+   "id": "tai-advance",
+   "recipe": "turk-street/cast/tai",
+   "pose": "advance"
+  },
+  {
+   "id": "tai-point",
+   "recipe": "turk-street/cast/tai",
+   "pose": "point"
+  },
+  {
+   "id": "tai-listen",
+   "recipe": "turk-street/cast/tai",
+   "pose": "listen"
+  },
+  {
+   "id": "tai-climb",
+   "recipe": "turk-street/cast/tai",
+   "pose": "climb"
+  },
+  {
+   "id": "tai-kneel",
+   "recipe": "turk-street/cast/tai",
+   "pose": "kneel"
+  },
+  {
+   "id": "tai-sit",
+   "recipe": "turk-street/cast/tai",
+   "pose": "sit"
+  },
+  {
+   "id": "hold-candle",
+   "recipe": "treasure-island/cast/jim-hawkins",
+   "pose": "point",
+   "holds": {
+    "recipe": "treasure-island/interiors/candle",
+    "hand": "near"
+   }
+  },
+  {
+   "id": "hold-bag-far",
+   "recipe": "turk-street/cast/tai",
+   "pose": "plead",
+   "holds": {
+    "recipe": "turk-street/interiors/travelling-bag",
+    "hand": "far"
+   }
+  },
+  {
+   "id": "flip-advance",
+   "recipe": "frankenstein/cast/strutt",
+   "pose": "advance",
+   "flip": true
+  },
+  {
+   "id": "variant-hat-kneel",
+   "recipe": "frankenstein/cast/villager",
+   "pose": "kneel",
+   "variant": "HAT"
+  },
+  {
+   "id": "plead-elbow",
+   "recipe": "treasure-island/cast/jim-hawkins",
+   "pose": "plead",
+   "joints": {
+    "elbow-near": 80
+   }
+  }
+ ]
+}

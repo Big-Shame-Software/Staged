@@ -402,5 +402,34 @@ Made by: lead
 **Decision:** `HouseHead` is a line-for-line port of HouseStyle's `front_head.py` (`head_svg`, `head_for_piece`): all 21 tops, the five skins, the moustache, the child head (1.25 times bigger, growing up from the neck), the gaze, the brows, hair and hats in the house black, a fedora's or crown's own colour and a feather in the drawing's colour. It replaces A1's plain disc on every person and is painted last. Its lines are device pixels, as HouseStyle's non-scaling strokes are (`HouseMark.Paint.pen`). `house_head` is now read strictly: the skin and top must be known, the flags must be booleans, the colour a hex value. Its `variants` (an extra's head per variant, HouseStyle D-0063, not yet in FORMAT.md) are merged over the plain head, and the first variant drawn that has one is used. The golden references for the head are made by `scripts/house-head-refs.py`, which runs `front_head.py` from HouseStyle (read only, no bytecode written there) and keeps 32 pictures in `Tests/house/heads/`. The recipes' golden test now counts the head area.
 **Why:** Step A2 (`staging/2` people wear the house head only). A direct port keeps the head identical to HouseStyle's, which the golden test can then hold to.
 **Alternatives:** Draw the head from HouseStyle's SVG at run time (needs an SVG renderer, a new dependency); keep masking the head in the golden test (leaves it unchecked).
-**Consequences:** HouseStyle's strips for Frankenstein's cast were drawn without its heads file: their people wear the default head (skin2, short), not the ones their recipes name. The golden test compares those 12 with the default head (`staleHeads`) and fails once HouseStyle redraws them, so the list must then be emptied. HouseStyle has been told. Time-of-day colours for the head come in A5.
+**Consequences:** HouseStyle's strips for Frankenstein's cast were drawn without its heads file: their people wear the default head (skin2, short), not the ones their recipes name. The golden test compares those 12 with the default head (`staleHeads`) and fails once HouseStyle redraws them, so the list must then be emptied. HouseStyle has been told. Resolved 2026-12-20: HouseStyle redrew those 12 with the heads file (its D-0101) and documented `house_head.variants` in FORMAT.md; `Tests/house/` was re-copied (exactly those 12 PNGs, FORMAT.md and MANIFEST.json changed; every SHA-256 matches), `staleHeads` is gone, and all 12 pass (11 with no differing pixel, one with 1). Time-of-day colours for the head come in A5.
 **Verified:** Head golden test: 32 of 32 cases, every top and every skin, no differing pixels. Recipe golden test, head included: 230 of 230 pass, the worst at 0.08%; the 12 Frankenstein references fail with the heads their recipes name, as expected. Unit tests for the strict reader, the variant heads and the drawing order. Lightbox deck house-head-a2-2026-12-20: the owner rated all six (Tai, the Princess, a fedora, a feather, a child, a moustache) 5 of 5, "the same".
+
+## D-0032 — The house people rig in StageCore
+
+Date: 2026-12-20
+Status: Implemented
+Approval: User-approved (works, 2026-12-20)
+Made by: lead
+
+**Decision:** `HouseRig` poses a house-style person as HouseStyle's scenes do. It ports stage_people.py's `_item_svg` and `hand_point`, stage_draw.py's `split_limb` and walk.py's matched walk.
+- **Joints:** arms turn at the shoulder and legs at the hip (the pieces' pivots). Elbows and knees bend at the limb's middle: the limb is cut across its axis there (`HouseMark.clip`) and a round joint covers the seam. Hands and feet ride the forearm and shin.
+- **Garments:** a leg garment follows the knee by where it sits (D-0072). The torso leans about the hip while the legs stay planted. `drop` lowers the figure and shortens a long skirt to match.
+- **Order:** BACK_FIRST, far limbs first (D-0086). The house head goes over the arms. A held prop goes last, its grip (or a fifth of the way up its height) at the hand. Variant pieces come after the build's, as stage_people.py's `adds + extra`, before that sort.
+- **Poses:** `HousePose` holds the eleven poses of `POSES` (standing is no pose). Joints can be changed one at a time, and a pose is strict: an unknown joint or an angle beyond ±360 is an error.
+- **Walk:** `HouseRig.walk` gives walk.py's matched-law walk as a pose. The stride is matched to the leg, legs swing ±11.5°, arms ±14° and the body bobs.
+
+The golden references are made by `scripts/house-rig-refs.py`. It runs stage_people.py from a copy of each production's scenes file, as framecheck.py does, and keeps 38 pictures in `Tests/house/rig/`: Jim Hawkins, Strutt and Tai in every pose, two held props, a flip, the Frankenstein villager kneeling in his HAT variant (with its own head) and a changed joint.
+**Why:** Step A3, so `staging/2` people move as HouseStyle draws them. A direct port lets the golden test hold the rig to HouseStyle.
+**Alternatives:** Keep Staged's own Cast rig for house people (it has no elbows, knees or garments rules); use walk.py's drawing order for walking figures (scenes use BACK_FIRST, and one order keeps a figure from changing as it starts to walk).
+**Consequences:**
+- A walking figure is drawn in scene order, not walk.py's, which differs slightly in the preview.
+- The walk's bob and the elbows aren't in Staged's reel words yet; that is A6.
+- `drop` and the flip are in drawing units. A6 decides how a reel places the figure.
+- walk.py's matched law plants the foot exactly only at mid-stance; away from it the foot slips by about (1 - cos phase) of the walking speed. Staged keeps that law as it is.
+- A pose with a NaN or infinite joint, set by hand past `init(joints:)`, is drawn standing.
+**Verified:**
+- Rig golden test: 38 of 38 within tolerance, the worst 2 pixels (0.02%) different.
+- Unit tests: strict poses; the near foot, measured from the rig's own marks, holds its place at mid-stance and slips by (1 - cos phase) at ±0.6.
+- An independent review (Sonnet) found no critical defects; its variant-order, walk-test, clip and non-finite-pose findings are fixed.
+- Walk clip against walk.py's preview: about 190 pixels a frame differ outside walk.py's text, mostly video compression. Lightbox deck house-rig-a3-2026-12-20: the owner rated the walk 5 of 5, "the same".

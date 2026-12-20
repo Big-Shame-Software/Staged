@@ -6,6 +6,7 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 
 ### Added
 - `StageRender --samples N` draws N stills of every scene instead of one. `scripts/check-parity.sh` uses it to check that every bundled and test reel, and the cast sheets, still draw the same pixels as in 0.1.0.
+- `StageRender --width W --t S` draws each still of a house reel W pixels wide and at scene time S, so HouseStyle's whole-chain check can compare Staged's pictures with its reference frames at their own size and at the start of each scene. Without them, StageRender draws as before (D-0039).
 
 ### Fixed
 - Walking people move their legs. Before, the legs stayed still and the whole figure slid along the ground. Now the stride matches the distance walked, so the foot that is down stays planted instead of sliding back. This changes how walking looks in every reel (D-0026).

@@ -45,6 +45,10 @@ draw them without reading HouseStyle's run folders or tools. This copy is export
   "house_head": { "skin": "skin3", "top": "bowler" } }
 ```
 
+**Names.** A drawing is named by its role in its production (`Inspector Clay`, `The Narrator`), never by a real
+person's name, and each production has its own drawings: none is reused from one production to another as a stock
+figure of a person (D-0104, D-0105).
+
 **Units and placement.** A drawing lives on a 1000 by 1000 canvas in Staged's world units (a grown-up is about 115;
 a door 140), standing on the ground line `y = ground` (980). To place it in a scene, put its left edge at the scene x
 and its ground line at the scene y; `size` is its width and its height above the ground.
@@ -79,6 +83,7 @@ to the finished drawing and is drawn only when that variant is wanted.
   the person). Vehicles: `wheel` pieces turn about their centre, a pushed one has a `grip`, and a vehicle may carry
   its riders' parts (`head`, `face`, `arm-*`, `hand-*`, `leg-*`, `foot-*`: a cyclist, rowers) or walk on legs (a
   tripod's `leg-*` and `foot-*`). An animal may have still `detail` marks.
+  A wheeled prop (a field gun, a barrow) may have `wheel` pieces too (D-0109).
 - Scenery and buildings: `body` and `detail`, still.
 
 **The house head** (people only). Every person's drawn `head` piece is replaced by the house head, and their `face`,

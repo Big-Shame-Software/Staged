@@ -220,3 +220,11 @@ Source: StageCore/Sources/StageCore/StageExtras.swift
 ## [idea] recipe-depth-shorthand: A depth word (back, body, front) as shorthand for a recipe shape's layer and sort {area: Engine, tags: recipes, opened: 2026-12-05}
 Recipe shapes give their draw order with exact `layer` and `sort` numbers (D-0025). A friendlier `depth` word could stand for common settings. The owner asked for it to be decided by chunk 8 (docs), not in chunk 3.
 Source: owner's answer on D-0025, 2026-12-05
+
+## [task] check-recipe-problems: `--check` does not report recipe problems {area: Tool, tags: recipes, opened: 2026-12-20}
+`StageRender --check` lists a reel's problems and fallbacks, but not problems in starter recipes (D-0025), so a reel that carries its own recipes would pass with a bad one. Carried from chunk 2's review; chunk 3, which was to settle it, is superseded. Not settled by the house-style work: house reels draw with HouseRecipe, while the starter recipe engine (`Recipe.swift`, `Recipes/starter/`) still draws the 0.1.0 pieces.
+Source: HouseStyle staged/TRACKER.md, "Carried into later chunks" (chunk 2 review)
+
+## [task] recipe-review-suspicions: Unconfirmed reviewer suspicions in the starter recipe engine {area: Engine, tags: recipes, opened: 2026-12-20}
+From chunk 2's review, none confirmed: horizon numbers baked into `stove` and `room-window` (fine while `horizon` is a constant); the ink-name table needs a test that it covers every ink; `when: {open: true}` may never match; a recipe trait named `time` or `open` may override the scene's; trait defaults are not validated; `Recipe.size` is read at the default height; recipes are parsed per frame. Each needs a test or a reading before it is fixed or closed. Not settled by the house-style work (house reels use HouseRecipe).
+Source: HouseStyle staged/TRACKER.md, "Carried into later chunks" (chunk 2 review)

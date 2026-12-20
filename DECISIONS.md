@@ -586,3 +586,22 @@ Made by: lead
 - The gate passes.
 - `check-bundled.sh` passes on the built Debug app.
 - In Lightbox deck plan-9-staged-2026-12-20, the owner rated Plan 9's frames 5 of 5 ("the same").
+
+## D-0039 — StageRender draws a house reel at a given width and scene time
+
+Date: 2026-12-20
+Status: Implemented
+Approval: Agent-selected, not user-approved
+Made by: lead (Staged Coding, chunk X1s)
+
+**Decision:** `StageRender <reel> <outdir>` takes two optional flags.
+- `--width W` (a whole number, 1 to 8192): each still of a **house reel** is W pixels wide, at the frame's own aspect. It goes through `StageRunner.image(…, width:)`, a new optional parameter (nil keeps the player's 1280), to `HouseReel.image(scene:t:width:)`, whose default is unchanged. `HouseReel.image` still caps a still at about 8 million pixels; a 3600-wide Plan 9 frame is under it.
+- `--t S` (seconds, 0 or more): every still at scene time S, in place of the middle of its scene (at least 0.5 s).
+- `--t` with `--samples`, `--width` on a reel that isn't a house reel (`HouseReel.peekIsHouseReel`, the test `open` uses), or a bad value exit 2 with a one-line message, like `--clock` and `--samples`. The usage line names both flags.
+**Why:** HouseStyle's whole-chain check (its chunk X1) must compare Staged's pictures with HouseStyle's reference frames, which are 3600 px wide and drawn at scene time 0, with D-0029's measure at the same size. Without the flags it had to run `testEveryFrameAgainstHouseStyle` on a temporary copy of StageCore.
+**Alternatives:** A `--native` flag that draws at the frame's own size (less general; X1 knows the frames' width). Compare downscaled stills with a looser limit (X1 measured 0.45% to 0.51% against the 0.5% limit; not D-0029's measure).
+**Consequences:**
+- The flags only reach house reels; a staging/1 reel is refused `--width` rather than silently ignoring it. `StageRunner.image`'s new parameter is ignored for staging/1 reels.
+- `--width` works with `--samples`; `--t` does not, since the samples choose their own times.
+- Plan 9's scenes stand still today, so `--t` changes nothing in its pictures until house reels move (chunk M1).
+**Verified:** `RenderSizeTests`: Plan 9's first and last scenes at width 3600 and t 0 come out at the frame's own size and within D-0029's limit of `houseFrame(scene:t:0)` drawn directly; on the walking test reel `use`, t reaches the picture; without a width, a house still is byte-identical to before and 1280 wide, and a staging/1 reel ignores the width. `StageRender` on Plan 9 with `--width 3600 --t 0` wrote nine 3600-wide stills; without the flags, all 74 stills of the seven house reels are byte-identical to the build before the change; `check-parity.sh` 744 of 744.

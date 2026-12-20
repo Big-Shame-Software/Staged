@@ -4,7 +4,7 @@ import StageCore
 
 // StageRender: renders every scene of a staging file with NO host (the default hooks only). It is the parity
 // check's other side: a host that renders the same scenes at the same times can compare its pictures with these.
-// usage: StageRender <staging.json> <outdir>
+// usage: StageRender <staging.json> <outdir> [--clock S] [--samples N] [--width W] [--t S]
 let args = CommandLine.arguments
 // --reference: the reference as Markdown (the guide's generated part). --check <file>: the problems and fallbacks of one reel.
 if args.count == 2 && args[1] == "--reference" {
@@ -49,8 +49,37 @@ if let k = rest.firstIndex(of: "--samples") {
     samples = v
     rest.removeSubrange(k...(k + 1))
 }
+// --width W (optional): each still of a house reel W pixels wide, at the frame's own aspect (D-0039). By default the
+// player's width. Only house reels have a width to set.
+var width: CGFloat? = nil
+if let k = rest.firstIndex(of: "--width") {
+    guard rest.count > k + 1, let v = Int(rest[k + 1]), v >= 1, v <= 8192 else {
+        FileHandle.standardError.write(Data("StageRender: --width needs a whole number from 1 to 8192\n".utf8))
+        exit(2)
+    }
+    width = CGFloat(v)
+    rest.removeSubrange(k...(k + 1))
+}
+// --t S (optional): every still at scene time S, in seconds, instead of the middle of its scene (D-0039).
+var tOverride: Double? = nil
+if let k = rest.firstIndex(of: "--t") {
+    guard rest.count > k + 1, let v = Double(rest[k + 1]), v.isFinite, v >= 0 else {
+        FileHandle.standardError.write(Data("StageRender: --t needs a number of seconds, 0 or more\n".utf8))
+        exit(2)
+    }
+    tOverride = v
+    rest.removeSubrange(k...(k + 1))
+}
+if tOverride != nil && samples > 0 {
+    FileHandle.standardError.write(Data("StageRender: --t and --samples can't be used together\n".utf8))
+    exit(2)
+}
 guard rest.count == 2 else {
-    FileHandle.standardError.write(Data("usage: StageRender <staging.json> <outdir> [--clock S] [--samples N] | StageRender --check <reel> | StageRender --reference | StageRender --cast-sheet <dir>\n".utf8))
+    FileHandle.standardError.write(Data("usage: StageRender <staging.json> <outdir> [--clock S] [--samples N] [--width W] [--t S] | StageRender --check <reel> | StageRender --reference | StageRender --cast-sheet <dir>\n".utf8))
+    exit(2)
+}
+if width != nil && !HouseReel.peekIsHouseReel(rest[0]) {
+    FileHandle.standardError.write(Data("StageRender: --width works only on a house reel\n".utf8))
     exit(2)
 }
 do {
@@ -62,7 +91,7 @@ do {
         for k in 0..<samples {
             let t = k == samples - 1 ? max(0, d - 0.01) : d * Double(k) / Double(samples - 1)
             let clock = clockOverride ?? StageRunner.reelTime(sceneIndex: i, localT: t)
-            if let img = StageRunner.image(sceneIndex: i, t: t, clock: clock) {
+            if let img = StageRunner.image(sceneIndex: i, t: t, clock: clock, width: width) {
                 writePNG(img, to: rest[1] + "/" + id + "@" + String(k) + ".png")
             } else {
                 print("FAIL \(id) t=\(t)")
@@ -72,10 +101,10 @@ do {
         print("ok   \(id)  \(samples) stills")
     }
     for (i, id) in ids.enumerated() where samples == 0 {
-        // a fixed time per scene: the middle of the scene's own time, at least half a second
-        let t = max(0.5, StageRunner.duration(sceneIndex: i) / 2)
+        // a fixed time per scene: --t if given, else the middle of the scene's own time, at least half a second
+        let t = tOverride ?? max(0.5, StageRunner.duration(sceneIndex: i) / 2)
         let clock = clockOverride ?? StageRunner.reelTime(sceneIndex: i, localT: t)
-        if let img = StageRunner.image(sceneIndex: i, t: t, clock: clock) {
+        if let img = StageRunner.image(sceneIndex: i, t: t, clock: clock, width: width) {
             writePNG(img, to: rest[1] + "/" + id + ".png")
             print("ok   \(id)  t=\(t)  clock=\(clock)")
         } else {

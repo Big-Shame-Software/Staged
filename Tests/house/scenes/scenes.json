@@ -1,0 +1,16 @@
+{
+ "format": "house-scene-refs/1",
+ "about": "Made by scripts/house-scene-refs.py: scenes from HouseStyle's scenes.json with catalogue names, and the frames compose.py drew, from export/staged.",
+ "scenes": [
+  "bremen--feast",
+  "frankenstein--forest-staged",
+  "frankenstein--hall",
+  "snow-queen--square",
+  "snow-queen--lapland",
+  "treasure-island--inn-map",
+  "turk-street--parlor-gun",
+  "turk-street--street-night",
+  "war-of-the-worlds--ray",
+  "war-of-the-worlds--common"
+ ]
+}

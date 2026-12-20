@@ -1,0 +1,77 @@
+{
+ "format": "house-scene/1",
+ "production": "bremen",
+ "scene": {
+  "id": "feast",
+  "title": "The robbers' feast",
+  "time": "lit",
+  "frame": "room",
+  "room": {
+   "wall": "framing",
+   "floor": "boards"
+  },
+  "items": [
+   {
+    "use": "bremen/interiors/casement",
+    "x": 360,
+    "y": 1575
+   },
+   {
+    "use": "bremen/interiors/cottage-door",
+    "x": 1250,
+    "y": 1662
+   },
+   {
+    "use": "bremen/interiors/hearth",
+    "x": 1450,
+    "y": 1662
+   },
+   {
+    "use": "bremen/interiors/candle-stand",
+    "x": 1040,
+    "y": 1735,
+    "variant": "LIT",
+    "glow": true
+   },
+   {
+    "use": "bremen/interiors/captain-s-chair",
+    "x": 600,
+    "y": 1745
+   },
+   {
+    "use": "bremen/cast/captain",
+    "x": 610,
+    "y": 1745,
+    "pose": "sit"
+   },
+   {
+    "use": "bremen/interiors/feast-table",
+    "x": 690,
+    "y": 1750
+   },
+   {
+    "use": "bremen/interiors/bench",
+    "x": 735,
+    "y": 1785,
+    "id": "bench"
+   },
+   {
+    "use": "bremen/cast/scout",
+    "x": 760,
+    "y": 1785,
+    "pose": "sit"
+   },
+   {
+    "use": "bremen/cast/third-robber",
+    "x": 860,
+    "y": 1785,
+    "pose": "sit"
+   }
+  ],
+  "camera": {
+   "x": 420,
+   "y": 1340,
+   "w": 900
+  }
+ }
+}

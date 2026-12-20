@@ -1,0 +1,71 @@
+{
+ "format": "house-scene/1",
+ "production": "snow-queen",
+ "scene": {
+  "id": "square",
+  "title": "The town square in winter",
+  "frame": "street",
+  "time": "day",
+  "env": {
+   "snow": true
+  },
+  "snowfall": {
+   "density": 0.8
+  },
+  "items": [
+   {
+    "use": "snow-queen/settings/clock-house",
+    "x": 250,
+    "y": 1450
+   },
+   {
+    "use": "snow-queen/settings/kai-s-house",
+    "x": 720,
+    "y": 1450
+   },
+   {
+    "use": "snow-queen/settings/gerda-s-house",
+    "x": 1140,
+    "y": 1450,
+    "flip": true
+   },
+   {
+    "use": "snow-queen/settings/snowdrift",
+    "x": 200,
+    "y": 1700
+   },
+   {
+    "use": "snow-queen/cast/the-snow-queen",
+    "x": 820,
+    "y": 1742,
+    "pose": "sit"
+   },
+   {
+    "use": "snow-queen/settings/white-sleigh",
+    "x": 760,
+    "y": 1760
+   },
+   {
+    "use": "snow-queen/settings/tow-cord",
+    "x": 650,
+    "y": 1756
+   },
+   {
+    "use": "snow-queen/cast/kai",
+    "x": 565,
+    "y": 1758,
+    "pose": "sit"
+   },
+   {
+    "use": "snow-queen/settings/little-sled",
+    "x": 540,
+    "y": 1766
+   }
+  ],
+  "camera": {
+   "x": 230,
+   "y": 1213,
+   "w": 1150
+  }
+ }
+}

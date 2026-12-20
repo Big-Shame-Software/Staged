@@ -1,0 +1,71 @@
+{
+ "format": "house-scene/1",
+ "production": "war-of-the-worlds",
+ "scene": {
+  "id": "common",
+  "title": "Horsell Common",
+  "time": "day",
+  "items": [
+   {
+    "use": "war-of-the-worlds/settings/pine",
+    "x": 120,
+    "y": 1690
+   },
+   {
+    "use": "war-of-the-worlds/settings/cylinder",
+    "x": 560,
+    "y": 1726
+   },
+   {
+    "use": "war-of-the-worlds/settings/sand-pit",
+    "x": 420,
+    "y": 1732
+   },
+   {
+    "use": "war-of-the-worlds/settings/cylinder-lid",
+    "x": 930,
+    "y": 1740
+   },
+   {
+    "use": "war-of-the-worlds/settings/gorse",
+    "x": 1250,
+    "y": 1720
+   },
+   {
+    "use": "war-of-the-worlds/cast/the-writer",
+    "x": 380,
+    "y": 1790,
+    "flip": false
+   },
+   {
+    "use": "war-of-the-worlds/cast/the-clerk",
+    "x": 470,
+    "y": 1795,
+    "flip": false
+   },
+   {
+    "use": "war-of-the-worlds/cast/the-boy",
+    "x": 1040,
+    "y": 1800,
+    "flip": true
+   },
+   {
+    "use": "war-of-the-worlds/cast/the-villager",
+    "x": 1110,
+    "y": 1790,
+    "flip": true
+   },
+   {
+    "use": "war-of-the-worlds/cast/the-traveller",
+    "x": 1200,
+    "y": 1785,
+    "flip": true
+   }
+  ],
+  "camera": {
+   "x": 150,
+   "y": 1157,
+   "w": 1250
+  }
+ }
+}

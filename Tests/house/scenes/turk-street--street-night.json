@@ -1,0 +1,68 @@
+{
+ "format": "house-scene/1",
+ "production": "turk-street",
+ "scene": {
+  "id": "street-night",
+  "title": "Turk Street, free, at night",
+  "time": "night",
+  "items": [
+   {
+    "use": "turk-street/settings/row-house",
+    "x": 120,
+    "y": 1450
+   },
+   {
+    "use": "turk-street/settings/row-house",
+    "x": 470,
+    "y": 1450
+   },
+   {
+    "use": "turk-street/settings/corner-house",
+    "x": 820,
+    "y": 1450
+   },
+   {
+    "use": "turk-street/settings/row-house",
+    "x": 1200,
+    "y": 1450,
+    "flip": true
+   },
+   {
+    "use": "turk-street/settings/street-lamp",
+    "variant": "LIT",
+    "glow": true,
+    "x": 1000,
+    "y": 1690
+   },
+   {
+    "use": "turk-street/cast/the-detective",
+    "x": 880,
+    "y": 1640,
+    "pose": {
+     "arm-near": 70,
+     "elbow-near": 40
+    },
+    "holds": {
+     "use": "turk-street/interiors/newspaper",
+     "hand": "near"
+    }
+   },
+   {
+    "use": "turk-street/cast/newsboy",
+    "x": 1080,
+    "y": 1650,
+    "flip": true,
+    "pose": {
+     "arm-near": 60,
+     "elbow-near": 30
+    }
+   }
+  ],
+  "camera": {
+   "x": 640,
+   "y": 1300,
+   "w": 800
+  },
+  "frame": "street"
+ }
+}

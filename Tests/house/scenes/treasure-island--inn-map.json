@@ -1,0 +1,83 @@
+{
+ "format": "house-scene/1",
+ "production": "treasure-island",
+ "scene": {
+  "id": "inn-map",
+  "title": "The map by candlelight",
+  "time": "dim",
+  "frame": "room",
+  "room": {
+   "wall": "plaster",
+   "floor": "boards"
+  },
+  "items": [
+   {
+    "use": "treasure-island/interiors/inn-door",
+    "x": 380,
+    "y": 1662
+   },
+   {
+    "use": "treasure-island/interiors/casement",
+    "x": 720,
+    "y": 1580
+   },
+   {
+    "use": "treasure-island/interiors/hearth",
+    "x": 1150,
+    "y": 1662,
+    "variant": "LIT",
+    "glow": true
+   },
+   {
+    "use": "treasure-island/interiors/inn-table",
+    "x": 560,
+    "y": 1745,
+    "id": "table"
+   },
+   {
+    "use": "treasure-island/interiors/candle",
+    "x": 640,
+    "y": 0,
+    "on": "table",
+    "variant": "LIT",
+    "glow": true,
+    "sink": 1
+   },
+   {
+    "use": "treasure-island/interiors/settle",
+    "x": 900,
+    "y": 1730
+   },
+   {
+    "use": "treasure-island/interiors/sea-chest",
+    "x": 860,
+    "y": 1790,
+    "variant": "OPEN"
+   },
+   {
+    "use": "treasure-island/cast/mrs-hawkins",
+    "x": 520,
+    "y": 1770
+   },
+   {
+    "use": "treasure-island/cast/jim-hawkins",
+    "x": 740,
+    "y": 1790,
+    "flip": true,
+    "pose": {
+     "arm-near": 75,
+     "elbow-near": 20
+    },
+    "holds": {
+     "use": "treasure-island/interiors/island-map",
+     "hand": "near"
+    }
+   }
+  ],
+  "camera": {
+   "x": 360,
+   "y": 1360,
+   "w": 880
+  }
+ }
+}

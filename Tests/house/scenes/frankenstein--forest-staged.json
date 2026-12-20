@@ -1,0 +1,160 @@
+{
+ "format": "house-scene/1",
+ "production": "frankenstein",
+ "scene": {
+  "id": "forest-staged",
+  "title": "I.v The heart of the forest, storm: lost in the dark",
+  "time": "storm",
+  "camera": {
+   "x": 450,
+   "y": 1390,
+   "w": 800
+  },
+  "items": [
+   {
+    "use": "frankenstein/settings/storm",
+    "x": 1180,
+    "y": 2028,
+    "scale": 0.8,
+    "layer": -1,
+    "skip": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "use": "frankenstein/settings/storm",
+    "x": 1030,
+    "y": 1947,
+    "scale": 0.7,
+    "layer": -1,
+    "skip": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "use": "frankenstein/settings/storm",
+    "x": 860,
+    "y": 2122,
+    "scale": 0.9,
+    "layer": -1,
+    "skip": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "use": "frankenstein/settings/storm",
+    "x": 700,
+    "y": 1988,
+    "scale": 0.75,
+    "layer": -1,
+    "skip": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "use": "frankenstein/settings/storm",
+    "x": 540,
+    "y": 2057,
+    "scale": 0.85,
+    "layer": -1,
+    "skip": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "use": "frankenstein/settings/storm",
+    "x": 380,
+    "y": 1959,
+    "scale": 0.7,
+    "layer": -1,
+    "skip": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "use": "frankenstein/settings/forest-trees",
+    "x": 640,
+    "y": 1530,
+    "scale": 0.5,
+    "far": true
+   },
+   {
+    "use": "frankenstein/settings/forest-trees",
+    "x": 120,
+    "y": 1690,
+    "scale": 1.1
+   },
+   {
+    "use": "frankenstein/settings/forest-trees",
+    "x": 1020,
+    "y": 1700,
+    "scale": 0.9,
+    "flip": true
+   },
+   {
+    "use": "frankenstein/cast/ritzberg",
+    "x": 760,
+    "y": 1790,
+    "pose": {
+     "name": "shelter"
+    }
+   },
+   {
+    "use": "frankenstein/cast/the-child",
+    "x": 850,
+    "y": 1812,
+    "pose": "recoil"
+   },
+   {
+    "use": "frankenstein/cast/emmeline",
+    "x": 885,
+    "y": 1800,
+    "flip": true,
+    "pose": {
+     "name": "shelter"
+    }
+   },
+   {
+    "use": "frankenstein/settings/storm",
+    "x": 970,
+    "y": 1893,
+    "scale": 0.55,
+    "layer": -1,
+    "skip": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "rain": {
+   "angle": 20
+  }
+ }
+}

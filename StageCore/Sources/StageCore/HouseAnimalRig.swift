@@ -213,6 +213,7 @@ public enum HouseAnimalRig {
     /// says so); `flip` mirrors it between the left and right edges of its pieces' boxes.
     public static func marks(_ r: HouseRecipe, pose: HouseAnimalPose = HouseAnimalPose(), variants: Set<String> = [],
                              flip: Bool = false, look: HouseLook = .scene,
+                             tint: ((Int, HousePlacement, HouseRGB) -> (HouseRGB, HouseRGB?))? = nil,
                              place: (HousePlacement) -> CGAffineTransform = { $0.transform }) -> [HouseMark] {
         let p = posed(r, pose: pose, variants: variants)
         let colour = HouseRecipeDraw.colours(r, look: look)
@@ -222,8 +223,8 @@ public enum HouseAnimalRig {
             guard let piece = r.pieces[a.piece] else { continue }
             var t0 = place(a)
             guard let path = piece.path.copy(using: &t0) else { continue }
-            let c = colour[e.step][e.index]
-            var drafts = [HouseRig.Draft(path: path, clip: nil, paint: HouseRecipeDraw.paint(piece, a, c, look: look),
+            let (c, edge) = tint?(e.step, a, colour[e.step][e.index]) ?? (colour[e.step][e.index], nil)
+            var drafts = [HouseRig.Draft(path: path, clip: nil, paint: HouseRig.paint(piece, a, c, edge: edge, solid: false, look: look),
                                          part: a.part, source: (e.step, e.index))]
             for op in p.ops[i] {
                 if let s = op.start, a.part.hasPrefix("leg-") {

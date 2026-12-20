@@ -84,7 +84,36 @@ public struct HouseHold {
     public init(_ recipe: HouseRecipe, hand: HouseSide = .near) { self.recipe = recipe; self.hand = hand }
 }
 
+/// How a scene draws one item beyond its pose (stage_people.py's item keys and its colouring under the scene's sky).
+public struct HouseItemStyle {
+    /// Build pieces left out, by their order in the drawing (`skip`, e.g. lightning on most clouds).
+    public var skip: Set<Int> = []
+    /// A stroked `body` piece is filled, so a landform hides what is behind it (`solid`).
+    public var solid = false
+    /// The whole item turned this many degrees about the middle of its foot, after a flip (`lean`).
+    public var lean: CGFloat = 0
+    /// A piece's colour as shown: given its step, the placement and its house colour, the fill and, if it isn't the
+    /// usual 55% outline, the outline's colour.
+    public var tint: ((Int, HousePlacement, HouseRGB) -> (HouseRGB, HouseRGB?))? = nil
+    /// The house head's colours as shown.
+    public var headColours: ((HouseHead.Colours) -> HouseHead.Colours)? = nil
+    /// A held prop's piece colour as shown (fill and outline override).
+    public var propTint: ((HouseRGB) -> (HouseRGB, HouseRGB?))? = nil
+    /// Head fields that change for this item alone (a scene's `head`), over the drawing's own house head.
+    public var head: [String: Any] = [:]
+    /// A person whose drawing has no house head keeps their drawn head, face, hair and hat (a scene's people
+    /// without a heads entry); otherwise they get the default house head, as on drawing sheets.
+    public var drawnHeadWithoutHouseHead = false
+    public init() {}
+}
+
 public enum HouseRig {
+    /// The paint for a piece in a colour, with an outline override and `solid`.
+    static func paint(_ p: HousePiece, _ a: HousePlacement, _ c: HouseRGB, edge: HouseRGB?, solid: Bool, look: HouseLook) -> HouseMark.Paint {
+        if p.fill || (solid && a.part == "body") { return .fill(c, edge: c == .ink ? nil : (edge ?? c.darker(0.55))) }
+        return HouseRecipeDraw.paint(p, a, c, look: look)
+    }
+
     /// The drawing order in a scene (stage_people.py `BACK_FIRST`): hair behind the head, then far limbs, then near
     /// legs and feet (behind body garments, D-0086), then the rest, each group in the order drawn.
     static let backFirst: [String: Double] = [
@@ -97,9 +126,10 @@ public enum HouseRig {
 
     /// The pieces shown, in scene drawing order: the build steps' pieces, then the variants' (stage_people.py's
     /// `adds + extra`), sorted by BACK_FIRST keeping that order within a rank.
-    public static func shown(_ r: HouseRecipe, variants: Set<String>) -> [(step: Int, index: Int, add: HousePlacement)] {
+    public static func shown(_ r: HouseRecipe, variants: Set<String>, skip: Set<Int> = []) -> [(step: Int, index: Int, add: HousePlacement)] {
         let all = HouseRecipeDraw.placements(r, variants: variants)
-        let built = all.filter { !r.steps[$0.step].variant } + all.filter { r.steps[$0.step].variant }
+        let build = all.filter { !r.steps[$0.step].variant }.enumerated().filter { !skip.contains($0.offset) }.map(\.element)
+        let built = build + all.filter { r.steps[$0.step].variant }
         return built.enumerated().sorted { l, rr in
             let a = backFirst[l.element.add.part] ?? 2, b = backFirst[rr.element.add.part] ?? 2
             return a != b ? a < b : l.offset < rr.offset
@@ -108,8 +138,8 @@ public enum HouseRig {
 
     /// The left and right edges of the drawing's boxes (every piece shown, its head and hair included): a flip
     /// mirrors the figure between them, and a scene places the left edge.
-    public static func span(_ r: HouseRecipe, variants: Set<String> = []) -> (left: CGFloat, right: CGFloat) {
-        let s = HouseRecipeDraw.placements(r, variants: variants).map(\.add)
+    public static func span(_ r: HouseRecipe, variants: Set<String> = [], skip: Set<Int> = []) -> (left: CGFloat, right: CGFloat) {
+        let s = shown(r, variants: variants, skip: skip).map(\.add)
         return (s.map(\.x).min() ?? 0, s.map { $0.x + $0.w }.max() ?? 0)
     }
 
@@ -127,8 +157,9 @@ public enum HouseRig {
 
     /// The end of the arm on `side` once posed (stage_people.py `hand_point`): the end of the arm piece's long axis
     /// farther from the shoulder, bent at the elbow, turned at the shoulder and leaned with the torso.
-    public static func handPoint(_ r: HouseRecipe, side: HouseSide, pose: HousePose, variants: Set<String> = []) -> CGPoint? {
-        let s = shown(r, variants: variants).map(\.add)
+    public static func handPoint(_ r: HouseRecipe, side: HouseSide, pose: HousePose, variants: Set<String> = [],
+                                 skip: Set<Int> = []) -> CGPoint? {
+        let s = shown(r, variants: variants, skip: skip).map(\.add)
         guard let arm = s.first(where: { $0.part == "arm-\(side.rawValue)" }) else { return nil }
         let c = CGPoint(x: arm.x + arm.w / 2, y: arm.y + arm.h / 2), p = arm.pivot
         let own = turn(arm.rotate, about: c)
@@ -184,12 +215,14 @@ public enum HouseRig {
     /// golden test uses it to copy the reference's printed precision).
     public static func marks(_ r: HouseRecipe, pose: HousePose = HousePose(), variants: Set<String> = [],
                              holds: HouseHold? = nil, flip: Bool = false, look: HouseLook = .scene,
+                             style: HouseItemStyle = HouseItemStyle(),
                              place: (HousePlacement) -> CGAffineTransform = { $0.transform }) -> [HouseMark] {
         let pose = pose.isFinite ? pose : HousePose()      // a pose set by hand with NaN or infinity stands
-        let all = shown(r, variants: variants)
+        let all = shown(r, variants: variants, skip: style.skip)
         let adds = all.map(\.add)
         let colour = HouseRecipeDraw.colours(r, look: look)
-        let headPiece = r.isPerson ? all.first { $0.add.part == "head" } : nil
+        let houseHead = r.isPerson && !(style.drawnHeadWithoutHouseHead && r.houseHead == nil)
+        let headPiece = houseHead ? all.first { $0.add.part == "head" } : nil
         let hipPoint = hip(adds)
         func first(_ part: String) -> HousePlacement? { adds.first { $0.part == part } }
         func isLeg(_ part: String) -> Bool { part.hasPrefix("leg-") || part.hasPrefix("foot-") || part.hasPrefix("garment-leg-") }
@@ -201,13 +234,13 @@ public enum HouseRig {
         var out: [Draft] = []
         for e in all {
             let a = e.add
-            if r.isPerson && (HouseRecipeDraw.faceParts.contains(a.part) || (headPiece.map { $0.step == e.step && $0.index == e.index } ?? false)) { continue }
+            if houseHead && (HouseRecipeDraw.faceParts.contains(a.part) || (headPiece.map { $0.step == e.step && $0.index == e.index } ?? false)) { continue }
             guard let p = r.pieces[a.piece] else { continue }
             var t0 = place(a)
             guard let path = p.path.copy(using: &t0) else { continue }
-            let c = colour[e.step][e.index]
-            var drafts = [Draft(path: path, clip: nil, paint: HouseRecipeDraw.paint(p, a, c, look: look), part: a.part,
-                                source: (e.step, e.index))]
+            let (c, edge) = style.tint?(e.step, a, colour[e.step][e.index]) ?? (colour[e.step][e.index], nil)
+            var drafts = [Draft(path: path, clip: nil, paint: paint(p, a, c, edge: edge, solid: style.solid, look: look),
+                                part: a.part, source: (e.step, e.index))]
             func each(_ t: CGAffineTransform) { for i in drafts.indices { drafts[i].apply(t) } }
             let width = min(a.w, a.h)
             if let side = HouseSide.allCases.first(where: { armParts[$0]!.contains(a.part) }) {
@@ -247,19 +280,22 @@ public enum HouseRig {
         }
         // the house head, over the arms, leaning and bobbing with the torso
         if let h = headPiece?.add {
-            let spec = (r.houseHead ?? HouseHeadSpec()).resolved(variants: r.variants.filter(variants.contains))
+            var spec = (r.houseHead ?? HouseHeadSpec()).resolved(variants: r.variants.filter(variants.contains))
+            if !style.head.isEmpty, let s = try? spec.merging(json: style.head) { spec = s }
             let skin = HouseRecipeDraw.skins[spec.skin] ?? HouseRecipeDraw.skins["skin2"]!
+            let plain = HouseHead.Colours.plain(skin: skin, accent: r.bodyColour)
+            let colours = style.headColours?(plain) ?? plain
             var t = h.transform.inverted().concatenating(place(h))
             if pose.lean != 0, let hp = hipPoint { t = t.concatenating(turn(pose.lean, about: hp)) }
             if pose.bob != 0 { t = t.concatenating(CGAffineTransform(translationX: 0, y: pose.bob)) }
-            for m in HouseHead.marks(spec, over: h, colours: .plain(skin: skin, accent: r.bodyColour)) {
+            for m in HouseHead.marks(spec, over: h, colours: colours) {
                 var d = Draft(path: m.path, clip: nil, paint: m.paint, part: m.part, source: nil)
                 if !t.isIdentity { d.apply(t) }
                 out.append(d)
             }
         }
         // a held prop: upright, its grip (or a fifth of the way up from its foot) at the hand
-        if let hold = holds, let hp = handPoint(r, side: hold.hand, pose: pose, variants: variants) {
+        if let hold = holds, let hp = handPoint(r, side: hold.hand, pose: pose, variants: variants, skip: style.skip) {
             let pr = hold.recipe
             let padds = HouseRecipeDraw.placements(pr)
             if !padds.isEmpty {
@@ -273,17 +309,16 @@ public enum HouseRig {
                     guard let p = pr.pieces[e.add.piece] else { continue }
                     var t = place(e.add).concatenating(shift)
                     guard let path = p.path.copy(using: &t) else { continue }
-                    let c = HouseRecipeDraw.base(e.add, pr)
-                    out.append(Draft(path: path, clip: nil, paint: HouseRecipeDraw.paint(p, e.add, c, look: look),
+                    let (c, edge) = style.propTint?(HouseRecipeDraw.base(e.add, pr)) ?? (HouseRecipeDraw.base(e.add, pr), nil)
+                    out.append(Draft(path: path, clip: nil, paint: paint(p, e.add, c, edge: edge, solid: false, look: look),
                                      part: "prop", source: nil))
                 }
             }
         }
         var whole = CGAffineTransform.identity
-        if flip {
-            let s = span(r, variants: variants)
-            whole = CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: s.left + s.right, ty: 0)
-        }
+        let sp = span(r, variants: variants, skip: style.skip)
+        if flip { whole = CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: sp.left + sp.right, ty: 0) }
+        if style.lean != 0 && style.lean.isFinite { whole = whole.concatenating(turn(style.lean, about: CGPoint(x: (sp.left + sp.right) / 2, y: r.ground))) }
         if pose.drop != 0 { whole = whole.concatenating(CGAffineTransform(translationX: 0, y: pose.drop)) }
         if !whole.isIdentity { for i in out.indices { out[i].apply(whole) } }
         return out.map(\.mark)

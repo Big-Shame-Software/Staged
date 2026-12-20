@@ -453,3 +453,30 @@ The golden references are made by `scripts/house-animal-refs.py` (as for the peo
 **Alternatives:** Pose animals with the people rig (they have no shoulders or knees in the same sense); keep Staged's own animals (they don't read house recipes).
 **Consequences:** Some poses read oddly on some animals, as in HouseStyle: a donkey's `sit`, a mammal's `peck` or `fly`. A reel can still ask for them. The animal walk uses walk.py's preview law; scenes don't walk, so there is no scene reference for it. Left out of the walk on purpose: walk.py's alternating sign for a second piece of the same leg, and its glide for a figure whose legs reach below the ground (Staged stands it); no house animal has either.
 **Verified:** Animal golden test: 42 of 42, no differing pixels. An independent review (Sonnet) found a pose naming only `settle` wasn't settled as in Python, and a JSON number accepted as `settle`; both are fixed and tested, with a NaN guard in the walk and leg sums in the order drawn. Unit tests cover the strict poses, `path_points`, grazing reaching the ground, and the walk's diagonal pairs and bob drawn through the rig.
+
+## D-0034 — House scenes in StageCore
+
+Date: 2026-12-20
+Status: Implemented
+Approval: User-approved (works, 2026-12-20)
+Made by: lead
+
+**Decision:** `HouseScene` composes a whole HouseStyle frame as compose.py does. It ports compose.py's `scene_svg`, `resolve_camera` and `surface_y`, and stage_env.py's `background` (treatment B), `room_background` (treatment C, full pattern), `env_colour`, `rain_svg` and `snow_svg`.
+- **Frames:** open, street and room, with the bands, paving, pebbles, water, road and kerb.
+- **Times:** day, sunset, night, storm, dim and lit. Night and dim darken all but what glows. People darken less and their black lifts to slate. Warm discs sit behind what glows: outdoors after the sky, in a room just behind their light.
+- **Weather:** rain and snowfall, with Python's own Mersenne Twister seeded from the scene id, so the bars and flakes fall where HouseStyle's do.
+- **Rooms:** plaster, stone, framing, wallpaper and rock walls; boards, flags, carpet and earth floors; openings in the back wall onto a view.
+- **Camera:** fixed or fitted to items, never showing bare paper.
+- **Items:** drawn with HouseRig and HouseAnimalRig through a new `HouseItemStyle` (skip, solid, lean, tint, head colours, prop tint, a head for one item, and a drawn head kept when there is no house head). Strokes keep HouseStyle's 2 device pixels per unit in a close shot (`HouseLook.sceneFrame`, only for whole frames; `.scene` itself is unchanged).
+
+A scene is read as `house-scene/1`: a production's scene with its drawings named as catalogue paths. `scripts/house-scene-refs.py` writes ten of them with HouseStyle's frames from export/staged into `Tests/house/scenes/`. The ten are Bremen's feast, Frankenstein's storm and hall, the Snow Queen's square and Lapland, Treasure Island's inn, Turk Street's parlour and street at night, and the War of the Worlds' common and heat-ray.
+
+Staged does not print the scene's title in the header band, as HouseStyle's frames do. A reel has its own titles.
+**Why:** Step A5, so `staging/2` reels can show HouseStyle's world. `house-scene/1` is the test form until A6 gives reels the words to name catalogue drawings. A6 builds `staging/2` on the same composer.
+**Alternatives:** Use Staged's own frames and skies (D-0018) with house colours. They don't match HouseStyle's frames, which the owner approved.
+**Consequences:**
+- The rain and snow depend on a port of Python's random numbers. A change to how HouseStyle seeds them would need the same change here.
+- The scene golden test takes about a minute in a debug build.
+- Treatment A and C skies, the placeholder sky, and the rejected night rim (D-0061) are not ported.
+- A scene from outside the app is bounded where compose.py trusts its own files: every number within ±100,000, a scale above 0 and up to 100, a camera at least 10 wide, weather density 0.01 to 100, at most 500 items, a frame at most 16,384 pixels a side and 20,000 units tall. An `on` naming a missing item or one without a ground point, an empty `fit`, or a scene where everything stands on something else is an error. An empty rain or snow table is no weather, and a repeated id names the last item, as in Python.
+**Verified:** Scene golden test: 10 of 10 frames, the worst with 0.11% of pixels differing. Nearly all of that is the title text. The rest is hairline edges on slanted columns and 99 pixels on a held map in a dim room. CRC-32 and the random numbers (`random`, `uniform`, `choice`) were checked against CPython's values. An independent review (Sonnet) found traps on hostile scene JSON and a stroke rule leaking into `.scene`; both are fixed, with tests that the hostile scenes are refused. Lightbox deck house-world-a5-2026-12-20: the owner rated all six frames (one per production) 5 of 5, "the same".

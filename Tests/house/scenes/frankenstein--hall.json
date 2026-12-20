@@ -1,0 +1,130 @@
+{
+ "format": "house-scene/1",
+ "production": "frankenstein",
+ "scene": {
+  "id": "hall",
+  "title": "I.viii The banqueting hall",
+  "time": "lit",
+  "frame": "room",
+  "room": {
+   "wall": "plaster",
+   "floor": "flags",
+   "openings": [
+    {
+     "cx": 646,
+     "w": 230,
+     "spring": 1382,
+     "ry": 115
+    },
+    {
+     "cx": 1056,
+     "w": 230,
+     "spring": 1382,
+     "ry": 115
+    },
+    {
+     "cx": 1466,
+     "w": 230,
+     "spring": 1382,
+     "ry": 115
+    }
+   ],
+   "view": {
+    "time": "sunset",
+    "water": true
+   }
+  },
+  "camera": {
+   "fit": [
+    10,
+    5,
+    6,
+    3,
+    7
+   ],
+   "pad": 0.5
+  },
+  "items": [
+   {
+    "use": "frankenstein/interiors/arch",
+    "x": 470,
+    "y": 1662
+   },
+   {
+    "use": "frankenstein/interiors/arch",
+    "x": 880,
+    "y": 1662
+   },
+   {
+    "use": "frankenstein/interiors/arch",
+    "x": 1290,
+    "y": 1662
+   },
+   {
+    "use": "frankenstein/interiors/throne",
+    "x": 990,
+    "y": 1690
+   },
+   {
+    "use": "frankenstein/interiors/long-table",
+    "variant": "FEAST",
+    "x": 640,
+    "y": 1700
+   },
+   {
+    "use": "frankenstein/cast/the-prince",
+    "x": 930,
+    "y": 1720,
+    "flip": true,
+    "holds": {
+     "use": "frankenstein/interiors/cup",
+     "hand": "near"
+    },
+    "pose": {
+     "name": "recoil",
+     "arm-near": 110,
+     "elbow-near": 20
+    }
+   },
+   {
+    "use": "frankenstein/cast/rosaura",
+    "x": 1110,
+    "y": 1715,
+    "flip": true,
+    "pose": "recoil"
+   },
+   {
+    "use": "frankenstein/cast/julio",
+    "x": 1210,
+    "y": 1740,
+    "flip": true,
+    "pose": "recoil"
+   },
+   {
+    "use": "frankenstein/cast/villager",
+    "x": 1530,
+    "y": 1745,
+    "flip": true
+   },
+   {
+    "use": "frankenstein/cast/lisetta",
+    "x": 1440,
+    "y": 1800,
+    "flip": true,
+    "pose": "listen"
+   },
+   {
+    "use": "frankenstein/cast/quadro",
+    "x": 560,
+    "y": 1820,
+    "pose": {
+     "name": "advance",
+     "arm-near": 100,
+     "elbow-near": 10,
+     "arm-far": 95,
+     "elbow-far": 10
+    }
+   }
+  ]
+ }
+}

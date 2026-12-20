@@ -1,0 +1,94 @@
+{
+ "format": "house-scene/1",
+ "production": "turk-street",
+ "scene": {
+  "id": "parlor-gun",
+  "title": "Something cold at the back of the neck",
+  "time": "dim",
+  "frame": "room",
+  "room": {
+   "wall": "paper",
+   "floor": "carpet"
+  },
+  "items": [
+   {
+    "use": "turk-street/interiors/curtained-doorway",
+    "x": 360,
+    "y": 1662
+   },
+   {
+    "use": "turk-street/interiors/tall-lamp",
+    "variant": "LIT",
+    "glow": true,
+    "x": 850,
+    "y": 1708
+   },
+   {
+    "use": "turk-street/interiors/armchair",
+    "x": 540,
+    "y": 1760
+   },
+   {
+    "use": "turk-street/interiors/settee",
+    "x": 900,
+    "y": 1730,
+    "flip": true
+   },
+   {
+    "use": "turk-street/interiors/tea-table",
+    "x": 760,
+    "y": 1760
+   },
+   {
+    "use": "turk-street/cast/the-detective",
+    "x": 548,
+    "y": 1760,
+    "pose": {
+     "name": "sit",
+     "arm-near": 15,
+     "arm-far": 10
+    }
+   },
+   {
+    "use": "turk-street/cast/mrs-quarre",
+    "x": 930,
+    "y": 1730,
+    "flip": true,
+    "pose": {
+     "name": "sit",
+     "arm-near": 40,
+     "elbow-near": 60,
+     "arm-far": 35,
+     "elbow-far": 60
+    },
+    "scale": 0.92
+   },
+   {
+    "use": "turk-street/cast/thomas-quarre",
+    "x": 995,
+    "y": 1730,
+    "flip": true,
+    "pose": "sit"
+   },
+   {
+    "use": "turk-street/cast/hook",
+    "x": 470,
+    "y": 1750,
+    "pose": {
+     "lean": 10,
+     "arm-near": 80,
+     "elbow-near": 0
+    },
+    "holds": {
+     "use": "turk-street/interiors/revolver",
+     "hand": "near"
+    }
+   }
+  ],
+  "camera": {
+   "x": 400,
+   "y": 1344,
+   "w": 900
+  }
+ }
+}

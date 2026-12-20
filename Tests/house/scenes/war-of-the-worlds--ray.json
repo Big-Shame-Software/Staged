@@ -1,0 +1,78 @@
+{
+ "format": "house-scene/1",
+ "production": "war-of-the-worlds",
+ "scene": {
+  "id": "ray",
+  "title": "The heat-ray",
+  "time": "sunset",
+  "items": [
+   {
+    "use": "war-of-the-worlds/settings/pine",
+    "x": 120,
+    "y": 1690,
+    "variant": "BURNING"
+   },
+   {
+    "use": "war-of-the-worlds/settings/cylinder",
+    "x": 560,
+    "y": 1726
+   },
+   {
+    "use": "war-of-the-worlds/settings/sand-pit",
+    "x": 420,
+    "y": 1732
+   },
+   {
+    "use": "war-of-the-worlds/settings/martian",
+    "x": 640,
+    "y": 1672,
+    "layer": 1
+   },
+   {
+    "use": "war-of-the-worlds/settings/heat-ray",
+    "x": 820,
+    "y": 1720,
+    "layer": 1
+   },
+   {
+    "use": "war-of-the-worlds/settings/heath-fire",
+    "x": 1000,
+    "y": 1725
+   },
+   {
+    "use": "war-of-the-worlds/cast/the-writer",
+    "x": 300,
+    "y": 1790,
+    "flip": true,
+    "pose": {
+     "name": "advance",
+     "lean": 15
+    }
+   },
+   {
+    "use": "war-of-the-worlds/cast/the-clerk",
+    "x": 400,
+    "y": 1795,
+    "flip": true,
+    "pose": "recoil"
+   },
+   {
+    "use": "war-of-the-worlds/cast/the-boy",
+    "x": 1080,
+    "y": 1800,
+    "pose": "advance"
+   },
+   {
+    "use": "war-of-the-worlds/cast/the-traveller",
+    "x": 1180,
+    "y": 1790,
+    "pose": "advance"
+   }
+  ],
+  "camera": {
+   "x": 150,
+   "y": 1157,
+   "w": 1250
+  }
+ }
+}

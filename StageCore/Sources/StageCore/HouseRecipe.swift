@@ -121,6 +121,15 @@ public struct HouseHeadSpec: Equatable {
         shown.lazy.compactMap { self.variants[$0] }.first ?? self
     }
 
+    /// This head with some fields changed (a scene's own head for one item, over the drawing's), read strictly.
+    public func merging(json d: [String: Any]) throws -> HouseHeadSpec {
+        var base: [String: Any] = ["skin": skin, "top": top, "moustache": moustache, "child": child]
+        if let c = colour { base["colour"] = String(format: "#%02x%02x%02x", c.r, c.g, c.b) }
+        var out = try HouseHeadSpec(json: d, over: base, at: "head")
+        out.variants = variants
+        return out
+    }
+
     /// Reads a `house_head` object strictly; `over` is the head a variant's entry is merged onto.
     init(json d: [String: Any], over base: [String: Any] = [:], at k: String = "house_head") throws {
         let m = base.merging(d) { $1 }

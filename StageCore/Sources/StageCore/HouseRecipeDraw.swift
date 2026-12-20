@@ -20,6 +20,9 @@ public struct HouseLook: Equatable {
     public var outlinePixels: CGFloat
     /// A stroked piece is never thinner than this, in canvas units.
     public var minStroke: CGFloat
+    /// When set, a stroke's width is drawn at this many device pixels per unit of its width, whatever the zoom
+    /// (HouseStyle's scenes keep their 2× strokes in a close camera shot); otherwise it scales with the drawing.
+    public var strokePixelsPerUnit: CGFloat? = nil
 
     public init(shadeTouching: Bool, farParts: Bool, outlinePixels: CGFloat, minStroke: CGFloat = 4) {
         self.shadeTouching = shadeTouching; self.farParts = farParts
@@ -29,6 +32,13 @@ public struct HouseLook: Equatable {
     public static let strip = HouseLook(shadeTouching: true, farParts: false, outlinePixels: 3.2)
     /// A scene, and every `staging/2` reel: far parts darker, outline 1.4 px at HouseStyle's 2× output.
     public static let scene = HouseLook(shadeTouching: false, farParts: true, outlinePixels: 2.8)
+    /// A whole HouseStyle frame (HouseScene): the scene look, its strokes kept at 2 device pixels a unit in a close
+    /// shot as compose.py's non-scaling strokes are.
+    public static let sceneFrame: HouseLook = {
+        var l = HouseLook.scene
+        l.strokePixelsPerUnit = 2
+        return l
+    }()
 }
 
 /// One mark ready to paint, in canvas units.
@@ -42,6 +52,10 @@ public struct HouseMark {
         /// wide whatever the scale (HouseStyle's non-scaling strokes). `round` gives round joins and caps; otherwise
         /// mitred joins (SVG's limit of 4) and butt caps, as SVG's defaults.
         case pen(fill: HouseRGB?, stroke: HouseRGB?, pixels: CGFloat, round: Bool)
+        /// A scene's line `width` user units wide (it scales with the camera), SVG's butt caps and mitred joins.
+        case worldStroke(HouseRGB, width: CGFloat)
+        /// A scene's shape filled, then stroked `width` user units wide (rain, snow).
+        case worldPen(fill: HouseRGB, stroke: HouseRGB, width: CGFloat)
     }
     public let path: CGPath
     public let paint: Paint
@@ -247,7 +261,7 @@ public enum HouseRecipeDraw {
             case .stroke(let c, let w):
                 ctx.addPath(mark.path)
                 ctx.setLineCap(.round)
-                ctx.setLineWidth(w)
+                ctx.setLineWidth(look.strokePixelsPerUnit.map { pxPerUnit > 0 ? w * $0 / pxPerUnit : w } ?? w)
                 ctx.setStrokeColor(c.cgColor)
                 ctx.strokePath()
             case .pen(let fill, let stroke, let px, let round):
@@ -266,6 +280,17 @@ public enum HouseRecipeDraw {
                     ctx.strokePath()
                     ctx.setLineJoin(.round)
                 }
+            case .worldStroke(let c, let w):
+                ctx.addPath(mark.path)
+                ctx.setLineJoin(.miter); ctx.setMiterLimit(4); ctx.setLineCap(.butt)
+                ctx.setLineWidth(w); ctx.setStrokeColor(c.cgColor); ctx.strokePath()
+                ctx.setLineJoin(.round)
+            case .worldPen(let f, let c, let w):
+                ctx.addPath(mark.path); ctx.setFillColor(f.cgColor); ctx.fillPath()
+                ctx.addPath(mark.path)
+                ctx.setLineJoin(.miter); ctx.setMiterLimit(4); ctx.setLineCap(.butt)
+                ctx.setLineWidth(w); ctx.setStrokeColor(c.cgColor); ctx.strokePath()
+                ctx.setLineJoin(.round)
             }
         }
         ctx.restoreGState()

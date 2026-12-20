@@ -11,6 +11,7 @@
 		18FAAFB601F73971FC8A5E80 /* StageCore in Frameworks */ = {isa = PBXBuildFile; productRef = DC732B8878ECCE238EBFDF64 /* StageCore */; };
 		22EFF70ECC6A92EFA2A1AA59 /* BSSBrand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D29F32B91F3210D618BADA8 /* BSSBrand.swift */; };
 		2607F814399A709DC7BF0A09 /* the-last-roll.reel in Resources */ = {isa = PBXBuildFile; fileRef = 425FA9920C0A962706C0D338 /* the-last-roll.reel */; };
+		26BEA35A7817D0691707A33F /* catalogue in Resources */ = {isa = PBXBuildFile; fileRef = 3D626514A9E793FBB724B731 /* catalogue */; };
 		4837CE00824F926223055BB9 /* Staged.icon in Resources */ = {isa = PBXBuildFile; fileRef = 40DBAB5C1BF2B663EE399F0E /* Staged.icon */; };
 		4A9AC849C0224D04AE5C0F78 /* BSSFeedback in Frameworks */ = {isa = PBXBuildFile; productRef = C9E77F8A9DC3021BAAF86C3A /* BSSFeedback */; };
 		4DF428A7BEFDE2493904BEC2 /* mark.png in Resources */ = {isa = PBXBuildFile; fileRef = E7997EB204ABEEA3ABBF73F6 /* mark.png */; };
@@ -19,6 +20,7 @@
 		723E7E755142A2FCD306CF93 /* RememberedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E21492F4D487AFCEDE5C4CCB /* RememberedState.swift */; };
 		8F38E4ECBE44857416E64CB7 /* AboutAndHelp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2A5DCC6B40BCA01984D3A2C /* AboutAndHelp.swift */; };
 		9EEAD384B963B4575322B4A5 /* your-reels.html in Resources */ = {isa = PBXBuildFile; fileRef = CE0CD9E62E60B773C7249684 /* your-reels.html */; };
+		B2FC97385F887D027853006E /* productions in Resources */ = {isa = PBXBuildFile; fileRef = 9FAC1DDF864C02D3592437A0 /* productions */; };
 		CB21DE60EEA552975068AE85 /* the-cabin-on-the-cliff.reel in Resources */ = {isa = PBXBuildFile; fileRef = 6FBBFC4E1C8EEB8616862357 /* the-cabin-on-the-cliff.reel */; };
 		D9CA1ED4AFD6D8E54AC89752 /* StagedApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A94382BF2E973C84EB0D20F7 /* StagedApp.swift */; };
 		E2763AD5AA4D46B805B91527 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 6642AF392E51D97D892B7760 /* index.html */; };
@@ -29,6 +31,7 @@
 /* Begin PBXFileReference section */
 		0D29F32B91F3210D618BADA8 /* BSSBrand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BSSBrand.swift; sourceTree = "<group>"; };
 		25438D51DC18B2562DF0869E /* Gadgets */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Gadgets; path = Packages/Gadgets; sourceTree = SOURCE_ROOT; };
+		3D626514A9E793FBB724B731 /* catalogue */ = {isa = PBXFileReference; lastKnownFileType = folder; name = catalogue; path = Tests/house/catalogue; sourceTree = SOURCE_ROOT; };
 		40DBAB5C1BF2B663EE399F0E /* Staged.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = Staged.icon; sourceTree = "<group>"; };
 		425FA9920C0A962706C0D338 /* the-last-roll.reel */ = {isa = PBXFileReference; path = "the-last-roll.reel"; sourceTree = "<group>"; };
 		6642AF392E51D97D892B7760 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
@@ -37,6 +40,7 @@
 		8666ADD68FE8B13BC5BC4249 /* the-window.reel */ = {isa = PBXFileReference; path = "the-window.reel"; sourceTree = "<group>"; };
 		8B7FC87E23B64427D8B801F9 /* quick-start.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "quick-start.html"; sourceTree = "<group>"; };
 		9AD07A8A373E0DC926F67978 /* StageCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = StageCore; path = StageCore; sourceTree = SOURCE_ROOT; };
+		9FAC1DDF864C02D3592437A0 /* productions */ = {isa = PBXFileReference; lastKnownFileType = folder; name = productions; path = Tests/house/productions; sourceTree = SOURCE_ROOT; };
 		A2A5DCC6B40BCA01984D3A2C /* AboutAndHelp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutAndHelp.swift; sourceTree = "<group>"; };
 		A94382BF2E973C84EB0D20F7 /* StagedApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StagedApp.swift; sourceTree = "<group>"; };
 		CE0CD9E62E60B773C7249684 /* your-reels.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "your-reels.html"; sourceTree = "<group>"; };
@@ -93,6 +97,8 @@
 		666540F6602F0E25FBE47E0F = {
 			isa = PBXGroup;
 			children = (
+				3D626514A9E793FBB724B731 /* catalogue */,
+				9FAC1DDF864C02D3592437A0 /* productions */,
 				556B6CFD265C915E0BAE27C5 /* brand */,
 				5D0BBAC6C135DB7F494AFD44 /* Help */,
 				EE9474677EC22DCA482D4455 /* icon */,
@@ -210,10 +216,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				4837CE00824F926223055BB9 /* Staged.icon in Resources */,
+				26BEA35A7817D0691707A33F /* catalogue in Resources */,
 				E2763AD5AA4D46B805B91527 /* index.html in Resources */,
 				524465A019A596BE950D7023 /* limitations.html in Resources */,
 				F6EF3BBE73439662721BE69D /* make-your-own-reel.html in Resources */,
 				4DF428A7BEFDE2493904BEC2 /* mark.png in Resources */,
+				B2FC97385F887D027853006E /* productions in Resources */,
 				50C6BEC5844E948900270EEB /* quick-start.html in Resources */,
 				0A3B9E4DF857C7B8594E8702 /* settings.html in Resources */,
 				CB21DE60EEA552975068AE85 /* the-cabin-on-the-cliff.reel in Resources */,

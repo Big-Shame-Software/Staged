@@ -540,3 +540,25 @@ Made by: lead
 - Against HouseStyle's frames, every frame is within 0.12% of pixels. Below the title band (which Staged leaves out, D-0034) the most is 822 pixels in about 8 million, all hairline edge smoothing; the largest clusters were checked by eye.
 - The draw order of pieces and actors matches compose's, the parrot on Silver's shoulder included.
 - In Lightbox deck house-productions-a7-2026-12-20, the owner rated every production's frames 5 of 5 ("the same"), all 65 frames, HouseStyle's beside Staged's.
+
+## D-0037 — The app bundles the house style
+
+Date: 2026-12-20
+Status: Implemented
+Approval: User-approved (2026-12-20: "Bundle the public catalogue and the six reels in the app")
+Made by: user (to bundle); lead (how)
+
+**Decision:** The app bundles HouseStyle's public catalogue and the six public-domain productions as house reels. The sidebar lists the productions in a new "House style" section, and Help ▸ Credits includes them.
+- **Folders:** project.yml copies `Tests/house/catalogue` and `Tests/house/productions` into the app as the folders `catalogue/` and `productions/`. Each reel's `"catalogue": "../catalogue"` resolves inside the app as it does in the repo, and the repo keeps one copy of each.
+- **Excluded:** the catalogue is HouseStyle's public export, without The Ant King. `scripts/check-bundled.sh` also checks that the folders are listed and, given the app, that it holds six house reels and the catalogue.
+**Why:** The owner asked for it after A7.
+**Alternatives:**
+- Put the reels at the top of `Resources/`: the parity check renders every reel there, and its 0.1.0 manifest would change.
+- Copy the catalogue into `Resources/` (a second 1.5 MB copy to keep in step).
+**Consequences:** The app is about 1.6 MB bigger. A new export from HouseStyle updates the app's copy too, through `Tests/house/`.
+**Verified:**
+- The Debug app built, and the gate passes (parity 744 of 744).
+- `check-bundled.sh` passes on the built app.
+- All six reels pass `StageRender --check` from inside the app bundle.
+- The running Debug app lists 9 reels (1 bundled, 2 examples, 6 house).
+- Not seen: playing a house reel from the app's sidebar.

@@ -139,11 +139,12 @@ let keepSpeedKey = "staged.keepSpeed"
 
 /// Where a reel is listed: the app's own bundled reels, a DEBUG-only test file named by `--reel`, or files the owner opened.
 enum ReelSection: Int, CaseIterable {
-    case bundled, examples, test, opened
+    case bundled, examples, house, test, opened
     var heading: String {
         switch self {
         case .bundled: return "Bundled"
         case .examples: return "Examples"
+        case .house: return "House style"
         case .test: return "Test (debug only)"
         case .opened: return "Opened"
         }
@@ -162,13 +163,14 @@ struct ReelEntry: Identifiable {
     var id: String { recordID ?? path }
     var bundled: Bool { section == .bundled }
     /// Shipped with the app (the bundled reel or an example): never listed in Open Recent.
-    var appOwned: Bool { section == .bundled || section == .examples }
+    var appOwned: Bool { section == .bundled || section == .examples || section == .house }
     /// How this reel is remembered as the last one open. Examples are told apart by their file name, which stays the
     /// same when the app moves.
     var savedKey: String? {
         switch section {
         case .bundled: return "bundled"
         case .examples: return "example:" + (path as NSString).lastPathComponent
+        case .house: return "house:" + (path as NSString).lastPathComponent
         case .opened: return recordID
         case .test: return nil
         }
@@ -274,6 +276,12 @@ final class Player: ObservableObject {
     private var base: Double = 0
     private var startDate: Date? = Date()
 
+    /// The bundled house reels (Contents/Resources/productions), sorted by title.
+    static func houseReels() -> [URL] {
+        (Bundle.main.urls(forResourcesWithExtension: "reel", subdirectory: "productions") ?? [])
+            .sorted { StageRunner.field("title", path: $0.path) < StageRunner.field("title", path: $1.path) }
+    }
+
     init() {
         var list: [ReelEntry] = []
         if let url = Bundle.main.url(forResource: "the-cabin-on-the-cliff", withExtension: "reel") {
@@ -285,6 +293,10 @@ final class Player: ObservableObject {
             .sorted { StageRunner.field("title", path: $0.path) < StageRunner.field("title", path: $1.path) }
         for url in examples {
             list.append(ReelEntry(path: url.path, section: .examples))
+        }
+        // the house style's productions (D-0037): house reels that draw from the bundled catalogue
+        for url in Self.houseReels() {
+            list.append(ReelEntry(path: url.path, section: .house))
         }
         #if DEBUG
         debugLog("reel list: \(list.count) reels (bundled \(list.filter { $0.section == .bundled }.count), examples \(list.filter { $0.section == .examples }.count))")
@@ -747,7 +759,7 @@ struct PlayerView: View {
         .cornerRadius(5)
         .accessibilityLabel("Reel, \(e.title)")
         .accessibilityAddTraits(chosen ? .isSelected : [])
-        .accessibilityIdentifier("reel.\(e.section == .bundled ? "bundled" : e.section == .examples ? "example" : e.section == .test ? "test" : "opened")")
+        .accessibilityIdentifier("reel.\(e.section == .bundled ? "bundled" : e.section == .examples ? "example" : e.section == .house ? "house" : e.section == .test ? "test" : "opened")")
         .help(e.missing ? "This file was not found. Remove it from the list." : e.title)
         .contextMenu {
             if e.section == .opened {

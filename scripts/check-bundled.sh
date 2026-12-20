@@ -14,5 +14,16 @@ for reel in "$ROOT"/Resources/*.reel; do
         echo "check-bundled: $name is missing from $APP/Contents/Resources" >&2; status=1
     fi
 done
+# the house style's folders (D-0037): listed in project.yml, and in the app with the six reels and the catalogue
+for folder in catalogue productions; do
+    if ! grep -q "path: Tests/house/$folder" "$ROOT/project.yml"; then
+        echo "check-bundled: Tests/house/$folder is not bundled in project.yml" >&2; status=1
+    fi
+done
+if [ -n "$APP" ]; then
+    n=$(ls "$APP/Contents/Resources/productions/"*.reel 2>/dev/null | wc -l | tr -d ' ')
+    [ "$n" -eq 6 ] || { echo "check-bundled: the app has $n house reels, not 6" >&2; status=1; }
+    [ -f "$APP/Contents/Resources/catalogue/catalogue.json" ] || { echo "check-bundled: the app has no house catalogue" >&2; status=1; }
+fi
 [ "$status" -eq 0 ] && echo "check-bundled: every reel in Resources/ is bundled${APP:+ in the app}"
 exit "$status"

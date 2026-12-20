@@ -30,6 +30,14 @@ targets:
         buildPhase: resources
       - path: Help
         buildPhase: resources
+      # the house style (D-0037): HouseStyle's public catalogue and the six public-domain productions as house reels,
+      # bundled as folders (Contents/Resources/catalogue and /productions) so each reel's "../catalogue" resolves
+      - path: Tests/house/catalogue
+        type: folder
+        buildPhase: resources
+      - path: Tests/house/productions
+        type: folder
+        buildPhase: resources
       - path: Resources/brand/mark.png
         buildPhase: resources
       - path: Art/icon/Staged.icon

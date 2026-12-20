@@ -92,6 +92,7 @@ enum HelpWindow {
         var entries: [(title: String, credit: String, film: String)] = []
         let files = (Bundle.main.urls(forResourcesWithExtension: "reel", subdirectory: nil) ?? [])
             + (Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? [])
+            + Player.houseReels()
         for url in files.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
             guard let data = try? Data(contentsOf: url),
                   let top = try? JSONSerialization.jsonObject(with: data) as? [String: Any],

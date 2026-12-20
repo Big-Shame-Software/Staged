@@ -1,7 +1,7 @@
 {
  "format": "staging/2",
  "title": "Treasure Island",
- "credit": "HouseStyle's sample production of Treasure Island, from the public-domain story.",
+ "credit": "HouseStyle's sample production of Treasure Island, from the public-domain novel by Stevenson.",
  "catalogue": "../catalogue",
  "places": {
   "benbow": {

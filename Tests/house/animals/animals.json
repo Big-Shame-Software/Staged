@@ -1,0 +1,228 @@
+{
+ "format": "house-animal-refs/1",
+ "size": [
+  320,
+  360
+ ],
+ "scale": 2,
+ "paper": "#f4efe1",
+ "ground_y": 320,
+ "left_x": 110,
+ "about": "Made by scripts/house-animal-refs.py with HouseStyle's stage_animals.py (animal_svg, through _item_svg as compose.py draws an item) in daylight, rendered with rsvg-convert.",
+ "cases": [
+  {
+   "id": "donkey-stand",
+   "recipe": "bremen/animals/donkey",
+   "pose": "stand"
+  },
+  {
+   "id": "donkey-walk",
+   "recipe": "bremen/animals/donkey",
+   "pose": "walk"
+  },
+  {
+   "id": "donkey-run",
+   "recipe": "bremen/animals/donkey",
+   "pose": "run"
+  },
+  {
+   "id": "donkey-graze",
+   "recipe": "bremen/animals/donkey",
+   "pose": "graze"
+  },
+  {
+   "id": "donkey-sniff",
+   "recipe": "bremen/animals/donkey",
+   "pose": "sniff"
+  },
+  {
+   "id": "donkey-alert",
+   "recipe": "bremen/animals/donkey",
+   "pose": "alert"
+  },
+  {
+   "id": "donkey-sit",
+   "recipe": "bremen/animals/donkey",
+   "pose": "sit"
+  },
+  {
+   "id": "donkey-lie",
+   "recipe": "bremen/animals/donkey",
+   "pose": "lie"
+  },
+  {
+   "id": "donkey-peck",
+   "recipe": "bremen/animals/donkey",
+   "pose": "peck"
+  },
+  {
+   "id": "donkey-fly",
+   "recipe": "bremen/animals/donkey",
+   "pose": "fly"
+  },
+  {
+   "id": "hound-stand",
+   "recipe": "bremen/animals/hound",
+   "pose": "stand"
+  },
+  {
+   "id": "hound-walk",
+   "recipe": "bremen/animals/hound",
+   "pose": "walk"
+  },
+  {
+   "id": "hound-run",
+   "recipe": "bremen/animals/hound",
+   "pose": "run"
+  },
+  {
+   "id": "hound-graze",
+   "recipe": "bremen/animals/hound",
+   "pose": "graze"
+  },
+  {
+   "id": "hound-sniff",
+   "recipe": "bremen/animals/hound",
+   "pose": "sniff"
+  },
+  {
+   "id": "hound-alert",
+   "recipe": "bremen/animals/hound",
+   "pose": "alert"
+  },
+  {
+   "id": "hound-sit",
+   "recipe": "bremen/animals/hound",
+   "pose": "sit"
+  },
+  {
+   "id": "hound-lie",
+   "recipe": "bremen/animals/hound",
+   "pose": "lie"
+  },
+  {
+   "id": "hound-peck",
+   "recipe": "bremen/animals/hound",
+   "pose": "peck"
+  },
+  {
+   "id": "hound-fly",
+   "recipe": "bremen/animals/hound",
+   "pose": "fly"
+  },
+  {
+   "id": "cat-stand",
+   "recipe": "bremen/animals/cat",
+   "pose": "stand"
+  },
+  {
+   "id": "cat-walk",
+   "recipe": "bremen/animals/cat",
+   "pose": "walk"
+  },
+  {
+   "id": "cat-run",
+   "recipe": "bremen/animals/cat",
+   "pose": "run"
+  },
+  {
+   "id": "cat-graze",
+   "recipe": "bremen/animals/cat",
+   "pose": "graze"
+  },
+  {
+   "id": "cat-sniff",
+   "recipe": "bremen/animals/cat",
+   "pose": "sniff"
+  },
+  {
+   "id": "cat-alert",
+   "recipe": "bremen/animals/cat",
+   "pose": "alert"
+  },
+  {
+   "id": "cat-sit",
+   "recipe": "bremen/animals/cat",
+   "pose": "sit"
+  },
+  {
+   "id": "cat-lie",
+   "recipe": "bremen/animals/cat",
+   "pose": "lie"
+  },
+  {
+   "id": "cat-peck",
+   "recipe": "bremen/animals/cat",
+   "pose": "peck"
+  },
+  {
+   "id": "cat-fly",
+   "recipe": "bremen/animals/cat",
+   "pose": "fly"
+  },
+  {
+   "id": "rooster-stand",
+   "recipe": "bremen/animals/rooster",
+   "pose": "stand"
+  },
+  {
+   "id": "rooster-walk",
+   "recipe": "bremen/animals/rooster",
+   "pose": "walk"
+  },
+  {
+   "id": "rooster-run",
+   "recipe": "bremen/animals/rooster",
+   "pose": "run"
+  },
+  {
+   "id": "rooster-graze",
+   "recipe": "bremen/animals/rooster",
+   "pose": "graze"
+  },
+  {
+   "id": "rooster-sniff",
+   "recipe": "bremen/animals/rooster",
+   "pose": "sniff"
+  },
+  {
+   "id": "rooster-alert",
+   "recipe": "bremen/animals/rooster",
+   "pose": "alert"
+  },
+  {
+   "id": "rooster-sit",
+   "recipe": "bremen/animals/rooster",
+   "pose": "sit"
+  },
+  {
+   "id": "rooster-lie",
+   "recipe": "bremen/animals/rooster",
+   "pose": "lie"
+  },
+  {
+   "id": "rooster-peck",
+   "recipe": "bremen/animals/rooster",
+   "pose": "peck"
+  },
+  {
+   "id": "rooster-fly",
+   "recipe": "bremen/animals/rooster",
+   "pose": "fly"
+  },
+  {
+   "id": "flip-run",
+   "recipe": "bremen/animals/hound",
+   "pose": "run",
+   "flip": true
+  },
+  {
+   "id": "graze-tail",
+   "recipe": "bremen/animals/donkey",
+   "pose": "graze",
+   "joints": {
+    "tail": 30
+   }
+  }
+ ]
+}

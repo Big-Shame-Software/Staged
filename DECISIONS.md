@@ -433,3 +433,23 @@ The golden references are made by `scripts/house-rig-refs.py`. It runs stage_peo
 - Unit tests: strict poses; the near foot, measured from the rig's own marks, holds its place at mid-stance and slips by (1 - cos phase) at ±0.6.
 - An independent review (Sonnet) found no critical defects; its variant-order, walk-test, clip and non-finite-pose findings are fixed.
 - Walk clip against walk.py's preview: about 190 pixels a frame differ outside walk.py's text, mostly video compression. Lightbox deck house-rig-a3-2026-12-20: the owner rated the walk 5 of 5, "the same".
+
+## D-0033 — The house animal rig in StageCore
+
+Date: 2026-12-20
+Status: Implemented
+Approval: User-approved (works, 2026-12-20)
+Made by: lead
+
+**Decision:** `HouseAnimalRig` poses a house-style animal as HouseStyle's scenes do. It ports stage_animals.py's `animal_svg` (HouseStyle D-0068) and stage_draw.py's `path_points`, which measures how far a pose must settle.
+- **Joints:** four named legs (a bird's near and far) turn at the top and fold at the knee, with the feet riding them. The neck lowers the neck and head. The head nods, and the tail and wings rise. `pitch` tilts the whole animal about its back hips.
+- **Worked-out poses:** `graze` lowers the neck until the mouth reaches the grass. `sit` brings the rump down with the front legs upright.
+- **Settling and order:** the posed animal settles onto the ground unless the pose says not to (`fly`). It is drawn in `ANIMAL_ORDER`.
+- **Poses:** `HouseAnimalPose` holds the ten `ANIMAL_POSES` (stand, walk, run, graze, sniff, alert, sit, lie, peck, fly), with keys changeable one at a time. It is strict: an unknown key, a word other than `reach` or `sit`, or an angle beyond ±360 is an error.
+- **Walk:** `HouseAnimalRig.walk` gives walk.py's animal walk as a pose: diagonal pairs (near fore with far hind), the stride matched to the legs, the body bobbing, no settling.
+
+The golden references are made by `scripts/house-animal-refs.py` (as for the people, D-0032) and kept as 42 pictures in `Tests/house/animals/`: Bremen's donkey, hound, cat and rooster in all ten poses, a flip and a changed joint.
+**Why:** Step A4, so `staging/2` animals move as HouseStyle draws them.
+**Alternatives:** Pose animals with the people rig (they have no shoulders or knees in the same sense); keep Staged's own animals (they don't read house recipes).
+**Consequences:** Some poses read oddly on some animals, as in HouseStyle: a donkey's `sit`, a mammal's `peck` or `fly`. A reel can still ask for them. The animal walk uses walk.py's preview law; scenes don't walk, so there is no scene reference for it. Left out of the walk on purpose: walk.py's alternating sign for a second piece of the same leg, and its glide for a figure whose legs reach below the ground (Staged stands it); no house animal has either.
+**Verified:** Animal golden test: 42 of 42, no differing pixels. An independent review (Sonnet) found a pose naming only `settle` wasn't settled as in Python, and a JSON number accepted as `settle`; both are fixed and tested, with a NaN guard in the walk and leg sums in the order drawn. Unit tests cover the strict poses, `path_points`, grazing reaching the ground, and the walk's diagonal pairs and bob drawn through the rig.

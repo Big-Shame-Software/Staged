@@ -1,0 +1,824 @@
+{
+ "format": "staging/2",
+ "title": "The Town Musicians of Bremen",
+ "credit": "HouseStyle's sample production of The Town Musicians of Bremen, from the public-domain story.",
+ "catalogue": "../catalogue",
+ "places": {
+  "farmyard": {
+   "frame": "open",
+   "time": "day"
+  },
+  "road": {
+   "frame": "open",
+   "time": "day"
+  },
+  "forest": {
+   "frame": "open",
+   "time": "night"
+  },
+  "feast": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "framing",
+    "floor": "boards"
+   }
+  },
+  "concert": {
+   "frame": "open",
+   "time": "night"
+  },
+  "supper": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "framing",
+    "floor": "boards"
+   }
+  },
+  "ashes": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "framing",
+    "floor": "boards"
+   }
+  },
+  "yard": {
+   "frame": "open",
+   "time": "night"
+  },
+  "home": {
+   "frame": "open",
+   "time": "day"
+  }
+ },
+ "scenes": [
+  {
+   "id": "farmyard",
+   "title": "The farmyard, day",
+   "place": "farmyard",
+   "time": "day",
+   "camera": {
+    "x": 250,
+    "y": 1170,
+    "w": 1150
+   },
+   "pieces": [
+    {
+     "use": "bremen/settings/barn",
+     "x": 260,
+     "y": 1690
+    },
+    {
+     "use": "bremen/settings/henhouse",
+     "x": 820,
+     "y": 1690
+    },
+    {
+     "use": "bremen/settings/farm-gate",
+     "x": 1090,
+     "y": 1720,
+     "id": "gate"
+    },
+    {
+     "use": "bremen/animals/hound",
+     "x": 820,
+     "y": 1785
+    }
+   ],
+   "actors": {
+    "rooster": {
+     "use": "bremen/animals/rooster"
+    },
+    "donkey": {
+     "use": "bremen/animals/donkey"
+    },
+    "cat": {
+     "use": "bremen/animals/cat"
+    }
+   },
+   "start": {
+    "rooster": [
+     1150,
+     1636
+    ],
+    "donkey": [
+     600,
+     1770
+    ],
+    "cat": [
+     980,
+     1790
+    ]
+   },
+   "actions": [
+    {
+     "actor": "rooster",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "alert"
+    },
+    {
+     "actor": "donkey",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "alert"
+    },
+    {
+     "actor": "cat",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    }
+   ]
+  },
+  {
+   "id": "road",
+   "title": "The country road",
+   "place": "road",
+   "time": "day",
+   "camera": {
+    "x": 220,
+    "y": 1180,
+    "w": 1200
+   },
+   "pieces": [
+    {
+     "use": "bremen/settings/willow",
+     "x": 260,
+     "y": 1690
+    },
+    {
+     "use": "bremen/settings/firs",
+     "x": 1380,
+     "y": 1690,
+     "scale": 0.85
+    },
+    {
+     "use": "bremen/settings/bremen-sign",
+     "x": 1240,
+     "y": 1715
+    }
+   ],
+   "actors": {
+    "donkey": {
+     "use": "bremen/animals/donkey"
+    },
+    "hound": {
+     "use": "bremen/animals/hound"
+    },
+    "cat": {
+     "use": "bremen/animals/cat"
+    },
+    "rooster": {
+     "use": "bremen/animals/rooster"
+    }
+   },
+   "start": {
+    "donkey": [
+     520,
+     1770
+    ],
+    "hound": [
+     720,
+     1780
+    ],
+    "cat": [
+     880,
+     1785
+    ],
+    "rooster": [
+     990,
+     1788
+    ]
+   },
+   "actions": [
+    {
+     "actor": "donkey",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "walk"
+    },
+    {
+     "actor": "hound",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "walk"
+    },
+    {
+     "actor": "cat",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "walk"
+    },
+    {
+     "actor": "rooster",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "walk"
+    }
+   ]
+  },
+  {
+   "id": "forest",
+   "title": "The forest at night",
+   "place": "forest",
+   "time": "night",
+   "camera": {
+    "x": 150,
+    "y": 1060,
+    "w": 1400
+   },
+   "pieces": [
+    {
+     "use": "bremen/settings/firs",
+     "x": 120,
+     "y": 1690
+    },
+    {
+     "use": "bremen/settings/forest-cottage",
+     "x": 1250,
+     "y": 1470,
+     "variant": "LIT",
+     "scale": 0.55,
+     "far": true
+    },
+    {
+     "use": "bremen/settings/firs",
+     "x": 1050,
+     "y": 1690,
+     "scale": 0.75
+    },
+    {
+     "use": "bremen/settings/oak",
+     "x": 500,
+     "y": 1690,
+     "id": "oak"
+    },
+    {
+     "use": "bremen/animals/rooster",
+     "x": 860,
+     "y": 1392,
+     "layer": 1
+    },
+    {
+     "use": "bremen/animals/donkey",
+     "x": 470,
+     "y": 1765
+    }
+   ],
+   "actors": {
+    "hound": {
+     "use": "bremen/animals/hound"
+    },
+    "cat": {
+     "use": "bremen/animals/cat"
+    }
+   },
+   "start": {
+    "hound": [
+     660,
+     1775
+    ],
+    "cat": [
+     800,
+     1782
+    ]
+   },
+   "actions": [
+    {
+     "actor": "hound",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "alert"
+    },
+    {
+     "actor": "cat",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    }
+   ]
+  },
+  {
+   "id": "feast",
+   "title": "The robbers' feast",
+   "place": "feast",
+   "time": "lit",
+   "camera": {
+    "x": 420,
+    "y": 1340,
+    "w": 900
+   },
+   "pieces": [
+    {
+     "use": "bremen/interiors/casement",
+     "x": 360,
+     "y": 1575
+    },
+    {
+     "use": "bremen/interiors/cottage-door",
+     "x": 1250,
+     "y": 1662
+    },
+    {
+     "use": "bremen/interiors/hearth",
+     "x": 1450,
+     "y": 1662
+    },
+    {
+     "use": "bremen/interiors/candle-stand",
+     "x": 1040,
+     "y": 1735,
+     "variant": "LIT",
+     "glow": true
+    },
+    {
+     "use": "bremen/interiors/captain-s-chair",
+     "x": 600,
+     "y": 1745
+    },
+    {
+     "use": "bremen/interiors/feast-table",
+     "x": 690,
+     "y": 1750
+    },
+    {
+     "use": "bremen/interiors/bench",
+     "x": 735,
+     "y": 1785,
+     "id": "bench"
+    }
+   ],
+   "actors": {
+    "captain": {
+     "use": "bremen/cast/captain"
+    },
+    "scout": {
+     "use": "bremen/cast/scout"
+    },
+    "third-robber": {
+     "use": "bremen/cast/third-robber"
+    }
+   },
+   "start": {
+    "captain": [
+     610,
+     1745
+    ],
+    "scout": [
+     760,
+     1785
+    ],
+    "third-robber": [
+     860,
+     1785
+    ]
+   },
+   "actions": [
+    {
+     "actor": "captain",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    },
+    {
+     "actor": "scout",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    },
+    {
+     "actor": "third-robber",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    }
+   ]
+  },
+  {
+   "id": "concert",
+   "title": "The concert at the window",
+   "place": "concert",
+   "time": "night",
+   "camera": {
+    "x": 330,
+    "y": 1220,
+    "w": 1050
+   },
+   "pieces": [
+    {
+     "use": "bremen/settings/firs",
+     "x": 80,
+     "y": 1690
+    },
+    {
+     "use": "bremen/settings/forest-cottage",
+     "x": 520,
+     "y": 1690,
+     "variant": "LIT"
+    },
+    {
+     "use": "bremen/settings/straw",
+     "x": 1230,
+     "y": 1730
+    },
+    {
+     "use": "bremen/animals/hound",
+     "x": 480,
+     "y": 1683,
+     "id": "hound",
+     "layer": 1
+    },
+    {
+     "use": "bremen/animals/cat",
+     "x": 500,
+     "y": 1643,
+     "id": "cat",
+     "layer": 1
+    },
+    {
+     "use": "bremen/animals/rooster",
+     "x": 508,
+     "y": 1624,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "donkey": {
+     "use": "bremen/animals/donkey",
+     "layer": 1
+    },
+    "captain": {
+     "use": "bremen/cast/captain"
+    },
+    "third-robber": {
+     "use": "bremen/cast/third-robber"
+    },
+    "scout": {
+     "use": "bremen/cast/scout"
+    }
+   },
+   "start": {
+    "donkey": [
+     470,
+     1760
+    ],
+    "captain": [
+     1100,
+     1770
+    ],
+    "third-robber": [
+     1230,
+     1790
+    ],
+    "scout": [
+     1350,
+     1760
+    ]
+   },
+   "actions": [
+    {
+     "actor": "donkey",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "alert"
+    },
+    {
+     "actor": "captain",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "advance"
+    },
+    {
+     "actor": "third-robber",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "advance"
+    },
+    {
+     "actor": "scout",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "advance"
+    }
+   ]
+  },
+  {
+   "id": "supper",
+   "title": "The musicians' supper",
+   "place": "supper",
+   "time": "lit",
+   "camera": {
+    "x": 420,
+    "y": 1340,
+    "w": 900
+   },
+   "pieces": [
+    {
+     "use": "bremen/interiors/casement",
+     "x": 360,
+     "y": 1575
+    },
+    {
+     "use": "bremen/interiors/cottage-door",
+     "x": 1250,
+     "y": 1662
+    },
+    {
+     "use": "bremen/interiors/candle-stand",
+     "x": 1040,
+     "y": 1735,
+     "variant": "LIT",
+     "glow": true
+    },
+    {
+     "use": "bremen/interiors/feast-table",
+     "x": 690,
+     "y": 1750,
+     "id": "table"
+    },
+    {
+     "use": "bremen/interiors/bench",
+     "x": 735,
+     "y": 1785,
+     "id": "bench"
+    },
+    {
+     "use": "bremen/animals/hound",
+     "x": 760,
+     "y": 1756
+    },
+    {
+     "use": "bremen/animals/cat",
+     "x": 820,
+     "y": 1701
+    },
+    {
+     "use": "bremen/animals/rooster",
+     "x": 880,
+     "y": 1701
+    }
+   ],
+   "actors": {
+    "donkey": {
+     "use": "bremen/animals/donkey"
+    }
+   },
+   "start": {
+    "donkey": [
+     520,
+     1765
+    ]
+   },
+   "actions": [
+    {
+     "actor": "donkey",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sniff"
+    }
+   ]
+  },
+  {
+   "id": "ashes",
+   "title": "In the dark, at the hearth",
+   "place": "ashes",
+   "time": "dim",
+   "camera": {
+    "x": 400,
+    "y": 1380,
+    "w": 850
+   },
+   "pieces": [
+    {
+     "use": "bremen/interiors/cottage-door",
+     "x": 440,
+     "y": 1662,
+     "variant": "OPEN"
+    },
+    {
+     "use": "bremen/interiors/hearth",
+     "x": 1040,
+     "y": 1662,
+     "variant": "EMBERS",
+     "glow": true,
+     "id": "hearth"
+    }
+   ],
+   "actors": {
+    "cat": {
+     "use": "bremen/animals/cat"
+    },
+    "scout": {
+     "use": "bremen/cast/scout"
+    },
+    "hound": {
+     "use": "bremen/animals/hound"
+    }
+   },
+   "start": {
+    "cat": [
+     1090,
+     1690
+    ],
+    "scout": [
+     880,
+     1770
+    ],
+    "hound": [
+     560,
+     1775
+    ]
+   },
+   "actions": [
+    {
+     "actor": "cat",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "alert",
+     "facing": "left"
+    },
+    {
+     "actor": "scout",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "lean": 20,
+      "arm-near": 80,
+      "elbow-near": 0
+     }
+    },
+    {
+     "actor": "hound",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "run"
+    }
+   ]
+  },
+  {
+   "id": "yard",
+   "title": "The robber flees",
+   "place": "yard",
+   "time": "night",
+   "camera": {
+    "x": 300,
+    "y": 1100,
+    "w": 1250
+   },
+   "pieces": [
+    {
+     "use": "bremen/settings/firs",
+     "x": 80,
+     "y": 1690
+    },
+    {
+     "use": "bremen/settings/forest-cottage",
+     "x": 480,
+     "y": 1690
+    },
+    {
+     "use": "bremen/settings/straw",
+     "x": 1050,
+     "y": 1735
+    }
+   ],
+   "actors": {
+    "donkey": {
+     "use": "bremen/animals/donkey"
+    },
+    "scout": {
+     "use": "bremen/cast/scout"
+    },
+    "rooster": {
+     "use": "bremen/animals/rooster",
+     "layer": 1
+    }
+   },
+   "start": {
+    "donkey": [
+     1060,
+     1755
+    ],
+    "scout": [
+     1350,
+     1770
+    ],
+    "rooster": [
+     905,
+     1449
+    ]
+   },
+   "actions": [
+    {
+     "actor": "donkey",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "pitch": -12,
+      "leg-back-near": -55,
+      "knee-back-near": -20,
+      "leg-back-far": -35
+     }
+    },
+    {
+     "actor": "scout",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "advance",
+      "lean": 18
+     }
+    },
+    {
+     "actor": "rooster",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "alert"
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "title": "Their new home",
+   "place": "home",
+   "time": "day",
+   "camera": {
+    "x": 300,
+    "y": 1100,
+    "w": 1250
+   },
+   "pieces": [
+    {
+     "use": "bremen/settings/firs",
+     "x": 80,
+     "y": 1690
+    },
+    {
+     "use": "bremen/settings/forest-cottage",
+     "x": 480,
+     "y": 1690
+    },
+    {
+     "use": "bremen/settings/straw",
+     "x": 1050,
+     "y": 1735
+    },
+    {
+     "use": "bremen/animals/rooster",
+     "x": 905,
+     "y": 1449,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "donkey": {
+     "use": "bremen/animals/donkey"
+    },
+    "hound": {
+     "use": "bremen/animals/hound"
+    },
+    "cat": {
+     "use": "bremen/animals/cat",
+     "layer": 1
+    }
+   },
+   "start": {
+    "donkey": [
+     1060,
+     1740
+    ],
+    "hound": [
+     850,
+     1770
+    ],
+    "cat": [
+     560,
+     1606
+    ]
+   },
+   "actions": [
+    {
+     "actor": "donkey",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "lie"
+    },
+    {
+     "actor": "hound",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "lie"
+    },
+    {
+     "actor": "cat",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    }
+   ]
+  }
+ ]
+}

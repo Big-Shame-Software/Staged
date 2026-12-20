@@ -300,7 +300,7 @@ public enum StageReference {
         out.append("Scene fields: \(list(HouseReel.sceneKeys)). An `id` is different within the reel.")
         out.append("")
         out.append("- **camera**: `{ \"x\": 360, \"y\": 1360, \"w\": 880 }`, or `{ \"fit\": [ids] }` (with an optional `pad`), where an id names a piece or an actor. The picture shows exactly what the camera frames, in its own shape, as HouseStyle composes it.")
-        out.append("- **pieces**: things that stand still. Keys: \(list(HouseReel.pieceKeys)). `x` is the drawing's left edge and `y` its ground line, in world units (a grown-up is about 115 tall). `on` names another piece's `id` and stands on its outline, `sink` units into it.")
+        out.append("- **pieces**: things that stand still. Keys: \(list(HouseReel.pieceKeys)). `x` is the drawing's left edge and `y` its ground line, in world units (a grown-up is about 115 tall). `on` names another piece's `id` and stands on its outline, `sink` units into it. `far` is read and changes nothing in the house style; HouseStyle's scenes write it for things in the distance.")
         out.append("- **actors**: a name for each, and a block with \(list(HouseReel.actorKeys)). `use` is any drawing: a person, a figure or an animal. `holds` is `{ \"use\": …, \"hand\": \"near\" or \"far\", \"glow\": … }` and is for people only.")
         out.append("- **start**: each actor's place: `[x, y]`, or `{ \"on\": a piece's id, \"x\": … }` to stand on that piece's outline.")
         out.append("- **actions**: in order for each actor, with \(list(HouseReel.actionKeys)). `seconds` defaults to \(Int(HouseReel.defaultSeconds)) and is at most \(Int(StagePlay.maxActionSeconds)). `facing` is `left` or `right`.")

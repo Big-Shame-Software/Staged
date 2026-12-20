@@ -1,0 +1,718 @@
+{
+ "format": "staging/2",
+ "title": "The Snow Queen",
+ "credit": "HouseStyle's sample production of The Snow Queen, from the public-domain story.",
+ "catalogue": "../catalogue",
+ "places": {
+  "roofs": {
+   "frame": "street",
+   "time": "day"
+  },
+  "square": {
+   "frame": "street",
+   "time": "day",
+   "env": {
+    "snow": true
+   },
+   "snowfall": {
+    "density": 0.8
+   }
+  },
+  "river": {
+   "frame": "open",
+   "time": "day",
+   "env": {
+    "water": [
+     1600,
+     1760
+    ]
+   }
+  },
+  "palace": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "paper",
+    "floor": "carpet"
+   }
+  },
+  "castle": {
+   "frame": "open",
+   "time": "sunset",
+   "env": {
+    "snow": true
+   }
+  },
+  "lapland": {
+   "frame": "open",
+   "time": "night",
+   "env": {
+    "snow": true
+   },
+   "snowfall": {
+    "density": 0.5
+   }
+  },
+  "finland": {
+   "frame": "open",
+   "time": "night",
+   "env": {
+    "snow": true
+   }
+  },
+  "ice-hall": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "stone",
+    "floor": "flags"
+   }
+  },
+  "home": {
+   "frame": "street",
+   "time": "day"
+  }
+ },
+ "scenes": [
+  {
+   "id": "roofs",
+   "title": "The roof garden",
+   "place": "roofs",
+   "time": "day",
+   "camera": {
+    "x": 420,
+    "y": 945,
+    "w": 560
+   },
+   "pieces": [
+    {
+     "use": "snow-queen/settings/kai-s-house",
+     "x": 300,
+     "y": 1450
+    },
+    {
+     "use": "snow-queen/settings/gerda-s-house",
+     "x": 720,
+     "y": 1450
+    },
+    {
+     "use": "snow-queen/settings/rose-bridge",
+     "x": 585,
+     "y": 1160,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "kai": {
+     "use": "snow-queen/cast/kai",
+     "layer": 2
+    },
+    "gerda": {
+     "use": "snow-queen/cast/gerda",
+     "layer": 2
+    }
+   },
+   "start": {
+    "kai": [
+     630,
+     1160
+    ],
+    "gerda": [
+     730,
+     1160
+    ]
+   },
+   "actions": [
+    {
+     "actor": "kai",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "gerda",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "square",
+   "title": "The town square in winter",
+   "place": "square",
+   "time": "day",
+   "camera": {
+    "x": 230,
+    "y": 1213,
+    "w": 1150
+   },
+   "pieces": [
+    {
+     "use": "snow-queen/settings/clock-house",
+     "x": 250,
+     "y": 1450
+    },
+    {
+     "use": "snow-queen/settings/kai-s-house",
+     "x": 720,
+     "y": 1450
+    },
+    {
+     "use": "snow-queen/settings/gerda-s-house",
+     "x": 1140,
+     "y": 1450,
+     "flip": true
+    },
+    {
+     "use": "snow-queen/settings/snowdrift",
+     "x": 200,
+     "y": 1700
+    },
+    {
+     "use": "snow-queen/settings/white-sleigh",
+     "x": 760,
+     "y": 1760
+    },
+    {
+     "use": "snow-queen/settings/tow-cord",
+     "x": 650,
+     "y": 1756
+    },
+    {
+     "use": "snow-queen/settings/little-sled",
+     "x": 540,
+     "y": 1766
+    }
+   ],
+   "actors": {
+    "the-snow-queen": {
+     "use": "snow-queen/cast/the-snow-queen"
+    },
+    "kai": {
+     "use": "snow-queen/cast/kai"
+    }
+   },
+   "start": {
+    "the-snow-queen": [
+     820,
+     1742
+    ],
+    "kai": [
+     565,
+     1758
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-snow-queen",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    },
+    {
+     "actor": "kai",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    }
+   ]
+  },
+  {
+   "id": "river",
+   "title": "The river and the flower garden",
+   "place": "river",
+   "time": "day",
+   "camera": {
+    "x": 200,
+    "y": 1239,
+    "w": 1050
+   },
+   "pieces": [
+    {
+     "use": "snow-queen/settings/river-willow",
+     "x": 230,
+     "y": 1690
+    },
+    {
+     "use": "snow-queen/settings/flower-cottage",
+     "x": 820,
+     "y": 1690
+    },
+    {
+     "use": "snow-queen/settings/garden-gate",
+     "x": 650,
+     "y": 1705
+    }
+   ],
+   "actors": {
+    "gerda": {
+     "use": "snow-queen/cast/gerda",
+     "holds": {
+      "use": "snow-queen/settings/red-shoes",
+      "hand": "near"
+     }
+    },
+    "the-garden-woman": {
+     "use": "snow-queen/cast/the-garden-woman"
+    }
+   },
+   "start": {
+    "gerda": [
+     470,
+     1775
+    ],
+    "the-garden-woman": [
+     720,
+     1785
+    ]
+   },
+   "actions": [
+    {
+     "actor": "gerda",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "arm-near": 70,
+      "elbow-near": 0
+     }
+    },
+    {
+     "actor": "the-garden-woman",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "palace",
+   "title": "The palace bedchamber",
+   "place": "palace",
+   "time": "lit",
+   "camera": {
+    "x": 300,
+    "y": 1411,
+    "w": 780
+   },
+   "pieces": [
+    {
+     "use": "snow-queen/interiors/palace-door",
+     "x": 330,
+     "y": 1662
+    },
+    {
+     "use": "snow-queen/interiors/lily-bed",
+     "x": 500,
+     "y": 1730
+    },
+    {
+     "use": "snow-queen/interiors/rose-bed",
+     "x": 680,
+     "y": 1730
+    },
+    {
+     "use": "snow-queen/interiors/candle-stand",
+     "x": 880,
+     "y": 1725,
+     "variant": "LIT",
+     "glow": true
+    }
+   ],
+   "actors": {
+    "the-prince": {
+     "use": "snow-queen/cast/the-prince"
+    },
+    "the-princess": {
+     "use": "snow-queen/cast/the-princess"
+    },
+    "gerda": {
+     "use": "snow-queen/cast/gerda"
+    }
+   },
+   "start": {
+    "the-prince": [
+     560,
+     1790
+    ],
+    "the-princess": [
+     650,
+     1792
+    ],
+    "gerda": [
+     900,
+     1795
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-prince",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "the-princess",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "gerda",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "listen",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "castle",
+   "title": "The robbers' castle",
+   "place": "castle",
+   "time": "sunset",
+   "camera": {
+    "x": 180,
+    "y": 1316,
+    "w": 950
+   },
+   "pieces": [
+    {
+     "use": "snow-queen/settings/castle-gate",
+     "x": 200,
+     "y": 1690
+    },
+    {
+     "use": "snow-queen/settings/fir",
+     "x": 820,
+     "y": 1690
+    },
+    {
+     "use": "snow-queen/settings/tether-post",
+     "x": 760,
+     "y": 1725
+    },
+    {
+     "use": "snow-queen/animals/reindeer",
+     "x": 480,
+     "y": 1765
+    }
+   ],
+   "actors": {
+    "the-robber-girl": {
+     "use": "snow-queen/cast/the-robber-girl"
+    },
+    "gerda": {
+     "use": "snow-queen/cast/gerda"
+    }
+   },
+   "start": {
+    "the-robber-girl": [
+     680,
+     1780
+    ],
+    "gerda": [
+     820,
+     1790
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-robber-girl",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "point",
+     "facing": "left"
+    },
+    {
+     "actor": "gerda",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "lapland",
+   "title": "The Lapp woman's hut",
+   "place": "lapland",
+   "time": "night",
+   "camera": {
+    "x": 220,
+    "y": 1259,
+    "w": 1050
+   },
+   "pieces": [
+    {
+     "use": "snow-queen/settings/snowdrift",
+     "x": 250,
+     "y": 1720
+    },
+    {
+     "use": "snow-queen/settings/turf-hut",
+     "x": 620,
+     "y": 1690,
+     "variant": "LIT"
+    },
+    {
+     "use": "snow-queen/settings/fir",
+     "x": 1080,
+     "y": 1690
+    },
+    {
+     "use": "snow-queen/animals/reindeer",
+     "x": 380,
+     "y": 1765,
+     "id": "deer"
+    }
+   ],
+   "actors": {
+    "gerda": {
+     "use": "snow-queen/cast/gerda",
+     "layer": 1
+    },
+    "the-lapp-woman": {
+     "use": "snow-queen/cast/the-lapp-woman"
+    }
+   },
+   "start": {
+    "gerda": [
+     440,
+     1688
+    ],
+    "the-lapp-woman": [
+     900,
+     1760
+    ]
+   },
+   "actions": [
+    {
+     "actor": "gerda",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    },
+    {
+     "actor": "the-lapp-woman",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "plead",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "finland",
+   "title": "The Finn woman's hut",
+   "place": "finland",
+   "time": "night",
+   "camera": {
+    "x": 180,
+    "y": 1259,
+    "w": 1050
+   },
+   "pieces": [
+    {
+     "use": "snow-queen/settings/snowdrift",
+     "x": 200,
+     "y": 1720
+    },
+    {
+     "use": "snow-queen/settings/timber-hut",
+     "x": 560,
+     "y": 1690,
+     "variant": "LIT"
+    },
+    {
+     "use": "snow-queen/settings/woodpile",
+     "x": 980,
+     "y": 1712
+    },
+    {
+     "use": "snow-queen/animals/reindeer",
+     "x": 330,
+     "y": 1765
+    }
+   ],
+   "actors": {
+    "gerda": {
+     "use": "snow-queen/cast/gerda",
+     "layer": 1
+    },
+    "the-finn-woman": {
+     "use": "snow-queen/cast/the-finn-woman"
+    }
+   },
+   "start": {
+    "gerda": [
+     390,
+     1688
+    ],
+    "the-finn-woman": [
+     1060,
+     1765
+    ]
+   },
+   "actions": [
+    {
+     "actor": "gerda",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    },
+    {
+     "actor": "the-finn-woman",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "point",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "ice-hall",
+   "title": "The Snow Queen's hall",
+   "place": "ice-hall",
+   "time": "lit",
+   "camera": {
+    "x": 260,
+    "y": 1259,
+    "w": 1050
+   },
+   "pieces": [
+    {
+     "use": "snow-queen/interiors/ice-arch",
+     "x": 300,
+     "y": 1662
+    },
+    {
+     "use": "snow-queen/interiors/ice-pillar",
+     "x": 760,
+     "y": 1662
+    },
+    {
+     "use": "snow-queen/interiors/ice-pillar",
+     "x": 1180,
+     "y": 1662
+    },
+    {
+     "use": "snow-queen/interiors/frozen-lake",
+     "x": 480,
+     "y": 1780
+    },
+    {
+     "use": "snow-queen/interiors/ice-letters",
+     "x": 640,
+     "y": 1760,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "kai": {
+     "use": "snow-queen/cast/kai",
+     "layer": 1
+    },
+    "gerda": {
+     "use": "snow-queen/cast/gerda",
+     "layer": 1
+    }
+   },
+   "start": {
+    "kai": [
+     620,
+     1752
+    ],
+    "gerda": [
+     760,
+     1755
+    ]
+   },
+   "actions": [
+    {
+     "actor": "kai",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    },
+    {
+     "actor": "gerda",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "kneel",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "title": "Home again, grown up",
+   "place": "home",
+   "time": "day",
+   "camera": {
+    "x": 420,
+    "y": 945,
+    "w": 560
+   },
+   "pieces": [
+    {
+     "use": "snow-queen/settings/kai-s-house",
+     "x": 300,
+     "y": 1450
+    },
+    {
+     "use": "snow-queen/settings/gerda-s-house",
+     "x": 720,
+     "y": 1450
+    },
+    {
+     "use": "snow-queen/settings/rose-bridge",
+     "x": 585,
+     "y": 1160,
+     "layer": 1
+    },
+    {
+     "use": "snow-queen/settings/rose-shoots",
+     "x": 590,
+     "y": 1135,
+     "layer": 1
+    },
+    {
+     "use": "snow-queen/settings/rose-shoots",
+     "x": 720,
+     "y": 1135,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "kai-grown": {
+     "use": "snow-queen/cast/kai-grown",
+     "layer": 2
+    },
+    "gerda-grown": {
+     "use": "snow-queen/cast/gerda-grown",
+     "layer": 2
+    }
+   },
+   "start": {
+    "kai-grown": [
+     630,
+     1160
+    ],
+    "gerda-grown": [
+     735,
+     1160
+    ]
+   },
+   "actions": [
+    {
+     "actor": "kai-grown",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "gerda-grown",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  }
+ ]
+}

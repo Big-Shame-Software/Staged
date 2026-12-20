@@ -1,0 +1,768 @@
+{
+ "format": "staging/2",
+ "title": "Treasure Island",
+ "credit": "HouseStyle's sample production of Treasure Island, from the public-domain story.",
+ "catalogue": "../catalogue",
+ "places": {
+  "benbow": {
+   "frame": "open",
+   "time": "sunset",
+   "env": {
+    "water": [
+     1470,
+     1600
+    ]
+   }
+  },
+  "inn-map": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
+  },
+  "quay": {
+   "frame": "open",
+   "time": "day",
+   "env": {
+    "water": [
+     1450,
+     1700
+    ]
+   }
+  },
+  "voyage": {
+   "frame": "open",
+   "time": "day",
+   "env": {
+    "water": [
+     1450,
+     1700
+    ]
+   }
+  },
+  "barrel": {
+   "frame": "open",
+   "time": "night"
+  },
+  "lagoon": {
+   "frame": "open",
+   "time": "day",
+   "env": {
+    "water": [
+     1540,
+     1720
+    ]
+   }
+  },
+  "palms": {
+   "frame": "open",
+   "time": "day"
+  },
+  "stockade": {
+   "frame": "open",
+   "time": "day"
+  },
+  "cave": {
+   "frame": "open",
+   "time": "day"
+  }
+ },
+ "scenes": [
+  {
+   "id": "benbow",
+   "title": "The Admiral Benbow, sunset",
+   "place": "benbow",
+   "time": "sunset",
+   "camera": {
+    "x": 180,
+    "y": 1230,
+    "w": 1050
+   },
+   "pieces": [
+    {
+     "use": "treasure-island/settings/admiral-benbow",
+     "x": 220,
+     "y": 1690
+    },
+    {
+     "use": "treasure-island/settings/sea-cliff",
+     "x": 700,
+     "y": 1690
+    }
+   ],
+   "actors": {
+    "billy-bones": {
+     "use": "treasure-island/cast/billy-bones"
+    },
+    "jim-hawkins": {
+     "use": "treasure-island/cast/jim-hawkins"
+    },
+    "blind-pew": {
+     "use": "treasure-island/cast/blind-pew",
+     "holds": {
+      "use": "treasure-island/interiors/tapping-stick",
+      "hand": "near"
+     }
+    }
+   },
+   "start": {
+    "billy-bones": [
+     400,
+     1720
+    ],
+    "jim-hawkins": [
+     580,
+     1735
+    ],
+    "blind-pew": [
+     960,
+     1760
+    ]
+   },
+   "actions": [
+    {
+     "actor": "billy-bones",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jim-hawkins",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "blind-pew",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "arm-near": 40,
+      "elbow-near": 20
+     },
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "inn-map",
+   "title": "The map by candlelight",
+   "place": "inn-map",
+   "time": "dim",
+   "camera": {
+    "x": 360,
+    "y": 1360,
+    "w": 880
+   },
+   "pieces": [
+    {
+     "use": "treasure-island/interiors/inn-door",
+     "x": 380,
+     "y": 1662
+    },
+    {
+     "use": "treasure-island/interiors/casement",
+     "x": 720,
+     "y": 1580
+    },
+    {
+     "use": "treasure-island/interiors/hearth",
+     "x": 1150,
+     "y": 1662,
+     "variant": "LIT",
+     "glow": true
+    },
+    {
+     "use": "treasure-island/interiors/inn-table",
+     "x": 560,
+     "y": 1745,
+     "id": "table"
+    },
+    {
+     "use": "treasure-island/interiors/candle",
+     "x": 640,
+     "y": 0,
+     "on": "table",
+     "variant": "LIT",
+     "glow": true,
+     "sink": 1
+    },
+    {
+     "use": "treasure-island/interiors/settle",
+     "x": 900,
+     "y": 1730
+    },
+    {
+     "use": "treasure-island/interiors/sea-chest",
+     "x": 860,
+     "y": 1790,
+     "variant": "OPEN"
+    }
+   ],
+   "actors": {
+    "mrs-hawkins": {
+     "use": "treasure-island/cast/mrs-hawkins"
+    },
+    "jim-hawkins": {
+     "use": "treasure-island/cast/jim-hawkins",
+     "holds": {
+      "use": "treasure-island/interiors/island-map",
+      "hand": "near"
+     }
+    }
+   },
+   "start": {
+    "mrs-hawkins": [
+     520,
+     1770
+    ],
+    "jim-hawkins": [
+     740,
+     1790
+    ]
+   },
+   "actions": [
+    {
+     "actor": "mrs-hawkins",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jim-hawkins",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "arm-near": 75,
+      "elbow-near": 20
+     },
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "quay",
+   "title": "On the quay",
+   "place": "quay",
+   "time": "day",
+   "camera": {
+    "x": 220,
+    "y": 1080,
+    "w": 1300
+   },
+   "pieces": [
+    {
+     "use": "treasure-island/settings/hispaniola",
+     "x": 820,
+     "y": 1560,
+     "variant": "ANCHORED",
+     "scale": 0.9
+    },
+    {
+     "use": "treasure-island/settings/stone-quay",
+     "x": 250,
+     "y": 1720,
+     "id": "quay"
+    },
+    {
+     "use": "treasure-island/animals/silver-s-parrot",
+     "x": 832,
+     "y": 1520,
+     "layer": 1,
+     "flip": true
+    }
+   ],
+   "actors": {
+    "jim-hawkins": {
+     "use": "treasure-island/cast/jim-hawkins"
+    },
+    "squire-trelawney": {
+     "use": "treasure-island/cast/squire-trelawney"
+    },
+    "doctor-livesey": {
+     "use": "treasure-island/cast/doctor-livesey"
+    },
+    "captain-smollett": {
+     "use": "treasure-island/cast/captain-smollett"
+    },
+    "silver": {
+     "use": "treasure-island/cast/long-john-silver"
+    }
+   },
+   "start": {
+    "jim-hawkins": {
+     "on": "quay",
+     "x": 380
+    },
+    "squire-trelawney": {
+     "on": "quay",
+     "x": 470
+    },
+    "doctor-livesey": {
+     "on": "quay",
+     "x": 560
+    },
+    "captain-smollett": {
+     "on": "quay",
+     "x": 650
+    },
+    "silver": {
+     "on": "quay",
+     "x": 800
+    }
+   },
+   "actions": [
+    {
+     "actor": "jim-hawkins",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "squire-trelawney",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "doctor-livesey",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "captain-smollett",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "silver",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "voyage",
+   "title": "The Hispaniola at sea",
+   "place": "voyage",
+   "time": "day",
+   "camera": {
+    "x": 300,
+    "y": 930,
+    "w": 1200
+   },
+   "pieces": [
+    {
+     "use": "treasure-island/settings/hispaniola",
+     "x": 480,
+     "y": 1600
+    }
+   ]
+  },
+  {
+   "id": "barrel",
+   "title": "In the apple barrel",
+   "place": "barrel",
+   "time": "night",
+   "camera": {
+    "x": 300,
+    "y": 1280,
+    "w": 900
+   },
+   "pieces": [
+    {
+     "use": "treasure-island/settings/deck-rail",
+     "x": 260,
+     "y": 1700
+    },
+    {
+     "use": "treasure-island/settings/apple-barrel",
+     "x": 690,
+     "y": 1770,
+     "layer": 1
+    },
+    {
+     "use": "treasure-island/animals/silver-s-parrot",
+     "x": 882,
+     "y": 1693,
+     "flip": true,
+     "layer": 2
+    }
+   ],
+   "actors": {
+    "jim-hawkins": {
+     "use": "treasure-island/cast/jim-hawkins"
+    },
+    "long-john-silver": {
+     "use": "treasure-island/cast/long-john-silver"
+    },
+    "deckhand": {
+     "use": "treasure-island/cast/deckhand"
+    }
+   },
+   "start": {
+    "jim-hawkins": [
+     700,
+     1752
+    ],
+    "long-john-silver": [
+     860,
+     1780
+    ],
+    "deckhand": [
+     960,
+     1775
+    ]
+   },
+   "actions": [
+    {
+     "actor": "jim-hawkins",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "long-john-silver",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "deckhand",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "listen",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "lagoon",
+   "title": "Off the island",
+   "place": "lagoon",
+   "time": "day",
+   "camera": {
+    "x": 200,
+    "y": 1120,
+    "w": 1300
+   },
+   "pieces": [
+    {
+     "use": "treasure-island/settings/island-hill",
+     "x": 200,
+     "y": 1540,
+     "scale": 0.6,
+     "far": true
+    },
+    {
+     "use": "treasure-island/settings/sand-spit",
+     "x": 300,
+     "y": 1560
+    },
+    {
+     "use": "treasure-island/settings/palm",
+     "x": 820,
+     "y": 1560,
+     "scale": 0.8
+    },
+    {
+     "use": "treasure-island/settings/palm",
+     "x": 960,
+     "y": 1560,
+     "scale": 0.7
+    },
+    {
+     "use": "treasure-island/settings/hispaniola",
+     "x": 1150,
+     "y": 1600,
+     "variant": "ANCHORED",
+     "scale": 0.55,
+     "far": true
+    },
+    {
+     "use": "treasure-island/settings/rowboat",
+     "x": 620,
+     "y": 1700,
+     "id": "boat"
+    }
+   ],
+   "actors": {
+    "deckhand": {
+     "use": "treasure-island/cast/deckhand"
+    },
+    "jim-hawkins": {
+     "use": "treasure-island/cast/jim-hawkins"
+    }
+   },
+   "start": {
+    "deckhand": [
+     680,
+     1694
+    ],
+    "jim-hawkins": [
+     810,
+     1694
+    ]
+   },
+   "actions": [
+    {
+     "actor": "deckhand",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "sit",
+      "arm-near": 55,
+      "elbow-near": 35,
+      "arm-far": 50,
+      "elbow-far": 35
+     }
+    },
+    {
+     "actor": "jim-hawkins",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "palms",
+   "title": "Ben Gunn",
+   "place": "palms",
+   "time": "day",
+   "camera": {
+    "x": 300,
+    "y": 1200,
+    "w": 1050
+   },
+   "pieces": [
+    {
+     "use": "treasure-island/settings/island-hill",
+     "x": 250,
+     "y": 1460,
+     "scale": 0.6,
+     "far": true
+    },
+    {
+     "use": "treasure-island/settings/palm",
+     "x": 380,
+     "y": 1690
+    },
+    {
+     "use": "treasure-island/settings/palm",
+     "x": 1150,
+     "y": 1690,
+     "scale": 0.9
+    },
+    {
+     "use": "treasure-island/settings/split-rock",
+     "x": 880,
+     "y": 1700
+    }
+   ],
+   "actors": {
+    "jim-hawkins": {
+     "use": "treasure-island/cast/jim-hawkins"
+    },
+    "ben-gunn": {
+     "use": "treasure-island/cast/ben-gunn"
+    }
+   },
+   "start": {
+    "jim-hawkins": [
+     640,
+     1760
+    ],
+    "ben-gunn": [
+     780,
+     1765
+    ]
+   },
+   "actions": [
+    {
+     "actor": "jim-hawkins",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "ben-gunn",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "plead",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "stockade",
+   "title": "The stockade",
+   "place": "stockade",
+   "time": "day",
+   "camera": {
+    "x": 200,
+    "y": 1140,
+    "w": 1250
+   },
+   "pieces": [
+    {
+     "use": "treasure-island/settings/island-hill",
+     "x": 900,
+     "y": 1460,
+     "scale": 0.55,
+     "far": true
+    },
+    {
+     "use": "treasure-island/settings/palm",
+     "x": 1300,
+     "y": 1690
+    },
+    {
+     "use": "treasure-island/settings/stockade",
+     "x": 250,
+     "y": 1690
+    }
+   ],
+   "actors": {
+    "captain-smollett": {
+     "use": "treasure-island/cast/captain-smollett"
+    },
+    "doctor-livesey": {
+     "use": "treasure-island/cast/doctor-livesey"
+    },
+    "squire-trelawney": {
+     "use": "treasure-island/cast/squire-trelawney"
+    },
+    "jim-hawkins": {
+     "use": "treasure-island/cast/jim-hawkins"
+    }
+   },
+   "start": {
+    "captain-smollett": [
+     520,
+     1700
+    ],
+    "doctor-livesey": [
+     620,
+     1705
+    ],
+    "squire-trelawney": [
+     720,
+     1700
+    ],
+    "jim-hawkins": [
+     950,
+     1770
+    ]
+   },
+   "actions": [
+    {
+     "actor": "captain-smollett",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "doctor-livesey",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "squire-trelawney",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jim-hawkins",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "advance",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "cave",
+   "title": "Ben Gunn's cave",
+   "place": "cave",
+   "time": "day",
+   "camera": {
+    "x": 280,
+    "y": 1320,
+    "w": 900
+   },
+   "pieces": [
+    {
+     "use": "treasure-island/settings/treasure-cave",
+     "x": 320,
+     "y": 1690
+    },
+    {
+     "use": "treasure-island/interiors/treasure-chest",
+     "x": 520,
+     "y": 1690
+    },
+    {
+     "use": "treasure-island/interiors/gold-heap",
+     "x": 526,
+     "y": 1656,
+     "layer": 1
+    },
+    {
+     "use": "treasure-island/interiors/treasure-chest",
+     "x": 620,
+     "y": 1695
+    },
+    {
+     "use": "treasure-island/interiors/gold-heap",
+     "x": 626,
+     "y": 1661,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "ben-gunn": {
+     "use": "treasure-island/cast/ben-gunn"
+    },
+    "jim-hawkins": {
+     "use": "treasure-island/cast/jim-hawkins"
+    },
+    "doctor-livesey": {
+     "use": "treasure-island/cast/doctor-livesey"
+    }
+   },
+   "start": {
+    "ben-gunn": [
+     770,
+     1760
+    ],
+    "jim-hawkins": [
+     870,
+     1770
+    ],
+    "doctor-livesey": [
+     960,
+     1765
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ben-gunn",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "point",
+     "facing": "left"
+    },
+    {
+     "actor": "jim-hawkins",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "doctor-livesey",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  }
+ ]
+}

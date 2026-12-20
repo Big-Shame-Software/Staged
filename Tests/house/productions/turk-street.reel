@@ -1,0 +1,1100 @@
+{
+ "format": "staging/2",
+ "title": "The House in Turk Street",
+ "credit": "HouseStyle's sample production of The House in Turk Street, from the public-domain story.",
+ "catalogue": "../catalogue",
+ "places": {
+  "street": {
+   "frame": "street",
+   "time": "storm",
+   "rain": {
+    "angle": 15,
+    "density": 0.7
+   }
+  },
+  "parlor-tea": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "paper",
+    "floor": "carpet"
+   }
+  },
+  "parlor-gun": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "paper",
+    "floor": "carpet"
+   }
+  },
+  "parlor-tied": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "paper",
+    "floor": "carpet"
+   }
+  },
+  "parlor-punch": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "paper",
+    "floor": "carpet"
+   }
+  },
+  "parlor-shot": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "paper",
+    "floor": "carpet"
+   }
+  },
+  "hall": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "paper",
+    "floor": "boards"
+   }
+  },
+  "court": {
+   "frame": "street",
+   "time": "night",
+   "rain": {
+    "angle": 15,
+    "density": 0.4
+   }
+  },
+  "bedroom-standoff": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "paper",
+    "floor": "carpet"
+   }
+  },
+  "bedroom-quarres": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "paper",
+    "floor": "carpet"
+   }
+  },
+  "street-night": {
+   "frame": "street",
+   "time": "night"
+  }
+ },
+ "scenes": [
+  {
+   "id": "street",
+   "title": "Turk Street, a rainy late afternoon",
+   "place": "street",
+   "time": "storm",
+   "camera": {
+    "x": 420,
+    "y": 890,
+    "w": 1000
+   },
+   "pieces": [
+    {
+     "use": "turk-street/settings/row-house",
+     "x": 120,
+     "y": 1450
+    },
+    {
+     "use": "turk-street/settings/row-house",
+     "x": 470,
+     "y": 1450
+    },
+    {
+     "use": "turk-street/settings/corner-house",
+     "x": 820,
+     "y": 1450
+    },
+    {
+     "use": "turk-street/settings/row-house",
+     "x": 1200,
+     "y": 1450,
+     "flip": true
+    },
+    {
+     "use": "turk-street/settings/street-lamp",
+     "x": 1580,
+     "y": 1690
+    },
+    {
+     "use": "turk-street/settings/motor-car",
+     "x": 1080,
+     "y": 1800
+    }
+   ],
+   "actors": {
+    "the-detective": {
+     "use": "turk-street/cast/the-detective",
+     "layer": 1
+    }
+   },
+   "start": {
+    "the-detective": [
+     706,
+     1408
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-detective",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "point",
+      "arm-near": 70,
+      "elbow-near": 20
+     }
+    }
+   ]
+  },
+  {
+   "id": "parlor-tea",
+   "title": "Tea with the Quarres",
+   "place": "parlor-tea",
+   "time": "dim",
+   "camera": {
+    "x": 440,
+    "y": 1366,
+    "w": 860
+   },
+   "pieces": [
+    {
+     "use": "turk-street/interiors/curtained-doorway",
+     "x": 360,
+     "y": 1662
+    },
+    {
+     "use": "turk-street/interiors/tall-lamp",
+     "variant": "LIT",
+     "glow": true,
+     "x": 850,
+     "y": 1708
+    },
+    {
+     "use": "turk-street/interiors/armchair",
+     "x": 540,
+     "y": 1760
+    },
+    {
+     "use": "turk-street/interiors/settee",
+     "x": 900,
+     "y": 1730,
+     "flip": true
+    },
+    {
+     "use": "turk-street/interiors/tea-table",
+     "x": 760,
+     "y": 1760
+    }
+   ],
+   "actors": {
+    "the-detective": {
+     "use": "turk-street/cast/the-detective"
+    },
+    "mrs-quarre": {
+     "use": "turk-street/cast/mrs-quarre",
+     "scale": 0.92
+    },
+    "thomas-quarre": {
+     "use": "turk-street/cast/thomas-quarre"
+    }
+   },
+   "start": {
+    "the-detective": [
+     548,
+     1760
+    ],
+    "mrs-quarre": [
+     930,
+     1730
+    ],
+    "thomas-quarre": [
+     995,
+     1730
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-detective",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    },
+    {
+     "actor": "mrs-quarre",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "sit",
+      "arm-near": 40,
+      "elbow-near": 60,
+      "arm-far": 35,
+      "elbow-far": 60
+     },
+     "facing": "left"
+    },
+    {
+     "actor": "thomas-quarre",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "parlor-gun",
+   "title": "Something cold at the back of the neck",
+   "place": "parlor-gun",
+   "time": "dim",
+   "camera": {
+    "x": 400,
+    "y": 1344,
+    "w": 900
+   },
+   "pieces": [
+    {
+     "use": "turk-street/interiors/curtained-doorway",
+     "x": 360,
+     "y": 1662
+    },
+    {
+     "use": "turk-street/interiors/tall-lamp",
+     "variant": "LIT",
+     "glow": true,
+     "x": 850,
+     "y": 1708
+    },
+    {
+     "use": "turk-street/interiors/armchair",
+     "x": 540,
+     "y": 1760
+    },
+    {
+     "use": "turk-street/interiors/settee",
+     "x": 900,
+     "y": 1730,
+     "flip": true
+    },
+    {
+     "use": "turk-street/interiors/tea-table",
+     "x": 760,
+     "y": 1760
+    }
+   ],
+   "actors": {
+    "the-detective": {
+     "use": "turk-street/cast/the-detective"
+    },
+    "mrs-quarre": {
+     "use": "turk-street/cast/mrs-quarre",
+     "scale": 0.92
+    },
+    "thomas-quarre": {
+     "use": "turk-street/cast/thomas-quarre"
+    },
+    "hook": {
+     "use": "turk-street/cast/hook",
+     "holds": {
+      "use": "turk-street/interiors/revolver",
+      "hand": "near"
+     }
+    }
+   },
+   "start": {
+    "the-detective": [
+     548,
+     1760
+    ],
+    "mrs-quarre": [
+     930,
+     1730
+    ],
+    "thomas-quarre": [
+     995,
+     1730
+    ],
+    "hook": [
+     470,
+     1750
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-detective",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "sit",
+      "arm-near": 15,
+      "arm-far": 10
+     }
+    },
+    {
+     "actor": "mrs-quarre",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "sit",
+      "arm-near": 40,
+      "elbow-near": 60,
+      "arm-far": 35,
+      "elbow-far": 60
+     },
+     "facing": "left"
+    },
+    {
+     "actor": "thomas-quarre",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit",
+     "facing": "left"
+    },
+    {
+     "actor": "hook",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "lean": 10,
+      "arm-near": 80,
+      "elbow-near": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "parlor-tied",
+   "title": "Tied to the chair",
+   "place": "parlor-tied",
+   "time": "dim",
+   "camera": {
+    "x": 440,
+    "y": 1366,
+    "w": 860
+   },
+   "pieces": [
+    {
+     "use": "turk-street/interiors/curtained-doorway",
+     "x": 360,
+     "y": 1662
+    },
+    {
+     "use": "turk-street/interiors/tall-lamp",
+     "variant": "LIT",
+     "glow": true,
+     "x": 850,
+     "y": 1708
+    },
+    {
+     "use": "turk-street/interiors/armchair",
+     "x": 540,
+     "y": 1760
+    },
+    {
+     "use": "turk-street/interiors/tea-table",
+     "x": 760,
+     "y": 1760
+    },
+    {
+     "use": "turk-street/interiors/rope",
+     "x": 548,
+     "y": 1742,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "the-detective": {
+     "use": "turk-street/cast/the-detective"
+    },
+    "elvira": {
+     "use": "turk-street/cast/elvira"
+    },
+    "hook": {
+     "use": "turk-street/cast/hook",
+     "holds": {
+      "use": "turk-street/interiors/revolver",
+      "hand": "near"
+     }
+    }
+   },
+   "start": {
+    "the-detective": [
+     548,
+     1760
+    ],
+    "elvira": [
+     800,
+     1745
+    ],
+    "hook": [
+     980,
+     1760
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-detective",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "sit",
+      "arm-near": 15,
+      "arm-far": 10
+     }
+    },
+    {
+     "actor": "elvira",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "arm-near": 25,
+      "elbow-near": 80,
+      "arm-far": 10,
+      "elbow-far": 20
+     },
+     "facing": "left"
+    },
+    {
+     "actor": "hook",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "arm-near": 20,
+      "elbow-near": 20
+     },
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "parlor-punch",
+   "title": "The punch",
+   "place": "parlor-punch",
+   "time": "dim",
+   "camera": {
+    "x": 460,
+    "y": 1288,
+    "w": 1000
+   },
+   "pieces": [
+    {
+     "use": "turk-street/interiors/curtained-doorway",
+     "x": 360,
+     "y": 1662
+    },
+    {
+     "use": "turk-street/interiors/tall-lamp",
+     "variant": "LIT",
+     "glow": true,
+     "x": 850,
+     "y": 1708
+    },
+    {
+     "use": "turk-street/interiors/small-table",
+     "x": 1180,
+     "y": 1700
+    },
+    {
+     "use": "turk-street/interiors/couch",
+     "x": 1250,
+     "y": 1704
+    },
+    {
+     "use": "turk-street/interiors/armchair",
+     "x": 540,
+     "y": 1760
+    },
+    {
+     "use": "turk-street/interiors/travelling-bag",
+     "x": 1140,
+     "y": 1740
+    }
+   ],
+   "actors": {
+    "the-detective": {
+     "use": "turk-street/cast/the-detective"
+    },
+    "elvira": {
+     "use": "turk-street/cast/elvira"
+    },
+    "hook": {
+     "use": "turk-street/cast/hook"
+    },
+    "tai": {
+     "use": "turk-street/cast/tai",
+     "scale": 0.92,
+     "holds": {
+      "use": "turk-street/interiors/pistol",
+      "hand": "near"
+     }
+    }
+   },
+   "start": {
+    "the-detective": [
+     548,
+     1760
+    ],
+    "elvira": [
+     1200,
+     1730
+    ],
+    "hook": [
+     800,
+     1770
+    ],
+    "tai": [
+     1010,
+     1770
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-detective",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "sit",
+      "arm-near": 15,
+      "arm-far": 10
+     }
+    },
+    {
+     "actor": "elvira",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "lean": 20,
+      "arm-near": 40,
+      "elbow-near": 30
+     },
+     "facing": "left"
+    },
+    {
+     "actor": "hook",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "advance",
+      "arm-near": 95,
+      "elbow-near": 0
+     }
+    },
+    {
+     "actor": "tai",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "kneel",
+      "arm-near": 95,
+      "elbow-near": 0
+     },
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "parlor-shot",
+   "title": "One shot from the floor",
+   "place": "parlor-shot",
+   "time": "dim",
+   "camera": {
+    "x": 300,
+    "y": 1400,
+    "w": 800
+   },
+   "pieces": [
+    {
+     "use": "turk-street/interiors/curtained-doorway",
+     "x": 360,
+     "y": 1662
+    },
+    {
+     "use": "turk-street/interiors/tall-lamp",
+     "variant": "LIT",
+     "glow": true,
+     "x": 850,
+     "y": 1708
+    },
+    {
+     "use": "turk-street/interiors/small-table",
+     "x": 1180,
+     "y": 1700
+    },
+    {
+     "use": "turk-street/interiors/couch",
+     "x": 1250,
+     "y": 1704
+    },
+    {
+     "use": "turk-street/interiors/armchair",
+     "x": 720,
+     "y": 1745,
+     "lean": -90
+    }
+   ],
+   "actors": {
+    "the-detective": {
+     "use": "turk-street/cast/the-detective",
+     "holds": {
+      "use": "turk-street/interiors/revolver",
+      "hand": "near"
+     }
+    },
+    "hook": {
+     "use": "turk-street/cast/hook"
+    }
+   },
+   "start": {
+    "the-detective": [
+     650,
+     1780
+    ],
+    "hook": [
+     420,
+     1720
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-detective",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "kneel",
+      "arm-near": 90,
+      "elbow-near": 0
+     },
+     "facing": "left"
+    },
+    {
+     "actor": "hook",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "lean": 35,
+      "arm-near": 20,
+      "elbow-near": 90,
+      "arm-far": 15,
+      "elbow-far": 90
+     }
+    }
+   ]
+  },
+  {
+   "id": "hall",
+   "title": "Waiting in the dark hall",
+   "place": "hall",
+   "time": "dim",
+   "camera": {
+    "x": 250,
+    "y": 1400,
+    "w": 800
+   },
+   "pieces": [
+    {
+     "use": "turk-street/interiors/street-door",
+     "variant": "GLOW",
+     "glow": true,
+     "x": 330,
+     "y": 1662
+    },
+    {
+     "use": "turk-street/interiors/stairway",
+     "x": 640,
+     "y": 1700
+    }
+   ],
+   "actors": {
+    "the-detective": {
+     "use": "turk-street/cast/the-detective",
+     "holds": {
+      "use": "turk-street/interiors/bonds",
+      "hand": "near"
+     }
+    }
+   },
+   "start": {
+    "the-detective": [
+     760,
+     1720
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-detective",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "kneel",
+      "arm-near": 30,
+      "elbow-near": 60
+     },
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "court",
+   "title": "Over the court to the next roof",
+   "place": "court",
+   "time": "night",
+   "camera": {
+    "x": 330,
+    "y": 900,
+    "w": 780
+   },
+   "pieces": [
+    {
+     "use": "turk-street/settings/house-side",
+     "variant": "LIT",
+     "x": 450,
+     "y": 1450
+    },
+    {
+     "use": "turk-street/settings/tin-roof",
+     "x": 740,
+     "y": 1450,
+     "scale": 0.86
+    },
+    {
+     "use": "turk-street/settings/pillowcase",
+     "x": 640,
+     "y": 1090,
+     "layer": 1
+    }
+   ]
+  },
+  {
+   "id": "bedroom-standoff",
+   "title": "Upstairs, lights on",
+   "place": "bedroom-standoff",
+   "time": "lit",
+   "camera": {
+    "x": 330,
+    "y": 1344,
+    "w": 900
+   },
+   "pieces": [
+    {
+     "use": "turk-street/interiors/door",
+     "x": 330,
+     "y": 1662
+    },
+    {
+     "use": "turk-street/interiors/window",
+     "x": 1000,
+     "y": 1580
+    },
+    {
+     "use": "turk-street/interiors/door",
+     "x": 1320,
+     "y": 1662
+    },
+    {
+     "use": "turk-street/interiors/bureau",
+     "x": 1130,
+     "y": 1700
+    },
+    {
+     "use": "turk-street/interiors/bed",
+     "x": 720,
+     "y": 1730
+    }
+   ],
+   "actors": {
+    "the-detective": {
+     "use": "turk-street/cast/the-detective"
+    },
+    "elvira": {
+     "use": "turk-street/cast/elvira",
+     "holds": {
+      "use": "turk-street/interiors/pistol",
+      "hand": "near"
+     }
+    },
+    "tai": {
+     "use": "turk-street/cast/tai",
+     "scale": 0.92,
+     "holds": {
+      "use": "turk-street/interiors/pistol",
+      "hand": "near"
+     }
+    }
+   },
+   "start": {
+    "the-detective": [
+     790,
+     1730
+    ],
+    "elvira": [
+     520,
+     1770
+    ],
+    "tai": [
+     420,
+     1745
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-detective",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "sit",
+      "arm-near": 60,
+      "elbow-near": 80
+     },
+     "facing": "left"
+    },
+    {
+     "actor": "elvira",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "advance",
+      "arm-near": 85,
+      "elbow-near": 0
+     }
+    },
+    {
+     "actor": "tai",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "arm-near": 70,
+      "elbow-near": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "bedroom-quarres",
+   "title": "The Quarres come back",
+   "place": "bedroom-quarres",
+   "time": "lit",
+   "camera": {
+    "x": 300,
+    "y": 1175,
+    "w": 1200
+   },
+   "pieces": [
+    {
+     "use": "turk-street/interiors/door",
+     "x": 330,
+     "y": 1662
+    },
+    {
+     "use": "turk-street/interiors/window",
+     "x": 1000,
+     "y": 1580
+    },
+    {
+     "use": "turk-street/interiors/door",
+     "x": 1320,
+     "y": 1662
+    },
+    {
+     "use": "turk-street/interiors/bureau",
+     "x": 1130,
+     "y": 1700
+    },
+    {
+     "use": "turk-street/interiors/bed",
+     "x": 720,
+     "y": 1730
+    }
+   ],
+   "actors": {
+    "mrs-quarre": {
+     "use": "turk-street/cast/mrs-quarre",
+     "scale": 0.92,
+     "holds": {
+      "use": "turk-street/interiors/revolver",
+      "hand": "near"
+     }
+    },
+    "thomas-quarre": {
+     "use": "turk-street/cast/thomas-quarre",
+     "holds": {
+      "use": "turk-street/interiors/revolver",
+      "hand": "near"
+     }
+    },
+    "tai": {
+     "use": "turk-street/cast/tai",
+     "scale": 0.92
+    },
+    "elvira": {
+     "use": "turk-street/cast/elvira"
+    },
+    "the-detective": {
+     "use": "turk-street/cast/the-detective"
+    }
+   },
+   "start": {
+    "mrs-quarre": [
+     1300,
+     1720
+    ],
+    "thomas-quarre": [
+     360,
+     1720
+    ],
+    "tai": [
+     800,
+     1780
+    ],
+    "elvira": [
+     620,
+     1770
+    ],
+    "the-detective": [
+     1060,
+     1800
+    ]
+   },
+   "actions": [
+    {
+     "actor": "mrs-quarre",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "point",
+      "arm-near": 90,
+      "elbow-near": 0
+     },
+     "facing": "left"
+    },
+    {
+     "actor": "thomas-quarre",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "arm-near": 85,
+      "elbow-near": 0
+     }
+    },
+    {
+     "actor": "tai",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "arm-near": 165,
+      "elbow-near": 0,
+      "arm-far": 165,
+      "elbow-far": 0
+     }
+    },
+    {
+     "actor": "elvira",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "recoil"
+    },
+    {
+     "actor": "the-detective",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "listen",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "street-night",
+   "title": "Turk Street, free, at night",
+   "place": "street-night",
+   "time": "night",
+   "camera": {
+    "x": 640,
+    "y": 1300,
+    "w": 800
+   },
+   "pieces": [
+    {
+     "use": "turk-street/settings/row-house",
+     "x": 120,
+     "y": 1450
+    },
+    {
+     "use": "turk-street/settings/row-house",
+     "x": 470,
+     "y": 1450
+    },
+    {
+     "use": "turk-street/settings/corner-house",
+     "x": 820,
+     "y": 1450
+    },
+    {
+     "use": "turk-street/settings/row-house",
+     "x": 1200,
+     "y": 1450,
+     "flip": true
+    },
+    {
+     "use": "turk-street/settings/street-lamp",
+     "variant": "LIT",
+     "glow": true,
+     "x": 1000,
+     "y": 1690
+    }
+   ],
+   "actors": {
+    "the-detective": {
+     "use": "turk-street/cast/the-detective",
+     "holds": {
+      "use": "turk-street/interiors/newspaper",
+      "hand": "near"
+     }
+    },
+    "newsboy": {
+     "use": "turk-street/cast/newsboy"
+    }
+   },
+   "start": {
+    "the-detective": [
+     880,
+     1640
+    ],
+    "newsboy": [
+     1080,
+     1650
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-detective",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "arm-near": 70,
+      "elbow-near": 40
+     }
+    },
+    {
+     "actor": "newsboy",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "arm-near": 60,
+      "elbow-near": 30
+     },
+     "facing": "left"
+    }
+   ]
+  }
+ ]
+}

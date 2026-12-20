@@ -518,3 +518,25 @@ Made by: lead (design); implementation-specialist (Sonnet) builds it
 - **Gate:** passes, with 744 of 744 parity stills identical.
 - **Not yet seen:** the licence line in the running app.
 - **Reviews:** the implementation was reviewed independently (Sonnet). Its findings (open-time floods, symlinks, the trial render's cost, unchecked fields and weak tests) are fixed.
+
+## D-0036 — The six productions as house reels
+
+Date: 2026-12-20
+Status: Implemented
+Approval: User-approved (works, 2026-12-20)
+Made by: lead
+
+**Decision:** The six public-domain productions (Bremen, Frankenstein, the Snow Queen, Treasure Island, Turk Street, the War of the Worlds) are house reels in `Tests/house/productions/`.
+- **Source:** the reels are copied unchanged from HouseStyle's export (`export/staged/reels/`), written by its converter `to_reel.py` (HouseStyle D-0102). Their hashes are checked against its MANIFEST.json, and The Ant King is never included.
+- **`far`:** house reels now read `far` on a piece or an actor, which HouseStyle's scenes write for distant scenery. In the house treatment it changes nothing (compose's colour rule uses it only in treatment C), so it isn't reported.
+- **Tests:** `HouseProductionTests` opens every reel and draws every scene. With `HOUSE_FRAMES` pointing at HouseStyle's `reference/frames`, it also compares every scene at full size with the frame compose.py drew. The 65 frames aren't copied into the repo (about 20 MB); the comparison runs on demand.
+**Why:** Step A7: the proof that Staged plays HouseStyle's productions as HouseStyle draws them.
+**Alternatives:** Copy the 65 frames into `Tests/house/` so the comparison always runs (20 MB more in a public repo, for a check whose source can be re-exported any time). Keep reporting `far` (15 false alarms in HouseStyle's own reels).
+**Consequences:**
+- The reels play through `StageRunner` and `StageRender`. They aren't bundled in the app yet: bundling the catalogue and the reels is a release decision.
+- The comparison needs HouseStyle's export on disk.
+**Verified:**
+- All six reels pass `--check` with no problems or fallbacks, and every one of the 65 scenes opens and draws.
+- Against HouseStyle's frames, every frame is within 0.12% of pixels. Below the title band (which Staged leaves out, D-0034) the most is 822 pixels in about 8 million, all hairline edge smoothing; the largest clusters were checked by eye.
+- The draw order of pieces and actors matches compose's, the parrot on Silver's shoulder included.
+- In Lightbox deck house-productions-a7-2026-12-20, the owner rated every production's frames 5 of 5 ("the same"), all 65 frames, HouseStyle's beside Staged's.

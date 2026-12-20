@@ -1,0 +1,805 @@
+{
+ "format": "staging/2",
+ "title": "The War of the Worlds",
+ "credit": "HouseStyle's sample production of The War of the Worlds, from the public-domain story.",
+ "catalogue": "../catalogue",
+ "places": {
+  "common": {
+   "frame": "open",
+   "time": "day"
+  },
+  "ray": {
+   "frame": "open",
+   "time": "sunset"
+  },
+  "village": {
+   "frame": "open",
+   "time": "storm",
+   "rain": {
+    "angle": 15,
+    "density": 0.6
+   }
+  },
+  "thames": {
+   "frame": "open",
+   "time": "day",
+   "env": {
+    "water": [
+     1610,
+     1720
+    ]
+   }
+  },
+  "road": {
+   "frame": "street",
+   "time": "day"
+  },
+  "sea": {
+   "frame": "open",
+   "time": "sunset",
+   "env": {
+    "water": [
+     1480,
+     1820
+    ]
+   }
+  },
+  "scullery": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "plaster",
+    "floor": "flags"
+   }
+  },
+  "pit": {
+   "frame": "open",
+   "time": "day"
+  },
+  "hill": {
+   "frame": "open",
+   "time": "day"
+  }
+ },
+ "scenes": [
+  {
+   "id": "common",
+   "title": "Horsell Common",
+   "place": "common",
+   "time": "day",
+   "camera": {
+    "x": 150,
+    "y": 1157,
+    "w": 1250
+   },
+   "pieces": [
+    {
+     "use": "war-of-the-worlds/settings/pine",
+     "x": 120,
+     "y": 1690
+    },
+    {
+     "use": "war-of-the-worlds/settings/cylinder",
+     "x": 560,
+     "y": 1726
+    },
+    {
+     "use": "war-of-the-worlds/settings/sand-pit",
+     "x": 420,
+     "y": 1732
+    },
+    {
+     "use": "war-of-the-worlds/settings/cylinder-lid",
+     "x": 930,
+     "y": 1740
+    },
+    {
+     "use": "war-of-the-worlds/settings/gorse",
+     "x": 1250,
+     "y": 1720
+    }
+   ],
+   "actors": {
+    "the-writer": {
+     "use": "war-of-the-worlds/cast/the-writer"
+    },
+    "the-clerk": {
+     "use": "war-of-the-worlds/cast/the-clerk"
+    },
+    "the-boy": {
+     "use": "war-of-the-worlds/cast/the-boy"
+    },
+    "the-villager": {
+     "use": "war-of-the-worlds/cast/the-villager"
+    },
+    "the-traveller": {
+     "use": "war-of-the-worlds/cast/the-traveller"
+    }
+   },
+   "start": {
+    "the-writer": [
+     380,
+     1790
+    ],
+    "the-clerk": [
+     470,
+     1795
+    ],
+    "the-boy": [
+     1040,
+     1800
+    ],
+    "the-villager": [
+     1110,
+     1790
+    ],
+    "the-traveller": [
+     1200,
+     1785
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-writer",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "the-clerk",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "the-boy",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "the-villager",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "the-traveller",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "ray",
+   "title": "The heat-ray",
+   "place": "ray",
+   "time": "sunset",
+   "camera": {
+    "x": 150,
+    "y": 1157,
+    "w": 1250
+   },
+   "pieces": [
+    {
+     "use": "war-of-the-worlds/settings/pine",
+     "x": 120,
+     "y": 1690,
+     "variant": "BURNING"
+    },
+    {
+     "use": "war-of-the-worlds/settings/cylinder",
+     "x": 560,
+     "y": 1726
+    },
+    {
+     "use": "war-of-the-worlds/settings/sand-pit",
+     "x": 420,
+     "y": 1732
+    },
+    {
+     "use": "war-of-the-worlds/settings/martian",
+     "x": 640,
+     "y": 1672,
+     "layer": 1
+    },
+    {
+     "use": "war-of-the-worlds/settings/heat-ray",
+     "x": 820,
+     "y": 1720,
+     "layer": 1
+    },
+    {
+     "use": "war-of-the-worlds/settings/heath-fire",
+     "x": 1000,
+     "y": 1725
+    }
+   ],
+   "actors": {
+    "the-writer": {
+     "use": "war-of-the-worlds/cast/the-writer"
+    },
+    "the-clerk": {
+     "use": "war-of-the-worlds/cast/the-clerk"
+    },
+    "the-boy": {
+     "use": "war-of-the-worlds/cast/the-boy"
+    },
+    "the-traveller": {
+     "use": "war-of-the-worlds/cast/the-traveller"
+    }
+   },
+   "start": {
+    "the-writer": [
+     300,
+     1790
+    ],
+    "the-clerk": [
+     400,
+     1795
+    ],
+    "the-boy": [
+     1080,
+     1800
+    ],
+    "the-traveller": [
+     1180,
+     1790
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-writer",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "advance",
+      "lean": 15
+     },
+     "facing": "left"
+    },
+    {
+     "actor": "the-clerk",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "recoil",
+     "facing": "left"
+    },
+    {
+     "actor": "the-boy",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "advance"
+    },
+    {
+     "actor": "the-traveller",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "advance"
+    }
+   ]
+  },
+  {
+   "id": "village",
+   "title": "The village in the storm",
+   "place": "village",
+   "time": "storm",
+   "camera": {
+    "x": 100,
+    "y": 970,
+    "w": 1600
+   },
+   "pieces": [
+    {
+     "use": "war-of-the-worlds/settings/cottage",
+     "x": 160,
+     "y": 1690
+    },
+    {
+     "use": "war-of-the-worlds/settings/ruined-house",
+     "x": 650,
+     "y": 1690
+    },
+    {
+     "use": "war-of-the-worlds/settings/fighting-machine",
+     "x": 1000,
+     "y": 1700
+    },
+    {
+     "use": "war-of-the-worlds/settings/broken-fence",
+     "x": 470,
+     "y": 1725
+    },
+    {
+     "use": "war-of-the-worlds/settings/heath-fire",
+     "x": 1200,
+     "y": 1735
+    }
+   ],
+   "actors": {
+    "the-writer": {
+     "use": "war-of-the-worlds/cast/the-writer"
+    },
+    "the-artilleryman": {
+     "use": "war-of-the-worlds/cast/the-artilleryman"
+    }
+   },
+   "start": {
+    "the-writer": [
+     420,
+     1790
+    ],
+    "the-artilleryman": [
+     520,
+     1795
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-writer",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "advance",
+      "lean": 15
+     },
+     "facing": "left"
+    },
+    {
+     "actor": "the-artilleryman",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "advance",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "thames",
+   "title": "The guns at the Thames",
+   "place": "thames",
+   "time": "day",
+   "camera": {
+    "x": 100,
+    "y": 1101,
+    "w": 1350
+   },
+   "pieces": [
+    {
+     "use": "war-of-the-worlds/settings/cottage",
+     "x": 250,
+     "y": 1560,
+     "scale": 0.55,
+     "far": true
+    },
+    {
+     "use": "war-of-the-worlds/settings/village-church",
+     "x": 850,
+     "y": 1580,
+     "scale": 0.6,
+     "far": true
+    },
+    {
+     "use": "war-of-the-worlds/settings/fighting-machine",
+     "x": 900,
+     "y": 1712
+    },
+    {
+     "use": "war-of-the-worlds/settings/gorse",
+     "x": 120,
+     "y": 1745
+    },
+    {
+     "use": "war-of-the-worlds/settings/field-gun",
+     "x": 250,
+     "y": 1785,
+     "variant": "FIRE"
+    }
+   ],
+   "actors": {
+    "the-artilleryman": {
+     "use": "war-of-the-worlds/cast/the-artilleryman"
+    },
+    "the-writer": {
+     "use": "war-of-the-worlds/cast/the-writer"
+    }
+   },
+   "start": {
+    "the-artilleryman": [
+     470,
+     1790
+    ],
+    "the-writer": [
+     560,
+     1798
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-artilleryman",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "the-writer",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "road",
+   "title": "The road out of London",
+   "place": "road",
+   "time": "day",
+   "camera": {
+    "x": 150,
+    "y": 1167,
+    "w": 1250
+   },
+   "pieces": [
+    {
+     "use": "war-of-the-worlds/settings/london-terrace",
+     "x": 150,
+     "y": 1450
+    },
+    {
+     "use": "war-of-the-worlds/settings/horse-cart",
+     "x": 420,
+     "y": 1790
+    },
+    {
+     "use": "war-of-the-worlds/animals/cart-horse",
+     "x": 660,
+     "y": 1790
+    },
+    {
+     "use": "war-of-the-worlds/settings/bicycle",
+     "x": 1050,
+     "y": 1795
+    }
+   ],
+   "actors": {
+    "the-carter": {
+     "use": "war-of-the-worlds/cast/the-carter"
+    },
+    "the-villager": {
+     "use": "war-of-the-worlds/cast/the-villager",
+     "holds": {
+      "use": "war-of-the-worlds/settings/cloth-bundle",
+      "hand": "near"
+     }
+    },
+    "the-traveller": {
+     "use": "war-of-the-worlds/cast/the-traveller",
+     "holds": {
+      "use": "war-of-the-worlds/settings/travelling-case",
+      "hand": "near"
+     }
+    },
+    "the-boy": {
+     "use": "war-of-the-worlds/cast/the-boy"
+    },
+    "the-brother": {
+     "use": "war-of-the-worlds/cast/the-brother"
+    },
+    "the-clerk": {
+     "use": "war-of-the-worlds/cast/the-clerk"
+    }
+   },
+   "start": {
+    "the-carter": [
+     520,
+     1650
+    ],
+    "the-villager": [
+     360,
+     1660
+    ],
+    "the-traveller": [
+     700,
+     1645
+    ],
+    "the-boy": [
+     800,
+     1665
+    ],
+    "the-brother": [
+     930,
+     1655
+    ],
+    "the-clerk": [
+     1150,
+     1650
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-carter",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "the-villager",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "the-traveller",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "the-boy",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "the-brother",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "recoil",
+     "facing": "left"
+    },
+    {
+     "actor": "the-clerk",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "sea",
+   "title": "Thunder Child",
+   "place": "sea",
+   "time": "sunset",
+   "camera": {
+    "x": 100,
+    "y": 1052,
+    "w": 1400
+   },
+   "pieces": [
+    {
+     "use": "war-of-the-worlds/settings/passenger-steamer",
+     "x": 1050,
+     "y": 1580,
+     "scale": 0.7,
+     "far": true
+    },
+    {
+     "use": "war-of-the-worlds/settings/fighting-machine",
+     "x": 1150,
+     "y": 1650,
+     "scale": 0.85
+    },
+    {
+     "use": "war-of-the-worlds/settings/thunder-child",
+     "x": 150,
+     "y": 1700
+    }
+   ]
+  },
+  {
+   "id": "scullery",
+   "title": "The scullery",
+   "place": "scullery",
+   "time": "dim",
+   "camera": {
+    "x": 300,
+    "y": 1366,
+    "w": 860
+   },
+   "pieces": [
+    {
+     "use": "war-of-the-worlds/interiors/scullery-door",
+     "x": 320,
+     "y": 1662
+    },
+    {
+     "use": "war-of-the-worlds/interiors/breach",
+     "x": 880,
+     "y": 1662
+    },
+    {
+     "use": "war-of-the-worlds/interiors/food-cupboard",
+     "x": 1080,
+     "y": 1662
+    },
+    {
+     "use": "war-of-the-worlds/interiors/broken-beam",
+     "x": 560,
+     "y": 1715
+    },
+    {
+     "use": "war-of-the-worlds/interiors/kitchen-table",
+     "x": 680,
+     "y": 1760
+    },
+    {
+     "use": "war-of-the-worlds/interiors/water-jug",
+     "x": 700,
+     "y": 1760,
+     "layer": 1
+    },
+    {
+     "use": "war-of-the-worlds/interiors/loaf",
+     "x": 760,
+     "y": 1760,
+     "layer": 1
+    },
+    {
+     "use": "war-of-the-worlds/interiors/kitchen-chair",
+     "x": 640,
+     "y": 1762
+    },
+    {
+     "use": "war-of-the-worlds/interiors/brick-heap",
+     "x": 900,
+     "y": 1770
+    }
+   ],
+   "actors": {
+    "the-writer": {
+     "use": "war-of-the-worlds/cast/the-writer"
+    },
+    "the-curate": {
+     "use": "war-of-the-worlds/cast/the-curate"
+    }
+   },
+   "start": {
+    "the-writer": [
+     560,
+     1795
+    ],
+    "the-curate": [
+     470,
+     1800
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-writer",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "kneel"
+    },
+    {
+     "actor": "the-curate",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "kneel",
+      "arm-near": 100,
+      "elbow-near": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "pit",
+   "title": "The Martian pit",
+   "place": "pit",
+   "time": "day",
+   "camera": {
+    "x": 130,
+    "y": 1129,
+    "w": 1300
+   },
+   "pieces": [
+    {
+     "use": "war-of-the-worlds/settings/ruined-house",
+     "x": 150,
+     "y": 1690
+    },
+    {
+     "use": "war-of-the-worlds/settings/cylinder",
+     "x": 640,
+     "y": 1726
+    },
+    {
+     "use": "war-of-the-worlds/settings/sand-pit",
+     "x": 520,
+     "y": 1732
+    },
+    {
+     "use": "war-of-the-worlds/settings/handling-machine",
+     "x": 880,
+     "y": 1725
+    },
+    {
+     "use": "war-of-the-worlds/settings/martian",
+     "x": 1150,
+     "y": 1700
+    },
+    {
+     "use": "war-of-the-worlds/settings/red-weed",
+     "x": 560,
+     "y": 1752,
+     "layer": 1
+    },
+    {
+     "use": "war-of-the-worlds/settings/red-weed",
+     "x": 1080,
+     "y": 1755,
+     "layer": 1
+    },
+    {
+     "use": "war-of-the-worlds/interiors/brick-heap",
+     "x": 470,
+     "y": 1735
+    }
+   ]
+  },
+  {
+   "id": "hill",
+   "title": "Primrose Hill",
+   "place": "hill",
+   "time": "day",
+   "camera": {
+    "x": 80,
+    "y": 942,
+    "w": 1650
+   },
+   "pieces": [
+    {
+     "use": "war-of-the-worlds/settings/london-roofs",
+     "x": 100,
+     "y": 1560,
+     "far": true
+    },
+    {
+     "use": "war-of-the-worlds/settings/london-dome",
+     "x": 620,
+     "y": 1560,
+     "scale": 0.55,
+     "far": true
+    },
+    {
+     "use": "war-of-the-worlds/settings/church-spire",
+     "x": 1080,
+     "y": 1560,
+     "scale": 0.4,
+     "far": true
+    },
+    {
+     "use": "war-of-the-worlds/settings/primrose-hill",
+     "x": 150,
+     "y": 1760,
+     "scale": 1.35
+    },
+    {
+     "use": "war-of-the-worlds/settings/fighting-machine",
+     "x": 1000,
+     "y": 1530,
+     "variant": "OPEN",
+     "scale": 0.75,
+     "far": true
+    },
+    {
+     "use": "war-of-the-worlds/settings/red-weed",
+     "x": 420,
+     "y": 1785,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "the-writer": {
+     "use": "war-of-the-worlds/cast/the-writer"
+    }
+   },
+   "start": {
+    "the-writer": [
+     300,
+     1800
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-writer",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  }
+ ]
+}

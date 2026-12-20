@@ -211,18 +211,23 @@ final class HouseRecipeTests: XCTestCase {
                        [body, body, .ink])
 
         let m = HouseRecipeDraw.marks(r)
-        // the person's head piece and hat are left out; a plain disc stands in for the house head, painted last
-        XCTAssertEqual(m.map(\.part), ["body", "arm-far", "detail", "head"])
+        // the person's head piece and hat are left out; the house head (a bowler: the head, two eyes, two brows, the
+        // hair under the hat, its crown and brim) is painted last
+        XCTAssertEqual(m.map(\.part), ["body", "arm-far", "detail"] + Array(repeating: "head", count: 8))
         XCTAssertEqual(m[0].paint, .fill(body, edge: body.darker(0.55)))
-        XCTAssertNil(m[3].source)
+        XCTAssertTrue(m[3...].allSatisfy { $0.source == nil })
         // a child's head is 1.25 times bigger, growing up from the neck: radius 12.5, centre 2.5 higher
-        XCTAssertEqual(m[3].path.boundingBoxOfPath, CGRect(x: 487.5, y: 845, width: 25, height: 25))
-        XCTAssertEqual(m[3].paint, .fill(HouseRecipeDraw.skins["skin3"]!, edge: HouseRecipeDraw.skins["skin3"]!.darker(0.55)))
+        let disc = m[3].path.boundingBoxOfPath
+        for (got, want) in zip([disc.minX, disc.minY, disc.width, disc.height], [487.5, 845, 25, 25] as [CGFloat]) {
+            XCTAssertEqual(got, want, accuracy: 1e-9)
+        }
+        let skin = HouseRecipeDraw.skins["skin3"]!
+        XCTAssertEqual(m[3].paint, .pen(fill: skin, stroke: skin.darker(0.55), pixels: 2.6, round: false))
         // a variant is drawn only when asked for; a stroke is never thinner than 4
         let lit = HouseRecipeDraw.marks(r, variants: ["LIT"])
-        XCTAssertEqual(lit.count, 5)
+        XCTAssertEqual(lit.count, 4 + 8)
         XCTAssertEqual(lit[3].paint, .stroke(.ink, width: 4))
-        XCTAssertEqual(HouseRecipeDraw.marks(r, variants: ["FIRE"]).count, 4)
+        XCTAssertEqual(HouseRecipeDraw.marks(r, variants: ["FIRE"]).count, 3 + 8)
     }
 
     func testLegsGoBehindAndNonPeopleKeepTheirHeads() throws {

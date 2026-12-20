@@ -38,11 +38,15 @@ public struct HouseMark {
         case fill(HouseRGB, edge: HouseRGB?)
         /// A stroke `width` canvas units wide, round caps and joins.
         case stroke(HouseRGB, width: CGFloat)
+        /// A mark of the house head: filled in `fill` if any, then stroked in `stroke` if any, `pixels` device pixels
+        /// wide whatever the scale (HouseStyle's non-scaling strokes). `round` gives round joins and caps; otherwise
+        /// mitred joins (SVG's limit of 4) and butt caps, as SVG's defaults.
+        case pen(fill: HouseRGB?, stroke: HouseRGB?, pixels: CGFloat, round: Bool)
     }
     public let path: CGPath
     public let paint: Paint
     public let part: String
-    /// The placed piece it came from (`step`, index in the step's `add`), or nil for the stand-in head.
+    /// The placed piece it came from (`step`, index in the step's `add`), or nil for the house head.
     public let source: (step: Int, index: Int)?
 }
 
@@ -167,9 +171,9 @@ public enum HouseRecipeDraw {
 
     // MARK: marks and drawing
 
-    /// Every mark of the drawing in the order painted, in canvas units. A person's first `head` piece becomes a
-    /// plain disc in the house head's skin, painted last (the house head itself is A2), and their `face`, `hair`,
-    /// `hair-back` and `hat` pieces are left out.
+    /// Every mark of the drawing in the order painted, in canvas units. A person's first `head` piece becomes the
+    /// house head (HouseHead), painted last over the arms, and their `face`, `hair`, `hair-back` and `hat` pieces are
+    /// left out. The head follows the first variant drawn that gives it its own (`house_head.variants`).
     ///
     /// `place` gives each placed piece's box-to-canvas transform; the default is the piece's own (`transform`). The
     /// rig (A3) moves pieces through it, and the golden test uses it to copy the reference's printed precision.
@@ -199,12 +203,13 @@ public enum HouseRecipeDraw {
             out.append(HouseMark(path: path, paint: paint, part: a.part, source: (e.step, e.index)))
         }
         if let h = head?.add {
-            let spec = r.houseHead
-            let skin = skins[spec?.skin ?? "skin2"] ?? skins["skin2"]!
-            let R = min(h.w, h.h) / 2, k = (spec?.child ?? false) ? childHead : 1
-            let c = CGPoint(x: h.x + h.w / 2, y: h.y + h.h / 2 - R * (k - 1))
-            let disc = CGPath(ellipseIn: CGRect(x: c.x - R * k, y: c.y - R * k, width: 2 * R * k, height: 2 * R * k), transform: nil)
-            out.append(HouseMark(path: disc, paint: .fill(skin, edge: skin.darker(0.55)), part: "head", source: nil))
+            let spec = (r.houseHead ?? HouseHeadSpec()).resolved(variants: r.variants.filter(variants.contains))
+            let skin = skins[spec.skin] ?? skins["skin2"]!
+            // the head follows wherever `place` puts the head piece (the rig, A3); unmoved, this is the identity
+            var t = h.transform.inverted().concatenating(place(h))
+            out += HouseHead.marks(spec, over: h, colours: .plain(skin: skin, accent: r.bodyColour)).compactMap { m in
+                t.isIdentity ? m : m.path.copy(using: &t).map { HouseMark(path: $0, paint: m.paint, part: m.part, source: nil) }
+            }
         }
         return out
     }
@@ -236,6 +241,22 @@ public enum HouseRecipeDraw {
                 ctx.setLineWidth(w)
                 ctx.setStrokeColor(c.cgColor)
                 ctx.strokePath()
+            case .pen(let fill, let stroke, let px, let round):
+                if let f = fill {
+                    ctx.addPath(mark.path)
+                    ctx.setFillColor(f.cgColor)
+                    ctx.fillPath()
+                }
+                if let s = stroke, pxPerUnit > 0 {
+                    ctx.addPath(mark.path)
+                    ctx.setLineJoin(round ? .round : .miter)
+                    ctx.setMiterLimit(4)
+                    ctx.setLineCap(round ? .round : .butt)
+                    ctx.setLineWidth(px / pxPerUnit)
+                    ctx.setStrokeColor(s.cgColor)
+                    ctx.strokePath()
+                    ctx.setLineJoin(.round)
+                }
             }
         }
         ctx.restoreGState()

@@ -99,12 +99,56 @@ public struct HouseStep {
     public init(variant: Bool, label: String, add: [HousePlacement]) { self.variant = variant; self.label = label; self.add = add }
 }
 
-/// A person's house head (A2 draws it; until then a plain disc in the skin colour).
+/// A person's house head (HouseHead draws it): the skin (`skin1` to `skin5`), the top shape (one of
+/// `HouseHead.tops`), a moustache, a child's bigger head, a colour for a fedora or crown, and heads of its own for
+/// some variants (an extra in a hat, HouseStyle D-0063), each already merged over this one.
 public struct HouseHeadSpec: Equatable {
-    public let skin: String
-    public let top: String?
-    public let moustache: Bool
-    public let child: Bool
+    public var skin: String
+    public var top: String
+    public var moustache: Bool
+    public var child: Bool
+    public var colour: HouseRGB?
+    public var variants: [String: HouseHeadSpec]
+
+    public init(skin: String = "skin2", top: String = "short", moustache: Bool = false, child: Bool = false,
+                colour: HouseRGB? = nil, variants: [String: HouseHeadSpec] = [:]) {
+        self.skin = skin; self.top = top; self.moustache = moustache; self.child = child
+        self.colour = colour; self.variants = variants
+    }
+
+    /// The head to draw when `shown` variants are drawn: the first of them with a head of its own, else this one.
+    public func resolved(variants shown: [String]) -> HouseHeadSpec {
+        shown.lazy.compactMap { self.variants[$0] }.first ?? self
+    }
+
+    /// Reads a `house_head` object strictly; `over` is the head a variant's entry is merged onto.
+    init(json d: [String: Any], over base: [String: Any] = [:], at k: String = "house_head") throws {
+        let m = base.merging(d) { $1 }
+        func flag(_ f: String) throws -> Bool {
+            guard let v = m[f] else { return false }
+            guard let b = v as? Bool, isBool(v) else { throw HouseRecipeError.bad("\(k) \(f)") }
+            return b
+        }
+        skin = (m["skin"] as? String) ?? "skin2"
+        guard HouseRecipeDraw.skins[skin] != nil else { throw HouseRecipeError.bad("\(k) skin") }
+        top = (m["top"] as? String) ?? "short"
+        guard HouseHead.tops.contains(top) else { throw HouseRecipeError.bad("\(k) top") }
+        moustache = try flag("moustache"); child = try flag("child")
+        if let c = m["colour"] {
+            guard let h = c as? String, let rgb = HouseRGB(hex: h) else { throw HouseRecipeError.bad("\(k) colour") }
+            colour = rgb
+        } else { colour = nil }
+        var vs: [String: HouseHeadSpec] = [:]
+        if base.isEmpty, let v = d["variants"] {
+            guard let vd = v as? [String: Any] else { throw HouseRecipeError.bad("\(k) variants") }
+            var plain = d; plain["variants"] = nil
+            for (label, o) in vd {
+                guard let od = o as? [String: Any] else { throw HouseRecipeError.bad("\(k) variants \(label)") }
+                vs[label] = try HouseHeadSpec(json: od, over: plain, at: "\(k) variants \(label)")
+            }
+        }
+        variants = vs
+    }
 }
 
 public struct HouseRecipe {
@@ -200,8 +244,7 @@ public struct HouseRecipe {
 
         if let hh = o["house_head"] {
             guard let d = hh as? [String: Any] else { throw HouseRecipeError.bad("house_head") }
-            houseHead = HouseHeadSpec(skin: (d["skin"] as? String) ?? "skin2", top: d["top"] as? String,
-                                      moustache: (d["moustache"] as? Bool) ?? false, child: (d["child"] as? Bool) ?? false)
+            houseHead = try HouseHeadSpec(json: d)
         } else { houseHead = nil }
     }
 }

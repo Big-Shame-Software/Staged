@@ -1,0 +1,246 @@
+{
+ "format": "house-head-refs/1",
+ "size": 100,
+ "scale": 2,
+ "paper": "#f4efe1",
+ "accent": "#c0392b",
+ "piece": {
+  "x": 35,
+  "y": 45,
+  "w": 30,
+  "h": 30
+ },
+ "about": "Made by scripts/house-head-refs.py from HouseStyle's front_head.py (head_for_piece), rendered with rsvg-convert.",
+ "cases": [
+  {
+   "id": "top-bald",
+   "spec": {
+    "skin": "skin2",
+    "top": "bald"
+   }
+  },
+  {
+   "id": "top-short",
+   "spec": {
+    "skin": "skin2",
+    "top": "short"
+   }
+  },
+  {
+   "id": "top-long",
+   "spec": {
+    "skin": "skin2",
+    "top": "long"
+   }
+  },
+  {
+   "id": "top-bob",
+   "spec": {
+    "skin": "skin2",
+    "top": "bob"
+   }
+  },
+  {
+   "id": "top-bun",
+   "spec": {
+    "skin": "skin2",
+    "top": "bun"
+   }
+  },
+  {
+   "id": "top-cloud",
+   "spec": {
+    "skin": "skin2",
+    "top": "cloud"
+   }
+  },
+  {
+   "id": "top-pony",
+   "spec": {
+    "skin": "skin2",
+    "top": "pony"
+   }
+  },
+  {
+   "id": "top-swept",
+   "spec": {
+    "skin": "skin2",
+    "top": "swept"
+   }
+  },
+  {
+   "id": "top-spikes",
+   "spec": {
+    "skin": "skin2",
+    "top": "spikes"
+   }
+  },
+  {
+   "id": "top-flattop",
+   "spec": {
+    "skin": "skin2",
+    "top": "flattop"
+   }
+  },
+  {
+   "id": "top-brim",
+   "spec": {
+    "skin": "skin2",
+    "top": "brim"
+   }
+  },
+  {
+   "id": "top-peak",
+   "spec": {
+    "skin": "skin2",
+    "top": "peak"
+   }
+  },
+  {
+   "id": "top-feather",
+   "spec": {
+    "skin": "skin2",
+    "top": "feather"
+   }
+  },
+  {
+   "id": "top-kerchief",
+   "spec": {
+    "skin": "skin2",
+    "top": "kerchief"
+   }
+  },
+  {
+   "id": "top-straw",
+   "spec": {
+    "skin": "skin2",
+    "top": "straw"
+   }
+  },
+  {
+   "id": "top-bowler",
+   "spec": {
+    "skin": "skin2",
+    "top": "bowler"
+   }
+  },
+  {
+   "id": "top-tricorn",
+   "spec": {
+    "skin": "skin2",
+    "top": "tricorn"
+   }
+  },
+  {
+   "id": "top-fedora",
+   "spec": {
+    "skin": "skin2",
+    "top": "fedora"
+   }
+  },
+  {
+   "id": "top-beanie",
+   "spec": {
+    "skin": "skin2",
+    "top": "beanie"
+   }
+  },
+  {
+   "id": "top-antennae",
+   "spec": {
+    "skin": "skin2",
+    "top": "antennae"
+   }
+  },
+  {
+   "id": "top-crown",
+   "spec": {
+    "skin": "skin2",
+    "top": "crown"
+   }
+  },
+  {
+   "id": "skin-skin1",
+   "spec": {
+    "skin": "skin1",
+    "top": "short"
+   }
+  },
+  {
+   "id": "skin-skin2",
+   "spec": {
+    "skin": "skin2",
+    "top": "short"
+   }
+  },
+  {
+   "id": "skin-skin3",
+   "spec": {
+    "skin": "skin3",
+    "top": "short"
+   }
+  },
+  {
+   "id": "skin-skin4",
+   "spec": {
+    "skin": "skin4",
+    "top": "short"
+   }
+  },
+  {
+   "id": "skin-skin5",
+   "spec": {
+    "skin": "skin5",
+    "top": "short"
+   }
+  },
+  {
+   "id": "child-short",
+   "spec": {
+    "skin": "skin3",
+    "top": "short",
+    "child": true
+   }
+  },
+  {
+   "id": "child-bun",
+   "spec": {
+    "skin": "skin1",
+    "top": "bun",
+    "child": true
+   }
+  },
+  {
+   "id": "moustache-short",
+   "spec": {
+    "skin": "skin4",
+    "top": "short",
+    "moustache": true
+   }
+  },
+  {
+   "id": "moustache-bald",
+   "spec": {
+    "skin": "skin2",
+    "top": "bald",
+    "moustache": true
+   }
+  },
+  {
+   "id": "colour-fedora",
+   "spec": {
+    "skin": "skin2",
+    "top": "fedora",
+    "colour": "#8a6d3b"
+   }
+  },
+  {
+   "id": "colour-crown",
+   "spec": {
+    "skin": "skin1",
+    "top": "crown",
+    "colour": "#a3c9dc"
+   }
+  }
+ ]
+}

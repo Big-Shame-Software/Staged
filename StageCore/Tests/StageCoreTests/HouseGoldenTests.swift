@@ -9,8 +9,8 @@ import UniformTypeIdentifiers
 /// reference step strip, which HouseStyle's render.py drew. The panel is rebuilt with render.py's own layout: a
 /// 220 by 240 view at 2×, the drawing's ink box padded 8% (4% below), fitted and set on its bottom edge.
 ///
-/// Compared: every pixel of the panel except its 3-pixel frame, its step number, and on a person the house head's
-/// area (the house head is A2; here the head is a plain disc). A pixel differs when a channel is off by more than
+/// Compared: every pixel of the panel except its 3-pixel frame and its step number; a person's house head counts
+/// (D-0031). A pixel differs when a channel is off by more than
 /// `channelSlack`; a drawing passes when its differing pixels are at most `tolerance` of its ink pixels.
 ///
 /// Set HOUSE_GOLDEN_OUT to a folder to get each drawing's render, the reference panel and a side-by-side there,
@@ -27,6 +27,11 @@ final class HouseGoldenTests: XCTestCase {
     // render.py's strip layout, in its layout units (the PNG is twice this)
     static let RENDER: CGFloat = 2, DRAW_W: CGFloat = 220, DRAW_H: CGFloat = 240, PAD: CGFloat = 10, TOP: CGFloat = 28
 
+    /// Reference strips HouseStyle drew without the production's heads file, so their people wear the default house
+    /// head (skin2, short) instead of the one their recipe names (D-0031). Those are compared drawn with the default
+    /// head; the test fails once the references are redrawn, so this list can't outlive the fault.
+    static let staleHeads = ["recipes/frankenstein/cast/"]
+
     struct Result { let name: String; let path: String; let diff: Int; let ink: Int; var share: Double { Double(diff) / Double(max(ink, 1)) } }
 
     func testEveryExportedRecipeMatchesItsReference() throws {
@@ -38,12 +43,20 @@ final class HouseGoldenTests: XCTestCase {
             let pid = p["id"] as! String
             for d in p["drawings"] as! [[String: Any]] {
                 let rel = d["recipe"] as! String                              // recipes/<production>/<source>/<name>.json
-                let recipe = try HouseRecipe(data: Data(contentsOf: Self.house.appendingPathComponent("catalogue").appendingPathComponent(rel)))
+                let data = try Data(contentsOf: Self.house.appendingPathComponent("catalogue").appendingPathComponent(rel))
+                var recipe = try HouseRecipe(data: data)
                 let ref = Self.house.appendingPathComponent("reference").appendingPathComponent(rel)
                     .deletingPathExtension().appendingPathExtension("png")
                 XCTAssertTrue(rel.hasPrefix("recipes/\(pid)/"))
-                let r = try compare(recipe, reference: ref, key: String(rel.dropFirst("recipes/".count).dropLast(5)), out: out)
-                results.append(r)
+                let key = String(rel.dropFirst("recipes/".count).dropLast(5))
+                if Self.staleHeads.contains(where: rel.hasPrefix) {
+                    let real = try compare(recipe, reference: ref, key: key, out: nil)
+                    XCTAssertGreaterThan(real.share, Self.tolerance, "\(key): its reference now shows its own house head; drop it from staleHeads")
+                    var js = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+                    js["house_head"] = nil
+                    recipe = try HouseRecipe(json: js)
+                }
+                results.append(try compare(recipe, reference: ref, key: key, out: out))
             }
         }
         XCTAssertEqual(results.count, 230)
@@ -100,16 +113,8 @@ final class HouseGoldenTests: XCTestCase {
         HouseRecipeDraw.draw(marks, in: ctx, look: .strip)
         ctx.restoreGState()
 
-        // what isn't compared: the frame, the step number, a person's house head (its widest top and longest hair:
-        // from 2.4 radii above its centre: a brim band 2.6 radii either side down to 0.2 below the centre, and the head
-        // and its hair 1.8 radii either side down to 1.8 below)
-        var skip: [CGRect] = [CGRect(x: 0, y: 0, width: 34, height: 30)]
-        if r.isPerson, let h = HouseRecipeDraw.placements(r, variants: last.variant ? [last.label] : []).first(where: { $0.add.part == "head" })?.add {
-            let R = min(h.w, h.h) / 2 * (r.houseHead?.child == true ? HouseRecipeDraw.childHead : 1)
-            let cx = h.x + h.w / 2, cy = h.y + h.h / 2 - (r.houseHead?.child == true ? min(h.w, h.h) / 2 * (HouseRecipeDraw.childHead - 1) : 0)
-            skip.append(CGRect(x: tx + (cx - 2.6 * R) * s, y: ty + (cy - 2.4 * R) * s, width: 5.2 * R * s, height: 2.6 * R * s))
-            skip.append(CGRect(x: tx + (cx - 1.8 * R) * s, y: ty + (cy - 2.4 * R) * s, width: 3.6 * R * s, height: 4.2 * R * s))
-        }
+        // what isn't compared: the frame and the step number
+        let skip: [CGRect] = [CGRect(x: 0, y: 0, width: 34, height: 30)]
         let a = refCtx.data!.assumingMemoryBound(to: UInt8.self), b = ctx.data!.assumingMemoryBound(to: UInt8.self)
         let rowA = refCtx.bytesPerRow, rowB = ctx.bytesPerRow
         // sanity: the reference was read as drawn (paper by the left edge reads exactly #f4efe1)

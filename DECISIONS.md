@@ -391,3 +391,16 @@ Made by: user (the look); lead (the change)
 **Alternatives:** Keep `.strip` as the default (that is the sheets' look, not the reels'); keep the name `.frame`.
 **Consequences:** The golden tests still compare `.strip` with the reference strips. Nothing yet compares `.scene` with HouseStyle's frames; that comes in A5 and A7. The scene outline width (2.8 device pixels, HouseStyle's 1.4 at 2×) is settled in A5.
 **Verified:** A unit test shows the default is `.scene`: a near arm touching the body keeps the body colour, where `.strip` shades it. Golden test: 230 of 230 pass, the worst at 0.08%. The fixture SHA-256s match the new MANIFEST.
+
+## D-0031 — The house head in StageCore
+
+Date: 2026-12-20
+Status: Implemented
+Approval: User-approved (works, 2026-12-20)
+Made by: lead
+
+**Decision:** `HouseHead` is a line-for-line port of HouseStyle's `front_head.py` (`head_svg`, `head_for_piece`): all 21 tops, the five skins, the moustache, the child head (1.25 times bigger, growing up from the neck), the gaze, the brows, hair and hats in the house black, a fedora's or crown's own colour and a feather in the drawing's colour. It replaces A1's plain disc on every person and is painted last. Its lines are device pixels, as HouseStyle's non-scaling strokes are (`HouseMark.Paint.pen`). `house_head` is now read strictly: the skin and top must be known, the flags must be booleans, the colour a hex value. Its `variants` (an extra's head per variant, HouseStyle D-0063, not yet in FORMAT.md) are merged over the plain head, and the first variant drawn that has one is used. The golden references for the head are made by `scripts/house-head-refs.py`, which runs `front_head.py` from HouseStyle (read only, no bytecode written there) and keeps 32 pictures in `Tests/house/heads/`. The recipes' golden test now counts the head area.
+**Why:** Step A2 (`staging/2` people wear the house head only). A direct port keeps the head identical to HouseStyle's, which the golden test can then hold to.
+**Alternatives:** Draw the head from HouseStyle's SVG at run time (needs an SVG renderer, a new dependency); keep masking the head in the golden test (leaves it unchecked).
+**Consequences:** HouseStyle's strips for Frankenstein's cast were drawn without its heads file: their people wear the default head (skin2, short), not the ones their recipes name. The golden test compares those 12 with the default head (`staleHeads`) and fails once HouseStyle redraws them, so the list must then be emptied. HouseStyle has been told. Time-of-day colours for the head come in A5.
+**Verified:** Head golden test: 32 of 32 cases, every top and every skin, no differing pixels. Recipe golden test, head included: 230 of 230 pass, the worst at 0.08%; the 12 Frankenstein references fail with the heads their recipes name, as expected. Unit tests for the strict reader, the variant heads and the drawing order. Lightbox deck house-head-a2-2026-12-20: the owner rated all six (Tai, the Princess, a fedora, a feather, a child, a moustache) 5 of 5, "the same".

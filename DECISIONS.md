@@ -356,14 +356,14 @@ Made by: lead
 ## D-0028 — Two house looks: the strip's and the frame's
 
 Date: 2026-12-19
-Status: Implemented
-Approval: Agent-selected, not user-approved
+Status: Implemented (answered 2026-12-20: see D-0030)
+Approval: User-approved (2026-12-20, HouseStyle D-0097)
 Made by: lead
 
 **Decision:** `HouseLook` has two presets. `.strip` is what HouseStyle's step strips (render.py) do, and what the golden test checks: a coloured piece touching (within canvas/200, measured on render.py's boxes) a piece from an earlier build step shown in the same colour takes the 72% shade; far parts are not darkened; outlines are 3.2 device pixels. `.frame` is what HouseStyle's frames do (stage_people.py, stage_animals.py): `*-far` parts at 72%, no shading for touching; outlines 2.8 device pixels. Both: `body` and `accent` are `body_colour`, `black` is #222, outlines are the shown colour at 55%, black pieces have none, strokes are at least 4 units, round caps and joins.
 **Why:** The contract (HouseStyle `staged/HANDOVER.md`, `FORMAT.md`) lists far parts at 72% and the same-colour shade together, but neither HouseStyle renderer applies both: the strips shade and the frames darken far parts. Matching the strips is how A1 is checked; the frames are what reels will look like.
 **Alternatives:** Apply both rules at once as the contract reads (matches neither renderer); only one look.
-**Consequences:** HouseStyle should say which is meant for `staging/2` reels. This is a rendering rule, not a change to `house-recipe/1`. Which look reels use is settled in A5.
+**Consequences:** HouseStyle should say which is meant for `staging/2` reels. *Answered 2026-12-20:* the owner chose the scene look for reels (HouseStyle D-0097, Lightbox deck `control-compare-2026-12-20`, option B): a 55% outline on coloured pieces and only `*-far` parts at 72%, with no shading for touching. HouseStyle's drawing sheets, and so the reference strips in `Tests/house/`, keep the touch shading. HouseStyle's contract and `FORMAT.md` now say so; D-0030 makes it the default here. This is a rendering rule, not a change to `house-recipe/1`. Which look reels use is settled in A5.
 **Verified:** `.strip` by the golden test. `.frame` by unit test only; nothing compares it with HouseStyle's frames yet (A5, A7).
 
 ## D-0029 — The golden test for house recipes and its tolerance
@@ -378,3 +378,16 @@ Made by: lead
 **Alternatives:** 2% with a smaller head mask (passed, but would hide small errors); slack 48 (misses a shade on dark colours) or 16 (anti-aliasing nearly fails); comparing whole strips (the key band below each panel is a teaching aid, not the drawing).
 **Consequences:** On people, about 4 head radii round the head go unchecked until A2 draws the house head. Only each strip's last panel is compared, so a variant step is checked only where it ends its strip (28 drawings), and the `.frame` look not at all.
 **Verified:** 230 of 230 pass; 23 have any differing pixel, the worst 0.08%. No failures to list. The owner's deck ratings (D-0027) agree with the test on the seven drawings shown.
+
+## D-0030 — `staging/2` reels draw house recipes in the scene look
+
+Date: 2026-12-20
+Status: Implemented
+Approval: User-approved (2026-12-20, HouseStyle D-0097)
+Made by: user (the look); lead (the change)
+
+**Decision:** D-0028's `.frame` look is renamed `.scene`, HouseStyle's own word for it. It is the default for `HouseRecipeDraw.marks` and `draw`, and so what `staging/2` will use: coloured pieces outlined at 55%, `*-far` parts at 72%, and no shading for touching. `.strip` stays as it was, for comparing with HouseStyle's drawing sheets. `Tests/house/` takes HouseStyle's rebuilt export: only `FORMAT.md`'s text and `catalogue.json`'s build time changed, and no recipe or reference picture did.
+**Why:** The owner chose the scene look for reels (HouseStyle D-0097), which answers D-0028.
+**Alternatives:** Keep `.strip` as the default (that is the sheets' look, not the reels'); keep the name `.frame`.
+**Consequences:** The golden tests still compare `.strip` with the reference strips. Nothing yet compares `.scene` with HouseStyle's frames; that comes in A5 and A7. The scene outline width (2.8 device pixels, HouseStyle's 1.4 at 2×) is settled in A5.
+**Verified:** A unit test shows the default is `.scene`: a near arm touching the body keeps the body colour, where `.strip` shades it. Golden test: 230 of 230 pass, the worst at 0.08%. The fixture SHA-256s match the new MANIFEST.

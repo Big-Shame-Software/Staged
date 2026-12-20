@@ -196,8 +196,17 @@ final class HouseRecipeTests: XCTestCase {
         let strip = HouseRecipeDraw.colours(r, look: .strip)
         XCTAssertEqual(strip[0], [body, body])
         XCTAssertEqual(strip[1], [shade, body, .ink])
-        // frames: far parts darker, nothing shaded for touching
-        XCTAssertEqual(HouseRecipeDraw.colours(r, look: .frame)[1], [shade, body, .ink])
+        // scenes: far parts darker, nothing shaded for touching
+        XCTAssertEqual(HouseRecipeDraw.colours(r, look: .scene)[1], [shade, body, .ink])
+        // the scene look (staging/2, HouseStyle D-0097) is the default: a near arm touching the body keeps the body
+        // colour there, where a strip shades it
+        var o = json()
+        var st = o["steps"] as! [[String: Any]]; var ad = st[1]["add"] as! [[String: Any]]
+        ad[0]["part"] = "arm-near"; st[1]["add"] = ad; o["steps"] = st
+        let near = try HouseRecipe(json: o)
+        XCTAssertEqual(HouseRecipeDraw.colours(near, look: .scene)[1][0], body)
+        XCTAssertEqual(HouseRecipeDraw.colours(near, look: .strip)[1][0], shade)
+        XCTAssertEqual(HouseRecipeDraw.marks(near)[1].paint, .fill(body, edge: body.darker(0.55)))
         XCTAssertEqual(HouseRecipeDraw.colours(r, look: HouseLook(shadeTouching: false, farParts: false, outlinePixels: 1))[1],
                        [body, body, .ink])
 

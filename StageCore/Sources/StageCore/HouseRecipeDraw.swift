@@ -7,9 +7,10 @@ import Foundation
 // are drawn: `marks` works out every mark in canvas units, `draw` paints them into a context whose user space is the
 // recipe's canvas (y down).
 
-/// Which of the house colour rules to apply. HouseStyle has two renderers and they differ (D-0028): its step strips
-/// (render.py) shade a piece that touches an earlier piece of its own colour and leave far parts alone; its frames
-/// (stage_people.py, stage_animals.py) darken far parts and don't shade touching pieces.
+/// Which of the house colour rules to apply (D-0028). `.scene` is the look in a scene, and the one `staging/2` reels
+/// use (HouseStyle D-0097): far parts darker, no shading for touching. `.strip` is HouseStyle's drawing sheets (its
+/// step strips, render.py), which also shade a piece touching an earlier one of its colour to show the build; the
+/// golden tests compare it with those sheets.
 public struct HouseLook: Equatable {
     /// A coloured piece touching or lying on an earlier piece shown in the same colour is drawn at 72%.
     public var shadeTouching: Bool
@@ -26,8 +27,8 @@ public struct HouseLook: Equatable {
     }
     /// render.py's step strips, the golden reference: outline 1.6 px at its 2× output.
     public static let strip = HouseLook(shadeTouching: true, farParts: false, outlinePixels: 3.2)
-    /// HouseStyle's frames (compose.py): far parts darker, outline 1.4 px at its 2× output.
-    public static let frame = HouseLook(shadeTouching: false, farParts: true, outlinePixels: 2.8)
+    /// A scene, and every `staging/2` reel: far parts darker, outline 1.4 px at HouseStyle's 2× output.
+    public static let scene = HouseLook(shadeTouching: false, farParts: true, outlinePixels: 2.8)
 }
 
 /// One mark ready to paint, in canvas units.
@@ -172,7 +173,7 @@ public enum HouseRecipeDraw {
     ///
     /// `place` gives each placed piece's box-to-canvas transform; the default is the piece's own (`transform`). The
     /// rig (A3) moves pieces through it, and the golden test uses it to copy the reference's printed precision.
-    public static func marks(_ r: HouseRecipe, look: HouseLook = .strip, variants: Set<String> = [],
+    public static func marks(_ r: HouseRecipe, look: HouseLook = .scene, variants: Set<String> = [],
                              place: (HousePlacement) -> CGAffineTransform = { $0.transform }) -> [HouseMark] {
         let shown = placements(r, variants: variants)
         let colour = colours(r, look: look)
@@ -210,7 +211,7 @@ public enum HouseRecipeDraw {
 
     /// Paints marks into `ctx`, whose user space is the recipe's canvas (y down). Outlines are `look.outlinePixels`
     /// device pixels wide whatever the scale.
-    public static func draw(_ marks: [HouseMark], in ctx: CGContext, look: HouseLook = .strip) {
+    public static func draw(_ marks: [HouseMark], in ctx: CGContext, look: HouseLook = .scene) {
         let m = ctx.userSpaceToDeviceSpaceTransform
         let pxPerUnit = sqrt(abs(m.a * m.d - m.b * m.c))
         let outline = pxPerUnit > 0 ? look.outlinePixels / pxPerUnit : 0
@@ -241,7 +242,7 @@ public enum HouseRecipeDraw {
     }
 
     /// The finished drawing (with the variants asked for) painted into `ctx` (canvas units, y down).
-    public static func draw(_ r: HouseRecipe, in ctx: CGContext, look: HouseLook = .strip, variants: Set<String> = []) {
+    public static func draw(_ r: HouseRecipe, in ctx: CGContext, look: HouseLook = .scene, variants: Set<String> = []) {
         draw(marks(r, look: look, variants: variants), in: ctx, look: look)
     }
 }

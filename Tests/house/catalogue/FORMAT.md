@@ -57,9 +57,10 @@ centre of its `w` by `h` box, with the box's top-left at (`x`, `y`). In SVG:
 `<g transform="translate(x,y) rotate(rotate, w/2, h/2)"><path d="..." transform="scale(w/100, h/100)"/></g>`.
 
 **Colour.** `colour: "body"` (or `"accent"`) is `body_colour`; `"black"` is `#222`. The house look adds: a thin
-outline on coloured pieces (the colour at 55% brightness); pieces of a far limb (`*-far` parts) in the colour at 72%;
-a coloured piece lying on an earlier piece of the same colour in the darker shade. Night and dim rooms darken colours;
-see `HOUSE-STYLE.md` §10.
+outline on coloured pieces (the colour at 55% brightness) and pieces of a far limb (`*-far` parts) in the colour at
+72%. That is the look in a scene, and the one a player such as Staged uses (D-0097). Drawing sheets (HouseStyle's
+step strips) also darken a coloured piece lying on an earlier piece of the same colour, to show the build; a scene
+does not. Night and dim rooms darken colours; see `HOUSE-STYLE.md` §10.
 
 **Steps.** Build steps (`variant: false`) in order make the finished drawing; draw pieces in step order (a
 `hair-back` piece first). A variant step (`variant: true`, with a `label` such as `LIT`, `FIRE`, `GLOW`) adds a detail

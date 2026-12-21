@@ -9,7 +9,14 @@ status: reviewed
 
 Written for Staged 0.1.0 on macOS 27.0.1.
 
-The first time you open Staged, it shows the first reel, **The Cabin on the Cliff**, and starts playing. After that, it usually returns to where you left off, paused.
+Staged opens on your library, a shelf of reels. See [Your library](library.html).
+
+## Open a reel
+
+1. Click a reel's cover, such as **The Cabin on the Cliff**.
+    - You should see: the player, with the reel playing from the start. The reel you had open last picks up where you left it.
+2. To go back to the library, click **Library** in the toolbar.
+    - You should see: the library, and the reel paused.
 
 ## Play and pause
 

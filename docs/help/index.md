@@ -12,6 +12,7 @@ Staged plays reels, one scene at a time. A reel can be built from any source: a 
 Choose a page:
 
 - [Quick Start](quick-start.html): open the reel, play it, move between scenes, change speed and shot.
+- [Your library](library.html): the shelf of reels, play one, add one from a reel file, and remove one.
 - [Your own reels](your-reels.html): open a reel file, and what a message about a file means.
 - [The Catalogue](catalogue.html): every drawing that comes with Staged, and which ones a reel of yours can use.
 - [Make your own reel](make-your-own-reel.html): write a reel of your own, from any source, and check it.

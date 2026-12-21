@@ -790,3 +790,50 @@ Made by: lead (Staged Coding, chunk G3), reviewed by independent-reviewer (Sonne
 **Consequences:** G1 and P4 add and remove packs; the window shows their stock when it is next shown. Bundled packs (P3) appear under their id until they have a title in the store. ⇧⌘C is also the usual Show Colors shortcut in apps with a Format menu; Staged has none.
 **Verified:** `CatalogueBrowserTests` (11) pass, among them a temporary store with P2's fixture packs (Plan 9's 2 stock drawings under Plan 9, its 21 specific never shown) and a store listing that is byte-identical after reading; with the id guard removed, the specific-drawing test fails. The owner accepted all five screenshots of the Debug window in Lightbox deck `g3-catalogue-2026-12-20` (overview, a chosen drawing, a search, no reels added, the productions as examples), with no notes. The gate passes (178 tests, parity 744 of 744) and the house reels' 77 stills are byte-identical to `0399055`'s build.
 
+
+## D-0045 — The reel library: the app opens on a shelf of reels (G1)
+
+Date: 2026-12-20
+Status: Implemented
+Approval: User-approved (works, 2026-12-20)
+Made by: lead (Staged Coding, chunk G1); data source by implementation-engineer (Haiku); reviewed by independent-reviewer (Sonnet). The layout is the owner's pick (Lightbox deck `g1-shelf-mockups-2026-12-20`, option C, sidebar and grid).
+
+**Decision:** The app's one window opens on a library of reels, like a books app, and the player is reached from it.
+- **The shelf.** A sidebar of three collections with counts (All Reels, Added, Comes with Staged) and a grid of covers, each with its title and its lengths in words ("Trailer · Summary"), plus a search by title. Added reels come first, then bundled ones, each sorted by title.
+- **What is on it.** Added: every installed pack under the store's `Packs/<id>/` (Application Support), read from its `pack.json` without constructing `PackStore`, which creates folders. Bundled: the app's own reels in `Resources/` and the eight house reels, shown beside packs until P3 turns the bundled ones into packs. A bundled reel's only length is shown as "Full".
+- **Covers.** An added pack's `cover.png`, read downsampled to the tile (Image I/O thumbnail). A bundled reel has none, so its first scene at t = 0 is drawn by StageCore (`ReelShelf.firstScene`), exactly as the player draws it, without touching the player's open reel, and restoring the engine's logs. It is drawn on the main thread one at a time and kept in Caches under the reel's SHA-256 and the app's build, with an `NSCache` of 48 MB in front.
+- **Playing.** Choosing a cover opens the reel's first length in the existing player, from the start, playing. The reel already open in the player (the last one, restored at launch as before, or the one just left) picks up where it was instead, as a book does, so the player's remembered position still means something. The player's drawing, controls and keys (D-0011) are unchanged. While the shelf shows, Space, the arrow keys and the Playback menu do nothing. The window's **Library** button and View ▸ **Show Library** (⇧⌘L) go back, and the reel pauses. The player's own reel list gains an **Added** section, so a pack is remembered as the last reel (`pack:<id>`).
+- **Adding.** File ▸ **Add Reel…** (⇧⌘A), a drop on the window, and opening a `.stagedreel` from Finder all go through `PackStore.install`, off the main thread. A refused pack installs nothing and shows each reason in a sentence. An update says "Updated … Version N replaces version M." The same or a lower version says "… is already installed".
+- **Removing.** **Remove from Library…** is in a cover's context menu, in the File menu for the focused cover, on ⌘Delete, and as a VoiceOver action. It is offered only for added reels, never for a bundled one. A sheet asks first. Cancel takes Escape, and Remove is destructive with no key, so only a click or a VoiceOver press removes. Shared stock stays, as P2 does it. A reel removed while it is open in the player gives way to the bundled reel.
+- **The file type.** `io.github.big-shame-software.staged.reel-pack`, conforming to `com.apple.package`, extension `stagedreel`, declared in `project.yml` with the app as its owner.
+- **"Not from Big Shame Software"** (FORMAT-2 §13.6) is a symbol and words under the title. G1 only reads it, from `<store>/origins.json`: `{"format": "staged-origins/1", "outside": {"<pack id>": "<source>"}}`. P4 writes it, and may revise the shape, since nothing writes it yet.
+- **Colour-blind safe and keyboard reachable.** The focused cover has a 3-point outline. The arrow keys move it, Return or Space plays, and ⌘Delete asks to remove. Each cover is one VoiceOver element whose value says where it is from, its lengths, and the mark when it applies.
+- **Empty state:** "No added reels yet", pointing to File ▸ Add Reel… and the drop, with an **Add Reel…** button (`ContentUnavailableView`, as the Catalogue does).
+- **Debug only:** `--library-root`, `--library-show`, `--library-focus`, `--library-add`, `--library-remove`, `--library-ask-remove`, `--library-play`, and `--player` (start on the player; `--selftest` and `--ax-dump` do too).
+
+**Why:** The owner: a GUI "more like a books app where the user selects the reel". The owner picked the sidebar layout from three mockups. Packs are how reels arrive (§13), so the shelf is where they land.
+
+**Alternatives:**
+- One grid in two sections (mockup A, the lead's suggestion), or shelves by kind (B): the owner chose C.
+- A separate library window beside the player: two windows for one job, and D-0011's keys are tied to one window.
+- The SwiftUI confirmation dialog: replaced by an `NSAlert` sheet with explicit keys, so the destructive button never holds Return.
+- Drawing bundled covers off the main thread: the engine isn't thread-safe.
+
+**Consequences:**
+- Plan 9 shows twice when its fixture pack is added (pack and bundled house reel) until P3 bundles it as a pack.
+- G2 adds choosing a length; G1 always plays the first.
+- `pack-needs-version` and `pack-player-resolve` stay open (the player still reads a pack reel's own `catalogue/`, which holds every drawing).
+- The cover cache in Caches is never pruned (macOS may purge it).
+
+**Verified:**
+- `ReelShelfTests` (13) pass. They cover:
+  - empty and missing stores, and the bundled order;
+  - added before bundled;
+  - install, already installed, refused (store byte-identical), update to version 2, and remove, each followed by the shelf;
+  - a pack read in place is not listed, and junk folders are skipped;
+  - the origins file, and that reads change nothing;
+  - `firstScene` identical to `StageRunner`'s first frame for two staging/1 reels and a house reel, with the player's open reel and logs left alone.
+- `scripts/gate.sh`: 191 passed, parity 744 of 744, BUILD SUCCEEDED, `gate: PASS`. The 77 house stills are byte-identical to `c539c7b`'s build.
+- The owner accepted all four screenshots of the built window in Lightbox deck `g1-library-built-2026-12-20` (the shelf, a refused reel file, the remove question, no added reels), with no notes.
+- After the review's fixes: the gate again passes (191 passed, parity 744 of 744, BUILD SUCCEEDED), and the 77 house stills are byte-identical to `c539c7b`'s build. Choosing the reel open last resumed it (The Window at 5.96 s after a relaunch), and another reel started at 0.
+- In the Debug app on a temporary store, through the same function the menu calls: Plan 9's fixture added, refused for the spoilers fixture, "already installed" on a second add, played (its 2-scene trailer), and removed (the player fell back to the bundled reel). The owner also pressed Remove in the confirmation by hand, which removed the pack.

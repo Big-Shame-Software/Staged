@@ -49,7 +49,7 @@ struct StagedApp: App {
         // Only in the player's own window: a space or an arrow typed in another window belongs to that window.
         NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
             let plain = event.modifierFlags.intersection(.deviceIndependentFlagsMask).isEmpty
-            guard plain, let main = player.window, event.window === main else { return event }
+            guard plain, !player.onShelf, let main = player.window, event.window === main else { return event }
             switch event.keyCode {
             case 49: player.togglePlay("key"); return nil          // space
             case 123: player.step(by: -1, "key"); return nil       // left arrow: previous scene
@@ -66,11 +66,13 @@ struct StagedApp: App {
 
     var body: some Scene {
         // One window: a file opened from Finder, the Dock or Open is shown in this window, not in a new one.
+        // It opens on the library (G1, D-0045); choosing a reel shows the player.
         Window("Staged", id: "main") {
-            PlayerView(player: player)
+            RootView(player: player, library: library)
         }
         .defaultSize(width: 1280, height: 800)
         .commands { ReelCommands(player: player) }
+        .commands { LibraryCommands(library: library, player: player) }
         .commands {
             CommandGroup(replacing: .appInfo) {
                 Button("About Staged") { AboutWindow.show() }
@@ -104,23 +106,27 @@ struct PlaybackCommands: Commands {
         CommandMenu("Playback") {
             Button(player.playing ? "Pause" : "Play") { player.togglePlay("menu") }
                 .keyboardShortcut(.space, modifiers: [])
-                .disabled(!player.windowIsKey)
+                .disabled(!player.windowIsKey || player.onShelf)
             Divider()
             Button("Previous Scene") { player.step(by: -1, "menu") }
                 .keyboardShortcut(.leftArrow, modifiers: [])
-                .disabled(!player.windowIsKey)
+                .disabled(!player.windowIsKey || player.onShelf)
             Button("Next Scene") { player.step(by: 1, "menu") }
                 .keyboardShortcut(.rightArrow, modifiers: [])
-                .disabled(!player.windowIsKey)
+                .disabled(!player.windowIsKey || player.onShelf)
             Divider()
             Button("Wide Shot") { player.setShot(.wide, "menu") }
                 .keyboardShortcut("1", modifiers: .command)
+                .disabled(player.onShelf)
             Button("Middle Shot") { player.setShot(.middle, "menu") }
                 .keyboardShortcut("2", modifiers: .command)
+                .disabled(player.onShelf)
             Button("Close Shot") { player.setShot(.close, "menu") }
                 .keyboardShortcut("3", modifiers: .command)
+                .disabled(player.onShelf)
             Button("Scene's Own Shot") { player.setShot(nil, "menu") }
                 .keyboardShortcut("0", modifiers: .command)
+                .disabled(player.onShelf)
         }
     }
 }
@@ -146,12 +152,13 @@ let keepSpeedKey = "staged.keepSpeed"
 
 /// Where a reel is listed: the app's own bundled reels, a DEBUG-only test file named by `--reel`, or files the owner opened.
 enum ReelSection: Int, CaseIterable {
-    case bundled, examples, house, test, opened
+    case bundled, examples, house, added, test, opened
     var heading: String {
         switch self {
         case .bundled: return "Bundled"
         case .examples: return "Examples"
         case .house: return "House style"
+        case .added: return "Added"
         case .test: return "Test (debug only)"
         case .opened: return "Opened"
         }
@@ -170,7 +177,7 @@ struct ReelEntry: Identifiable {
     var id: String { recordID ?? path }
     var bundled: Bool { section == .bundled }
     /// Shipped with the app (the bundled reel or an example): never listed in Open Recent.
-    var appOwned: Bool { section == .bundled || section == .examples || section == .house }
+    var appOwned: Bool { section == .bundled || section == .examples || section == .house || section == .added }
     /// How this reel is remembered as the last one open. Examples are told apart by their file name, which stays the
     /// same when the app moves.
     var savedKey: String? {
@@ -178,7 +185,7 @@ struct ReelEntry: Identifiable {
         case .bundled: return "bundled"
         case .examples: return "example:" + (path as NSString).lastPathComponent
         case .house: return "house:" + (path as NSString).lastPathComponent
-        case .opened: return recordID
+        case .opened, .added: return recordID       // an added reel: "pack:<id>"
         case .test: return nil
         }
     }
@@ -207,13 +214,22 @@ struct ReelEntry: Identifiable {
 }
 
 /// Drop a file onto the window (or onto a drop target in a Debug self-test). Used by the window and by the self-test.
+/// A reel pack is added to the library (G1); any other file opens in the player.
 func handleDrop(_ providers: [NSItemProvider], _ p: Player, _ source: String = "drop") -> Bool {
     guard let provider = providers.first else { return false }
     _ = provider.loadObject(ofClass: URL.self) { url, error in
         debugLog("\(source): dropped \(url?.lastPathComponent ?? "no file URL\(error.map { " (\($0.localizedDescription))" } ?? "")")")
-        if let url { DispatchQueue.main.async { p.openFile(url, source) } }
+        if let url { DispatchQueue.main.async { openAnyFile(url, p, source) } }
     }
     return true
+}
+
+/// A file from Finder, the Dock, a drop or Open: a reel pack is added to the library; a reel opens in the player,
+/// which is then shown (unless it would not open: its message shows over the library).
+func openAnyFile(_ url: URL, _ p: Player, _ source: String) {
+    if isReelPack(url) { library.add(url); return }
+    p.openFile(url, source)
+    if p.message == nil { p.onShelf = false }
 }
 
 /// The owner's own reel type (declared in project.yml); a plain staging `.json` opens too.
@@ -222,7 +238,7 @@ let reelType = UTType(exportedAs: "io.github.big-shame-software.Staged.reel")
 /// Opening from the Dock icon, from Finder and from "Open With" comes through here.
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func application(_ application: NSApplication, open urls: [URL]) {
-        for u in urls { player.openFile(u, "open") }
+        for u in urls { openAnyFile(u, player, "open") }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -240,7 +256,7 @@ struct ReelCommands: Commands {
                 .keyboardShortcut("o", modifiers: .command)
             Menu("Open Recent") {
                 ForEach(player.recents, id: \.self) { url in
-                    Button(url.lastPathComponent) { player.openFile(url, "recent") }
+                    Button(url.lastPathComponent) { openAnyFile(url, player, "recent") }
                 }
                 Divider()
                 Button("Clear Menu") { NSDocumentController.shared.clearRecentDocuments(nil); player.refreshRecents() }
@@ -260,7 +276,7 @@ struct ReelCommands: Commands {
         panel.allowedContentTypes = [reelType, .json]
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
-        if panel.runModal() == .OK, let url = panel.url { p.openFile(url, "open") }
+        if panel.runModal() == .OK, let url = panel.url { openAnyFile(url, p, "open") }
     }
 }
 
@@ -280,6 +296,10 @@ final class Player: ObservableObject {
     /// The player's window, once it exists, and whether it is the key window.
     weak var window: NSWindow?
     @Published var windowIsKey = true
+    /// The window shows the library, not the player (G1). The player's keys and Playback menu wait while it does.
+    @Published var onShelf = true {
+        didSet { if onShelf && !oldValue && playing { togglePlay("library") } }   // back on the shelf: the reel pauses
+    }
     private var base: Double = 0
     private var startDate: Date? = Date()
 
@@ -304,6 +324,10 @@ final class Player: ObservableObject {
         // the house style's productions (D-0037): house reels that draw from the bundled catalogue
         for url in Self.houseReels() {
             list.append(ReelEntry(path: url.path, section: .house))
+        }
+        // reels added to the library (G1): each pack's first length, so the last one played can be found again
+        for item in ReelShelf.added(storeRoot: Library.storeRoot) {
+            list.append(ReelEntry(path: item.reel.standardizedFileURL.path, section: .added, recordID: item.id))
         }
         #if DEBUG
         debugLog("reel list: \(list.count) reels (bundled \(list.filter { $0.section == .bundled }.count), examples \(list.filter { $0.section == .examples }.count))")
@@ -344,6 +368,10 @@ final class Player: ObservableObject {
         }
         refreshRecents()
         saveOpenedRecords()
+        #if DEBUG
+        // the Debug checks drive the player itself, so they start there (`--player` does too)
+        if ["--selftest", "--ax-dump", "--player"].contains(where: CommandLine.arguments.contains) { onShelf = false }
+        #endif
     }
 
     /// The saved time, shot and speed, applied after a reel is opened. The film starts paused.
@@ -380,6 +408,38 @@ final class Player: ObservableObject {
         Remembered.set(playing ? now(Date()) : base, Remembered.timeKey)
         Remembered.set(shot.map { "\($0)" }, Remembered.shotKey)
         Remembered.set(speed, Remembered.speedKey)
+    }
+
+    /// The library's added reels changed (G1): the Added section follows. An added reel that was removed while open
+    /// gives way to the bundled reel, as a removed opened file does.
+    func setAdded(_ items: [ShelfItem]) {
+        let fresh = items.map { ReelEntry(path: $0.reel.standardizedFileURL.path, section: .added, recordID: $0.id) }
+        let old = entries.filter { $0.section == .added }
+        guard old.map(\.id) != fresh.map(\.id) || old.map(\.path) != fresh.map(\.path) else { return }
+        let wasOnScreen = current?.section == .added && !fresh.contains { $0.id == current?.id && $0.path == current?.path }
+        entries.removeAll { $0.section == .added }
+        let at = entries.firstIndex { $0.section.rawValue > ReelSection.added.rawValue } ?? entries.count
+        entries.insert(contentsOf: fresh, at: at)
+        if wasOnScreen, let b = entries.first(where: { $0.bundled }) { open(b, "library") }
+    }
+
+    /// A reel chosen on the shelf (G1): its first length opens and plays from the start. The reel already open in the
+    /// player (the last one, restored at launch, or the one just left) picks up where it was instead, as a book does.
+    /// False, with the message set, if it won't open; the reel on screen stays.
+    @discardableResult
+    func play(_ item: ShelfItem) -> Bool {
+        let path = item.reel.standardizedFileURL.path
+        if let c = current, c.path == path, !c.missing, error == nil, timeline.count > 0 {
+            if base >= timeline.total { base = 0 }
+            if !playing { togglePlay("library") }
+            debugLog("library: resume \"\(c.title)\" at \(fmt(base))")
+            return true
+        }
+        let entry = entries.first { $0.path == path && !$0.missing && $0.section != .test && $0.section != .opened }
+            ?? ReelEntry(path: path, section: item.kind == .added ? .added : .house, recordID: item.kind == .added ? item.id : nil)
+        guard open(entry, "library") else { return false }
+        togglePlay("library")
+        return true
     }
 
     func refreshRecents() {
@@ -684,12 +744,6 @@ struct PlayerView: View {
         .frame(minWidth: 860, minHeight: 640)
         .navigationTitle(player.current?.title ?? "Staged")
         .onDrop(of: [.fileURL], isTargeted: nil) { providers in handleDrop(providers, player) }
-        .background(WindowFrameKeeper())
-        .alert("Staged", isPresented: Binding(get: { player.message != nil }, set: { if !$0 { player.message = nil } })) {
-            Button("OK") { player.message = nil }
-        } message: {
-            Text(player.message ?? "")
-        }
     }
 
     /// The reel's title and credit, then the library: Bundled reels, and a Test section in Debug builds only.
@@ -766,7 +820,7 @@ struct PlayerView: View {
         .cornerRadius(5)
         .accessibilityLabel("Reel, \(e.title)")
         .accessibilityAddTraits(chosen ? .isSelected : [])
-        .accessibilityIdentifier("reel.\(e.section == .bundled ? "bundled" : e.section == .examples ? "example" : e.section == .house ? "house" : e.section == .test ? "test" : "opened")")
+        .accessibilityIdentifier("reel.\(e.section == .bundled ? "bundled" : e.section == .examples ? "example" : e.section == .house ? "house" : e.section == .added ? "added" : e.section == .test ? "test" : "opened")")
         .help(e.missing ? "This file was not found. Remove it from the list." : e.title)
         .contextMenu {
             if e.section == .opened {

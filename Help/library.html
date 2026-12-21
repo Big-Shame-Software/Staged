@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your library</title><style>
+:root { color-scheme: light dark; --plum: #2A0B1E; --cream: #FFF4DE; --dust: #8A7560; }
+body { font: 15px/1.5 -apple-system, system-ui, sans-serif; margin: 0; padding: 28px 36px; background: Canvas; color: CanvasText; }
+h1 { font-size: 26px; margin: 0 0 12px; }
+h2 { font-size: 18px; margin-top: 24px; }
+a { color: LinkText; }
+code { font-family: ui-monospace, SFMono-Regular, monospace; }
+.stamp { color: GrayText; font-size: 13px; }
+</style></head><body>
+<h1>Your library</h1>
+<p>The library is the first thing Staged shows: a shelf of reels, each with its cover, ready to play. To come back to it from the player, click <strong>Library</strong> in the toolbar, or choose <strong>View ▸ Show Library</strong> or press <strong>⇧⌘L</strong>.</p>
+<h2>What the library shows</h2>
+<p>The list on the left, under <strong>Library</strong>, has three parts. Each shows how many reels it holds.</p>
+<ul>
+<li><strong>All Reels</strong>: every reel in the library.</li>
+<li><strong>Added</strong>: reels you added from a reel file.</li>
+<li><strong>Comes with Staged</strong>: reels that come with the app. Each shows the length <strong>Full</strong>.</li>
+</ul>
+<p>The grid shows a cover for each reel, its title, and the lengths it has, in words. For example: "Trailer · Summary".</p>
+<p>A warning-triangle symbol and the words "Not from Big Shame Software" under a reel's title mean the reel came from a list of reels that Big Shame Software doesn't keep. Lists of reels to download come in a later version, so this version of Staged doesn't show the mark yet.</p>
+<h2>Play a reel</h2>
+<ol>
+<li>Click a reel's cover.</li>
+</ol>
+<p>You should see: the player, with the reel's first length playing from the start. The reel you had open last picks up where you left it instead. The player works as described in <a href="quick-start.html">Quick Start</a>.</p>
+<ol start="2">
+<li>To go back, click <strong>Library</strong> in the toolbar.</li>
+</ol>
+<p>You should see: the library again. The reel is paused.</p>
+<p>A reel you added plays its first length. Choosing another length comes in a later version.</p>
+<h2>Find a reel by title</h2>
+<ol>
+<li>Type part of a title in <strong>Search by title</strong> at the top of the window.</li>
+</ol>
+<p>You should see: only the reels in the chosen part of the list whose titles match.</p>
+<ol start="2">
+<li>To see the whole list again, clear the search field.</li>
+</ol>
+<h2>Use the keyboard</h2>
+<p>Click in the shelf first if the keys do nothing.</p>
+<ul>
+<li>The arrow keys move the outline between covers.</li>
+<li><strong>Return</strong> or <strong>Space</strong> plays the outlined reel.</li>
+<li><strong>⌘Delete</strong> asks to remove the outlined reel, if it is an added reel.</li>
+</ul>
+<h2>Add a reel</h2>
+<p>A reel file ends in <code>.stagedreel</code>. It holds a reel's lengths, its drawings, a cover and its credits.</p>
+<ol>
+<li>Choose <strong>File ▸ Add Reel…</strong>, or press <strong>⇧⌘A</strong>. You can also click <strong>Add Reel…</strong> in the toolbar.</li>
+</ol>
+<p>You should see: a file dialog.</p>
+<ol start="2">
+<li>Choose a <code>.stagedreel</code> file, then click <strong>Add</strong>.</li>
+</ol>
+<p>You should see: "Adding <name>…" in the toolbar while Staged adds the reel. Then the reel appears under <strong>Added</strong>.</p>
+<p>You can also drop a <code>.stagedreel</code> file on the Staged window, or double-click one in Finder.</p>
+<p>Until you add a reel, <strong>Added</strong> shows <strong>No added reels yet</strong>, with an <strong>Add Reel…</strong> button.</p>
+<h2>If a reel is not added</h2>
+<p>Staged shows a message.</p>
+<ul>
+<li><strong>Staged didn't add “<name>”</strong>: the message says "Nothing was added. This reel file has a problem:" (or "problems:"), then one line for each reason. For example: "The trailer must be spoiler-free ("spoilers": false)." Nothing in your library changes. Fix the file, then add it again.</li>
+<li><strong>“<title>” is already installed</strong>: "Your library has version N. A reel file replaces it only when its version is higher."</li>
+<li><strong>Updated “<title>”</strong>: "Version N replaces version M in your library." This is the result when the reel file's version is higher than the one you have.</li>
+</ul>
+<h2>Remove a reel</h2>
+<ol>
+<li>Right-click the reel's cover under <strong>Added</strong> and choose <strong>Remove from Library…</strong>. Or outline an added reel and choose <strong>File ▸ Remove from Library…</strong>.</li>
+</ol>
+<p>You should see: a sheet that asks "Remove “<title>” from your library?" It says: "Its reels and drawings are deleted from Staged. Stock drawings that another reel uses stay. To have it back, add its reel file again."</p>
+<ol start="2">
+<li>Click <strong>Remove</strong>. To keep the reel, click <strong>Cancel</strong> or press <strong>Escape</strong>.</li>
+</ol>
+<p>You should see: the reel leaves the library. <strong>Remove</strong> has no key, so you have to click it.</p>
+<p>Reels under <strong>Comes with Staged</strong> can't be removed. The menu item isn't offered for them.</p>
+<p>Written for Staged 0.1.0 on macOS 27.0.1.</p>
+</body></html>

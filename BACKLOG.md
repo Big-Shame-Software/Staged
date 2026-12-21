@@ -266,11 +266,11 @@ Source: M1 design
 Source: P2 (D-0043)
 
 ## [task] pack-needs-version: Compare a pack's `needs` with Staged's version {area: Engine, tags: packs, opened: 2026-12-20}
-`ReelPack.check` reads `needs` for its form only. The app should refuse, or mark, a pack that needs a newer Staged (G1).
+`ReelPack.check` reads `needs` for its form only. The app should refuse, or mark, a pack that needs a newer Staged (G1). G1 doesn't yet: the shelf lists such a pack like any other.
 Source: P2 (D-0043)
 
 ## [task] pack-player-resolve: The player resolves a pack reel's drawings through the store {area: Engine, tags: packs, opened: 2026-12-20}
-`PackStore.resolve` follows §13.3 (the pack's own catalogue, then `Catalogue/`), but the player still reads a reel's `catalogue` folder alone. Checked packs hold every drawing, so nothing differs today; wire the player to the store when G1 plays installed packs, and when owner-made reels use `Catalogue/`.
+`PackStore.resolve` follows §13.3 (the pack's own catalogue, then `Catalogue/`), but the player still reads a reel's `catalogue` folder alone. Checked packs hold every drawing, so nothing differs today; wire the player to the store when G1 plays installed packs, and when owner-made reels use `Catalogue/`. G1 plays installed packs through each reel's own `catalogue/` (every drawing is in the pack), so this is still open.
 Source: P2 (D-0043)
 
 ## [idea] catalogue-house-examples: The house examples in the Catalogue {area: App, tags: catalogue, opened: 2026-12-20}
@@ -285,3 +285,19 @@ Source: G3 (D-0044)
 The data source is tested; the window's selection across search, the thumbnail cancellation and the inspector's late results were fixed from review and looked at in screenshots only.
 Source: G3 review (D-0044)
 
+
+## [task] library-ui-tests: The library's app-side behaviour has no automated test {area: App, tags: library, tests, opened: 2026-12-20}
+`ReelShelf` is tested in StageCore. The app side is checked by hand and by a scripted Debug run only: `Player.setAdded` ordering, `play(item)`, `openAnyFile` routing, removing the reel that is open, and the cover queue's cancellation.
+Source: G1 review (D-0045)
+
+## [task] library-cover-cache-prune: Prune the library's cover cache {area: App, tags: library, memory, opened: 2026-12-20}
+Bundled covers are kept in Caches under the reel's SHA-256 and the app's build number, and old files are never removed (macOS may purge Caches). A dev build that changes drawing code without a new build number shows old covers. Key on an engine version stamp and prune files no reel uses.
+Source: G1 review (D-0045)
+
+## [task] library-first-add-slow: The first reel added after a new build took 8 to 10 seconds {area: App, tags: library, packs, opened: 2026-12-20}
+In the Debug app, the first `PackStore.install` of Plan 9's fixture after a fresh build took 8.2 s (once longer than 10 s); later adds took 0.1 s. The window shows "Adding…" meanwhile. Not explained; measure where the time goes (copy, check, the reel checks' first draw).
+Source: G1 (D-0045)
+
+## [idea] library-coverless-pack: An added pack with no cover is drawn on the main thread {area: App, tags: library, opened: 2026-12-20}
+A pack's `cover.png` is checked at install, so every added pack has one today. If a pack ever lacks it, its first scene is drawn on the main thread like a bundled reel's (cached afterwards).
+Source: G1 review (D-0045)

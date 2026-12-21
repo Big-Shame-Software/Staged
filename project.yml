@@ -63,6 +63,12 @@ targets:
             LSHandlerRank: Owner
             LSItemContentTypes:
               - io.github.big-shame-software.Staged.reel
+          - CFBundleTypeName: Staged reel pack
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSTypeIsPackage: true
+            LSItemContentTypes:
+              - io.github.big-shame-software.staged.reel-pack
           - CFBundleTypeName: Staging file (JSON)
             CFBundleTypeRole: Viewer
             LSHandlerRank: Alternate
@@ -76,6 +82,14 @@ targets:
             UTTypeTagSpecification:
               public.filename-extension:
                 - reel
+          # a reel pack (FORMAT-2 13.1, G1): a folder Finder shows as one file
+          - UTTypeIdentifier: io.github.big-shame-software.staged.reel-pack
+            UTTypeDescription: Staged reel pack
+            UTTypeConformsTo:
+              - com.apple.package
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - stagedreel
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.big-shame-software.Staged

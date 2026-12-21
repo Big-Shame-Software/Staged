@@ -75,11 +75,15 @@ final class Library: ObservableObject {
         return PackStore.applicationSupportRoot()
     }
 
-    /// The reels the app bundles today: its own reels (Resources) and the house productions (D-0037).
-    static var bundledReels: [URL] {
-        (Bundle.main.urls(forResourcesWithExtension: "reel", subdirectory: nil) ?? [])
-            + (Bundle.main.urls(forResourcesWithExtension: "reel", subdirectory: "productions") ?? [])
+    /// What comes with the app (P3, D-0048): its own reels (Resources), the starter set's packs (Resources/Packs), read
+    /// in place, and the House stock reel as a showcase. The other house productions stay in the app for the Catalogue
+    /// window and Credits, not on the shelf.
+    static var starter: (reels: [URL], packs: [URL]) {
+        guard let resources = Bundle.main.resourceURL else { return ([], []) }
+        return ReelShelf.starter(resources: resources)     // with ReelShelf.showcase: House stock (owner, P3)
     }
+    static var bundledReels: [URL] { starter.reels }
+    static var bundledPacks: [URL] { starter.packs }
 
     func count(_ c: Collection) -> Int { items.filter { Self.matches($0, c) }.count }
 
@@ -105,11 +109,11 @@ final class Library: ObservableObject {
     /// Reads the shelf again (off the main thread: pack.json and reel titles are small file reads). Only the newest
     /// read is kept, so a slow earlier one can't overwrite it.
     func load(then: (() -> Void)? = nil) {
-        let root = Self.storeRoot, reels = Self.bundledReels
+        let root = Self.storeRoot, (reels, packs) = Self.starter
         loads += 1
         let mine = loads
         DispatchQueue.global(qos: .userInitiated).async {
-            let list = ReelShelf.load(bundledReels: reels, storeRoot: root)
+            let list = ReelShelf.load(bundledReels: reels, bundledPacks: packs, storeRoot: root)
             DispatchQueue.main.async {
                 guard mine == self.loads else { return }
                 self.items = list
@@ -178,7 +182,7 @@ final class Library: ObservableObject {
         busy = "Adding \(name)…"
         debugLog("library: add \(url.lastPathComponent)")
         DispatchQueue.global(qos: .userInitiated).async {
-            let result: Result<PackStore.InstallResult, Error> = Result { try PackStore(root: root).install(url) }
+            let result: Result<PackStore.InstallResult, Error> = Result { try PackStore(root: root, bundled: Self.bundledPacks).install(url) }
             DispatchQueue.main.async {
                 self.busy = nil
                 switch result {
@@ -193,7 +197,7 @@ final class Library: ObservableObject {
                 case .success(.alreadyInstalled(let e)):
                     debugLog("library: already installed \(e.id) version \(e.version)")
                     self.note = Note(title: "“\(e.title)” is already installed",
-                                     body: "Your library has version \(e.version). A reel file replaces it only when its version is higher.")
+                                     body: "\(e.readInPlace ? "Staged comes with" : "Your library has") version \(e.version). A reel file replaces it only when its version is higher.")
                     self.show("pack:\(e.id)")
                 case .failure(let error):
                     let problems = (error as? PackStore.Refused)?.problems ?? [error.localizedDescription]
@@ -260,7 +264,7 @@ final class Library: ObservableObject {
         debugLog("library: remove \(id)")
         busy = "Removing \(item.title)…"
         DispatchQueue.global(qos: .userInitiated).async {
-            let result = Result { try PackStore(root: root).remove(id) }
+            let result = Result { try PackStore(root: root, bundled: Self.bundledPacks).remove(id) }
             DispatchQueue.main.async {
                 self.busy = nil
                 switch result {

@@ -696,7 +696,7 @@ Made by: lead (Staged Coding, chunk M1), with the Staged PM's ruling on seats; e
 ## D-0041 — The house stock's reel is bundled as the eighth house reel
 
 Date: 2026-12-20
-Status: Implemented
+Status: Implemented; the shelf and the reel list are now set by D-0048, which keeps the stock reel on the shelf as a showcase on the owner's answer (2026-12-21)
 Approval: Agent-selected, not user-approved
 Made by: lead (Staged Coding, chunk St-B)
 
@@ -905,3 +905,70 @@ Made by: lead (Staged Coding, chunk G2), on the PM's brief after the owner's scr
 - `scripts/gate.sh`: 205 passed, parity 744 of 744, BUILD SUCCEEDED, `gate: PASS`; the 77 house stills byte-identical to `49dcb51`'s build (StageRender is unchanged).
 - Window captures at the same 1280 × 800 window and 3 s: The Cabin on the Cliff identical pixel for pixel before and after; the bundled Plan 9 drawn 2042 px wide in a box of its own shape (log `picture: draw house frames 2042 px wide`).
 - The owner, in Lightbox deck `g2-picture-2026-12-21`: the bundled Plan 9 **after**; the Cabin **accept** (unchanged); the trailer **neither**, note "the super wide framing is too wide". The PM read that note as the cut reels' camera framing, HouseStyle's HS5, and left Staged as it is.
+
+## D-0048 — The starter set: Plan 9 ships as a bundled pack; the house reels leave the shelf (P3)
+
+Date: 2026-12-21
+Status: Implemented
+Approval: Agent-selected, not user-approved
+Made by: lead (Staged Coding, chunk P3), on the PM's brief and the owner's decision that only Plan 9 ships in the app
+
+**Decision:**
+- **What ships.** The app ships one reel pack, HouseStyle's Plan 9 from Outer Space at version 3 (HouseStyle D-0122): four lengths, 25 drawings (1 stock, 24 specific), no licence. It sits unchanged in `Resources/Packs/` and is bundled as the folder `Contents/Resources/Packs`. Every other production comes as an added pack.
+- **The bundling script.** `scripts/bundle-packs.py` copies the starter set (its `STARTER` list) from HouseStyle's `export/packs/`, beside the main checkout, into `Resources/Packs/`, or the named packs with `--from` and `--to`. It refuses a pack, and writes nothing, when:
+  - it holds a link or another kind of file;
+  - `MANIFEST.json` doesn't list every file, or a SHA-256 doesn't match;
+  - `pack.json` isn't `reel-pack/1` with `"licence": null`;
+  - a JSON key names a licence or a copyright, or a JSON object has the same key twice;
+  - any file mentions a licence or rights in its words (pack.json's own `"licence": null` aside);
+  - any file names a path in HouseStyle's tools (`emberley/`, `api-test/`, including JSON's `\/` form).
+
+  It checks the copy again before it replaces an older one in a single rename. Whatever happens, no work folder is left and an older copy is put back. A pack name with a path is refused. `--verify` checks what is already bundled, and fails on any other entry in the folder, dot-names included, because the app bundles the folder whole. `check-bundled.sh` runs `--verify`, requires `Resources/Packs` in `project.yml`, and, given the built app, requires an identical copy of each pack there.
+- **Read in place.** The shelf lists a bundled pack from its own folder in the app, through the same pack.json reading as an added pack (`ReelShelf.packItem`). It shows the pack's cover, every length (G2's choice) and no Remove, under "Comes with Staged". Adding and removing build `PackStore(root:bundled:)` with the bundled packs. So adding the same or a lower version reports "already installed", with "Staged comes with version N"; removal is refused; and the bundled stock joins the store's catalogue (§13.4). When a pack is both bundled and added, the shelf shows the one with the higher version, the bundled one on a tie.
+- **The house productions leave the shelf and the reel list; House stock stays.** The shelf shows `<Resources>/*.reel` (Staged 1.0's three reels), `<Resources>/Packs/*.stagedreel`, and the house reels named in `ReelShelf.showcase` (`ReelShelf.starter`).
+  - `ReelShelf.showcase` is `["stock.reel"]`. The owner answered **Yes** to "Should the House stock reel stay on the shelf as a showcase?" (deck `p3-starter-set-2026-12-21`, 2026-12-21, no note), against the lead's recommendation of No.
+  - The player's list no longer has the seven productions. Its House style section holds House stock and the bundled Plan 9.
+- **Still bundled.** `Tests/house/catalogue` and `Tests/house/productions` stay in the app, because the app still reads `productions/`:
+  - the Catalogue window takes each production's title from its reel;
+  - Help ▸ Credits credits the house reels, since their drawings are shown.
+
+  Credits also lists each bundled pack's own credit, once. `Tests/house/` is unchanged.
+
+**Why:** The owner decided that only Plan 9 ships in the app and that everything else arrives as a pack (FORMAT-2 §13). The house reels were placeholders for that.
+
+**Alternatives:**
+- Keep the house reels in the player's list and take them off the shelf only. Not chosen: the app would still offer them.
+- Remove `productions/` from the app. Not chosen: the Catalogue window and Credits read it.
+- Check the bundled pack (§13.5) each time the shelf loads. Not chosen: the tests and `check-bundled.sh` check it at build time, and the store checks it again on every add and remove.
+
+**Consequences:**
+- A last reel saved as `house:<file>` opens The Cabin on the Cliff at launch, silently. No release listed the house reels (BACKLOG `starter-house-saved-reel`).
+- An older added Plan 9 stays in the store unseen (BACKLOG `starter-hidden-older-copy`).
+- Once a store exists, the Catalogue window lists the bundled pack's stock again under From reels, titled "plan-9" (BACKLOG `catalogue-bundled-pack-stock`).
+- Version 2 was refused before it was bundled: every recipe carried HouseStyle's run path. That is the reason for the tools-path check, and v3 is fixed in HouseStyle.
+
+**Verified:**
+- `StarterSetTests` (17):
+  - the bundled pack passes `ReelPack.check`, has no licence, is version 3, and is the only pack;
+  - its stock matches `Tests/house`'s byte for byte, and no file names the tools;
+  - it is read in place, can't be removed, covers version 1, and stays unchanged;
+  - the app's shelf lists exactly Plan 9 (four lengths), the three 1.0 reels and House stock; without a showcase, Plan 9 and the three only;
+  - the newer copy wins, and a tie goes to the bundled copy;
+  - the script copies an unlicensed pack unchanged and refuses a licensed pack, a licensed drawing, a licence named in words, a duplicate key, a tools path, a manifest mismatch and an unlisted file, leaving the earlier copy as it was;
+  - `--verify` passes, and fails on a leftover work folder; a path as a pack name is refused.
+- `scripts/gate.sh`: 221 passed, 0 failed; parity 744 of 744; BUILD SUCCEEDED; `gate: PASS`. The 77 house stills are byte-identical to `a812d64`'s build.
+- The Debug app holds `Contents/Resources/Packs/Plan 9 from Outer Space.stagedreel` (`check-bundled.sh <app>`), and `StageRender --check` on it: `ok: pack plan-9 version 3, 4 length(s), 25 drawing(s) (1 stock, 24 specific), no problems`.
+- In the Debug build with an empty library: the shelf shows the four reels, and Plan 9 offers four lengths. The trailer plays, titled "Plan 9 from Outer Space · Trailer". Adding version 1 logs `already installed plan-9 version 3`.
+- An independent review (Sonnet, read-only) found no HIGH problems. Its two MEDIUM findings are fixed:
+  - the player's list lost the bundled Plan 9 after a newer added copy was removed;
+  - a failed copy could leave a work folder in `Resources/Packs`.
+
+  Also fixed from its findings: a looser licence check, an unchecked pack name, an empty destination folder left by a refusal, and an untested tie.
+- Not run: the player-list fix after an add and a remove was read, not driven in the app.
+- The owner's deck `p3-starter-set-2026-12-21` (2026-12-21), with no notes:
+  - the shelf: **accept**;
+  - Plan 9's length choice: **accept**;
+  - the trailer in the player, framed by HS5's camera: **accept**;
+  - keeping House stock on the shelf: **Yes**.
+
+  The shelf shot was taken before House stock was put back; a capture after the change shows it as a fifth reel.

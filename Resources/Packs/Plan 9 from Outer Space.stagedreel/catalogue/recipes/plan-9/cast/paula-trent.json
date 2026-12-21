@@ -1,0 +1,294 @@
+{
+ "format": "house-recipe/1",
+ "name": "Paula Trent",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#cb594c",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 45,
+  "h": 112
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "sun",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bell",
+   "name": "wide-bottom block",
+   "path": "M28 0H72L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "toe",
+   "name": "sloping toe",
+   "path": "M0 0H42L55 32Q100 34 100 78V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "sun",
+     "x": 488,
+     "y": 868,
+     "w": 26,
+     "h": 26,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 501,
+      "y": 881
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 489,
+     "y": 892,
+     "w": 23,
+     "h": 37,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.5,
+      "y": 910.5
+     }
+    },
+    {
+     "piece": "bell",
+     "x": 478,
+     "y": 925,
+     "w": 45,
+     "h": 39,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500.5,
+      "y": 944.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 503,
+     "y": 936,
+     "w": 7,
+     "h": 39,
+     "rotate": -3,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 506,
+      "y": 936
+     }
+    },
+    {
+     "piece": "block",
+     "x": 491,
+     "y": 936,
+     "w": 7,
+     "h": 39,
+     "rotate": 3,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 503,
+     "y": 974,
+     "w": 14,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 506,
+      "y": 936
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 488,
+     "y": 974,
+     "w": 13,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 512,
+     "y": 895,
+     "w": 5,
+     "h": 38,
+     "rotate": -12,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 511,
+      "y": 896
+     }
+    },
+    {
+     "piece": "block",
+     "x": 483,
+     "y": 895,
+     "w": 5,
+     "h": 38,
+     "rotate": 12,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 489,
+      "y": 896
+     }
+    },
+    {
+     "piece": "block",
+     "x": 509,
+     "y": 894,
+     "w": 9,
+     "h": 25,
+     "rotate": -12,
+     "colour": "body",
+     "part": "garment-arm-far",
+     "pivot": {
+      "x": 511,
+      "y": 896
+     }
+    },
+    {
+     "piece": "block",
+     "x": 482,
+     "y": 894,
+     "w": 9,
+     "h": 25,
+     "rotate": 12,
+     "colour": "body",
+     "part": "garment-arm-near",
+     "pivot": {
+      "x": 489,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 488,
+     "y": 925,
+     "w": 25,
+     "h": 3,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500.5,
+      "y": 926.5
+     }
+    },
+    {
+     "piece": "sun",
+     "x": 501,
+     "y": 898,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 503,
+      "y": 900
+     }
+    },
+    {
+     "piece": "sun",
+     "x": 501,
+     "y": 907,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 503,
+      "y": 909
+     }
+    },
+    {
+     "piece": "sun",
+     "x": 501,
+     "y": 916,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 503,
+      "y": 918
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin3",
+  "top": "bob"
+ }
+}

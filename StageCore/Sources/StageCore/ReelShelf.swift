@@ -2,7 +2,8 @@ import CoreGraphics
 import Foundation
 
 // The shelf (G1): the reels the reel library lists. Added reels are the installed packs under `<store>/Packs/`, and
-// bundled reels are the reel files the app ships with. Everything here only reads: nothing is constructed, created,
+// bundled reels are what the app ships with (P3, D-0048): its own reel files and the starter set's packs, which are
+// read in place from the app. Everything here only reads: nothing is constructed, created,
 // locked or changed, so a shelf read never touches the pack store (`PackStore` is never built to read it).
 
 /// One length of a reel on the shelf (G2): a pack's trailer, summary, abridged or full, in pack order (FORMAT-2 13.1).
@@ -28,25 +29,25 @@ public struct ShelfLength: Equatable, Identifiable {
 /// One reel on the shelf: an installed pack, or a reel the app ships with.
 public struct ShelfItem: Identifiable, Equatable {
     public enum Kind: Equatable { case added, bundled }
-    /// "pack:<pack id>" for an added pack, "bundled:<file name>" for a bundled reel.
+    /// "pack:<pack id>" for a pack (added or bundled), "bundled:<file name>" for a bundled reel file.
     public let id: String
     public let kind: Kind
     public let title: String
     /// The display words of the lengths, in pack order ("Trailer", "Summary", "Abridged", "Full").
     public let lengths: [String]
-    /// The reel to play: an added pack's first length's reel, or a bundled reel's own file.
+    /// The reel to play: a pack's first length's reel, or a bundled reel's own file.
     public let reel: URL
-    /// An added pack's cover.png when it is a plain file; nil for a bundled reel (drawn instead).
+    /// A pack's cover.png when it is a plain file; nil for a bundled reel file (drawn instead).
     public let cover: URL?
-    /// Added packs only.
+    /// Packs only, added or bundled.
     public let packID: String?
-    /// Added packs only.
+    /// Packs only: the installed folder, or the bundled pack read in place in the app.
     public let packFolder: URL?
-    /// Added packs only.
+    /// Packs only.
     public let version: Int?
     /// "Not from Big Shame Software" (FORMAT-2 13.6), from the store's origins file.
     public let outside: Bool
-    /// Every length, in pack order; the first is the default (G2). A bundled reel has one, "Full".
+    /// Every length, in pack order; the first is the default (G2). A bundled reel file has one, "Full".
     public let choices: [ShelfLength]
 
     public var removable: Bool { kind == .added }
@@ -110,27 +111,63 @@ public enum ReelShelf {
         var out: [ShelfItem] = []
         for name in names.sorted() where ReelPack.isSlug(name) {
             let folder = packs.appendingPathComponent(name, isDirectory: true)
-            guard case .folder = ReelPack.kind(of: folder.path), let info = ReelPack.readInfo(folder),
-                  info.id == name, let first = info.lengths.first,
-                  let reel = Optional(folder.appendingPathComponent(first.reel).standardizedFileURL),
-                  reel.path.hasPrefix(folder.standardizedFileURL.path + "/") else { continue }   // a hand-edited store can't point outside the pack
-            // every length's reel stays inside the pack too; a pack with one that doesn't is not listed
-            let choices = info.lengths.map { l in
-                ShelfLength(length: l.length, word: lengthWord(l.length),
-                            reel: folder.appendingPathComponent(l.reel).standardizedFileURL,
-                            seconds: l.seconds, spoilers: l.spoilers)
-            }
-            guard choices.allSatisfy({ $0.reel.path.hasPrefix(folder.standardizedFileURL.path + "/") }) else { continue }
-            let cover = folder.appendingPathComponent("cover.png")
-            var coverURL: URL?
-            if case .file = ReelPack.kind(of: cover.path) { coverURL = cover }
-            out.append(ShelfItem(id: "pack:\(info.id)", kind: .added, title: info.title,
-                                 lengths: info.lengths.map { lengthWord($0.length) },
-                                 reel: reel, cover: coverURL,
-                                 packID: info.id, packFolder: folder, version: info.version,
-                                 outside: outside.contains(info.id), choices: choices))
+            guard let item = packItem(folder, kind: .added, outside: outside), item.packID == name else { continue }
+            out.append(item)
         }
         return sortedByTitle(out)
+    }
+
+    /// One pack as a shelf item, read from its pack.json; nil if it isn't a folder, its pack.json can't be read, it has
+    /// no lengths, or a length's reel would lie outside the pack (a hand-edited store can't point elsewhere). Reads only.
+    static func packItem(_ folder: URL, kind: ShelfItem.Kind, outside: Set<String>) -> ShelfItem? {
+        guard case .folder = ReelPack.kind(of: folder.path), let info = ReelPack.readInfo(folder),
+              let first = info.lengths.first else { return nil }
+        let inside = folder.standardizedFileURL.path + "/"
+        let reel = folder.appendingPathComponent(first.reel).standardizedFileURL
+        let choices = info.lengths.map { l in
+            ShelfLength(length: l.length, word: lengthWord(l.length),
+                        reel: folder.appendingPathComponent(l.reel).standardizedFileURL,
+                        seconds: l.seconds, spoilers: l.spoilers)
+        }
+        guard reel.path.hasPrefix(inside), choices.allSatisfy({ $0.reel.path.hasPrefix(inside) }) else { return nil }
+        let cover = folder.appendingPathComponent("cover.png")
+        var coverURL: URL?
+        if case .file = ReelPack.kind(of: cover.path) { coverURL = cover }
+        return ShelfItem(id: "pack:\(info.id)", kind: kind, title: info.title,
+                         lengths: info.lengths.map { lengthWord($0.length) },
+                         reel: reel, cover: coverURL,
+                         packID: info.id, packFolder: folder, version: info.version,
+                         outside: kind == .added && outside.contains(info.id), choices: choices)
+    }
+
+    /// The packs the app ships with (P3, D-0048), read in place: each is listed as it is, with its cover and every
+    /// length, and can't be removed. Never "not from Big Shame Software". Sorted by title. Reads only; the checks
+    /// (FORMAT-2 13.5) are the store's and the tests', since a bundled pack is part of the signed app.
+    public static func bundledPacks(_ packs: [URL]) -> [ShelfItem] {
+        sortedByTitle(packs.compactMap { packItem($0, kind: .bundled, outside: []) })
+    }
+
+    /// What the app ships with, in its Resources folder (P3, D-0048): its own reel files (`<resources>/*.reel`, not in a
+    /// subfolder) and the starter set's packs (`<resources>/Packs/*.stagedreel`, plain folders). The house productions
+    /// in `<resources>/productions/` are not on the shelf, except the file names given in `showcase` (by default
+    /// `ReelShelf.showcase`). Each list sorted
+    /// by file name. Reads only.
+    /// House productions kept on the shelf as a showcase (owner, P3 deck, 2026-12-21: keep House stock).
+    public static let showcase = ["stock.reel"]
+
+    public static func starter(resources: URL, showcase: [String] = showcase) -> (reels: [URL], packs: [URL]) {
+        let fm = FileManager.default
+        func list(_ folder: URL, _ ext: String) -> [URL] {
+            ((try? fm.contentsOfDirectory(atPath: folder.path)) ?? []).sorted()
+                .filter { ($0 as NSString).pathExtension == ext && !$0.hasPrefix(".") }
+                .map { folder.appendingPathComponent($0) }
+        }
+        let reels = list(resources, "reel").filter { if case .file = ReelPack.kind(of: $0.path) { return true }; return false }
+        let shown = showcase.map { resources.appendingPathComponent("productions/\($0)") }
+            .filter { if case .file = ReelPack.kind(of: $0.path) { return true }; return false }
+        let packs = list(resources.appendingPathComponent("Packs", isDirectory: true), "stagedreel")
+            .filter { if case .folder = ReelPack.kind(of: $0.path) { return true }; return false }
+        return (reels + shown, packs)
     }
 
     /// One item per bundled reel file: the title is the reel's top-level "title" (the file name if that is empty).
@@ -145,9 +182,18 @@ public enum ReelShelf {
         })
     }
 
-    /// The shelf: the added packs sorted by title, then the bundled reels sorted by title.
-    public static func load(bundledReels: [URL], storeRoot: URL?) -> [ShelfItem] {
-        added(storeRoot: storeRoot) + bundled(bundledReels)
+    /// The shelf: the added packs sorted by title, then what comes with the app (bundled packs and reel files) sorted by
+    /// title. A pack both bundled and added is listed once: the added copy when its version is higher (an update), the
+    /// bundled one otherwise.
+    public static func load(bundledReels: [URL], bundledPacks packs: [URL] = [], storeRoot: URL?) -> [ShelfItem] {
+        let installed = added(storeRoot: storeRoot)
+        let shipped = bundledPacks(packs)
+        let newer = Set(installed.filter { a in
+            shipped.contains { $0.packID == a.packID && ($0.version ?? 0) < (a.version ?? 0) }
+        }.map(\.id))
+        let covered = Set(shipped.map(\.id)).subtracting(newer)
+        return installed.filter { !covered.contains($0.id) }
+            + sortedByTitle(shipped.filter { !newer.contains($0.id) } + bundled(bundledReels))
     }
 
     /// Pack ids the store's origins file marks as not from Big Shame Software. The file is `<root>/origins.json`, a

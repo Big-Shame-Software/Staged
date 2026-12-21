@@ -313,3 +313,15 @@ Source: G2 (D-0046)
 ## [task] player-render-queue: Draw house frames off the main thread, to lift the player's 2560 px cap {area: App, tags: player, performance, opened: 2026-12-21}
 The player draws each frame on the main thread at 12 frames a second, and `StageRunner`'s state isn't thread-safe, so D-0047 caps house frames at 2560 px. Measured with StageRender on Plan 9, including PNG encoding: about 13 ms a frame at 1280 px, 35 ms at 2600, 60 ms at 3600; the budget is 83 ms. A serial render queue that owns the engine (opening, titles and frames all through it) could draw ahead of the clock and lift the cap on large Retina windows. Needs its own review: it changes the player's drawing path.
 Source: G2 (D-0047), the PM's choice of B
+
+## [idea] starter-hidden-older-copy: An older added copy of a bundled pack stays in the store unseen {area: App, tags: library, opened: 2026-12-21}
+If someone added Plan 9 version 1 from a file before the app bundled version 2, the shelf shows the bundled copy and the store's older copy is never listed, so it can't be removed from the window. It costs disk space only. The store could drop an installed pack that a bundled one covers.
+Source: P3 (D-0048)
+
+## [idea] starter-house-saved-reel: A saved last reel that was a house reel opens the bundled reel instead {area: App, tags: library, opened: 2026-12-21}
+The house reels left the reel list in P3, so a last reel saved as `house:<file>` is no longer found at launch. Staged opens The Cabin on the Cliff, with no message, as for any missing last reel. No release ever listed the house reels; a `house:plan-9.reel` key could be mapped to `pack:plan-9` if it ever matters.
+Source: P3 (D-0048)
+
+## [idea] catalogue-bundled-pack-stock: The Catalogue window lists a bundled pack's stock again under From reels {area: App, tags: catalogue, library, opened: 2026-12-21}
+Once an add or remove has made a pack store, `PackStore(root:bundled:)` merges the bundled Plan 9's stock (the crash barrier) into the store's catalogue under `plan-9`. `PackStore.stockByPack` gives a bundled pack no title, so the Catalogue window shows a From reels group titled "plan-9" holding a drawing that House stock already lists. A bundled pack's stock is already the house's own (byte for byte, `StarterSetTests`), so From reels should leave bundled packs out, or at least title them.
+Source: P3 (D-0048), PM's question

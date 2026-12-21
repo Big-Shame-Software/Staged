@@ -1,0 +1,246 @@
+{
+ "format": "staging/2",
+ "title": "Plan 9 from Outer Space (trailer)",
+ "credit": "Skeleton drafted from a Shooting Script export (B4), cut to its trailer (HS2)",
+ "catalogue": "../catalogue",
+ "places": {
+  "u1": {
+   "frame": "room",
+   "time": "day"
+  },
+  "u2": {
+   "frame": "open",
+   "time": "day"
+  },
+  "u3": {
+   "frame": "open",
+   "time": "sunset"
+  },
+  "u4": {
+   "frame": "room",
+   "time": "dim"
+  },
+  "u5": {
+   "frame": "open",
+   "time": "day"
+  },
+  "u6": {
+   "frame": "room",
+   "time": "dim"
+  }
+ },
+ "scenes": [
+  {
+   "id": "u1",
+   "title": "Criswell's Opening Address",
+   "place": "u1",
+   "camera": {
+    "x": -19.2,
+    "y": 1511.7,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/interiors/narrator-s-desk",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "criswell": {
+     "use": "plan-9/cast/the-narrator"
+    }
+   },
+   "start": {
+    "criswell": [
+     300,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "criswell",
+     "verb": "sit",
+     "seconds": 3
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "The Wife's Funeral",
+   "place": "u2",
+   "camera": {
+    "x": 205.8,
+    "y": 1511.7,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "old-man": {
+     "use": "plan-9/cast/the-ghoul-man"
+    },
+    "criswell": {
+     "use": "plan-9/cast/the-narrator"
+    }
+   },
+   "start": {
+    "old-man": [
+     300,
+     1780
+    ],
+    "criswell": [
+     750,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "old-man",
+     "verb": "take",
+     "seconds": 3
+    },
+    {
+     "actor": "old-man",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      660,
+      1780
+     ]
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "The Saucer Lands",
+   "place": "u3",
+   "camera": {
+    "x": 1139.3,
+    "y": 1469.8,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 100,
+     "y": 1780
+    },
+    {
+     "id": "saucer",
+     "use": "plan-9/settings/flying-saucer",
+     "x": 1200,
+     "y": 1780
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "title": "A Routine Flight",
+   "place": "u4",
+   "camera": {
+    "x": -14.2,
+    "y": 1511.7,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/interiors/instrument-panel",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "jeff": {
+     "use": "plan-9/cast/jeff-trent"
+    }
+   },
+   "start": {
+    "jeff": [
+     300,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "jeff",
+     "verb": "sit",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "title": "Gravediggers Hear Noises",
+   "place": "u5",
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 100,
+     "y": 1780
+    }
+   ]
+  },
+  {
+   "id": "u6",
+   "title": "Saucer Buffets the Airliner",
+   "place": "u6",
+   "camera": {
+    "x": -14.2,
+    "y": 1511.7,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/interiors/instrument-panel",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "jeff": {
+     "use": "plan-9/cast/jeff-trent"
+    }
+   },
+   "start": {
+    "jeff": [
+     300,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  }
+ ]
+}

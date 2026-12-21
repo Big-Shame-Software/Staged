@@ -1,0 +1,351 @@
+{
+ "format": "house-catalogue/1",
+ "about": "The drawings the reels of the Plan 9 from Outer Space pack use, and no others (reel-pack/1). Copied from HouseStyle's catalogue.",
+ "productions": [
+  {
+   "id": "plan-9",
+   "drawings": [
+    {
+     "name": "The Narrator",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/the-narrator.json",
+     "size": {
+      "w": 43,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "The Ghoul Man",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/the-ghoul-man.json",
+     "size": {
+      "w": 73,
+      "h": 110
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "The Vampire Girl",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/the-vampire-girl.json",
+     "size": {
+      "w": 51,
+      "h": 119
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Inspector Clay",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/inspector-clay.json",
+     "size": {
+      "w": 70,
+      "h": 120
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Jeff Trent",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/jeff-trent.json",
+     "size": {
+      "w": 53.0,
+      "h": 118
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Paula Trent",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/paula-trent.json",
+     "size": {
+      "w": 45,
+      "h": 112
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Lieutenant Harper",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/lieutenant-harper.json",
+     "size": {
+      "w": 54,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Officer Kelton",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/officer-kelton.json",
+     "size": {
+      "w": 51,
+      "h": 116
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Officer Larry",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/officer-larry.json",
+     "size": {
+      "w": 41,
+      "h": 113
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Colonel Edwards",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/colonel-edwards.json",
+     "size": {
+      "w": 54,
+      "h": 117
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Eros",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/eros.json",
+     "size": {
+      "w": 48,
+      "h": 116
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Tanna",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/tanna.json",
+     "size": {
+      "w": 38,
+      "h": 110
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "The Ruler",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/the-ruler.json",
+     "size": {
+      "w": 73,
+      "h": 118
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Government building",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/government-building.json",
+     "size": {
+      "w": 992,
+      "h": 854
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Gun ridge",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/gun-ridge.json",
+     "size": {
+      "w": 798,
+      "h": 107
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Ranch house",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/ranch-house.json",
+     "size": {
+      "w": 490,
+      "h": 308
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Cemetery hill",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/cemetery-hill.json",
+     "size": {
+      "w": 917,
+      "h": 158
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Mausoleum",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/mausoleum.json",
+     "size": {
+      "w": 272,
+      "h": 276
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Police sedan",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/police-sedan.json",
+     "size": {
+      "w": 311,
+      "h": 106
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Flying saucer",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/flying-saucer.json",
+     "size": {
+      "w": 560,
+      "h": 237
+     },
+     "variants": [
+      "LANDED",
+      "GLOW",
+      "FIRE"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Narrator's desk",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/narrator-s-desk.json",
+     "size": {
+      "w": 168,
+      "h": 85
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Instrument panel",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/instrument-panel.json",
+     "size": {
+      "w": 250,
+      "h": 76
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Ruler's seat",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/ruler-s-seat.json",
+     "size": {
+      "w": 122,
+      "h": 132
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Control desk",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/control-desk.json",
+     "size": {
+      "w": 214,
+      "h": 98
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    }
+   ]
+  },
+  {
+   "id": "stock",
+   "drawings": [
+    {
+     "name": "Crash barrier",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/crash-barrier.json",
+     "size": {
+      "w": 250,
+      "h": 50
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    }
+   ]
+  }
+ ]
+}

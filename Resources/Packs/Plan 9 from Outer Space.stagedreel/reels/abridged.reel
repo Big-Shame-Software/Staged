@@ -1,0 +1,3079 @@
+{
+ "format": "staging/2",
+ "title": "Plan 9 from Outer Space (abridged)",
+ "credit": "Skeleton drafted from a Shooting Script export (B4), cut to its abridged (HS2)",
+ "catalogue": "../catalogue",
+ "places": {
+  "u1": {
+   "frame": "room",
+   "time": "day"
+  },
+  "u2": {
+   "frame": "open",
+   "time": "day"
+  },
+  "u3": {
+   "frame": "open",
+   "time": "sunset"
+  },
+  "u6": {
+   "frame": "room",
+   "time": "dim"
+  },
+  "u7": {
+   "frame": "open",
+   "time": "day"
+  },
+  "u9": {
+   "frame": "open",
+   "time": "sunset"
+  },
+  "u11": {
+   "frame": "open",
+   "time": "night"
+  },
+  "u14": {
+   "frame": "open",
+   "time": "night"
+  },
+  "u16": {
+   "frame": "open",
+   "time": "night"
+  },
+  "u23": {
+   "frame": "room",
+   "time": "dim"
+  },
+  "u27": {
+   "frame": "room",
+   "time": "dim"
+  },
+  "u28": {
+   "frame": "open",
+   "time": "night"
+  },
+  "u33": {
+   "frame": "open",
+   "time": "night"
+  },
+  "u34": {
+   "frame": "room",
+   "time": "day"
+  },
+  "u35": {
+   "frame": "room",
+   "time": "dim"
+  },
+  "u37": {
+   "frame": "open",
+   "time": "day"
+  },
+  "u40": {
+   "frame": "open",
+   "time": "night"
+  },
+  "u43": {
+   "frame": "room",
+   "time": "dim"
+  },
+  "u44": {
+   "frame": "open",
+   "time": "night"
+  },
+  "u46": {
+   "frame": "open",
+   "time": "night"
+  },
+  "u47": {
+   "frame": "room",
+   "time": "dim"
+  },
+  "u49": {
+   "frame": "room",
+   "time": "dim"
+  },
+  "u50": {
+   "frame": "open",
+   "time": "night"
+  },
+  "u51": {
+   "frame": "room",
+   "time": "dim"
+  },
+  "u52": {
+   "frame": "open",
+   "time": "night"
+  },
+  "u53": {
+   "frame": "room",
+   "time": "day"
+  }
+ },
+ "scenes": [
+  {
+   "id": "u1",
+   "title": "Criswell's Opening Address",
+   "place": "u1",
+   "camera": {
+    "x": -19.2,
+    "y": 1511.7,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/interiors/narrator-s-desk",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "criswell": {
+     "use": "plan-9/cast/the-narrator"
+    }
+   },
+   "start": {
+    "criswell": [
+     300,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "criswell",
+     "verb": "sit",
+     "seconds": 3
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": "The Wife's Funeral",
+   "place": "u2",
+   "camera": {
+    "x": 205.8,
+    "y": 1511.7,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "old-man": {
+     "use": "plan-9/cast/the-ghoul-man"
+    },
+    "criswell": {
+     "use": "plan-9/cast/the-narrator"
+    }
+   },
+   "start": {
+    "old-man": [
+     300,
+     1780
+    ],
+    "criswell": [
+     750,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "old-man",
+     "verb": "take",
+     "seconds": 3
+    },
+    {
+     "actor": "old-man",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      660,
+      1780
+     ]
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": "The Saucer Lands",
+   "place": "u3",
+   "camera": {
+    "x": 1139.3,
+    "y": 1469.8,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 100,
+     "y": 1780
+    },
+    {
+     "id": "saucer",
+     "use": "plan-9/settings/flying-saucer",
+     "x": 1200,
+     "y": 1780
+    }
+   ]
+  },
+  {
+   "id": "u6",
+   "title": "Saucer Buffets the Airliner",
+   "place": "u6",
+   "camera": {
+    "x": -14.2,
+    "y": 1511.7,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/interiors/instrument-panel",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "jeff": {
+     "use": "plan-9/cast/jeff-trent"
+    }
+   },
+   "start": {
+    "jeff": [
+     300,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u7",
+   "title": "The Widower Leaves Home",
+   "place": "u7",
+   "camera": {
+    "x": 242.5,
+    "y": 1384.2,
+    "w": 908.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/ranch-house",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "old-man": {
+     "use": "plan-9/cast/the-ghoul-man"
+    },
+    "criswell": {
+     "use": "plan-9/cast/the-narrator"
+    }
+   },
+   "start": {
+    "old-man": [
+     300,
+     1780
+    ],
+    "criswell": [
+     750,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "old-man",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "old-man",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "old-man",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      660,
+      1780
+     ]
+    },
+    {
+     "actor": "old-man",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "old-man",
+     "verb": "take",
+     "seconds": 3
+    },
+    {
+     "actor": "old-man",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "old-man",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "old-man",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      1020,
+      1780
+     ]
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u9",
+   "title": "Bodies After the Entombment",
+   "place": "u9",
+   "camera": {
+    "x": 242.5,
+    "y": 1418.0,
+    "w": 848.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/mausoleum",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "girl": {
+     "use": "plan-9/cast/the-vampire-girl"
+    },
+    "man": {
+     "use": "plan-9/cast/the-ghoul-man"
+    },
+    "criswell": {
+     "use": "plan-9/cast/the-narrator"
+    }
+   },
+   "start": {
+    "girl": [
+     300,
+     1780
+    ],
+    "man": [
+     600,
+     1780
+    ],
+    "criswell": [
+     900,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "man",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "girl",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "girl",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "man",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "girl",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      660,
+      1780
+     ]
+    },
+    {
+     "actor": "man",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      960,
+      1780
+     ]
+    },
+    {
+     "actor": "girl",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "man",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "man",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u11",
+   "title": "Inspector Clay Takes Charge",
+   "place": "u11",
+   "camera": {
+    "x": 242.5,
+    "y": 1149.1,
+    "w": 1326.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 100,
+     "y": 1780
+    },
+    {
+     "id": "car",
+     "use": "plan-9/settings/police-sedan",
+     "x": 1200,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "inspector-clay": {
+     "use": "plan-9/cast/inspector-clay"
+    },
+    "harper": {
+     "use": "plan-9/cast/lieutenant-harper"
+    },
+    "larry": {
+     "use": "plan-9/cast/officer-larry"
+    },
+    "kelton": {
+     "use": "plan-9/cast/officer-kelton"
+    },
+    "man": {
+     "use": "plan-9/cast/the-ghoul-man"
+    },
+    "girl": {
+     "use": "plan-9/cast/the-vampire-girl"
+    }
+   },
+   "start": {
+    "inspector-clay": [
+     300,
+     1780
+    ],
+    "harper": [
+     450,
+     1780
+    ],
+    "larry": [
+     600,
+     1780
+    ],
+    "kelton": [
+     750,
+     1780
+    ],
+    "man": [
+     900,
+     1780
+    ],
+    "girl": [
+     1050,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "man",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "girl",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u14",
+   "title": "Jeff's Forbidden Sighting",
+   "place": "u14",
+   "camera": {
+    "x": 242.5,
+    "y": 1009.1,
+    "w": 1575.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/ranch-house",
+     "x": 100,
+     "y": 1780
+    },
+    {
+     "id": "saucer",
+     "use": "plan-9/settings/flying-saucer",
+     "x": 1200,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "jeff": {
+     "use": "plan-9/cast/jeff-trent"
+    },
+    "paula": {
+     "use": "plan-9/cast/paula-trent"
+    }
+   },
+   "start": {
+    "jeff": [
+     300,
+     1780
+    ],
+    "paula": [
+     750,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 9
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u16",
+   "title": "Clay Is Killed",
+   "place": "u16",
+   "camera": {
+    "x": -57.5,
+    "y": 817.8,
+    "w": 1915.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "inspector-clay": {
+     "use": "plan-9/cast/inspector-clay"
+    },
+    "dracula-character": {
+     "use": "plan-9/cast/the-ghoul-man"
+    },
+    "vampire-girl": {
+     "use": "plan-9/cast/the-vampire-girl"
+    },
+    "harper": {
+     "use": "plan-9/cast/lieutenant-harper"
+    },
+    "larry": {
+     "use": "plan-9/cast/officer-larry"
+    }
+   },
+   "start": {
+    "inspector-clay": [
+     300,
+     1780
+    ],
+    "dracula-character": [
+     480,
+     1780
+    ],
+    "vampire-girl": [
+     660,
+     1780
+    ],
+    "harper": [
+     840,
+     1780
+    ],
+    "larry": [
+     1020,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "vampire-girl",
+     "verb": "stand",
+     "seconds": 12
+    },
+    {
+     "actor": "vampire-girl",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 12
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 18
+    },
+    {
+     "actor": "harper",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      -150,
+      1780
+     ]
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 18
+    },
+    {
+     "actor": "larry",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      1950,
+      1780
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u23",
+   "title": "Eros Reports Plan Nine",
+   "place": "u23",
+   "camera": {
+    "x": -57.5,
+    "y": 1283.0,
+    "w": 1088.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/interiors/ruler-s-seat",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "eros": {
+     "use": "plan-9/cast/eros"
+    },
+    "tanna": {
+     "use": "plan-9/cast/tanna"
+    },
+    "the-ruler": {
+     "use": "plan-9/cast/the-ruler"
+    }
+   },
+   "start": {
+    "eros": [
+     -150,
+     1780
+    ],
+    "tanna": [
+     -150,
+     1780
+    ],
+    "the-ruler": [
+     900,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-ruler",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "eros",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      300,
+      1780
+     ]
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "tanna",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      600,
+      1780
+     ]
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      -150,
+      1780
+     ]
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 9
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 9
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u27",
+   "title": "Intruder in the Bedroom",
+   "place": "u27",
+   "camera": {
+    "x": 220.8,
+    "y": 1511.7,
+    "w": 681.5
+   },
+   "actors": {
+    "paula": {
+     "use": "plan-9/cast/paula-trent"
+    },
+    "dracula-character": {
+     "use": "plan-9/cast/the-ghoul-man"
+    }
+   },
+   "start": {
+    "paula": [
+     300,
+     1780
+    ],
+    "dracula-character": [
+     750,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u28",
+   "title": "Clay Rises, Paula Flees",
+   "place": "u28",
+   "camera": {
+    "x": -57.5,
+    "y": 1177.2,
+    "w": 1276.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "paula": {
+     "use": "plan-9/cast/paula-trent"
+    },
+    "inspector-clay": {
+     "use": "plan-9/cast/inspector-clay"
+    },
+    "vampire-girl": {
+     "use": "plan-9/cast/the-vampire-girl"
+    },
+    "dracula-character": {
+     "use": "plan-9/cast/the-ghoul-man"
+    }
+   },
+   "start": {
+    "paula": [
+     300,
+     1780
+    ],
+    "inspector-clay": [
+     525,
+     1780
+    ],
+    "vampire-girl": [
+     750,
+     1780
+    ],
+    "dracula-character": [
+     975,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "paula",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      660,
+      1780
+     ]
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      -150,
+      1780
+     ]
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "vampire-girl",
+     "verb": "stand",
+     "seconds": 9
+    },
+    {
+     "actor": "vampire-girl",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      1110,
+      1780
+     ]
+    },
+    {
+     "actor": "vampire-girl",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      525,
+      1780
+     ]
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u33",
+   "title": "Clay's Grave Is Empty",
+   "place": "u33",
+   "camera": {
+    "x": 242.5,
+    "y": 1261.6,
+    "w": 1126.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "harper": {
+     "use": "plan-9/cast/lieutenant-harper"
+    },
+    "larry": {
+     "use": "plan-9/cast/officer-larry"
+    },
+    "kelton": {
+     "use": "plan-9/cast/officer-kelton"
+    }
+   },
+   "start": {
+    "harper": [
+     300,
+     1780
+    ],
+    "larry": [
+     600,
+     1780
+    ],
+    "kelton": [
+     900,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "harper",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      660,
+      1780
+     ]
+    },
+    {
+     "actor": "larry",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      960,
+      1780
+     ]
+    },
+    {
+     "actor": "kelton",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      1260,
+      1780
+     ]
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 12
+    },
+    {
+     "actor": "harper",
+     "verb": "take",
+     "seconds": 3
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "kelton",
+     "verb": "fight",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u34",
+   "title": "The General's Secret Tapes",
+   "place": "u34",
+   "camera": {
+    "x": -57.5,
+    "y": 1381.4,
+    "w": 913.0
+   },
+   "actors": {
+    "colonel-rance": {
+     "use": "plan-9/cast/colonel-edwards"
+    },
+    "eros": {
+     "use": "plan-9/cast/eros"
+    }
+   },
+   "start": {
+    "colonel-rance": [
+     -150,
+     1780
+    ],
+    "eros": [
+     750,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "colonel-rance",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      300,
+      1780
+     ]
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "sit",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      660,
+      1780
+     ]
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "give",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u35",
+   "title": "The Ruler Cuts Support",
+   "place": "u35",
+   "camera": {
+    "x": -57.5,
+    "y": 817.8,
+    "w": 1915.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/interiors/ruler-s-seat",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "eros": {
+     "use": "plan-9/cast/eros"
+    },
+    "tanna": {
+     "use": "plan-9/cast/tanna"
+    },
+    "the-ruler": {
+     "use": "plan-9/cast/the-ruler"
+    },
+    "inspector-clay": {
+     "use": "plan-9/cast/inspector-clay"
+    }
+   },
+   "start": {
+    "eros": [
+     -150,
+     1780
+    ],
+    "tanna": [
+     -150,
+     1780
+    ],
+    "the-ruler": [
+     -150,
+     1780
+    ],
+    "inspector-clay": [
+     1950,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "eros",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      300,
+      1780
+     ]
+    },
+    {
+     "actor": "tanna",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      525,
+      1780
+     ]
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      750,
+      1780
+     ]
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "tanna",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      -150,
+      1780
+     ]
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 9
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      975,
+      1780
+     ]
+    },
+    {
+     "actor": "tanna",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      525,
+      1780
+     ]
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "tanna",
+     "verb": "use",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      1950,
+      1780
+     ]
+    },
+    {
+     "actor": "tanna",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      -150,
+      1780
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u37",
+   "title": "The Colonel's Visit",
+   "place": "u37",
+   "camera": {
+    "x": -57.5,
+    "y": 980.4,
+    "w": 1626.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/ranch-house",
+     "x": 100,
+     "y": 1780
+    },
+    {
+     "id": "car",
+     "use": "plan-9/settings/police-sedan",
+     "x": 1200,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "harper": {
+     "use": "plan-9/cast/lieutenant-harper"
+    },
+    "colonel-rance": {
+     "use": "plan-9/cast/colonel-edwards"
+    },
+    "kelton": {
+     "use": "plan-9/cast/officer-kelton"
+    },
+    "jeff": {
+     "use": "plan-9/cast/jeff-trent"
+    },
+    "paula": {
+     "use": "plan-9/cast/paula-trent"
+    }
+   },
+   "start": {
+    "harper": [
+     300,
+     1780
+    ],
+    "colonel-rance": [
+     480,
+     1780
+    ],
+    "kelton": [
+     660,
+     1780
+    ],
+    "jeff": [
+     840,
+     1780
+    ],
+    "paula": [
+     1020,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "paula",
+     "verb": "sit",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      -150,
+      1780
+     ]
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "kelton",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      -150,
+      1780
+     ]
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      -150,
+      1780
+     ]
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      480,
+      1780
+     ]
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      840,
+      1780
+     ]
+    },
+    {
+     "actor": "harper",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      300,
+      1780
+     ]
+    },
+    {
+     "actor": "harper",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      660,
+      1780
+     ]
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 12
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "jeff",
+     "verb": "sit",
+     "seconds": 3
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 18
+    },
+    {
+     "actor": "paula",
+     "verb": "sit",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u40",
+   "title": "Ghoul Reduced to Skeleton",
+   "place": "u40",
+   "camera": {
+    "x": 242.5,
+    "y": 1149.1,
+    "w": 1326.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/ranch-house",
+     "x": 100,
+     "y": 1780
+    },
+    {
+     "id": "car",
+     "use": "plan-9/settings/police-sedan",
+     "x": 1200,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "harper": {
+     "use": "plan-9/cast/lieutenant-harper"
+    },
+    "colonel-rance": {
+     "use": "plan-9/cast/colonel-edwards"
+    },
+    "jeff": {
+     "use": "plan-9/cast/jeff-trent"
+    },
+    "paula": {
+     "use": "plan-9/cast/paula-trent"
+    },
+    "kelton": {
+     "use": "plan-9/cast/officer-kelton"
+    },
+    "dracula-character": {
+     "use": "plan-9/cast/the-ghoul-man"
+    }
+   },
+   "start": {
+    "harper": [
+     300,
+     1780
+    ],
+    "colonel-rance": [
+     450,
+     1780
+    ],
+    "jeff": [
+     600,
+     1780
+    ],
+    "paula": [
+     750,
+     1780
+    ],
+    "kelton": [
+     900,
+     1780
+    ],
+    "dracula-character": [
+     1050,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 15
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u43",
+   "title": "Eros Sets a Trap",
+   "place": "u43",
+   "camera": {
+    "x": 242.5,
+    "y": 1453.4,
+    "w": 785.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/interiors/control-desk",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "eros": {
+     "use": "plan-9/cast/eros"
+    },
+    "tanna": {
+     "use": "plan-9/cast/tanna"
+    },
+    "inspector-clay": {
+     "use": "plan-9/cast/inspector-clay"
+    }
+   },
+   "start": {
+    "eros": [
+     300,
+     1780
+    ],
+    "tanna": [
+     600,
+     1780
+    ],
+    "inspector-clay": [
+     900,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 12
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u44",
+   "title": "Clay Attacks Kelton",
+   "place": "u44",
+   "camera": {
+    "x": 242.5,
+    "y": 1149.1,
+    "w": 1326.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/police-sedan",
+     "x": 100,
+     "y": 1780
+    },
+    {
+     "id": "car",
+     "use": "plan-9/settings/police-sedan",
+     "x": 1200,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "kelton": {
+     "use": "plan-9/cast/officer-kelton"
+    },
+    "inspector-clay": {
+     "use": "plan-9/cast/inspector-clay"
+    }
+   },
+   "start": {
+    "kelton": [
+     300,
+     1780
+    ],
+    "inspector-clay": [
+     750,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      1110,
+      1780
+     ]
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      750,
+      1780
+     ]
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "take",
+     "seconds": 3
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u46",
+   "title": "Entering the Saucer",
+   "place": "u46",
+   "camera": {
+    "x": 242.5,
+    "y": 1394.9,
+    "w": 889.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/flying-saucer",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "eros": {
+     "use": "plan-9/cast/eros"
+    },
+    "tanna": {
+     "use": "plan-9/cast/tanna"
+    },
+    "harper": {
+     "use": "plan-9/cast/lieutenant-harper"
+    },
+    "colonel-rance": {
+     "use": "plan-9/cast/colonel-edwards"
+    },
+    "jeff": {
+     "use": "plan-9/cast/jeff-trent"
+    }
+   },
+   "start": {
+    "eros": [
+     300,
+     1780
+    ],
+    "tanna": [
+     480,
+     1780
+    ],
+    "harper": [
+     660,
+     1780
+    ],
+    "colonel-rance": [
+     840,
+     1780
+    ],
+    "jeff": [
+     1020,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      1020,
+      1780
+     ]
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 9
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      840,
+      1780
+     ]
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "harper",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      660,
+      1780
+     ]
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 12
+    },
+    {
+     "actor": "jeff",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      1020,
+      1780
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u47",
+   "title": "Eros Explains the Solaronite",
+   "place": "u47",
+   "camera": {
+    "x": -57.5,
+    "y": 817.8,
+    "w": 1915.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/interiors/control-desk",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "eros": {
+     "use": "plan-9/cast/eros"
+    },
+    "tanna": {
+     "use": "plan-9/cast/tanna"
+    },
+    "harper": {
+     "use": "plan-9/cast/lieutenant-harper"
+    },
+    "colonel-rance": {
+     "use": "plan-9/cast/colonel-edwards"
+    },
+    "jeff": {
+     "use": "plan-9/cast/jeff-trent"
+    }
+   },
+   "start": {
+    "eros": [
+     300,
+     1780
+    ],
+    "tanna": [
+     480,
+     1780
+    ],
+    "harper": [
+     -150,
+     1780
+    ],
+    "colonel-rance": [
+     -150,
+     1780
+    ],
+    "jeff": [
+     1950,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "tanna",
+     "verb": "use",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      840,
+      1780
+     ]
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      660,
+      1780
+     ]
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "enter",
+     "seconds": 3,
+     "to": [
+      1020,
+      1780
+     ]
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 9
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "fight",
+     "seconds": 3
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 12
+    },
+    {
+     "actor": "tanna",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      840,
+      1780
+     ]
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u49",
+   "title": "Paula as Hostage",
+   "place": "u49",
+   "camera": {
+    "x": 242.5,
+    "y": 1395.5,
+    "w": 888.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/interiors/control-desk",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "eros": {
+     "use": "plan-9/cast/eros"
+    },
+    "tanna": {
+     "use": "plan-9/cast/tanna"
+    },
+    "harper": {
+     "use": "plan-9/cast/lieutenant-harper"
+    },
+    "colonel-rance": {
+     "use": "plan-9/cast/colonel-edwards"
+    },
+    "jeff": {
+     "use": "plan-9/cast/jeff-trent"
+    }
+   },
+   "start": {
+    "eros": [
+     300,
+     1780
+    ],
+    "tanna": [
+     480,
+     1780
+    ],
+    "harper": [
+     660,
+     1780
+    ],
+    "colonel-rance": [
+     840,
+     1780
+    ],
+    "jeff": [
+     1020,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "tanna",
+     "verb": "sit",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 9
+    },
+    {
+     "actor": "jeff",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      660,
+      1780
+     ]
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u50",
+   "title": "Larry Clubs the Giant",
+   "place": "u50",
+   "camera": {
+    "x": 242.5,
+    "y": 1425.3,
+    "w": 835.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "larry": {
+     "use": "plan-9/cast/officer-larry"
+    },
+    "kelton": {
+     "use": "plan-9/cast/officer-kelton"
+    },
+    "inspector-clay": {
+     "use": "plan-9/cast/inspector-clay"
+    },
+    "paula": {
+     "use": "plan-9/cast/paula-trent"
+    }
+   },
+   "start": {
+    "larry": [
+     300,
+     1780
+    ],
+    "kelton": [
+     525,
+     1780
+    ],
+    "inspector-clay": [
+     750,
+     1780
+    ],
+    "paula": [
+     975,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "kelton",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      885,
+      1780
+     ]
+    },
+    {
+     "actor": "larry",
+     "verb": "walk",
+     "seconds": 3,
+     "to": [
+      660,
+      1780
+     ]
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "larry",
+     "verb": "take",
+     "seconds": 3
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 9
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 9
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "kelton",
+     "verb": "use",
+     "seconds": 3
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u51",
+   "title": "Fight and Fire Aboard",
+   "place": "u51",
+   "camera": {
+    "x": 242.5,
+    "y": 1369.6,
+    "w": 934.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/interiors/control-desk",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "eros": {
+     "use": "plan-9/cast/eros"
+    },
+    "tanna": {
+     "use": "plan-9/cast/tanna"
+    },
+    "jeff": {
+     "use": "plan-9/cast/jeff-trent"
+    },
+    "harper": {
+     "use": "plan-9/cast/lieutenant-harper"
+    },
+    "colonel-rance": {
+     "use": "plan-9/cast/colonel-edwards"
+    },
+    "larry": {
+     "use": "plan-9/cast/officer-larry"
+    },
+    "kelton": {
+     "use": "plan-9/cast/officer-kelton"
+    }
+   },
+   "start": {
+    "eros": [
+     300,
+     1780
+    ],
+    "tanna": [
+     428,
+     1780
+    ],
+    "jeff": [
+     556,
+     1780
+    ],
+    "harper": [
+     684,
+     1780
+    ],
+    "colonel-rance": [
+     812,
+     1780
+    ],
+    "larry": [
+     940,
+     1780
+    ],
+    "kelton": [
+     1068,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 6
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "use",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 12
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 15
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 18
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 9
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u52",
+   "title": "The Saucer Burns Away",
+   "place": "u52",
+   "camera": {
+    "x": 242.5,
+    "y": 1009.1,
+    "w": 1575.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/flying-saucer",
+     "x": 100,
+     "y": 1780
+    },
+    {
+     "id": "ship",
+     "use": "plan-9/settings/flying-saucer",
+     "x": 1200,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "jeff": {
+     "use": "plan-9/cast/jeff-trent"
+    },
+    "paula": {
+     "use": "plan-9/cast/paula-trent"
+    },
+    "harper": {
+     "use": "plan-9/cast/lieutenant-harper"
+    },
+    "colonel-rance": {
+     "use": "plan-9/cast/colonel-edwards"
+    },
+    "larry": {
+     "use": "plan-9/cast/officer-larry"
+    },
+    "kelton": {
+     "use": "plan-9/cast/officer-kelton"
+    }
+   },
+   "start": {
+    "jeff": [
+     300,
+     1780
+    ],
+    "paula": [
+     450,
+     1780
+    ],
+    "harper": [
+     600,
+     1780
+    ],
+    "colonel-rance": [
+     750,
+     1780
+    ],
+    "larry": [
+     900,
+     1780
+    ],
+    "kelton": [
+     1050,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 9
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 9
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 9
+    },
+    {
+     "actor": "colonel-rance",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 12
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 12
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "u53",
+   "title": "Criswell's Closing Warning",
+   "place": "u53",
+   "camera": {
+    "x": -19.2,
+    "y": 1511.7,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/interiors/narrator-s-desk",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "criswell": {
+     "use": "plan-9/cast/the-narrator"
+    }
+   },
+   "start": {
+    "criswell": [
+     300,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "criswell",
+     "verb": "sit",
+     "seconds": 3
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  }
+ ]
+}

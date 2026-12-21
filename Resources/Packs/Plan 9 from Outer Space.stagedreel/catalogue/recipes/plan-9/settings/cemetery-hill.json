@@ -1,0 +1,110 @@
+{
+ "format": "house-recipe/1",
+ "name": "Cemetery hill",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#81966D",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 917,
+  "h": 158
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "half",
+   "name": "half circle",
+   "path": "M0 100C0 45 22 0 50 0S100 45 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bank",
+   "name": "flat topped slope",
+   "path": "M0 100L19 0H81L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "half",
+     "x": 278,
+     "y": 824,
+     "w": 660,
+     "h": 156,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 608,
+      "y": 902
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "half",
+     "x": 40,
+     "y": 899,
+     "w": 543,
+     "h": 81,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 311.5,
+      "y": 939.5
+     }
+    },
+    {
+     "piece": "half",
+     "x": 702,
+     "y": 883,
+     "w": 255,
+     "h": 97,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 829.5,
+      "y": 931.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bank",
+     "x": 352,
+     "y": 822,
+     "w": 507,
+     "h": 158,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 605.5,
+      "y": 901
+     }
+    }
+   ]
+  }
+ ]
+}

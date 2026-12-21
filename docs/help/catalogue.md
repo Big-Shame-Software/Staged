@@ -13,7 +13,7 @@ The Catalogue shows every drawing that comes with Staged, so you can see what a 
 
 - **House stock**: ordinary drawings, such as cars, a sofa, a television and a heron, sorted into **Settings**, **Interiors** and **Animals**. You can use any of them in a reel of your own.
 - **From reels**: stock drawings that reels you add bring with them, listed under the reel they came from. You can use these in your own reels too. Until you add a reel, this part shows **No reels added yet**. A reel's own cast and named things stay inside that reel and never appear here.
-- **The house productions**: the drawings of the productions that come with Staged, listed by production and kind. They are examples of the house style. Each belongs to its production, and a reel you make can't use them.
+- **The house productions**: the drawings of HouseStyle's productions, listed by production and kind. They are examples of the house style. Each belongs to its production, and a reel you make can't use them.
 
 Stock drawings are marked with a tick and the words "use these in any reel you make". Examples are marked with an eye and the words "Examples of the house style".
 

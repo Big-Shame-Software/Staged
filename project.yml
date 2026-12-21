@@ -30,8 +30,14 @@ targets:
         buildPhase: resources
       - path: Help
         buildPhase: resources
-      # the house style (D-0037): HouseStyle's public catalogue and the six public-domain productions as house reels,
-      # bundled as folders (Contents/Resources/catalogue and /productions) so each reel's "../catalogue" resolves
+      # the starter set (P3, D-0048): the reel packs the app ships with, read in place from Contents/Resources/Packs.
+      # Only unlicensed packs, copied unchanged by scripts/bundle-packs.py
+      - path: Resources/Packs
+        type: folder
+        buildPhase: resources
+      # the house style (D-0037, D-0048): HouseStyle's public catalogue and its house productions, bundled as folders
+      # (Contents/Resources/catalogue and /productions). They are not on the shelf; the Catalogue window shows their
+      # drawings and Help > Credits credits them
       - path: Tests/house/catalogue
         type: folder
         buildPhase: resources

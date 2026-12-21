@@ -15,11 +15,21 @@ The list on the left, under **Library**, has three parts. Each shows how many re
 
 - **All Reels**: every reel in the library.
 - **Added**: reels you added from a reel file.
-- **Comes with Staged**: reels that come with the app. Each shows the length **Full**.
+- **Comes with Staged**: the reels that come with the app (see "What comes with Staged" below).
 
 The grid shows a cover for each reel, its title, and the lengths it has, in words. For example: "Trailer · Summary".
 
 A warning-triangle symbol and the words "Not from Big Shame Software" under a reel's title mean the reel came from a list of reels that Big Shame Software doesn't keep. Lists of reels to download come in a later version, so this version of Staged doesn't show the mark yet.
+
+## What comes with Staged
+
+Five reels come with Staged:
+
+- **Plan 9 from Outer Space**, drawn in the house style, in four lengths: **Trailer**, **Summary**, **Abridged** and **Full**. It's a public-domain film.
+- **House stock**, a short sampler of ordinary drawings that any reel can use: a road, a waterside and a room. It shows the length **Full**.
+- **The Cabin on the Cliff**, **The Last Roll** and **The Window**, Staged's own reels. Each shows the length **Full**.
+
+Every other reel comes as a reel file that you add (see "Add a reel" below). The drawings that the house productions are made from are in the Catalogue window (**Window ▸ Catalogue**).
 
 ## Play a reel
 
@@ -86,7 +96,7 @@ Until you add a reel, **Added** shows **No added reels yet**, with an **Add Reel
 Staged shows a message.
 
 - **Staged didn't add “<name>”**: the message says "Nothing was added. This reel file has a problem:" (or "problems:"), then one line for each reason. For example: "The trailer must be spoiler-free ("spoilers": false)." Nothing in your library changes. Fix the file, then add it again.
-- **“<title>” is already installed**: "Your library has version N. A reel file replaces it only when its version is higher."
+- **“<title>” is already installed**: "Your library has version N. A reel file replaces it only when its version is higher." For a reel that comes with Staged, such as Plan 9 from Outer Space, it says "Staged comes with version N." instead.
 - **Updated “<title>”**: "Version N replaces version M in your library." This is the result when the reel file's version is higher than the one you have.
 
 ## Remove a reel

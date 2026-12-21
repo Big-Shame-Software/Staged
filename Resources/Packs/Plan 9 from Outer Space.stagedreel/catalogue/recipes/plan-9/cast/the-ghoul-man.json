@@ -1,0 +1,252 @@
+{
+ "format": "house-recipe/1",
+ "name": "The Ghoul Man",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#3a4a74",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 73,
+  "h": 110
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "sun",
+   "name": "round spot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "toe",
+   "name": "sloping toe",
+   "path": "M0 0H42L55 32Q100 34 100 78V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "sail",
+   "name": "square-corner triangle",
+   "path": "M100 0V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "sun",
+     "x": 494,
+     "y": 870,
+     "w": 25,
+     "h": 25,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 506.5,
+      "y": 882.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 492,
+     "y": 893,
+     "w": 18,
+     "h": 44,
+     "rotate": 5,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 501,
+      "y": 915
+     }
+    },
+    {
+     "piece": "block",
+     "x": 509,
+     "y": 895,
+     "w": 6,
+     "h": 39,
+     "rotate": -11,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 509,
+      "y": 896
+     }
+    },
+    {
+     "piece": "block",
+     "x": 485,
+     "y": 895,
+     "w": 7,
+     "h": 39,
+     "rotate": 12,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 492,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 502,
+     "y": 935,
+     "w": 7,
+     "h": 40,
+     "rotate": -3,
+     "colour": "black",
+     "part": "leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "block",
+     "x": 490,
+     "y": 935,
+     "w": 7,
+     "h": 40,
+     "rotate": 3,
+     "colour": "black",
+     "part": "leg-near",
+     "pivot": {
+      "x": 494,
+      "y": 936
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 503,
+     "y": 973,
+     "w": 14,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 487,
+     "y": 973,
+     "w": 14,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 494,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "sail",
+     "x": 452,
+     "y": 894,
+     "w": 47,
+     "h": 73,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 475.5,
+      "y": 930.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 494,
+     "y": 897,
+     "w": 16,
+     "h": 70,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 502,
+      "y": 932
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "sail",
+     "x": 493,
+     "y": 886,
+     "w": 32,
+     "h": 57,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 509,
+      "y": 914.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 507,
+     "y": 882,
+     "w": 4,
+     "h": 65,
+     "rotate": 29,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 509,
+      "y": 914.5
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin1",
+  "top": "short"
+ }
+}

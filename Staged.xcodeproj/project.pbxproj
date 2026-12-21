@@ -29,6 +29,7 @@
 		DB73FB95B9482CA1B4443EF4 /* CatalogueWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322CE507784E843A0ADDF67F /* CatalogueWindow.swift */; };
 		E2763AD5AA4D46B805B91527 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 6642AF392E51D97D892B7760 /* index.html */; };
 		E4C3C741516C5AF5D4310A98 /* the-window.reel in Resources */ = {isa = PBXBuildFile; fileRef = 8666ADD68FE8B13BC5BC4249 /* the-window.reel */; };
+		ED188A2015D5BCABD621EDBD /* Packs in Resources */ = {isa = PBXBuildFile; fileRef = D013F5BCB64726249CC3D528 /* Packs */; };
 		F6EF3BBE73439662721BE69D /* make-your-own-reel.html in Resources */ = {isa = PBXBuildFile; fileRef = EB0A45276C7057C4CC28F787 /* make-your-own-reel.html */; };
 /* End PBXBuildFile section */
 
@@ -51,6 +52,7 @@
 		A94382BF2E973C84EB0D20F7 /* StagedApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StagedApp.swift; sourceTree = "<group>"; };
 		B82F72888DED228FDC5FE96F /* library.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = library.html; sourceTree = "<group>"; };
 		CE0CD9E62E60B773C7249684 /* your-reels.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "your-reels.html"; sourceTree = "<group>"; };
+		D013F5BCB64726249CC3D528 /* Packs */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Packs; path = Resources/Packs; sourceTree = SOURCE_ROOT; };
 		DA6F18BB0E24571BA93CEED2 /* LibraryWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryWindow.swift; sourceTree = "<group>"; };
 		DCA0FA6170730974CB6A781E /* settings.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = settings.html; sourceTree = "<group>"; };
 		E21492F4D487AFCEDE5C4CCB /* RememberedState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RememberedState.swift; sourceTree = "<group>"; };
@@ -108,6 +110,7 @@
 			isa = PBXGroup;
 			children = (
 				3D626514A9E793FBB724B731 /* catalogue */,
+				D013F5BCB64726249CC3D528 /* Packs */,
 				9FAC1DDF864C02D3592437A0 /* productions */,
 				556B6CFD265C915E0BAE27C5 /* brand */,
 				5D0BBAC6C135DB7F494AFD44 /* Help */,
@@ -227,6 +230,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				ED188A2015D5BCABD621EDBD /* Packs in Resources */,
 				4837CE00824F926223055BB9 /* Staged.icon in Resources */,
 				26BEA35A7817D0691707A33F /* catalogue in Resources */,
 				2350F3C4BF9A84E87035FB9B /* catalogue.html in Resources */,

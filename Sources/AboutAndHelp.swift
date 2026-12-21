@@ -102,6 +102,14 @@ enum HelpWindow {
             let film = StageRunner.field("film", path: url.path)
             entries.append((title.isEmpty ? url.deletingPathExtension().lastPathComponent : title, credit, film))
         }
+        // the starter set's packs (P3, D-0048): each pack's own title and credit, once
+        for pack in Library.bundledPacks {
+            guard let data = try? Data(contentsOf: pack.appendingPathComponent("pack.json")),
+                  let top = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let title = top["title"] as? String, let credit = top["credit"] as? String,
+                  !entries.contains(where: { $0.title == title && $0.credit == credit }) else { continue }
+            entries.append((title, credit, ""))
+        }
         var body = "<h1>Credits</h1>\n<p>Each reel credits the work it is based on.</p>\n"
         for e in entries {
             var credit = escape(e.credit)

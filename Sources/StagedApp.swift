@@ -187,15 +187,17 @@ struct ReelEntry: Identifiable {
         switch section {
         case .bundled: return "bundled"
         case .examples: return "example:" + (path as NSString).lastPathComponent
-        case .house: return "house:" + (path as NSString).lastPathComponent
+        case .house: return recordID ?? "house:" + (path as NSString).lastPathComponent   // a bundled pack: "pack:<id>"
         case .opened, .added: return recordID       // an added reel: "pack:<id>"
         case .test: return nil
         }
     }
 
-    /// An added reel's length, as the player opens it (G2). Its first length keeps G1's id, "pack:<id>".
+    /// A pack's length, as the player opens it (G2). Its first length keeps G1's id, "pack:<id>". An added pack is
+    /// listed under Added; a bundled one (P3, D-0048) under House style, where the house reels were.
     init(added item: ShelfItem, _ length: ShelfLength) {
-        self.init(path: length.reel.standardizedFileURL.path, section: .added, recordID: ReelShelf.playKey(item, length),
+        self.init(path: length.reel.standardizedFileURL.path, section: item.kind == .added ? .added : .house,
+                  recordID: ReelShelf.playKey(item, length),
                   heading: (item.title, length.word))
     }
 
@@ -315,7 +317,8 @@ final class Player: ObservableObject {
     private var base: Double = 0
     private var startDate: Date? = Date()
 
-    /// The bundled house reels (Contents/Resources/productions), sorted by title.
+    /// The bundled house reels (Contents/Resources/productions), sorted by title. Not in the reel list or on the shelf
+    /// since P3 (D-0048); Help ▸ Credits still credits them, as the Catalogue window shows their drawings.
     static func houseReels() -> [URL] {
         (Bundle.main.urls(forResourcesWithExtension: "reel", subdirectory: "productions") ?? [])
             .sorted { StageRunner.field("title", path: $0.path) < StageRunner.field("title", path: $1.path) }
@@ -333,13 +336,16 @@ final class Player: ObservableObject {
         for url in examples {
             list.append(ReelEntry(path: url.path, section: .examples))
         }
-        // the house style's productions (D-0037): house reels that draw from the bundled catalogue
-        for url in Self.houseReels() {
+        // the packs: the starter set's (P3, D-0048, under House style; the other house reels left the list) and those added
+        // to the library (G1, under Added), each by its first length, so the last one played can be found again
+        // the house reels kept as a showcase (House stock, owner, P3), under House style too
+        let resources = Bundle.main.resourceURL
+        for url in Library.bundledReels where url.deletingLastPathComponent().lastPathComponent == "productions"
+            && url.deletingLastPathComponent().deletingLastPathComponent() == resources {
             list.append(ReelEntry(path: url.path, section: .house))
         }
-        // reels added to the library (G1): each pack's first length, so the last one played can be found again
-        let added = ReelShelf.added(storeRoot: Library.storeRoot)
-        for item in added {
+        let added = ReelShelf.load(bundledReels: [], bundledPacks: Library.bundledPacks, storeRoot: Library.storeRoot)
+        for item in added.filter({ $0.kind == .bundled }) + added.filter({ $0.kind == .added }) {
             if let first = item.choices.first { list.append(ReelEntry(added: item, first)) }
         }
         #if DEBUG
@@ -428,6 +434,8 @@ final class Player: ObservableObject {
     /// The library's added reels changed (G1): the Added section follows. An added reel that was removed while open
     /// gives way to the bundled reel, as a removed opened file does.
     private var addedLengths: [String] = []
+    /// The packs the app ships with, read once.
+    static let starterPacks = ReelShelf.bundledPacks(Library.bundledPacks)
     func setAdded(_ items: [ShelfItem]) {
         let fresh = items.compactMap { i in i.choices.first.map { ReelEntry(added: i, $0) } }
         let old = entries.filter { $0.section == .added }
@@ -440,7 +448,13 @@ final class Player: ObservableObject {
         let wasOnScreen = current?.section == .added && !items.contains { i in
             i.choices.contains { ReelShelf.playKey(i, $0) == current?.id && $0.reel.standardizedFileURL.path == current?.path }
         }
-        entries.removeAll { $0.section == .added }
+        // the bundled packs (P3, D-0048) under House style, except one an added copy with a higher version stands for;
+        // rebuilt each time, so a bundled pack comes back when that added copy is removed
+        let starter = Self.starterPacks.filter { b in !items.contains { $0.id == b.id } }
+            .compactMap { i in i.choices.first.map { ReelEntry(added: i, $0) } }
+        entries.removeAll { e in e.section == .added || (e.section == .house && (e.recordID?.hasPrefix("pack:") ?? false)) }
+        let atHouse = entries.firstIndex { $0.section.rawValue > ReelSection.house.rawValue } ?? entries.count
+        entries.insert(contentsOf: starter, at: atHouse)
         let at = entries.firstIndex { $0.section.rawValue > ReelSection.added.rawValue } ?? entries.count
         entries.insert(contentsOf: fresh, at: at)
         if wasOnScreen, let b = entries.first(where: { $0.bundled }) { open(b, "library") }
@@ -461,7 +475,7 @@ final class Player: ObservableObject {
             return true
         }
         let entry = entries.first { $0.path == path && !$0.missing && $0.section != .test && $0.section != .opened }
-            ?? (item.kind == .added ? ReelEntry(added: item, length) : ReelEntry(path: path, section: .house))
+            ?? (item.packID != nil ? ReelEntry(added: item, length) : ReelEntry(path: path, section: .house))
         guard open(entry, "library") else { return false }
         togglePlay("library")
         return true

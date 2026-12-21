@@ -1,0 +1,172 @@
+{
+ "format": "house-recipe/1",
+ "name": "Gun ridge",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#C89A51",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 798,
+  "h": 107
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bank",
+   "name": "flat topped slope",
+   "path": "M0 100L19 0H81L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ramp",
+   "name": "slanting wedge",
+   "path": "M0 100L100 0V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "pointed wedge",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "tuft",
+   "name": "three points",
+   "path": "M0 18L35 61L43 0L64 59L100 22L78 100H24Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bank",
+     "x": 185,
+     "y": 891,
+     "w": 634,
+     "h": 89,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 502,
+      "y": 935.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ramp",
+     "x": 102,
+     "y": 924,
+     "w": 181,
+     "h": 56,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 192.5,
+      "y": 952
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 695,
+     "y": 920,
+     "w": 205,
+     "h": 60,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 797.5,
+      "y": 950
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tuft",
+     "x": 207,
+     "y": 900,
+     "w": 42,
+     "h": 42,
+     "rotate": -13,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 228,
+      "y": 921
+     }
+    },
+    {
+     "piece": "tuft",
+     "x": 727,
+     "y": 873,
+     "w": 48,
+     "h": 48,
+     "rotate": 9,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 751,
+      "y": 897
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tuft",
+     "x": 278,
+     "y": 886,
+     "w": 28,
+     "h": 28,
+     "rotate": 8,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 292,
+      "y": 900
+     }
+    },
+    {
+     "piece": "tuft",
+     "x": 807,
+     "y": 921,
+     "w": 31,
+     "h": 27,
+     "rotate": -6,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 822.5,
+      "y": 934.5
+     }
+    }
+   ]
+  }
+ ]
+}

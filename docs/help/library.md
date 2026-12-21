@@ -25,13 +25,29 @@ A warning-triangle symbol and the words "Not from Big Shame Software" under a re
 
 1. Click a reel's cover.
 
-   You should see: the player, with the reel's first length playing from the start. The reel you had open last picks up where you left it instead. The player works as described in [Quick Start](quick-start.html).
+   You should see: the player, with the reel playing from the start. A reel with more than one length asks which one first (see "Choosing a length" below). The reel you had open last picks up where you left it instead. The player works as described in [Quick Start](quick-start.html).
 
 2. To go back, click **Library** in the toolbar.
 
    You should see: the library again. The reel is paused.
 
-A reel you added plays its first length. Choosing another length comes in a later version.
+## Choosing a length
+
+Some reels come in more than one length: a trailer, a summary, an abridged cut and the full reel. When you choose a reel like that, Staged lists its lengths before it plays.
+
+- Each length shows its running time, for example "5 min 34 s".
+- A length that gives away the ending says **Shows the ending**. A length that doesn't says **No spoilers**. A trailer never shows the ending.
+- The first length is chosen at the start, so **Return** plays it. That's the trailer, when the reel has one.
+- After you play a length, the list starts on that length next time, marked **Chosen last time**. The order of the list stays the same.
+
+1. Click the length you want, or move to it with the arrow keys.
+2. Click **Play**, press **Return**, or double-click the length.
+
+   You should see: the player, with that length playing. The window's title names the reel and the length, for example "Plan 9 from Outer Space · Summary".
+
+To close the list without playing, click **Cancel** or press **Escape**. You can also right-click a reel's cover and choose a length by name, such as **Play Summary**.
+
+A reel with one length plays at once, with no list.
 
 ## Find a reel by title
 
@@ -46,7 +62,7 @@ A reel you added plays its first length. Choosing another length comes in a late
 Click in the shelf first if the keys do nothing.
 
 - The arrow keys move the outline between covers.
-- **Return** or **Space** plays the outlined reel.
+- **Return** or **Space** plays the outlined reel, or lists its lengths first if it has more than one.
 - **⌘Delete** asks to remove the outlined reel, if it is an added reel.
 
 ## Add a reel

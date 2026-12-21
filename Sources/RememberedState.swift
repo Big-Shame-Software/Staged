@@ -11,6 +11,7 @@ enum Remembered {
     static let openedKey = "staged.opened"           // [[String: Any]]: id, name, path, bookmark
     static let frameKey = "staged.windowFrame"       // the window's frame, as a rect string
     static let sidebarKey = "staged.sidebarWidth"    // the sidebar's width, in points
+    static let lengthsKey = "staged.lengths"         // [String: String]: shelf item id to the length chosen last (G2)
 
     /// Changes are saved only in a normal run. A self-test or an accessibility dump must not change the owner's state,
     /// and after a Debug reset nothing is saved until the app is launched again.

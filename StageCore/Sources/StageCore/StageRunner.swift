@@ -10,6 +10,8 @@ public enum StageRunner {
     private static var skies: [StageSky] = []
     private static var reelTotal: Double = 0
     private static var house: HouseReel? = nil   // set while a house reel (staging/2 with framed places) is open
+    /// Whether the open reel is a house reel, so `image(…, width:)` applies (D-0047).
+    public static var isHouse: Bool { house != nil }
     private static var reelIs12 = false   // a staging/1 reel (or an alias): its snow follows the reel clock (Phase 4)
 
     /// Opens a staging file. Returns the scene ids in file order, or throws with a readable message.

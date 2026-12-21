@@ -59,6 +59,11 @@ final class Library: ObservableObject {
     @Published var focusedID: String? = nil
     @Published private(set) var busy: String? = nil              // "Adding Plan 9…" while an install runs
     @Published var note: Note? = nil
+    /// The reel whose lengths are offered (G2), and the length picked in that choice.
+    @Published var choosing: ShelfItem? = nil
+    @Published var picked: String? = nil
+    /// The length chosen last for each reel; the choice starts there next time.
+    private(set) var lengths = LengthMemory(UserDefaults.standard.dictionary(forKey: Remembered.lengthsKey) as? [String: String] ?? [:])
     private var asking = false                                   // the remove confirmation is up
 
     /// The pack store's folder. In Debug builds `--library-root <folder>` points at another store (a test one).
@@ -116,10 +121,33 @@ final class Library: ObservableObject {
         }
     }
 
-    /// Plays a reel: its first length, in the player, from the start.
+    /// Chooses a reel. One with several lengths offers them first (G2), starting on the one chosen last time or else
+    /// its first (the trailer, when it has one); one with a single length plays at once, as before.
     func play(_ item: ShelfItem) {
         focusedID = item.id
-        if player.play(item) { player.onShelf = false }
+        guard item.offersChoice else { play(item, item.choices.first); return }
+        picked = ReelShelf.defaultChoice(item, remembered: lengths.last(for: item))?.length
+        choosing = item
+        debugLog("library: offer \(item.id) lengths \(item.choices.map(\.length).joined(separator: ", ")); starts on \(picked ?? "none")")
+    }
+
+    /// Plays one length of a reel in the player, from the start (or where it was, if it is the one open).
+    func play(_ item: ShelfItem, _ length: ShelfLength?) {
+        choosing = nil
+        guard let length else { return }
+        debugLog("library: play \(item.id) \(length.length)")
+        guard player.play(item, length) else { return }
+        player.onShelf = false
+        if item.offersChoice {
+            lengths.remember(length.length, for: item)
+            Remembered.set(lengths.chosen, Remembered.lengthsKey)
+        }
+    }
+
+    /// The length the choice has picked, played (Return or the Play button).
+    func playPicked() {
+        guard let item = choosing else { return }
+        play(item, item.choices.first { $0.length == picked } ?? item.choices.first)
     }
 
     // MARK: adding
@@ -238,6 +266,8 @@ final class Library: ObservableObject {
                 switch result {
                 case .success(let r):
                     debugLog("library: removed \(id); stock kept \(r.kept.count), dropped \(r.dropped.count)")
+                    self.lengths.forget(item.id)
+                    Remembered.set(self.lengths.chosen, Remembered.lengthsKey)
                 case .failure(let error):
                     let problems = (error as? PackStore.Refused)?.problems ?? [error.localizedDescription]
                     self.note = Note(title: "Staged didn't remove “\(item.title)”", body: problems.map(Self.plain).joined(separator: "\n"))
@@ -320,6 +350,9 @@ struct LibraryView: View {
         .onAppear { library.load(then: firstLoad) }
         .frame(minWidth: 860, minHeight: 560)
         .onDrop(of: [.fileURL], isTargeted: nil) { providers in handleDrop(providers, player, "drop on library") }
+        .sheet(item: $library.choosing) { item in
+            LengthChoice(library: library, item: item)
+        }
         .alert(item: $library.note) { n in
             Alert(title: Text(n.title), message: Text(n.body), dismissButton: .default(Text("OK")))
         }
@@ -373,7 +406,14 @@ struct ShelfGrid: View {
                                 .id(item.id)
                                 .onTapGesture { library.play(item) }
                                 .contextMenu {
-                                    Button("Play") { library.play(item) }
+                                    if item.offersChoice {
+                                        // each length by name (G2), in pack order
+                                        ForEach(item.choices) { l in
+                                            Button("Play \(l.word)\(l.endingNote == nil ? "" : " (\(l.endingNote!.lowercased()))")") { library.play(item, l) }
+                                        }
+                                    } else {
+                                        Button("Play") { library.play(item) }
+                                    }
                                     if item.removable {
                                         Divider()
                                         Button("Remove from Library…") { library.askToRemove(item) }
@@ -485,7 +525,7 @@ struct ShelfTile: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(item.title)
         .accessibilityValue(accessibleValue)
-        .accessibilityHint("Plays the \(item.lengths.first?.lowercased() ?? "reel")")
+        .accessibilityHint(item.offersChoice ? "Offers its lengths" : "Plays the reel")
         .accessibilityAddTraits(focused ? [.isButton, .isSelected] : .isButton)
         .accessibilityIdentifier("library.reel.\(item.id)")
         .help(item.title)
@@ -495,6 +535,110 @@ struct ShelfTile: View {
         var parts = [item.kind == .added ? "Added" : "Comes with Staged", "Lengths: " + item.lengths.joined(separator: ", ")]
         if item.outside { parts.append("Not from Big Shame Software") }
         return parts.joined(separator: ". ")
+    }
+}
+
+// MARK: choosing a length
+
+/// The lengths of one reel, offered before it plays (G2): in pack order, each with its running time and, for a length
+/// marked `spoilers: true`, the words "Shows the ending" (never colour or a symbol alone). It starts on the length
+/// chosen last time, or else the first (the trailer, when there is one), so Return plays that. Escape cancels.
+struct LengthChoice: View {
+    @ObservedObject var library: Library
+    let item: ShelfItem
+    @Environment(\.displayScale) private var scale
+    @State private var cover: CGImage? = nil
+    @FocusState private var listFocused: Bool
+    static let coverSize = CGSize(width: 128, height: 77)
+
+    private var picked: ShelfLength? { item.choices.first { $0.length == library.picked } ?? item.choices.first }
+    private var last: String? { library.lengths.last(for: item) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top, spacing: 14) {
+                ZStack {
+                    Rectangle().fill(Color(nsColor: .quaternaryLabelColor))
+                    if let cover { Image(decorative: cover, scale: scale).resizable().aspectRatio(contentMode: .fill) }
+                }
+                .frame(width: Self.coverSize.width, height: Self.coverSize.height)
+                .clipShape(RoundedRectangle(cornerRadius: 4))
+                .overlay(RoundedRectangle(cornerRadius: 4).strokeBorder(Color(nsColor: .separatorColor)))
+                .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(item.title)
+                        .font(.title3.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("lengths.title")
+                    Text("Choose a length to watch.")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            List(selection: Binding(get: { library.picked }, set: { if let l = $0 { library.picked = l } })) {
+                ForEach(item.choices) { l in
+                    LengthRow(length: l, last: l.length == last)
+                        .tag(l.length)
+                }
+            }
+            .listStyle(.bordered)
+            .alternatingRowBackgrounds(.disabled)
+            .frame(height: CGFloat(item.choices.count) * 50 + 8)
+            .focused($listFocused)
+            .contextMenu(forSelectionType: String.self) { _ in } primaryAction: { sel in
+                if let l = sel.first { library.picked = l; library.playPicked() }   // a double-click plays that length
+            }
+            .onKeyPress(.return) { library.playPicked(); return .handled }
+            .accessibilityIdentifier("lengths.list")
+            HStack {
+                Spacer()
+                Button("Cancel") { library.choosing = nil }
+                    .keyboardShortcut(.cancelAction)
+                    .accessibilityIdentifier("lengths.cancel")
+                Button("Play \(picked?.word ?? "")") { library.playPicked() }
+                    .keyboardShortcut(.defaultAction)
+                    .accessibilityIdentifier("lengths.play")
+            }
+        }
+        .padding(20)
+        .frame(width: 440)
+        .onAppear { listFocused = true }
+        .task {
+            let px = CGSize(width: Self.coverSize.width * scale, height: Self.coverSize.height * scale)
+            cover = await ShelfCovers.shared.image(item, pixels: px)
+        }
+    }
+}
+
+/// One length: its name and running time, then whether it shows the ending, in words with a symbol beside them.
+struct LengthRow: View {
+    let length: ShelfLength
+    let last: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(length.word).font(.headline)
+                if last {
+                    Text("Chosen last time").font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                if let time = length.time { Text(time).monospacedDigit().foregroundStyle(.secondary) }
+            }
+            if let note = length.endingNote {
+                Label(note, systemImage: "eye")
+                    .font(.subheadline.weight(.medium))
+            } else {
+                Label("No spoilers", systemImage: "eye.slash")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(length.word)
+        .accessibilityValue([length.time, length.endingNote ?? "No spoilers", last ? "Chosen last time" : nil]
+            .compactMap { $0 }.joined(separator: ", "))
+        .accessibilityIdentifier("lengths.row.\(length.length)")
     }
 }
 
@@ -630,7 +774,10 @@ extension Library {
         if let p = value("--library-add") { add(URL(fileURLWithPath: p)) }
         if let r = value("--library-remove"), let item = items.first(where: { $0.id == r }) { remove(item) }
         if let r = value("--library-ask-remove"), let item = items.first(where: { $0.id == r }) { askToRemove(item) }
-        if let p = value("--library-play"), let item = items.first(where: { $0.id == p }) { play(item) }
+        if let p = value("--library-play"), let item = items.first(where: { $0.id == p }) {
+            // `--library-length <length>` plays that length at once, as choosing it would
+            if let l = value("--library-length") { play(item, item.choices.first { $0.length == l }) } else { play(item) }
+        }
     }
 }
 #endif

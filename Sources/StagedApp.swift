@@ -174,6 +174,9 @@ struct ReelEntry: Identifiable {
     let recordID: String?            // opened files: the id stored in Remembered
     let bookmark: Data?              // opened files: how to find the file again after a move
     let missing: Bool                // opened file that could not be found at launch
+    /// An added reel's length (G2): its pack's title and the length's word, so the window reads
+    /// "Plan 9 from Outer Space · Trailer". Nil for every other reel, whose title is the file's own.
+    let heading: (title: String, length: String)?
     var id: String { recordID ?? path }
     var bundled: Bool { section == .bundled }
     /// Shipped with the app (the bundled reel or an example): never listed in Open Recent.
@@ -190,14 +193,22 @@ struct ReelEntry: Identifiable {
         }
     }
 
-    init(path: String, section: ReelSection, recordID: String? = nil, bookmark: Data? = nil) {
+    /// An added reel's length, as the player opens it (G2). Its first length keeps G1's id, "pack:<id>".
+    init(added item: ShelfItem, _ length: ShelfLength) {
+        self.init(path: length.reel.standardizedFileURL.path, section: .added, recordID: ReelShelf.playKey(item, length),
+                  heading: (item.title, length.word))
+    }
+
+    init(path: String, section: ReelSection, recordID: String? = nil, bookmark: Data? = nil,
+         heading: (title: String, length: String)? = nil) {
         self.path = path
         self.section = section
         self.recordID = recordID
         self.bookmark = bookmark
+        self.heading = heading
         missing = false
         let t = StageRunner.field("title", path: path)
-        title = t.isEmpty ? (path as NSString).lastPathComponent : t
+        if let h = heading { title = "\(h.title) · \(h.length)" } else { title = t.isEmpty ? (path as NSString).lastPathComponent : t }
         credit = StageRunner.field("credit", path: path)
     }
 
@@ -208,6 +219,7 @@ struct ReelEntry: Identifiable {
         self.recordID = recordID
         self.bookmark = bookmark
         missing = true
+        heading = nil
         title = "Can't find \(missingName)"
         credit = ""
     }
@@ -326,8 +338,9 @@ final class Player: ObservableObject {
             list.append(ReelEntry(path: url.path, section: .house))
         }
         // reels added to the library (G1): each pack's first length, so the last one played can be found again
-        for item in ReelShelf.added(storeRoot: Library.storeRoot) {
-            list.append(ReelEntry(path: item.reel.standardizedFileURL.path, section: .added, recordID: item.id))
+        let added = ReelShelf.added(storeRoot: Library.storeRoot)
+        for item in added {
+            if let first = item.choices.first { list.append(ReelEntry(added: item, first)) }
         }
         #if DEBUG
         debugLog("reel list: \(list.count) reels (bundled \(list.filter { $0.section == .bundled }.count), examples \(list.filter { $0.section == .examples }.count))")
@@ -352,7 +365,9 @@ final class Player: ObservableObject {
         entries = list
         // Start where the owner left off. A missing or unknown last reel opens the bundled reel, with no alert.
         let saved = UserDefaults.standard.string(forKey: Remembered.lastReelKey)
-        let last = saved.flatMap { key in list.first(where: { $0.savedKey == key && !$0.missing }) }
+        // another length of an added reel (G2) isn't in the list; it is opened as the shelf would open it
+        let last = saved.flatMap { key in list.first(where: { $0.savedKey == key && !$0.missing })
+            ?? ReelShelf.find(key: key, in: added).map { ReelEntry(added: $0.item, $0.length) } }
         let bundled = list.first(where: { $0.bundled })
         if let l = last, open(l, "start", persist: false) {
             restorePosition()                              // paused, at the saved time, shot and (if kept) speed
@@ -412,23 +427,33 @@ final class Player: ObservableObject {
 
     /// The library's added reels changed (G1): the Added section follows. An added reel that was removed while open
     /// gives way to the bundled reel, as a removed opened file does.
+    private var addedLengths: [String] = []
     func setAdded(_ items: [ShelfItem]) {
-        let fresh = items.map { ReelEntry(path: $0.reel.standardizedFileURL.path, section: .added, recordID: $0.id) }
+        let fresh = items.compactMap { i in i.choices.first.map { ReelEntry(added: i, $0) } }
         let old = entries.filter { $0.section == .added }
-        guard old.map(\.id) != fresh.map(\.id) || old.map(\.path) != fresh.map(\.path) else { return }
-        let wasOnScreen = current?.section == .added && !fresh.contains { $0.id == current?.id && $0.path == current?.path }
+        // every length's key and path, not only the listed first ones: a pack updated without the length on screen counts
+        let lengths = items.flatMap { i in i.choices.map { ReelShelf.playKey(i, $0) + "|" + $0.reel.standardizedFileURL.path } }
+        guard old.map(\.id) != fresh.map(\.id) || old.map(\.path) != fresh.map(\.path)
+                || old.map(\.title) != fresh.map(\.title) || lengths != addedLengths else { return }
+        addedLengths = lengths
+        // the reel on screen may be any of a pack's lengths (G2): it gives way only when its pack no longer has it
+        let wasOnScreen = current?.section == .added && !items.contains { i in
+            i.choices.contains { ReelShelf.playKey(i, $0) == current?.id && $0.reel.standardizedFileURL.path == current?.path }
+        }
         entries.removeAll { $0.section == .added }
         let at = entries.firstIndex { $0.section.rawValue > ReelSection.added.rawValue } ?? entries.count
         entries.insert(contentsOf: fresh, at: at)
         if wasOnScreen, let b = entries.first(where: { $0.bundled }) { open(b, "library") }
     }
 
-    /// A reel chosen on the shelf (G1): its first length opens and plays from the start. The reel already open in the
-    /// player (the last one, restored at launch, or the one just left) picks up where it was instead, as a book does.
-    /// False, with the message set, if it won't open; the reel on screen stays.
+    /// A reel chosen on the shelf (G1), in the length chosen (G2; a reel's only length otherwise): it opens and plays
+    /// from the start. The length already open in the player (the last one, restored at launch, or the one just left)
+    /// picks up where it was instead, as a book does. False, with the message set, if it won't open; the reel on
+    /// screen stays.
     @discardableResult
-    func play(_ item: ShelfItem) -> Bool {
-        let path = item.reel.standardizedFileURL.path
+    func play(_ item: ShelfItem, _ length: ShelfLength? = nil) -> Bool {
+        guard let length = length ?? item.choices.first else { return false }
+        let path = length.reel.standardizedFileURL.path
         if let c = current, c.path == path, !c.missing, error == nil, timeline.count > 0 {
             if base >= timeline.total { base = 0 }
             if !playing { togglePlay("library") }
@@ -436,7 +461,7 @@ final class Player: ObservableObject {
             return true
         }
         let entry = entries.first { $0.path == path && !$0.missing && $0.section != .test && $0.section != .opened }
-            ?? ReelEntry(path: path, section: item.kind == .added ? .added : .house, recordID: item.kind == .added ? item.id : nil)
+            ?? (item.kind == .added ? ReelEntry(added: item, length) : ReelEntry(path: path, section: .house))
         guard open(entry, "library") else { return false }
         togglePlay("library")
         return true
@@ -526,7 +551,7 @@ final class Player: ObservableObject {
         timeline = StageTimeline(durations: ids.indices.map { max(1, StageRunner.duration(sceneIndex: $0)) })
         error = nil
         // read the title and credit again: the file may have changed since it was listed
-        let fresh = ReelEntry(path: e.path, section: e.section, recordID: e.recordID, bookmark: e.bookmark)
+        let fresh = ReelEntry(path: e.path, section: e.section, recordID: e.recordID, bookmark: e.bookmark, heading: e.heading)
         if let i = entries.firstIndex(where: { $0.id == e.id }) { entries[i] = fresh }
         current = fresh
         base = 0
@@ -619,11 +644,34 @@ final class Player: ObservableObject {
         persistPosition()
     }
 
-    /// The frame at the film time t: the scene playing there, drawn at the shot in effect.
+    /// The frame at the film time t: the scene playing there, drawn at the shot in effect. A house reel is drawn at
+    /// the picture box's own pixel width (D-0047); a staging/1 reel ignores the width. Frames are drawn one at a time,
+    /// as the player always has, and none is kept.
     func frame(at t: Double) -> (image: CGImage?, scene: Int) {
         guard timeline.count > 0 else { return (nil, 0) }
         let i = timeline.index(at: t)
-        return (StageRunner.image(sceneIndex: i, t: timeline.localTime(at: t), shot: shot, clock: t), i)
+        return (StageRunner.image(sceneIndex: i, t: timeline.localTime(at: t), shot: shot, clock: t,
+                                  width: drawWidth.map { CGFloat($0) }), i)
+    }
+
+    /// The pixel width house frames are drawn at: the picture box times the backing scale (D-0047). Nil until the
+    /// window has laid out, so the engine's 1280 is used. Changes settle for 0.2 s first, so a live resize doesn't
+    /// draw a frame at every size it passes through; meanwhile the last frame is scaled.
+    @Published private(set) var drawWidth: Int? = nil
+    private var pendingWidth: DispatchWorkItem?
+    func requestDrawWidth(_ w: Int?) {
+        // a few pixels either way is the same box (a frame's height rounds to whole pixels, which moves its shape a
+        // hair); without this a height-limited box could ask for a new width after every frame it draws
+        if let w, let d = drawWidth, abs(w - d) <= 8 { pendingWidth?.cancel(); return }
+        guard w != drawWidth else { pendingWidth?.cancel(); return }
+        pendingWidth?.cancel()
+        let job = DispatchWorkItem { [weak self] in
+            guard let self, self.drawWidth != w else { return }
+            self.drawWidth = w
+            debugLog("picture: draw house frames \(w.map(String.init) ?? "at 1280") px wide")
+        }
+        pendingWidth = job
+        DispatchQueue.main.asyncAfter(deadline: .now() + (drawWidth == nil ? 0 : 0.2), execute: job)
     }
 
     /// The scene's title as shown on screen. A scene with no title is "Scene N"; the internal id is never shown.
@@ -697,6 +745,7 @@ struct WindowFrameKeeper: NSViewRepresentable {
 }
 
 struct PlayerView: View {
+    @Environment(\.displayScale) private var displayScale
     @ObservedObject var player: Player
     @AppStorage(Remembered.sidebarKey) private var sidebarWidth: Double = 220
     @State private var dragStart: Double? = nil
@@ -856,11 +905,14 @@ struct PlayerView: View {
         .listStyle(.sidebar)
     }
 
-    /// The scene fills the free space at its own 4:3 aspect; nothing else is drawn over it.
+    /// The scene fills the free space at its own shape (D-0047): a staging/1 reel's 4:3, a house frame's own (Plan 9's
+    /// rooms are about 1.7:1), never stretched. Nothing else is drawn over it. A house reel is asked for frames as wide
+    /// as the box's pixels, so they stay sharp on a Retina screen.
     private func picture(_ img: CGImage?, scene: Int) -> some View {
         GeometryReader { geo in
-            let w = min(geo.size.width, geo.size.height * 4.0 / 3.0)
-            let h = w * 3.0 / 4.0
+            let box = PictureFit.box(space: geo.size, image: img.map { CGSize(width: $0.width, height: $0.height) })
+            let w = box.width, h = box.height
+            let want = StageRunner.isHouse ? PictureFit.renderWidth(boxWidth: w, scale: displayScale, cap: PictureFit.playerCap) : nil
             VStack {
                 Spacer(minLength: 0)
                 if let img {
@@ -877,6 +929,8 @@ struct PlayerView: View {
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .onAppear { player.requestDrawWidth(want) }
+            .onChange(of: want) { _, new in player.requestDrawWidth(new) }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(player.accessibleName(scene))
             .accessibilityIdentifier("picture")

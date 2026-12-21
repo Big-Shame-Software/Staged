@@ -301,3 +301,15 @@ Source: G1 (D-0045)
 ## [idea] library-coverless-pack: An added pack with no cover is drawn on the main thread {area: App, tags: library, opened: 2026-12-20}
 A pack's `cover.png` is checked at install, so every added pack has one today. If a pack ever lacks it, its first scene is drawn on the main thread like a bundled reel's (cached afterwards).
 Source: G1 review (D-0045)
+
+## [task] lengths-ui-tests: The length choice's app side has no automated test {area: App, tags: library, tests, opened: 2026-12-21}
+`ReelShelf` and `LengthMemory` are tested in StageCore. The sheet (Return, Escape, double-click, the arrow keys), `Player.play(item, length)`, the restore of a non-first length at launch, and `setAdded` while a non-first length is open were checked by a scripted Debug run and by reading only. Belongs with `library-ui-tests`.
+Source: G2 (D-0046)
+
+## [task] lengths-player-list: The player's reel list shows only an added reel's first length {area: App, tags: library, opened: 2026-12-21}
+A pack's other lengths open from the shelf but have no row in the player's own list, so no row is selected while one plays. Decide whether the list should show each length, or only the reel.
+Source: G2 (D-0046)
+
+## [task] player-render-queue: Draw house frames off the main thread, to lift the player's 2560 px cap {area: App, tags: player, performance, opened: 2026-12-21}
+The player draws each frame on the main thread at 12 frames a second, and `StageRunner`'s state isn't thread-safe, so D-0047 caps house frames at 2560 px. Measured with StageRender on Plan 9, including PNG encoding: about 13 ms a frame at 1280 px, 35 ms at 2600, 60 ms at 3600; the budget is 83 ms. A serial render queue that owns the engine (opening, titles and frames all through it) could draw ahead of the clock and lift the cap on large Retina windows. Needs its own review: it changes the player's drawing path.
+Source: G2 (D-0047), the PM's choice of B

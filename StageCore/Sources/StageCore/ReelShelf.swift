@@ -5,6 +5,26 @@ import Foundation
 // bundled reels are the reel files the app ships with. Everything here only reads: nothing is constructed, created,
 // locked or changed, so a shelf read never touches the pack store (`PackStore` is never built to read it).
 
+/// One length of a reel on the shelf (G2): a pack's trailer, summary, abridged or full, in pack order (FORMAT-2 13.1).
+public struct ShelfLength: Equatable, Identifiable {
+    /// The pack's word: "trailer", "summary", "abridged", "full".
+    public let length: String
+    /// The display word: "Trailer".
+    public let word: String
+    /// That length's reel.
+    public let reel: URL
+    /// The pack's running time; nil for a bundled reel, which doesn't say.
+    public let seconds: Double?
+    /// The pack's `spoilers` mark: true when this length shows the ending.
+    public let spoilers: Bool
+
+    public var id: String { length }
+    /// The running time in plain words ("1 min 35 s"), or nil when the reel doesn't say.
+    public var time: String? { seconds.map(ReelShelf.runningTime) }
+    /// The words shown for a length that gives the ending away, nil for one that doesn't. Words, never colour alone.
+    public var endingNote: String? { spoilers ? ReelShelf.endingNote : nil }
+}
+
 /// One reel on the shelf: an installed pack, or a reel the app ships with.
 public struct ShelfItem: Identifiable, Equatable {
     public enum Kind: Equatable { case added, bundled }
@@ -26,18 +46,57 @@ public struct ShelfItem: Identifiable, Equatable {
     public let version: Int?
     /// "Not from Big Shame Software" (FORMAT-2 13.6), from the store's origins file.
     public let outside: Bool
+    /// Every length, in pack order; the first is the default (G2). A bundled reel has one, "Full".
+    public let choices: [ShelfLength]
 
     public var removable: Bool { kind == .added }
+    /// More than one length: the shelf offers them before playing. One length plays at once.
+    public var offersChoice: Bool { choices.count > 1 }
     public var lengthsLine: String { lengths.joined(separator: " · ") }
 }
 
 public enum ReelShelf {
     public static let originsFormat = "staged-origins/1"
+    /// The note on a length marked `"spoilers": true`.
+    public static let endingNote = "Shows the ending"
+
+    /// A running time in plain words, rounded to the second: "23 s", "1 min 35 s", "5 min", "1 h 2 min 3 s".
+    /// Parts that are 0 are left out; under half a second (or not a number) reads "0 s".
+    public static func runningTime(_ seconds: Double) -> String {
+        let total = seconds.isFinite && seconds > 0 ? Int(seconds.rounded()) : 0
+        let h = total / 3600, m = total % 3600 / 60, s = total % 60
+        var parts: [String] = []
+        if h > 0 { parts.append("\(h) h") }
+        if m > 0 { parts.append("\(m) min") }
+        if s > 0 || parts.isEmpty { parts.append("\(s) s") }
+        return parts.joined(separator: " ")
+    }
+
+    /// Which length the choice starts on: the one played last time, if the reel still has it, else the first
+    /// (the trailer, when there is one). A reel never opened has nothing remembered, so it starts on the first.
+    public static func defaultChoice(_ item: ShelfItem, remembered: String?) -> ShelfLength? {
+        if let r = remembered, let hit = item.choices.first(where: { $0.length == r }) { return hit }
+        return item.choices.first
+    }
     static let maxOriginsBytes = 1_000_000
 
     /// "trailer" becomes "Trailer"; a word not in the list is capitalised as it is.
     public static func lengthWord(_ length: String) -> String {
         length.prefix(1).uppercased() + length.dropFirst()
+    }
+
+    /// How the player remembers a reel's length as the last one open: the item's id for its first length (as G1 kept
+    /// it, so an older saved key still finds the reel), and "<id>#<length>" for any other.
+    public static func playKey(_ item: ShelfItem, _ length: ShelfLength) -> String {
+        item.choices.first == length ? item.id : "\(item.id)#\(length.length)"
+    }
+
+    /// The item and length a key from `playKey` names, if the shelf still has them.
+    public static func find(key: String, in items: [ShelfItem]) -> (item: ShelfItem, length: ShelfLength)? {
+        for item in items {
+            for l in item.choices where playKey(item, l) == key { return (item, l) }
+        }
+        return nil
     }
 
     /// The installed packs under `<root>/Packs/`, sorted by title. Nil root, or a folder that isn't a store, gives [].
@@ -55,6 +114,13 @@ public enum ReelShelf {
                   info.id == name, let first = info.lengths.first,
                   let reel = Optional(folder.appendingPathComponent(first.reel).standardizedFileURL),
                   reel.path.hasPrefix(folder.standardizedFileURL.path + "/") else { continue }   // a hand-edited store can't point outside the pack
+            // every length's reel stays inside the pack too; a pack with one that doesn't is not listed
+            let choices = info.lengths.map { l in
+                ShelfLength(length: l.length, word: lengthWord(l.length),
+                            reel: folder.appendingPathComponent(l.reel).standardizedFileURL,
+                            seconds: l.seconds, spoilers: l.spoilers)
+            }
+            guard choices.allSatisfy({ $0.reel.path.hasPrefix(folder.standardizedFileURL.path + "/") }) else { continue }
             let cover = folder.appendingPathComponent("cover.png")
             var coverURL: URL?
             if case .file = ReelPack.kind(of: cover.path) { coverURL = cover }
@@ -62,7 +128,7 @@ public enum ReelShelf {
                                  lengths: info.lengths.map { lengthWord($0.length) },
                                  reel: reel, cover: coverURL,
                                  packID: info.id, packFolder: folder, version: info.version,
-                                 outside: outside.contains(info.id)))
+                                 outside: outside.contains(info.id), choices: choices))
         }
         return sortedByTitle(out)
     }
@@ -74,7 +140,8 @@ public enum ReelShelf {
             let title = StageRunner.field("title", path: url.path).trimmingCharacters(in: .whitespacesAndNewlines)
             return ShelfItem(id: "bundled:\(url.lastPathComponent)", kind: .bundled,
                              title: title.isEmpty ? url.lastPathComponent : title, lengths: ["Full"], reel: url,
-                             cover: nil, packID: nil, packFolder: nil, version: nil, outside: false)
+                             cover: nil, packID: nil, packFolder: nil, version: nil, outside: false,
+                             choices: [ShelfLength(length: "full", word: "Full", reel: url, seconds: nil, spoilers: false)])
         })
     }
 
@@ -136,4 +203,28 @@ public enum ReelShelf {
             return a.id < b.id
         }
     }
+}
+
+/// The length chosen last for each reel (G2), so the choice starts there next time. Keyed by the shelf item's id
+/// ("pack:plan-9"). Only lengths the reel has are kept; a reel with one length is never remembered (it has no
+/// choice). The app keeps `chosen` in its defaults; nothing here reads or writes them.
+public struct LengthMemory: Equatable {
+    public private(set) var chosen: [String: String]
+
+    public init(_ chosen: [String: String] = [:]) { self.chosen = chosen }
+
+    /// What was chosen last for this reel, if it still has that length.
+    public func last(for item: ShelfItem) -> String? {
+        guard let l = chosen[item.id], item.choices.contains(where: { $0.length == l }) else { return nil }
+        return l
+    }
+
+    /// Notes a choice. A length the reel doesn't offer, or a reel with no choice, changes nothing.
+    public mutating func remember(_ length: String, for item: ShelfItem) {
+        guard item.offersChoice, item.choices.contains(where: { $0.length == length }) else { return }
+        chosen[item.id] = length
+    }
+
+    /// A removed reel forgets its choice, so adding it again starts on its first length.
+    public mutating func forget(_ itemID: String) { chosen[itemID] = nil }
 }

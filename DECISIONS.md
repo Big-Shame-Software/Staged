@@ -837,3 +837,71 @@ Made by: lead (Staged Coding, chunk G1); data source by implementation-engineer 
 - The owner accepted all four screenshots of the built window in Lightbox deck `g1-library-built-2026-12-20` (the shelf, a refused reel file, the remove question, no added reels), with no notes.
 - After the review's fixes: the gate again passes (191 passed, parity 744 of 744, BUILD SUCCEEDED), and the 77 house stills are byte-identical to `c539c7b`'s build. Choosing the reel open last resumed it (The Window at 5.96 s after a relaunch), and another reel started at 0.
 - In the Debug app on a temporary store, through the same function the menu calls: Plan 9's fixture added, refused for the spoilers fixture, "already installed" on a second add, played (its 2-scene trailer), and removed (the player fell back to the bundled reel). The owner also pressed Remove in the confirmation by hand, which removed the pack.
+
+## D-0046 — Choosing a length before a reel plays (G2)
+
+Date: 2026-12-21
+Status: Implemented
+Approval: User-approved (works, 2026-12-21)
+Made by: lead (Staged Coding, chunk G2); reviewed by independent-reviewer (Sonnet).
+
+**Decision:** A reel on the shelf with more than one length lists its lengths before it plays.
+- **The list.** A sheet over the shelf (layout C, D-0045): the reel's cover and title, "Choose a length to watch.", then one row per length in pack order (FORMAT-2 §13.1). Each row shows the length's name, its running time from `seconds` in plain words, and a second line: **Shows the ending** with an eye symbol for a length marked `"spoilers": true`, **No spoilers** with a crossed-out eye otherwise. The words carry the meaning; the symbols only sit beside them.
+- **Running time.** Rounded to the second, parts that are 0 left out: "23 s", "1 min 35 s", "5 min", "1 h 2 min 3 s" (`ReelShelf.runningTime`).
+- **Default.** The first length (the trailer, when there is one) is picked, so Return or the **Play <length>** button plays it. Escape or **Cancel** closes the list. A double-click plays a row. The cover's context menu also lists each length by name ("Play Summary (shows the ending)").
+- **A trailer never shows the ending.** P2 refuses such a pack, and `ReelPack.parsePackJSON` gives no info for one, so a store edited by hand to mark its trailer `spoilers: true` keeps that pack off the shelf. A pack whose any length's reel leaves the pack is also kept off.
+- **One length plays at once,** as in G1: a bundled reel ("Full") and a one-length pack.
+- **Remembering.** The length played last for each reel is kept in the defaults key `staged.lengths` (item id to length) and is picked when the list next opens, marked **Chosen last time**. The order never changes. A reel never opened starts on its first length. Removing a reel forgets its choice; a remembered length the reel no longer has falls back to the first.
+- **Playing.** That length's reel opens in the existing player, unchanged. The window's title reads "<pack title> · <length>" ("Plan 9 from Outer Space · Summary"), from the pack's title, not the reel file's. The player remembers the last length played: the first length keeps G1's key `pack:<id>`, and another length is `pack:<id>#<length>`. Only the first length has a row in the player's own reel list.
+- **Debug only:** `--library-length <length>` with `--library-play <id>` plays that length at once.
+
+**Why:** The owner wants reels offered in the lengths they have ("two options, or all four"), with trailers always spoiler-free (2026-12-20). The brief allows remembering if the trailer stays the default for a reel never opened.
+
+**Alternatives:**
+- A popover on the cover: harder to reach and test from the keyboard than a sheet with a default button.
+- Reordering the list to put the last choice first: the brief requires pack order.
+- A row in the player's reel list for every length: changes the player's list; left as BACKLOG `lengths-player-list`.
+- Colour on the spoiler rows: not needed, and never alone.
+
+**Consequences:**
+- An added reel's row in the player's list now reads "<title> · <first length>".
+- A bundled reel's "Full" carries `spoilers: false` internally; it is never shown, since a one-length reel has no list.
+- The app side has no automated tests (BACKLOG `lengths-ui-tests`).
+
+**Verified:**
+- `ReelLengthsTests` (9): pack order and default on P2's two-length fixture; one-length reels (a pack and a bundled reel) skip the choice; the ending note only on lengths marked `true`; a store edited to mark its trailer `spoilers: true` keeps that pack off the shelf; a length whose reel leaves the pack keeps it off; running times (0, NaN, 23 s, 1 min 35 s, 13 min 3 s, 1 h 2 min 3 s and others); the remembered choice (never opened, remembered, another reel, unknown length, one-length reel, a shrunk reel, forget); play keys; and HouseStyle's real four-length Plan 9 pack, copied into a temporary store (four lengths, 23 s / 5 min 34 s / 7 min 40 s / 13 min 3 s, the trailer default with no note, the source unchanged).
+- `scripts/gate.sh`: 205 passed, parity 744 of 744, BUILD SUCCEEDED, `gate: PASS`; the 77 house stills byte-identical to `49dcb51`'s build.
+- In the Debug build on temporary stores: the real Plan 9 pack offered all four lengths with the trailer picked and no note on it; the two-length fixture offered two; `--library-length summary` played the summary ("Plan 9 from Outer Space · Summary", 20 scenes, 334 s).
+- The owner accepted all four screenshots in Lightbox deck `g2-lengths-2026-12-21` (four lengths, two lengths, the length chosen last time, the player's title), with no notes.
+
+## D-0047 — The player shows house frames at their own shape and the screen's resolution (G2)
+
+Date: 2026-12-21
+Status: Implemented
+Approval: User-approved (works, 2026-12-21)
+Made by: lead (Staged Coding, chunk G2), on the PM's brief after the owner's screenshot of a squashed, soft Plan 9 trailer.
+
+**Decision:**
+- **The box.** The player's picture box takes the picture's own shape (`img.width / img.height`), the largest that fits the free space, never stretched (`PictureFit.box`). Before a picture exists, or for one with no size, it is 4:3, as before. Staged 1.0's reels are 4:3, so they look exactly as before.
+- **The resolution.** A house reel's frames are drawn as wide as the box's pixels: the box width times the window's backing scale, rounded up, at most **2560** (`PictureFit.playerCap`, the PM's condition on B; StageRender's own limit stays 8192), through `StageRunner.image(…, width:)`. A staging/1 reel ignores the width, as it always has. Until the window has laid out, the engine's 1280 is used.
+- **Redrawing.** A new width takes effect 0.2 s after the box stops changing, so a live resize scales the last frame instead of drawing one at every size. A change of 8 pixels or less is ignored, so a frame whose height rounds differently can't set off a redraw loop.
+- **Threading and memory.** Frames are still drawn one at a time on the main thread, at 12 frames a second, as the player always has: the engine's state (`StageRunner`) isn't thread-safe. Nothing is cached; each frame is let go when the next is drawn. Measured with StageRender on Plan 9, including PNG encoding: about 13 ms a frame at 1280 px, 35 ms at 2600 and 60 ms at 3600, under the 83 ms a frame has. The brief asked for drawing off the main thread; the PM, asked (A: a render queue that owns the engine; B: this), chose B with the width capped at 2560 px, about 35 ms a frame, under half the budget, so the window stays responsive while playing. A is BACKLOG `player-render-queue`, the way to lift the cap.
+- `StageRunner.isHouse` (new, public, read only) says whether the open reel is a house reel.
+
+**Why:** The owner saw Plan 9's trailer squashed and soft in the player. The 4:3 box suited only Staged 1.0's reels.
+
+**Alternatives:**
+- Letterboxing inside a 4:3 box: wastes the space a wide frame could use.
+- Drawing off the main thread (A above): a bigger change to the player's drawing, which G2 must not change.
+- Always drawing at 8192, or capping at 4096: too slow for 12 frames a second (60 ms at 3600).
+
+**Consequences:**
+- HouseStyle's cut reels (the Plan 9 pack's trailer, summary, abridged and full) have no camera, so their frames really are 4 to 5 times as wide as they are tall (1280 × 245 to 332). They now show as a thin strip with space above and below, where the old box stretched them about four times taller. That is HouseStyle's to fix; reported to the PM.
+- A window whose picture is wider than 1280 points on a Retina screen draws at 2560 and is scaled up a little. A slower Mac may still drop frames at 2560.
+- StageRender, parity and the house stills are unchanged: the change is in the app's player only.
+
+**Verified:**
+- `PictureFitTests` (5): 4:3 inputs give the old box exactly, and no picture gives 4:3; a 1.7:1 frame keeps its shape and fills one side; tall and square; empty inputs; the draw width follows the box and the scale, rounds up, and is capped (2560 for the player, 8192 overall).
+- `scripts/gate.sh`: 205 passed, parity 744 of 744, BUILD SUCCEEDED, `gate: PASS`; the 77 house stills byte-identical to `49dcb51`'s build (StageRender is unchanged).
+- Window captures at the same 1280 × 800 window and 3 s: The Cabin on the Cliff identical pixel for pixel before and after; the bundled Plan 9 drawn 2042 px wide in a box of its own shape (log `picture: draw house frames 2042 px wide`).
+- The owner, in Lightbox deck `g2-picture-2026-12-21`: the bundled Plan 9 **after**; the Cabin **accept** (unchanged); the trailer **neither**, note "the super wide framing is too wide". The PM read that note as the cut reels' camera framing, HouseStyle's HS5, and left Staged as it is.

@@ -83,6 +83,31 @@ public final class PackStore: @unchecked Sendable {
         return Dictionary(list.map { ($0.id, $0.sha256) }, uniquingKeysWith: { a, _ in a })
     }
 
+    /// One pack's share of the catalogue: the stock drawings the index records as held by that pack.
+    public struct PackStock: Equatable {
+        public let id: String
+        /// The pack's title from `Packs/<id>/pack.json`, or nil when the pack isn't installed there (a bundled pack).
+        public let title: String?
+        public let drawings: [String]
+    }
+
+    /// The stock drawings of `Catalogue/`, grouped by the packs that hold them (G3's catalogue window), packs and
+    /// drawings sorted by id. A drawing two packs share is listed under both. Reads only, like `installedStock(root:)`:
+    /// nothing is created, locked or cleared. Nil if the folder is no store or the index can't be read.
+    public static func stockByPack(root: URL) -> [PackStock]? {
+        guard isStore(root) else { return nil }
+        let path = root.appendingPathComponent("Catalogue/catalogue.json").path
+        guard case .file(let size) = ReelPack.kind(of: path), size <= ReelPack.Limits.standard.maxSmallFileBytes,
+              let data = FileManager.default.contents(atPath: path), let list = parseIndex(data) else { return nil }
+        var byPack: [String: Set<String>] = [:]
+        for e in list { for p in e.packs { byPack[p, default: []].insert(e.id) } }
+        return byPack.keys.sorted().map { id in
+            let title = ReelPack.isSlug(id) ? ReelPack.readInfo(root.appendingPathComponent("Packs/\(id)", isDirectory: true))
+                .flatMap { $0.id == id ? $0.title : nil } : nil
+            return PackStock(id: id, title: title, drawings: byPack[id]!.sorted())
+        }
+    }
+
     /// `<Application Support>/Staged`; nothing is created.
     public static func applicationSupportRoot() -> URL? {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?

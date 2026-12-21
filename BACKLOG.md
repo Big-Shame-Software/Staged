@@ -272,3 +272,16 @@ Source: P2 (D-0043)
 ## [task] pack-player-resolve: The player resolves a pack reel's drawings through the store {area: Engine, tags: packs, opened: 2026-12-20}
 `PackStore.resolve` follows §13.3 (the pack's own catalogue, then `Catalogue/`), but the player still reads a reel's `catalogue` folder alone. Checked packs hold every drawing, so nothing differs today; wire the player to the store when G1 plays installed packs, and when owner-made reels use `Catalogue/`.
 Source: P2 (D-0043)
+
+## [idea] catalogue-house-examples: The house examples in the Catalogue {area: App, tags: catalogue, opened: 2026-12-20}
+The bundled catalogue has 15 house examples (`recipes/examples/`: 3 vehicles, 3 buildings, 2 people, 7 animals). G3 leaves them out of the Catalogue: two are people, and D-0105 rules out stock figures of people, so they aren't things to make with as they stand. The vehicles, buildings and animals among them could join House stock later, on the owner's say.
+Source: G3 (D-0044), PM ruling 2026-12-20
+
+## [task] catalogue-bundled-pack-titles: Bundled packs' titles in the Catalogue {area: App, tags: catalogue, packs, opened: 2026-12-20}
+`PackStore.stockByPack(root:)` takes a pack's title from `Packs/<id>/pack.json`; a bundled pack (P3) is read in place, so its From reels group would show its id. Give the window the bundled packs' titles when P3 bundles Plan 9.
+Source: G3 (D-0044)
+
+## [task] catalogue-ui-tests: The Catalogue window's own behaviour has no UI test {area: App, tags: catalogue, tests, opened: 2026-12-20}
+The data source is tested; the window's selection across search, the thumbnail cancellation and the inspector's late results were fixed from review and looked at in screenshots only.
+Source: G3 review (D-0044)
+

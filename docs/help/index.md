@@ -13,6 +13,7 @@ Choose a page:
 
 - [Quick Start](quick-start.html): open the reel, play it, move between scenes, change speed and shot.
 - [Your own reels](your-reels.html): open a reel file, and what a message about a file means.
+- [The Catalogue](catalogue.html): every drawing that comes with Staged, and which ones a reel of yours can use.
 - [Make your own reel](make-your-own-reel.html): write a reel of your own, from any source, and check it.
 - [Settings](settings.html): the one setting, and what Staged remembers.
 - [Limitations](limitations.html): what the app does not do yet.

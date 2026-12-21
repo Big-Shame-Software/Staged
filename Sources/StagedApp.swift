@@ -60,6 +60,7 @@ struct StagedApp: App {
         #if DEBUG
         if CommandLine.arguments.contains("--ax-dump") { AXDump.start() }
         else if CommandLine.arguments.contains("--selftest") { SelfTest.start() }
+        CatalogueWindow.launchIfAsked()
         #endif
     }
 
@@ -73,6 +74,12 @@ struct StagedApp: App {
         .commands {
             CommandGroup(replacing: .appInfo) {
                 Button("About Staged") { AboutWindow.show() }
+            }
+            // Window ▸ Catalogue: what a reel can be made from (G3, D-0044)
+            CommandGroup(before: .windowList) {
+                Button("Catalogue") { CatalogueWindow.show() }
+                    .keyboardShortcut("c", modifiers: [.command, .shift])
+                Divider()
             }
             CommandGroup(replacing: .help) {
                 Button("Staged Help") { HelpWindow.show() }

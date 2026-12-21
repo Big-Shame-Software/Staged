@@ -10,6 +10,7 @@
 		0A3B9E4DF857C7B8594E8702 /* settings.html in Resources */ = {isa = PBXBuildFile; fileRef = DCA0FA6170730974CB6A781E /* settings.html */; };
 		18FAAFB601F73971FC8A5E80 /* StageCore in Frameworks */ = {isa = PBXBuildFile; productRef = DC732B8878ECCE238EBFDF64 /* StageCore */; };
 		22EFF70ECC6A92EFA2A1AA59 /* BSSBrand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D29F32B91F3210D618BADA8 /* BSSBrand.swift */; };
+		2350F3C4BF9A84E87035FB9B /* catalogue.html in Resources */ = {isa = PBXBuildFile; fileRef = 6C175361B25AFE394BCC0648 /* catalogue.html */; };
 		2607F814399A709DC7BF0A09 /* the-last-roll.reel in Resources */ = {isa = PBXBuildFile; fileRef = 425FA9920C0A962706C0D338 /* the-last-roll.reel */; };
 		26BEA35A7817D0691707A33F /* catalogue in Resources */ = {isa = PBXBuildFile; fileRef = 3D626514A9E793FBB724B731 /* catalogue */; };
 		4837CE00824F926223055BB9 /* Staged.icon in Resources */ = {isa = PBXBuildFile; fileRef = 40DBAB5C1BF2B663EE399F0E /* Staged.icon */; };
@@ -23,6 +24,7 @@
 		B2FC97385F887D027853006E /* productions in Resources */ = {isa = PBXBuildFile; fileRef = 9FAC1DDF864C02D3592437A0 /* productions */; };
 		CB21DE60EEA552975068AE85 /* the-cabin-on-the-cliff.reel in Resources */ = {isa = PBXBuildFile; fileRef = 6FBBFC4E1C8EEB8616862357 /* the-cabin-on-the-cliff.reel */; };
 		D9CA1ED4AFD6D8E54AC89752 /* StagedApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A94382BF2E973C84EB0D20F7 /* StagedApp.swift */; };
+		DB73FB95B9482CA1B4443EF4 /* CatalogueWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322CE507784E843A0ADDF67F /* CatalogueWindow.swift */; };
 		E2763AD5AA4D46B805B91527 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 6642AF392E51D97D892B7760 /* index.html */; };
 		E4C3C741516C5AF5D4310A98 /* the-window.reel in Resources */ = {isa = PBXBuildFile; fileRef = 8666ADD68FE8B13BC5BC4249 /* the-window.reel */; };
 		F6EF3BBE73439662721BE69D /* make-your-own-reel.html in Resources */ = {isa = PBXBuildFile; fileRef = EB0A45276C7057C4CC28F787 /* make-your-own-reel.html */; };
@@ -31,10 +33,12 @@
 /* Begin PBXFileReference section */
 		0D29F32B91F3210D618BADA8 /* BSSBrand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BSSBrand.swift; sourceTree = "<group>"; };
 		25438D51DC18B2562DF0869E /* Gadgets */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Gadgets; path = Packages/Gadgets; sourceTree = SOURCE_ROOT; };
+		322CE507784E843A0ADDF67F /* CatalogueWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogueWindow.swift; sourceTree = "<group>"; };
 		3D626514A9E793FBB724B731 /* catalogue */ = {isa = PBXFileReference; lastKnownFileType = folder; name = catalogue; path = Tests/house/catalogue; sourceTree = SOURCE_ROOT; };
 		40DBAB5C1BF2B663EE399F0E /* Staged.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = Staged.icon; sourceTree = "<group>"; };
 		425FA9920C0A962706C0D338 /* the-last-roll.reel */ = {isa = PBXFileReference; path = "the-last-roll.reel"; sourceTree = "<group>"; };
 		6642AF392E51D97D892B7760 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
+		6C175361B25AFE394BCC0648 /* catalogue.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = catalogue.html; sourceTree = "<group>"; };
 		6FBBFC4E1C8EEB8616862357 /* the-cabin-on-the-cliff.reel */ = {isa = PBXFileReference; path = "the-cabin-on-the-cliff.reel"; sourceTree = "<group>"; };
 		756A7F9B482522BFDB8AB3D3 /* limitations.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = limitations.html; sourceTree = "<group>"; };
 		8666ADD68FE8B13BC5BC4249 /* the-window.reel */ = {isa = PBXFileReference; path = "the-window.reel"; sourceTree = "<group>"; };
@@ -84,6 +88,7 @@
 		5D0BBAC6C135DB7F494AFD44 /* Help */ = {
 			isa = PBXGroup;
 			children = (
+				6C175361B25AFE394BCC0648 /* catalogue.html */,
 				6642AF392E51D97D892B7760 /* index.html */,
 				756A7F9B482522BFDB8AB3D3 /* limitations.html */,
 				EB0A45276C7057C4CC28F787 /* make-your-own-reel.html */,
@@ -124,6 +129,7 @@
 			children = (
 				A2A5DCC6B40BCA01984D3A2C /* AboutAndHelp.swift */,
 				0D29F32B91F3210D618BADA8 /* BSSBrand.swift */,
+				322CE507784E843A0ADDF67F /* CatalogueWindow.swift */,
 				E21492F4D487AFCEDE5C4CCB /* RememberedState.swift */,
 				A94382BF2E973C84EB0D20F7 /* StagedApp.swift */,
 			);
@@ -217,6 +223,7 @@
 			files = (
 				4837CE00824F926223055BB9 /* Staged.icon in Resources */,
 				26BEA35A7817D0691707A33F /* catalogue in Resources */,
+				2350F3C4BF9A84E87035FB9B /* catalogue.html in Resources */,
 				E2763AD5AA4D46B805B91527 /* index.html in Resources */,
 				524465A019A596BE950D7023 /* limitations.html in Resources */,
 				F6EF3BBE73439662721BE69D /* make-your-own-reel.html in Resources */,
@@ -240,6 +247,7 @@
 			files = (
 				8F38E4ECBE44857416E64CB7 /* AboutAndHelp.swift in Sources */,
 				22EFF70ECC6A92EFA2A1AA59 /* BSSBrand.swift in Sources */,
+				DB73FB95B9482CA1B4443EF4 /* CatalogueWindow.swift in Sources */,
 				723E7E755142A2FCD306CF93 /* RememberedState.swift in Sources */,
 				D9CA1ED4AFD6D8E54AC89752 /* StagedApp.swift in Sources */,
 			);

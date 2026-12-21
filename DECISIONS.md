@@ -768,3 +768,25 @@ Made by: lead (Staged Coding, chunk P2); `ReelPack.swift` and `PackStore.swift` 
 - The fixtures in `Tests/packs/` are made by `scripts/make-pack-fixtures.py` (never by hand). Plan 9's reel uses no stock, so the script places two house stock drawings (a television and a saloon car) in its scenes, and also builds a second good pack, `house-stock`, for the shared-stock tests. The stock-clash fixture is a version 2 of Plan 9, so it is offered as an update.
 - HouseStyle's P1 writes packs to this layout; the manifest format above is its contract.
 **Verified:** see the P2 hand-back in the tracker: `ReelPackTests`; the CLI on every fixture; an install, list and remove round trip; the gate; existing stills byte-identical.
+
+## D-0044 — The Catalogue window and its read-only view of the pack store (G3)
+
+Date: 2026-12-20
+Status: Implemented
+Approval: User-approved (works, 2026-12-20)
+Made by: lead (Staged Coding, chunk G3), reviewed by independent-reviewer (Sonnet); `stockByPack` on the PM's ruling (option A)
+
+**Decision:** Window ▸ Catalogue (⇧⌘C) shows what a reel can be made from, read only.
+- **Three sections.** *House stock*: the bundled catalogue's `stock` production, one group per kind (settings, interiors, animals). *From reels*: the stock drawings in the on-device `Catalogue/`, one group per pack that holds them; a drawing two packs share is listed under both. *The house productions*: each bundled production's drawings by kind, as examples of the house style.
+- **Stock or example, in words and a symbol.** Stock groups carry a tick and "use these in any reel you make"; production groups an eye and "Examples of the house style"; the inspector says "Stock: you can use it in a reel." or "Example only: drawn for <production>." Only stock drawings get **Copy ID**, since a reel you make resolves in `Catalogue/` only (FORMAT-2 §13.3). The chosen tile has a thicker outline as well as the accent colour.
+- **No specific drawing.** From reels lists only ids of the form `stock/<kind>/<name>` or `house/<kind>/<name>` (`CatalogueBrowser.isStockID`), even if the store's index ever held another.
+- **The store, read only.** New `PackStore.stockByPack(root:)`: public, static, read-only like `installedStock(root:)`; it reads `Catalogue/catalogue.json` (its `packs` field) and each `Packs/<id>/pack.json` for the title, and creates, locks and writes nothing. The app never constructs a `PackStore`, so opening the Catalogue makes no store. P2's existing behaviour is unchanged.
+- **Data source in StageCore** (`CatalogueBrowser.swift`), so `swift test` covers it; the window is SwiftUI hosted in an `NSWindow` (as Help and About are), with the search field in the toolbar. The list is read again each time the window is shown.
+- **Thumbnails** are drawn by `HouseRecipeDraw` (strip look) on the house paper, one at a time off the main thread, into an `NSCache` of 64 MB with each image's byte cost; a tile that scrolls away cancels its queued job.
+- **The 15 house examples** (`recipes/examples/`) are left out (PM, 2026-12-20): two are people, and D-0105 rules out stock figures of people. BACKLOG `catalogue-house-examples`.
+- **Debug only:** `--catalogue` opens the window at launch; `--catalogue-root`, `--catalogue-group`, `--catalogue-search` and `--catalogue-select` set it up for screenshots.
+**Why:** The owner: "the catalogue needs to ship with Staged so people know what they can make". The owner's rules: only stock is for making with; a pack's specific drawings stay in the pack; never a meaning by colour alone.
+**Alternatives:** The app parsing the store's index itself (copies the format into the app); constructing a `PackStore` (it creates folders: not read only); a SwiftUI `Window` scene (it did not open reliably from a launch argument, so screenshots could not be scripted); showing productions' drawings with Copy ID (would suggest they can be used).
+**Consequences:** G1 and P4 add and remove packs; the window shows their stock when it is next shown. Bundled packs (P3) appear under their id until they have a title in the store. ⇧⌘C is also the usual Show Colors shortcut in apps with a Format menu; Staged has none.
+**Verified:** `CatalogueBrowserTests` (11) pass, among them a temporary store with P2's fixture packs (Plan 9's 2 stock drawings under Plan 9, its 21 specific never shown) and a store listing that is byte-identical after reading; with the id guard removed, the specific-drawing test fails. The owner accepted all five screenshots of the Debug window in Lightbox deck `g3-catalogue-2026-12-20` (overview, a chosen drawing, a search, no reels added, the productions as examples), with no notes. The gate passes (178 tests, parity 744 of 744) and the house reels' 77 stills are byte-identical to `0399055`'s build.
+

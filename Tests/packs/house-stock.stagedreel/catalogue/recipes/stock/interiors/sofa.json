@@ -1,0 +1,261 @@
+{
+ "format": "house-recipe/1",
+ "name": "Sofa",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#3d8a8a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 162,
+  "h": 58
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "pad",
+   "name": "soft corner block",
+   "path": "M18 0H82Q100 0 100 18V82Q100 100 82 100H18Q0 100 0 82V18Q0 0 18 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "arm",
+   "name": "round shoulder block",
+   "path": "M0 100V38Q0 0 50 0Q100 0 100 38V100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pad",
+     "x": 427,
+     "y": 922,
+     "w": 146,
+     "h": 31,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 937.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 427,
+     "y": 958,
+     "w": 146,
+     "h": 15,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 965.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 430,
+     "y": 951,
+     "w": 140,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 955
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "arm",
+     "x": 419,
+     "y": 938,
+     "w": 19,
+     "h": 35,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 428.5,
+      "y": 955.5
+     }
+    },
+    {
+     "piece": "arm",
+     "x": 562,
+     "y": 938,
+     "w": 19,
+     "h": 35,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 571.5,
+      "y": 955.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pad",
+     "x": 437,
+     "y": 948,
+     "w": 41,
+     "h": 13,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 457.5,
+      "y": 954.5
+     }
+    },
+    {
+     "piece": "pad",
+     "x": 479,
+     "y": 948,
+     "w": 42,
+     "h": 13,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 954.5
+     }
+    },
+    {
+     "piece": "pad",
+     "x": 522,
+     "y": 948,
+     "w": 41,
+     "h": 13,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 542.5,
+      "y": 954.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pad",
+     "x": 438,
+     "y": 949,
+     "w": 39,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 457.5,
+      "y": 954
+     }
+    },
+    {
+     "piece": "pad",
+     "x": 480,
+     "y": 949,
+     "w": 40,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 954
+     }
+    },
+    {
+     "piece": "pad",
+     "x": 523,
+     "y": 949,
+     "w": 39,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 542.5,
+      "y": 954
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 427,
+     "y": 973,
+     "w": 8,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 431,
+      "y": 976.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 565,
+     "y": 973,
+     "w": 8,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 569,
+      "y": 976.5
+     }
+    }
+   ]
+  }
+ ]
+}

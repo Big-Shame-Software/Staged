@@ -4,11 +4,92 @@ import StageCore
 
 // StageRender: renders every scene of a staging file with NO host (the default hooks only). It is the parity
 // check's other side: a host that renders the same scenes at the same times can compare its pictures with these.
-// usage: StageRender <staging.json> <outdir> [--clock S] [--samples N] [--width W] [--t S]
+// usage: StageRender <staging.json> <outdir> [--clock S] [--samples N] [--width W] [--t S]; the pack commands are below.
 let args = CommandLine.arguments
 // --reference: the reference as Markdown (the guide's generated part). --check <file>: the problems and fallbacks of one reel.
 if args.count == 2 && args[1] == "--reference" {
     print(StageReference.markdown(), terminator: "")
+    exit(0)
+}
+// Reel packs (FORMAT-2 §13, D-0043). `--check <pack>` runs the pack checks; `--root <folder>` names a pack store (there is
+// no default: tests and scripts always name one) and, with `--check`, also checks for stock clashes against it.
+func fail2(_ s: String) -> Never { FileHandle.standardError.write(Data("StageRender: \(s)\n".utf8)); exit(2) }
+func rootArg(_ a: [String]) -> URL? {
+    guard a.count == 2, a[0] == "--root", !a[1].isEmpty else { return nil }
+    return URL(fileURLWithPath: a[1], isDirectory: true)
+}
+func openStore(_ root: URL) -> PackStore {
+    do { return try PackStore(root: root) } catch { fail2("can't open the pack store at \(root.path): \(error)") }
+}
+/// A store that already exists: list and remove never make one where `--root` points by mistake.
+func existingStore(_ root: URL) -> PackStore {
+    guard PackStore.isStore(root) else { fail2("no pack store at \(root.path)") }
+    return openStore(root)
+}
+func printProblems(_ problems: [String]) { for p in problems { print("problem: \(p)") } }
+let packUsage = [
+    "--pack-install": (5, "usage: StageRender --pack-install <pack> --root <folder>"),
+    "--pack-remove": (5, "usage: StageRender --pack-remove <id> --root <folder>"),
+    "--pack-list": (4, "usage: StageRender --pack-list --root <folder>"),
+]
+if args.count >= 2, let (count, usage) = packUsage[args[1]], args.count != count { fail2(usage) }
+var isFolder: ObjCBool = false
+if args.count >= 3 && args[1] == "--check" && FileManager.default.fileExists(atPath: args[2], isDirectory: &isFolder) && isFolder.boolValue {
+    var installed: [String: String] = [:]
+    if args.count > 3 {
+        guard let root = rootArg(Array(args.dropFirst(3))) else { fail2("usage: StageRender --check <pack> [--root <folder>]") }
+        // read only: the store's index, with nothing created, locked or cleared
+        guard let stock = PackStore.installedStock(root: root) else { fail2("no pack store at \(root.path)") }
+        installed = stock
+    }
+    let r = ReelPack.check(URL(fileURLWithPath: args[2], isDirectory: true), installedStock: installed)
+    printProblems(r.problems)
+    for n in r.notes { print("note: \(n)") }
+    let stock = r.drawings.filter { $0.share == .stock }.count
+    let about = r.info.map { "pack \($0.id) version \($0.version), \($0.lengths.count) length(s), " } ?? ""
+    print(r.ok ? "ok: \(about)\(r.drawings.count) drawing(s) (\(stock) stock, \(r.drawings.count - stock) specific), no problems"
+               : "not ok: \(r.problems.count) problem(s)")
+    exit(r.ok ? 0 : 1)
+}
+if args.count == 5 && args[1] == "--pack-install" {
+    guard let root = rootArg(Array(args.dropFirst(3))) else { fail2(packUsage["--pack-install"]!.1) }
+    let store = openStore(root)
+    do {
+        switch try store.install(URL(fileURLWithPath: args[2], isDirectory: true)) {
+        case .installed(let e): print("installed: \(e.id) version \(e.version)")
+        case .updated(let e, let from): print("updated: \(e.id) from version \(from) to \(e.version)")
+        case .alreadyInstalled(let e): print("already installed: \(e.id) version \(e.version)")
+        }
+        exit(0)
+    } catch let r as PackStore.Refused {
+        printProblems(r.problems)
+        print("refused: \(r.problems.count) problem(s); nothing was installed")
+        exit(1)
+    } catch { fail2("install failed: \(error)") }
+}
+if args.count == 5 && args[1] == "--pack-remove" {
+    guard let root = rootArg(Array(args.dropFirst(3))) else { fail2(packUsage["--pack-remove"]!.1) }
+    do {
+        // no saved reels yet (the reel maker comes later), so none are passed (D-0043)
+        let r = try existingStore(root).remove(args[2])
+        print("removed: \(args[2]); stock kept \(r.kept.count), dropped \(r.dropped.count)")
+        for k in r.kept { print("  kept    \(k)") }
+        for d in r.dropped { print("  dropped \(d)") }
+        exit(0)
+    } catch let r as PackStore.Refused {
+        printProblems(r.problems)
+        print("not removed")
+        exit(1)
+    } catch { fail2("remove failed: \(error)") }
+}
+if args.count == 4 && args[1] == "--pack-list" {
+    guard let root = rootArg(Array(args.dropFirst(2))) else { fail2(packUsage["--pack-list"]!.1) }
+    let store = existingStore(root)
+    let packs = store.list()
+    for e in packs {
+        print("\(e.id)  version \(e.version)  \"\(e.title)\"  \(e.lengths.map(\.length).joined(separator: ", "))\(e.readInPlace ? "  (bundled)" : "")")
+    }
+    print("packs: \(packs.count), catalogue: \(store.catalogue().count) stock drawing(s)")
     exit(0)
 }
 if args.count == 3 && args[1] == "--check" {
@@ -76,7 +157,7 @@ if tOverride != nil && samples > 0 {
     exit(2)
 }
 guard rest.count == 2 else {
-    FileHandle.standardError.write(Data("usage: StageRender <staging.json> <outdir> [--clock S] [--samples N] [--width W] [--t S] | StageRender --check <reel> | StageRender --reference | StageRender --cast-sheet <dir>\n".utf8))
+    FileHandle.standardError.write(Data("usage: StageRender <staging.json> <outdir> [--clock S] [--samples N] [--width W] [--t S] | StageRender --check <reel> | StageRender --check <pack> [--root <folder>] | StageRender --pack-install <pack> --root <folder> | StageRender --pack-remove <id> --root <folder> | StageRender --pack-list --root <folder> | StageRender --reference | StageRender --cast-sheet <dir>\n".utf8))
     exit(2)
 }
 if width != nil && !HouseReel.peekIsHouseReel(rest[0]) {

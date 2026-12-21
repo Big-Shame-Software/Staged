@@ -260,3 +260,15 @@ Source: M1 clips deck, question ease (owner: "the arm moves under the cloak not 
 ## [idea] house-animal-pose-ease: Animal poses ease too {area: Engine, tags: house, motion, opened: 2026-12-20}
 People's poses ease over 0.4 s (D-0040); animals change at once, since `HouseAnimalPose` has no blend.
 Source: M1 design
+
+## [task] pack-saved-reel-uses: Tell the pack store which stock drawings saved reels use {area: Engine, tags: packs, opened: 2026-12-20}
+`PackStore.remove` keeps a stock drawing a saved reel uses only if its caller passes it in `savedReelUses`. The CLI passes none, as there is no reel maker yet. When the reel maker (chunk 6) saves reels, the app must collect their uses and pass them, or removing a pack could drop a drawing a saved reel needs.
+Source: P2 (D-0043)
+
+## [task] pack-needs-version: Compare a pack's `needs` with Staged's version {area: Engine, tags: packs, opened: 2026-12-20}
+`ReelPack.check` reads `needs` for its form only. The app should refuse, or mark, a pack that needs a newer Staged (G1).
+Source: P2 (D-0043)
+
+## [task] pack-player-resolve: The player resolves a pack reel's drawings through the store {area: Engine, tags: packs, opened: 2026-12-20}
+`PackStore.resolve` follows §13.3 (the pack's own catalogue, then `Catalogue/`), but the player still reads a reel's `catalogue` folder alone. Checked packs hold every drawing, so nothing differs today; wire the player to the store when G1 plays installed packs, and when owner-made reels use `Catalogue/`.
+Source: P2 (D-0043)

@@ -1,0 +1,162 @@
+{
+ "format": "staging/2",
+ "title": "Plan 9 from Outer Space",
+ "credit": "HouseStyle's sample production of Plan 9 from Outer Space, from the public-domain film.",
+ "catalogue": "../catalogue",
+ "places": {
+  "introduction": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "paper",
+    "floor": "boards"
+   }
+  },
+  "sighting": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "metal",
+    "floor": "plate",
+    "openings": [
+     {
+      "cx": 888,
+      "w": 206,
+      "spring": 1500,
+      "ry": 4,
+      "sill": 1578
+     }
+    ],
+    "view": {
+     "time": "night"
+    }
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "introduction",
+   "title": "The narrator's account",
+   "place": "introduction",
+   "time": "dim",
+   "camera": {
+    "x": 380,
+    "y": 1380,
+    "w": 760
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/television",
+     "x": 400,
+     "y": 1745
+    },
+    {
+     "use": "plan-9/interiors/bookcase",
+     "x": 470,
+     "y": 1700
+    },
+    {
+     "use": "plan-9/interiors/desk-chair",
+     "x": 820,
+     "y": 1745
+    },
+    {
+     "use": "plan-9/interiors/narrator-s-desk",
+     "x": 720,
+     "y": 1775,
+     "variant": "LIT",
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "the-narrator": {
+     "use": "plan-9/cast/the-narrator",
+     "holds": {
+      "use": "plan-9/interiors/manuscript-page",
+      "hand": "near"
+     }
+    }
+   },
+   "start": {
+    "the-narrator": [
+     790,
+     1745
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-narrator",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "arm-near": 70,
+      "elbow-near": 30
+     }
+    }
+   ]
+  },
+  {
+   "id": "sighting",
+   "title": "A disc beside the airliner",
+   "place": "sighting",
+   "time": "lit",
+   "camera": {
+    "x": 440,
+    "y": 1370,
+    "w": 760
+   },
+   "pieces": [
+    {
+     "use": "plan-9/settings/flying-saucer",
+     "x": 840,
+     "y": 1556,
+     "scale": 0.2
+    },
+    {
+     "use": "plan-9/interiors/flight-windows",
+     "x": 760,
+     "y": 1580
+    },
+    {
+     "use": "plan-9/interiors/instrument-panel",
+     "x": 760,
+     "y": 1745
+    },
+    {
+     "use": "plan-9/interiors/pilot-s-seat",
+     "x": 640,
+     "y": 1760
+    },
+    {
+     "use": "plan-9/interiors/control-column",
+     "x": 700,
+     "y": 1765,
+     "layer": 2
+    }
+   ],
+   "actors": {
+    "jeff-trent": {
+     "use": "plan-9/cast/jeff-trent",
+     "layer": 1
+    }
+   },
+   "start": {
+    "jeff-trent": [
+     642,
+     1760
+    ]
+   },
+   "actions": [
+    {
+     "actor": "jeff-trent",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "sit",
+      "arm-near": 60
+     }
+    }
+   ]
+  }
+ ]
+}

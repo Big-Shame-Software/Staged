@@ -1,0 +1,33 @@
+{
+ "format": "reel-pack-manifest/1",
+ "files": {
+  "catalogue/catalogue.json": "d78bb0bd571f06e9f1fdb0cad938148e449b697782da66dddc806eb9864bab5c",
+  "catalogue/recipes/plan-9/cast/colonel-edwards.json": "ea9d6f502c4fbb16357f107fccfac9947c1c6781aab285660c47f19bd52a55a2",
+  "catalogue/recipes/plan-9/cast/eros.json": "284110ff417547677266512efbe713fd10f61b08ff17d5585da3243e61737402",
+  "catalogue/recipes/plan-9/cast/jeff-trent.json": "15b2b43ac88e931fe6c9fb0740bd35c207c269ca71865668d9aa4bf5b75bcf33",
+  "catalogue/recipes/plan-9/cast/lieutenant-harper.json": "9cc2ebbffec54f902c2f5d81e67b1677426e09275fcba53f1a6b4483107ced2e",
+  "catalogue/recipes/plan-9/cast/tanna.json": "cb07572a89de0dde21e9ae3533a0313d9027e6a6091aeff255c661936a8d3029",
+  "catalogue/recipes/plan-9/cast/the-narrator.json": "e4374d3c918b5a31d82bacc7cb56b78ff07c151348fb6f0496acfe675a8a7f2d",
+  "catalogue/recipes/plan-9/interiors/bookcase.json": "57d2916bb00e6759568e9becbe4bfea6a56dfaef3ca175d12a2f4ad8cf87b559",
+  "catalogue/recipes/plan-9/interiors/control-column.json": "3217200fae79f9f224d8c4dfba5fb6170d18c6b5ef7d29df8c3e4691d1bfff36",
+  "catalogue/recipes/plan-9/interiors/control-desk.json": "16d804dab2e98e1299b4f0ed3c6d1fce79679d22205c0abacf224de54882a086",
+  "catalogue/recipes/plan-9/interiors/desk-chair.json": "68f318d370782c4e0e096bcebdfbfa5608fc59cc789e4d9eed99abd0b4679f42",
+  "catalogue/recipes/plan-9/interiors/flight-windows.json": "a9405a78548cea8907c9caf158b4dc1aaeea8f68a683c3ed734543e44ffe517b",
+  "catalogue/recipes/plan-9/interiors/hand-control.json": "3c77c67c3bc8ab0191b78628d6f9e44e5ea4e9c6cd1ff1c6a94f857950fc3438",
+  "catalogue/recipes/plan-9/interiors/hill-screen.json": "0c8b2405132f9ed1d39eb929ba5485544c5d82266031ad3c8579a87771bfdc5a",
+  "catalogue/recipes/plan-9/interiors/instrument-panel.json": "987b0fa0f783048247815979b02f4a8fed0596047f95e5dca7a7e56d30fc5eed",
+  "catalogue/recipes/plan-9/interiors/manuscript-page.json": "24f0f29f6fb9787f77b16c2e40d89c4cb9926b1e2ce097b0c857062bc28b2d1a",
+  "catalogue/recipes/plan-9/interiors/narrator-s-desk.json": "c1ae4a8e94cab38f33d35378e4b75835b234d3a1c17d51eb758d2b6f2ca09e7d",
+  "catalogue/recipes/plan-9/interiors/pilot-s-seat.json": "d0bab574788e59de4095f55639226c97153e1f83b475ef23c7275c9f696ea437",
+  "catalogue/recipes/plan-9/interiors/relay-cabinet.json": "c9a81a027b747dfa4af8ba6fa97b023b9bf09efbceefd2cf2868e88576d7a633",
+  "catalogue/recipes/plan-9/interiors/saucer-hatch.json": "8064a98253b84b087c7408ced029e124e1d86663cecea80195840c20e72a6a00",
+  "catalogue/recipes/plan-9/settings/flying-saucer.json": "a0040e6f6abce8357167c6cd5e538f6525acf96057c9bde75ee3bcec51be49e0",
+  "catalogue/recipes/plan-9/settings/government-building.json": "c56b761c5834d6730a3246429731a66e1482ea8b81fb5bb6f504ae31905c3f5b",
+  "catalogue/recipes/stock/interiors/television.json": "966116a7fb9e71e86eb50a4b8216630097f990f46108bb5319eae0a944150ba6",
+  "catalogue/recipes/stock/settings/saloon-car.json": "9278860ffdc61200c6de9ee299f6038b0bac47d25c17d7edffa4ea84adaad4e1",
+  "cover.png": "f1077e96da98132e029949041f2320754193dc614725c6bb6c0b6e699ea510c0",
+  "pack.json": "67ad6aaf7c7378172c0ba6bb7aa6957cf08ec1af5ccdce06daf9919565c4634b",
+  "reels/summary.reel": "acd1816e9248ab3d4807ce2be7ed9e33387a584c23e73c8f5a36b2628c3abbc5",
+  "reels/trailer.reel": "6b95ecf731e3e583ab3716108b633cca10d71fd06f41ee5379c1669273c76b91"
+ }
+}

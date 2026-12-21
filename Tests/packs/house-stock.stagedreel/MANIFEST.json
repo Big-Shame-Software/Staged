@@ -1,0 +1,29 @@
+{
+ "format": "reel-pack-manifest/1",
+ "files": {
+  "catalogue/catalogue.json": "026f0855b5e886fe8173c55ff6c61094484f147dd662018269015d114a7edf6d",
+  "catalogue/recipes/stock/animals/heron.json": "e76fc76865e789dcad81bc853247e850dd7b9bf65499bd57e8d1f4cf864c1fc1",
+  "catalogue/recipes/stock/interiors/computer-bench.json": "a525824508707623bd9e45bfdfc7b42468e01b2f6893dea6161a74c8b53f9be3",
+  "catalogue/recipes/stock/interiors/crisp-packet.json": "834d18d544ffcb4f68f8041c108428921c852194de19d1b593a28e9e00354f31",
+  "catalogue/recipes/stock/interiors/crisp.json": "1632735952124514cd4ca42390d398680de08e9cdbe37becdd9bca9488166464",
+  "catalogue/recipes/stock/interiors/equipment-rack.json": "7d65eada35fd2cc542f558bae1135b8c45787f22389e19307787452556ade0ce",
+  "catalogue/recipes/stock/interiors/glass-desk.json": "621fd4b33f678593e70ca226f9292a56b1b38a09b51c53d43585deb71b284a62",
+  "catalogue/recipes/stock/interiors/golf-bag.json": "b3c86bd4b71c47898732797aa3498753e1f059f60af1ae5293bd4c84cabcc65a",
+  "catalogue/recipes/stock/interiors/office-chair.json": "ec18c95a3b85ba06f1f4ff05c644d59c0400918a785910b7bdd7bb00026520c4",
+  "catalogue/recipes/stock/interiors/sofa.json": "a1ba9b92af26a183fcddc7202e2bff870a0fbf5443bcd67c5c78857895dbd684",
+  "catalogue/recipes/stock/interiors/swivel-stool.json": "b588cce086dd670e11f86dc5e55dcf4702399d23e71b7f1b6a5770ae0c9910bf",
+  "catalogue/recipes/stock/interiors/television.json": "966116a7fb9e71e86eb50a4b8216630097f990f46108bb5319eae0a944150ba6",
+  "catalogue/recipes/stock/settings/crash-barrier.json": "fe215dd0bfc1756f1dcdab442939cd29cbe91ce52c40a9c113b355bc48f7d89f",
+  "catalogue/recipes/stock/settings/landing-stage.json": "21b0004f99589dd232490139c80015fe07a293e935ab694de44a5e310d9e937a",
+  "catalogue/recipes/stock/settings/reeds.json": "53f119ebfb845f82cf496628a00c36482136e6e4a52d842362a3fba9bca4eb96",
+  "catalogue/recipes/stock/settings/rock-arch.json": "e0b6cbd90427ee5030bfd3b30e8f58c12cc7ccecac31f83745bb29e02e7e3d13",
+  "catalogue/recipes/stock/settings/rock-ledge.json": "70654edc99e40c74a4b09da99e1122c30e26657ba4038036037ffc22d51bf7ce",
+  "catalogue/recipes/stock/settings/round-raft.json": "28ccb58e5fc6edb85a15d5b7ba081c1ed0d36f771083ba1e7ddc1e1f6bfee361",
+  "catalogue/recipes/stock/settings/saloon-car.json": "9278860ffdc61200c6de9ee299f6038b0bac47d25c17d7edffa4ea84adaad4e1",
+  "catalogue/recipes/stock/settings/shopping-cart.json": "3b24b6934b90c1832b719e2400fdae84641cc83db053d1c03382748df041e6d4",
+  "catalogue/recipes/stock/settings/sports-car.json": "4a34ba0a5f287d3d6c78a13ade147da6b94054b7ab880882b0220ba34a7dbbff",
+  "cover.png": "0f5f246fa6986887b74619220ded5aec6f087553764462346fd12302faba6015",
+  "pack.json": "6a20f3bd0ce4ce09a60532fef3effb31a32860e7244f24af4cbf88183d73afe4",
+  "reels/full.reel": "45ceb7a9f12317fda151e5d26bd2a0fb17e57e7a4d34542d2bb159f7d9e77f54"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "format": "reel-pack/1",
+ "id": "plan-9",
+ "version": 1,
+ "title": "Plan 9 from Outer Space",
+ "credit": "HouseStyle's sample production of Plan 9 from Outer Space, from the public-domain film.",
+ "licence": null,
+ "needs": "0.1",
+ "lengths": [
+  {
+   "length": "trailer",
+   "reel": "reels/trailer.reel",
+   "seconds": 6,
+   "spoilers": false
+  },
+  {
+   "length": "summary",
+   "reel": "reels/summary.reel",
+   "seconds": 12,
+   "spoilers": true
+  }
+ ]
+}

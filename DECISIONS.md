@@ -715,3 +715,56 @@ Made by: lead (Staged Coding, chunk St-B)
 - `StageRender --check` on the stock reel: no problems. Its three scenes draw, and at width 3600 and t 0 they differ from HouseStyle's reference frames by 0.021% to 0.026% of pixels (a scratch PIL compare, not D-0029's Swift measure).
 - The gate passes; the built Debug app holds eight house reels (`check-bundled.sh` on the app).
 - Not seen: the stock reel playing in the app.
+
+## D-0042 — Reel packs (`reel-pack/1`) and the on-device catalogue (F1)
+
+Date: 2026-12-20
+Status: Proposed (engine and CLI built in P2, D-0043; the app's shelf and catalogue browser come in G1 and G3)
+Approval: User-approved (2026-12-20): the owner's "approve F1 as written"
+Made by: user, on the Staged PM's design (`FORMAT-2.md` §13 in the HouseStyle staged folder, the spec of record)
+
+**Decision:** A reel arrives as one `.stagedreel` package, as `FORMAT-2.md` §13 sets out:
+- **The file (§13.1):** `pack.json` (`reel-pack/1`: `id`, `version`, `title`, `credit`, `licence`, `needs`, and one to four `lengths` in the order trailer, summary, abridged, full, the first the default, each with its reel, seconds and `spoilers`); one `staging/2` house reel per length, each with `"catalogue": "../catalogue"`; `catalogue/` holding every drawing the reels use; `cover.png`, 1280 wide; `MANIFEST.json`, the SHA-256 of every other file.
+- **Stock and specific (§13.2):** each drawing is `"share": "stock"` (story-free, no licence, id under `stock/` or `house/`) or `"specific"` (the production's own, id under the pack's id, may be licensed). No `share` means specific.
+- **The on-device catalogue (§13.3):** installed packs live in `Packs/<id>/` in Staged's Application Support folder; `Catalogue/` is the union of the stock drawings of every installed pack and the app's own. Specific drawings never join it. One drawing per stock id: the same id with the same SHA-256 is shared, a different SHA-256 refuses the import. A pack's reel resolves in its own `catalogue/` first, then `Catalogue/`; a reel the owner made, in `Catalogue/` only.
+- **Install, update, remove (§13.4):** install checks in a temporary folder and moves in one step; a higher `version` replaces, the same or lower is "already installed"; remove keeps stock drawings another pack or a saved reel uses. Bundled packs are read in place through the same code and can't be removed.
+- **Checks (§13.5), on every pack, bundled or added:** plain files only, no symlinks, every path inside the pack; 200 MB, 5,000 files and D-0035's limits; the manifest matches; every reel passes `--check` with no problems; a trailer has `"spoilers": false`; every drawing a reel uses is in the pack; stock carries no licence. `StageRender --check <pack>` runs them.
+- **Download lists (§13.6)** are P4: an org-signed official list on the org's GitHub releases, other sources shown as not from Big Shame Software, every download checked by hash and then as any pack, nothing fetched until a list is opened.
+**Why:** The owner wants Staged to ship with some reels and take more, each one adding its ordinary drawings to what people can make with, while a production's own cast and objects stay with it (PM log, 2026-12-20). Only Plan 9 ships in the app; trailers are always spoiler-free.
+**Alternatives:** Loose reels sharing one catalogue folder (no unit to install or remove, no place for lengths or a licence); every drawing joining the catalogue (would publish story-specific and licensed drawings as stock). Both set aside in `PLAN-REEL-PACKS.md`.
+**Consequences:** A stock drawing never changes under a reel that uses it; a changed drawing needs a new id. A pack is data only, never verbs or frames. Exporting the owner's own reels as packs, and paid or private packs, are not in `reel-pack/1`.
+**Verified:** The owner approved the design as written (2026-12-20). What P2 built against it is recorded in D-0043.
+
+## D-0043 — The pack store's API, the pack checks and the CLI flags (P2)
+
+Date: 2026-12-20
+Status: Implemented
+Approval: Agent-selected, not user-approved
+Made by: lead (Staged Coding, chunk P2); `ReelPack.swift` and `PackStore.swift` built by implementation-specialist (Sonnet), reviewed by the lead and an independent reviewer (Sonnet)
+
+**Decision:** D-0042 (FORMAT-2 §13) is built as engine and command line, with no app UI and no network code.
+- **`ReelPack.check(pack, limits:, installedStock:)`** is the one checks function (§13.5), used by `--check`, install and bundled packs. In order: a walk by `lstat` that never follows a link (only folders and plain files; names of ASCII letters, digits, `.`, `-`, `_`, not starting with a dot; `.DS_Store` ignored everywhere; 5,000 files and folders together, and 200 MB), stopping there on any problem; `pack.json`; `MANIFEST.json`; the catalogue; each length's reel; the cover. It returns every problem (once each, at most 200), notes, the pack's info and its drawings.
+- **`PackStore(root:, bundled:)`**: `<root>/Packs/<id>/`, `<root>/Catalogue/` (`recipes/` plus an index `catalogue.json`, format `staged-catalogue/1`: id, SHA-256, the packs that hold it), `<root>/.work/` for temporaries, and `<root>/.lock` (`flock`). `install`, `remove(id, savedReelUses:)`, `list`, `catalogue`, `resolve(use, pack:)`, and `applicationSupportRoot()` (`Application Support/Staged`, for the app later; nothing calls it yet).
+- **Install** copies the pack into `.work/` without following links (each folder and file opened with `O_NOFOLLOW` and read through its descriptor), checks the copy, refuses a `Packs/<id>` that is there but isn't a readable pack, then builds a new `Catalogue/` beside the old one and swaps it in (`renamex_np` with `RENAME_SWAP`), and then moves the pack in with one rename (a swap for an update). The catalogue goes first, so a crash in between leaves only extra stock; if the pack's move fails, the old catalogue is swapped back. An update never drops stock (an older version's stock that the new one no longer lists stays until the next remove clears it).
+- **Remove** renames `Packs/<id>` into `.work/` in one step, then rebuilds the catalogue without every stock drawing no remaining pack (installed or bundled) holds and no saved reel uses. If the rebuild fails, the pack is put back.
+- **A missing or unreadable index** is rebuilt when the store opens, from the stock of the installed and bundled packs.
+- **Bundled packs** are checked and merged where they are when the store opens, by the same check and merge code; a refused one is listed in `bundledProblems` and not offered. An installed copy with a higher version shadows a bundled one; a bundled pack can't be removed.
+- **CLI** (StageRender): `--check <pack> [--root <folder>]` (a folder is taken as a pack; with `--root`, stock clashes against that store are checked too, reading its index without writing anything); `--pack-install <pack> --root <folder>`, `--pack-remove <id> --root <folder>`, `--pack-list --root <folder>`. There is no default root, and only `--pack-install` makes a store where there is none. Exit 0 for ok, 1 for a refusal or a not-ok check, 2 for bad arguments.
+- **What §13 left open, chosen here:**
+  - `MANIFEST.json` is `{"format": "reel-pack-manifest/1", "files": {"<path>": "<sha256>"}}`, listing every file but itself.
+  - The pack's `catalogue/catalogue.json` is HouseStyle's `house-catalogue/1` with `share` on each drawing.
+  - A specific drawing's id must be under `<pack id>/`, and a stock one under `stock/` or `house/` (§13.2's wording, made a check). The pack ids `stock` and `house` are reserved.
+  - Each length's reel must be exactly `reels/<length>.reel` (§13.1), and its `catalogue` exactly `"../catalogue"`, so a reel always draws from the pack's own `catalogue/` (an independent review found that a reel elsewhere could point `../catalogue` at another folder). `cover.png` must be a PNG 1280 wide, within 5 MB. `pack.json`'s unknown fields are problems, as in reels.
+  - A stock drawing is licensed if its recipe or its catalogue entry has a licence.
+  - A stock clash needs a store to compare with, so `--check` alone can't find one; `--check --root` and install can.
+  - "A reel the owner saved" is given to `remove` by its caller as `savedReelUses`; the CLI gives none, as there is no reel maker yet.
+  - `needs` is checked for its form only; nothing compares it with Staged's version yet (G1).
+  - `resolve` is a store function; the player is unchanged, since a checked pack holds every drawing its reels use.
+**Why:** P2's brief and §13. One checks function and one merge path keep bundled and added packs alike (§13.4). Building in `.work/` on the root's own volume makes each move a single rename, and building the whole catalogue beside the old one makes its change one swap.
+**Alternatives:** Moving stock drawings into `Catalogue/` one file at a time (not atomic). Keeping no index and hashing `Catalogue/` on every install (slower; the index also says which packs hold each drawing). Reference-counting saved reels inside the store (there are no saved reels yet).
+**Consequences:**
+- Every install copies `Catalogue/` once (an APFS clone, so cheap at today's sizes).
+- An `.work/` left by a crash is cleared the next time the store opens.
+- The fixtures in `Tests/packs/` are made by `scripts/make-pack-fixtures.py` (never by hand). Plan 9's reel uses no stock, so the script places two house stock drawings (a television and a saloon car) in its scenes, and also builds a second good pack, `house-stock`, for the shared-stock tests. The stock-clash fixture is a version 2 of Plan 9, so it is offered as an update.
+- HouseStyle's P1 writes packs to this layout; the manifest format above is its contract.
+**Verified:** see the P2 hand-back in the tracker: `ReelPackTests`; the CLI on every fixture; an install, list and remove round trip; the gate; existing stills byte-identical.

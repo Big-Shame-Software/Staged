@@ -1,0 +1,330 @@
+{
+ "format": "staging/2",
+ "title": "Plan 9 from Outer Space",
+ "credit": "HouseStyle's sample production of Plan 9 from Outer Space, from the public-domain film.",
+ "catalogue": "../catalogue",
+ "places": {
+  "introduction": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "paper",
+    "floor": "boards"
+   }
+  },
+  "sighting": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "metal",
+    "floor": "plate",
+    "openings": [
+     {
+      "cx": 888,
+      "w": 206,
+      "spring": 1500,
+      "ry": 4,
+      "sill": 1578
+     }
+    ],
+    "view": {
+     "time": "night"
+    }
+   }
+  },
+  "washington": {
+   "frame": "open",
+   "time": "day"
+  },
+  "plan-nine": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "metal",
+    "floor": "plate"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "introduction",
+   "title": "The narrator's account",
+   "place": "introduction",
+   "time": "dim",
+   "camera": {
+    "x": 380,
+    "y": 1380,
+    "w": 760
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/television",
+     "x": 400,
+     "y": 1745
+    },
+    {
+     "use": "plan-9/interiors/bookcase",
+     "x": 470,
+     "y": 1700
+    },
+    {
+     "use": "plan-9/interiors/desk-chair",
+     "x": 820,
+     "y": 1745
+    },
+    {
+     "use": "plan-9/interiors/narrator-s-desk",
+     "x": 720,
+     "y": 1775,
+     "variant": "LIT",
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "the-narrator": {
+     "use": "plan-9/cast/the-narrator",
+     "holds": {
+      "use": "plan-9/interiors/manuscript-page",
+      "hand": "near"
+     }
+    }
+   },
+   "start": {
+    "the-narrator": [
+     790,
+     1745
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-narrator",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "arm-near": 70,
+      "elbow-near": 30
+     }
+    }
+   ]
+  },
+  {
+   "id": "sighting",
+   "title": "A disc beside the airliner",
+   "place": "sighting",
+   "time": "lit",
+   "camera": {
+    "x": 440,
+    "y": 1370,
+    "w": 760
+   },
+   "pieces": [
+    {
+     "use": "plan-9/settings/flying-saucer",
+     "x": 840,
+     "y": 1556,
+     "scale": 0.2
+    },
+    {
+     "use": "plan-9/interiors/flight-windows",
+     "x": 760,
+     "y": 1580
+    },
+    {
+     "use": "plan-9/interiors/instrument-panel",
+     "x": 760,
+     "y": 1745
+    },
+    {
+     "use": "plan-9/interiors/pilot-s-seat",
+     "x": 640,
+     "y": 1760
+    },
+    {
+     "use": "plan-9/interiors/control-column",
+     "x": 700,
+     "y": 1765,
+     "layer": 2
+    }
+   ],
+   "actors": {
+    "jeff-trent": {
+     "use": "plan-9/cast/jeff-trent",
+     "layer": 1
+    }
+   },
+   "start": {
+    "jeff-trent": [
+     642,
+     1760
+    ]
+   },
+   "actions": [
+    {
+     "actor": "jeff-trent",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "sit",
+      "arm-near": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "washington",
+   "title": "Discs over Washington",
+   "place": "washington",
+   "time": "day",
+   "camera": {
+    "x": 130,
+    "y": 860,
+    "w": 1500
+   },
+   "pieces": [
+    {
+     "use": "plan-9/settings/government-building",
+     "x": 420,
+     "y": 1690
+    },
+    {
+     "use": "stock/settings/saloon-car",
+     "x": 900,
+     "y": 1690
+    },
+    {
+     "use": "plan-9/settings/flying-saucer",
+     "x": 250,
+     "y": 1220,
+     "scale": 0.35,
+     "layer": 1
+    },
+    {
+     "use": "plan-9/settings/flying-saucer",
+     "x": 700,
+     "y": 1140,
+     "scale": 0.35,
+     "layer": 1
+    },
+    {
+     "use": "plan-9/settings/flying-saucer",
+     "x": 1150,
+     "y": 1220,
+     "scale": 0.35,
+     "layer": 1
+    }
+   ]
+  },
+  {
+   "id": "plan-nine",
+   "title": "Inside the saucer",
+   "place": "plan-nine",
+   "time": "lit",
+   "camera": {
+    "x": 250,
+    "y": 1350,
+    "w": 1050
+   },
+   "pieces": [
+    {
+     "use": "plan-9/interiors/saucer-hatch",
+     "x": 330,
+     "y": 1662
+    },
+    {
+     "use": "plan-9/interiors/hill-screen",
+     "x": 780,
+     "y": 1560
+    },
+    {
+     "use": "plan-9/interiors/relay-cabinet",
+     "x": 1120,
+     "y": 1710,
+     "variant": "LIT"
+    },
+    {
+     "use": "plan-9/interiors/control-desk",
+     "x": 700,
+     "y": 1765
+    }
+   ],
+   "actors": {
+    "colonel-edwards": {
+     "use": "plan-9/cast/colonel-edwards"
+    },
+    "jeff-trent": {
+     "use": "plan-9/cast/jeff-trent"
+    },
+    "lieutenant-harper": {
+     "use": "plan-9/cast/lieutenant-harper"
+    },
+    "eros": {
+     "use": "plan-9/cast/eros",
+     "holds": {
+      "use": "plan-9/interiors/hand-control",
+      "hand": "near"
+     }
+    },
+    "tanna": {
+     "use": "plan-9/cast/tanna"
+    }
+   },
+   "start": {
+    "colonel-edwards": [
+     470,
+     1760
+    ],
+    "jeff-trent": [
+     400,
+     1770
+    ],
+    "lieutenant-harper": [
+     330,
+     1775
+    ],
+    "eros": [
+     950,
+     1760
+    ],
+    "tanna": [
+     1040,
+     1765
+    ]
+   },
+   "actions": [
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "advance"
+    },
+    {
+     "actor": "jeff-trent",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "lieutenant-harper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "arm-near": 95,
+      "elbow-near": 10
+     },
+     "facing": "left"
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  }
+ ]
+}
+

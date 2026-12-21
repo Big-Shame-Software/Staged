@@ -1,0 +1,17 @@
+{
+ "format": "reel-pack/1",
+ "id": "house-stock",
+ "version": 1,
+ "title": "House stock",
+ "credit": "HouseStyle's sample production of House stock, from the public-domain story.",
+ "licence": null,
+ "needs": "0.1",
+ "lengths": [
+  {
+   "length": "full",
+   "reel": "reels/full.reel",
+   "seconds": 9,
+   "spoilers": false
+  }
+ ]
+}

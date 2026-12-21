@@ -1,0 +1,235 @@
+{
+ "format": "house-recipe/1",
+ "name": "Television (redrawn)",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#d8cdb2",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 50,
+  "h": 45
+ },
+ "variants": [
+  "ON"
+ ],
+ "pieces": [
+  {
+   "id": "pad",
+   "name": "soft corner block",
+   "path": "M18 0H82Q100 0 100 18V82Q100 100 82 100H18Q0 100 0 82V18Q0 0 18 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "slope",
+   "name": "wide foot block",
+   "path": "M18 0H82L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "tube",
+   "name": "curved screen",
+   "path": "M15 5Q50 -5 85 5Q98 7 99 25Q101 50 99 75Q98 93 85 95Q50 105 15 95Q2 93 1 75Q-1 50 1 25Q2 7 15 5Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pad",
+     "x": 475,
+     "y": 935,
+     "w": 50,
+     "h": 39,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 954.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "slope",
+     "x": 480,
+     "y": 973,
+     "w": 8,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 484,
+      "y": 976.5
+     }
+    },
+    {
+     "piece": "slope",
+     "x": 512,
+     "y": 973,
+     "w": 8,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 516,
+      "y": 976.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tube",
+     "x": 478,
+     "y": 939,
+     "w": 35,
+     "h": 30,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 495.5,
+      "y": 954
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 514,
+     "y": 939,
+     "w": 1.5,
+     "h": 30,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 514.75,
+      "y": 954
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 517,
+     "y": 942,
+     "w": 5,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 519.5,
+      "y": 944.5
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 517,
+     "y": 951,
+     "w": 5,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 519.5,
+      "y": 953.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 517,
+     "y": 961,
+     "w": 5,
+     "h": 1.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 519.5,
+      "y": 961.75
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 517,
+     "y": 965,
+     "w": 5,
+     "h": 1.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 519.5,
+      "y": 965.75
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "ON",
+   "add": [
+    {
+     "piece": "tube",
+     "x": 480,
+     "y": 941,
+     "w": 31,
+     "h": 26,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 495.5,
+      "y": 954
+     }
+    }
+   ]
+  }
+ ]
+}

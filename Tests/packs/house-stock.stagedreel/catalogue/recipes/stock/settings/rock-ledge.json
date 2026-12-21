@@ -1,0 +1,86 @@
+{
+ "format": "house-recipe/1",
+ "name": "Rock ledge",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#8a7f74",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 230,
+  "h": 165
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "step",
+   "name": "stepped block",
+   "path": "M0 100V58H23V27H48V0H100V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "crag",
+   "name": "chipped stone",
+   "path": "M0 100L4 42L21 9L61 0L90 16L100 62L94 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "step",
+     "x": 395,
+     "y": 815,
+     "w": 220,
+     "h": 165,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 505,
+      "y": 897.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": []
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "crag",
+     "x": 385,
+     "y": 894,
+     "w": 91,
+     "h": 86,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 430.5,
+      "y": 937
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": []
+  }
+ ]
+}

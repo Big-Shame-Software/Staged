@@ -1,0 +1,405 @@
+{
+ "format": "house-catalogue/1",
+ "about": "The drawings this pack's reels use (reel-pack/1).",
+ "productions": [
+  {
+   "id": "plan-9",
+   "drawings": [
+    {
+     "name": "Colonel Edwards",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/colonel-edwards.json",
+     "size": {
+      "w": 54,
+      "h": 117
+     },
+     "variants": [],
+     "used_in": [
+      "battery",
+      "plan-nine",
+      "search"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Eros",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/eros.json",
+     "size": {
+      "w": 48,
+      "h": 116
+     },
+     "variants": [],
+     "used_in": [
+      "order",
+      "plan-nine"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Jeff Trent",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/jeff-trent.json",
+     "size": {
+      "w": 53.0,
+      "h": 118
+     },
+     "variants": [],
+     "used_in": [
+      "plan-nine",
+      "search",
+      "sighting"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Lieutenant Harper",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/lieutenant-harper.json",
+     "size": {
+      "w": 54,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "plan-nine",
+      "search"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Tanna",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/tanna.json",
+     "size": {
+      "w": 38,
+      "h": 110
+     },
+     "variants": [],
+     "used_in": [
+      "order",
+      "plan-nine"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "The Narrator",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/plan-9/cast/the-narrator.json",
+     "size": {
+      "w": 43,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "introduction"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Bookcase",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/bookcase.json",
+     "size": {
+      "w": 116,
+      "h": 144
+     },
+     "variants": [],
+     "used_in": [
+      "introduction"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Control column",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/control-column.json",
+     "size": {
+      "w": 40,
+      "h": 72
+     },
+     "variants": [],
+     "used_in": [
+      "sighting"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Control desk",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/control-desk.json",
+     "size": {
+      "w": 214,
+      "h": 98
+     },
+     "variants": [],
+     "used_in": [
+      "plan-nine"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Desk chair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/desk-chair.json",
+     "size": {
+      "w": 48,
+      "h": 64
+     },
+     "variants": [],
+     "used_in": [
+      "introduction"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Flight windows",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/flight-windows.json",
+     "size": {
+      "w": 256,
+      "h": 85
+     },
+     "variants": [],
+     "used_in": [
+      "sighting"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Hand control",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/hand-control.json",
+     "size": {
+      "w": 14,
+      "h": 25
+     },
+     "variants": [],
+     "used_in": [
+      "plan-nine"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Hill screen",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/hill-screen.json",
+     "size": {
+      "w": 130,
+      "h": 86
+     },
+     "variants": [],
+     "used_in": [
+      "plan-nine"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Instrument panel",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/instrument-panel.json",
+     "size": {
+      "w": 250,
+      "h": 76
+     },
+     "variants": [],
+     "used_in": [
+      "sighting"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Manuscript page",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/manuscript-page.json",
+     "size": {
+      "w": 17,
+      "h": 22
+     },
+     "variants": [],
+     "used_in": [
+      "introduction"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Narrator's desk",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/narrator-s-desk.json",
+     "size": {
+      "w": 168,
+      "h": 85
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "introduction"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Pilot's seat",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/pilot-s-seat.json",
+     "size": {
+      "w": 47,
+      "h": 91
+     },
+     "variants": [],
+     "used_in": [
+      "sighting"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Relay cabinet",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/relay-cabinet.json",
+     "size": {
+      "w": 88,
+      "h": 145
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "plan-nine"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Saucer hatch",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/saucer-hatch.json",
+     "size": {
+      "w": 100,
+      "h": 170
+     },
+     "variants": [],
+     "used_in": [
+      "plan-nine"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Flying saucer",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/flying-saucer.json",
+     "size": {
+      "w": 560,
+      "h": 237
+     },
+     "variants": [
+      "LANDED",
+      "GLOW",
+      "FIRE"
+     ],
+     "used_in": [
+      "battery",
+      "fire",
+      "search",
+      "sighting",
+      "washington"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Government building",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/plan-9/settings/government-building.json",
+     "size": {
+      "w": 992,
+      "h": 854
+     },
+     "variants": [],
+     "used_in": [
+      "washington"
+     ],
+     "status": "approved",
+     "share": "specific"
+    }
+   ]
+  },
+  {
+   "id": "stock",
+   "drawings": [
+    {
+     "name": "Television",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/television.json",
+     "size": {
+      "w": 50,
+      "h": 45
+     },
+     "variants": [
+      "ON"
+     ],
+     "used_in": [
+      "room"
+     ],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Saloon car",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/saloon-car.json",
+     "size": {
+      "w": 300,
+      "h": 100
+     },
+     "variants": [],
+     "used_in": [
+      "road"
+     ],
+     "status": "approved",
+     "share": "stock"
+    }
+   ]
+  }
+ ]
+}

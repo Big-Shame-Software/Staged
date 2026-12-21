@@ -1,0 +1,50 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M1 problems",
+  "credit": "A test reel from the test catalogue.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": { "den": { "frame": "room", "time": "lit", "room": { "wall": "plaster", "floor": "boards" } } },
+  "scenes": [
+    {
+      "id": "bad", "title": "Things that cannot be done", "place": "den",
+      "pieces": [
+        { "id": "gun", "use": "turk-street/interiors/revolver", "x": 600, "y": 1770 },
+        { "id": "candle", "use": "treasure-island/interiors/candle", "x": 800, "y": 1770, "variant": "LIT" },
+        { "id": "statue", "use": "turk-street/cast/tai", "x": 1000, "y": 1770 },
+        { "id": "bag", "use": "turk-street/interiors/travelling-bag", "x": 1100, "y": 1770 }
+      ],
+      "actors": {
+        "a": { "use": "turk-street/cast/tai" },
+        "b": { "use": "turk-street/cast/elvira" },
+        "c": { "use": "turk-street/cast/hook" },
+        "d": { "use": "turk-street/cast/thomas-quarre", "holds": { "use": "turk-street/interiors/pistol" } }
+      },
+      "start": { "a": [550, 1775], "b": [700, 1775], "c": [580, 1775], "d": [900, 1775] },
+      "actions": [
+        { "actor": "a", "verb": "take", "what": "nothing-here", "seconds": 2 },
+        { "actor": "a", "verb": "take", "what": "statue", "seconds": 2 },
+        { "actor": "a", "verb": "take", "what": "candle", "seconds": 2 },
+        { "actor": "a", "verb": "take", "what": "gun", "seconds": 2 },
+        { "actor": "b", "verb": "give", "to": "ghost", "seconds": 2 },
+        { "actor": "b", "verb": "give", "to": "b", "seconds": 2 },
+        { "actor": "b", "verb": "give", "to": "a", "seconds": 2 },
+        { "actor": "b", "verb": "sit", "on": "statue", "seconds": 2 },
+        { "actor": "b", "verb": "sit", "on": "nowhere", "seconds": 2 },
+        { "actor": "b", "verb": "walk", "to": [750, 1775], "on": "gun", "seconds": 2 },
+        { "actor": "b", "verb": "stand", "what": "gun", "seconds": 1 },
+        { "actor": "c", "verb": "stand", "seconds": 3 },
+        { "actor": "c", "verb": "take", "what": "gun", "seconds": 2 },
+        { "actor": "d", "verb": "take", "what": "bag", "seconds": 4 },
+        { "actor": "d", "verb": "give", "to": "a", "seconds": 3 }
+      ]
+    },
+    {
+      "id": "setting", "title": "A setting drawn as a prop is no seat", "place": "den",
+      "pieces": [ { "id": "hill", "use": "plan-9/settings/cemetery-hill", "x": 100, "y": 1780 } ],
+      "actors": { "e": { "use": "turk-street/cast/tai" } },
+      "start": { "e": [300, 1780] },
+      "actions": [ { "actor": "e", "verb": "sit", "on": "hill", "seconds": 2 } ]
+    }
+  ]
+}

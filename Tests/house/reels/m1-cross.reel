@@ -1,0 +1,45 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M1 crossing notes",
+  "credit": "A test reel from the test catalogue.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": { "den": { "frame": "room", "time": "lit", "room": { "wall": "plaster", "floor": "boards" } } },
+  "scenes": [
+    {
+      "id": "through", "title": "Through the chair", "place": "den",
+      "pieces": [ { "id": "chair", "use": "frankenstein/interiors/chair", "x": 500, "y": 1770 } ],
+      "actors": { "tai": { "use": "turk-street/cast/tai" } },
+      "start": { "tai": [300, 1775] },
+      "actions": [ { "actor": "tai", "verb": "walk", "to": [800, 1775], "seconds": 4 } ]
+    },
+    {
+      "id": "up-to", "title": "Up to the chair", "place": "den",
+      "pieces": [ { "id": "chair", "use": "frankenstein/interiors/chair", "x": 500, "y": 1770 } ],
+      "actors": { "tai": { "use": "turk-street/cast/tai" } },
+      "start": { "tai": [300, 1775] },
+      "actions": [ { "actor": "tai", "verb": "walk", "to": [440, 1775], "seconds": 4 } ]
+    },
+    {
+      "id": "other-line", "title": "Behind the chair", "place": "den",
+      "pieces": [ { "id": "chair", "use": "frankenstein/interiors/chair", "x": 500, "y": 1770 } ],
+      "actors": { "tai": { "use": "turk-street/cast/tai" } },
+      "start": { "tai": [300, 1730] },
+      "actions": [ { "actor": "tai", "verb": "walk", "to": [800, 1730], "seconds": 4 } ]
+    },
+    {
+      "id": "other-layer", "title": "In another layer", "place": "den",
+      "pieces": [ { "id": "chair", "use": "frankenstein/interiors/chair", "x": 500, "y": 1770 } ],
+      "actors": { "tai": { "use": "turk-street/cast/tai", "layer": 1 } },
+      "start": { "tai": [300, 1775] },
+      "actions": [ { "actor": "tai", "verb": "walk", "to": [800, 1775], "seconds": 4 } ]
+    },
+    {
+      "id": "back", "title": "Back through a piece with no id", "place": "den",
+      "pieces": [ { "use": "turk-street/interiors/settee", "x": 500, "y": 1770 } ],
+      "actors": { "tai": { "use": "turk-street/cast/tai" } },
+      "start": { "tai": [800, 1770] },
+      "actions": [ { "actor": "tai", "verb": "walk", "to": [300, 1770], "seconds": 4 } ]
+    }
+  ]
+}

@@ -228,3 +228,35 @@ Source: HouseStyle staged/TRACKER.md, "Carried into later chunks" (chunk 2 revie
 ## [task] recipe-review-suspicions: Unconfirmed reviewer suspicions in the starter recipe engine {area: Engine, tags: recipes, opened: 2026-12-20}
 From chunk 2's review, none confirmed: horizon numbers baked into `stove` and `room-window` (fine while `horizon` is a constant); the ink-name table needs a test that it covers every ink; `when: {open: true}` may never match; a recipe trait named `time` or `open` may override the scene's; trait defaults are not validated; `Recipe.size` is read at the default height; recipes are parsed per frame. Each needs a test or a reading before it is fixed or closed. Not settled by the house-style work (house reels use HouseRecipe).
 Source: HouseStyle staged/TRACKER.md, "Carried into later chunks" (chunk 2 review)
+
+## [task] house-carry-put: House reels play `carry` and `put` (FORMAT-2 §4.4) {area: Engine, tags: house, motion, opened: 2026-12-20}
+M1 plays take and give (D-0040). `carry` (walk to `to` holding the prop; a large prop in both arms) and `put` (set it down at `to`, where it stays) are not played yet; `--check` should also report a carry with nothing in the hand.
+Source: M1-BRIEF.md (out of scope, "write them in BACKLOG.md")
+
+## [task] house-seat-point: Seats from a `seat` point in the recipe {area: Engine, tags: house, motion, opened: 2026-12-20}
+A sitter goes on the seat piece's ground line, and any interiors drawing (or a prop that isn't cast, settings or animals) counts as a seat (D-0040). That is a stand-in. When HouseStyle adds a `seat` point to `house-recipe/1` (asked for in M1's hand-back), seat height and "is this a seat" should come from it.
+Source: M1, PM's ruling on seats (2026-12-20)
+
+## [idea] house-ground-sit: A seated-on-the-ground pose {area: Engine, tags: house, motion, opened: 2026-12-20}
+A sit with no `on`, or `on: "ground"`, uses the chair `sit` pose where the actor stands, so it sits on thin air. The owner accepted that for now (deck `m1-motion-2026-12-20`). FORMAT-2 §4.1 plans drawn poses for seated on the ground, side and front, each approved in Lightbox.
+Source: M1 clips deck, question sit-nothing
+
+## [task] house-held-prop-scale: A held prop is drawn at the actor's scale {area: Engine, tags: house, motion, opened: 2026-12-20}
+HouseScene draws `holds` at the actor's scale, so a piece placed at another scale changes size when picked up. `--check` notes it (D-0040). A `scale` in `holds` (HouseScene and HouseRig) would keep its size.
+Source: M1 clips deck, question take (owner: "changes size")
+
+## [task] house-taken-piece-reuse: A picked-up piece still counts as a seat, and as furniture to walk through {area: Engine, tags: house, motion, opened: 2026-12-20}
+A piece hidden by a take can still be named by a later sit `on`, and a later walk through its old place is still noted as a crossing. A piece someone is sitting on can be taken. Edge cases, no crash (M1 review).
+Source: M1 independent review (LOW-5), implementer's note
+
+## [task] walk-foot-creep: The planted foot creeps forward in the matched walk {area: Engine, tags: house, motion, opened: 2026-12-20}
+Measured in M1: during a stance the lower foot never slides back but moves forward by up to twice the body's step, stopping dead once per stride (D-0026's matched law). The owner accepted the walk clip as it is (deck `m1-motion-2026-12-20`). For M2, which takes on the accepted motion clips.
+Source: M1, HouseMotionTests feet test
+
+## [task] rig-arm-under-coat: A near arm drawn under the body garment {area: Engine, tags: house, rig, opened: 2026-12-20}
+In drawings whose `arm-near` comes in an earlier step than `garment-body` (Tai, Jim Hawkins and others), a raised arm passes under the coat. The rig keeps HouseStyle's draw order (BACK_FIRST, D-0086), so existing frames have it too. The owner saw it in M1's ease clip; the PM made it chunk R1, for HouseStyle and Staged together, with re-baselined frames.
+Source: M1 clips deck, question ease (owner: "the arm moves under the cloak not over"); TRACKER chunk R1
+
+## [idea] house-animal-pose-ease: Animal poses ease too {area: Engine, tags: house, motion, opened: 2026-12-20}
+People's poses ease over 0.4 s (D-0040); animals change at once, since `HouseAnimalPose` has no blend.
+Source: M1 design

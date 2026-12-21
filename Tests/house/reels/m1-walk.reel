@@ -1,0 +1,51 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M1 walk",
+  "credit": "A test reel from the test catalogue.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": { "den": { "frame": "room", "time": "lit", "room": { "wall": "plaster", "floor": "boards" } } },
+  "scenes": [
+    {
+      "id": "walk-tai", "title": "Walking", "place": "den",
+      "actors": { "tai": { "use": "turk-street/cast/tai" } },
+      "start": { "tai": [200, 1760] },
+      "actions": [ { "actor": "tai", "verb": "walk", "to": [900, 1760], "seconds": 5 } ]
+    },
+    {
+      "id": "walk-jim", "title": "Standing up to walk", "place": "den",
+      "actors": { "jim": { "use": "treasure-island/cast/jim-hawkins" } },
+      "start": { "jim": [100, 1790] },
+      "actions": [
+        { "actor": "jim", "verb": "stand", "pose": "point", "seconds": 2 },
+        { "actor": "jim", "verb": "walk", "to": [700, 1790], "seconds": 5 },
+        { "actor": "jim", "verb": "stand", "pose": "plead", "seconds": 2 }
+      ]
+    },
+    {
+      "id": "ease", "title": "Poses hold and ease", "place": "den",
+      "actors": {
+        "tai": { "use": "turk-street/cast/tai" },
+        "jim": { "use": "treasure-island/cast/jim-hawkins" }
+      },
+      "start": { "tai": [300, 1775], "jim": [700, 1775] },
+      "actions": [
+        { "actor": "tai", "verb": "stand", "seconds": 1 },
+        { "actor": "tai", "verb": "stand", "pose": "point", "seconds": 2 },
+        { "actor": "tai", "verb": "use", "seconds": 2 },
+        { "actor": "tai", "verb": "stand", "seconds": 2 },
+        { "actor": "jim", "verb": "stand", "pose": "point", "seconds": 3 },
+        { "actor": "jim", "verb": "eat", "pose": "listen", "seconds": 2 }
+      ]
+    },
+    {
+      "id": "short", "title": "A walk shorter than the stand-up", "place": "den",
+      "actors": { "jim": { "use": "treasure-island/cast/jim-hawkins" } },
+      "start": { "jim": [100, 1790] },
+      "actions": [
+        { "actor": "jim", "verb": "stand", "pose": "point", "seconds": 2 },
+        { "actor": "jim", "verb": "walk", "to": [160, 1790], "seconds": 0.4 }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,8 @@ public enum StageReference {
         public let problems: [String]
         public let fallbacks: [String]
         public let scenes: Int
+        /// Things worth a look that are no mistake (a house reel's walk through a chair, a seat that was taken); printed, never counted.
+        public var notes: [String] = []
     }
 
     /// The named spots, grouped by the kind of place that has them. `needs` is the feature a spot comes with ("" when the
@@ -305,7 +307,14 @@ public enum StageReference {
         out.append("- **start**: each actor's place: `[x, y]`, or `{ \"on\": a piece's id, \"x\": … }` to stand on that piece's outline.")
         out.append("- **actions**: in order for each actor, with \(list(HouseReel.actionKeys)). `seconds` defaults to \(Int(HouseReel.defaultSeconds)) and is at most \(Int(StagePlay.maxActionSeconds)). `facing` is `left` or `right`.")
         out.append("")
-        out.append("A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` or `run` walks from where the actor is to `to`, in a straight line over `seconds`, facing the way it goes; every other verb stands where the actor is, in the action's `pose`, or upright with none. An actor stands in its last pose and facing before its first action and after its last. A scene lasts as long as its busiest actor's actions added together, and at least 1 second.")
+        out.append("A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` or `run` walks from where the actor is to `to`, in a straight line over `seconds`, facing the way it goes; `sit`, `take` and `give` are below; every other verb stands where the actor is, in the action's `pose`. An actor keeps its last pose and facing after its last action. A scene lasts as long as its busiest actor's actions added together, and at least 1 second.")
+        out.append("")
+        out.append("**Poses hold and ease.** An actor keeps its pose until another action gives it one, and a pose change eases in over \(HouseReel.poseEase) seconds (a pose at time 0 is there at once). `stand` with no pose stands upright; `use`, `eat`, `fight`, `build` and `wag` change the pose only if they give one. A walk that starts from a pose first stands up in place for \(HouseReel.poseEase) seconds, as part of its `seconds`, and stops by easing out of its stride into the next pose.")
+        out.append("")
+        out.append("- **sit**: `on` is a piece's `id`, or `ground`. With a piece, the actor walks to it, turns to face as the piece does (or as `facing` says) and sits. Drawings under `interiors`, and props that are not under `cast`, `settings` or `animals`, are seats; the sitter stands on the seat piece's ground line, hips over the middle of its drawing. A second sitter on a seat that is taken sits on the ground in front of it, and a note says so. With no `on`, or `ground`, the actor sits where it is, in the `sit` pose or the action's `pose`. A seated actor stays seated through actions that give no pose, and stands up before it walks.")
+        out.append("- **take**: `what` is a piece's `id`: an `interiors` or prop drawing with no `variant`, held by no one. If the actor's hip is farther than \(Int(HouseReel.takeReach)) units from the middle of the piece it first walks to it (a seated actor does not walk, and so must be within reach). Over the last \(HouseReel.reachSeconds) second(s) the near hand (a reach always uses the near arm) goes to the prop's grip, leaning or crouching if it must (a seated actor keeps its legs), and the prop is in the hand from the middle of the reach. A held prop is drawn at the actor's size, so give the piece the actor's `scale`: a note says when they differ. With no `what` it only reaches.")
+        out.append("- **give**: `to` is another actor's name. At the middle of the reach the prop passes from the giver's hand to the receiver's, if the receiver is within \(Int(HouseReel.giveReach)) units and its hand is empty. Both reach to a point between them, and the receiver turns to face the giver until its next action. A receiver who is walking leaves the give a gesture. With no `to`, it only reaches. A giver never walks to its receiver.")
+        out.append("- **notes**: `--check` prints each note on its own line before the summary, and they are not problems. A note says a walk passes through a seat or prop (an `interiors` or prop piece on the same layer, within \(Int(HouseReel.onLine)) units of the walk's ground line), a seat was taken, a reach that falls short of its prop, or a taken piece whose scale is not the taker's.")
         out.append("")
         out.append("Person poses: \(list(HousePose.named.keys.sorted())). A pose is a name, or `{ \"name\": …, joint: degrees }`; the joints are \(list(HousePose.jointNames.sorted())).")
         out.append("")

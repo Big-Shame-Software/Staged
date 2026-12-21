@@ -23,12 +23,29 @@ public final class HouseReel {
     public static let actorKeys = ["use", "scale", "variant", "head", "glow", "layer", "holds", "far"]
     public static let holdKeys = ["use", "hand", "glow"]
     public static let startKeys = ["on", "x"]
-    public static let actionKeys = ["actor", "verb", "to", "seconds", "pose", "facing"]
+    public static let actionKeys = ["actor", "verb", "to", "seconds", "pose", "facing", "on", "what"]
     public static let cameraKeys = ["x", "y", "w", "fit", "pad"]
     public static let maxScenes = 500, maxItems = 500, maxActions = 5000, maxBytes = 5_000_000
     /// Pieces and actors over the whole reel; a reel with more is refused.
     public static let maxReelItems = 20_000, maxProblems = 200
     public static let defaultSeconds = 3.0
+    /// Seconds a pose takes to change, and a stand-up (FORMAT-2 4.1).
+    public static let poseEase = 0.4
+    /// Seconds of the reach in a take or a give, or all that is left of the action if that is less.
+    public static let reachSeconds = 1.0
+    /// World units: a take is "there" when the actor's hip is this near the prop's middle.
+    public static let takeReach: CGFloat = 60
+    /// World units: a give is "there" when the two hips are this near, with the ground within 30.
+    public static let giveReach: CGFloat = 80
+    /// World units: how far a piece's ground line may be from a walk's ends for the crossing note.
+    public static let onLine: CGFloat = 8
+    /// World units: a reach that ends farther than this from where it should is noted.
+    public static let reachMiss: CGFloat = 15
+    /// Degrees: the most a reach leans forward. At 40 a standing actor's hand stopped about 13 units short of a prop on the
+    /// floor, and the owner saw the prop jump to the hand (deck m1-motion-2026-12-20); at 70, kneeling, it reaches.
+    public static let reachLeanMax: CGFloat = 70
+    /// Reaches worked out in one reel; the rest reach straight out (the search costs time, and a reel may be hostile).
+    public static let maxReachSolves = 500
 
     /// Whether a reel's top level is a house reel: `staging/2`, and at least one place with a `frame`.
     public static func isHouseReel(_ top: [String: Any]) -> Bool {
@@ -49,7 +66,7 @@ public final class HouseReel {
 
     // MARK: what a reel holds
 
-    enum ActorPose { case person(HousePose), animal(HouseAnimalPose) }
+    enum ActorPose: Equatable { case person(HousePose), animal(HouseAnimalPose) }
 
     /// One action of one actor, placed on the scene's clock.
     struct Seg {
@@ -59,7 +76,23 @@ public final class HouseReel {
         var dist0: CGFloat      // drawing units walked before this action (world distance over scale)
         var length: CGFloat     // this action's world distance
         var flip: Bool
-        var pose: ActorPose?
+        var pose: ActorPose?    // the pose held, or eased to
+        /// A pose that eases from `poseFrom` to `pose` between `e0` and `e1` (smoothstep); none when `e1 <= e0`.
+        var poseFrom: ActorPose? = nil
+        var e0 = 0.0, e1 = 0.0
+        /// The reach of a take or a give: the near arm swings out and back between these times.
+        var reach: (from: Double, to: Double)? = nil
+        /// Where the reach goes: the pose at full reach (a take's hand on the prop). None: the near arm swings out a fixed way.
+        var reachPose: HousePose? = nil
+        var n = 0               // the action it belongs to, from 1
+    }
+
+    /// A reach laid over an actor's segments by what another actor does (a give), and a facing kept for a while.
+    struct Overlay {
+        var from: Double, to: Double
+        var pose: HousePose
+        var flip: Bool?
+        var flipUntil: Double
     }
 
     struct Actor {
@@ -70,6 +103,13 @@ public final class HouseReel {
         var index: Int          // where its item sits in the scene's item list
         var start: CGPoint
         var segs: [Seg]
+        var layer: CGFloat = 0
+        var use = ""                   // its drawing's catalogue path
+        var holds0: [String: Any]? = nil        // what it holds at the start
+        /// What it holds from each time on (only when it picks up or hands over something).
+        var holdsAt: [(t: Double, holds: [String: Any]?)] = []
+        var overlays: [Overlay] = []
+        var hipL: CGFloat = 0, hipR: CGFloat = 0, width: CGFloat = 0     // hip x and drawn width, from the left edge, in world units
     }
 
     struct Plan {
@@ -79,6 +119,8 @@ public final class HouseReel {
         var base: [[String: Any]]
         var actors: [Actor]
         var hasCamera: Bool
+        /// Pieces picked up: the item, the time from which it is left out, and the build pieces to skip.
+        var hidden: [(index: Int, from: Double, skip: [Int])] = []
     }
 
     public let title: String
@@ -90,6 +132,8 @@ public final class HouseReel {
     public let problems: [String]
     /// Words the reel wrote that were read as another (a verb by meaning or typo).
     public let fallbacks: [String]
+    /// Things the check mentions that are not mistakes (a walk through a chair, a seat that was taken).
+    public let notes: [String]
     /// The distinct licences of every drawing the reel uses, in first-use order.
     public let licences: [String]
     let plans: [Plan]
@@ -118,6 +162,7 @@ public final class HouseReel {
         sceneTitles = built.plans.map(\.title)
         problems = L.reported
         fallbacks = L.fallbacks
+        notes = L.notes
         recipes = L.recipes
         licences = built.licences
     }
@@ -134,7 +179,7 @@ public final class HouseReel {
             for i in 0..<r.sceneCount where r.image(scene: i, t: r.duration(scene: i) / 2) == nil {
                 problems.append("scene \(r.sceneIDs[i]) could not be drawn")
             }
-            return StageReference.Check(problems: problems, fallbacks: r.fallbacks, scenes: scenes)
+            return StageReference.Check(problems: problems, fallbacks: r.fallbacks, scenes: scenes, notes: r.notes)
         } catch {
             return StageReference.Check(problems: ["the app will not open the file: \((error as? StageError)?.message ?? "\(error)")"],
                                         fallbacks: [], scenes: scenes)
@@ -166,7 +211,11 @@ public final class HouseReel {
             case .animal(let q)?: items[a.index]["_pose"] = q
             case nil: break
             }
+            if let h = a.holdsAt.last(where: { $0.t <= t }) {
+                items[a.index]["holds"] = h.holds                       // nil removes it
+            }
         }
+        for h in p.hidden where t >= h.from { items[h.index]["skip"] = h.skip }
         var scene = p.template
         scene.items = items
         return try scene.render({ key in
@@ -175,17 +224,58 @@ public final class HouseReel {
         }, layoutOnly: layoutOnly)
     }
 
+    /// The last segment that has started by t (the segments run in time order), by halving.
+    static func lastSeg(_ segs: [Seg], _ t: Double) -> Int? {
+        var lo = 0, hi = segs.count
+        while lo < hi { let mid = (lo + hi) / 2; if segs[mid].t0 <= t { lo = mid + 1 } else { hi = mid } }
+        return lo > 0 ? lo - 1 : nil
+    }
+
     /// An actor's place, facing and pose at scene time t.
-    static func state(_ a: Actor, _ t: Double) -> (pos: CGPoint, flip: Bool, pose: ActorPose?) {
-        guard let k = a.segs.lastIndex(where: { $0.t0 <= t }) else { return (a.start, false, nil) }
+    static func state(_ a: Actor, _ t: Double, reach: Bool = true) -> (pos: CGPoint, flip: Bool, pose: ActorPose?) {
+        guard let k = lastSeg(a.segs, t) else { return (a.start, false, nil) }
         let s = a.segs[k]
-        guard t < s.t1 else { return (s.to, s.flip, s.walk ? nil : s.pose) }
-        guard s.walk else { return (s.from, s.flip, s.pose) }
-        let u = CGFloat((t - s.t0) / (s.t1 - s.t0))
-        let pos = CGPoint(x: s.from.x + (s.to.x - s.from.x) * u, y: s.from.y + (s.to.y - s.from.y) * u)
+        var out: (pos: CGPoint, flip: Bool, pose: ActorPose?)
+        if t >= s.t1 { out = (s.to, s.flip, s.walk ? nil : s.pose) }
+        else if !s.walk { out = (s.from, s.flip, pose(s, t, overlay: reach ? a.overlays.first { $0.from < t && t < $0.to } : nil, reach: reach)) }
+        else {
+            let u = CGFloat((t - s.t0) / (s.t1 - s.t0))
+            out = (CGPoint(x: s.from.x + (s.to.x - s.from.x) * u, y: s.from.y + (s.to.y - s.from.y) * u), s.flip, walkPose(a, s, u))
+        }
+        if let o = a.overlays.first(where: { $0.flip != nil && $0.from <= t && t < $0.flipUntil }) { out.flip = o.flip! }
+        return out
+    }
+
+    /// The walking pose a quarter of the way along a walk is, as the matched walk gives it.
+    static func walkPose(_ a: Actor, _ s: Seg, _ u: CGFloat) -> ActorPose {
         let dist = s.dist0 + u * s.length / a.scale
-        if a.recipe.kind == "animal" { return (pos, s.flip, .animal(HouseAnimalRig.walk(a.recipe, distance: dist, variants: a.variants))) }
-        return (pos, s.flip, .person(HouseRig.walk(a.recipe, distance: dist, variants: a.variants)))
+        if a.recipe.kind == "animal" { return .animal(HouseAnimalRig.walk(a.recipe, distance: dist, variants: a.variants)) }
+        return .person(HouseRig.walk(a.recipe, distance: dist, variants: a.variants))
+    }
+
+    static func smoothstep(_ u: Double) -> CGFloat { let x = CGFloat(min(1, max(0, u))); return x * x * (3 - 2 * x) }
+
+    /// The pose of a standing segment at t: its pose, or the ease toward it, with the reach of a take or give over it.
+    static func pose(_ s: Seg, _ t: Double, overlay: Overlay? = nil, reach withReach: Bool = true) -> ActorPose? {
+        var p = s.pose
+        if s.e1 > s.e0, t < s.e1 {
+            if t <= s.e0 { p = s.poseFrom }
+            else if case .person(let b) = s.pose ?? .person(HousePose()), case .person(let a) = s.poseFrom ?? .person(HousePose()) {
+                p = .person(HousePose.blend(a, b, smoothstep((t - s.e0) / (s.e1 - s.e0))))
+            }
+        }
+        guard withReach else { return p }
+        let reach = overlay.map { (from: $0.from, to: $0.to, pose: Optional($0.pose)) } ?? s.reach.map { (from: $0.from, to: $0.to, pose: s.reachPose) }
+        if let r = reach, t > r.from, t < r.to, r.to > r.from, case .person(var q) = p ?? .person(HousePose()) {
+            let w = CGFloat(sin(Double.pi * (t - r.from) / (r.to - r.from)))
+            if let target = r.pose { q = HousePose.blend(q, target, w) }
+            else {
+                q.arm[.near] = (q.arm[.near] ?? 0) + (80 - (q.arm[.near] ?? 0)) * w
+                q.elbow[.near] = (q.elbow[.near] ?? 0) + (10 - (q.elbow[.near] ?? 0)) * w
+            }
+            p = .person(q)
+        }
+        return p
     }
 
     /// Scene i at time t as a picture for the player: `width` wide at the frame's own aspect, so it shows exactly the
@@ -243,6 +333,8 @@ extension HouseReel {
         var reelItems = 0
         var tooManyItems = false
         var fallbacks: [String] = []
+        var notes: [String] = []
+        let reach = ReachSolver()
         var recipes: [String: HouseRecipe] = [:]
         var failed: [String: String] = [:]
         var dirs: [URL] = []
@@ -255,6 +347,11 @@ extension HouseReel {
             if problems.count < HouseReel.maxProblems { problems.append(s) } else { extraProblems += 1 }
         }
         var reported: [String] { extraProblems > 0 ? problems + ["and \(extraProblems) more problem(s)"] : problems }
+        /// Each note once, up to `maxProblems`; a note is no problem and no fallback.
+        mutating func note(_ s: String) {
+            guard notes.count < HouseReel.maxProblems, !notes.contains(s) else { return }
+            notes.append(s)
+        }
         mutating func fallback(_ s: String) {
             guard fallbacks.count < HouseReel.maxProblems, !fallbacks.contains(s) else { return }
             fallbacks.append(s)
@@ -415,6 +512,16 @@ extension HouseReel {
             return out
         }
 
+        /// Where a prop's grip lies when the piece stands at x, y: as HouseRig puts a held prop's grip at the hand.
+        static func gripPoint(_ r: HouseRecipe, x: CGFloat, y: CGFloat, scale: CGFloat, flip: Bool) -> CGPoint? {
+            let p = HouseRecipeDraw.placements(r).map(\.add)
+            guard !p.isEmpty else { return nil }
+            let l = p.map(\.x).min()!, rr = p.map { $0.x + $0.w }.max()!, top = p.map(\.y).min()!
+            let g = p.first { $0.part == "grip" }.map { CGPoint(x: $0.x + $0.w / 2, y: $0.y + $0.h / 2) }
+                ?? CGPoint(x: (l + rr) / 2, y: r.ground - 0.2 * (r.ground - top))
+            return CGPoint(x: x + ((flip ? l + rr - g.x : g.x) - l) * scale, y: y + (g.y - r.ground) * scale)
+        }
+
         /// The width of a drawing as HouseScene measures it for `on`.
         static func width(_ r: HouseRecipe, variant: String?, scale: CGFloat) -> CGFloat {
             let a = HouseRecipeDraw.placements(r, variants: variant.map { [$0] } ?? []).map(\.add)
@@ -502,6 +609,7 @@ extension HouseReel {
             // `on`: the piece's y, found as HouseScene finds it, in order
             var work = pieces.map(\.item)
             var kept: [(item: [String: Any], recipe: HouseRecipe)] = []
+            var keptWork: [[String: Any]] = []       // each kept piece with its y as the loader resolved it
             var scratch: HouseScene? = nil
             if !work.isEmpty {
                 scratch = try? HouseScene(json: ["format": HouseScene.format, "scene": ["id": id, "items": work]])
@@ -519,12 +627,27 @@ extension HouseReel {
                         } else { problem("\(label): nothing of \(on) to stand on at that x; it is left out"); ok = false }
                     } else { problem("\(label): on names \(on), which is not a piece that comes before it with a place; it is left out"); ok = false }
                 }
-                if ok { kept.append(pieces[i]) } else { work[i].removeValue(forKey: "y"); work[i]["on"] = nil; work[i]["x"] = nil }
+                if ok { kept.append(pieces[i]); keptWork.append(work[i]) } else { work[i].removeValue(forKey: "y"); work[i]["on"] = nil; work[i]["x"] = nil }
             }
             // scene dictionary items: the kept pieces as written (`on` stays, HouseScene resolves it the same way)
             var base = kept.map(\.item)
             var index: [String: Int] = [:]
             for (i, it) in base.enumerated() { if let pid = it["id"] as? String { index[pid] = i } }
+            var infos: [PieceInfo] = []
+            for (i, k) in kept.enumerated() {
+                let it = k.item, r = k.recipe, variant = it["variant"] as? String
+                let sc = num(it["scale"]) ?? 1, use = it["use"] as? String ?? ""
+                // a seat, and a thing to take: an interiors drawing, or a prop that is not cast, a setting or an animal (D-0040)
+                let source = use.split(separator: "/").dropFirst().first.map(String.init) ?? ""
+                let built = HouseRecipeDraw.placements(r, variants: variant.map { [$0] } ?? []).filter { !r.steps[$0.step].variant }.count
+                infos.append(PieceInfo(base: i, id: it["id"] as? String, label: (it["id"] as? String) ?? "piece \(i + 1)", use: use, recipe: r,
+                                       x: num(keptWork[i]["x"]) ?? 0, y: num(keptWork[i]["y"]) ?? 0, flip: (it["flip"] as? Bool) ?? false,
+                                       layer: num(it["layer"]) ?? 0, variant: variant, glow: (it["glow"] as? Bool) ?? false,
+                                       width: Loader.width(r, variant: variant, scale: sc),
+                                       seatLike: source == "interiors" || (r.kind == "prop" && !["cast", "settings", "animals"].contains(source)),
+                                       skipAll: Array(Set(((it["skip"] as? [Int]) ?? []) + Array(0..<built))).sorted(), scale: sc,
+                                       grip: Self.gripPoint(r, x: num(keptWork[i]["x"]) ?? 0, y: num(keptWork[i]["y"]) ?? 0, scale: sc, flip: (it["flip"] as? Bool) ?? false)))
+            }
 
             // actors
             var actors: [Actor] = []
@@ -600,13 +723,25 @@ extension HouseReel {
             for it in actorItems {
                 var item = it.item
                 item["x"] = Double(it.start.x); item["y"] = Double(it.start.y)
-                actors.append(Actor(name: it.name, recipe: it.recipe, variants: (it.item["variant"] as? String).map { [$0] } ?? [],
-                                    scale: num(it.item["scale"]) ?? 1, index: base.count, start: it.start, segs: []))
+                let variants: Set<String> = (it.item["variant"] as? String).map { [$0] } ?? []
+                let scale = num(it.item["scale"]) ?? 1
+                let sp = HouseRig.span(it.recipe, variants: variants)
+                let hx = HouseRig.hip(HouseRig.shown(it.recipe, variants: variants).map(\.add))?.x ?? (sp.left + sp.right) / 2
+                actors.append(Actor(name: it.name, recipe: it.recipe, variants: variants, scale: scale, index: base.count, start: it.start, segs: [],
+                                    layer: num(it.item["layer"]) ?? 0, use: it.item["use"] as? String ?? "", holds0: it.item["holds"] as? [String: Any],
+                                    hipL: (hx - sp.left) * scale, hipR: (sp.right - hx) * scale, width: (sp.right - sp.left) * scale))
                 index[it.name] = index[it.name] ?? base.count
                 base.append(item)
             }
             guard !base.isEmpty else { problem("\(sl): nothing in it can be drawn; the scene is left out"); return nil }
-            for k in actors.indices { actors[k].segs = segments(actors[k], actions[actors[k].name] ?? [], scene: id) }
+            var parsed: [[Act]] = []
+            for a in actors { parsed.append(parseActions(a, actions[a.name] ?? [], scene: id)) }
+            var sim = Sim(scene: id, actors: actors, pieces: infos, pieceByID: Dictionary(infos.compactMap { p in p.id.map { ($0, p.base) } }) { _, b in b }, acts: parsed, solver: reach)
+            let played = sim.run()
+            for k in actors.indices { actors[k].segs = played.segs[k]; actors[k].holdsAt = played.holdsAt[k]; actors[k].overlays = played.overlays[k] }
+            if reach.capped { note("note: the reel has more than \(HouseReel.maxReachSolves) reaches to work out; the rest reach straight out") }
+            for m in played.problems { problem(m) }
+            for m in played.notes { note(m) }
             let duration = max(1, actors.map { $0.segs.last?.t1 ?? 0 }.max() ?? 0)
 
             // the camera
@@ -640,15 +775,17 @@ extension HouseReel {
             if let c = camera { sc["camera"] = c }
             do {
                 let template = try HouseScene(json: ["format": HouseScene.format, "scene": sc])
-                return Plan(id: id, title: "", duration: duration, template: template, base: base, actors: actors, hasCamera: camera != nil)
+                return Plan(id: id, title: "", duration: duration, template: template, base: base, actors: actors, hasCamera: camera != nil,
+                            hidden: played.hidden.map { (index: infos[$0.piece].base, from: $0.t, skip: infos[$0.piece].skipAll) })
             } catch { problem("\(sl): \(error); the scene is left out"); return nil }
         }
 
-        // MARK: an actor's actions on the clock
+        // MARK: an actor's actions, read
 
-        mutating func segments(_ a: Actor, _ list: [[String: Any]], scene: String) -> [Seg] {
-            var segs: [Seg] = []
-            var t = 0.0, pos = a.start, flip = false, walked: CGFloat = 0
+        /// One actor's actions, each checked on its own: its verb, seconds, facing, pose and the keys its verb uses. An
+        /// action that cannot be read is reported and left out.
+        mutating func parseActions(_ a: Actor, _ list: [[String: Any]], scene: String) -> [Act] {
+            var out: [Act] = []
             for (i, d) in list.enumerated() {
                 let label = "scene \(scene) actor \(a.name) action \(i + 1)"
                 for k in d.keys.sorted() where !HouseReel.actionKeys.contains(k) { problem("\(label): \"\(k)\" is not used here; it is ignored") }
@@ -667,28 +804,571 @@ extension HouseReel {
                 }
                 let (resolved, how) = StagePlay.resolveVerb(verb)
                 if how != "as written" { fallback("fallback: verb \(verb) -> \(resolved) (\(how); scene \(scene))") }
+                var act = Act(n: i + 1, verb: resolved, secs: secs, face: face)
                 if HouseReel.walks(verb) {
                     guard let arr = d["to"] as? [Any], arr.count == 2, let x = num(arr[0]), let y = num(arr[1]) else {
                         problem("\(label): a walk needs a \"to\" of [x, y]; it is left out"); continue
                     }
-                    let to = CGPoint(x: x, y: y)
-                    let len = hypot(to.x - pos.x, to.y - pos.y)
-                    if let f = face { flip = f } else if to.x != pos.x { flip = to.x < pos.x }
-                    segs.append(Seg(t0: t, t1: t + secs, from: pos, to: to, walk: true, dist0: walked, length: len, flip: flip, pose: nil))
-                    walked += len / a.scale
-                    pos = to
-                } else {
-                    var p: ActorPose? = nil
-                    if let pv = d["pose"] {
-                        guard let q = pose(pv, recipe: a.recipe, label: label) else { continue }
-                        p = q
-                    }
-                    if let f = face { flip = f }
-                    segs.append(Seg(t0: t, t1: t + secs, from: pos, to: pos, walk: false, dist0: walked, length: 0, flip: flip, pose: p))
+                    act.to = CGPoint(x: x, y: y)
+                } else if let pv = d["pose"] {
+                    guard let q = pose(pv, recipe: a.recipe, label: label) else { continue }
+                    act.pose = q
                 }
-                t += secs
+                for (key, verbName) in [("on", "sit"), ("what", "take")] {
+                    guard let v = d[key] else { continue }
+                    if resolved != verbName { problem("\(label): \"\(key)\" is for \(verbName); it is ignored"); continue }
+                    guard let s = v as? String else { problem("\(label): \"\(key)\" must be \(key == "on" ? "\"ground\" or a piece's id" : "a piece's id"); it is ignored"); continue }
+                    if key == "on" { act.on = s } else { act.what = s }
+                }
+                if resolved == "give", let v = d["to"] {
+                    if let s = v as? String { act.giveTo = s } else { problem("\(label): a give's \"to\" must be an actor's name; it is ignored") }
+                }
+                out.append(act)
             }
-            return segs
+            return out
+        }
+    }
+}
+
+// MARK: reaching: a pose that puts the near hand on a point
+
+extension HouseReel {
+    /// The near arm of a drawing, ready to find where its hand goes for a lean, an arm and an elbow (HouseRig.handPoint's
+    /// work, done once, so a search can ask many times).
+    struct ReachRig {
+        let left: CGFloat, right: CGFloat, ground: CGFloat
+        let c: CGPoint, p: CGPoint, end: CGPoint, hip: CGPoint?
+
+        init?(_ r: HouseRecipe, variants: Set<String>) {
+            let s = HouseRig.shown(r, variants: variants).map(\.add)
+            guard let arm = s.first(where: { $0.part == "arm-near" }) else { return nil }
+            let c0 = CGPoint(x: arm.x + arm.w / 2, y: arm.y + arm.h / 2), p0 = arm.pivot
+            let own = HouseRig.turn(arm.rotate, about: c0)
+            let ends = [CGPoint(x: c0.x, y: arm.y + arm.h).applying(own), CGPoint(x: c0.x, y: arm.y).applying(own)]
+            func d2(_ e: CGPoint) -> CGFloat { (e.x - p0.x) * (e.x - p0.x) + (e.y - p0.y) * (e.y - p0.y) }
+            c = c0; p = p0
+            end = d2(ends[1]) > d2(ends[0]) ? ends[1] : ends[0]
+            hip = HouseRig.hip(s)
+            let sp = HouseRig.span(r, variants: variants)
+            left = sp.left; right = sp.right; ground = r.ground
+        }
+
+        /// The hand in drawing units.
+        func hand(lean: CGFloat, arm: CGFloat, elbow: CGFloat, bob: CGFloat) -> CGPoint {
+            var e = end
+            if elbow != 0 { e = e.applying(HouseRig.turn(-elbow, about: c)) }
+            e = e.applying(HouseRig.turn(-arm, about: p))
+            if lean != 0, let h = hip { e = e.applying(HouseRig.turn(lean, about: h)) }
+            return CGPoint(x: e.x, y: e.y + bob)
+        }
+
+        /// The hand in world units for a figure standing at `pos` (its left edge and ground line), as HouseScene places it.
+        func world(_ q: HousePose, pos: CGPoint, flip: Bool, scale: CGFloat) -> CGPoint {
+            world(lean: q.lean, arm: q.arm[.near] ?? 0, elbow: q.elbow[.near] ?? 0, bob: q.bob, drop: q.drop, pos: pos, flip: flip, scale: scale)
+        }
+        func world(lean: CGFloat, arm: CGFloat, elbow: CGFloat, bob: CGFloat, drop: CGFloat, pos: CGPoint, flip: Bool, scale: CGFloat) -> CGPoint {
+            let h = hand(lean: lean, arm: arm, elbow: elbow, bob: bob)
+            let fx = flip ? left + right - h.x : h.x
+            return CGPoint(x: pos.x + (fx - left) * scale, y: pos.y + (h.y - ground + drop) * scale)
+        }
+    }
+
+    /// A reach pose: `base` with the lean, the near arm and elbow, and a crouch (legs and drop part of the way to
+    /// kneeling) that put the near hand nearest `target` (world units), for an actor standing at `pos` facing `flip`.
+    /// The search is coarse and then fine. Coarse: lean 0 to `reachLeanMax` by 10, arm -40 to 160 by 10, elbow 0 to 60
+    /// by 15, crouch 0, a half, 1 (only if `crouch`). Fine, around the best: lean and arm 10 either way by 2, elbow 15
+    /// by 5, crouch by a quarter within a half. The cost is the distance, plus 0.05 a degree of lean, plus 5 a unit of
+    /// crouch. Nil for a drawing with no near arm.
+    static func solveReach(_ a: Actor, base: HousePose, pos: CGPoint, flip: Bool, target: CGPoint, crouch: Bool, rig given: ReachRig? = nil) -> (pose: HousePose, distance: CGFloat)? {
+        guard let rig = given ?? ReachRig(a.recipe, variants: a.variants), let kneel = try? HousePose(named: "kneel") else { return nil }
+        typealias Cand = (cost: CGFloat, dist: CGFloat, lean: CGFloat, arm: CGFloat, elbow: CGFloat, crouch: CGFloat)
+        var best: Cand? = nil
+        func search(_ crouches: [CGFloat], _ leans: [CGFloat], _ arms: [CGFloat], _ elbows: [CGFloat]) {
+            for c in crouches {
+                let drop = base.drop + (kneel.drop - base.drop) * c
+                for lean in leans {
+                    for arm in arms {
+                        for elbow in elbows {
+                            let h = rig.world(lean: lean, arm: arm, elbow: elbow, bob: base.bob, drop: drop, pos: pos, flip: flip, scale: a.scale)
+                            let d = hypot(h.x - target.x, h.y - target.y)
+                            let cost = d + 0.05 * lean + 5 * c
+                            if best == nil || cost < best!.cost { best = (cost, d, lean, arm, elbow, c) }
+                        }
+                    }
+                }
+            }
+        }
+        func span(_ centre: CGFloat, _ half: CGFloat, _ step: CGFloat, _ lo: CGFloat, _ hi: CGFloat) -> [CGFloat] {
+            Array(stride(from: max(lo, centre - half), through: min(hi, centre + half), by: step))
+        }
+        search(crouch ? [0, 0.5, 1] : [0], Array(stride(from: 0, through: HouseReel.reachLeanMax, by: 10)),
+               Array(stride(from: -40, through: 160, by: 10)), Array(stride(from: 0, through: 60, by: 15)))
+        guard let c0 = best else { return nil }
+        search(crouch ? span(c0.crouch, 0.5, 0.25, 0, 1) : [0], span(c0.lean, 10, 2, 0, HouseReel.reachLeanMax),
+               span(c0.arm, 10, 2, -40, 160), span(c0.elbow, 15, 5, 0, 60))
+        guard let b = best else { return nil }
+        var q = base
+        q.lean = b.lean; q.arm[.near] = b.arm; q.elbow[.near] = b.elbow
+        if b.crouch > 0 {
+            for side in HouseSide.allCases {
+                q.leg[side] = (base.leg[side] ?? 0) + ((kneel.leg[side] ?? 0) - (base.leg[side] ?? 0)) * b.crouch
+                q.knee[side] = (base.knee[side] ?? 0) + ((kneel.knee[side] ?? 0) - (base.knee[side] ?? 0)) * b.crouch
+            }
+            q.drop = base.drop + (kneel.drop - base.drop) * b.crouch
+        }
+        return (q, b.dist)
+    }
+
+    /// The reach searches of one reel: each distinct question is worked out once (the rounds of a scene ask the same
+    /// ones again), and at most `maxReachSolves` are worked out in all; past that nothing is solved, and callers keep
+    /// the fixed reach.
+    final class ReachSolver {
+        private var cache: [String: (pose: HousePose, distance: CGFloat)?] = [:]
+        private(set) var capped = false
+
+        func solve(_ a: Actor, base: HousePose, pos: CGPoint, flip: Bool, target: CGPoint, crouch: Bool, rig: ReachRig? = nil) -> (pose: HousePose, distance: CGFloat)? {
+            func j(_ d: [HouseSide: CGFloat]) -> String { HouseSide.allCases.map { "\(d[$0] ?? 0)" }.joined(separator: ",") }
+            let key = "\(a.use)|\(a.variants.sorted().joined(separator: ","))|\(a.scale)|\(target.x),\(target.y)|\(pos.x),\(pos.y)|\(flip)|\(crouch)|\(base.lean),\(base.drop),\(base.bob)|\(j(base.arm))|\(j(base.elbow))|\(j(base.leg))|\(j(base.knee))"
+            if let hit = cache[key] { return hit }
+            guard cache.count < HouseReel.maxReachSolves else { capped = true; return nil }
+            let r = HouseReel.solveReach(a, base: base, pos: pos, flip: flip, target: target, crouch: crouch, rig: rig)
+            cache[key] = .some(r)
+            return r
+        }
+    }
+}
+
+// MARK: motion: what the actors do, over time (M1)
+
+extension HouseReel {
+    /// One action of one actor, read and checked on its own (see `Loader.parseActions`).
+    struct Act {
+        var n: Int                  // its number in the actor's own list, from 1
+        var verb: String            // as StagePlay resolves it
+        var secs: Double
+        var face: Bool?             // true: facing left
+        var pose: ActorPose? = nil
+        var to: CGPoint? = nil      // a walk's end
+        var on: String? = nil       // a sit's seat
+        var what: String? = nil     // a take's prop
+        var giveTo: String? = nil   // a give's receiver
+    }
+
+    /// A kept piece of a scene, as the loader resolved it.
+    struct PieceInfo {
+        var base: Int               // its place in the scene's items
+        var id: String?
+        var label: String           // its id, or "piece k"
+        var use: String
+        var recipe: HouseRecipe
+        var x: CGFloat, y: CGFloat  // the drawing's left edge and ground line, `on` resolved
+        var flip: Bool
+        var layer: CGFloat
+        var variant: String?
+        var glow: Bool
+        var width: CGFloat          // the drawing's width in world units
+        var seatLike: Bool          // an interiors or prop drawing: a seat, and a thing to take
+        var skipAll: [Int]          // every build piece: what hides it
+        var scale: CGFloat
+        var grip: CGPoint?          // where its grip lies, in world units: the grip part's middle, or a fifth up from the foot
+    }
+
+    /// What one actor's actions come to before the other actors are looked at.
+    struct Built {
+        var segs: [Seg] = []
+        var claims: [Claim] = []
+        var takes: [(tm: Double, n: Int, piece: Int)] = []
+        var gives: [(tm: Double, n: Int, to: Int, from: Double, until: Double)] = []
+        var problems: [String] = [], notes: [String] = []
+    }
+
+    /// A sitter's hold on a seat: from the start of its sit until it next moves.
+    struct Claim { var seat: Int, t0: Double, n: Int, release = Double.infinity }
+
+    struct Played {
+        var segs: [[Seg]], holdsAt: [[(t: Double, holds: [String: Any]?)]], overlays: [[Overlay]]
+        var hidden: [(piece: Int, t: Double)]
+        var problems: [String], notes: [String]
+    }
+
+    /// A scene's motion in two passes: every actor's segments from its own actions, then the timed events between
+    /// actors (who sits where, who picks up and hands over what) in time order. An action another actor's doing makes
+    /// impossible is left out, and the scene is built again without it, until nothing changes.
+    struct Sim {
+        let scene: String
+        var actors: [Actor]
+        let pieces: [PieceInfo]
+        let pieceByID: [String: Int]
+        let acts: [[Act]]
+        var excluded = Set<String>()
+        var second = Set<String>()
+        var excludedProblems: [String: String] = [:]
+        let solver: ReachSolver
+
+        init(scene: String, actors: [Actor], pieces: [PieceInfo], pieceByID: [String: Int], acts: [[Act]], solver: ReachSolver) {
+            self.solver = solver; self.scene = scene; self.actors = actors; self.pieces = pieces; self.pieceByID = pieceByID; self.acts = acts
+        }
+
+        static func standing(_ p: ActorPose?) -> Bool {
+            switch p {
+            case nil: return true
+            case .person(let q)?: return q == HousePose()
+            case .animal(let q)?: return q == HouseAnimalPose()
+            }
+        }
+        func key(_ a: Actor, _ n: Int) -> String { "\(a.name)#\(n)" }
+        func label(_ a: Actor, _ n: Int) -> String { "scene \(scene) actor \(a.name) action \(n)" }
+
+        // MARK: pass 1: one actor
+
+        func build(_ ai: Int) -> Built {
+            let a = actors[ai]
+            let animal = a.recipe.kind == "animal"
+            var b = Built()
+            var t = 0.0, pos = a.start, flip = false, walked: CGFloat = 0
+            var shown: ActorPose? = nil, held: ActorPose? = nil
+            var moved = false, afterWalk = false, seated = false
+
+            func lbl(_ n: Int) -> String { label(a, n) }
+            func hip(_ p: CGPoint, _ f: Bool) -> CGFloat { p.x + (f ? a.hipR : a.hipL) }
+            func unseat(_ at: Double) {
+                seated = false
+                for i in b.claims.indices where b.claims[i].release == .infinity { b.claims[i].release = at }
+            }
+            /// The ease between two poses over the action's time from `start`: none for animals, at once, or between equal poses.
+            func ease(_ start: Double, _ end: Double, _ from: ActorPose?, _ to: ActorPose?, length: Double = HouseReel.poseEase, at once: Bool = false) -> (Double, Double) {
+                if animal || once || from == to || end <= start { return (start, start) }
+                return (start, start + min(length, end - start))
+            }
+            func still(_ t0: Double, _ t1: Double, at p: CGPoint, _ f: Bool, from: ActorPose?, to: ActorPose?, window w: (Double, Double), reach: (from: Double, to: Double)? = nil, reachPose: HousePose? = nil) {
+                b.segs.append(Seg(t0: t0, t1: t1, from: p, to: p, walk: false, dist0: walked, length: 0, flip: f, pose: to, poseFrom: from, e0: w.0, e1: w.1, reach: reach, reachPose: reachPose))
+            }
+            func crossing(_ from: CGPoint, _ to: CGPoint, _ n: Int) {
+                guard !animal else { return }
+                let m0 = from.x + a.width / 2, m1 = to.x + a.width / 2
+                for pc in pieces where pc.seatLike && pc.layer == a.layer && abs(pc.y - from.y) <= HouseReel.onLine && abs(pc.y - to.y) <= HouseReel.onLine {
+                    let l = pc.x, r = pc.x + pc.width, q = 0.25 * pc.width
+                    if (m0 <= l + q && m1 >= r - q) || (m1 <= l + q && m0 >= r - q) {
+                        b.notes.append("note: \(lbl(n)): the walk passes through \(pc.label) (\(pc.use)) on the same ground line")
+                    }
+                }
+            }
+            /// A walking segment; the actor ends at `dest`, in a stride pose (a walk sets the held pose to standing).
+            func walkSeg(_ t0: Double, _ t1: Double, to dest: CGPoint, face: Bool?, _ n: Int) {
+                let len = hypot(dest.x - pos.x, dest.y - pos.y)
+                if let f = face { flip = f } else if dest.x != pos.x { flip = dest.x < pos.x }
+                let s = Seg(t0: t0, t1: t1, from: pos, to: dest, walk: true, dist0: walked, length: len, flip: flip, pose: nil)
+                b.segs.append(s)
+                crossing(pos, dest, n)
+                walked += len / a.scale
+                pos = dest
+                shown = HouseReel.walkPose(a, s, 1)
+                held = nil; afterWalk = true; moved = true
+            }
+            /// The stand-up before a walk: in place, easing to standing, as part of the action's time.
+            func standUp(_ c: inout Double, _ end: Double) {
+                guard !animal, !afterWalk, !Self.standing(shown) else { return }
+                let su = min(HouseReel.poseEase, (end - c) / 2)       // the walk keeps at least half of what is left
+                if su > 0 {
+                    still(c, c + su, at: pos, flip, from: shown, to: nil, window: (c, c + su))
+                    c += su
+                }
+                shown = nil
+            }
+            func standsUpFirst() -> Bool { !animal && !afterWalk && !Self.standing(shown) }
+
+            for act in acts[ai] {
+                let n = act.n
+                if excluded.contains(key(a, n)) { continue }
+                let t1 = t + act.secs
+                let firstSeg = b.segs.count
+                defer { for i in firstSeg..<b.segs.count { b.segs[i].n = n } }
+                switch act.verb {
+                case "walk", "enter", "run":
+                    guard let dest = act.to else { continue }
+                    if seated { unseat(t) }
+                    var c = t
+                    standUp(&c, t1)
+                    walkSeg(c, t1, to: dest, face: act.face, n)
+
+                case "sit":
+                    var spot = pos, spotFlip = act.face ?? flip, seat: Int? = nil
+                    if let on = act.on, on != "ground" {
+                        if animal { b.problems.append("\(lbl(n)): an animal sits where it is; \"on\" is ignored") }
+                        else {
+                            guard let pi = pieceByID[on] else { b.problems.append("\(lbl(n)): on names \(on), which is not a piece in this scene; it is left out"); continue }
+                            let pc = pieces[pi]
+                            guard pc.seatLike else {
+                                b.problems.append("\(lbl(n)): on names \(on), which is not a seat (only interiors drawings, and props that are not cast, settings or animals, are); it is left out"); continue
+                            }
+                            spotFlip = act.face ?? pc.flip
+                            spot = CGPoint(x: pc.x + pc.width / 2 - (spotFlip ? a.hipR : a.hipL), y: pc.y + (second.contains(key(a, n)) ? 25 : 0))
+                            seat = pi
+                        }
+                    }
+                    let name = "sit"
+                    let sitPose: ActorPose
+                    if let p = act.pose { sitPose = p }
+                    else if animal, let q = try? HouseAnimalPose(named: name) { sitPose = .animal(q) }
+                    else if !animal, let q = try? HousePose(named: name) { sitPose = .person(q) }
+                    else { b.problems.append("\(lbl(n)): the drawing has no sit pose; it is left out"); continue }
+                    let walking = hypot(spot.x - pos.x, spot.y - pos.y) > 2
+                    var su = walking && standsUpFirst() ? HouseReel.poseEase : 0, easeLen = HouseReel.poseEase, walkLen = 0.0
+                    if walking {
+                        if su + easeLen > act.secs / 2 { let k = act.secs / 2 / (su + easeLen); su *= k; easeLen *= k; walkLen = act.secs - su - easeLen }
+                        else { walkLen = act.secs - su - easeLen }
+                    } else { easeLen = min(easeLen, act.secs) }
+                    let sameSeat = !walking && seat != nil && b.claims.contains { $0.release == .infinity && $0.seat == seat! }
+                    if !sameSeat {
+                        unseat(t)
+                        if let s = seat { b.claims.append(Claim(seat: s, t0: t, n: n)) }
+                    }
+                    var c = t
+                    if su > 0 { still(c, c + su, at: pos, flip, from: shown, to: nil, window: (c, c + su)); c += su; shown = nil }
+                    if walking { walkSeg(c, c + walkLen, to: spot, face: nil, n); c += walkLen }
+                    flip = spotFlip; pos = spot
+                    let once = t == 0 && !moved && !walking         // a sit in effect at time 0 is there at once
+                    let w = ease(c, t1, shown, sitPose, length: easeLen, at: once)
+                    still(c, t1, at: spot, spotFlip, from: shown, to: sitPose, window: w)
+                    shown = sitPose; held = sitPose; seated = true; afterWalk = false
+
+                case "take", "give":
+                    if animal { b.problems.append("\(lbl(n)): an animal cannot \(act.verb); it is left out"); continue }
+                    var prop: Int? = nil, receiver: Int? = nil
+                    if act.verb == "take", let w = act.what {
+                        guard let pi = pieceByID[w] else { b.problems.append("\(lbl(n)): what names \(w), which is not a piece in this scene; it is left out"); continue }
+                        guard pieces[pi].seatLike else {
+                            b.problems.append("\(lbl(n)): what names \(w), which cannot be picked up (only interiors drawings, and props that are not cast, settings or animals, can); it is left out"); continue
+                        }
+                        guard pieces[pi].variant == nil else {
+                            b.problems.append("\(lbl(n)): \(w) cannot be picked up yet; it has a variant; it is left out"); continue
+                        }
+                        prop = pi
+                    }
+                    if act.verb == "give", let to = act.giveTo {
+                        guard let ri = actors.firstIndex(where: { $0.name == to }) else {
+                            b.problems.append("\(lbl(n)): to names \(to), who is not an actor in this scene; it is left out"); continue
+                        }
+                        guard ri != ai else { b.problems.append("\(lbl(n)): cannot give to themself; it is left out"); continue }
+                        receiver = ri
+                    }
+                    // a take that is not within reach walks to the prop, unless the actor is seated
+                    var walkTo: CGPoint? = nil, endFlip: Bool? = nil
+                    if let pi = prop {
+                        let mid = pieces[pi].x + pieces[pi].width / 2, h = hip(pos, flip)
+                        if abs(h - mid) > HouseReel.takeReach {
+                            if seated { b.problems.append("\(lbl(n)): too far to take while seated; it is left out"); continue }
+                            // it stops 40 units short of the prop, or nearer if its hand cannot get within 4 units of the grip from there
+                            var bestMiss = CGFloat.infinity
+                            var bp = HousePose()
+                            if case .person(let q)? = act.pose ?? held { bp = q }
+                            for off in [40, 30, 20, 10] as [CGFloat] {
+                                let target = h < mid ? mid - off : mid + off
+                                let f = act.face ?? (mid < target)
+                                let dest = CGPoint(x: target - (f ? a.hipR : a.hipL), y: pos.y)
+                                var miss: CGFloat = 0
+                                if let grip = pieces[pi].grip, let sol = solver.solve(a, base: bp, pos: dest, flip: f, target: grip, crouch: bp.drop < 10) { miss = sol.distance }
+                                if miss < bestMiss { bestMiss = miss; walkTo = dest; endFlip = f }
+                                if miss <= 4 { break }
+                            }
+                        }
+                    }
+                    let target = act.pose ?? held
+                    if act.pose != nil, seated { unseat(t) }
+                    var c = t
+                    if let dest = walkTo {
+                        unseat(t)
+                        standUp(&c, t1)
+                        let reachLen = min(HouseReel.reachSeconds, (t1 - c) / 2)       // the walk keeps at least half of what is left
+                        walkSeg(c, t1 - reachLen, to: dest, face: nil, n)
+                        flip = endFlip ?? flip
+                        c = t1 - reachLen
+                    } else if let f = act.face { flip = f }
+                    let reachLen = min(HouseReel.reachSeconds, t1 - c), rs = t1 - reachLen
+                    let once = t == 0 && !moved && act.pose != nil
+                    let w = ease(c, t1, shown, target, at: once)
+                    // a take reaches for the prop: a pose that puts the near hand on its grip
+                    var reachPose: HousePose? = nil
+                    if let pi = prop, let grip = pieces[pi].grip, case .person(let bp) = target ?? .person(HousePose()) {
+                        if let solved = solver.solve(a, base: bp, pos: pos, flip: flip, target: grip, crouch: !seated && bp.drop < 10) {
+                            reachPose = solved.pose
+                            if solved.distance > HouseReel.reachMiss {
+                                b.notes.append("note: \(lbl(n)): can only reach within \(Int(solved.distance.rounded())) units of \(pieces[pi].label)")
+                            }
+                        }
+                        if abs(pieces[pi].scale / a.scale - 1) > 0.02 {
+                            b.notes.append("note: \(lbl(n)): \(pieces[pi].label) is drawn at \(a.name)'s size once held (piece scale \(String(format: "%g", Double(pieces[pi].scale))), actor scale \(String(format: "%g", Double(a.scale))))")
+                        }
+                    }
+                    if rs > c { still(c, rs, at: pos, flip, from: shown, to: target, window: w) }
+                    still(max(c, rs), t1, at: pos, flip, from: shown, to: target, window: w, reach: reachLen > 0 ? (rs, t1) : nil, reachPose: reachPose)
+                    let tm = (rs + t1) / 2
+                    if let pi = prop { b.takes.append((tm, n, pi)) }
+                    if let ri = receiver { b.gives.append((tm, n, ri, rs, t1)) }
+                    shown = target; held = target; afterWalk = false
+
+                default:
+                    // stand, and the verbs that stand and do something: a pose changes the held pose
+                    let isStand = act.verb == "stand"
+                    let target = isStand ? act.pose : (act.pose ?? held)
+                    if isStand || act.pose != nil, seated { unseat(t) }
+                    if let f = act.face { flip = f }
+                    let once = t == 0 && !moved && act.pose != nil
+                    still(t, t1, at: pos, flip, from: shown, to: target, window: ease(t, t1, shown, target, at: once))
+                    shown = target; held = target; afterWalk = false
+                }
+                t = t1
+            }
+            return b
+        }
+
+        // MARK: pass 2: between actors
+
+        struct Resolved {
+            var second = Set<String>()
+            var excluded = Set<String>()
+            var excludedProblems: [String: String] = [:]
+            var holdsAt: [[(t: Double, holds: [String: Any]?)]]
+            var overlays: [[Overlay]] = []
+            var hidden: [Int: Double] = [:]
+            var problems: [String] = [], notes: [String] = []
+        }
+
+        func resolve(_ built: [Built]) -> Resolved {
+            var res = Resolved(holdsAt: Array(repeating: [], count: actors.count), overlays: Array(repeating: [], count: actors.count))
+            // seats, in time order of the sits' starts, ties by actor name
+            var claims: [(ai: Int, c: Claim)] = []
+            for (ai, b) in built.enumerated() { for c in b.claims { claims.append((ai, c)) } }
+            claims.sort { ($0.c.t0, actors[$0.ai].name, $0.c.n) < ($1.c.t0, actors[$1.ai].name, $1.c.n) }
+            var holders: [(ai: Int, c: Claim)] = []
+            for e in claims {
+                if let h = holders.first(where: { $0.ai != e.ai && $0.c.seat == e.c.seat && $0.c.t0 <= e.c.t0 && e.c.t0 < $0.c.release }) {
+                    res.second.insert(key(actors[e.ai], e.c.n))
+                    res.notes.append("note: \(label(actors[e.ai], e.c.n)): seat \(pieces[e.c.seat].label) is taken by \(actors[h.ai].name); sits on the ground in front of it")
+                } else { holders.append(e) }
+            }
+            // what is held, in time order of the takes' and gives' midpoints, ties by actor name then action
+            enum Kind { case take(Int), give(Int, Double, Double) }
+            var events: [(tm: Double, ai: Int, n: Int, kind: Kind)] = []
+            for (ai, b) in built.enumerated() {
+                for e in b.takes { events.append((e.tm, ai, e.n, .take(e.piece))) }
+                for e in b.gives { events.append((e.tm, ai, e.n, .give(e.to, e.from, e.until))) }
+            }
+            events.sort { ($0.tm, actors[$0.ai].name, $0.n) < ($1.tm, actors[$1.ai].name, $1.n) }
+            var holds: [[String: Any]?] = actors.map(\.holds0)
+            var holdPiece: [Int?] = Array(repeating: nil, count: actors.count)
+            var heldBy: [Int: Int] = [:]
+            var played = actors
+            for i in played.indices { played[i].segs = built[i].segs }
+            func gestureOnly(_ ai: Int, _ n: Int, _ why: String) { res.problems.append("\(label(actors[ai], n)): \(why); it stays a gesture") }
+            func leftOut(_ ai: Int, _ n: Int, _ why: String) {
+                let k = key(actors[ai], n)
+                res.excluded.insert(k); res.excludedProblems[k] = "\(label(actors[ai], n)): \(why); it is left out"
+            }
+            /// Both reach to a hand-off point between them: halfway between the hips, as high as the giver's hand goes
+            /// with its near arm out; the receiver turns to face the giver and keeps facing so until its next action.
+            var rigs: [Int: ReachRig?] = [:]
+            func rig(_ i: Int) -> ReachRig? {
+                if let r = rigs[i] { return r }
+                let r = ReachRig(actors[i].recipe, variants: actors[i].variants)
+                rigs[i] = .some(r); return r
+            }
+            func reachToEachOther(giver gi: Int, receiver ri: Int, n: Int, from: Double, until: Double, tm: Double) {
+                guard until > from else { return }                        // an empty window reaches for nothing
+                let g = HouseReel.state(played[gi], tm, reach: false), r = HouseReel.state(played[ri], tm, reach: false)
+                func person(_ p: ActorPose?) -> HousePose { if case .person(let q)? = p { return q }; return HousePose() }
+                let gx = g.pos.x + (g.flip ? actors[gi].hipR : actors[gi].hipL)
+                let rx0 = r.pos.x + (r.flip ? actors[ri].hipR : actors[ri].hipL)
+                let faceLeft = gx < rx0                                   // the receiver turns to face the giver
+                let rx = r.pos.x + (faceLeft ? actors[ri].hipR : actors[ri].hipL)
+                guard let rigG = rig(gi) else { return }
+                var out = person(g.pose)
+                out.arm[.near] = 70; out.elbow[.near] = 10
+                let h = CGPoint(x: (gx + rx) / 2, y: rigG.world(out, pos: g.pos, flip: g.flip, scale: actors[gi].scale).y)
+                // the facing is kept until the receiver's next action, or its first step
+                var keep = Double.infinity
+                let segs = played[ri].segs
+                if let k = HouseReel.lastSeg(segs, from) {
+                    let n0 = segs[k].n
+                    keep = segs[k...].first { $0.n != n0 || ($0.walk && $0.t1 > $0.t0) }?.t0 ?? .infinity
+                }
+                let rigR = rig(ri)
+                for (who, base, pos, flip, rig) in [(gi, person(g.pose), g.pos, g.flip, Optional(rigG)), (ri, person(r.pose), r.pos, faceLeft, rigR)] {
+                    guard let s = solver.solve(actors[who], base: base, pos: pos, flip: flip, target: h, crouch: base.drop < 10, rig: rig) else { continue }
+                    if s.distance > HouseReel.reachMiss {
+                        res.notes.append("note: \(label(actors[gi], n)): \(who == gi ? actors[gi].name : actors[ri].name) can only reach within \(Int(s.distance.rounded())) units of the hand-off")
+                    }
+                    res.overlays[who].append(Overlay(from: from, to: until, pose: s.pose, flip: who == ri && faceLeft != r.flip ? faceLeft : nil, flipUntil: keep))
+                }
+            }
+            func change(_ ai: Int, _ tm: Double) { res.holdsAt[ai].append((tm, holds[ai])) }
+            for e in events {
+                switch e.kind {
+                case .take(let pi):
+                    let pc = pieces[pi]
+                    if let h = heldBy[pi], h != e.ai { leftOut(e.ai, e.n, "\(pc.label) is held by \(actors[h].name)"); continue }
+                    if let h = holds[e.ai] { leftOut(e.ai, e.n, "already holds \(h["use"] as? String ?? "something")"); continue }
+                    var h: [String: Any] = ["use": pc.use]
+                    if pc.glow { h["glow"] = true }
+                    holds[e.ai] = h; holdPiece[e.ai] = pi; heldBy[pi] = e.ai
+                    res.hidden[pi] = min(res.hidden[pi] ?? .infinity, e.tm)
+                    change(e.ai, e.tm)
+                case .give(let ri, let from, let until):
+                    guard let h = holds[e.ai] else { gestureOnly(e.ai, e.n, "has nothing to give"); continue }
+                    guard actors[ri].recipe.kind != "animal" else { gestureOnly(e.ai, e.n, "cannot give to \(actors[ri].name), who is an animal"); continue }
+                    let g = HouseReel.state(played[e.ai], e.tm), r = HouseReel.state(played[ri], e.tm)
+                    let gx = g.pos.x + (g.flip ? actors[e.ai].hipR : actors[e.ai].hipL), rx = r.pos.x + (r.flip ? actors[ri].hipR : actors[ri].hipL)
+                    let dist = abs(gx - rx)
+                    guard dist <= HouseReel.giveReach, abs(g.pos.y - r.pos.y) <= 30 else {
+                        gestureOnly(e.ai, e.n, "is too far to give to \(actors[ri].name) (\(Int(hypot(dist, abs(g.pos.y - r.pos.y)).rounded())) units; within \(Int(HouseReel.giveReach)))")
+                        continue
+                    }
+                    guard holds[ri] == nil else { gestureOnly(e.ai, e.n, "\(actors[ri].name)'s hand is full"); continue }
+                    var walking = false
+                    var wk = HouseReel.lastSeg(played[ri].segs, until) ?? -1
+                    while wk >= 0, played[ri].segs[wk].t1 > from {
+                        let sg = played[ri].segs[wk]
+                        if sg.walk && sg.t1 > sg.t0 && sg.t0 < until { walking = true; break }
+                        wk -= 1
+                    }
+                    if walking { gestureOnly(e.ai, e.n, "\(actors[ri].name) is walking"); continue }
+                    reachToEachOther(giver: e.ai, receiver: ri, n: e.n, from: from, until: until, tm: e.tm)
+                    holds[ri] = h; holds[e.ai] = nil
+                    holdPiece[ri] = holdPiece[e.ai]; holdPiece[e.ai] = nil
+                    if let p = holdPiece[ri] { heldBy[p] = ri }
+                    change(e.ai, e.tm); change(ri, e.tm)
+                }
+            }
+            return res
+        }
+
+        // MARK: both passes, until nothing changes
+
+        mutating func run() -> Played {
+            var built: [Built] = [], res = Resolved(holdsAt: [], overlays: [])
+            var steady = false
+            for _ in 0..<8 {
+                built = actors.indices.map { build($0) }
+                for i in actors.indices { actors[i].segs = built[i].segs }
+                res = resolve(built)
+                let fresh = res.excluded.subtracting(excluded)
+                for (k, v) in res.excludedProblems { excludedProblems[k] = v }
+                excluded.formUnion(res.excluded)
+                steady = fresh.isEmpty && res.second == second
+                second = res.second
+                if steady { break }
+            }
+            if !steady {
+                // still changing after 8 rounds: play what the final sets say, so the segments match the exclusions and seats
+                built = actors.indices.map { build($0) }
+                for i in actors.indices { actors[i].segs = built[i].segs }
+                res = resolve(built)
+                for (k, v) in res.excludedProblems { excludedProblems[k] = v }
+            }
+            let hidden = res.hidden.sorted { $0.key < $1.key }.map { (piece: $0.key, t: $0.value) }
+            return Played(segs: built.map(\.segs), holdsAt: res.holdsAt, overlays: res.overlays, hidden: hidden,
+                          problems: built.flatMap(\.problems) + excludedProblems.sorted { $0.key < $1.key }.map(\.value) + res.problems,
+                          notes: built.flatMap(\.notes) + res.notes)
         }
     }
 }

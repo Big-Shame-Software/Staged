@@ -605,3 +605,90 @@ Made by: lead (Staged Coding, chunk X1s)
 - `--width` works with `--samples`; `--t` does not, since the samples choose their own times.
 - Plan 9's scenes stand still today, so `--t` changes nothing in its pictures until house reels move (chunk M1).
 **Verified:** `RenderSizeTests`: Plan 9's first and last scenes at width 3600 and t 0 come out at the frame's own size and within D-0029's limit of `houseFrame(scene:t:0)` drawn directly; on the walking test reel `use`, t reaches the picture; without a width, a house still is byte-identical to before and 1280 wide, and a staging/1 reel ignores the width. `StageRender` on Plan 9 with `--width 3600 --t 0` wrote nine 3600-wide stills; without the flags, all 74 stills of the seven house reels are byte-identical to the build before the change; `check-parity.sh` 744 of 744.
+
+## D-0040 — House reels play poses over time, sit, take and give (FORMAT-2 §4.1, §4.4)
+
+Date: 2026-12-20
+Status: Implemented
+Approval: User-approved (works, 2026-12-20)
+Made by: lead (Staged Coding, chunk M1), with the Staged PM's ruling on seats; engine by implementation-specialist (Sonnet)
+
+**Decision:** House reels are the first part of `staging/2` §4 that Staged plays. `HouseReel` keeps each actor's pose over time and adds three verbs, with new action keys `on` and `what`, and `to` naming an actor for `give`.
+- **Poses hold and ease.** An actor keeps its pose until an action gives another. A change eases over `poseEase` = 0.4 s (§4.1's stand-up time), with smoothstep, joint by joint (`HousePose.blend`). Two exceptions:
+  - A pose in effect at scene time 0, before the actor has moved, is there at once. This is what keeps every existing still and frame unchanged.
+  - Animals change pose at once (`HouseAnimalPose` has no blend).
+- **Verbs and the held pose.**
+  - `stand` with no pose stands upright.
+  - `use`, `eat`, `fight`, `build` and `wag` change the pose only if they give one. Before, they returned to standing when their action ended.
+  - A walk that starts from a pose first stands up in place: 0.4 s, or at most half the action, as part of its `seconds`. It then eases out of its last stride into the next pose.
+  - A walk straight after a walk keeps its stride.
+- **sit.**
+  - **No `on`, or `ground`:** the house `sit` pose (or the action's `pose`) where the actor stands. No seated-on-the-ground pose exists yet.
+  - **`on` a piece:** the actor walks to it, turns to face as the piece does (`flip`, or the action's `facing`), and sits.
+  - **Seat spot (the PM's ruling, 2026-12-20).** The seat spot follows HouseStyle's accepted frames, not the outline top. The sitter stands on the seat piece's ground line, hips (the middle of the leg pivots) over the middle of its drawing, and the sit pose's drop sets the height.
+  - **What is a seat.** A seat is an `interiors` drawing, or a `prop` that is not under `cast`, `settings` or `animals`. That is a stand-in until recipes can mark a seat (a HouseStyle request: a `seat` point in `house-recipe/1`).
+  - **One sitter per seat.** A second sitter sits on the ground in front of the seat (25 units nearer), and a note says so.
+  - **Staying seated.** A seated actor stays seated through actions that give no pose. `stand`, a posed action or a move stands them up.
+- **take `what`** (a seat-like piece with no `variant`, held by no one, into an empty hand).
+  - Beyond `takeReach` = 60 units (hip to the piece's middle), the actor first walks to it. A seated actor doesn't walk, so out of reach it is a problem.
+  - The reach lasts the last `reachSeconds` = 1 s, blended in with weight sin π·u. Its pose is solved (`solveReach`), so that the near hand lands on the prop's grip where it lies.
+    - The solver is a coarse-to-fine grid over lean (up to `reachLeanMax` = 70°), arm, elbow and a crouch toward the named `kneel` legs.
+    - A seated actor gets no crouch.
+  - At the reach's midpoint the piece is hidden (its build pieces skipped, so layout and camera don't change) and the actor `holds` it, drawn at the hand by its grip through every later pose and walk. The hand is on the grip, so the prop doesn't jump.
+- **give `"to": "<actor>"`.**
+  - Both reach, giver and receiver, to a hand-off point between them: x midway between their hips, at the giver's hand height with the arm at 70°. The receiver turns to face the giver for it.
+  - At the midpoint the held prop passes from hand to hand if their hips are within `giveReach` = 80 units (ground within 30) and the receiver's hand is empty. A receiver who is walking then makes it a gesture, with a problem.
+  - Otherwise it stays a gesture and `--check` reports "too far to give", "has nothing to give" or "<x>'s hand is full".
+- **Without `what` or `to`.** A take or give with no `what` or `to` is the reach alone (Plan 9's skeleton).
+- **Order.** Seats, takes and gives are settled between actors in time order. Ties go by actor name, then action order.
+- **`--check` problems:**
+  - an unknown piece or actor;
+  - a seat that isn't one;
+  - a thing that can't be picked up;
+  - a take of something held by another;
+  - a full hand;
+  - give to self;
+  - too far to take while seated;
+  - "on is for sit" and "what is for take";
+  - an animal that takes or gives.
+- **`--check` notes.** Notes are a new kind of line, neither problems nor fallbacks. Each is printed on its own line after the fallbacks and before the summary, whose wording is unchanged.
+  - `note: scene <id> actor <name> action <n>: the walk passes through <piece> (<use>) on the same ground line`. This is when a person's walk takes their middle from one side of a seat-like piece on the same layer, within `onLine` = 8 units of the walk's ground line, to the other.
+  - `note: … seat <id> is taken by <other>; sits on the ground in front of it`.
+  - `note: … can only reach within <d> units of <id>`, when a solved reach misses by more than 15.
+  - `note: … <id> is drawn at <name>'s size once held (piece scale X, actor scale Y)`.
+- **Cost.** Reach solves are cached per reel and capped at `maxReachSolves` = 500. Past the cap the reach goes straight out (arm 80°, elbow 10°), and one problem says so. A reel of 5000 takes and gives opens in under a second (debug build).
+- **The reference** (`StageRender --reference`) describes all of the above, its numbers taken from the constants.
+
+**Why:** The board's chunk M1. The reach is solved, and both people reach in a give, because the owner rejected the first clips: the prop "zooms up to the hand (and changes size)", and it "appears in her other hand" (deck `m1-motion-2026-12-20`). HouseStyle's skeleton (D-0115 there) now writes Plan 9's actions as Staged verbs, and house reels played only walks. The spec (D-0024, owner-approved) already defines `on`, `what` and give's `to`, so no new keys were invented. Notes, rather than problems, keep HouseStyle's placeholder skeletons passing its chain check.
+
+**Alternatives:**
+- **Seat height from the outline top, as the brief first said.** Measured over every sitter in the seven bundled reels, the outline top under the hip is the back or an arm for armchairs (+32), settees (+54 to 58), the bed (+25) and the Ruler's seat (+117). Only plain chairs and benches came within about 10. HouseStyle's frames place sitters by ground line instead.
+- **Wait for a `seat` point from HouseStyle.** The PM chose not to wait.
+- **A fixed reach with the prop moving to the hand**, as the brief first said. The owner rejected it.
+- **A lean limit of 40°.** The hand then stopped about 13 units short of a prop on the floor.
+- **Ease animals too.** Out of scope; it needs an animal pose blend.
+- **Keep the old rule** (a pose only during its action). It pops to standing between actions, and the spec says a waiting actor holds its last pose.
+
+**Consequences:**
+- Reels whose actors have more than one action look different between actions: poses hold and ease. No bundled house reel has such an actor, and all 74 stills are unchanged.
+- Limits, all in `BACKLOG.md`:
+  - `carry` and `put` (§4.4) aren't played;
+  - a held prop is drawn at the actor's scale, not the piece's (noted by `--check`);
+  - a near arm drawn under a coat stays under it while it moves (the rig's draw order, older than M1; chunk R1);
+  - a picked-up piece can still be sat on, and a later walk through its old place is still noted;
+  - the matched walk lets the planted foot creep forward (D-0026's law, for M2);
+  - no seated-on-the-ground pose;
+  - seats are found by category until recipes can mark one.
+
+**Verified:**
+- Engine:
+  - `HouseMotionTests` (19 tests): feet in each stance, a held prop at the hand (within 0.1 units), actors ending where told, seats (y equal to the seat's ground line, hips over its middle) on a chair, the armchair and the settee, the ease, the stand-up, a short walk from a pose, give and its problems, the crossing note, Plan 9's skeleton, and single stands unchanged in all seven productions. Also: hands on the grip for a take from the floor, a table and a chair (within 6 units), the two hands meeting in a give (within 10), the reach cache not crossing casts, and open time for 5000 takes and gives and for 2500 gives passed back and forth (under 5 s; measured 0.9 s and 0.08 s in a debug build).
+  - The feet, held-prop, end-where-told, seat, ease, stand-up, crossing, short-walk, take-reach (at a 40° lean), give-hands-meet and reach-cache tests were each shown failing once on a deliberate break, then restored.
+- Pictures and checks:
+  - All 74 stills of the seven house reels are byte-identical to the c7a571c build.
+  - `testEveryFrameAgainstHouseStyle` (with `HOUSE_FRAMES`) passes, and `check-parity.sh` gives 744 of 744.
+  - `StageRender --check` on Plan 9's skeleton: `ok: 52 scene(s), no problems, 0 fallback(s)`, with 12 notes.
+- `scripts/gate.sh`: 138 passed, 0 failed, then parity, examples and the Debug build: `gate: PASS`. An independent review (Sonnet, read-only) twice; its findings were fixed.
+- In use: the owner watched the clips in Lightbox (decks `m1-motion-2026-12-20` and `m1-motion-2-2026-12-20`, 2026-12-20).
+  - Accepted at once: walk, enter, sit on a chair, the armchair and settee, and Plan 9's sit on nothing.
+  - Rejected, fixed, then accepted: take, give and the pose ease. The ease was shown again with people whose arms are drawn over their coats; Tai's arm under his coat is the rig's draw order, now chunk R1.

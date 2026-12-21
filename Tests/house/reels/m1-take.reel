@@ -1,0 +1,119 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M1 take and give",
+  "credit": "A test reel from the test catalogue.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": { "den": { "frame": "room", "time": "lit", "room": { "wall": "plaster", "floor": "boards" } } },
+  "scenes": [
+    {
+      "id": "pass", "title": "Passing a revolver", "place": "den",
+      "pieces": [ { "id": "gun", "use": "turk-street/interiors/revolver", "x": 600, "y": 1770 } ],
+      "actors": {
+        "tai": { "use": "turk-street/cast/tai" },
+        "elvira": { "use": "turk-street/cast/elvira" }
+      },
+      "start": { "tai": [250, 1775], "elvira": [860, 1775] },
+      "actions": [
+        { "actor": "tai", "verb": "take", "what": "gun", "seconds": 4 },
+        { "actor": "tai", "verb": "walk", "to": [820, 1775], "seconds": 3 },
+        { "actor": "tai", "verb": "stand", "pose": "point", "seconds": 2 },
+        { "actor": "tai", "verb": "give", "to": "elvira", "seconds": 3 },
+        { "actor": "elvira", "verb": "stand", "seconds": 12 },
+        { "actor": "elvira", "verb": "walk", "to": [1300, 1775], "seconds": 3 },
+        { "actor": "elvira", "verb": "stand", "pose": "plead", "seconds": 2 }
+      ]
+    },
+    {
+      "id": "far", "title": "Too far", "place": "den",
+      "actors": {
+        "tai": { "use": "turk-street/cast/tai", "holds": { "use": "turk-street/interiors/revolver" } },
+        "elvira": { "use": "turk-street/cast/elvira" }
+      },
+      "start": { "tai": [300, 1775], "elvira": [900, 1775] },
+      "actions": [ { "actor": "tai", "verb": "give", "to": "elvira", "seconds": 3 } ]
+    },
+    {
+      "id": "seated", "title": "Seated reach", "place": "den",
+      "pieces": [
+        { "id": "chair", "use": "frankenstein/interiors/chair", "x": 500, "y": 1760 },
+        { "id": "gun", "use": "turk-street/interiors/revolver", "x": 560, "y": 1735 }
+      ],
+      "actors": { "tai": { "use": "turk-street/cast/tai" } },
+      "start": { "tai": [300, 1775] },
+      "actions": [
+        { "actor": "tai", "verb": "sit", "on": "chair", "seconds": 3 },
+        { "actor": "tai", "verb": "take", "what": "gun", "seconds": 2 },
+        { "actor": "tai", "verb": "stand", "seconds": 2 }
+      ]
+    },
+    {
+      "id": "table", "title": "A cup from a table", "place": "den",
+      "pieces": [
+        { "id": "table", "use": "turk-street/interiors/small-table", "x": 800, "y": 1770 },
+        { "id": "cup", "use": "frankenstein/interiors/cup", "x": 815, "on": "table" }
+      ],
+      "actors": { "tai": { "use": "turk-street/cast/tai" } },
+      "start": { "tai": [700, 1775] },
+      "actions": [ { "actor": "tai", "verb": "take", "what": "cup", "seconds": 3 } ]
+    },
+    {
+      "id": "size", "title": "A prop drawn at the taker's size", "place": "den",
+      "pieces": [ { "id": "big-gun", "use": "turk-street/interiors/revolver", "x": 600, "y": 1770, "scale": 2 } ],
+      "actors": { "tai": { "use": "turk-street/cast/tai" } },
+      "start": { "tai": [560, 1775] },
+      "actions": [ { "actor": "tai", "verb": "take", "what": "big-gun", "seconds": 3 } ]
+    },
+    {
+      "id": "walking", "title": "A receiver who is walking", "place": "den",
+      "actors": {
+        "tai": { "use": "turk-street/cast/tai", "holds": { "use": "turk-street/interiors/revolver" } },
+        "elvira": { "use": "turk-street/cast/elvira" }
+      },
+      "start": { "tai": [300, 1775], "elvira": [310, 1775] },
+      "actions": [
+        { "actor": "tai", "verb": "give", "to": "elvira", "seconds": 3 },
+        { "actor": "elvira", "verb": "walk", "to": [380, 1775], "seconds": 3 }
+      ]
+    },
+    {
+      "id": "high", "title": "A prop out of reach", "place": "den",
+      "pieces": [ { "id": "gun", "use": "turk-street/interiors/revolver", "x": 560, "y": 1550 } ],
+      "actors": { "tai": { "use": "turk-street/cast/tai" } },
+      "start": { "tai": [540, 1775] },
+      "actions": [ { "actor": "tai", "verb": "take", "what": "gun", "seconds": 3 } ]
+    },
+    {
+      "id": "cast-a", "title": "The same cup, another cast", "place": "den",
+      "pieces": [
+        { "id": "table", "use": "turk-street/interiors/small-table", "x": 800, "y": 1770 },
+        { "id": "cup", "use": "frankenstein/interiors/cup", "x": 815, "on": "table" }
+      ],
+      "actors": { "who": { "use": "turk-street/cast/tai" } },
+      "start": { "who": [760, 1775] },
+      "actions": [ { "actor": "who", "verb": "take", "what": "cup", "seconds": 3 } ]
+    },
+    {
+      "id": "cast-b", "title": "The same cup, another cast", "place": "den",
+      "pieces": [
+        { "id": "table", "use": "turk-street/interiors/small-table", "x": 800, "y": 1770 },
+        { "id": "cup", "use": "frankenstein/interiors/cup", "x": 815, "on": "table" }
+      ],
+      "actors": { "who": { "use": "treasure-island/cast/jim-hawkins", "scale": 1.5 } },
+      "start": { "who": [760, 1775] },
+      "actions": [ { "actor": "who", "verb": "take", "what": "cup", "seconds": 3 } ]
+    },
+    {
+      "id": "instant", "title": "A give with no time", "place": "den",
+      "actors": {
+        "tai": { "use": "turk-street/cast/tai", "holds": { "use": "turk-street/interiors/revolver" } },
+        "elvira": { "use": "turk-street/cast/elvira" }
+      },
+      "start": { "tai": [300, 1775], "elvira": [340, 1775] },
+      "actions": [
+        { "actor": "tai", "verb": "give", "to": "elvira", "seconds": 0 },
+        { "actor": "elvira", "verb": "stand", "seconds": 2 }
+      ]
+    }
+  ]
+}

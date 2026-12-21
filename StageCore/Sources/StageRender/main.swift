@@ -15,6 +15,7 @@ if args.count == 3 && args[1] == "--check" {
     let c = StageReference.check(args[2])
     for p in c.problems { print("problem: \(p)") }
     for f in c.fallbacks { print(f) }
+    for n in c.notes { print(n) }
     print(c.problems.isEmpty ? "ok: \(c.scenes) scene(s), no problems, \(c.fallbacks.count) fallback(s)"
                              : "not ok: \(c.problems.count) problem(s), \(c.fallbacks.count) fallback(s)")
     exit(c.problems.isEmpty ? 0 : 1)

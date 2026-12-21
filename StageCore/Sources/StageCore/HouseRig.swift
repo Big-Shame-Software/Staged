@@ -75,6 +75,25 @@ public struct HousePose: Equatable {
         guard let base = Self.named[name] else { throw HouseRecipeError.bad("pose \(name)") }
         try self.init(joints: base.merging(joints) { $1 })
     }
+
+    /// The pose `u` of the way from `a` to `b`, joint by joint, in a straight line (the caller shapes `u`, for example
+    /// with smoothstep). A joint one pose doesn't name counts as 0. `u` is kept within 0 to 1; at 0 the result is `a`
+    /// itself and at 1 it is `b` itself, not a computed copy.
+    public static func blend(_ a: HousePose, _ b: HousePose, _ u: CGFloat) -> HousePose {
+        guard u > 0 else { return a }
+        guard u < 1 else { return b }
+        func mix(_ x: CGFloat, _ y: CGFloat) -> CGFloat { x + (y - x) * u }
+        func mixed(_ x: [HouseSide: CGFloat], _ y: [HouseSide: CGFloat]) -> [HouseSide: CGFloat] {
+            var out: [HouseSide: CGFloat] = [:]
+            for k in Set(x.keys).union(y.keys) { out[k] = mix(x[k] ?? 0, y[k] ?? 0) }
+            return out
+        }
+        var p = HousePose()
+        p.lean = mix(a.lean, b.lean); p.drop = mix(a.drop, b.drop); p.bob = mix(a.bob, b.bob)
+        p.arm = mixed(a.arm, b.arm); p.elbow = mixed(a.elbow, b.elbow)
+        p.leg = mixed(a.leg, b.leg); p.knee = mixed(a.knee, b.knee)
+        return p
+    }
 }
 
 /// A prop held in one hand: drawn upright with its grip at the hand.

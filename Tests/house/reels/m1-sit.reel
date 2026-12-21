@@ -1,0 +1,53 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M1 sit",
+  "credit": "A test reel from the test catalogue.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": { "den": { "frame": "room", "time": "lit", "room": { "wall": "plaster", "floor": "boards" } } },
+  "scenes": [
+    {
+      "id": "seats", "title": "Seats", "place": "den",
+      "pieces": [
+        { "id": "chair", "use": "frankenstein/interiors/chair", "x": 300, "y": 1760 },
+        { "id": "armchair", "use": "turk-street/interiors/armchair", "x": 700, "y": 1760 },
+        { "id": "settee", "use": "turk-street/interiors/settee", "x": 1000, "y": 1760, "flip": true },
+        { "id": "table", "use": "turk-street/interiors/small-table", "x": 1400, "y": 1760 }
+      ],
+      "actors": {
+        "mrs": { "use": "turk-street/cast/mrs-quarre" },
+        "tai": { "use": "turk-street/cast/tai" },
+        "elvira": { "use": "turk-street/cast/elvira" },
+        "hook": { "use": "turk-street/cast/hook" }
+      },
+      "start": { "mrs": [100, 1775], "tai": [150, 1775], "elvira": [900, 1775], "hook": [1300, 1775] },
+      "actions": [
+        { "actor": "mrs", "verb": "sit", "on": "chair", "seconds": 4 },
+        { "actor": "tai", "verb": "stand", "seconds": 1 },
+        { "actor": "tai", "verb": "sit", "on": "chair", "seconds": 4 },
+        { "actor": "elvira", "verb": "sit", "on": "armchair", "seconds": 4 },
+        { "actor": "hook", "verb": "sit", "on": "settee", "seconds": 4 }
+      ]
+    },
+    {
+      "id": "rise", "title": "Rising", "place": "den",
+      "pieces": [ { "id": "armchair", "use": "turk-street/interiors/armchair", "x": 700, "y": 1760 } ],
+      "actors": { "thomas": { "use": "turk-street/cast/thomas-quarre" } },
+      "start": { "thomas": [700, 1775] },
+      "actions": [
+        { "actor": "thomas", "verb": "sit", "on": "armchair", "seconds": 3 },
+        { "actor": "thomas", "verb": "walk", "to": [1200, 1775], "seconds": 4 }
+      ]
+    },
+    {
+      "id": "ground", "title": "On the ground", "place": "den",
+      "actors": { "tai": { "use": "turk-street/cast/tai" } },
+      "start": { "tai": [600, 1775] },
+      "actions": [
+        { "actor": "tai", "verb": "sit", "seconds": 2 },
+        { "actor": "tai", "verb": "use", "seconds": 2 },
+        { "actor": "tai", "verb": "stand", "seconds": 2 }
+      ]
+    }
+  ]
+}

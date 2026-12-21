@@ -1,0 +1,49 @@
+{
+  "format": "staging/2",
+  "title": "House reel: D1 text",
+  "credit": "A test reel from the test catalogue.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "notes": { "for": "the maker", "todo": ["tighten scene two", 3, true, null] },
+  "opening": { "title": "A Small Test", "lines": ["Everyday lines, made up for this test", "in one room"], "seconds": 2 },
+  "places": { "den": { "frame": "room", "time": "lit", "room": { "wall": "plaster", "floor": "boards" } } },
+  "scenes": [
+    {
+      "id": "talk", "title": "Two people talk", "place": "den",
+      "card": { "title": "Act One", "lines": ["A June evening, 8:30"], "seconds": 3 },
+      "actors": {
+        "tai": { "use": "turk-street/cast/tai" },
+        "elvira": { "use": "turk-street/cast/elvira" }
+      },
+      "start": { "tai": [300, 1775], "elvira": [700, 1775] },
+      "camera": { "fit": ["tai", "elvira"], "pad": 0.8 },
+      "actions": [
+        { "actor": "tai", "verb": "say", "text": "Is the kettle on?", "to": "elvira" },
+        { "actor": "elvira", "verb": "stand", "seconds": 2.5 },
+        { "actor": "elvira", "verb": "think", "text": "It was on an hour ago, I think.", "seconds": 3 },
+        { "actor": "tai", "verb": "stand", "pose": "point", "seconds": 2, "say": "Then it will be cold.", "caption": "Tai points." },
+        { "actor": "elvira", "verb": "say", "text": "I will see to it. The tea is in the tin by the window. The cups are on the shelf. Mind the third step on your way down, because it creaks and the lamp is out. Wait here and I will bring the tray up in a minute or two." },
+        { "actor": "neighbour", "verb": "say", "text": "Is everyone all right in there?", "offstage": "right", "seconds": 2.5 }
+      ],
+      "captions": [
+        { "text": "Evening, inside the house.", "at": 0, "seconds": 3 },
+        { "text": "A kettle whistles.", "at": 4, "seconds": 2, "sound": true }
+      ]
+    },
+    {
+      "id": "walk", "title": "Walking and talking", "place": "den",
+      "actors": { "tai": { "use": "turk-street/cast/tai" }, "hook": { "use": "turk-street/cast/hook" } },
+      "start": { "tai": [150, 1775], "hook": [900, 1775] },
+      "camera": { "fit": ["tai", "hook"], "pad": 0.8 },
+      "actions": [
+        { "actor": "tai", "verb": "stand", "seconds": 3 },
+        { "actor": "tai", "verb": "walk", "to": [650, 1775], "seconds": 5, "say": "Wait for me at the corner.", "caption": "Tai crosses the room." },
+        { "actor": "hook", "verb": "say", "text": "Not for long.", "to": "tai", "seconds": 2 },
+        { "actor": "hook", "verb": "think", "text": "She is always late.", "seconds": 2 },
+        { "actor": "radio", "verb": "say", "text": "Good evening, and here is the news.", "offstage": "left", "seconds": 3 },
+        { "actor": "radio", "verb": "think", "text": "Static.", "offstage": "left", "seconds": 2 }
+      ],
+      "captions": [ { "text": "Later.", "at": 6, "seconds": 1.5 } ]
+    }
+  ]
+}

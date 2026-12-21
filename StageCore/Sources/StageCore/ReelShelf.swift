@@ -222,7 +222,7 @@ public enum ReelShelf {
         defer { stageFallbackLog = savedFallbacks; stageCastProblems = savedProblems }
         if HouseReel.peekIsHouseReel(path) {
             guard let house = try? HouseReel(path: path) else { return nil }
-            return house.image(scene: 0, t: 0, width: width)
+            return house.image(scene: 0, t: house.lead(scene: 0), width: width)
         }
         guard let scenes = try? StagePlay.load(path).scenes, let first = scenes.first else { return nil }
         // the same sky and snow rules as StageRunner.open

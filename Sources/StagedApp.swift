@@ -392,6 +392,13 @@ final class Player: ObservableObject {
         #if DEBUG
         // the Debug checks drive the player itself, so they start there (`--player` does too)
         if ["--selftest", "--ax-dump", "--player"].contains(where: CommandLine.arguments.contains) { onShelf = false }
+        // `--reel <file> --reel-at S` opens that reel in the player, paused S seconds into it, for window shots (D1)
+        let args = CommandLine.arguments
+        if let i = args.firstIndex(of: "--reel-at"), args.count > i + 1, let s = Double(args[i + 1]), s.isFinite,
+           let e = list.last(where: { $0.section == .test }), open(e, "reel-at", persist: false) {
+            seek(to: s, "reel-at")
+            onShelf = false
+        }
         #endif
     }
 

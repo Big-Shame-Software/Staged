@@ -972,3 +972,40 @@ Made by: lead (Staged Coding, chunk P3), on the PM's brief and the owner's decis
   - keeping House stock on the shelf: **Yes**.
 
   The shelf shot was taken before House stock was put back; a capture after the change shows it as a fifth reel.
+
+## D-0049 — Text on screen in house reels: balloons, cards, captions and notes; the Courier Prime face (D1)
+
+Date: 2026-12-21
+Status: Implemented
+Approval: User-approved (works, 2026-12-21)
+Made by: lead (Staged Coding, chunk D1), with implementation-specialist (Sonnet) building the engine; the owner chose the face
+
+**Decision:**
+- **The words.** House reels (`staging/2` with framed places) now read what FORMAT-2 §3.3, §4.6 and §6 define (D-0023, D-0024):
+  - `say` and `think` take `text`, `to` (another actor in the scene, whom the speaker turns to face) and `offstage` (`left` or `right`: a voice off that side of the picture, which may name someone who isn't in the scene and has a clock of its own);
+  - any other action may carry `say` (a balloon from its start, for the reading time) and `caption` (for that action's length);
+  - a scene's `card` (`title`, `lines`, `seconds`, default 4, 0.5 to 60) shows full frame before the scene; the reel's `opening` shows before the first scene's card;
+  - a scene's `captions` (`text`, `at`, `seconds`, `sound`) show in a band along the bottom; a `sound` caption is in square brackets and italic;
+  - the reel's `notes` may be any JSON value: kept as `HouseReel.reelNotes`, never drawn, never a problem.
+- **Timing.** Reading time is `max(2, 1.5 + n/14)` seconds for n characters. A balloon holds at most 140 characters; longer text splits at sentence ends into balloons that follow one another, each for its own reading time (a given `seconds` is shared in proportion), and `--check` notes the split. `say` and `think` sit on M1's per-actor clocks and keep the speaker's pose and seat. A scene's time is its cards' seconds plus its actions' time, and the actions start after the cards. `say`/`think` are read by the house loader itself, so staging/1's verb reading is unchanged.
+- **Where balloons go.** Centred over the speaker's head, above it, kept inside the picture (below the paper header band and above the caption band). Balloons that show at once never overlap: a later one moves up, then beside. A long balloon that can't fit above its speaker is re-wrapped wider before it is allowed over the face. An offstage balloon stands 1.6 letters in from its edge, from the top down, with an arrow tail out to the edge (the owner's note). Tails and rings are drawn under every balloon body, so they never cross another balloon's words. When the rules can't all be met, `--check` notes the moment.
+- **Look.** Paper `#f6ecd6` fill, plum `#2a1633` outline and letters, flat. Sizes follow the picture's width (a letter is 2.4% of it). Cards: paper, a plum border, the title large and the lines below.
+- **The face: Courier Prime** (Regular and Italic), the owner's pick in Lightbox. Licence: SIL Open Font License 1.1, which allows bundling and redistributing the font with any software, including an Unlicense app, as long as the licence goes with it and the font isn't sold on its own. The files sit unchanged in `StageCore/Sources/StageCore/Fonts/` with `OFL.txt`, copied into the package's resources and loaded without installing them on the Mac. If they can't load, the system's monospaced font is used.
+- **Limits.** A text makes at most 40 balloons; a caption holds 200 characters, a card's title 60, and a card at most 3 lines of 80. Anything past a limit is reported and left out. The balloon-fit check looks at no more than 2,000 moments in a reel, and says so when it stops.
+- **The shelf cover** of a house reel whose first scene has a card shows the scene, not the card (it is drawn at the end of the cards).
+- **`--check`** reports empty text, `to` naming someone who isn't in the scene, a bad `offstage`, a card or opening with no title, a caption past the scene's end, text words on the wrong verb, and wrong types. `--reference` documents every word.
+- **Not in this chunk:** script order (§3.1, BACKLOG `house-script-order`), the `horns` caption (§11 answer 4, `house-horns-caption`), `rights` (`house-rights-notice`) and a balloon pointing at a window (`house-window-balloon`).
+
+**Why:** The owner decided that reels show dialogue, cards and captions (D-0023), and the spec says how (D-0024). HouseStyle's next chunk (HS6) writes this text into reels from Shooting Script's dialogue and HS2's cut bridges, which ride in `notes`.
+
+**Alternatives:**
+- Draw text into the frame (HouseScene). Not chosen: the spec keeps text out of drawings, and the stills HouseStyle compares would change.
+- A face with more character (Comic Neue) or a softer one (Nunito). The owner chose the typewriter face.
+- Check balloon fit only in `--check`. Not chosen: notes come from the loader, and it costs about 0.06 s on a 50-scene reel with 2,000 lines (measured, release build).
+
+**Consequences:**
+- A reel with no text draws exactly as before.
+- A scene with text but no camera is a very wide strip, so its balloons crowd (BACKLOG `house-text-no-camera`).
+- The app's bundle grows by about 155 KB (two font files and the licence).
+
+**Verified:** `scripts/gate.sh` PASS (272 passed, 0 failed; parity 744 of 744; Debug build). The 77 house stills are byte-identical to `c1fdd58`'s. `--check` on `Tests/house/reels/d1-text.reel` is ok, and `d1-text-problems.reel` gives each named problem. `HouseTextTests` (50 tests) checks reading time, the split, placement and overlap geometry, cards before the scene, caption timing, `notes`, the limits and the check messages. An independent review (Sonnet) found no HIGH issue, and its MEDIUM findings were fixed. The owner chose the face (deck `d1-face-2026-12-21`: **typewriter**) and accepted every look in the Debug player window: thought, two people talking, offstage, title cards and sound caption (deck `d1-text-look-2026-12-21`), The first deck's speech shot was taken after the line had ended (owner: "there's no line showing"). On the re-shot (deck `d1-speech-2026-12-21`) the owner asked for "a little more of an arrow off to the side indicator for off screen text"; offstage balloons now stand 1.6 letters in from their edge with an arrow tail to it, and the owner accepted both the offstage arrow and the speech balloon on the final build (deck `d1-offstage-2026-12-21`). Checked on macOS 27.

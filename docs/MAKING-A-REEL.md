@@ -305,6 +305,40 @@ What the new words do:
 
 You should see: Jim walks into the room with a lit candle, stops, and points.
 
+### What reels can say
+
+A house reel can put words on screen: speech and thought balloons, title cards, and captions along the bottom. The lettering is the same everywhere: dark plum letters on paper.
+
+```json
+"opening": { "title": "The Candle", "lines": ["An original by you"], "seconds": 3 },
+"scenes": [
+  {
+    "id": "one",
+    "card": { "title": "Act One", "lines": ["Late, at the inn"], "seconds": 4 },
+    "captions": [ { "text": "A door bangs upstairs.", "at": 1, "seconds": 3, "sound": true } ],
+    "actions": [
+      { "actor": "jim", "verb": "walk", "to": [650, 1780], "seconds": 3, "say": "Is anyone there?" },
+      { "actor": "jim", "verb": "think", "text": "It must be the wind." },
+      { "actor": "cook", "verb": "say", "text": "Only me, lad.", "offstage": "right" }
+    ]
+  }
+]
+```
+
+- **say** shows a speech balloon with a tail to the speaker's head, and **think** a thought balloon with a trail of small rings. `text` is the words. Each balloon stays up for its reading time: 1.5 seconds plus 1 second for every 14 characters (spaces count), and at least 2 seconds. A `seconds` of your own wins.
+- A balloon holds up to 140 characters. Longer text is split at the ends of sentences into balloons that follow one another, and `StageRender --check` says so in a note.
+- **to** names another actor in the scene, and the speaker turns to face them.
+- **offstage** is `left` or `right`: a voice from off that side of the picture. The balloon stands near that edge with an arrow pointing off the picture, and its `actor` doesn't need to be in the scene.
+- Any other action can carry **say** too, said while it plays, or **caption**, shown for as long as it lasts.
+- **card** shows full screen before the scene, with a `title` and any `lines`, for `seconds` (4 if you leave it out). **opening** does the same once, before the first scene.
+- **captions** run along the bottom of the picture. `at` counts seconds from the start of the scene, after its card. A caption with `"sound": true` shows in square brackets, in italics.
+- **notes** at the top of the reel is for your own working notes. Staged keeps it and never shows it.
+- Limits, so text always fits: a caption holds 200 characters, a card's title 60, and a card has at most 3 lines of 80 characters. `StageRender --check` reports anything longer, and the rest is left out.
+
+Balloons stay inside the picture and never cover each other: a later balloon moves up, or beside. If they can't all fit, `StageRender --check` says when, and the nearest place is used. Give a scene with words a `camera`, so the picture is about as tall as a screen.
+
+You should see: the opening card, then the Act One card, then Jim asking his question as he walks, a thought, the cook's voice from the right, and the caption [A door bangs upstairs.] along the bottom.
+
 ### Licences
 
 Some drawings come from stories with a licence of their own. When a reel uses one, its licence shows under the reel's credit. Staged's own catalogue only holds drawings it may share.
@@ -574,7 +608,7 @@ A scene's `gags` is a list. Times are seconds from the start of the scene.
 
 A reel named `staging/2` whose places have a `frame` is a house reel: HouseStyle's world, with drawings from a catalogue. A `staging/2` reel with no framed place is read as before. Every field is checked: an unknown field is reported and ignored, a bad item is left out and reported, and a reel with no scene that can be drawn does not open.
 
-- **format**: `staging/2`. **title**, **credit**, **needs**: text. **places**, **scenes**: below.
+- **format**: `staging/2`. **title**, **credit**, **needs**: text. **places**, **scenes**: below. **opening** and **notes** are under Text on screen.
 - **catalogue**: a folder holding `recipes/`, relative to the reel file. Without it, the folders the app has set are searched in order.
 - **a drawing** is named by `use`, as `production/source/name` (for example `turk-street/cast/tai`): lower case letters, digits and hyphens, three names. Anything else is refused. A missing drawing is reported and its item left out.
 - **licence**: a drawing may carry the licence and credit of the story it comes from. The app lists the distinct licences of every drawing the reel uses, pieces, actors and held props alike.
@@ -585,13 +619,13 @@ Places: `frame`, `time`, `env`, `room`, `rain`, `snowfall`.
 - **time**: `day`, `sunset`, `night`, `storm`, `dim`, `lit`; the default is `day`. A scene may give its own `time`.
 - **env**, **room**, **rain**, **snowfall**: as HouseStyle's scenes write them (the water, road and kerb of an outdoor place, the wall, floor and openings of a room, the weather).
 
-Scene fields: `id`, `title`, `place`, `time`, `camera`, `pieces`, `actors`, `start`, `actions`. An `id` is different within the reel.
+Scene fields: `id`, `title`, `place`, `time`, `camera`, `pieces`, `actors`, `start`, `actions`, `card`, `captions`. An `id` is different within the reel.
 
 - **camera**: `{ "x": 360, "y": 1360, "w": 880 }`, or `{ "fit": [ids] }` (with an optional `pad`), where an id names a piece or an actor. The picture shows exactly what the camera frames, in its own shape, as HouseStyle composes it.
 - **pieces**: things that stand still. Keys: `id`, `use`, `x`, `y`, `scale`, `flip`, `variant`, `glow`, `layer`, `on`, `sink`, `skip`, `solid`, `lean`, `head`, `far`. `x` is the drawing's left edge and `y` its ground line, in world units (a grown-up is about 115 tall). `on` names another piece's `id` and stands on its outline, `sink` units into it. `far` is read and changes nothing in the house style; HouseStyle's scenes write it for things in the distance.
 - **actors**: a name for each, and a block with `use`, `scale`, `variant`, `head`, `glow`, `layer`, `holds`, `far`. `use` is any drawing: a person, a figure or an animal. `holds` is `{ "use": …, "hand": "near" or "far", "glow": … }` and is for people only.
 - **start**: each actor's place: `[x, y]`, or `{ "on": a piece's id, "x": … }` to stand on that piece's outline.
-- **actions**: in order for each actor, with `actor`, `verb`, `to`, `seconds`, `pose`, `facing`, `on`, `what`. `seconds` defaults to 3 and is at most 3600. `facing` is `left` or `right`.
+- **actions**: in order for each actor, with `actor`, `verb`, `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`. `seconds` defaults to 3 and is at most 3600. `facing` is `left` or `right`.
 
 A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` or `run` walks from where the actor is to `to`, in a straight line over `seconds`, facing the way it goes; `sit`, `take` and `give` are below; every other verb stands where the actor is, in the action's `pose`. An actor keeps its last pose and facing after its last action. A scene lasts as long as its busiest actor's actions added together, and at least 1 second.
 
@@ -601,6 +635,19 @@ A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` 
 - **take**: `what` is a piece's `id`: an `interiors` or prop drawing with no `variant`, held by no one. If the actor's hip is farther than 60 units from the middle of the piece it first walks to it (a seated actor does not walk, and so must be within reach). Over the last 1.0 second(s) the near hand (a reach always uses the near arm) goes to the prop's grip, leaning or crouching if it must (a seated actor keeps its legs), and the prop is in the hand from the middle of the reach. A held prop is drawn at the actor's size, so give the piece the actor's `scale`: a note says when they differ. With no `what` it only reaches.
 - **give**: `to` is another actor's name. At the middle of the reach the prop passes from the giver's hand to the receiver's, if the receiver is within 80 units and its hand is empty. Both reach to a point between them, and the receiver turns to face the giver until its next action. A receiver who is walking leaves the give a gesture. With no `to`, it only reaches. A giver never walks to its receiver.
 - **notes**: `--check` prints each note on its own line before the summary, and they are not problems. A note says a walk passes through a seat or prop (an `interiors` or prop piece on the same layer, within 8 units of the walk's ground line), a seat was taken, a reach that falls short of its prop, or a taken piece whose scale is not the taker's.
+
+**Text on screen.** House reels show text drawn over the picture, in the paper and plum of the house style, in a bundled monospaced face (Courier Prime; italic for sound captions). Text is never drawn into a drawing. The words are `say` and `think` (verbs), `card` and `captions` (scene fields), `opening` and `notes` (reel fields), and `text`, `offstage`, `say` and `caption` (action keys). `--check` reports each mistake with the field left out or ignored.
+
+- **say**, **think**: a speech balloon (with a tail to the speaker's head) or a thought balloon (with three rings). `text` is required and not empty. `to` is another actor's name in the scene: the speaker turns to face that actor (toward where it stands when the action starts) for the action and after, unless `facing` is given, which wins. `offstage` is `left` or `right`: the voice comes from off the picture, and the tail points to that edge. `seconds`, `pose` and `facing` work as for any action. With no `pose`, the actor keeps its pose and seat, as `use` does. `text`, `offstage` and a name in `to` on any other verb are ignored and reported; `say` and `caption` on a `say` or `think` are ignored and reported.
+- **offstage voices**: an action with `offstage` may name an actor who is not in the scene. That voice is never drawn and has a clock of its own (its actions follow one another); its balloon's tail points to the edge. The scene lasts as long as the busiest clock, voices included.
+- **reading time**: a text with n characters (trimmed) takes `max(2, 1.5 + n / 14)` seconds to read. A `say` or `think` with no `seconds` lasts its reading time.
+- **the split**: one balloon holds at most 140 characters. A longer text is split at sentence ends (`.`, `!`, `?` or `…` followed by white space), packed greedily up to that size; a sentence that is itself longer is split at the last white space at or before the limit, and a run with no white space is cut at the limit. The balloons follow one another, each for its own reading time (with `seconds`, that is the total, shared in proportion to the reading times). A note says how many balloons a split made.
+- **say** and **caption** on an action: any other action may carry `"say": "…"`, a speech balloon shown from the action's start for the text's reading time (balloons in turn if split), which does not change the action's length, and `"caption": "…"`, a caption shown for the action's own `seconds` from its start.
+- **balloons** sit centred over the speaker's head, above it, and move to stay in the picture (below the paper header band, above any caption). Two at once never overlap: the later one moves up, or goes beside the other if there is no room above; if nothing fits, a note says so and the nearest place is kept.
+- **card**: on a scene, `{ "title": text, "lines": [text], "seconds": n }`. It shows full frame, paper with a plum border, before the scene: `seconds` defaults to 4 and is from 0.5 to 60. A card with no title is no card. The scene's actions, captions and balloons start after it. The reel's **opening** has the same shape and shows before the first scene's card. A scene lasts its lead (the opening's seconds, for the first scene, and the card's) plus its action time.
+- **captions**: on a scene, a list of `{ "text", "at", "seconds", "sound" }`. `at` (default 0) counts from the end of the lead; `seconds` defaults to the reading time; `sound` (default false) shows the text in square brackets and italic. Captions are a band along the bottom of the picture; two at once stack, the earlier above. A caption that runs past the scene's action time is reported and cut at the end.
+- **limits**: one text makes at most 40 balloons. A caption holds 200 characters, a card or opening title 60, a card line 80, and a card at most 3 lines; more is reported and left out. A caption that starts at or after the scene's action time is reported and left out.
+- **notes** (a reel field): any JSON value. The app keeps it and never shows it; it is never a problem. It is a different thing from the notes `--check` prints.
 
 Person poses: `advance`, `climb`, `kneel`, `listen`, `plead`, `point`, `recoil`, `shelter`, `sit`, `threaten`. A pose is a name, or `{ "name": …, joint: degrees }`; the joints are `arm-far`, `arm-near`, `drop`, `elbow-far`, `elbow-near`, `knee-far`, `knee-near`, `lean`, `leg-far`, `leg-near`.
 

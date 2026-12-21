@@ -117,6 +117,8 @@ enum HelpWindow {
             body += "<h2>\(escape(e.title))</h2>\n<p>\(credit.isEmpty ? "No credit given." : credit)</p>\n"
         }
         if entries.isEmpty { body += "<p>No reels are bundled with this copy.</p>\n" }
+        // the lettering in reels (D-0049): its licence file is bundled beside the font
+        body += "<h2>Lettering</h2>\n<p>Balloons, cards and captions use Courier Prime, by The Courier Prime Project Authors, under the SIL Open Font License 1.1.</p>\n"
         let html = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><style>"
             + "body{font:15px/1.5 -apple-system,system-ui,sans-serif;margin:0;padding:28px 36px;background:Canvas;color:CanvasText}"
             + "h1{font-size:26px;margin:0 0 12px}h2{font-size:18px;margin-top:24px}</style></head><body>\n"

@@ -325,3 +325,23 @@ Source: P3 (D-0048)
 ## [idea] catalogue-bundled-pack-stock: The Catalogue window lists a bundled pack's stock again under From reels {area: App, tags: catalogue, library, opened: 2026-12-21}
 Once an add or remove has made a pack store, `PackStore(root:bundled:)` merges the bundled Plan 9's stock (the crash barrier) into the store's catalogue under `plan-9`. `PackStore.stockByPack` gives a bundled pack no title, so the Catalogue window shows a From reels group titled "plan-9" holding a drawing that House stock already lists. A bundled pack's stock is already the house's own (byte for byte, `StarterSetTests`), so From reels should leave bundled packs out, or at least title them.
 Source: P3 (D-0048), PM's question
+
+## [idea] house-script-order: House reels play a scene in script order {area: Engine, tags: house, text, opened: 2026-12-21}
+FORMAT-2 §3.1 (the owner's answer 2) lets a scene say `"order": "script"`, so actions play one after another whoever does them, with `with` and `after` for overlaps. House reels still run each actor on their own clock, so a dialogue scene needs each speaker's waits written out. Not small: it retimes every verb's segments and the reach and give overlays, so it was left out of D1.
+Source: D1 (D-0049)
+
+## [idea] house-horns-caption: A marked bigoted line gets a short caption the first time in a reel {area: Engine, tags: house, text, opened: 2026-12-21}
+FORMAT-2 §11 answer 4: the `horns` mark (aliases `devil-ears`, `anti-halo`) on an actor, and a short caption the first time a marked line plays in a reel, pointing to the note in the credits. It needs the mark drawn on the actor, a reel-wide first-time rule and the credits note, so it waits for Street Scene's reel (chunk 7).
+Source: D1 (D-0049)
+
+## [idea] house-rights-notice: The opening card shows a reel's `rights` notice {area: Engine, tags: house, text, opened: 2026-12-21}
+FORMAT-2 §6 says `rights: { "notice": … }` shows on the opening card and in Help ▸ Credits (D-0022, for Street Scene). House reels play `opening` since D1 but still refuse `rights`.
+Source: D1 (D-0049)
+
+## [idea] house-window-balloon: A balloon for someone at a window points to the window {area: Engine, tags: house, text, opened: 2026-12-21}
+FORMAT-2 §3.3. House reels have no `window` verb yet, so D1 points every balloon at the speaker's head (or the picture's edge for `offstage`).
+Source: D1 (D-0049)
+
+## [idea] house-text-no-camera: Warn when a scene with text has no camera {area: Engine, tags: house, text, opened: 2026-12-21}
+Text in a house reel is sized to the picture's width (a letter is 2.4% of it). A scene with no `camera` shows the whole place as a strip about five times wider than tall, so balloons crowd and stack over the people. HouseStyle's cut reels have cameras since HS5 (one Plan 9 scene, u5, has none and no one to speak). `--check` could note a scene that has text and no camera.
+Source: D1 (D-0049), the engine's report

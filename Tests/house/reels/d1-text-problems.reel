@@ -1,0 +1,50 @@
+{
+  "format": "staging/2",
+  "title": "House reel: D1 text problems",
+  "credit": "A test reel from the test catalogue.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "opening": { "title": "", "seconds": 2 },
+  "places": { "den": { "frame": "room", "time": "lit", "room": { "wall": "plaster", "floor": "boards" } } },
+  "scenes": [
+    {
+      "id": "words", "title": "Bad words", "place": "den",
+      "card": { "title": "A Card", "lines": "not a list", "seconds": 99, "colour": "red" },
+      "actors": { "tai": { "use": "turk-street/cast/tai" }, "elvira": { "use": "turk-street/cast/elvira" } },
+      "start": { "tai": [300, 1775], "elvira": [700, 1775] },
+      "actions": [
+        { "actor": "tai", "verb": "say", "seconds": 2 },
+        { "actor": "tai", "verb": "say", "text": "   ", "seconds": 2 },
+        { "actor": "tai", "verb": "think", "text": "Who is there?", "to": "ghost", "seconds": 2 },
+        { "actor": "tai", "verb": "say", "text": "Over here.", "offstage": "up", "seconds": 2 },
+        { "actor": "tai", "verb": "stand", "text": "Hello", "offstage": "left", "to": "elvira", "seconds": 1 },
+        { "actor": "tai", "verb": "say", "text": "Loud.", "say": "Again", "caption": "A caption", "seconds": 2 },
+        { "actor": "elvira", "verb": "stand", "say": "", "caption": 5, "seconds": 1 },
+        { "actor": "elvira", "verb": "say", "text": "Fine.", "seconds": 2, "to": "elvira" },
+        { "actor": "ghost", "verb": "say", "text": "Boo.", "seconds": 2 }
+      ],
+      "captions": [
+        { "text": "", "at": 0, "seconds": 1 },
+        { "text": "Bad numbers.", "at": -1, "seconds": 0, "sound": "yes" },
+        { "text": "Too long.", "at": 6, "seconds": 20 },
+        { "text": "Extra.", "colour": "red" },
+        "not a block"
+      ]
+    },
+    {
+      "id": "types", "title": "Wrong types", "place": "den",
+      "card": [1, 2],
+      "captions": "none",
+      "actors": { "tai": { "use": "turk-street/cast/tai" } },
+      "start": { "tai": [300, 1775] },
+      "actions": [ { "actor": "tai", "verb": "stand", "seconds": 1 } ]
+    },
+    {
+      "id": "notitle", "title": "No title", "place": "den",
+      "card": { "lines": ["no title here"] },
+      "actors": { "tai": { "use": "turk-street/cast/tai" } },
+      "start": { "tai": [300, 1775] },
+      "actions": [ { "actor": "tai", "verb": "stand", "seconds": 1 } ]
+    }
+  ]
+}

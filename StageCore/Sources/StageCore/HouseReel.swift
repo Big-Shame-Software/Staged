@@ -16,14 +16,14 @@ public final class HouseReel {
 
     public static let frames = ["open", "street", "room"]
     public static let times = ["day", "sunset", "night", "storm", "dim", "lit"]
-    static let topKeys = ["format", "title", "credit", "needs", "catalogue", "places", "scenes"]
+    static let topKeys = ["format", "title", "credit", "needs", "catalogue", "places", "scenes", "opening", "notes"]
     static let placeKeys = ["frame", "time", "env", "room", "rain", "snowfall"]
-    static let sceneKeys = ["id", "title", "place", "time", "camera", "pieces", "actors", "start", "actions"]
+    static let sceneKeys = ["id", "title", "place", "time", "camera", "pieces", "actors", "start", "actions", "card", "captions"]
     public static let pieceKeys = ["id", "use", "x", "y", "scale", "flip", "variant", "glow", "layer", "on", "sink", "skip", "solid", "lean", "head", "far"]
     public static let actorKeys = ["use", "scale", "variant", "head", "glow", "layer", "holds", "far"]
     public static let holdKeys = ["use", "hand", "glow"]
     public static let startKeys = ["on", "x"]
-    public static let actionKeys = ["actor", "verb", "to", "seconds", "pose", "facing", "on", "what"]
+    public static let actionKeys = ["actor", "verb", "to", "seconds", "pose", "facing", "on", "what", "text", "offstage", "say", "caption"]
     public static let cameraKeys = ["x", "y", "w", "fit", "pad"]
     public static let maxScenes = 500, maxItems = 500, maxActions = 5000, maxBytes = 5_000_000
     /// Pieces and actors over the whole reel; a reel with more is refused.
@@ -110,6 +110,8 @@ public final class HouseReel {
         var holdsAt: [(t: Double, holds: [String: Any]?)] = []
         var overlays: [Overlay] = []
         var hipL: CGFloat = 0, hipR: CGFloat = 0, width: CGFloat = 0     // hip x and drawn width, from the left edge, in world units
+        /// The top of the drawn figure above its ground line, in drawing units (negative: up), before a pose's drop and bob.
+        var top: CGFloat = 0
     }
 
     struct Plan {
@@ -121,6 +123,29 @@ public final class HouseReel {
         var hasCamera: Bool
         /// Pieces picked up: the item, the time from which it is left out, and the build pieces to skip.
         var hidden: [(index: Int, from: Double, skip: [Int])] = []
+        /// The scene's title card, and (on the first scene) the reel's opening card: each shows full frame before the scene.
+        var card: HouseCard? = nil
+        var opening: HouseCard? = nil
+        /// Balloons, in the order they start, and captions, on the scene's own clock (after the lead).
+        var balloons: [Balloon] = []
+        var captions: [Caption] = []
+        /// Seconds before the scene's own clock starts: the opening's and the card's.
+        var lead: Double { (opening?.seconds ?? 0) + (card?.seconds ?? 0) }
+    }
+
+    /// A balloon on the scene's clock: said by an actor (an index into the plan's actors), or by a voice off one side.
+    struct Balloon {
+        var actor: Int?
+        var side: HouseText.Side?
+        var thought: Bool
+        var text: String
+        var t0: Double, t1: Double
+    }
+
+    struct Caption {
+        var text: String
+        var sound: Bool
+        var t0: Double, t1: Double
     }
 
     public let title: String
@@ -136,6 +161,8 @@ public final class HouseReel {
     public let notes: [String]
     /// The distinct licences of every drawing the reel uses, in first-use order.
     public let licences: [String]
+    /// The reel's `notes`, any JSON value: kept, never drawn and never a problem.
+    public let reelNotes: Any?
     let plans: [Plan]
     let recipes: [String: HouseRecipe]
 
@@ -165,6 +192,7 @@ public final class HouseReel {
         notes = L.notes
         recipes = L.recipes
         licences = built.licences
+        reelNotes = top["notes"]
     }
 
     /// The reel checked: its problems and fallbacks, and a draw of every scene's middle.
@@ -176,7 +204,7 @@ public final class HouseReel {
         do {
             let r = try HouseReel(path: path)
             var problems = r.problems
-            for i in 0..<r.sceneCount where r.image(scene: i, t: r.duration(scene: i) / 2) == nil {
+            for i in 0..<r.sceneCount where r.image(scene: i, t: r.lead(scene: i) + r.plans[i].duration / 2) == nil {
                 problems.append("scene \(r.sceneIDs[i]) could not be drawn")
             }
             return StageReference.Check(problems: problems, fallbacks: r.fallbacks, scenes: scenes, notes: r.notes)
@@ -189,12 +217,16 @@ public final class HouseReel {
     // MARK: playing
 
     /// Seconds scene i takes: its busiest actor's actions added together, and at least 1.
-    public func duration(scene i: Int) -> Double { plans.indices.contains(i) ? plans[i].duration : 0 }
+    /// With a title card (or the reel's opening) it is the time the cards take, plus the scene's own time.
+    /// Seconds the opening and the scene's card take before the scene itself starts (0 for a scene with no card).
+    public func lead(scene i: Int) -> Double { plans.indices.contains(i) ? plans[i].lead : 0 }
+
+    public func duration(scene i: Int) -> Double { plans.indices.contains(i) ? plans[i].lead + plans[i].duration : 0 }
 
     /// Scene i at time t as HouseScene composes it (HouseStyle's own size; `draw(in:)` paints it).
     public func houseFrame(scene i: Int, t: Double) throws -> HouseFrame {
         guard plans.indices.contains(i) else { throw HouseRecipeError.bad("scene") }
-        return try Self.render(plans[i], t: t, recipes: recipes)
+        return try Self.render(plans[i], t: t - plans[i].lead, recipes: recipes)
     }
 
     static func render(_ p: Plan, t t0: Double, recipes: [String: HouseRecipe], layoutOnly: Bool = false) throws -> HouseFrame {
@@ -279,9 +311,17 @@ public final class HouseReel {
     }
 
     /// Scene i at time t as a picture for the player: `width` wide at the frame's own aspect, so it shows exactly the
-    /// view HouseStyle composes (at most about 8 million pixels). Nil if the scene cannot be drawn at that time.
+    /// view HouseStyle composes (at most about 8 million pixels). Nil if the scene cannot be drawn at that time. Text is
+    /// drawn over the frame: balloons and captions, or a title card instead of it (D1).
     public func image(scene i: Int, t: Double, width: CGFloat = 1280) -> CGImage? {
-        guard plans.indices.contains(i), width >= 1, width <= 8192, let f = try? houseFrame(scene: i, t: t) else { return nil }
+        guard plans.indices.contains(i), width >= 1, width <= 8192 else { return nil }
+        let plan = plans[i]
+        let tt = t.isFinite ? t : 0
+        // a card shows instead of the scene: only the frame's size is needed
+        let card: HouseCard? = tt < plan.lead ? (tt < (plan.opening?.seconds ?? 0) ? plan.opening : plan.card) : nil
+        let frame: HouseFrame?
+        if card != nil { frame = try? Self.render(plan, t: 0, recipes: recipes, layoutOnly: true) } else { frame = try? houseFrame(scene: i, t: t) }
+        guard let f = frame else { return nil }
         var W = width.rounded(), H = (width * f.size.height / f.size.width).rounded()
         let cap: CGFloat = 8_000_000
         if W * H > cap { let k = (cap / (W * H)).squareRoot(); W = (W * k).rounded(.down); H = (H * k).rounded(.down) }
@@ -295,8 +335,35 @@ public final class HouseReel {
         ctx.fill(CGRect(x: 0, y: 0, width: W, height: H))
         var out = f
         out.size = CGSize(width: W, height: H)
+        if let c = card {
+            HouseText.withWorld(ctx, size: out.size, viewBox: vb) { HouseText.drawCard(HouseText.cardLayout(view: vb, card: c), view: vb, in: ctx) }
+            return ctx.makeImage()
+        }
         out.draw(in: ctx, pixelScale: ourK / hsK)
+        if !plan.balloons.isEmpty || !plan.captions.isEmpty {
+            let lay = Self.textLayout(plan, at: max(0, tt - plan.lead), view: vb)
+            HouseText.withWorld(ctx, size: out.size, viewBox: vb) { HouseText.drawText(lay, view: vb, in: ctx) }
+        }
         return ctx.makeImage()
+    }
+
+    /// The balloons and captions showing at scene time `at` (after the lead), laid out in `view`.
+    static func textLayout(_ p: Plan, at: Double, view: CGRect) -> HouseText.Layout {
+        var balloons: [HouseText.BalloonSpec] = []
+        if at < p.duration {
+            for b in p.balloons where b.t0 <= at && at < b.t1 {
+                var spec = HouseText.BalloonSpec(text: b.text, thought: b.thought, head: nil, side: b.side)
+                if b.side == nil, let ai = b.actor, p.actors.indices.contains(ai) {
+                    let a = p.actors[ai], s = state(a, at)
+                    var drop: CGFloat = 0, bob: CGFloat = 0
+                    if case .person(let q)? = s.pose { drop = q.drop; bob = q.bob }
+                    spec.head = CGPoint(x: s.pos.x + (s.flip ? a.hipR : a.hipL), y: s.pos.y + (a.top + drop + bob) * a.scale)
+                }
+                balloons.append(spec)
+            }
+        }
+        let caps = at < p.duration ? p.captions.filter { $0.t0 <= at && at < $0.t1 }.map { HouseText.CaptionSpec(text: $0.text, sound: $0.sound) } : []
+        return HouseText.layout(view: view, balloons: balloons, captions: caps)
     }
 }
 
@@ -332,6 +399,10 @@ extension HouseReel {
         var extraProblems = 0
         var reelItems = 0
         var tooManyItems = false
+        /// Layout samples the balloon check has taken over the whole reel, and whether it has said it stopped.
+        var fitSamples = 0
+        var fitStopped = false
+        static let maxFitSamples = 2000
         var fallbacks: [String] = []
         var notes: [String] = []
         let reach = ReachSolver()
@@ -399,9 +470,11 @@ extension HouseReel {
                     // a scene that HouseScene cannot compose is no scene: draw it once now
                     do { _ = try HouseReel.render(p, t: 0, recipes: recipes, layoutOnly: true) } catch { problem("scene \(id): cannot be drawn (\(error)); it is left out"); continue }
                     p.title = s["title"] as? String ?? ""
+                    checkBalloons(p)
                     plans.append(p)
                 }
             }
+            if let ov = top["opening"], !plans.isEmpty, let c = card(ov, what: "opening", prefix: "") { plans[0].opening = c }
             // licences: every drawing a kept item uses, in first-use order
             var lic: [String] = []
             for p in plans {
@@ -414,6 +487,109 @@ extension HouseReel {
                 }
             }
             return (plans, lic)
+        }
+
+        // MARK: text: cards, captions, and whether balloons fit (D1)
+
+        /// A card (a scene's `card`, or the reel's `opening`) read; nil (reported) when there is no card.
+        mutating func card(_ v: Any, what: String, prefix: String) -> HouseCard? {
+            guard let d = v as? [String: Any] else { problem("\(prefix)\(what) must be a block of fields; there is no card"); return nil }
+            for k in d.keys.sorted() where !["title", "lines", "seconds"].contains(k) { problem("\(prefix)\(what) \"\(k)\" is not used here; it is ignored") }
+            guard let title = d["title"] as? String, !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                problem("\(prefix)\(what) needs a title (text that is not empty); there is no card"); return nil
+            }
+            var c = HouseCard(title: title.trimmingCharacters(in: .whitespacesAndNewlines))
+            if c.title.count > HouseText.maxTitleChars {
+                problem("\(prefix)\(what) title is longer than \(HouseText.maxTitleChars) characters; the rest is left out")
+                c.title = String(c.title.prefix(HouseText.maxTitleChars))
+            }
+            if let lv = d["lines"] {
+                if let ls = lv as? [String] {
+                    var lines = ls.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+                    if lines.count > HouseText.maxCardLines {
+                        problem("\(prefix)\(what) has more than \(HouseText.maxCardLines) lines; the rest are left out")
+                        lines = Array(lines.prefix(HouseText.maxCardLines))
+                    }
+                    if lines.contains(where: { $0.count > HouseText.maxCardLineChars }) {
+                        problem("\(prefix)\(what) has a line longer than \(HouseText.maxCardLineChars) characters; the rest of it is left out")
+                        lines = lines.map { String($0.prefix(HouseText.maxCardLineChars)) }
+                    }
+                    c.lines = lines
+                }
+                else { problem("\(prefix)\(what) lines must be a list of text; there are no lines") }
+            }
+            if let sv = d["seconds"] {
+                if let n = num(sv), HouseText.cardSeconds.contains(Double(n)) { c.seconds = Double(n) }
+                else { problem("\(prefix)\(what) seconds must be a number from 0.5 to 60; \(Int(HouseText.defaultCardSeconds)) is used") }
+            }
+            return c
+        }
+
+        /// A scene's captions, read. One that runs past `end` (the scene's action time) is reported and cut there.
+        mutating func captions(_ v: Any, scene sl: String, end: Double) -> [Caption] {
+            guard let list = v as? [Any] else { problem("\(sl): captions must be a list; there are no captions"); return [] }
+            if list.count > HouseReel.maxItems { problem("\(sl): a scene has at most \(HouseReel.maxItems) captions; the rest are left out") }
+            var out: [Caption] = []
+            for (i, raw) in list.prefix(HouseReel.maxItems).enumerated() {
+                let label = "\(sl) caption \(i + 1)"
+                guard let d = raw as? [String: Any] else { problem("\(label): must be a block of fields; it is left out"); continue }
+                for k in d.keys.sorted() where !["text", "at", "seconds", "sound"].contains(k) { problem("\(label): \"\(k)\" is not used here; it is ignored") }
+                guard let text = d["text"] as? String, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                    problem("\(label): needs text that is not empty; it is left out"); continue
+                }
+                var at = 0.0, secs = HouseText.readingSeconds(text), sound = false
+                if let av = d["at"] {
+                    if let n = num(av), n >= 0, n <= CGFloat(StagePlay.maxActionSeconds) { at = Double(n) }
+                    else { problem("\(label): at must be a number from 0 to \(Int(StagePlay.maxActionSeconds)); 0 is used") }
+                }
+                if let sv = d["seconds"] {
+                    if let n = num(sv), n > 0, n <= CGFloat(StagePlay.maxActionSeconds) { secs = Double(n) }
+                    else { problem("\(label): seconds must be a number above 0, and at most \(Int(StagePlay.maxActionSeconds)); the reading time is used") }
+                }
+                if let bv = d["sound"] {
+                    if let b = jsonBool(bv) { sound = b } else { problem("\(label): sound must be true or false; false is used") }
+                }
+                var caption = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                if caption.count > HouseText.maxCaptionChars {
+                    problem("\(label): the text is longer than \(HouseText.maxCaptionChars) characters; the rest is left out")
+                    caption = String(caption.prefix(HouseText.maxCaptionChars))
+                }
+                if at >= end {
+                    problem("\(label): starts after the scene's actions end (at \(String(format: "%g", at)); they last \(String(format: "%g", end))); it is left out")
+                    continue
+                }
+                var t1 = at + secs
+                if t1 > end {
+                    problem("\(label): runs past the end of the scene (to \(String(format: "%g", t1)) seconds; the scene's actions last \(String(format: "%g", end))); it is cut at the end")
+                    t1 = end
+                }
+                out.append(Caption(text: caption, sound: sound, t0: at, t1: t1))
+            }
+            return out
+        }
+
+        /// A note when, at some moment, the balloons cannot all stay in the picture without overlapping.
+        mutating func checkBalloons(_ p: Plan) {
+            guard !p.balloons.isEmpty else { return }
+            let starts = Array(Set(p.balloons.map(\.t0).filter { $0 < p.duration })).sorted().prefix(200)
+            for t in starts {
+                guard fitSamples < Self.maxFitSamples else {
+                    if !fitStopped { fitStopped = true; note("note: the reel has more balloon moments than the check looks at; the rest are not checked") }
+                    return
+                }
+                fitSamples += 1
+                guard let f = try? HouseReel.render(p, t: t, recipes: recipes, layoutOnly: true) else { return }
+                if !HouseReel.textLayout(p, at: t, view: f.viewBox).fits {
+                    note("note: scene \(p.id): at \(String(format: "%g", t)) seconds the balloons cannot all stay in the picture without overlapping; the nearest place is kept")
+                    return
+                }
+            }
+        }
+
+        /// An action that speaks from off the picture: a `say` or `think` with a valid `offstage`. Its actor needs no place in the scene.
+        static func offstageVoice(_ a: [String: Any]) -> Bool {
+            guard let v = a["verb"] as? String, let o = a["offstage"] as? String, HouseText.Side(rawValue: o) != nil else { return false }
+            return ["say", "think"].contains(v.lowercased().trimmingCharacters(in: .whitespaces))
         }
 
         // MARK: drawings
@@ -705,16 +881,17 @@ extension HouseReel {
 
             // the actors' actions
             var actions: [String: [[String: Any]]] = [:]
+            var voices: [String: [[String: Any]]] = [:]       // actors off the picture, who only speak
             var total = 0
             if let raw = s["actions"] {
                 if let list = raw as? [[String: Any]] {
                     for (i, a) in list.enumerated() {
                         let label = "\(sl) action \(i + 1)"
                         guard let who = a["actor"] as? String else { problem("\(label): needs an actor; it is left out"); continue }
-                        guard actorDicts[who] != nil else { problem("\(label): names \(who), who is not an actor in this scene; it is left out"); continue }
+                        guard actorDicts[who] != nil || Self.offstageVoice(a) else { problem("\(label): names \(who), who is not an actor in this scene; it is left out"); continue }
                         total += 1
                         guard total <= HouseReel.maxActions else { problem("\(sl): at most \(HouseReel.maxActions) actions; the rest are left out"); break }
-                        actions[who, default: []].append(a)
+                        if actorDicts[who] != nil { actions[who, default: []].append(a) } else { voices[who, default: []].append(a) }
                     }
                 } else { problem("\(sl): actions must be a list") }
             }
@@ -729,20 +906,47 @@ extension HouseReel {
                 let hx = HouseRig.hip(HouseRig.shown(it.recipe, variants: variants).map(\.add))?.x ?? (sp.left + sp.right) / 2
                 actors.append(Actor(name: it.name, recipe: it.recipe, variants: variants, scale: scale, index: base.count, start: it.start, segs: [],
                                     layer: num(it.item["layer"]) ?? 0, use: it.item["use"] as? String ?? "", holds0: it.item["holds"] as? [String: Any],
-                                    hipL: (hx - sp.left) * scale, hipR: (sp.right - hx) * scale, width: (sp.right - sp.left) * scale))
+                                    hipL: (hx - sp.left) * scale, hipR: (sp.right - hx) * scale, width: (sp.right - sp.left) * scale,
+                                    top: (HouseRig.shown(it.recipe, variants: variants).map(\.add.y).min() ?? it.recipe.ground) - it.recipe.ground))
                 index[it.name] = index[it.name] ?? base.count
                 base.append(item)
             }
             guard !base.isEmpty else { problem("\(sl): nothing in it can be drawn; the scene is left out"); return nil }
             var parsed: [[Act]] = []
-            for a in actors { parsed.append(parseActions(a, actions[a.name] ?? [], scene: id)) }
+            let names = Set(actors.map(\.name))
+            for a in actors { parsed.append(parseActions(name: a.name, recipe: a.recipe, actions[a.name] ?? [], scene: id, actorNames: names)) }
             var sim = Sim(scene: id, actors: actors, pieces: infos, pieceByID: Dictionary(infos.compactMap { p in p.id.map { ($0, p.base) } }) { _, b in b }, acts: parsed, solver: reach)
             let played = sim.run()
             for k in actors.indices { actors[k].segs = played.segs[k]; actors[k].holdsAt = played.holdsAt[k]; actors[k].overlays = played.overlays[k] }
             if reach.capped { note("note: the reel has more than \(HouseReel.maxReachSolves) reaches to work out; the rest reach straight out") }
             for m in played.problems { problem(m) }
             for m in played.notes { note(m) }
-            let duration = max(1, actors.map { $0.segs.last?.t1 ?? 0 }.max() ?? 0)
+
+            // text: balloons and riding captions on the scene's clock; an offstage voice has a clock of its own
+            var balloons: [Balloon] = [], riding: [Caption] = []
+            for (ai, list) in parsed.enumerated() {
+                for act in list where (!act.balloon.isEmpty || act.caption != nil) && !sim.excluded.contains(sim.key(actors[ai], act.n)) {
+                    guard let t0 = actors[ai].segs.first(where: { $0.n == act.n })?.t0 else { continue }
+                    for p in act.balloon { balloons.append(Balloon(actor: ai, side: act.offstage, thought: act.think, text: p.text, t0: t0 + p.from, t1: t0 + p.to)) }
+                    if let c = act.caption { riding.append(Caption(text: c, sound: false, t0: t0, t1: t0 + act.secs)) }
+                }
+            }
+            var voiceEnd = 0.0
+            for name in voices.keys.sorted() {
+                var t = 0.0
+                for act in parseActions(name: name, recipe: nil, voices[name]!, scene: id, actorNames: names) {
+                    for p in act.balloon { balloons.append(Balloon(actor: nil, side: act.offstage, thought: act.think, text: p.text, t0: t + p.from, t1: t + p.to)) }
+                    t += act.secs
+                }
+                voiceEnd = max(voiceEnd, t)
+            }
+            balloons = balloons.enumerated().sorted { ($0.element.t0, $0.offset) < ($1.element.t0, $1.offset) }.map(\.element)
+            let duration = max(1, actors.map { $0.segs.last?.t1 ?? 0 }.max() ?? 0, voiceEnd)
+            var sceneCard: HouseCard? = nil
+            if let cv = s["card"] { sceneCard = card(cv, what: "card", prefix: "\(sl): ") }
+            var caps = riding
+            if let cv = s["captions"] { caps += captions(cv, scene: sl, end: duration) }
+            caps = caps.enumerated().sorted { ($0.element.t0, $0.offset) < ($1.element.t0, $1.offset) }.map(\.element)
 
             // the camera
             var camera: [String: Any]? = nil
@@ -776,7 +980,8 @@ extension HouseReel {
             do {
                 let template = try HouseScene(json: ["format": HouseScene.format, "scene": sc])
                 return Plan(id: id, title: "", duration: duration, template: template, base: base, actors: actors, hasCamera: camera != nil,
-                            hidden: played.hidden.map { (index: infos[$0.piece].base, from: $0.t, skip: infos[$0.piece].skipAll) })
+                            hidden: played.hidden.map { (index: infos[$0.piece].base, from: $0.t, skip: infos[$0.piece].skipAll) },
+                            card: sceneCard, balloons: balloons, captions: caps)
             } catch { problem("\(sl): \(error); the scene is left out"); return nil }
         }
 
@@ -784,34 +989,47 @@ extension HouseReel {
 
         /// One actor's actions, each checked on its own: its verb, seconds, facing, pose and the keys its verb uses. An
         /// action that cannot be read is reported and left out.
-        mutating func parseActions(_ a: Actor, _ list: [[String: Any]], scene: String) -> [Act] {
+        mutating func parseActions(name: String, recipe: HouseRecipe?, _ list: [[String: Any]], scene: String, actorNames: Set<String>) -> [Act] {
             var out: [Act] = []
             for (i, d) in list.enumerated() {
-                let label = "scene \(scene) actor \(a.name) action \(i + 1)"
+                let label = "scene \(scene) actor \(name) action \(i + 1)"
                 for k in d.keys.sorted() where !HouseReel.actionKeys.contains(k) { problem("\(label): \"\(k)\" is not used here; it is ignored") }
                 guard let verb = d["verb"] as? String else { problem("\(label): needs a verb; it is left out"); continue }
-                var secs = HouseReel.defaultSeconds
+                let word = verb.lowercased().trimmingCharacters(in: .whitespaces)
+                let textVerb = word == "say" || word == "think"         // read here, so staging/1's verb table is untouched
+                var given: Double? = nil
                 if let sv = d["seconds"] {
                     guard let n = num(sv), n >= 0, n <= CGFloat(StagePlay.maxActionSeconds) else {
                         problem("\(label): seconds must be a number from 0 to \(Int(StagePlay.maxActionSeconds)); it is left out"); continue
                     }
-                    secs = Double(n)
+                    given = Double(n)
                 }
+                let secs = given ?? HouseReel.defaultSeconds
                 var face: Bool? = nil
-                if let f = d["facing"] {
+                if let f = d["facing"], recipe != nil {
                     guard let fs = f as? String, ["left", "right"].contains(fs) else { problem("\(label): facing must be left or right; it is left out"); continue }
                     face = fs == "left"
                 }
-                let (resolved, how) = StagePlay.resolveVerb(verb)
+                let (resolved, how) = textVerb ? (word, "as written") : StagePlay.resolveVerb(verb)
                 if how != "as written" { fallback("fallback: verb \(verb) -> \(resolved) (\(how); scene \(scene))") }
                 var act = Act(n: i + 1, verb: resolved, secs: secs, face: face)
-                if HouseReel.walks(verb) {
+                if textVerb {
+                    guard let tv = d["text"] as? String, !tv.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                        problem("\(label): \(resolved) needs a \"text\" that is not empty; it is left out"); continue
+                    }
+                    if HouseText.split(tv).count > HouseText.maxPieces { problem("\(label): the text is too long (more than \(HouseText.maxPieces) balloons); the rest is left out") }
+                    let ps = HouseText.pieces(tv, seconds: given)
+                    if ps.count > 1 { note("note: \(label): the text is split into \(ps.count) balloons") }
+                    act.balloon = ps; act.think = word == "think"
+                    act.secs = given ?? (ps.last?.to ?? 0)
+                } else if HouseReel.walks(verb) {
                     guard let arr = d["to"] as? [Any], arr.count == 2, let x = num(arr[0]), let y = num(arr[1]) else {
                         problem("\(label): a walk needs a \"to\" of [x, y]; it is left out"); continue
                     }
                     act.to = CGPoint(x: x, y: y)
-                } else if let pv = d["pose"] {
-                    guard let q = pose(pv, recipe: a.recipe, label: label) else { continue }
+                }
+                if !(HouseReel.walks(verb) && !textVerb), recipe != nil, let pv = d["pose"] {
+                    guard let rc = recipe, let q = pose(pv, recipe: rc, label: label) else { continue }
                     act.pose = q
                 }
                 for (key, verbName) in [("on", "sit"), ("what", "take")] {
@@ -822,6 +1040,48 @@ extension HouseReel {
                 }
                 if resolved == "give", let v = d["to"] {
                     if let s = v as? String { act.giveTo = s } else { problem("\(label): a give's \"to\" must be an actor's name; it is ignored") }
+                }
+                // text: who a say turns to, where from, and what rides on other actions
+                if recipe == nil {
+                    for k in ["pose", "facing", "to"] where d[k] != nil { problem("\(label): an offstage voice is not drawn; \"\(k)\" is ignored") }
+                }
+                if textVerb {
+                    if let ov = d["offstage"] {
+                        if let o = ov as? String, let side = HouseText.Side(rawValue: o) { act.offstage = side }
+                        else { problem("\(label): offstage must be left or right; it is ignored") }
+                    }
+                    if recipe != nil, let tv = d["to"] {
+                        if let s = tv as? String {
+                            if s == name { problem("\(label): to names \(s), the speaker; it is ignored") }
+                            else if actorNames.contains(s) { act.toName = s }
+                            else { problem("\(label): to names \(s), who is not an actor in this scene; it is ignored") }
+                        } else { problem("\(label): a \(resolved)'s \"to\" must be an actor's name; it is ignored") }
+                    }
+                    for k in ["say", "caption"] where d[k] != nil { problem("\(label): \"\(k)\" is not used on \(resolved); it is ignored") }
+                } else {
+                    for k in ["text", "offstage"] where d[k] != nil { problem("\(label): \"\(k)\" is for say and think; it is ignored") }
+                    if d["to"] is String, !HouseReel.walks(verb), resolved != "give" {
+                        problem("\(label): \"to\" as an actor's name is for say, think and give; it is ignored")
+                    }
+                    if let sv = d["say"] {
+                        if let s = sv as? String, !s.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                            if HouseText.split(s).count > HouseText.maxPieces { problem("\(label): the text is too long (more than \(HouseText.maxPieces) balloons); the rest is left out") }
+                            let ps = HouseText.pieces(s)
+                            if ps.count > 1 { note("note: \(label): the text is split into \(ps.count) balloons") }
+                            act.balloon = ps
+                        } else { problem("\(label): say must be text that is not empty; it is ignored") }
+                    }
+                    if let cv = d["caption"] {
+                        if let s = cv as? String, !s.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                            var c = s.trimmingCharacters(in: .whitespacesAndNewlines)
+                            if c.count > HouseText.maxCaptionChars {
+                                problem("\(label): the caption is longer than \(HouseText.maxCaptionChars) characters; the rest is left out")
+                                c = String(c.prefix(HouseText.maxCaptionChars))
+                            }
+                            act.caption = c
+                        }
+                        else { problem("\(label): caption must be text that is not empty; it is ignored") }
+                    }
                 }
                 out.append(act)
             }
@@ -952,6 +1212,11 @@ extension HouseReel {
         var on: String? = nil       // a sit's seat
         var what: String? = nil     // a take's prop
         var giveTo: String? = nil   // a give's receiver
+        var balloon: [HouseText.Piece] = []     // what is said or thought (say, think), or rides on the action, from its start
+        var think = false
+        var offstage: HouseText.Side? = nil     // a say or think from off the picture
+        var toName: String? = nil               // a say or think turns to this actor
+        var caption: String? = nil              // a caption riding on the action, for its length
     }
 
     /// A kept piece of a scene, as the loader resolved it.
@@ -1003,6 +1268,8 @@ extension HouseReel {
         var excluded = Set<String>()
         var second = Set<String>()
         var excludedProblems: [String: String] = [:]
+        /// Which way each say or think with a `to` faces (true: left), by action key; worked out from where the actors are.
+        var faces: [String: Bool] = [:]
         let solver: ReachSolver
 
         init(scene: String, actors: [Actor], pieces: [PieceInfo], pieceByID: [String: Int], acts: [[Act]], solver: ReachSolver) {
@@ -1212,7 +1479,7 @@ extension HouseReel {
                     let isStand = act.verb == "stand"
                     let target = isStand ? act.pose : (act.pose ?? held)
                     if isStand || act.pose != nil, seated { unseat(t) }
-                    if let f = act.face { flip = f }
+                    if let f = act.face { flip = f } else if act.toName != nil, let f = faces[key(a, n)] { flip = f }
                     let once = t == 0 && !moved && act.pose != nil
                     still(t, t1, at: pos, flip, from: shown, to: target, window: ease(t, t1, shown, target, at: once))
                     shown = target; held = target; afterWalk = false
@@ -1342,6 +1609,21 @@ extension HouseReel {
             return res
         }
 
+        /// Which way each say or think with a `to` (and no `facing`) turns: toward the named actor's middle at the action's start.
+        func faceTargets(_ built: [Built]) -> [String: Bool] {
+            var out: [String: Bool] = [:]
+            for (ai, list) in acts.enumerated() {
+                for act in list {
+                    guard act.face == nil, let to = act.toName, let ti = actors.firstIndex(where: { $0.name == to }), ti != ai,
+                          let t0 = built[ai].segs.first(where: { $0.n == act.n })?.t0 else { continue }
+                    let me = HouseReel.state(actors[ai], t0, reach: false).pos.x + actors[ai].width / 2
+                    let you = HouseReel.state(actors[ti], t0, reach: false).pos.x + actors[ti].width / 2
+                    if you != me { out[key(actors[ai], act.n)] = you < me }
+                }
+            }
+            return out
+        }
+
         // MARK: both passes, until nothing changes
 
         mutating func run() -> Played {
@@ -1354,8 +1636,9 @@ extension HouseReel {
                 let fresh = res.excluded.subtracting(excluded)
                 for (k, v) in res.excludedProblems { excludedProblems[k] = v }
                 excluded.formUnion(res.excluded)
-                steady = fresh.isEmpty && res.second == second
-                second = res.second
+                let nextFaces = faceTargets(built)
+                steady = fresh.isEmpty && res.second == second && nextFaces == faces
+                second = res.second; faces = nextFaces
                 if steady { break }
             }
             if !steady {

@@ -303,6 +303,40 @@ What the new words do:
 
 You should see: Jim walks into the room with a lit candle, stops, and points.
 
+### What reels can say
+
+A house reel can put words on screen: speech and thought balloons, title cards, and captions along the bottom. The lettering is the same everywhere: dark plum letters on paper.
+
+```json
+"opening": { "title": "The Candle", "lines": ["An original by you"], "seconds": 3 },
+"scenes": [
+  {
+    "id": "one",
+    "card": { "title": "Act One", "lines": ["Late, at the inn"], "seconds": 4 },
+    "captions": [ { "text": "A door bangs upstairs.", "at": 1, "seconds": 3, "sound": true } ],
+    "actions": [
+      { "actor": "jim", "verb": "walk", "to": [650, 1780], "seconds": 3, "say": "Is anyone there?" },
+      { "actor": "jim", "verb": "think", "text": "It must be the wind." },
+      { "actor": "cook", "verb": "say", "text": "Only me, lad.", "offstage": "right" }
+    ]
+  }
+]
+```
+
+- **say** shows a speech balloon with a tail to the speaker's head, and **think** a thought balloon with a trail of small rings. `text` is the words. Each balloon stays up for its reading time: 1.5 seconds plus 1 second for every 14 characters (spaces count), and at least 2 seconds. A `seconds` of your own wins.
+- A balloon holds up to 140 characters. Longer text is split at the ends of sentences into balloons that follow one another, and `StageRender --check` says so in a note.
+- **to** names another actor in the scene, and the speaker turns to face them.
+- **offstage** is `left` or `right`: a voice from off that side of the picture. The balloon stands near that edge with an arrow pointing off the picture, and its `actor` doesn't need to be in the scene.
+- Any other action can carry **say** too, said while it plays, or **caption**, shown for as long as it lasts.
+- **card** shows full screen before the scene, with a `title` and any `lines`, for `seconds` (4 if you leave it out). **opening** does the same once, before the first scene.
+- **captions** run along the bottom of the picture. `at` counts seconds from the start of the scene, after its card. A caption with `"sound": true` shows in square brackets, in italics.
+- **notes** at the top of the reel is for your own working notes. Staged keeps it and never shows it.
+- Limits, so text always fits: a caption holds 200 characters, a card's title 60, and a card has at most 3 lines of 80 characters. `StageRender --check` reports anything longer, and the rest is left out.
+
+Balloons stay inside the picture and never cover each other: a later balloon moves up, or beside. If they can't all fit, `StageRender --check` says when, and the nearest place is used. Give a scene with words a `camera`, so the picture is about as tall as a screen.
+
+You should see: the opening card, then the Act One card, then Jim asking his question as he walks, a thought, the cook's voice from the right, and the caption [A door bangs upstairs.] along the bottom.
+
 ### Licences
 
 Some drawings come from stories with a licence of their own. When a reel uses one, its licence shows under the reel's credit. Staged's own catalogue only holds drawings it may share.

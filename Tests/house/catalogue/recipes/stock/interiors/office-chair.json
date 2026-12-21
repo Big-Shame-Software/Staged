@@ -1,0 +1,226 @@
+{
+ "format": "house-recipe/1",
+ "name": "Office chair",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#3f557a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 46,
+  "h": 73
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "pad",
+   "name": "soft corner block",
+   "path": "M18 0H82Q100 0 100 18V82Q100 100 82 100H18Q0 100 0 82V18Q0 0 18 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "fork",
+   "name": "spread fork",
+   "path": "M41 0H59V25L100 82L92 100L50 48L8 100L0 82L41 25Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pad",
+     "x": 480,
+     "y": 949,
+     "w": 42,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 501,
+      "y": 953
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pad",
+     "x": 477,
+     "y": 907,
+     "w": 11,
+     "h": 45,
+     "rotate": -6,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 482.5,
+      "y": 929.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 497,
+     "y": 957,
+     "w": 6,
+     "h": 13,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 963.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "fork",
+     "x": 479,
+     "y": 967,
+     "w": 42,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 972
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 498,
+     "y": 969,
+     "w": 4,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 973
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 493,
+     "y": 936,
+     "w": 4,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 495,
+      "y": 943
+     }
+    },
+    {
+     "piece": "pad",
+     "x": 489,
+     "y": 933,
+     "w": 25,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 501.5,
+      "y": 935.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 477,
+     "y": 974,
+     "w": 6,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 480,
+      "y": 977
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 497,
+     "y": 974,
+     "w": 6,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 500,
+      "y": 977
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 517,
+     "y": 974,
+     "w": 6,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 520,
+      "y": 977
+     }
+    }
+   ]
+  }
+ ]
+}

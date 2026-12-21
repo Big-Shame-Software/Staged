@@ -1,0 +1,274 @@
+{
+ "format": "house-recipe/1",
+ "name": "Shopping cart",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#9aa3ad",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 65,
+  "h": 68
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "basket",
+   "name": "wide open basket",
+   "path": "M0 0H100L84 100H16ZM10 13L23 87H77L90 13Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "line",
+   "name": "straight stick",
+   "path": "M50 0V100",
+   "fill": false,
+   "stroke_width": 50
+  },
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "basket",
+     "x": 477,
+     "y": 920,
+     "w": 55,
+     "h": 31,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 504.5,
+      "y": 935.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "line",
+     "x": 473,
+     "y": 913,
+     "w": 9,
+     "h": 18,
+     "rotate": -27,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 477.5,
+      "y": 922
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 468,
+     "y": 912,
+     "w": 11,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "grip",
+     "pivot": {
+      "x": 473.5,
+      "y": 914.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "line",
+     "x": 490,
+     "y": 923,
+     "w": 8,
+     "h": 25,
+     "rotate": -7,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 494,
+      "y": 935.5
+     }
+    },
+    {
+     "piece": "line",
+     "x": 510,
+     "y": 923,
+     "w": 8,
+     "h": 25,
+     "rotate": 7,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 514,
+      "y": 935.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 481,
+     "y": 934,
+     "w": 47,
+     "h": 4,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 504.5,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "line",
+     "x": 480,
+     "y": 946,
+     "w": 10,
+     "h": 21,
+     "rotate": 18,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 485,
+      "y": 956.5
+     }
+    },
+    {
+     "piece": "line",
+     "x": 516,
+     "y": 947,
+     "w": 9,
+     "h": 19,
+     "rotate": -17,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 520.5,
+      "y": 956.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 477,
+     "y": 963,
+     "w": 51,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 502.5,
+      "y": 966
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 475,
+     "y": 968,
+     "w": 12,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 481,
+      "y": 974
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 512,
+     "y": 968,
+     "w": 12,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 518,
+      "y": 974
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 484,
+     "y": 968,
+     "w": 12,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 490,
+      "y": 974
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 521,
+     "y": 968,
+     "w": 12,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 527,
+      "y": 974
+     }
+    }
+   ]
+  }
+ ]
+}

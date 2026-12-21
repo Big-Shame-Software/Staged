@@ -1,0 +1,336 @@
+{
+ "format": "house-recipe/1",
+ "name": "Heron",
+ "kind": "animal",
+ "moves_by": "walk",
+ "body_colour": "#8d96a0",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 60,
+  "h": 64
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "lozenge",
+   "name": "round shoulder bar",
+   "path": "M22 0 H72 Q100 0 100 50 Q100 100 72 100 H22 Q0 100 0 50 Q0 0 22 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "fan",
+   "name": "slant cut fan",
+   "path": "M0 15 L100 0 V83 L12 100 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bend",
+   "name": "thick S bend",
+   "path": "M100 0 C35 0 0 10 8 32 C15 51 72 54 60 71 Q53 84 0 84 L5 100 C82 100 100 84 96 66 C92 46 40 40 43 26 Q46 15 100 16 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "egg",
+   "name": "round egg",
+   "path": "M0 55 C0 22 23 0 55 0 C83 0 100 20 100 49 C100 82 77 100 46 100 C18 100 0 83 0 55 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "spear",
+   "name": "straight point",
+   "path": "M0 0 L100 48 L0 100 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "leaf",
+   "name": "pointed leaf",
+   "path": "M0 69 Q41 0 72 0 Q96 0 100 28 Q100 76 57 91 Q28 100 0 69 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "drop",
+   "name": "long drop",
+   "path": "M0 77 Q48 15 72 3 Q100 0 100 41 Q100 85 73 96 Q40 100 0 77 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "straight bar",
+   "path": "M0 0 H100 V100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flattoe",
+   "name": "long flat toe",
+   "path": "M0 75 L29 0 L100 69 L100 100 L31 52 L8 100 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "toes",
+   "name": "spread toes",
+   "path": "M0 88 L28 7 L39 0 L100 40 L98 63 L40 38 L82 84 L77 100 L32 59 L8 100 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "plume",
+   "name": "bent taper",
+   "path": "M0 100 Q22 14 50 7 Q75 0 100 33 L97 67 Q69 41 49 46 Q28 51 0 100 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0 A50 50 0 1 1 50 100 A50 50 0 1 1 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "lozenge",
+     "x": 476,
+     "y": 941,
+     "w": 30,
+     "h": 12,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 491,
+      "y": 947
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "fan",
+     "x": 470,
+     "y": 943,
+     "w": 11,
+     "h": 6,
+     "rotate": -7,
+     "colour": "body",
+     "part": "tail",
+     "pivot": {
+      "x": 479,
+      "y": 946
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bend",
+     "x": 495,
+     "y": 919,
+     "w": 14,
+     "h": 30,
+     "rotate": 0,
+     "colour": "body",
+     "part": "neck",
+     "pivot": {
+      "x": 499,
+      "y": 946
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "egg",
+     "x": 503,
+     "y": 916,
+     "w": 12,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 506,
+      "y": 921
+     }
+    },
+    {
+     "piece": "spear",
+     "x": 513,
+     "y": 918.5,
+     "w": 17,
+     "h": 3.8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "head",
+     "pivot": {
+      "x": 506,
+      "y": 921
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "leaf",
+     "x": 473,
+     "y": 937.5,
+     "w": 26,
+     "h": 9,
+     "rotate": -3,
+     "colour": "body",
+     "part": "wing-far",
+     "pivot": {
+      "x": 497,
+      "y": 941
+     }
+    },
+    {
+     "piece": "drop",
+     "x": 472.5,
+     "y": 941,
+     "w": 28,
+     "h": 11,
+     "rotate": -5,
+     "colour": "body",
+     "part": "wing-near",
+     "pivot": {
+      "x": 498,
+      "y": 944
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 484,
+     "y": 950,
+     "w": 1.9,
+     "h": 28.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-far",
+     "pivot": {
+      "x": 484.95,
+      "y": 950
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 494,
+     "y": 950.5,
+     "w": 2.2,
+     "h": 28,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-near",
+     "pivot": {
+      "x": 495.1,
+      "y": 950.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "flattoe",
+     "x": 482,
+     "y": 976.5,
+     "w": 10,
+     "h": 3.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 484.95,
+      "y": 977.5
+     }
+    },
+    {
+     "piece": "toes",
+     "x": 491.5,
+     "y": 976,
+     "w": 12,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495.1,
+      "y": 977.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plume",
+     "x": 496.5,
+     "y": 917,
+     "w": 13,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 506,
+      "y": 921
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 509.5,
+     "y": 918.3,
+     "w": 2.5,
+     "h": 2.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 506,
+      "y": 921
+     }
+    }
+   ]
+  }
+ ]
+}

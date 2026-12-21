@@ -1,0 +1,190 @@
+{
+ "format": "staging/2",
+ "title": "House stock",
+ "credit": "HouseStyle's sample production of House stock, from the public-domain story.",
+ "catalogue": "../catalogue",
+ "places": {
+  "road": {
+   "frame": "street",
+   "time": "day"
+  },
+  "waterside": {
+   "frame": "open",
+   "time": "day",
+   "env": {
+    "water": [
+     1610,
+     1700
+    ]
+   }
+  },
+  "room": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "road",
+   "title": "Stock: the road",
+   "place": "road",
+   "time": "day",
+   "camera": {
+    "x": 260,
+    "y": 1300,
+    "w": 1100
+   },
+   "pieces": [
+    {
+     "use": "stock/settings/crash-barrier",
+     "x": 520,
+     "y": 1700
+    },
+    {
+     "use": "stock/settings/crash-barrier",
+     "x": 900,
+     "y": 1700,
+     "flip": true
+    },
+    {
+     "use": "stock/settings/shopping-cart",
+     "x": 1180,
+     "y": 1700
+    },
+    {
+     "use": "stock/settings/saloon-car",
+     "x": 520,
+     "y": 1800
+    },
+    {
+     "use": "stock/settings/sports-car",
+     "x": 1000,
+     "y": 1840,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "id": "waterside",
+   "title": "Stock: the waterside",
+   "place": "waterside",
+   "time": "day",
+   "camera": {
+    "x": 200,
+    "y": 1230,
+    "w": 1150
+   },
+   "pieces": [
+    {
+     "use": "stock/settings/rock-arch",
+     "x": 1080,
+     "y": 1608,
+     "scale": 0.8,
+     "far": true
+    },
+    {
+     "use": "stock/settings/reeds",
+     "x": 880,
+     "y": 1608,
+     "scale": 0.8,
+     "far": true
+    },
+    {
+     "use": "stock/settings/round-raft",
+     "x": 980,
+     "y": 1668
+    },
+    {
+     "use": "stock/settings/landing-stage",
+     "x": 560,
+     "y": 1700
+    },
+    {
+     "use": "stock/settings/rock-ledge",
+     "x": 250,
+     "y": 1760
+    },
+    {
+     "use": "stock/settings/reeds",
+     "x": 820,
+     "y": 1745
+    },
+    {
+     "use": "stock/animals/heron",
+     "x": 1180,
+     "y": 1770,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "id": "room",
+   "title": "Stock: the room",
+   "place": "room",
+   "time": "lit",
+   "camera": {
+    "x": 330,
+    "y": 1290,
+    "w": 1000
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/equipment-rack",
+     "x": 380,
+     "y": 1662
+    },
+    {
+     "use": "stock/interiors/computer-bench",
+     "x": 560,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/swivel-stool",
+     "x": 610,
+     "y": 1700
+    },
+    {
+     "use": "stock/interiors/glass-desk",
+     "x": 990,
+     "y": 1668
+    },
+    {
+     "use": "stock/interiors/office-chair",
+     "x": 1050,
+     "y": 1700,
+     "flip": true
+    },
+    {
+     "use": "stock/interiors/golf-bag",
+     "x": 1150,
+     "y": 1672
+    },
+    {
+     "use": "stock/interiors/television",
+     "x": 1260,
+     "y": 1668,
+     "variant": "ON"
+    },
+    {
+     "use": "stock/interiors/sofa",
+     "x": 830,
+     "y": 1800
+    },
+    {
+     "use": "stock/interiors/crisp-packet",
+     "x": 1010,
+     "y": 1815
+    },
+    {
+     "use": "stock/interiors/crisp",
+     "x": 1035,
+     "y": 1818
+    }
+   ]
+  }
+ ]
+}

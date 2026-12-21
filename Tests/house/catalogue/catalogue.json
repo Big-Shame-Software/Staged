@@ -1,6 +1,6 @@
 {
  "format": "house-catalogue/1",
- "built": "2026-12-20T15:02:50-07:00",
+ "built": "2026-12-20T19:48:12-07:00",
  "about": "Every drawing in use in the house style, one self-contained recipe each; see FORMAT.md. Exported for Staged; productions with their own licence are not included.",
  "productions": [
   {
@@ -2641,6 +2641,353 @@
       "castle",
       "finland",
       "lapland"
+     ],
+     "status": "approved"
+    }
+   ]
+  },
+  {
+   "id": "stock",
+   "scenes": 3,
+   "drawings": [
+    {
+     "name": "Saloon car",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/saloon-car.json",
+     "size": {
+      "w": 300,
+      "h": 100
+     },
+     "variants": [],
+     "used_in": [
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Sports car",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/sports-car.json",
+     "size": {
+      "w": 280,
+      "h": 82
+     },
+     "variants": [],
+     "used_in": [
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Shopping cart",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/shopping-cart.json",
+     "size": {
+      "w": 65,
+      "h": 68
+     },
+     "variants": [],
+     "used_in": [
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Round raft",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/round-raft.json",
+     "size": {
+      "w": 116,
+      "h": 28
+     },
+     "variants": [],
+     "used_in": [
+      "waterside"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Crash barrier",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/crash-barrier.json",
+     "size": {
+      "w": 250,
+      "h": 50
+     },
+     "variants": [],
+     "used_in": [
+      "road"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Reeds",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/reeds.json",
+     "size": {
+      "w": 43,
+      "h": 86
+     },
+     "variants": [],
+     "used_in": [
+      "waterside"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Landing stage",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/landing-stage.json",
+     "size": {
+      "w": 224,
+      "h": 59
+     },
+     "variants": [],
+     "used_in": [
+      "waterside"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Rope bridge",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/rope-bridge.json",
+     "size": {
+      "w": 326,
+      "h": 80
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Rope bridge broken",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/rope-bridge-broken.json",
+     "size": {
+      "w": 335,
+      "h": 80
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Rock arch",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/rock-arch.json",
+     "size": {
+      "w": 304,
+      "h": 238
+     },
+     "variants": [],
+     "used_in": [
+      "waterside"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Rock ledge",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/rock-ledge.json",
+     "size": {
+      "w": 230,
+      "h": 165
+     },
+     "variants": [],
+     "used_in": [
+      "waterside"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Glass desk",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/glass-desk.json",
+     "size": {
+      "w": 132,
+      "h": 50
+     },
+     "variants": [],
+     "used_in": [
+      "room"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Office chair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/office-chair.json",
+     "size": {
+      "w": 46,
+      "h": 73
+     },
+     "variants": [],
+     "used_in": [
+      "room"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Swivel stool",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/swivel-stool.json",
+     "size": {
+      "w": 32,
+      "h": 43
+     },
+     "variants": [],
+     "used_in": [
+      "room"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Computer bench",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/computer-bench.json",
+     "size": {
+      "w": 190,
+      "h": 102
+     },
+     "variants": [],
+     "used_in": [
+      "room"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Equipment rack",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/equipment-rack.json",
+     "size": {
+      "w": 44,
+      "h": 126
+     },
+     "variants": [],
+     "used_in": [
+      "room"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Golf bag",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/golf-bag.json",
+     "size": {
+      "w": 19,
+      "h": 64.5
+     },
+     "variants": [],
+     "used_in": [
+      "room"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Sofa",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/sofa.json",
+     "size": {
+      "w": 162,
+      "h": 58
+     },
+     "variants": [],
+     "used_in": [
+      "room"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Television",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/television.json",
+     "size": {
+      "w": 50,
+      "h": 45
+     },
+     "variants": [
+      "ON"
+     ],
+     "used_in": [
+      "room"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Crisp packet",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/crisp-packet.json",
+     "size": {
+      "w": 10.0,
+      "h": 14
+     },
+     "variants": [],
+     "used_in": [
+      "room"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Crisp",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/crisp.json",
+     "size": {
+      "w": 5.9,
+      "h": 2.6
+     },
+     "variants": [],
+     "used_in": [
+      "room"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Tunnel mouth",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/tunnel-mouth.json",
+     "size": {
+      "w": 320,
+      "h": 240
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Heron",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/stock/animals/heron.json",
+     "size": {
+      "w": 60,
+      "h": 64
+     },
+     "variants": [],
+     "used_in": [
+      "waterside"
      ],
      "status": "approved"
     }

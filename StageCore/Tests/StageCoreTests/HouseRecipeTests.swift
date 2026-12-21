@@ -169,7 +169,7 @@ final class HouseRecipeTests: XCTestCase {
         let root = HouseGoldenTests.house.appendingPathComponent("catalogue/recipes")
         let files = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil)!
             .compactMap { $0 as? URL }.filter { $0.pathExtension == "json" }
-        XCTAssertEqual(files.count, 292)                           // 277 production drawings and 15 house examples
+        XCTAssertEqual(files.count, 315)                           // 300 production drawings (23 of them stock) and 15 house examples
         for f in files { XCTAssertNoThrow(try HouseRecipe(data: Data(contentsOf: f)), f.lastPathComponent) }
     }
 

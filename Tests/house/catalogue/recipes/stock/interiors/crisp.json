@@ -1,0 +1,69 @@
+{
+ "format": "house-recipe/1",
+ "name": "Crisp",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#d9a93a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 5.9,
+  "h": 2.6
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "curl",
+   "name": "curled lip",
+   "path": "M0 0Q40 75 100 12Q84 100 45 100Q8 96 0 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "curl",
+     "x": 497.05,
+     "y": 977.38,
+     "w": 5.4,
+     "h": 2.2,
+     "rotate": 10,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 499.75,
+      "y": 978.48
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "curl",
+     "x": 497.6,
+     "y": 977.829,
+     "w": 5.4,
+     "h": 2.1,
+     "rotate": -15,
+     "colour": "body",
+     "part": "grip",
+     "pivot": {
+      "x": 500.3,
+      "y": 978.879
+     }
+    }
+   ]
+  }
+ ]
+}

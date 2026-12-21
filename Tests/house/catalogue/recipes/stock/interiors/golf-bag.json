@@ -1,0 +1,255 @@
+{
+ "format": "house-recipe/1",
+ "name": "Golf bag",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#3f7a4a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 19,
+  "h": 64.5
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "pad",
+   "name": "soft corner block",
+   "path": "M18 0H82Q100 0 100 18V82Q100 100 82 100H18Q0 100 0 82V18Q0 0 18 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "loop",
+   "name": "curved strap",
+   "path": "M0 0Q100 0 100 50Q100 100 0 100V91Q65 87 65 50Q65 13 0 9Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "club",
+   "name": "bent club end",
+   "path": "M0 100V38Q0 0 34 0H81Q100 0 100 24V48Q100 68 80 68H28V100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pad",
+     "x": 492,
+     "y": 935,
+     "w": 13,
+     "h": 45,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 498.5,
+      "y": 957.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 491,
+     "y": 933,
+     "w": 15,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 498.5,
+      "y": 935.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 492,
+     "y": 974,
+     "w": 13,
+     "h": 3,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 498.5,
+      "y": 975.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "loop",
+     "x": 504,
+     "y": 941,
+     "w": 6,
+     "h": 30,
+     "rotate": 0,
+     "colour": "body",
+     "part": "grip",
+     "pivot": {
+      "x": 507,
+      "y": 956
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 493,
+     "y": 923,
+     "w": 1.5,
+     "h": 13,
+     "rotate": -10,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 493.75,
+      "y": 929.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 496,
+     "y": 918,
+     "w": 1.5,
+     "h": 18,
+     "rotate": -3,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 496.75,
+      "y": 927
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 499.5,
+     "y": 924,
+     "w": 1.5,
+     "h": 12,
+     "rotate": 5,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500.25,
+      "y": 930
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 503,
+     "y": 921,
+     "w": 1.5,
+     "h": 15,
+     "rotate": 12,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 503.75,
+      "y": 928.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "club",
+     "x": 491,
+     "y": 920,
+     "w": 4.5,
+     "h": 5,
+     "rotate": -12,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 493.25,
+      "y": 922.5
+     }
+    },
+    {
+     "piece": "club",
+     "x": 495.5,
+     "y": 915.5,
+     "w": 5,
+     "h": 5,
+     "rotate": -4,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 498,
+      "y": 918
+     }
+    },
+    {
+     "piece": "club",
+     "x": 500,
+     "y": 922,
+     "w": 4.5,
+     "h": 4,
+     "rotate": 7,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 502.25,
+      "y": 924
+     }
+    },
+    {
+     "piece": "club",
+     "x": 504.5,
+     "y": 918,
+     "w": 5,
+     "h": 5,
+     "rotate": 14,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 507,
+      "y": 920.5
+     }
+    }
+   ]
+  }
+ ]
+}

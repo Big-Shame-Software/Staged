@@ -692,3 +692,26 @@ Made by: lead (Staged Coding, chunk M1), with the Staged PM's ruling on seats; e
 - In use: the owner watched the clips in Lightbox (decks `m1-motion-2026-12-20` and `m1-motion-2-2026-12-20`, 2026-12-20).
   - Accepted at once: walk, enter, sit on a chair, the armchair and settee, and Plan 9's sit on nothing.
   - Rejected, fixed, then accepted: take, give and the pose ease. The ease was shown again with people whose arms are drawn over their coats; Tai's arm under his coat is the rig's draw order, now chunk R1.
+
+## D-0041 — The house stock's reel is bundled as the eighth house reel
+
+Date: 2026-12-20
+Status: Implemented
+Approval: Agent-selected, not user-approved
+Made by: lead (Staged Coding, chunk St-B)
+
+**Decision:** The bundle in `Tests/house/` is re-copied from HouseStyle's export by D-0036's convention (files unchanged, `reels/` to `productions/`, the export's `MANIFEST.json` with them, the reference frames left out). It now holds HouseStyle's house stock (HouseStyle D-0116): 23 story-free drawings with no licence, their reference strips, and `productions/stock.reel`, titled "House stock" as the export gives it, with three scenes (road, waterside, room).
+- The stock reel is bundled with the seven productions (D-0037), so the app lists it among the house reels.
+- The tests that count the bundle now expect eight house reels with 77 scenes, 300 production drawings, and 315 recipe files.
+**Why:** The stock shows people the ordinary things a reel can use (the owner's aim for the catalogue, chunk G3), and HouseStyle's whole-chain check needs Staged's bundle to match the export.
+**Alternatives:** Bundle the stock drawings but leave the reel out, so the app's list doesn't change. Not chosen: the brief asked for the reel to appear, and nothing else would show the stock yet.
+**Consequences:**
+- The app shows a reel that is a sampler, not a story. Its credit, copied unchanged, reads "HouseStyle's sample production of House stock, from the public-domain story", which says there is a story; that is HouseStyle's text to change.
+- Two stock pieces carry `far`, a key Staged doesn't read (the export's REPORT.md says so); it is kept and ignored, as in other productions.
+**Verified:**
+- All 626 bundled files the export lists match its `MANIFEST.json`; the 77 absent entries are the reference frames.
+- No played file of an existing production changed; the catalogue's seven existing productions are unchanged.
+- The seven existing reels' 74 stills are byte-identical to the build before the change; `check-parity.sh` 744 of 744.
+- `StageRender --check` on the stock reel: no problems. Its three scenes draw, and at width 3600 and t 0 they differ from HouseStyle's reference frames by 0.021% to 0.026% of pixels (a scratch PIL compare, not D-0029's Swift measure).
+- The gate passes; the built Debug app holds eight house reels (`check-bundled.sh` on the app).
+- Not seen: the stock reel playing in the app.

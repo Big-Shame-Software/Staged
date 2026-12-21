@@ -1,0 +1,385 @@
+{
+ "format": "house-recipe/1",
+ "name": "Sports car",
+ "kind": "vehicle",
+ "moves_by": "roll",
+ "body_colour": "#c8372d",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 280,
+  "h": 82
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "nose",
+   "name": "rounded nose",
+   "path": "M0 0H30Q100 0 100 65V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "wedge",
+   "name": "long triangle",
+   "path": "M0 100L100 0V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cap",
+   "name": "round-top block",
+   "path": "M0 100V42Q0 0 50 0Q100 0 100 42V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "frontglass",
+   "name": "sloping right block",
+   "path": "M0 0H64L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pill",
+   "name": "soft-ended band",
+   "path": "M12 0H88Q100 0 100 50Q100 100 88 100H12Q0 100 0 50Q0 0 12 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 360,
+     "y": 927,
+     "w": 205,
+     "h": 29,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 462.5,
+      "y": 941.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "nose",
+     "x": 550,
+     "y": 927,
+     "w": 90,
+     "h": 29,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 595,
+      "y": 941.5
+     }
+    },
+    {
+     "piece": "wedge",
+     "x": 360,
+     "y": 916,
+     "w": 56,
+     "h": 15,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 388,
+      "y": 923.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cap",
+     "x": 413,
+     "y": 903,
+     "w": 20,
+     "h": 25,
+     "rotate": -12,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 423,
+      "y": 915.5
+     }
+    },
+    {
+     "piece": "cap",
+     "x": 439,
+     "y": 907,
+     "w": 18,
+     "h": 22,
+     "rotate": -12,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 448,
+      "y": 918
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 481,
+     "y": 898,
+     "w": 7,
+     "h": 34,
+     "rotate": -30,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 484.5,
+      "y": 915
+     }
+    },
+    {
+     "piece": "frontglass",
+     "x": 483,
+     "y": 905,
+     "w": 18,
+     "h": 22,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 492,
+      "y": 916
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 377,
+     "y": 940,
+     "w": 40,
+     "h": 40,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 397,
+      "y": 960
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 562,
+     "y": 940,
+     "w": 40,
+     "h": 40,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 582,
+      "y": 960
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 379,
+     "y": 956,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 397,
+      "y": 960
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 564,
+     "y": 956,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 582,
+      "y": 960
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 387,
+     "y": 934,
+     "w": 46,
+     "h": 46,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 410,
+      "y": 957
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 572,
+     "y": 934,
+     "w": 46,
+     "h": 46,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 595,
+      "y": 957
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 398,
+     "y": 945,
+     "w": 24,
+     "h": 24,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 410,
+      "y": 957
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 583,
+     "y": 945,
+     "w": 24,
+     "h": 24,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 595,
+      "y": 957
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 413,
+     "y": 949,
+     "w": 6,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 410,
+      "y": 957
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 598,
+     "y": 949,
+     "w": 6,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 595,
+      "y": 957
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 361,
+     "y": 931,
+     "w": 12,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 367,
+      "y": 935
+     }
+    },
+    {
+     "piece": "pill",
+     "x": 615,
+     "y": 935,
+     "w": 20,
+     "h": 7,
+     "rotate": 8,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 625,
+      "y": 938.5
+     }
+    }
+   ]
+  }
+ ]
+}

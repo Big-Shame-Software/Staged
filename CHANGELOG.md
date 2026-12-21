@@ -8,6 +8,7 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 - `StageRender --samples N` draws N stills of every scene instead of one. `scripts/check-parity.sh` uses it to check that every bundled and test reel, and the cast sheets, still draw the same pixels as in 0.1.0.
 - `StageRender --width W --t S` draws each still of a house reel W pixels wide and at scene time S, so HouseStyle's whole-chain check can compare Staged's pictures with its reference frames at their own size and at the start of each scene. Without them, StageRender draws as before (D-0039).
 - House reels move. A person keeps their pose between actions, and a change of pose eases in over 0.4 s. `sit` with `on` sits on a chair, a bench or a settee; `take` with `what` reaches down for a prop and holds it in the hand; and `give` with `to` hands it to another person, both reaching. `StageRender --check` reports bad seats, props and gives, and prints notes, such as a walk through a chair, that are not problems. Existing pictures are unchanged (D-0040).
+- A new house reel, **House stock**: three scenes (a road, a waterside, a room) with 23 ordinary drawings from HouseStyle, such as cars, a raft, a rope bridge, a sofa and a television, that any reel can use (D-0041).
 
 ### Fixed
 - Walking people move their legs. Before, the legs stayed still and the whole figure slid along the ground. Now the stride matches the distance walked, so the foot that is down stays planted instead of sliding back. This changes how walking looks in every reel (D-0026).

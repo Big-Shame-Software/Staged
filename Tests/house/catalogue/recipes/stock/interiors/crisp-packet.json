@@ -1,0 +1,165 @@
+{
+ "format": "house-recipe/1",
+ "name": "Crisp packet",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#3b6fc4",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 10.0,
+  "h": 14
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "puff",
+   "name": "bowed side",
+   "path": "M0 0Q100 12 100 50Q100 88 0 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "crimp",
+   "name": "pinched strip",
+   "path": "M0 0H100L88 100H12Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 496.5,
+     "y": 967.5,
+     "w": 7,
+     "h": 11,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 973
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "puff",
+     "x": 495,
+     "y": 967.5,
+     "w": 1.8,
+     "h": 11,
+     "rotate": 180,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 495.9,
+      "y": 973
+     }
+    },
+    {
+     "piece": "puff",
+     "x": 503.2,
+     "y": 967.5,
+     "w": 1.8,
+     "h": 11,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 504.1,
+      "y": 973
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "crimp",
+     "x": 495.5,
+     "y": 966,
+     "w": 9,
+     "h": 2,
+     "rotate": 0,
+     "colour": "body",
+     "part": "grip",
+     "pivot": {
+      "x": 500,
+      "y": 967
+     }
+    },
+    {
+     "piece": "crimp",
+     "x": 495.5,
+     "y": 978,
+     "w": 9,
+     "h": 2,
+     "rotate": 180,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 979
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 496.5,
+     "y": 967.4,
+     "w": 7,
+     "h": 0.6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 967.7
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 496.5,
+     "y": 978,
+     "w": 7,
+     "h": 0.6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 978.3
+     }
+    }
+   ]
+  }
+ ]
+}

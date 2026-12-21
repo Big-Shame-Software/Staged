@@ -1,0 +1,164 @@
+{
+ "format": "house-recipe/1",
+ "name": "Crash barrier",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#8e959c",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 250,
+  "h": 50
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bevel",
+   "name": "clipped block",
+   "path": "M5 0H95L100 25V75L95 100H5L0 75V25Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bevel",
+     "x": 375,
+     "y": 930,
+     "w": 250,
+     "h": 25,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 942.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 392,
+     "y": 951,
+     "w": 8,
+     "h": 29,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 396,
+      "y": 965.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 602,
+     "y": 951,
+     "w": 8,
+     "h": 29,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 606,
+      "y": 965.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 459,
+     "y": 952,
+     "w": 8,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 463,
+      "y": 966
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 531,
+     "y": 952,
+     "w": 8,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 535,
+      "y": 966
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 385,
+     "y": 935,
+     "w": 230,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 937
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 385,
+     "y": 946,
+     "w": 230,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 948
+     }
+    }
+   ]
+  }
+ ]
+}

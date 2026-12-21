@@ -1,0 +1,349 @@
+{
+ "format": "house-recipe/1",
+ "name": "Rope bridge broken",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#b8935a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 335,
+  "h": 80
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "snap",
+   "name": "broken-end block",
+   "path": "M0 0H100V77L75 100L50 78L24 100L0 86Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "line",
+   "name": "straight stick",
+   "path": "M50 0V100",
+   "fill": false,
+   "stroke_width": 50
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 337,
+     "y": 900,
+     "w": 8,
+     "h": 80,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 341,
+      "y": 940
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 655,
+     "y": 900,
+     "w": 8,
+     "h": 80,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 659,
+      "y": 940
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 332,
+     "y": 926,
+     "w": 67,
+     "h": 5,
+     "rotate": 40,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 365.5,
+      "y": 928.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 604,
+     "y": 928,
+     "w": 63,
+     "h": 5,
+     "rotate": -45,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 635.5,
+      "y": 930.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 332,
+     "y": 939,
+     "w": 59,
+     "h": 5,
+     "rotate": 46,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 361.5,
+      "y": 941.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 611,
+     "y": 941,
+     "w": 55,
+     "h": 5,
+     "rotate": -51,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 638.5,
+      "y": 943.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 337,
+     "y": 945,
+     "w": 20,
+     "h": 8,
+     "rotate": 52,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 347,
+      "y": 949
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 643,
+     "y": 945,
+     "w": 20,
+     "h": 8,
+     "rotate": -52,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 653,
+      "y": 949
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 348,
+     "y": 960,
+     "w": 19,
+     "h": 8,
+     "rotate": 58,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 357.5,
+      "y": 964
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 634,
+     "y": 960,
+     "w": 18,
+     "h": 8,
+     "rotate": -60,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 643,
+      "y": 964
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "snap",
+     "x": 360,
+     "y": 967,
+     "w": 9,
+     "h": 13,
+     "rotate": -24,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 364.5,
+      "y": 973.5
+     }
+    },
+    {
+     "piece": "snap",
+     "x": 631,
+     "y": 967,
+     "w": 9,
+     "h": 13,
+     "rotate": 23,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 635.5,
+      "y": 973.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "line",
+     "x": 350,
+     "y": 923,
+     "w": 8,
+     "h": 34,
+     "rotate": 20,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 354,
+      "y": 940
+     }
+    },
+    {
+     "piece": "line",
+     "x": 638,
+     "y": 925,
+     "w": 8,
+     "h": 33,
+     "rotate": -18,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 642,
+      "y": 941.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "line",
+     "x": 368,
+     "y": 944,
+     "w": 8,
+     "h": 32,
+     "rotate": 34,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 372,
+      "y": 960
+     }
+    },
+    {
+     "piece": "line",
+     "x": 623,
+     "y": 946,
+     "w": 8,
+     "h": 29,
+     "rotate": -32,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 627,
+      "y": 960.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "snap",
+     "x": 386,
+     "y": 945,
+     "w": 5,
+     "h": 17,
+     "rotate": -19,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 388.5,
+      "y": 953.5
+     }
+    },
+    {
+     "piece": "snap",
+     "x": 607,
+     "y": 949,
+     "w": 5,
+     "h": 15,
+     "rotate": 17,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 609.5,
+      "y": 956.5
+     }
+    }
+   ]
+  }
+ ]
+}

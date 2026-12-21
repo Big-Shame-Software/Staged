@@ -1,0 +1,206 @@
+{
+ "format": "house-recipe/1",
+ "name": "Reeds",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#6f8f3a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 43,
+  "h": 86
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "blade",
+   "name": "pointed blade",
+   "path": "M50 0L100 27L78 100H22L0 27Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cap",
+   "name": "round-top block",
+   "path": "M0 100V42Q0 0 50 0Q100 0 100 42V100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "blade",
+     "x": 495,
+     "y": 899,
+     "w": 8,
+     "h": 81,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 499,
+      "y": 939.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "blade",
+     "x": 485,
+     "y": 910,
+     "w": 8,
+     "h": 70,
+     "rotate": -10,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 489,
+      "y": 945
+     }
+    },
+    {
+     "piece": "blade",
+     "x": 505,
+     "y": 906,
+     "w": 8,
+     "h": 74,
+     "rotate": 9,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 509,
+      "y": 943
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "blade",
+     "x": 478,
+     "y": 924,
+     "w": 8,
+     "h": 57,
+     "rotate": -19,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 482,
+      "y": 952.5
+     }
+    },
+    {
+     "piece": "blade",
+     "x": 513,
+     "y": 919,
+     "w": 8,
+     "h": 62,
+     "rotate": 17,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 517,
+      "y": 950
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "blade",
+     "x": 489,
+     "y": 934,
+     "w": 9,
+     "h": 46,
+     "rotate": -5,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 493.5,
+      "y": 957
+     }
+    },
+    {
+     "piece": "blade",
+     "x": 501,
+     "y": 928,
+     "w": 9,
+     "h": 52,
+     "rotate": 5,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 505.5,
+      "y": 954
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cap",
+     "x": 494,
+     "y": 894,
+     "w": 10,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 499,
+      "y": 904
+     }
+    },
+    {
+     "piece": "cap",
+     "x": 479,
+     "y": 905,
+     "w": 9,
+     "h": 19,
+     "rotate": -10,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 483.5,
+      "y": 914.5
+     }
+    },
+    {
+     "piece": "cap",
+     "x": 509,
+     "y": 900,
+     "w": 10,
+     "h": 22,
+     "rotate": 9,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 514,
+      "y": 911
+     }
+    }
+   ]
+  }
+ ]
+}

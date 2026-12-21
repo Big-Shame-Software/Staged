@@ -1,0 +1,212 @@
+{
+ "format": "house-recipe/1",
+ "name": "Tunnel mouth",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#6e6a78",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 320,
+  "h": 240
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "rock",
+   "name": "cut corner stone",
+   "path": "M0 100V39L24 8L68 0L100 32V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "uneven peak",
+   "path": "M0 100L38 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "arch",
+   "name": "round topped opening",
+   "path": "M0 100V42A50 42 0 0 1 100 42V100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 379,
+     "y": 864,
+     "w": 241,
+     "h": 116,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 499.5,
+      "y": 922
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "rock",
+     "x": 393,
+     "y": 769,
+     "w": 177,
+     "h": 112,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 481.5,
+      "y": 825
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "rock",
+     "x": 344,
+     "y": 824,
+     "w": 97,
+     "h": 156,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 392.5,
+      "y": 902
+     }
+    },
+    {
+     "piece": "rock",
+     "x": 551,
+     "y": 801,
+     "w": 98,
+     "h": 179,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 600,
+      "y": 890.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 418,
+     "y": 740,
+     "w": 138,
+     "h": 81,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 487,
+      "y": 780.5
+     }
+    },
+    {
+     "piece": "rock",
+     "x": 503,
+     "y": 764,
+     "w": 87,
+     "h": 80,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 546.5,
+      "y": 804
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 340,
+     "y": 871,
+     "w": 74,
+     "h": 109,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 377,
+      "y": 925.5
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 588,
+     "y": 866,
+     "w": 72,
+     "h": 114,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 624,
+      "y": 923
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "arch",
+     "x": 434,
+     "y": 820,
+     "w": 132,
+     "h": 160,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 900
+     }
+    }
+   ]
+  }
+ ]
+}

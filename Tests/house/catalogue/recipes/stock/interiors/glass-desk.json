@@ -1,0 +1,178 @@
+{
+ "format": "house-recipe/1",
+ "name": "Glass desk",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#a9c6d4",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 132,
+  "h": 50
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bevel",
+   "name": "slant end strip",
+   "path": "M5 0H100L95 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bevel",
+     "x": 434,
+     "y": 930,
+     "w": 132,
+     "h": 4,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 932
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 441,
+     "y": 934,
+     "w": 118,
+     "h": 3,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 935.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 442,
+     "y": 937,
+     "w": 4,
+     "h": 43,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 444,
+      "y": 958.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 554,
+     "y": 937,
+     "w": 4,
+     "h": 43,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 556,
+      "y": 958.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 451,
+     "y": 937,
+     "w": 3,
+     "h": 43,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 452.5,
+      "y": 958.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 546,
+     "y": 937,
+     "w": 3,
+     "h": 43,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 547.5,
+      "y": 958.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 442,
+     "y": 938,
+     "w": 1.5,
+     "h": 42,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 442.75,
+      "y": 959
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 556.5,
+     "y": 938,
+     "w": 1.5,
+     "h": 42,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 557.25,
+      "y": 959
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1066,3 +1066,21 @@ Made by: lead (Staged Coding, chunk DOC1), on the PM's scope
 **Alternatives:** Leave them out of the window and give their IDs only in the guide (people can't find them by looking).
 **Consequences:** House stock shows 25 drawings in four groups (Cast, Settings, Interiors, Animals). The productions' sections are unchanged.
 **Verified:** `CatalogueBrowserTests` (11 tests, 0 failures), with House stock's groups `["Cast", "Settings", "Interiors", "Animals"]`, 25 drawings, and a Cast group of exactly Robin and Kit; the window itself in the Debug build, where the owner accepted House stock ▸ Cast in deck `doc1-2026-12-21`.
+
+## D-0053 — The near arm is drawn over the body and every garment (HouseStyle D-0126)
+
+Date: 2026-12-21
+Status: Implemented
+Approval: User-approved (works, 2026-12-21)
+Made by: lead (Staged Coding, chunk R1 part b), following HouseStyle D-0126
+
+**Decision:** The house rig draws a person's near arm (`arm-near`, `garment-arm-near`, `hand-near`) after every other piece of the drawing, in their own step order, whatever step drew them. There is no exception for a cape or cloak. Only the house head and a held prop are drawn over them. `HouseRig.backFirst` gives the three parts rank 3 (after the rest at 2), which gives the same order as HouseStyle's `layer_order.layered`; the sheets' `HouseRecipeDraw.rank` does the same as `render.py`. Moving people use the same order, since every frame goes through `HouseRig.marks`.
+- With it: `Tests/house/` re-copied from HouseStyle's export by D-0036's convention (50 recipe strips, `catalogue.json`, `MANIFEST.json`); the rig and scene reference pictures (`Tests/house/rig/`, `Tests/house/scenes/`) redrawn by `scripts/house-rig-refs.py` and `scripts/house-scene-refs.py` from HouseStyle's current code; and Plan 9 bundled as HouseStyle's pack version 7.
+**Why:** The owner sent back M1's ease clip: "the guy with the cloak's arm moves under the cloak not over". A three-quarter figure's near arm is in front of its body. HouseStyle changed its order (D-0126, its deck `near-arm-2026-12-21`, where the owner also chose the arm over a cape), and Staged must draw what HouseStyle draws.
+**Alternatives:** A cape exception (the PM's first choice); the owner chose against it in HouseStyle's deck.
+**Consequences:** 58 of the 78 house-reel scenes look different, each one holding a person whose order changed; the other 20 are byte-identical. Staged's own reels and Staged 1.0's stills don't use the house rig, so parity is unchanged. A drawing with no house head (none ships) would get its near arm over its own head.
+**Verified:**
+- `scripts/gate.sh`: `277 passed, 0 failed`, `check-parity: 744 of 744 stills identical`, `BUILD SUCCEEDED`, `gate: PASS`.
+- `testEveryFrameAgainstHouseStyle` against HouseStyle's new reference frames: passed.
+- House stills at `--samples 10`, the previous release StageRender against this one: 580 of 780 differ, in exactly HouseStyle's 56 changed frames plus Snow Queen `river` and War of the Worlds `scullery` (one pixel by one level each; HouseStyle's SVG order changed there but its PNG didn't).
+- In the Debug player window, deck `r1b-near-arm-2026-12-21` (Tai's ease clip that was sent back in M1, Thomas Quarre sitting and rising, Blind Pew and Ritzberg with capes): the owner accepted all three, no notes.

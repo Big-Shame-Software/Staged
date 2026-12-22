@@ -25,6 +25,7 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 - In Help, examples show as code boxes, and each "You should see" line stays with its numbered step. Before, an example ran together on one line that started with the word "json", and a step's numbering started again after its result line.
 - A speech balloon from offstage no longer runs into the edge of the picture: its arrow stops just inside, and every part of a balloon stays in the picture. In a very short picture, a balloon's text gets smaller, down to 0.6 of its size, rather than leave the picture (D-0050).
 - The player shows a house reel's scenes in their own shape and sharp. Before, every scene was squeezed into a 4:3 box and drawn 1280 pixels wide, so a house reel looked squashed and soft on a Retina screen. Staged's own 4:3 reels look exactly as before (D-0047).
+- In house reels, a person's near arm is drawn over their body, coat and cape, so a raised or bent arm no longer goes under the coat. This changes how many house-reel people look, standing and moving, and the Plan 9 that comes with Staged is now HouseStyle's pack version 7 (HouseStyle D-0126; D-0053).
 - Walking people move their legs. Before, the legs stayed still and the whole figure slid along the ground. Now the stride matches the distance walked, so the foot that is down stays planted instead of sliding back. This changes how walking looks in every reel (D-0026).
 
 ### Changed

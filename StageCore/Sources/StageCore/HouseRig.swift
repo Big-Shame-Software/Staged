@@ -8,7 +8,8 @@ import Foundation
 // round joint over the seam; hands and feet ride the forearm and shin; leg garments follow the knee by where they
 // sit (D-0072); the torso leans about the hip while the legs stay planted; `drop` lowers the figure so a knee or
 // seat meets the floor and shortens a long skirt to match. Pieces are drawn far side first (BACK_FIRST, D-0086), the
-// house head over the arms, and a held prop last, its grip at the hand.
+// near arm over the body and its garments (D-0126), the house head over the arms, and a held prop last, its grip at
+// the hand.
 
 /// A person's near side (toward the viewer) or far side.
 public enum HouseSide: String, CaseIterable { case near, far }
@@ -133,11 +134,14 @@ public enum HouseRig {
         return HouseRecipeDraw.paint(p, a, c, look: look)
     }
 
-    /// The drawing order in a scene (stage_people.py `BACK_FIRST`): hair behind the head, then far limbs, then near
-    /// legs and feet (behind body garments, D-0086), then the rest, each group in the order drawn.
+    /// The drawing order in a scene (stage_people.py `BACK_FIRST` through layer_order.py `layered`): hair behind the
+    /// head, then far limbs, then near legs and feet (behind body garments, D-0086), then the rest, then the near arm
+    /// over the body and every garment, a cape too (HouseStyle D-0126), each group in the order drawn. The house head
+    /// and a held prop are drawn after all of these.
     static let backFirst: [String: Double] = [
         "hair-back": 0, "arm-far": 1, "leg-far": 1, "foot-far": 1, "garment-arm-far": 1, "garment-leg-far": 1,
-        "hand-far": 1, "leg-near": 1.5, "foot-near": 1.5]
+        "hand-far": 1, "leg-near": 1.5, "foot-near": 1.5,
+        "arm-near": 3, "garment-arm-near": 3, "hand-near": 3]
     static let armParts: [HouseSide: [String]] = [.near: ["arm-near", "hand-near", "garment-arm-near"],
                                                  .far: ["arm-far", "hand-far", "garment-arm-far"]]
     static let legParts: [HouseSide: [String]] = [.near: ["leg-near", "foot-near", "garment-leg-near"],

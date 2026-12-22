@@ -249,9 +249,14 @@ Source: M1 clips deck, question take (owner: "changes size")
 A piece hidden by a take can still be named by a later sit `on`, and a later walk through its old place is still noted as a crossing. A piece someone is sitting on can be taken. Edge cases, no crash (M1 review).
 Source: M1 independent review (LOW-5), implementer's note
 
-## [task] walk-foot-creep: The planted foot creeps forward in the matched walk {area: Engine, tags: house, motion, opened: 2026-12-20}
+## [x] walk-foot-creep: The planted foot creeps forward in the matched walk {area: Engine, tags: house, motion, status: done, opened: 2026-12-20, closed: 2026-12-22}
 Measured in M1: during a stance the lower foot never slides back but moves forward by up to twice the body's step, stopping dead once per stride (D-0026's matched law). The owner accepted the walk clip as it is (deck `m1-motion-2026-12-20`). For M2, which takes on the accepted motion clips.
 Source: M1, HouseMotionTests feet test
+Closed: M2 (D-0054): the planted foot holds within 1.24 world units over a stance (HouseWalkTests).
+
+## [idea] house-climb-pan: Climbing and camera moves in house reels {area: Format, tags: house, motion, opened: 2026-12-22}
+HouseStyle's accepted clips climb a ladder and pan the camera (D-0071). FORMAT-2 has no climb verb and says shots are hard cuts with no pans, so M2 didn't build them. The owner approved M2's proposal (a `climb` verb with `on` and `to`, the climber staying on the ladder at the top; a `pan` shot with `at` and `seconds`): FORMAT-2 §14, built in chunk M5.
+Source: M2 brief, deliverable 3; the PM, 2026-12-22 (owner's approval)
 
 ## [task] rig-arm-under-coat: A near arm drawn under the body garment {area: Engine, tags: house, rig, opened: 2026-12-20}
 In drawings whose `arm-near` comes in an earlier step than `garment-body` (Tai, Jim Hawkins and others), a raised arm passes under the coat. The rig keeps HouseStyle's draw order (BACK_FIRST, D-0086), so existing frames have it too. The owner saw it in M1's ease clip; the PM made it chunk R1, for HouseStyle and Staged together, with re-baselined frames.

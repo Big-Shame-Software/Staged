@@ -1,0 +1,204 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M2 gives",
+  "credit": "A test reel from the test catalogue: a held torch through gives and walks (M2).",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "cottage-close": {
+      "frame": "open",
+      "time": "night"
+    }
+  },
+  "scenes": [
+    {
+      "id": "torch-gesture",
+      "title": "A give that stays a gesture, then a walk",
+      "place": "cottage-close",
+      "time": "night",
+      "camera": {
+        "x": 300,
+        "y": 1280,
+        "w": 960
+      },
+      "pieces": [
+        {
+          "use": "frankenstein/settings/forest-trees",
+          "y": 1450,
+          "x": 250,
+          "scale": 0.6
+        },
+        {
+          "use": "frankenstein/settings/forest-trees",
+          "y": 1450,
+          "x": 1050,
+          "scale": 0.6,
+          "flip": true
+        },
+        {
+          "use": "frankenstein/settings/cottage",
+          "variant": "FIRE",
+          "y": 1690,
+          "x": 700
+        }
+      ],
+      "actors": {
+        "the-monster": {
+          "use": "frankenstein/cast/the-monster",
+          "holds": {
+            "use": "frankenstein/settings/torch",
+            "hand": "near",
+            "glow": true
+          }
+        },
+        "ritzberg": {
+          "use": "frankenstein/cast/ritzberg"
+        }
+      },
+      "start": {
+        "the-monster": [
+          1110,
+          1740
+        ],
+        "ritzberg": [
+          400,
+          1740
+        ]
+      },
+      "actions": [
+        {
+          "actor": "the-monster",
+          "verb": "stand",
+          "seconds": 0.5,
+          "pose": {
+            "arm-near": 115
+          },
+          "facing": "left"
+        },
+        {
+          "actor": "the-monster",
+          "verb": "give",
+          "to": "ritzberg",
+          "seconds": 1.5
+        },
+        {
+          "actor": "the-monster",
+          "verb": "walk",
+          "to": [
+            930,
+            1740
+          ],
+          "seconds": 3
+        },
+        {
+          "actor": "ritzberg",
+          "verb": "stand",
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "id": "torch-handed",
+      "title": "A torch handed over, then both walk",
+      "place": "cottage-close",
+      "time": "night",
+      "camera": {
+        "x": 300,
+        "y": 1280,
+        "w": 960
+      },
+      "pieces": [
+        {
+          "use": "frankenstein/settings/forest-trees",
+          "y": 1450,
+          "x": 250,
+          "scale": 0.6
+        },
+        {
+          "use": "frankenstein/settings/forest-trees",
+          "y": 1450,
+          "x": 1050,
+          "scale": 0.6,
+          "flip": true
+        },
+        {
+          "use": "frankenstein/settings/cottage",
+          "variant": "FIRE",
+          "y": 1690,
+          "x": 700
+        }
+      ],
+      "actors": {
+        "the-monster": {
+          "use": "frankenstein/cast/the-monster",
+          "holds": {
+            "use": "frankenstein/settings/torch",
+            "hand": "near",
+            "glow": true
+          }
+        },
+        "ritzberg": {
+          "use": "frankenstein/cast/ritzberg"
+        }
+      },
+      "start": {
+        "the-monster": [
+          1110,
+          1740
+        ],
+        "ritzberg": [
+          1050,
+          1740
+        ]
+      },
+      "actions": [
+        {
+          "actor": "the-monster",
+          "verb": "stand",
+          "seconds": 0.5,
+          "pose": {
+            "arm-near": 115
+          },
+          "facing": "left"
+        },
+        {
+          "actor": "the-monster",
+          "verb": "give",
+          "to": "ritzberg",
+          "seconds": 1.5
+        },
+        {
+          "actor": "the-monster",
+          "verb": "walk",
+          "to": [
+            1300,
+            1740
+          ],
+          "seconds": 3
+        },
+        {
+          "actor": "ritzberg",
+          "verb": "stand",
+          "seconds": 2.5
+        },
+        {
+          "actor": "ritzberg",
+          "verb": "stand",
+          "seconds": 0.5,
+          "pose": {
+            "arm-near": 100
+          }
+        },
+        {
+          "actor": "ritzberg",
+          "verb": "walk",
+          "to": [
+            800,
+            1740
+          ],
+          "seconds": 3
+        }
+      ]
+    }
+  ]
+}

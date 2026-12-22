@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 
 // The house people rig (D-0032): a house-style person posed as HouseStyle poses one in its scenes. A port of
-// stage_people.py's `_item_svg` and `hand_point` (with stage_draw.py's `split_limb`) and of walk.py's matched walk,
+// stage_people.py's `_item_svg` and `hand_point` (with stage_draw.py's `split_limb`) and of motion.py's walk (D-0071),
 // which are the reference. Parts and pivots come from the recipe: arms turn at the shoulder and legs at the hip (the
 // piece's pivot); elbows and knees bend at the middle of the limb, which is split across its axis there with a
 // round joint over the seam; hands and feet ride the forearm and shin; leg garments follow the knee by where they
@@ -18,7 +18,7 @@ public enum HouseSide: String, CaseIterable { case near, far }
 /// hanging, at the shoulder; `elbow`: the forearm turned further forward and up; `leg`: forward from hanging, at the
 /// hip; `knee`: the shin folded back; `lean`: the torso, arms and head tilted forward about the hips (negative leans
 /// back); `drop`: the figure lowered this far, in drawing units; `bob`: everything above the legs raised (negative)
-/// or lowered, for the walk.
+/// or lowered (the walk used it until M2; it now lowers the whole figure by `drop`, as motion.py does).
 public struct HousePose: Equatable {
     public var lean: CGFloat = 0, drop: CGFloat = 0, bob: CGFloat = 0
     public var arm: [HouseSide: CGFloat] = [:], elbow: [HouseSide: CGFloat] = [:]
@@ -349,23 +349,86 @@ public enum HouseRig {
 
     // MARK: the walk
 
-    /// The leg swing either side of hanging, and the arms' (walk.py, D-0071).
-    public static let swing: CGFloat = 11.5, armSwing: CGFloat = 14
+    /// The walk's numbers, as HouseStyle's accepted motion clips have them (motion.py, D-0071, D-0072): each leg
+    /// swings this far either side of hanging; the swinging leg's thigh comes forward by `hipLift` as its knee folds
+    /// by `kneeLift` mid-swing, so the toe clears the ground; a free arm swings opposite its leg, `armSwing` times the
+    /// leg's angle, its elbow bent by `armElbow`; an arm that holds something keeps its angle and sways by `heldSway`
+    /// times the leg's.
+    public static let swing: CGFloat = 11.5, hipLift: CGFloat = 20, kneeLift: CGFloat = 35
+    public static let armSwing: CGFloat = 1.2, armElbow: CGFloat = 8, heldSway: CGFloat = 0.5
 
-    /// The walking pose after `distance` drawing units, with the stride matched to the figure's own leg so a planted
-    /// foot moves back exactly as fast as the body moves forward (walk.py's matched law, D-0071): the legs swing
-    /// opposite each other, each arm opposite its leg, and the body rises mid-stride. A figure without legs stands.
-    public static func walk(_ r: HouseRecipe, distance: CGFloat, variants: Set<String> = []) -> HousePose {
-        let legs = shown(r, variants: variants).map(\.add).filter { $0.part.hasPrefix("leg-") }
+    /// The walking pose after `distance` drawing units (motion.py's walk, D-0071; M2, D-0054). Each half-stride one
+    /// leg is planted: it turns from +swing to -swing at exactly the angle that keeps its foot on the spot where it
+    /// landed while the body goes forward evenly (sin θ = sin swing − d / L), so the foot never creeps. The other leg
+    /// swings through with its knee lifted, and the figure is lowered (`drop`) so its lowest sole just meets the
+    /// ground. The arm on `holding`'s side keeps `carry`'s angle and elbow, swaying a little; a free arm swings
+    /// opposite its leg. A figure without legs stands.
+    public static func walk(_ r: HouseRecipe, distance: CGFloat, variants: Set<String> = [],
+                            holding: HouseSide? = nil, carry: HousePose = HousePose()) -> HousePose {
+        let adds = shown(r, variants: variants).map(\.add)
         var p = HousePose()
-        guard !legs.isEmpty, distance.isFinite else { return p }
-        let L = legs.map { r.ground - $0.pivot.y }.reduce(0, +) / CGFloat(legs.count)
+        guard let h = hip(adds), distance.isFinite, distance >= 0 else { return p }
+        let L = r.ground - h.y
         guard L > 0 else { return p }
-        let phase = distance / (L * sin(swing * .pi / 180))
-        let s = sin(phase)
-        p.leg = [.near: -swing * s, .far: swing * s]
-        p.arm = [.near: armSwing * s, .far: -armSwing * s]
-        p.bob = -1.5 * abs(cos(phase))
+        let s = sin(swing * .pi / 180)
+        guard let (stance, local, u) = stance(L: L, distance: distance) else { return p }
+        let free: HouseSide = stance == .near ? .far : .near
+        let deg = asin(min(1, max(-1, s - local / L))) * 180 / .pi
+        let lift = sin(.pi * u)
+        p.leg = [stance: deg, free: -deg + hipLift * lift]
+        p.knee = [free: kneeLift * lift]
+        let sole = lowestSole(adds, pose: p)
+        if sole.isFinite { p.drop = r.ground - sole }
+        for side in HouseSide.allCases {
+            let leg = p.leg[side] ?? 0
+            if side == holding {
+                p.arm[side] = (carry.arm[side] ?? 0) - heldSway * leg
+                if let e = carry.elbow[side], e != 0 { p.elbow[side] = e }
+            } else {
+                p.arm[side] = -armSwing * leg
+                p.elbow[side] = armElbow
+            }
+        }
         return p
+    }
+
+    /// Which leg is planted after `distance` drawing units, how far into its half-stride, and that as a fraction:
+    /// the near leg first, then each in turn every 2 L sin(swing).
+    public static func stance(_ r: HouseRecipe, distance: CGFloat, variants: Set<String> = []) -> (side: HouseSide, u: CGFloat)? {
+        guard let h = hip(shown(r, variants: variants).map(\.add)), let s = stance(L: r.ground - h.y, distance: distance) else { return nil }
+        return (s.side, s.u)
+    }
+
+    /// How far the body goes in one half-stride, 2 L sin(swing), in drawing units; nil without legs.
+    public static func swingStep(_ r: HouseRecipe, variants: Set<String> = []) -> CGFloat? {
+        guard let h = hip(shown(r, variants: variants).map(\.add)), r.ground > h.y else { return nil }
+        return 2 * (r.ground - h.y) * sin(swing * .pi / 180)
+    }
+
+    static func stance(L: CGFloat, distance: CGFloat) -> (side: HouseSide, local: CGFloat, u: CGFloat)? {
+        guard L > 0, distance.isFinite, distance >= 0 else { return nil }
+        let step = 2 * L * sin(swing * .pi / 180)
+        let k = (distance / step).rounded(.down), local = distance - k * step
+        return (k.truncatingRemainder(dividingBy: 2) == 0 ? .near : .far, local, min(1, max(0, local / step)))
+    }
+
+    /// The lowest point of either foot once the legs are posed (motion.py `sole`): the corners of each foot piece (or
+    /// of the leg, when it has none), turned by the piece's own rotation, then at the knee, then at the hip.
+    static func lowestSole(_ adds: [HousePlacement], pose: HousePose) -> CGFloat {
+        var low = -CGFloat.infinity
+        for side in HouseSide.allCases {
+            guard let leg = adds.first(where: { $0.part == "leg-\(side.rawValue)" }) else { continue }
+            var t = CGAffineTransform.identity
+            if let k = pose.knee[side], k != 0 { t = turn(k, about: CGPoint(x: leg.pivot.x, y: leg.y + leg.h / 2)) }
+            if let d = pose.leg[side], d != 0 { t = t.concatenating(turn(-d, about: leg.pivot)) }
+            let feet = adds.filter { $0.part == "foot-\(side.rawValue)" }
+            for f in feet.isEmpty ? [leg] : feet {
+                let own = turn(f.rotate, about: CGPoint(x: f.x + f.w / 2, y: f.y + f.h / 2))
+                for c in [CGPoint(x: f.x, y: f.y), CGPoint(x: f.x + f.w, y: f.y), CGPoint(x: f.x, y: f.y + f.h), CGPoint(x: f.x + f.w, y: f.y + f.h)] {
+                    low = max(low, c.applying(own).applying(t).y)
+                }
+            }
+        }
+        return low
     }
 }

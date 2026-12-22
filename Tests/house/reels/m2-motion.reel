@@ -1,0 +1,441 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M2 motion",
+  "credit": "A test reel from the test catalogue: HouseStyle's accepted motion clips (D-0071, D-0072) as reel scenes.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "landscape-staged": {
+      "frame": "open",
+      "time": "day"
+    },
+    "gardens-staged": {
+      "frame": "open",
+      "time": "sunset",
+      "env": {
+        "water": [
+          1495,
+          1580
+        ]
+      }
+    },
+    "cottage-close": {
+      "frame": "open",
+      "time": "night"
+    }
+  },
+  "scenes": [
+    {
+      "id": "walk-trousers",
+      "title": "Walking in trousers",
+      "place": "landscape-staged",
+      "time": "day",
+      "camera": {
+        "x": 380,
+        "y": 1520,
+        "w": 640
+      },
+      "pieces": [
+        {
+          "use": "frankenstein/settings/hills",
+          "x": 120,
+          "y": 1478,
+          "scale": 0.5,
+          "solid": true
+        },
+        {
+          "use": "frankenstein/settings/hills",
+          "x": 560,
+          "y": 1478,
+          "scale": 0.66,
+          "solid": true,
+          "flip": true
+        },
+        {
+          "use": "frankenstein/settings/hills",
+          "x": 1100,
+          "y": 1478,
+          "scale": 0.58,
+          "solid": true
+        },
+        {
+          "use": "frankenstein/settings/etna-crags",
+          "x": 1150,
+          "y": 1452,
+          "scale": 0.42,
+          "solid": true,
+          "far": true,
+          "skip": [
+            3,
+            4,
+            5,
+            9,
+            10
+          ]
+        },
+        {
+          "use": "frankenstein/settings/garden-trees",
+          "x": 230,
+          "y": 1690,
+          "scale": 0.8
+        },
+        {
+          "use": "frankenstein/settings/garden-trees",
+          "x": 1390,
+          "y": 1690,
+          "scale": 0.95
+        }
+      ],
+      "actors": {
+        "julio": {
+          "use": "frankenstein/cast/julio"
+        }
+      },
+      "start": {
+        "julio": [
+          700,
+          1780
+        ]
+      },
+      "actions": [
+        {
+          "actor": "julio",
+          "verb": "walk",
+          "to": [
+            880,
+            1780
+          ],
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "walk-skirts",
+      "title": "Walking in skirts",
+      "place": "gardens-staged",
+      "time": "sunset",
+      "camera": {
+        "x": 560,
+        "y": 1500,
+        "w": 720
+      },
+      "pieces": [
+        {
+          "use": "frankenstein/settings/hills",
+          "x": 260,
+          "y": 1450,
+          "scale": 0.55,
+          "solid": true
+        },
+        {
+          "use": "frankenstein/settings/hills",
+          "x": 860,
+          "y": 1450,
+          "scale": 0.68,
+          "solid": true,
+          "flip": true
+        },
+        {
+          "use": "frankenstein/settings/river",
+          "x": 300,
+          "y": 1530
+        },
+        {
+          "use": "frankenstein/settings/river",
+          "x": 1060,
+          "y": 1530
+        },
+        {
+          "use": "frankenstein/settings/boat",
+          "x": 900,
+          "y": 1548
+        },
+        {
+          "use": "frankenstein/settings/garden-trees",
+          "x": 380,
+          "y": 1690,
+          "scale": 0.9
+        },
+        {
+          "use": "frankenstein/settings/lantern-on-a-post",
+          "x": 1330,
+          "y": 1690,
+          "glow": true
+        }
+      ],
+      "actors": {
+        "rosaura": {
+          "use": "frankenstein/cast/rosaura"
+        },
+        "lisetta": {
+          "use": "frankenstein/cast/lisetta"
+        }
+      },
+      "start": {
+        "rosaura": [
+          1085,
+          1735
+        ],
+        "lisetta": [
+          735,
+          1780
+        ]
+      },
+      "actions": [
+        {
+          "actor": "lisetta",
+          "verb": "walk",
+          "to": [
+            915,
+            1780
+          ],
+          "seconds": 3
+        },
+        {
+          "actor": "rosaura",
+          "verb": "walk",
+          "to": [
+            905,
+            1735
+          ],
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "torch",
+      "title": "A torch held up while walking",
+      "place": "cottage-close",
+      "time": "night",
+      "camera": {
+        "x": 300,
+        "y": 1280,
+        "w": 960
+      },
+      "pieces": [
+        {
+          "use": "frankenstein/settings/forest-trees",
+          "y": 1450,
+          "x": 250,
+          "scale": 0.6
+        },
+        {
+          "use": "frankenstein/settings/forest-trees",
+          "y": 1450,
+          "x": 1050,
+          "scale": 0.6,
+          "flip": true
+        },
+        {
+          "use": "frankenstein/settings/cottage",
+          "variant": "FIRE",
+          "y": 1690,
+          "x": 700
+        }
+      ],
+      "actors": {
+        "the-monster": {
+          "use": "frankenstein/cast/the-monster",
+          "holds": {
+            "use": "frankenstein/settings/torch",
+            "hand": "near",
+            "glow": true
+          }
+        },
+        "frankenstein": {
+          "use": "frankenstein/cast/frankenstein"
+        },
+        "ritzberg": {
+          "use": "frankenstein/cast/ritzberg"
+        }
+      },
+      "start": {
+        "the-monster": [
+          1110,
+          1740
+        ],
+        "frankenstein": [
+          540,
+          1770
+        ],
+        "ritzberg": [
+          420,
+          1790
+        ]
+      },
+      "actions": [
+        {
+          "actor": "the-monster",
+          "verb": "stand",
+          "seconds": 0.5,
+          "pose": {
+            "arm-near": 115
+          },
+          "facing": "left"
+        },
+        {
+          "actor": "the-monster",
+          "verb": "walk",
+          "to": [
+            930,
+            1740
+          ],
+          "seconds": 3
+        },
+        {
+          "actor": "frankenstein",
+          "verb": "stand",
+          "seconds": 3.5,
+          "pose": {
+            "arm-near": 90,
+            "arm-far": 60
+          }
+        },
+        {
+          "actor": "ritzberg",
+          "verb": "stand",
+          "seconds": 3.5,
+          "pose": {
+            "arm-near": 115,
+            "arm-far": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "torch-stand-up",
+      "title": "Standing up to walk with a torch",
+      "place": "cottage-close",
+      "time": "night",
+      "camera": {
+        "x": 300,
+        "y": 1280,
+        "w": 960
+      },
+      "pieces": [
+        {
+          "use": "frankenstein/settings/forest-trees",
+          "y": 1450,
+          "x": 250,
+          "scale": 0.6
+        },
+        {
+          "use": "frankenstein/settings/forest-trees",
+          "y": 1450,
+          "x": 1050,
+          "scale": 0.6,
+          "flip": true
+        },
+        {
+          "use": "frankenstein/settings/cottage",
+          "variant": "FIRE",
+          "y": 1690,
+          "x": 700
+        }
+      ],
+      "actors": {
+        "the-monster": {
+          "use": "frankenstein/cast/the-monster",
+          "holds": {
+            "use": "frankenstein/settings/torch",
+            "hand": "near",
+            "glow": true
+          }
+        }
+      },
+      "start": {
+        "the-monster": [
+          1110,
+          1740
+        ]
+      },
+      "actions": [
+        {
+          "actor": "the-monster",
+          "verb": "stand",
+          "seconds": 1,
+          "pose": {
+            "lean": 14,
+            "arm-near": 115,
+            "elbow-near": 20,
+            "arm-far": 60
+          },
+          "facing": "left"
+        },
+        {
+          "actor": "the-monster",
+          "verb": "walk",
+          "to": [
+            900,
+            1740
+          ],
+          "seconds": 3
+        },
+        {
+          "actor": "the-monster",
+          "verb": "stand",
+          "seconds": 1
+        }
+      ]
+    },
+    {
+      "id": "torch-low",
+      "title": "A torch carried at the side",
+      "place": "cottage-close",
+      "time": "night",
+      "camera": {
+        "x": 300,
+        "y": 1280,
+        "w": 960
+      },
+      "pieces": [
+        {
+          "use": "frankenstein/settings/forest-trees",
+          "y": 1450,
+          "x": 250,
+          "scale": 0.6
+        },
+        {
+          "use": "frankenstein/settings/forest-trees",
+          "y": 1450,
+          "x": 1050,
+          "scale": 0.6,
+          "flip": true
+        },
+        {
+          "use": "frankenstein/settings/cottage",
+          "variant": "FIRE",
+          "y": 1690,
+          "x": 700
+        }
+      ],
+      "actors": {
+        "the-monster": {
+          "use": "frankenstein/cast/the-monster",
+          "holds": {
+            "use": "frankenstein/settings/torch",
+            "hand": "near",
+            "glow": true
+          }
+        }
+      },
+      "start": {
+        "the-monster": [
+          1110,
+          1740
+        ]
+      },
+      "actions": [
+        {
+          "actor": "the-monster",
+          "verb": "walk",
+          "to": [
+            930,
+            1740
+          ],
+          "seconds": 3
+        }
+      ]
+    }
+  ]
+}

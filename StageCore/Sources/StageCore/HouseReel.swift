@@ -85,6 +85,8 @@ public final class HouseReel {
         /// Where the reach goes: the pose at full reach (a take's hand on the prop). None: the near arm swings out a fixed way.
         var reachPose: HousePose? = nil
         var n = 0               // the action it belongs to, from 1
+        /// A walk's hand that holds something (M2, D-0054): that arm keeps `pose`'s angle and elbow through the walk.
+        var holding: HouseSide? = nil
     }
 
     /// A reach laid over an actor's segments by what another actor does (a give), and a facing kept for a while.
@@ -268,7 +270,7 @@ public final class HouseReel {
         guard let k = lastSeg(a.segs, t) else { return (a.start, false, nil) }
         let s = a.segs[k]
         var out: (pos: CGPoint, flip: Bool, pose: ActorPose?)
-        if t >= s.t1 { out = (s.to, s.flip, s.walk ? nil : s.pose) }
+        if t >= s.t1 { out = (s.to, s.flip, s.pose) }
         else if !s.walk { out = (s.from, s.flip, pose(s, t, overlay: reach ? a.overlays.first { $0.from < t && t < $0.to } : nil, reach: reach)) }
         else {
             let u = CGFloat((t - s.t0) / (s.t1 - s.t0))
@@ -278,11 +280,14 @@ public final class HouseReel {
         return out
     }
 
-    /// The walking pose a quarter of the way along a walk is, as the matched walk gives it.
+    /// The walking pose a fraction `u` of the way along a walk, as the rig's walk gives it; a hand that holds
+    /// something keeps the arm the walk carries (the segment's pose).
     static func walkPose(_ a: Actor, _ s: Seg, _ u: CGFloat) -> ActorPose {
         let dist = s.dist0 + u * s.length / a.scale
         if a.recipe.kind == "animal" { return .animal(HouseAnimalRig.walk(a.recipe, distance: dist, variants: a.variants)) }
-        return .person(HouseRig.walk(a.recipe, distance: dist, variants: a.variants))
+        var carry = HousePose()
+        if case .person(let q)? = s.pose { carry = q }
+        return .person(HouseRig.walk(a.recipe, distance: dist, variants: a.variants, holding: s.holding, carry: carry))
     }
 
     static func smoothstep(_ u: Double) -> CGFloat { let x = CGFloat(min(1, max(0, u))); return x * x * (3 - 2 * x) }
@@ -1267,6 +1272,9 @@ extension HouseReel {
         let acts: [[Act]]
         var excluded = Set<String>()
         var second = Set<String>()
+        /// From the last pass 2: the gives that stayed gestures (by action key), and what each actor was handed, when.
+        var gestured = Set<String>()
+        var received: [Int: [Received]] = [:]
         var excludedProblems: [String: String] = [:]
         /// Which way each say or think with a `to` faces (true: left), by action key; worked out from where the actors are.
         var faces: [String: Bool] = [:]
@@ -1295,6 +1303,19 @@ extension HouseReel {
             var t = 0.0, pos = a.start, flip = false, walked: CGFloat = 0
             var shown: ActorPose? = nil, held: ActorPose? = nil
             var moved = false, afterWalk = false, seated = false
+            // the hand that holds something: what it starts with, its takes, its gives that the last pass 2 let through,
+            // and what it was handed then (applied from its first action that starts after the hand-over)
+            var holding: HouseSide? = nil
+            if let h = a.holds0 { holding = (h["hand"] as? String) == "far" ? .far : .near }
+            var handed = (received[ai] ?? []).sorted { $0.t < $1.t }
+            /// What a pose keeps once its actor stands to walk: the arm and elbow of the hand that holds something.
+            func carried(_ p: ActorPose?) -> ActorPose? {
+                guard !animal, let side = holding, case .person(let q)? = p else { return nil }
+                var c = HousePose()
+                if let v = q.arm[side], v != 0 { c.arm[side] = v }
+                if let v = q.elbow[side], v != 0 { c.elbow[side] = v }
+                return c == HousePose() ? nil : .person(c)
+            }
 
             func lbl(_ n: Int) -> String { label(a, n) }
             func hip(_ p: CGPoint, _ f: Bool) -> CGFloat { p.x + (f ? a.hipR : a.hipL) }
@@ -1320,33 +1341,38 @@ extension HouseReel {
                     }
                 }
             }
-            /// A walking segment; the actor ends at `dest`, in a stride pose (a walk sets the held pose to standing).
+            /// A walking segment; the actor ends at `dest`, in a stride pose (a walk sets the held pose to standing, but
+            /// for the arm of a hand that holds something, which keeps its angle).
             func walkSeg(_ t0: Double, _ t1: Double, to dest: CGPoint, face: Bool?, _ n: Int) {
                 let len = hypot(dest.x - pos.x, dest.y - pos.y)
                 if let f = face { flip = f } else if dest.x != pos.x { flip = dest.x < pos.x }
-                let s = Seg(t0: t0, t1: t1, from: pos, to: dest, walk: true, dist0: walked, length: len, flip: flip, pose: nil)
+                let carry = afterWalk ? held : carried(shown)
+                var s = Seg(t0: t0, t1: t1, from: pos, to: dest, walk: true, dist0: walked, length: len, flip: flip, pose: carry)
+                if !animal { s.holding = holding }
                 b.segs.append(s)
                 crossing(pos, dest, n)
                 walked += len / a.scale
                 pos = dest
                 shown = HouseReel.walkPose(a, s, 1)
-                held = nil; afterWalk = true; moved = true
+                held = carry; afterWalk = true; moved = true
             }
-            /// The stand-up before a walk: in place, easing to standing, as part of the action's time.
+            /// The stand-up before a walk: in place, easing to standing (keeping a holding arm), as part of the action's time.
             func standUp(_ c: inout Double, _ end: Double) {
-                guard !animal, !afterWalk, !Self.standing(shown) else { return }
+                guard standsUpFirst() else { return }
+                let target = carried(shown)
                 let su = min(HouseReel.poseEase, (end - c) / 2)       // the walk keeps at least half of what is left
                 if su > 0 {
-                    still(c, c + su, at: pos, flip, from: shown, to: nil, window: (c, c + su))
+                    still(c, c + su, at: pos, flip, from: shown, to: target, window: (c, c + su))
                     c += su
                 }
-                shown = nil
+                shown = target
             }
-            func standsUpFirst() -> Bool { !animal && !afterWalk && !Self.standing(shown) }
+            func standsUpFirst() -> Bool { !animal && !afterWalk && !Self.standing(shown) && shown != carried(shown) }
 
             for act in acts[ai] {
                 let n = act.n
                 if excluded.contains(key(a, n)) { continue }
+                while let r = handed.first, r.t <= t { holding = r.hand; handed.removeFirst() }
                 let t1 = t + act.secs
                 let firstSeg = b.segs.count
                 defer { for i in firstSeg..<b.segs.count { b.segs[i].n = n } }
@@ -1391,7 +1417,7 @@ extension HouseReel {
                         if let s = seat { b.claims.append(Claim(seat: s, t0: t, n: n)) }
                     }
                     var c = t
-                    if su > 0 { still(c, c + su, at: pos, flip, from: shown, to: nil, window: (c, c + su)); c += su; shown = nil }
+                    if su > 0 { let up = carried(shown); still(c, c + su, at: pos, flip, from: shown, to: up, window: (c, c + su)); c += su; shown = up }
                     if walking { walkSeg(c, c + walkLen, to: spot, face: nil, n); c += walkLen }
                     flip = spotFlip; pos = spot
                     let once = t == 0 && !moved && !walking         // a sit in effect at time 0 is there at once
@@ -1470,8 +1496,8 @@ extension HouseReel {
                     if rs > c { still(c, rs, at: pos, flip, from: shown, to: target, window: w) }
                     still(max(c, rs), t1, at: pos, flip, from: shown, to: target, window: w, reach: reachLen > 0 ? (rs, t1) : nil, reachPose: reachPose)
                     let tm = (rs + t1) / 2
-                    if let pi = prop { b.takes.append((tm, n, pi)) }
-                    if let ri = receiver { b.gives.append((tm, n, ri, rs, t1)) }
+                    if let pi = prop { b.takes.append((tm, n, pi)); holding = .near }
+                    if let ri = receiver { b.gives.append((tm, n, ri, rs, t1)); if !gestured.contains(key(a, n)) { holding = nil } }
                     shown = target; held = target; afterWalk = false
 
                 default:
@@ -1491,7 +1517,12 @@ extension HouseReel {
 
         // MARK: pass 2: between actors
 
+        /// A prop handed to an actor: when, and the hand it is held in.
+        struct Received: Equatable { var t: Double; var hand: HouseSide }
+
         struct Resolved {
+            var gestured = Set<String>()
+            var received: [Int: [Received]] = [:]
             var second = Set<String>()
             var excluded = Set<String>()
             var excludedProblems: [String: String] = [:]
@@ -1527,7 +1558,10 @@ extension HouseReel {
             var heldBy: [Int: Int] = [:]
             var played = actors
             for i in played.indices { played[i].segs = built[i].segs }
-            func gestureOnly(_ ai: Int, _ n: Int, _ why: String) { res.problems.append("\(label(actors[ai], n)): \(why); it stays a gesture") }
+            func gestureOnly(_ ai: Int, _ n: Int, _ why: String) {
+                res.problems.append("\(label(actors[ai], n)): \(why); it stays a gesture")
+                res.gestured.insert(key(actors[ai], n))
+            }
             func leftOut(_ ai: Int, _ n: Int, _ why: String) {
                 let k = key(actors[ai], n)
                 res.excluded.insert(k); res.excludedProblems[k] = "\(label(actors[ai], n)): \(why); it is left out"
@@ -1601,6 +1635,7 @@ extension HouseReel {
                     if walking { gestureOnly(e.ai, e.n, "\(actors[ri].name) is walking"); continue }
                     reachToEachOther(giver: e.ai, receiver: ri, n: e.n, from: from, until: until, tm: e.tm)
                     holds[ri] = h; holds[e.ai] = nil
+                    res.received[ri, default: []].append(Received(t: e.tm, hand: (h["hand"] as? String) == "far" ? .far : .near))
                     holdPiece[ri] = holdPiece[e.ai]; holdPiece[e.ai] = nil
                     if let p = holdPiece[ri] { heldBy[p] = ri }
                     change(e.ai, e.tm); change(ri, e.tm)
@@ -1637,8 +1672,8 @@ extension HouseReel {
                 for (k, v) in res.excludedProblems { excludedProblems[k] = v }
                 excluded.formUnion(res.excluded)
                 let nextFaces = faceTargets(built)
-                steady = fresh.isEmpty && res.second == second && nextFaces == faces
-                second = res.second; faces = nextFaces
+                steady = fresh.isEmpty && res.second == second && nextFaces == faces && res.gestured == gestured && res.received == received
+                second = res.second; faces = nextFaces; gestured = res.gestured; received = res.received
                 if steady { break }
             }
             if !steady {

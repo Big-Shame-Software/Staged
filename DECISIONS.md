@@ -1084,3 +1084,30 @@ Made by: lead (Staged Coding, chunk R1 part b), following HouseStyle D-0126
 - `testEveryFrameAgainstHouseStyle` against HouseStyle's new reference frames: passed.
 - House stills at `--samples 10`, the previous release StageRender against this one: 580 of 780 differ, in exactly HouseStyle's 56 changed frames plus Snow Queen `river` and War of the Worlds `scullery` (one pixel by one level each; HouseStyle's SVG order changed there but its PNG didn't).
 - In the Debug player window, deck `r1b-near-arm-2026-12-21` (Tai's ease clip that was sent back in M1, Thomas Quarre sitting and rising, Blind Pew and Ritzberg with capes): the owner accepted all three, no notes.
+
+## D-0054 — The house walk of HouseStyle's accepted motion clips (M2)
+
+Date: 2026-12-22
+Status: Implemented
+Approval: User-approved (works, 2026-12-22)
+Made by: lead (Staged Coding, chunk M2), following HouseStyle D-0071 and D-0072
+
+**Decision:** The house rig walks as HouseStyle's `motion.py` does in the clips the owner accepted (decks `motion-2026-12-19`, `motion-fixes-2026-12-19`), in place of walk.py's sine walk (D-0026's matched law).
+- Each half-stride one leg is planted. It turns from +11.5° to −11.5° at the angle that keeps its ankle where it landed while the body goes forward evenly: sin θ = sin 11.5° − d / L, d the distance into the half-stride, L the leg. `motion.py` turns the leg evenly in time and moves the body unevenly; Staged moves the body evenly (its walks have a speed), so it solves the angle instead. The planted foot is the same.
+- The other leg swings through: its thigh comes forward by 20° and its knee folds by 35° at mid-swing (sin of the half-stride), so the toe clears the ground. Leg garments bend at the knee by where they sit (D-0072, already in the rig).
+- The figure is lowered (`drop`) so its lowest sole, from the foot pieces' corners, just meets the ground. The walk's old `bob` is gone. A floor-length dress keeps its hem on the floor through the drop and glides, as in the accepted clip (the owner kept it so).
+- A free arm swings opposite its leg by 1.2 times the leg's angle, with the elbow bent 8°.
+- An arm whose hand holds something keeps its angle and elbow through the stand-up before a walk and through the walk, swaying by half the leg's angle, and keeps them when the walk ends. A held prop was already drawn upright, so a torch held up stays up and upright, as in `torch.mp4`. Which hand holds something comes from what the actor starts with, its takes, and the hand-overs pass 2 settles: a give that stays a gesture leaves the prop (and the arm) with the giver, and a prop handed over goes, with its arm, to the receiver from its next action. Pass 2's gestures and hand-overs are fed back to pass 1 as its exclusions are, until nothing changes.
+- `HouseRig.stance` and `HouseRig.swingStep` say which leg is planted, for tests.
+**Why:** M2 (`M2-BRIEF.md`): Staged must play the motion the owner accepted, and fix `walk-foot-creep` (the planted foot slid forward by up to twice the body's speed, found in M1).
+**Alternatives:** Turning the leg evenly in time as `motion.py` does, with the body evenly too: the foot slides back and forth a little (measured by the law test). Keeping the bob: `motion.py` has none.
+**Consequences:**
+- Every walking person looks different mid-walk; still people don't. No house production has a walking person, so no house still changed. Animals walk as before.
+- A walk starts in stride (both legs ±11.5°), as the clips do, so the first frame of a walk jumps from standing, as before but with a wider stance.
+- `HouseRig.armSwing` is now a factor (1.2), not degrees (14), and the walk no longer sets `bob`; nothing else used either. `HouseRig.walk` takes `holding` and `carry`; `stance` and `swingStep` are new.
+- Climbing and camera moves are not built: FORMAT-2 had no words for them. The PM took M2's proposal to the owner, who approved both words (a climber stays on the ladder at the top); they are FORMAT-2 §14, for chunk M5.
+**Verified:**
+- `HouseWalkTests` (8 tests): the planted foot as drawn moves at most 1.24 world units over a stance (136 stances, six walkers; before, about a whole stride), the ankle by the law not at all (1e-6), the lowest sole on the ground (2e-13), garments below, above and across the knee, the dress hem (1e-13), the torch never turned (2e-13) and its arm within 10.7° of 115°. A give that stays a gesture keeps the arm up through the walk after it; a handed torch's arm goes to the receiver and the giver's arm swings free (fixture `m2-gives`). Each was shown failing on a temporary break (the old sine walk; the held arm dropped; gestures and hand-overs not fed back), then restored.
+- An independent review (Sonnet) of the diff found the gesture case (a give that stays a gesture cleared the giver's arm); fixed as above.
+- House stills at `--samples 10`, `75a5bec`'s release StageRender against this one: 780 of 780 identical.
+- In the Debug player window, deck `m2-motion-2026-12-22` (Julio walking in trousers, Lisetta and Rosaura in skirts, the Monster with a torch, each beside HouseStyle's accepted clip): the owner accepted all three, no notes.

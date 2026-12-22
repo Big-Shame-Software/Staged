@@ -149,32 +149,20 @@ final class HouseRigTests: XCTestCase {
         XCTAssertThrowsError(try HousePose(joints: ["lean": 400]))
         let p = try HousePose(named: "plead", joints: ["elbow-near": 80])
         XCTAssertEqual(p.elbow[.near], 80); XCTAssertEqual(p.arm[.near], 75); XCTAssertEqual(p.lean, 14)
-        // the walk: at distance 0 the legs hang and the body is at its lowest; a quarter cycle on, the legs are
-        // spread by the full swing and the body has risen
+        // the walk (M2, D-0054): the near leg is planted first, at +swing; through its stance its drawn foot, plus the
+        // distance walked, stays on one spot (the walk before M2 let it slip forward by up to twice the body's speed).
+        // The law itself is checked in HouseWalkTests.
         let r = try Self.recipe("treasure-island/cast/jim-hawkins")
-        let w0 = HouseRig.walk(r, distance: 0)
-        XCTAssertEqual(w0.leg[.near]!, 0, accuracy: 1e-9); XCTAssertEqual(w0.bob, -1.5, accuracy: 1e-9)
-        let legs = HouseRecipeDraw.placements(r).map(\.add).filter { $0.part.hasPrefix("leg-") }
-        let L = legs.map { r.ground - $0.pivot.y }.reduce(0, +) / CGFloat(legs.count)
-        let quarter = HouseRig.walk(r, distance: .pi / 2 * L * sin(HouseRig.swing * .pi / 180))
-        XCTAssertEqual(quarter.leg[.far]!, HouseRig.swing, accuracy: 1e-9)
-        XCTAssertEqual(quarter.leg[.near]!, -HouseRig.swing, accuracy: 1e-9)
-        XCTAssertEqual(quarter.arm[.near]!, HouseRig.armSwing, accuracy: 1e-9)
-        XCTAssertEqual(quarter.bob, 0, accuracy: 1e-9)
-        // the planted foot, as drawn by the rig: while the near leg swings back, the near foot moves back against the
-        // figure. walk.py's matched law makes that exactly as fast as the figure walks forward at mid-stance (phase
-        // 0); away from it the foot slips forward by about (1 - cos phase) of the walking speed, as in walk.py
-        let k = L * sin(HouseRig.swing * .pi / 180)                // distance per radian of the cycle
+        XCTAssertEqual(HouseRig.walk(r, distance: 0).leg[.near]!, HouseRig.swing, accuracy: 1e-9)
+        let step = HouseRig.swingStep(r)!
         func footX(_ dist: CGFloat) -> CGFloat {
-            let foot = HouseRig.marks(r, pose: HouseRig.walk(r, distance: dist)).first { $0.part == "foot-near" }!
-            return dist + foot.path.boundingBoxOfPath.midX
+            dist + HouseRig.marks(r, pose: HouseRig.walk(r, distance: dist)).filter { $0.part == "foot-near" }
+                .map { $0.path.boundingBoxOfPath }.reduce(CGRect.null) { $0.union($1) }.midX
         }
-        for phase: CGFloat in [-0.6, 0, 0.6] {
-            let d0 = phase * k, step: CGFloat = 0.5
-            XCTAssertEqual(footX(d0 + step) - footX(d0), step * (1 - cos(phase)), accuracy: step * 0.1, "phase \(phase)")
-        }
-        // and the far foot, swinging forward then, moves with the figure and more
+        let xs = (0...20).map { footX(step * CGFloat($0) / 20.0001) }
+        XCTAssertLessThanOrEqual(xs.max()! - xs.min()!, 1.0, "the planted foot stays put")
+        // and the far foot, swinging forward then, moves on with the figure
         let far = { (d: CGFloat) in d + HouseRig.marks(r, pose: HouseRig.walk(r, distance: d)).first { $0.part == "foot-far" }!.path.boundingBoxOfPath.midX }
-        XCTAssertGreaterThan(far(0.5) - far(0), 1.5 * 0.5)
+        XCTAssertGreaterThan(far(step / 2) - far(0), step / 2)
     }
 }

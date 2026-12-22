@@ -7,13 +7,6 @@ import CoreGraphics
 final class HouseMotionTests: XCTestCase {
     // MARK: tolerances, each measured first and then set just above what was measured (the measurement is in the comment)
 
-    /// World units. In a stance the lower foot's slowest step in x between samples 1/30 s apart is less than this (it
-    /// stops dead once a stride). Measured over 44 stances: the largest of the slowest steps was 1.74 (a body step is 4.7); a walk counted at half has none below 2.3.
-    let stopDead: CGFloat = 2.0
-    /// World units. The lower foot goes back by at most this between samples. Measured: 0 (it never went back).
-    let slideBack: CGFloat = 0.1
-    /// World units. The lower foot goes forward by at most twice the body's step plus this. Measured: never above twice the body's step.
-    let slideForward: CGFloat = 0.1
     /// World units. A held prop's grip is this near the hand through a walk, a pose change and a give. Measured: the
     /// largest distance was 0.05 units (the drawing's pieces are placed to one decimal).
     let gripNearHand: CGFloat = 0.1
@@ -56,42 +49,7 @@ final class HouseMotionTests: XCTestCase {
 
     // MARK: 1. feet planted
 
-    /// The rig's matched walk (walk.py): the foot on the ground goes back against the body's way, and comes to a dead stop
-    /// once a stride; it never slides back, and slips forward by (1 - cos phase) of the body's step, so up to twice it.
-    /// So the check is on each stance, the run of samples in which one foot stays the lower: it stops dead in the stance,
-    /// never goes back, and never goes forward by more than twice the body's step. A walk whose distance is counted at
-    /// half or double fails the first (its foot never stops, or slides back).
-    func testFeetStayPlantedThroughAWalk() throws {
-        let r = try reel("m1-walk")
-        var stances = 0, samples = 0
-        var worstStop: CGFloat = 0, worstBack: CGFloat = 0, worstForward: CGFloat = 0
-        // tai walks from 0 to 5; jim stands up in place from 2 to 2.4 and then walks to 7 (so its stand-up is not sampled)
-        for (id, who, from, to) in [("walk-tai", "tai", 0.0, 4.95), ("walk-jim", "jim", 2.45, 6.95)] {
-            let i = scene(r, id), a = actor(r, id, who)
-            var steps: [CGFloat] = []           // the lower foot's steps in this stance
-            var side = "", last: CGFloat = 0, lastBody: CGFloat = 0
-            var begun = false                   // a stance counts when it is seen from its first swap to its last
-            for t in times(from, to) {
-                let f = try r.houseFrame(scene: i, t: t)
-                let near = box(f, "foot-near"), far = box(f, "foot-far")
-                let now = near.maxY > far.maxY ? "near" : "far", foot = now == "near" ? near : far
-                let body = HouseReel.state(a, t).pos.x
-                if now == side {
-                    let d = foot.midX - last, b = body - lastBody
-                    steps.append(abs(d)); samples += 1
-                    worstBack = max(worstBack, -d); worstForward = max(worstForward, d - 2 * b)
-                    XCTAssertGreaterThanOrEqual(d, -slideBack, "\(id) t=\(t): the lower foot went back \(-d)")
-                    XCTAssertLessThanOrEqual(d, 2 * b + slideForward, "\(id) t=\(t): the lower foot went forward \(d) for a body step of \(b)")
-                } else {
-                    if begun, steps.count >= 4 { stances += 1; worstStop = max(worstStop, steps.min()!) }
-                    steps = []; begun = !side.isEmpty
-                }
-                side = now; last = foot.midX; lastBody = body
-            }
-        }
-        XCTAssertGreaterThanOrEqual(stances, 6)
-        XCTAssertLessThan(worstStop, stopDead, "the lower foot never came to a stop in a stance")
-    }
+    // The feet are checked by stance in HouseWalkTests (M2): M1's check here allowed the creep (`walk-foot-creep`).
 
     // MARK: 2. a held prop stays in the hand
 

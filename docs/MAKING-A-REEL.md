@@ -510,16 +510,40 @@ A language model can write a whole reel, if it is given the rules. The Staged so
 3. Save that block as a `.reel` file in your reels folder, and run the check.
 4. If the check reports problems, paste its whole output back to the model and ask for the corrected reel. Then check again.
 
-Expect a few rounds. When it passes, draw the stills and look at them, because the check can't judge how a picture looks.
+Some reels pass the first time, and some take a few rounds. When it passes, draw the stills and look at them, because the check can't judge how a picture looks.
 
-What models tend to get wrong:
+#### Which model to use
+
+In our tests, December 2026, we gave nine models this prompt with seven short tasks, from six one-sentence stories, three times each, checked every reel with `StageRender --check`, and read every trailer by hand. For reviewing, each model got four reels that pass the check, each with one fault planted in it. Three runs each is a small test, so take this as a guide, not a promise.
+
+- **Writing a reel:** Claude Sonnet 5.5, Claude Opus 5.5, and Codex with gpt-6.3-astra did it well: reels of several scenes that passed the check, and trailers that kept the ending back.
+- gpt-6.3-astra through the API and Claude Haiku 5.5 passed the check too, but their trailers often gave the ending away.
+- The local models we tried, up to Qwen 3.8 27B, mostly wrote one short scene, and the smallest failed the check in up to 9 of 21 tries.
+- **Reviewing a reel:** Claude Opus 5.5, Claude Sonnet 5.5, gpt-6.3-astra and Codex found every planted fault, with no false alarms.
+
+#### What the check catches most
+
+These were the problems the check reported most in the models' first tries. The prompt now warns about each one.
+
+- A camera `fit` that names a drawing ID, such as `stock/settings/saloon-car`, instead of a piece's own `id` or an actor's name.
+- A `take` whose `what` names a drawing ID instead of a piece's `id`, or names something that can't be picked up, such as the raft.
+- A caption that runs past the end of the scene's actions, or starts after they end.
+- A `walk` with no `to`.
+- A pose the actor doesn't have, such as `alert` for a person (it is the heron's).
+- `stock/settings/tunnel-mouth`. The tunnel mouth is `stock/interiors/tunnel-mouth`. The prompt lists it there, and models still guess `settings`.
+
+Other things models get wrong:
 
 - Words from the older format, such as `features`, `kind`, `shot`, or named spots like `table`. A house reel uses points `[x, y]`.
 - Drawing IDs that aren't in the list, or IDs from a house production.
-- Captions or balloons that outlast the scene's actions.
 - An actor with no `start`, or a line said by someone who isn't in the scene, with no `offstage`.
 - Two pieces at the same `y`, one over the other, or an actor whose `y` puts it on top of a car.
-- A trailer that gives the ending away.
+
+#### What the check can't catch: a trailer that gives the ending away
+
+A trailer must keep the ending back. The check can't tell whether it does, and that is where the models slipped most in our tests. Read every trailer yourself before you use it: no drawing that shows the turn in the story, and no line or caption that says it.
+
+Or ask a second model to review it. Give it the prompt's rules, your story, the length, and the reel, and ask it to list anything wrong, with the scene for each. The models that reviewed well are listed above.
 
 ### Make a reel file to share
 

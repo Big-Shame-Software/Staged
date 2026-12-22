@@ -1,6 +1,6 @@
 # A prompt for having a language model write a house reel
 
-Copy everything below the line into a language model, then add your story where the last section says. Save its answer as a `.reel` file in your reels folder, beside your copy of the catalogue folder, and check it with `StageRender --check`. If the check reports problems, paste its whole output back to the model and ask for the corrected reel. The guide (Help ▸ Make your own reel, or `docs/MAKING-A-REEL.md`) explains each step.
+Copy everything below the line into a language model, then add your story where the last section says. Save its answer as a `.reel` file in your reels folder, beside your copy of the catalogue folder, and check it with `StageRender --check`. If the check reports problems, paste its whole output back to the model and ask for the corrected reel. The guide (Help ▸ Make your own reel, or `docs/MAKING-A-REEL.md`) explains each step, says which models wrote and reviewed reels well in our tests (December 2026), and lists the slips the check catches most. The check can't tell whether a trailer gives the ending away: read every trailer yourself, or ask a second model to review it.
 
 ---
 
@@ -71,7 +71,7 @@ Use only these IDs, spelled exactly. Sizes are width and height in house units.
 - `stock/interiors/television`: television, prop, 50 wide and 45 tall. Variant: `ON` (the screen lit).
 - `stock/interiors/crisp-packet`: crisp packet, prop, 10 wide and 14 tall.
 - `stock/interiors/crisp`: one crisp, prop, 5.9 wide and 2.6 tall.
-- `stock/interiors/tunnel-mouth`: tunnel mouth, building, 320 wide and 240 tall.
+- `stock/interiors/tunnel-mouth`: tunnel mouth, building, 320 wide and 240 tall. It is under `interiors`, not `settings`.
 - `stock/animals/heron`: heron, animal, 60 wide and 64 tall.
 - `stock/cast/robin-the-grown-up`: Robin, a grown-up person, 35 wide and 115 tall. Variants: `DRESS`, `PANTS`, `SLEEVES`, `STRIPES`.
 - `stock/cast/kit-the-child`: Kit, a child, 29 wide and 83 tall. Variants: `SKIRT`, `CHEVRON`. (Don't use `CAP`: it shows no cap.)
@@ -101,7 +101,7 @@ The person running this may paste more IDs from Staged's Catalogue window (**Cop
 A list of `{ "id": …, "use": …, "x": …, "y": … }`.
 
 - `use` is a drawing ID. `x` is the drawing's left edge. `y` is the line it stands on.
-- `id` is optional, but give one to any piece the camera or an actor names.
+- `id` is optional, but give one to any piece the camera or an actor names. The camera's `fit`, `take`'s `what` and `on` name this `id`, never the drawing ID in `use`.
 - Optional: `flip` (true faces it the other way), `scale` (1 is normal), `variant`, `on` (another piece's `id`: stand on that piece's outline at this `x`; the `y` is then not needed).
 - A larger `y` is drawn in front. Don't put two pieces at the same `y` where they overlap, and don't put an actor at a `y` that puts it on top of a car or a table by accident.
 
@@ -113,14 +113,15 @@ A list of `{ "id": …, "use": …, "x": …, "y": … }`.
 
 ### Actions
 
-A list. Each action has an `actor` and a `verb`, and may have `to`, `seconds`, `pose`, `facing`, `on`, `text`, `offstage`, `say`, `caption`. No other fields.
+A list. Each action has an `actor` and a `verb`, and may have `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`. No other fields.
 
-- `walk`: `to` must be a point `[x, y]`. The actor goes there in a straight line over `seconds`.
+- `walk`: `to` must be a point `[x, y]`. The actor goes there in a straight line over `seconds`. Every `walk` needs a `to`; a walk without one is left out.
 - `stand`: stays where it is. With a `pose`, it holds that pose until another action changes it.
   - A person's poses: `advance`, `climb`, `kneel`, `listen`, `plead`, `point`, `recoil`, `shelter`, `sit`, `threaten`.
   - The heron's poses: `alert`, `fly`, `graze`, `lie`, `peck`, `run`, `sit`, `sniff`, `stand`, `walk`.
+  - Use only the poses listed for that actor. `alert` is the heron's, not a person's.
 - `sit`: a person with `on` and a seat piece's `id` (sofa, office chair, swivel stool) walks there and sits. With no `on` they sit where they are. An animal always sits where it is: give it no `on`, and to have the heron on a sofa, start it there with `{ "on": "sofa", "x": … }`.
-- `take` (people only): `what` is a piece's `id`: a small thing to carry, such as the crisp packet or the golf bag, with no variant. Big things, such as a car or the shopping cart, stay where they are as pieces. The person walks to it if needed and picks it up.
+- `take` (people only): `what` is the `id` of a piece in this scene, not its drawing ID. The piece must be a `stock/interiors/` drawing with no variant: a small thing to carry, such as the crisp packet or the golf bag. Nothing from `stock/settings/` can be picked up, such as the raft or the shopping cart; those stay where they are as pieces. The person walks to it if needed and picks it up.
 - `give` (people only): `to` is another actor's name. They must stand within 80 units of each other, and the other must not be walking at that moment. The giver doesn't walk, so place them close first.
 - `say`: a speech balloon. Needs `text`. `think`: a thought balloon. Needs `text`. Any actor on screen may say or think, an animal too; the balloon points to its head.
 - `facing`: `left` or `right`.
@@ -140,14 +141,14 @@ An action with `"offstage": "left"` or `"right"` is a voice from off that side. 
 The picture is always 16:9. Give every scene a camera.
 
 - `{ "x": 260, "y": 1300, "w": 1100 }`: `x`, `y` is the top-left corner, `w` the width. The picture is `w × 9 / 16` tall, so its bottom is at `y + w × 9 / 16`. Make the bottom a little below the lowest `y` in the scene, feet and pieces alike (about 20 to 60 units), so nothing is cut off at the bottom, and keep `w` at least 680.
-- Or `{ "fit": ["sofa", "tv"] }`: names of pieces' `id`s or actors. Staged frames them. An actor named in `fit` is followed as it moves. Optional `pad` (default 0.5).
+- Or `{ "fit": ["sofa", "tv"] }`: the `id`s of pieces in this scene, or the names of its actors, never drawing IDs such as `stock/settings/saloon-car`. Staged frames them. An actor named in `fit` is followed as it moves. Optional `pad` (default 0.5).
 
 ## Words on screen
 
 - `card`: `{ "title": "…", "lines": ["…"], "seconds": 3 }`. Title at most 60 characters, at most 3 lines of at most 80. `seconds` 0.5 to 60, default 4. The scene's actions start after it.
 - `captions`: a list of `{ "text": "…", "at": 2, "seconds": 3, "sound": false }`. `at` counts in seconds from when the scene's actions start, which is after its card. `sound: true` is for a sound, such as "A door bangs.", shown in brackets. At most 200 characters.
 - Balloons hold 140 characters. Longer text is split into several, which is allowed but slower.
-- A caption must start before the scene's actions end, and should end before them too. If it runs past, make an actor's last action longer.
+- A caption must start before the scene's actions end, and should end before them too. Add up the busiest actor's `seconds` (the scene's length) and keep every caption's `at` plus `seconds` within it. If it runs past, make an actor's last action longer.
 
 ## Rules to keep
 
@@ -161,7 +162,7 @@ The picture is always 16:9. Give every scene a camera.
 
 If asked for a length, follow it:
 
-- `trailer`: 1 to 2 minutes. It never gives anything away: no ending, no twist, nothing past the turn in the story.
+- `trailer`: 1 to 2 minutes. It never gives anything away: no ending, no twist, nothing past the turn in the story. Before you send a trailer, read it again: no drawing shows the turn (such as a broken bridge), and no line or caption says it. Hint at it instead.
 - `summary`: the turning points, 5 to 10 minutes.
 - `abridged`: the main storyline, about half the full length.
 - `full`: the whole story.

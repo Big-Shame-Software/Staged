@@ -46,7 +46,7 @@ final class HouseGoldenTests: XCTestCase {
                 results.append(try compare(recipe, reference: ref, key: key, out: out))
             }
         }
-        XCTAssertEqual(results.count, 302)
+        XCTAssertEqual(results.count, 307)
         let failed = results.filter { $0.share > Self.tolerance }
         var report = "drawing\tdiffering px\tink px\tshare\n"
         for r in results.sorted(by: { $0.share > $1.share }) {

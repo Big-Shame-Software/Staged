@@ -1,0 +1,109 @@
+{
+ "format": "staging/2",
+ "title": "Street Scene",
+ "credit": "HouseStyle's sample production of Street Scene, from the play by Elmer Rice, which is in the public domain in the United States.",
+ "catalogue": "../catalogue",
+ "places": {
+  "front-day": {
+   "frame": "street",
+   "time": "day"
+  },
+  "front-evening": {
+   "frame": "street",
+   "time": "night"
+  },
+  "establishing": {
+   "frame": "street",
+   "time": "sunset"
+  }
+ },
+ "scenes": [
+  {
+   "id": "front-day",
+   "title": "Street Scene: the house front, a hot afternoon",
+   "place": "front-day",
+   "time": "day",
+   "camera": {
+    "x": 170,
+    "y": 500,
+    "w": 1900
+   },
+   "pieces": [
+    {
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450
+    }
+   ]
+  },
+  {
+   "id": "front-evening",
+   "title": "Street Scene: the house front, a June evening after dark",
+   "place": "front-evening",
+   "time": "night",
+   "camera": {
+    "x": 170,
+    "y": 500,
+    "w": 1900
+   },
+   "pieces": [
+    {
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450,
+     "variant": "LIT"
+    }
+   ]
+  },
+  {
+   "id": "establishing",
+   "title": "Street Scene: a June evening",
+   "place": "establishing",
+   "time": "sunset",
+   "camera": {
+    "x": 420,
+    "y": 700,
+    "w": 1600
+   },
+   "pieces": [
+    {
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450
+    }
+   ],
+   "actors": {
+    "sam-kaplan": {
+     "use": "street-scene/cast/sam-kaplan",
+     "scale": 0.97
+    },
+    "rose-maurrant": {
+     "use": "street-scene/cast/rose-maurrant"
+    }
+   },
+   "start": {
+    "sam-kaplan": [
+     1150,
+     1540
+    ],
+    "rose-maurrant": [
+     1245,
+     1545
+    ]
+   },
+   "actions": [
+    {
+     "actor": "sam-kaplan",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "rose-maurrant",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  }
+ ]
+}

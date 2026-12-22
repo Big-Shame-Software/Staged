@@ -84,7 +84,7 @@ final class ReelShelfTests: XCTestCase {
         return pack
     }
 
-    /// The reel files of the bundled set: the three in Resources/ and the eight house productions (11 in all).
+    /// The reel files of the bundled set: the three in Resources/ and the nine house productions (12 in all).
     var bundledReels: [URL] {
         let fm = FileManager.default
         let a = (try? fm.contentsOfDirectory(at: Self.resources, includingPropertiesForKeys: nil)) ?? []
@@ -115,16 +115,16 @@ final class ReelShelfTests: XCTestCase {
     }
 
     func testBundledOnlyShelfIsSortedAndNotRemovable() throws {
-        XCTAssertEqual(bundledReels.count, 11)
+        XCTAssertEqual(bundledReels.count, 12)
         let shelf = ReelShelf.load(bundledReels: bundledReels, storeRoot: nil)
-        XCTAssertEqual(shelf.count, 11)
+        XCTAssertEqual(shelf.count, 12)
         XCTAssertTrue(shelf.allSatisfy { $0.kind == .bundled })
         XCTAssertTrue(shelf.allSatisfy { $0.lengths == ["Full"] })
         XCTAssertTrue(shelf.allSatisfy { !$0.removable })
         XCTAssertTrue(shelf.allSatisfy { $0.cover == nil && $0.packID == nil && $0.packFolder == nil && $0.version == nil })
-        // the anchor: the eleven titles in title order (the three Resources reels and the eight house productions)
+        // the anchor: the twelve titles in title order (the three Resources reels and the nine house productions)
         XCTAssertEqual(shelf.map(\.title), [
-            "Frankenstein", "House stock", "Plan 9 from Outer Space", "The Cabin on the Cliff", "The House in Turk Street",
+            "Frankenstein", "House stock", "Plan 9 from Outer Space", "Street Scene", "The Cabin on the Cliff", "The House in Turk Street",
             "The Last Roll", "The Snow Queen", "The Town Musicians of Bremen", "The War of the Worlds", "The Window",
             "Treasure Island",
         ])
@@ -136,7 +136,7 @@ final class ReelShelfTests: XCTestCase {
     func testAddedPacksListedBeforeBundledInTitleOrder() throws {
         let s = try store([Self.plan9, Self.houseStock])
         let shelf = ReelShelf.load(bundledReels: bundledReels, storeRoot: s.root)
-        XCTAssertEqual(shelf.count, 13)
+        XCTAssertEqual(shelf.count, 14)
         XCTAssertEqual(shelf.prefix(2).map(\.title), ["House stock", "Plan 9 from Outer Space"])
         XCTAssertTrue(shelf.prefix(2).allSatisfy { $0.kind == .added })
         XCTAssertTrue(shelf.dropFirst(2).allSatisfy { $0.kind == .bundled })

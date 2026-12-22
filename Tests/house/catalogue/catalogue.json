@@ -1,6 +1,6 @@
 {
  "format": "house-catalogue/1",
- "built": "2026-12-21T22:24:30-07:00",
+ "built": "2026-12-22T09:55:32-07:00",
  "about": "Every drawing in use in the house style, one self-contained recipe each; see FORMAT.md. Exported for Staged; productions with their own licence are not included.",
  "productions": [
   {
@@ -3027,6 +3027,87 @@
      "variants": [],
      "used_in": [
       "waterside"
+     ],
+     "status": "approved"
+    }
+   ]
+  },
+  {
+   "id": "street-scene",
+   "scenes": 3,
+   "drawings": [
+    {
+     "name": "Rose Maurrant",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/rose-maurrant.json",
+     "size": {
+      "w": 34,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "establishing"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Anna Maurrant",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/anna-maurrant.json",
+     "size": {
+      "w": 45,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Frank Maurrant",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/frank-maurrant.json",
+     "size": {
+      "w": 57.2,
+      "h": 122
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Sam Kaplan",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/sam-kaplan.json",
+     "size": {
+      "w": 33.6,
+      "h": 111.5
+     },
+     "variants": [],
+     "used_in": [
+      "establishing"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Brownstone front",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/street-scene/settings/brownstone-front.json",
+     "size": {
+      "w": 440,
+      "h": 920
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "establishing",
+      "front-day",
+      "front-evening"
      ],
      "status": "approved"
     }

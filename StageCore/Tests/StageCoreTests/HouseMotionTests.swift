@@ -555,7 +555,7 @@ final class HouseMotionTests: XCTestCase {
     func testSingleStandsComeOutAsBefore() throws {
         let dir = HouseGoldenTests.house.appendingPathComponent("productions")
         let files = try FileManager.default.contentsOfDirectory(atPath: dir.path).filter { $0.hasSuffix(".reel") }.sorted()
-        XCTAssertEqual(files.count, 8)   // seven productions and the house stock (D-0041)
+        XCTAssertEqual(files.count, 9)   // eight productions and the house stock (D-0041)
         var actors = 0
         for f in files {
             let path = dir.appendingPathComponent(f).path

@@ -34,6 +34,9 @@ enum HouseText {
     static let maxBalloons = 12, maxCaptions = 3, maxLines = 8
     /// One text makes at most this many balloons.
     static let maxPieces = 40
+    /// A balloon in a picture too short for it is laid out again with the letter scaled down in steps, to this fraction at the least.
+    static let minBalloonScale: CGFloat = 0.6
+    static let balloonScales: [CGFloat] = [0.9, 0.8, 0.7, 0.6]
     /// What a caption, a card's title and a card's lines hold at a 16:9 view (measured with the wrap: a caption of 4
     /// lines at 0.8 of the width, a title of 4 lines and a line of 3 lines at their sizes, each with room to spare), and
     /// the most lines a card has.
@@ -208,6 +211,8 @@ enum HouseText {
         /// Inside the usable area, and clear of the balloons placed before it.
         var inside: Bool
         var clear: Bool
+        /// The letter this balloon is drawn with, as a fraction of the picture's letter (1, or down to `minBalloonScale`).
+        var scale: CGFloat = 1
     }
 
     struct PlacedCaption {
@@ -287,6 +292,8 @@ enum HouseText {
             r.minX >= usable.minX - 1e-6 && r.maxX <= usable.maxX + 1e-6 && r.minY >= usable.minY - 1e-6 && r.maxY <= usable.maxY + 1e-6
         }
         let gap = 0.8 * L, inflate = 0.4 * L
+        /// Every drawn part of a balloon stays inside the view inset by the outline's width.
+        let box = view.insetBy(dx: M.outline, dy: M.outline)
 
         var placed: [PlacedBalloon] = []
         for spec in specs.prefix(maxBalloons) {
@@ -294,15 +301,17 @@ enum HouseText {
                 placed.first { overlaps($0.rect.insetBy(dx: -inflate, dy: -inflate), r.insetBy(dx: -inflate, dy: -inflate)) }
             }
             func cost(_ r: CGRect) -> CGFloat { placed.reduce(0) { $0 + overlapArea($1.rect, r) } }
-            func attempt(_ textW: CGFloat) -> (lines: [String], chosen: CGRect, ok: Bool) {
-                let lines = wrap(spec.text, width: textW, font: regular)
-                let w = (lines.map { width($0, regular) }.max() ?? 0) + 2 * M.pad
-                let h = CGFloat(lines.count) * M.line + 2 * M.pad
+            func attempt(_ textW: CGFloat, _ sc: CGFloat) -> (lines: [String], chosen: CGRect, ok: Bool) {
+                let Ls = L * sc
+                let fnt = sc == 1 ? regular : font(.regular, size: Ls)
+                let lines = wrap(spec.text, width: textW, font: fnt)
+                let w = (lines.map { width($0, fnt) }.max() ?? 0) + 2 * M.pad * sc
+                let h = CGFloat(lines.count) * M.line * sc + 2 * M.pad * sc
                 var chosen: CGRect
                 var ok: Bool
                 if let side = spec.side {
                     // an offstage voice stays against its edge, from the top of the usable area; on overlap it moves down below what it hits
-                    let x = side == .left ? view.minX + 1.6 * L : view.maxX - 1.6 * L - w          // 1.6 letters in from the picture's edge, as far as a balloon is above a head
+                    let x = side == .left ? view.minX + 1.6 * Ls : view.maxX - 1.6 * Ls - w          // 1.6 letters in from the picture's edge, as far as a balloon is above a head
                     var rect = CGRect(x: x, y: usable.minY, width: w, height: h)
                     var ys: [CGFloat] = [rect.minY]
                     var n = 0
@@ -315,7 +324,7 @@ enum HouseText {
                     }
                 } else {
                     let hd = spec.head ?? CGPoint(x: view.midX, y: view.midY)
-                    let start = clamp(CGRect(x: hd.x - w / 2, y: hd.y - 1.6 * L - h, width: w, height: h))
+                    let start = clamp(CGRect(x: hd.x - w / 2, y: hd.y - 1.6 * Ls - h, width: w, height: h))
                     var rect = start
                     var last: PlacedBalloon? = nil
                     var n = 0
@@ -349,18 +358,44 @@ enum HouseText {
                 }
                 return (lines, chosen, ok)
             }
-            var result = attempt(M.textWidth)
-            var tooLow = false
-            // an on-head balloon whose bottom would come below its tail's tip (no room above the head) is made wider, up to 0.64 of the width
-            if spec.side == nil, let hd = spec.head {
-                let tipY = hd.y - 0.4 * L
-                func low(_ r: (lines: [String], chosen: CGRect, ok: Bool)) -> Bool { r.chosen.maxY > tipY + 1e-6 || !r.ok }
-                if low(result) {
-                    for f in [CGFloat(0.5), 0.64] { result = attempt(f * view.width); if !low(result) { break } }
-                    tooLow = low(result)
+            /// The balloon at one scale of the letter, widened if an on-head balloon would come below its tail's tip.
+            func solve(_ sc: CGFloat) -> (res: (lines: [String], chosen: CGRect, ok: Bool), tooLow: Bool) {
+                var result = attempt(M.textWidth, sc)
+                var tooLow = false
+                if spec.side == nil, let hd = spec.head {
+                    let tipY = hd.y - 0.4 * L * sc
+                    func low(_ r: (lines: [String], chosen: CGRect, ok: Bool)) -> Bool { r.chosen.maxY > tipY + 1e-6 || !r.ok }
+                    if low(result) {
+                        for f in [CGFloat(0.5), 0.64] { result = attempt(f * view.width, sc); if !low(result) { break } }
+                        tooLow = low(result)
+                    }
+                }
+                return (result, tooLow)
+            }
+            /// Not inside the usable height (or, over a head, below the tail's tip): the letter is scaled down.
+            func tooTall(_ r: (lines: [String], chosen: CGRect, ok: Bool), _ sc: CGFloat) -> Bool {
+                if !inside(r.chosen) { return true }
+                if spec.side == nil, let hd = spec.head { return r.chosen.maxY > hd.y - 0.4 * L * sc + 1e-6 }
+                return false
+            }
+            var scale: CGFloat = 1
+            var (result, tooLow) = solve(1)
+            if tooTall(result, 1) {
+                for sc in balloonScales {
+                    let r = solve(sc)
+                    result = r.res; tooLow = r.tooLow; scale = sc
+                    if !tooTall(result, sc) { break }
+                }
+                if tooTall(result, scale) {
+                    // too short even at the least letter: placed inside the picture anyway, top first, and not clear
+                    var r = result.chosen
+                    r.origin.y = max(box.minY, min(usable.minY, box.maxY - r.height))
+                    r.origin.x = max(box.minX, min(r.minX, box.maxX - r.width))
+                    result.chosen = r
+                    tooLow = true
                 }
             }
-            placed.append(tail(spec, lines: result.lines, rect: result.chosen, view: view, M: M, inside: inside(result.chosen), clear: !tooLow && (result.ok || hit(result.chosen) == nil)))
+            placed.append(tail(spec, lines: result.lines, rect: result.chosen, view: view, box: box, M: M, scale: scale, inside: inside(result.chosen), clear: !tooLow && (result.ok || hit(result.chosen) == nil)))
         }
         // a tail or a ring that meets another balloon's body is no fit either
         for i in placed.indices { for j in placed.indices where i != j && tailMeets(placed[i], placed[j].rect, letter: L) { placed[i].clear = false; placed[j].clear = false } }
@@ -371,7 +406,7 @@ enum HouseText {
     /// The tail's triangle points (base left, tip, base right), or none for a thought balloon.
     static func tailTriangle(_ b: PlacedBalloon, letter L: CGFloat) -> [CGPoint]? {
         guard !b.spec.thought else { return nil }
-        let hw = 0.6 * L
+        let hw = 0.6 * L * b.scale
         switch b.attach {
         case .bottom: return [CGPoint(x: b.tailBase - hw, y: b.rect.maxY), b.tip, CGPoint(x: b.tailBase + hw, y: b.rect.maxY)]
         case .left: return [CGPoint(x: b.rect.minX, y: b.tailBase - hw), b.tip, CGPoint(x: b.rect.minX, y: b.tailBase + hw)]
@@ -407,23 +442,25 @@ enum HouseText {
         return s.allSatisfy { $0 >= 0 } || s.allSatisfy { $0 <= 0 }
     }
 
-    private static func tail(_ spec: BalloonSpec, lines: [String], rect: CGRect, view: CGRect, M: Metrics, inside: Bool, clear: Bool) -> PlacedBalloon {
-        let L = M.letter
+    private static func tail(_ spec: BalloonSpec, lines: [String], rect: CGRect, view: CGRect, box: CGRect, M: Metrics, scale: CGFloat, inside: Bool, clear: Bool) -> PlacedBalloon {
+        let L = M.letter * scale
         let hw = 0.6 * L
         var attach = Attach.bottom
         var base: CGFloat
         var tip: CGPoint
         var rings: [CGRect] = []
         let r = spec.thought ? min(rect.width, rect.height) / 2 : min(0.9 * L, min(rect.width, rect.height) / 2)
+        func within(_ p: CGPoint) -> CGPoint { CGPoint(x: min(max(p.x, box.minX), box.maxX), y: min(max(p.y, box.minY), box.maxY)) }
         if let side = spec.side {
             attach = side == .left ? .left : .right
             base = rect.midY
-            tip = CGPoint(x: side == .left ? view.minX : view.maxX, y: rect.midY)
+            // the arrow points off the side but stops 0.4 letter short of the edge, so it is not cut off
+            tip = within(CGPoint(x: side == .left ? view.minX + 0.4 * L : view.maxX - 0.4 * L, y: rect.midY))
         } else {
             let hd = spec.head ?? CGPoint(x: view.midX, y: view.midY)
-            tip = CGPoint(x: hd.x, y: hd.y - 0.4 * L)
+            tip = within(CGPoint(x: hd.x, y: hd.y - 0.4 * L))
             let lo = rect.minX + r + hw, hi = rect.maxX - r - hw
-            base = lo <= hi ? min(max(hd.x, lo), hi) : rect.midX
+            base = lo <= hi ? min(max(tip.x, lo), hi) : rect.midX
         }
         if spec.thought {
             let from: CGPoint
@@ -434,7 +471,7 @@ enum HouseText {
             }
             let d = hypot(tip.x - from.x, tip.y - from.y)
             if spec.side != nil {
-                // across the 1.6-letter gap to the edge: three rings one after another, shrinking, scaled to fill it exactly
+                // across the gap to the arrow's tip: three rings one after another, shrinking, scaled to fill it exactly
                 let radii: [CGFloat] = [0.45, 0.33, 0.22]
                 let k = min(1, d / (2 * L * radii.reduce(0, +) + 0.4 * L))
                 let gapBetween = (d - 2 * L * k * radii.reduce(0, +)) / 2
@@ -446,16 +483,23 @@ enum HouseText {
                     rings.append(CGRect(x: cx - rad, y: from.y - rad, width: 2 * rad, height: 2 * rad))
                     at += 2 * rad + gapBetween
                 }
-                return PlacedBalloon(spec: spec, lines: lines, rect: rect, attach: attach, tailBase: base, tip: tip, rings: rings, inside: inside, clear: clear)
+            } else {
+                let shrink = min(1, d / (6 * L))
+                for (u, rr) in [(0.2, 0.45), (0.5, 0.33), (0.8, 0.22)] as [(CGFloat, CGFloat)] {
+                    let c = CGPoint(x: from.x + (tip.x - from.x) * u, y: from.y + (tip.y - from.y) * u)
+                    let rad = rr * L * shrink
+                    rings.append(CGRect(x: c.x - rad, y: c.y - rad, width: 2 * rad, height: 2 * rad))
+                }
             }
-            let shrink = min(1, d / (6 * L))
-            for (u, rr) in [(0.2, 0.45), (0.5, 0.33), (0.8, 0.22)] as [(CGFloat, CGFloat)] {
-                let c = CGPoint(x: from.x + (tip.x - from.x) * u, y: from.y + (tip.y - from.y) * u)
-                let rad = rr * L * shrink
-                rings.append(CGRect(x: c.x - rad, y: c.y - rad, width: 2 * rad, height: 2 * rad))
+            // nothing sticks out of the picture
+            rings = rings.map { q in
+                var o = q
+                o.origin.x = min(max(o.minX, box.minX), max(box.minX, box.maxX - o.width))
+                o.origin.y = min(max(o.minY, box.minY), max(box.minY, box.maxY - o.height))
+                return o
             }
         }
-        return PlacedBalloon(spec: spec, lines: lines, rect: rect, attach: attach, tailBase: base, tip: tip, rings: rings, inside: inside, clear: clear)
+        return PlacedBalloon(spec: spec, lines: lines, rect: rect, attach: attach, tailBase: base, tip: tip, rings: rings, inside: inside, clear: clear, scale: scale)
     }
 
     // MARK: cards (pure)
@@ -522,8 +566,8 @@ enum HouseText {
     }
 
     static func balloonPath(_ b: PlacedBalloon, letter L: CGFloat, withTail: Bool = true) -> CGPath {
-        let r = b.rect, hw = withTail ? 0.6 * L : 0
-        let rad = b.spec.thought ? min(r.width, r.height) / 2 : min(0.9 * L, min(r.width, r.height) / 2)
+        let r = b.rect, hw = withTail ? 0.6 * L * b.scale : 0
+        let rad = b.spec.thought ? min(r.width, r.height) / 2 : min(0.9 * L * b.scale, min(r.width, r.height) / 2)
         let p = CGMutablePath()
         p.move(to: CGPoint(x: r.minX + rad, y: r.minY))
         p.addArc(tangent1End: CGPoint(x: r.maxX, y: r.minY), tangent2End: CGPoint(x: r.maxX, y: r.minY + rad), radius: rad)
@@ -581,8 +625,9 @@ enum HouseText {
             }
         }
         for b in lay.balloons {
+            let f = b.scale == 1 ? regular : font(.regular, size: L * b.scale)
             for (i, s) in b.lines.enumerated() {
-                drawLine(s, font: regular, centreX: b.rect.midX, top: b.rect.minY + M.pad + CGFloat(i) * M.line, lineHeight: M.line, in: ctx)
+                drawLine(s, font: f, centreX: b.rect.midX, top: b.rect.minY + M.pad * b.scale + CGFloat(i) * M.line * b.scale, lineHeight: M.line * b.scale, in: ctx)
             }
         }
     }

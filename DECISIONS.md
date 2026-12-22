@@ -1009,3 +1009,29 @@ Made by: lead (Staged Coding, chunk D1), with implementation-specialist (Sonnet)
 - The app's bundle grows by about 155 KB (two font files and the licence).
 
 **Verified:** `scripts/gate.sh` PASS (272 passed, 0 failed; parity 744 of 744; Debug build). The 77 house stills are byte-identical to `c1fdd58`'s. `--check` on `Tests/house/reels/d1-text.reel` is ok, and `d1-text-problems.reel` gives each named problem. `HouseTextTests` (50 tests) checks reading time, the split, placement and overlap geometry, cards before the scene, caption timing, `notes`, the limits and the check messages. An independent review (Sonnet) found no HIGH issue, and its MEDIUM findings were fixed. The owner chose the face (deck `d1-face-2026-12-21`: **typewriter**) and accepted every look in the Debug player window: thought, two people talking, offstage, title cards and sound caption (deck `d1-text-look-2026-12-21`), The first deck's speech shot was taken after the line had ended (owner: "there's no line showing"). On the re-shot (deck `d1-speech-2026-12-21`) the owner asked for "a little more of an arrow off to the side indicator for off screen text"; offstage balloons now stand 1.6 letters in from their edge with an arrow tail to it, and the owner accepted both the offstage arrow and the speech balloon on the final build (deck `d1-offstage-2026-12-21`). Checked on macOS 27.
+
+## D-0050 — Every part of a balloon stays inside the picture; short pictures scale a balloon down (FX1 b)
+
+Date: 2026-12-21
+Status: Implemented
+Approval: User-approved (works, 2026-12-21)
+Made by: lead (Staged Coding, chunk FX1 b), on the PM's brief and the owner's "Yes, fix it"; implementation-specialist (Sonnet) built it
+
+**Decision:**
+- **Containment.** Every drawn part of every balloon stays inside the picture, inset by the outline's width: the body, the tail, the rings, and the outline itself. An offstage arrow's tip now stops 0.4 letter in from its edge; the body stays 1.6 letters in, as D-0049 left it after the owner's note. On-head tails are clamped the same way.
+- **Short pictures.** A balloon that can't fit in the picture's height at the normal size, even after D-0049's widening, is laid out again at 0.9, 0.8 and 0.7 of the normal letter, down to a minimum of **0.6** (`HouseText.minBalloonScale`). Only that balloon shrinks: its text, padding, line height, tail and rings. If it still can't fit at 0.6, it is placed inside anyway, nothing is clipped, and `--check` notes the moment.
+- A balloon that already fits at the normal size and touches no edge is laid out exactly as before.
+
+**Why:** In Plan 9's trailer, scene u5 has no camera, so the picture is a strip about 4.6 times wider than tall. The offstage arrow's tip sat exactly on the right edge, so half its outline was cut off and the arrow ran into the picture's border. FORMAT-2 §3.3 says a balloon stays in the picture.
+
+**Alternatives:**
+- Clip balloons to the picture. Not chosen: a cut-off balloon loses words.
+- Shrink all text in a short picture. Not chosen: only the balloon that doesn't fit needs it.
+- Make the arrow tip touch the edge but draw its outline inside. Not chosen: the point would still meet the border.
+
+**Consequences:**
+- In D1's fixture, 29 of 80 stills change, each only within a strip at the left or right edge where an offstage balloon is. On-head-only stills and the cards are byte-identical.
+- No existing house still changes (77 of 77), and parity holds.
+- Text in a very short picture can be as small as 0.6 of the normal size.
+
+**Verified:** `scripts/gate.sh` PASS (277 passed, 0 failed; parity 744 of 744; Debug build). The 77 house stills are byte-identical to `cfce1cf`'s. `HouseTextTests` (55) checks wide strips, short pictures, the 0.6 floor, the offstage tip 0.4 letter in at each edge, and a 600-layout random sweep in which every part stays inside. `--check` is ok on `d1-text.reel` and on the bundled trailer. In the Debug player window, Plan 9's trailer u5 shows the arrow whole and inside; the owner accepted it (deck `fx1b-balloon-inside-2026-12-21`).

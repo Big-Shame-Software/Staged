@@ -162,7 +162,7 @@ final class HouseTextTests: XCTestCase {
         for (x, top) in cases {
             let lay = HouseText.layout(view: view, balloons: [say(text, x: x, top: top)], captions: [])
             assertInside(lay)
-            XCTAssertEqual(lay.balloons[0].tip.x, x, accuracy: 1e-9, "the tail still points at the speaker")
+            XCTAssertEqual(lay.balloons[0].tip.x, min(max(x, view.minX + 0.004 * view.width), view.maxX - 0.004 * view.width), accuracy: 1e-9, "the tail still points at the speaker (kept inside the picture)")
             XCTAssertGreaterThanOrEqual(lay.usable.minY, view.minY + 30, "the header band stays clear")
         }
         // the tail's base stays on the balloon's straight bottom edge
@@ -192,15 +192,15 @@ final class HouseTextTests: XCTestCase {
             assertInside(lay)
             let gap = 1.6 * lay.letter
             if side == .left {
-                XCTAssertEqual(b.rect.minX - view.minX, gap, accuracy: 1e-6); XCTAssertEqual(b.tip.x, view.minX, accuracy: 1e-9); XCTAssertEqual(b.attach, .left)
+                XCTAssertEqual(b.rect.minX - view.minX, gap, accuracy: 1e-6); XCTAssertEqual(b.tip.x - view.minX, 0.4 * lay.letter, accuracy: 1e-9); XCTAssertEqual(b.attach, .left)
             } else {
-                XCTAssertEqual(view.maxX - b.rect.maxX, gap, accuracy: 1e-6); XCTAssertEqual(b.tip.x, view.maxX, accuracy: 1e-9); XCTAssertEqual(b.attach, .right)
+                XCTAssertEqual(view.maxX - b.rect.maxX, gap, accuracy: 1e-6); XCTAssertEqual(view.maxX - b.tip.x, 0.4 * lay.letter, accuracy: 1e-9); XCTAssertEqual(b.attach, .right)
             }
             // the arrow's base is 1.2 letters tall and centred on the balloon's middle; the tip is on the edge
             let tri = HouseText.tailTriangle(b, letter: lay.letter)!
             XCTAssertEqual(tri[2].y - tri[0].y, 1.2 * lay.letter, accuracy: 1e-9)
             XCTAssertEqual((tri[0].y + tri[2].y) / 2, b.rect.midY, accuracy: 1e-9)
-            XCTAssertEqual(tri[1].x, side == .left ? view.minX : view.maxX, accuracy: 1e-12)
+            XCTAssertEqual(tri[1].x, side == .left ? view.minX + 0.4 * lay.letter : view.maxX - 0.4 * lay.letter, accuracy: 1e-9, "the tip is 0.4 letter from the edge")
             // an offstage thought's rings lie in the gap, one after another, shrinking toward the edge
             let th = HouseText.layout(view: view, balloons: [HouseText.BalloonSpec(text: "Hm.", thought: true, side: side)], captions: []).balloons[0]
             XCTAssertEqual(th.rings.count, 3)
@@ -369,6 +369,120 @@ final class HouseTextTests: XCTestCase {
         XCTAssertTrue(HouseText.tailMeets(p, body, letter: L))
         p.tip = CGPoint(x: 450, y: 150)
         XCTAssertFalse(HouseText.tailMeets(p, body, letter: L))
+    }
+
+    // MARK: containment (FX1 b): every drawn part of every balloon is inside the view, stroke included
+
+    /// Whether every drawn part of the balloon (body, tail triangle, rings) is inside the view inset by the outline's width.
+    func contained(_ b: HouseText.PlacedBalloon, in view: CGRect, letter: CGFloat) -> Bool {
+        let box = view.insetBy(dx: 0.004 * view.width, dy: 0.004 * view.width).insetBy(dx: -1e-6, dy: -1e-6)
+        var ok = box.contains(b.rect) && box.contains(b.tip)
+        if let tri = HouseText.tailTriangle(b, letter: letter) { ok = ok && tri.allSatisfy { box.contains($0) } }
+        for r in b.rings { ok = ok && box.contains(r) }
+        return ok
+    }
+    func assertContained(_ lay: HouseText.Layout, _ view: CGRect, _ what: String = "", file: StaticString = #filePath, line: UInt = #line) {
+        for (i, b) in lay.balloons.enumerated() {
+            XCTAssertTrue(contained(b, in: view, letter: lay.letter), "balloon \(i) \(what): rect \(b.rect) tip \(b.tip) rings \(b.rings) scale \(b.scale) in \(view)", file: file, line: line)
+        }
+    }
+
+    func testEveryPartStaysInsideAVeryWideStrip() {
+        for view in [CGRect(x: 40, y: 1000, width: 1800, height: 300), CGRect(x: 0, y: 0, width: 1280, height: 276)] {
+            let text = "Is the kettle on? It was on an hour ago."
+            let low = view.minY + view.height * 0.8
+            let specs: [HouseText.BalloonSpec] = [
+                say(text, x: view.minX + 2, top: low), say("Hm.", x: view.maxX - 2, top: low, thought: true),
+                say(text, x: view.midX, top: low), say("Hm, hm.", x: view.midX + 30, top: low, thought: true),
+                HouseText.BalloonSpec(text: text, side: .left), HouseText.BalloonSpec(text: "Static.", thought: true, side: .left),
+                HouseText.BalloonSpec(text: text, side: .right), HouseText.BalloonSpec(text: "Static.", thought: true, side: .right)]
+            for k in 1...specs.count {
+                assertContained(HouseText.layout(view: view, balloons: Array(specs.prefix(k)), captions: []), view, "first \(k) of \(view)")
+            }
+            for s in specs { assertContained(HouseText.layout(view: view, balloons: [s], captions: []), view, "alone \(s.text)") }
+        }
+    }
+
+    func testAnOffstageTipIsFourTenthsOfALetterFromEachEdgeAndInside() {
+        for view in [CGRect(x: 0, y: 0, width: 1600, height: 900), CGRect(x: 0, y: 0, width: 1280, height: 276)] {
+            for side in [HouseText.Side.left, .right] {
+                let b = HouseText.layout(view: view, balloons: [HouseText.BalloonSpec(text: "Over here!", side: side)], captions: []).balloons[0]
+                let L = 0.024 * view.width * b.scale
+                XCTAssertEqual(side == .left ? b.tip.x - view.minX : view.maxX - b.tip.x, 0.4 * L, accuracy: 1e-9)
+                XCTAssertEqual(side == .left ? b.rect.minX - view.minX : view.maxX - b.rect.maxX, 1.6 * L, accuracy: 1e-9, "the body stays 1.6 letters in")
+                XCTAssertTrue(contained(b, in: view, letter: 0.024 * view.width))
+            }
+        }
+    }
+
+    func testABalloonInAShortPictureIsScaledDownAndStaysInside() {
+        let v = CGRect(x: 0, y: 0, width: 1280, height: 200)
+        let text = String(repeating: "mind the step on the stairs ", count: 6).trimmingCharacters(in: .whitespaces).prefix(140)
+        for spec in [say(String(text), x: 640, top: 150), HouseText.BalloonSpec(text: String(text), side: .right)] {
+            let lay = HouseText.layout(view: v, balloons: [spec], captions: [])
+            let b = lay.balloons[0]
+            XCTAssertLessThan(b.scale, 1)
+            XCTAssertGreaterThanOrEqual(b.scale, HouseText.minBalloonScale)
+            XCTAssertTrue(contained(b, in: v, letter: lay.letter))
+            XCTAssertTrue(b.inside && b.clear && lay.fits, "it fits once scaled: \(b.scale)")
+            XCTAssertTrue(HouseText.balloonScales.contains(b.scale))
+        }
+        XCTAssertEqual(HouseText.minBalloonScale, 0.6)
+        // a balloon that fits at the normal letter is not scaled
+        let roomy = HouseText.layout(view: CGRect(x: 0, y: 0, width: 1600, height: 900), balloons: [say("Hello.", x: 800, top: 500)], captions: []).balloons[0]
+        XCTAssertEqual(roomy.scale, 1)
+    }
+
+    func testAPictureTooShortEvenAtTheLeastLetterKeepsTheBalloonInsideAndSaysItDoesNotFit() throws {
+        let v = CGRect(x: 0, y: 0, width: 1280, height: 100)
+        for spec in [say("Is the kettle on?", x: 640, top: 90), HouseText.BalloonSpec(text: "Is the kettle on?", side: .left), HouseText.BalloonSpec(text: "Hm.", thought: true, side: .right)] {
+            let lay = HouseText.layout(view: v, balloons: [spec], captions: [])
+            let b = lay.balloons[0]
+            XCTAssertEqual(b.scale, HouseText.minBalloonScale)
+            XCTAssertTrue(contained(b, in: v, letter: lay.letter), "\(b.rect)")
+            XCTAssertFalse(b.clear)
+            XCTAssertFalse(lay.fits)
+        }
+        // in a reel the check says so: a scene with no camera is a strip, too short for a long line
+        let r = try variant("strip") { top in
+            top["opening"] = nil
+            top["scenes"] = [["id": "strip", "place": "den", "actors": ["tai": ["use": "turk-street/cast/tai"]], "start": ["tai": [300, 1775]],
+                              "actions": [["actor": "tai", "verb": "say", "text": String(repeating: "mind the step on the stairs ", count: 6).trimmingCharacters(in: .whitespaces).prefix(140).description, "seconds": 3]]]]
+        }
+        let vb = try r.houseFrame(scene: 0, t: 0).viewBox
+        let fits = HouseReel.textLayout(r.plans[0], at: 0, view: vb).fits
+        XCTAssertFalse(fits, "\(vb)")
+        XCTAssertTrue(r.notes.contains { $0.contains("balloons cannot all stay") })
+        let b = HouseReel.textLayout(r.plans[0], at: 0, view: vb).balloons[0]
+        XCTAssertTrue(contained(b, in: vb, letter: 0.024 * vb.width), "even where it does not fit, nothing is outside: \(vb) \(b.rect)")
+    }
+
+    func testRandomPlacementsAlwaysStayInside() {
+        var seed: UInt64 = 20261221
+        func next() -> Double { seed = seed &* 6364136223846793005 &+ 1442695040888963407; return Double(seed >> 11) / Double(1 << 53) }
+        let words = ["the", "kettle", "is", "on", "tea", "mind", "step", "stairs", "lamp", "out.", "Wait", "here?", "I", "will", "bring", "tray!"]
+        var scaled = 0, total = 0
+        for _ in 0..<600 {
+            let w = 400 + next() * 1800, h = w * (0.13 + next() * 0.6)
+            let view = CGRect(x: next() * 500, y: next() * 500, width: w, height: h)
+            var specs: [HouseText.BalloonSpec] = []
+            for _ in 0..<(1 + Int(next() * 4)) {
+                var text = (0..<(1 + Int(next() * 28))).map { _ in words[Int(next() * Double(words.count))] }.joined(separator: " ")
+                text = String(text.prefix(140))
+                let thought = next() < 0.4
+                if next() < 0.35 { specs.append(HouseText.BalloonSpec(text: text, thought: thought, side: next() < 0.5 ? .left : .right)) }
+                else { specs.append(HouseText.BalloonSpec(text: text, thought: thought, head: CGPoint(x: view.minX - 60 + next() * (w + 120), y: view.minY + next() * h * 1.1))) }
+            }
+            let caps = next() < 0.3 ? [HouseText.CaptionSpec(text: "Later.")] : []
+            let lay = HouseText.layout(view: view, balloons: specs, captions: caps)
+            for (i, b) in lay.balloons.enumerated() {
+                total += 1
+                if b.scale < 1 { scaled += 1 }
+                XCTAssertGreaterThanOrEqual(b.scale, HouseText.minBalloonScale)
+                XCTAssertTrue(contained(b, in: view, letter: lay.letter), "balloon \(i) in \(view): rect \(b.rect) tip \(b.tip) scale \(b.scale)")
+            }
+        }
+        XCTAssertGreaterThan(scaled, 20, "the sweep reaches the scaling (\(scaled) of \(total))")
     }
 
     // MARK: the loader's limits and wrong types

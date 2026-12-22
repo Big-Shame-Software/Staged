@@ -1,7 +1,7 @@
 {
  "format": "reel-pack/1",
  "id": "plan-9",
- "version": 3,
+ "version": 5,
  "title": "Plan 9 from Outer Space",
  "credit": "HouseStyle's sample production of Plan 9 from Outer Space, from the public-domain film.",
  "licence": null,
@@ -10,25 +10,25 @@
   {
    "length": "trailer",
    "reel": "reels/trailer.reel",
-   "seconds": 23,
+   "seconds": 158,
    "spoilers": false
   },
   {
    "length": "summary",
    "reel": "reels/summary.reel",
-   "seconds": 334,
+   "seconds": 1923,
    "spoilers": true
   },
   {
    "length": "abridged",
    "reel": "reels/abridged.reel",
-   "seconds": 460,
+   "seconds": 2441,
    "spoilers": true
   },
   {
    "length": "full",
    "reel": "reels/full.reel",
-   "seconds": 783,
+   "seconds": 3503,
    "spoilers": true
   }
  ]

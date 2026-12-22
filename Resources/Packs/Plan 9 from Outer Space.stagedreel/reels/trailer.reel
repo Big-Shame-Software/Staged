@@ -73,6 +73,18 @@
      "actor": "criswell",
      "verb": "stand",
      "seconds": 3
+    },
+    {
+     "actor": "criswell",
+     "verb": "say",
+     "text": "Greetings, my friends. We are all interested in the future - for that is where you and I are going to spend the rest of our lives...",
+     "seconds": 11.0
+    },
+    {
+     "actor": "criswell",
+     "verb": "say",
+     "text": "And remember, my friends, future events,- such as these, will affect you in the future! . You are interested in the unknown...the mysterious,..the unexplainable...that is why you are here! And now \u2014 for the first time \u2014 we are bringing to you the PULL STORY of what happened on that fateful day. We are giving you all the evidence based only on the secret testimony of the miserable souls who survived this terrifying ordeal, The incidents...the places...my friends, we cannot keep this a secret any longer. Let us punish the guilty; let us reward the innocent. My friends, can your heart stand the shocking",
+     "seconds": 52.0
     }
    ]
   },
@@ -113,9 +125,49 @@
    },
    "actions": [
     {
+     "actor": "criswell",
+     "verb": "say",
+     "text": "ALL of us on this earth know that there is a time to live \u2014 and a time to dies.",
+     "seconds": 7.2,
+     "offstage": "right"
+    },
+    {
+     "actor": "old-man",
+     "verb": "stand",
+     "seconds": 7.2
+    },
+    {
      "actor": "old-man",
      "verb": "take",
      "seconds": 3
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 3.0
+    },
+    {
+     "actor": "criswell",
+     "verb": "say",
+     "text": "Yet Death is always a shock to those left behind...",
+     "seconds": 5.2
+    },
+    {
+     "actor": "criswell",
+     "verb": "say",
+     "text": "is even more of a shock when Death comes suddenly without warning...Just at sundown, a small group gathered in silent prayer around the newly-opened grave of the beloved wife of an elderly man. Sundown of the day -- yet also the sundown of the old man's heart.",
+     "seconds": 21.5
+    },
+    {
+     "actor": "criswell",
+     "verb": "say",
+     "text": "For the \"shadows of grief\" clouded his very weakness",
+     "seconds": 5.3
+    },
+    {
+     "actor": "old-man",
+     "verb": "stand",
+     "seconds": 32.0
     },
     {
      "actor": "old-man",
@@ -125,6 +177,23 @@
       660,
       1780
      ]
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 3.0
+    },
+    {
+     "actor": "criswell",
+     "verb": "say",
+     "text": "The funeral over, the saddened group left the grave site.",
+     "seconds": 5.6
+    },
+    {
+     "actor": "criswell",
+     "verb": "say",
+     "text": "It was when the gravediggers started their task that strange things began to take place... As",
+     "seconds": 8.2
     },
     {
      "actor": "criswell",
@@ -204,6 +273,44 @@
      "x": 100,
      "y": 1780
     }
+   ],
+   "actions": [
+    {
+     "actor": "old-man",
+     "verb": "say",
+     "text": "You hear anything?",
+     "seconds": 2.8,
+     "offstage": "right"
+    },
+    {
+     "actor": "old-man",
+     "verb": "say",
+     "text": "Yeah --- Spooky like...",
+     "seconds": 3.2,
+     "offstage": "right"
+    },
+    {
+     "actor": "old-man",
+     "verb": "say",
+     "text": "Reckon maybe we're gettin! old....",
+     "seconds": 4.0,
+     "offstage": "right"
+    },
+    {
+     "actor": "old-man",
+     "verb": "say",
+     "text": "Whatever it was -- it's gone now...",
+     "seconds": 4.0,
+     "offstage": "right"
+    }
+   ],
+   "captions": [
+    {
+     "text": "as the sound of breaking brush is heard",
+     "at": 0,
+     "seconds": 4.3,
+     "sound": true
+    }
    ]
   },
   {
@@ -238,9 +345,27 @@
     {
      "actor": "jeff",
      "verb": "stand",
+     "seconds": 2.8
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
      "seconds": 3
+    }
+   ],
+   "captions": [
+    {
+     "text": "sound of whirring",
+     "at": 0,
+     "seconds": 2.8,
+     "sound": true
     }
    ]
   }
- ]
+ ],
+ "notes": {
+  "bridges": [],
+  "from": "script-scheme-ocr-cuts-0.1.json",
+  "made_by": "from_script.py (HS6, D-0123)"
+ }
 }

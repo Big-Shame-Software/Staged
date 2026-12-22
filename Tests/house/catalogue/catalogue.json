@@ -1,6 +1,6 @@
 {
  "format": "house-catalogue/1",
- "built": "2026-12-22T09:55:32-07:00",
+ "built": "2026-12-22T15:46:00-07:00",
  "about": "Every drawing in use in the house style, one self-contained recipe each; see FORMAT.md. Exported for Staged; productions with their own licence are not included.",
  "productions": [
   {
@@ -2648,7 +2648,7 @@
   },
   {
    "id": "stock",
-   "scenes": 4,
+   "scenes": 5,
    "drawings": [
     {
      "name": "Robin the grown-up",
@@ -2851,6 +2851,113 @@
      "status": "approved"
     },
     {
+     "name": "Lamp post",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/lamp-post.json",
+     "size": {
+      "w": 50,
+      "h": 271
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "street-furniture"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Fire hydrant",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/fire-hydrant.json",
+     "size": {
+      "w": 42,
+      "h": 60
+     },
+     "variants": [],
+     "used_in": [
+      "street-furniture"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Ash can",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/ash-can.json",
+     "size": {
+      "w": 50,
+      "h": 59
+     },
+     "variants": [],
+     "used_in": [
+      "street-furniture"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Garbage can",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/garbage-can.json",
+     "size": {
+      "w": 56,
+      "h": 55
+     },
+     "variants": [],
+     "used_in": [
+      "street-furniture"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Milk bottles",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/milk-bottles.json",
+     "size": {
+      "w": 33.0,
+      "h": 25
+     },
+     "variants": [],
+     "used_in": [
+      "street-furniture"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Pram",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/pram.json",
+     "size": {
+      "w": 99,
+      "h": 101
+     },
+     "variants": [],
+     "used_in": [
+      "street-furniture"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Old taxi",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/old-taxi.json",
+     "size": {
+      "w": 288,
+      "h": 126
+     },
+     "variants": [],
+     "used_in": [
+      "street-furniture"
+     ],
+     "status": "approved"
+    },
+    {
      "name": "Glass desk",
      "kind": "prop",
      "source": "interiors",
@@ -3034,7 +3141,7 @@
   },
   {
    "id": "street-scene",
-   "scenes": 3,
+   "scenes": 5,
    "drawings": [
     {
      "name": "Rose Maurrant",
@@ -3088,7 +3195,103 @@
      },
      "variants": [],
      "used_in": [
-      "establishing"
+      "establishing",
+      "street-dawn"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Willie Maurrant",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/willie-maurrant.json",
+     "size": {
+      "w": 32,
+      "h": 87.8
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Abraham Kaplan",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/abraham-kaplan.json",
+     "size": {
+      "w": 35.3,
+      "h": 109.2
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Shirley Kaplan",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/shirley-kaplan.json",
+     "size": {
+      "w": 38,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Steve Sankey",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/steve-sankey.json",
+     "size": {
+      "w": 37.5,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Harry Easter",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/harry-easter.json",
+     "size": {
+      "w": 45.0,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Emma Jones",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/emma-jones.json",
+     "size": {
+      "w": 54,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "street-night"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Vincent Jones",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/vincent-jones.json",
+     "size": {
+      "w": 51.0,
+      "h": 118.5
+     },
+     "variants": [],
+     "used_in": [
+      "street-night"
      ],
      "status": "approved"
     },
@@ -3107,7 +3310,43 @@
      "used_in": [
       "establishing",
       "front-day",
-      "front-evening"
+      "front-evening",
+      "street-dawn",
+      "street-night"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Brick tenement",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/street-scene/settings/brick-tenement.json",
+     "size": {
+      "w": 380,
+      "h": 930
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "street-dawn",
+      "street-night"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Warehouse corner",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/street-scene/settings/warehouse-corner.json",
+     "size": {
+      "w": 332,
+      "h": 660
+     },
+     "variants": [],
+     "used_in": [
+      "street-dawn",
+      "street-night"
      ],
      "status": "approved"
     }

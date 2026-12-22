@@ -1,0 +1,97 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M3 still vehicles",
+  "credit": "A test reel from the test catalogue: a car that never moves, as a piece and as an actor.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "road": {
+      "frame": "street",
+      "time": "day"
+    }
+  },
+  "scenes": [
+    {
+      "id": "piece",
+      "place": "road",
+      "camera": {
+        "x": 260,
+        "y": 1300,
+        "w": 1100
+      },
+      "pieces": [
+        {
+          "use": "stock/settings/saloon-car",
+          "x": 520,
+          "y": 1800
+        },
+        {
+          "use": "stock/cast/robin-the-grown-up",
+          "x": 400,
+          "y": 1600
+        }
+      ]
+    },
+    {
+      "id": "actor",
+      "place": "road",
+      "camera": {
+        "x": 260,
+        "y": 1300,
+        "w": 1100
+      },
+      "pieces": [
+        {
+          "use": "stock/cast/robin-the-grown-up",
+          "x": 400,
+          "y": 1600
+        }
+      ],
+      "actors": {
+        "car": {
+          "use": "stock/settings/saloon-car"
+        }
+      },
+      "start": {
+        "car": [
+          520,
+          1800
+        ]
+      }
+    },
+    {
+      "id": "actor-stops",
+      "place": "road",
+      "camera": {
+        "x": 260,
+        "y": 1300,
+        "w": 1100
+      },
+      "pieces": [
+        {
+          "use": "stock/cast/robin-the-grown-up",
+          "x": 400,
+          "y": 1600
+        }
+      ],
+      "actors": {
+        "car": {
+          "use": "stock/settings/saloon-car"
+        }
+      },
+      "start": {
+        "car": [
+          520,
+          1800
+        ]
+      },
+      "actions": [
+        {
+          "actor": "car",
+          "verb": "stop",
+          "seconds": 3
+        }
+      ]
+    }
+  ]
+}

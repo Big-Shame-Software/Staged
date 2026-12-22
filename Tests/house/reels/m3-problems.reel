@@ -1,0 +1,241 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M3 vehicle problems",
+  "credit": "A test reel with a vehicle mistake in each scene, for --check.",
+  "needs": "1.0",
+  "catalogue": "../m3-catalogue",
+  "places": {
+    "street": {
+      "frame": "street",
+      "time": "day"
+    },
+    "field": {
+      "frame": "open",
+      "time": "day"
+    }
+  },
+  "scenes": [
+    {
+      "id": "no-road",
+      "place": "field",
+      "actors": {
+        "car": {
+          "use": "fixture/settings/saloon-with-windows"
+        }
+      },
+      "start": {
+        "car": [
+          200,
+          1700
+        ]
+      },
+      "actions": [
+        {
+          "actor": "car",
+          "verb": "drive",
+          "to": 800,
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "board-a-person",
+      "place": "street",
+      "actors": {
+        "kit": {
+          "use": "stock/cast/kit-the-child"
+        },
+        "robin": {
+          "use": "stock/cast/robin-the-grown-up"
+        }
+      },
+      "start": {
+        "kit": [
+          300,
+          1600
+        ],
+        "robin": [
+          500,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "kit",
+          "verb": "board",
+          "into": "robin",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "alight-nowhere",
+      "place": "street",
+      "actors": {
+        "car": {
+          "use": "fixture/settings/saloon-with-windows",
+          "driver": "robin"
+        },
+        "robin": {
+          "use": "stock/cast/robin-the-grown-up"
+        }
+      },
+      "start": {
+        "car": [
+          600,
+          1720
+        ]
+      },
+      "actions": [
+        {
+          "actor": "robin",
+          "verb": "alight",
+          "from": "car",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "person-drives",
+      "place": "street",
+      "actors": {
+        "robin": {
+          "use": "stock/cast/robin-the-grown-up"
+        }
+      },
+      "start": {
+        "robin": [
+          300,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "robin",
+          "verb": "drive",
+          "to": 800,
+          "seconds": 3
+        },
+        {
+          "actor": "robin",
+          "verb": "park",
+          "seconds": 1
+        }
+      ]
+    },
+    {
+      "id": "car-walks",
+      "place": "street",
+      "actors": {
+        "car": {
+          "use": "fixture/settings/saloon-with-windows"
+        }
+      },
+      "start": {
+        "car": [
+          200,
+          1840
+        ]
+      },
+      "actions": [
+        {
+          "actor": "car",
+          "verb": "walk",
+          "to": [
+            800,
+            1840
+          ],
+          "seconds": 3
+        },
+        {
+          "actor": "car",
+          "verb": "drive",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "board-moving",
+      "place": "street",
+      "actors": {
+        "car": {
+          "use": "fixture/settings/saloon-with-windows"
+        },
+        "kit": {
+          "use": "stock/cast/kit-the-child"
+        }
+      },
+      "start": {
+        "car": [
+          200,
+          1840
+        ],
+        "kit": [
+          300,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "car",
+          "verb": "drive",
+          "to": 900,
+          "seconds": 6
+        },
+        {
+          "actor": "kit",
+          "verb": "board",
+          "into": "car",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "bad-driver",
+      "place": "street",
+      "actors": {
+        "car": {
+          "use": "fixture/settings/saloon-with-windows",
+          "driver": "nobody"
+        }
+      },
+      "start": {
+        "car": [
+          200,
+          1840
+        ]
+      },
+      "actions": []
+    },
+    {
+      "id": "inside-walks",
+      "place": "street",
+      "actors": {
+        "car": {
+          "use": "fixture/settings/saloon-with-windows",
+          "driver": "robin"
+        },
+        "robin": {
+          "use": "stock/cast/robin-the-grown-up"
+        }
+      },
+      "start": {
+        "car": [
+          600,
+          1720
+        ]
+      },
+      "actions": [
+        {
+          "actor": "robin",
+          "verb": "walk",
+          "to": [
+            300,
+            1600
+          ],
+          "seconds": 2
+        }
+      ]
+    }
+  ]
+}

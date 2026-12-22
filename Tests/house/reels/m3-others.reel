@@ -1,0 +1,111 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M3 vehicles that don't roll",
+  "credit": "A test reel from the test catalogue: a saucer acts as any actor did before M3; a car talks.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "field": {
+      "frame": "open",
+      "time": "day"
+    },
+    "road": {
+      "frame": "street",
+      "time": "day"
+    }
+  },
+  "scenes": [
+    {
+      "id": "saucer",
+      "place": "field",
+      "camera": {
+        "x": 0,
+        "y": 900,
+        "w": 1600
+      },
+      "actors": {
+        "saucer": {
+          "use": "plan-9/settings/flying-saucer",
+          "scale": 0.5
+        }
+      },
+      "start": {
+        "saucer": [
+          100,
+          1400
+        ]
+      },
+      "actions": [
+        {
+          "actor": "saucer",
+          "verb": "walk",
+          "to": [
+            900,
+            1300
+          ],
+          "seconds": 3
+        },
+        {
+          "actor": "saucer",
+          "verb": "say",
+          "text": "We come in peace.",
+          "seconds": 2
+        },
+        {
+          "actor": "saucer",
+          "verb": "drive",
+          "to": 1200,
+          "seconds": 2
+        }
+      ]
+    },
+    {
+      "id": "car-talks",
+      "place": "road",
+      "camera": {
+        "x": 260,
+        "y": 1300,
+        "w": 1100
+      },
+      "actors": {
+        "car": {
+          "use": "stock/settings/saloon-car"
+        }
+      },
+      "start": {
+        "car": [
+          520,
+          1840
+        ]
+      },
+      "actions": [
+        {
+          "actor": "car",
+          "verb": "say",
+          "text": "Beep.",
+          "seconds": 2
+        },
+        {
+          "actor": "car",
+          "verb": "stand",
+          "seconds": 1
+        },
+        {
+          "actor": "car",
+          "verb": "walk",
+          "to": [
+            800,
+            1840
+          ],
+          "seconds": 2
+        },
+        {
+          "actor": "car",
+          "verb": "drive",
+          "to": 800,
+          "seconds": 2
+        }
+      ]
+    }
+  ]
+}

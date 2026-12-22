@@ -382,6 +382,33 @@ What a person can do, beyond walking and standing:
 
 `StageRender --check` prints a note, not a problem, when a walk passes through a seat or a reach falls short. Read the notes: they usually mean a person is in the wrong place.
 
+### Vehicles
+
+A car is an actor too, once you list it under `actors` instead of `pieces`. It needs a road, so put it in a `street` place, on the road between y 1700 and 1880. The far lane is at 1760 and the near lane at 1840.
+
+- **drive** with `to`: an x, `road-left` or `road-right` (just off the picture). The car keeps its lane, speeds up, slows down and turns its wheels.
+- **park**: pulls in to the kerb, at y 1720, moving along to `to` if you give one. **stop**: stays put for its `seconds`.
+- **driver** on the car names a person, who starts inside and needs no `start`.
+- **board** with `into` and the car's name: the person walks to the door and gets in. **alight** with `from` and `to`: they step out at the door and walk to `to`. A person whose first action is an `alight` starts inside. The car must be standing still for both.
+
+Inside, a person shows only as a head in a window, and their balloons point there. They can talk, think and wait, and nothing else until they get out. The stock saloon car and the 1920s taxi (`stock/settings/old-taxi`) have two windows: the driver in front and a passenger behind. The sports car has one, for its driver. A car whose drawing marks no windows hides the people inside until they get out, and `--check` says so.
+
+```json
+"actors": {
+  "car": { "use": "stock/settings/saloon-car", "driver": "robin" },
+  "robin": { "use": "stock/cast/robin-the-grown-up" },
+  "kit": { "use": "stock/cast/kit-the-child" }
+},
+"start": { "car": [-400, 1840], "kit": [900, 1600] },
+"actions": [
+  { "actor": "car", "verb": "drive", "to": 500, "seconds": 4 },
+  { "actor": "car", "verb": "park", "to": 600, "seconds": 2 },
+  { "actor": "car", "verb": "stop", "seconds": 3 },
+  { "actor": "kit", "verb": "stand", "seconds": 6 },
+  { "actor": "kit", "verb": "board", "into": "car", "seconds": 3 }
+]
+```
+
 ### The camera
 
 The camera says what part of the place is in the picture. The picture is always 16:9.

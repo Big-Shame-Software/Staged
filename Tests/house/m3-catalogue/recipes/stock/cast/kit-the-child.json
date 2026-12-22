@@ -1,0 +1,289 @@
+{
+ "format": "house-recipe/1",
+ "name": "Kit the child",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#4289D6",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 29,
+  "h": 83
+ },
+ "variants": [
+  "CAP",
+  "SKIRT",
+  "CHEVRON"
+ ],
+ "pieces": [
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "slope",
+   "name": "sloping block",
+   "path": "M0 100L20 0H80L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pill",
+   "name": "rounded stick",
+   "path": "M25 0H75A25 25 0 0 1 100 25V75A25 25 0 0 1 75 100H25A25 25 0 0 1 0 75V25A25 25 0 0 1 25 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "arch",
+   "name": "round-top block",
+   "path": "M0 100V50A50 50 0 0 1 100 50V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "vee",
+   "name": "wide V",
+   "path": "M0 0H25L50 62L75 0H100L60 100H40Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 490,
+     "y": 897,
+     "w": 21,
+     "h": 21,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500.5,
+      "y": 907.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "slope",
+     "x": 491,
+     "y": 916,
+     "w": 18,
+     "h": 34,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 933
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pill",
+     "x": 507,
+     "y": 918,
+     "w": 6,
+     "h": 25,
+     "rotate": -14,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 507,
+      "y": 920
+     }
+    },
+    {
+     "piece": "pill",
+     "x": 487,
+     "y": 918,
+     "w": 6,
+     "h": 25,
+     "rotate": 14,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 493,
+      "y": 920
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 503,
+     "y": 947,
+     "w": 6,
+     "h": 29,
+     "rotate": -4,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 948
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 491,
+     "y": 947,
+     "w": 6,
+     "h": 29,
+     "rotate": 4,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 948
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pill",
+     "x": 504,
+     "y": 974,
+     "w": 12,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505,
+      "y": 948
+     }
+    },
+    {
+     "piece": "pill",
+     "x": 489,
+     "y": 974,
+     "w": 12,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495,
+      "y": 948
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 504,
+     "y": 904,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 500.5,
+      "y": 907.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "CAP",
+   "add": [
+    {
+     "piece": "arch",
+     "x": 488,
+     "y": 893,
+     "w": 27,
+     "h": 10,
+     "rotate": 0,
+     "colour": "black",
+     "part": "hat",
+     "pivot": {
+      "x": 500.5,
+      "y": 907.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "SKIRT",
+   "add": [
+    {
+     "piece": "slope",
+     "x": 484,
+     "y": 940,
+     "w": 32,
+     "h": 15,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 947.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "CHEVRON",
+   "add": [
+    {
+     "piece": "vee",
+     "x": 492,
+     "y": 922,
+     "w": 16,
+     "h": 13,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 928.5
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin2",
+  "top": "short",
+  "child": true
+ }
+}

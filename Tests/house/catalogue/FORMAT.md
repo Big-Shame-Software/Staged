@@ -80,7 +80,9 @@ to the finished drawing and is drawn only when that variant is wanted.
   `leg-back-far` (pivot at the top, bent at the middle), `foot-*`, `tail`; birds `leg-near`/`leg-far`,
   `wing-near`/`wing-far` (D-0068). Animals keep their own drawn heads.
 - Props: a `grip` piece is where a hand holds it (a prop drawn into a person, such as a crutch, names its `grip` on
-  the person). Vehicles: `wheel` pieces turn about their centre, a pushed one has a `grip`, and a vehicle may carry
+  the person). Vehicles: `wheel` pieces turn about their centre; a wheel on the far side (behind a near wheel on
+  the same axle) is `wheel-far`, drawn with the far limbs before the body whatever step drew it, turning as a `wheel`
+  does and shaded as a far limb (FORMAT-2 §15.3, D-0133); a pushed one has a `grip`, and a vehicle may carry
   its riders' parts (`head`, `face`, `arm-*`, `hand-*`, `leg-*`, `foot-*`: a cyclist, rowers) or walk on legs (a
   tripod's `leg-*` and `foot-*`). An animal may have still `detail` marks.
   A wheeled prop (a field gun, a barrow) may have `wheel` pieces too (D-0109).
@@ -95,6 +97,24 @@ every top shape (`TOPS`). An extra drawn in several versions (a villager with a 
 `variants`: a map from a variant label to the fields that change, such as `{"HAT": {"skin": "skin3", "top": "straw"}}`.
 When that variant is drawn, its fields replace the plain head's; a scene may then give one extra its own head on top
 (D-0063; `stage_people.py` merges them in that order).
+
+**The vehicle block** (kind `vehicle` only; optional; FORMAT-2 §15.1, D-0132). Where people ride and get on and off,
+in canvas units: a box is `[x, y, w, h]` with its top-left corner first (y counts down), a point is `[x, y]`.
+
+```
+"vehicle": { "faces": "right",
+             "windows": { "back": [405, 886, 65, 29], "front": [477, 886, 82, 29] },
+             "driver": "front", "door": [473, 980] }
+```
+
+- `faces`: `right` (the default) or `left`, the way the drawing faces.
+- `windows`: named boxes where a rider's head shows: the house head at the drawing's scale, clipped to the box, its
+  chin at the box's foot. For a closed car they are its black window pieces; for an open one, the space over the seats.
+- `driver`: the window the driver's head shows in; it must name one of `windows` (default: the one nearest the front).
+- `door`: where a rider steps off and walks to get on, on the ground line (default: the drawing's middle).
+- Wheels need no field: they are the pieces with `part: "wheel"`, turning about their centre.
+HouseStyle keeps each production's blocks in `productions/<production>/vehicles.json`, by drawing name, beside the
+runs; `catalogue.py` copies them in. Boxes and the door must lie inside the canvas.
 
 ## Checking
 

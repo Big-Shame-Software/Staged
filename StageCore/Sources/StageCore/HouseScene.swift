@@ -22,7 +22,7 @@ public struct HouseScene {
     public let camera: [String: Any]?
     public var items: [[String: Any]]
 
-    public static let times: Set<String> = ["day", "sunset", "night", "storm", "dim", "lit"]
+    public static let times: Set<String> = ["day", "dawn", "sunset", "night", "storm", "dim", "lit"]
 
     public init(json o: [String: Any]) throws {
         guard o["format"] as? String == Self.format else { throw HouseRecipeError.unknownFormat(o["format"] as? String) }
@@ -62,11 +62,15 @@ public enum HouseWorld {
     public static let horizon: CGFloat = 1450, wallLine: CGFloat = 1660, worldBottom: CGFloat = 1900
     static let fire = HouseRGB(hex: "#ffc43d")!, fireEdge = HouseRGB(hex: "#e2572b")!, lit = HouseRGB(hex: "#f7c85a")!
     static func c(_ h: String) -> HouseRGB { HouseRGB(hex: h)! }
-    static let sky = ["day": c("#dce9f6"), "sunset": c("#f7d9b5"), "night": c("#1b1733"), "storm": c("#9a9aa8")]
-    static let band = ["sunset": c("#ecbf94"), "night": c("#2a224a")]
-    static let ground = ["day": c("#d2e8be"), "sunset": c("#d9dfb6"), "night": c("#1f3d2c"), "storm": c("#a9b89a")]
-    static let road = ["day": c("#e8d6b8"), "night": c("#3a3348")]
-    static let water = ["day": c("#9fc6e6"), "sunset": c("#a9c0d6"), "night": c("#2c3e66")]
+    /// Dawn (HouseStyle D-0131, look A, rose): its sky and band of first light, and the cool colour that scenery
+    /// (and less, people) moves toward before the sun is up; ground, road and water are the day's, moved the same way.
+    static let dawnTint = c("#4a4a78"), dawnAmount = 0.22, dawnActors = 0.12
+    static func dawn(_ day: String) -> HouseRGB { mix(c(day), dawnTint, dawnAmount) }
+    static let sky = ["day": c("#dce9f6"), "sunset": c("#f7d9b5"), "night": c("#1b1733"), "storm": c("#9a9aa8"), "dawn": c("#e8cdd6")]
+    static let band = ["sunset": c("#ecbf94"), "night": c("#2a224a"), "dawn": c("#f4d8c4")]
+    static let ground = ["day": c("#d2e8be"), "sunset": c("#d9dfb6"), "night": c("#1f3d2c"), "storm": c("#a9b89a"), "dawn": dawn("#d2e8be")]
+    static let road = ["day": c("#e8d6b8"), "night": c("#3a3348"), "dawn": dawn("#e8d6b8")]
+    static let water = ["day": c("#9fc6e6"), "sunset": c("#a9c0d6"), "night": c("#2c3e66"), "dawn": dawn("#9fc6e6")]
     static let walls = ["plaster": c("#efe4c8"), "stone": c("#e4e4ea"), "framing": c("#f2e2bc"), "rock": c("#4a4458"), "paper": c("#dccba4"),
                          "metal": c("#c3c8cf")]
     static let floors = ["boards": c("#dcc39a"), "flags": c("#d3d3dc"), "earth": c("#d9c4a0"), "carpet": c("#a8645a"),
@@ -91,6 +95,7 @@ public enum HouseWorld {
         if (time == "night" || time == "storm") && !glowing {
             c = mix(c, HouseRGB(hex: "#141a33")!, time == "night" ? (actor ? 0.3 : 0.55) : (actor ? 0.15 : 0.3))
         }
+        if time == "dawn" && !glowing { c = mix(c, dawnTint, actor ? dawnActors : dawnAmount) }       // first light (D-0131)
         if time == "dim" && !glowing { c = mix(c, HouseRGB(hex: "#1e1a22")!, actor ? 0.25 : 0.45) }
         if actor && black && ["night", "storm", "dim"].contains(time) && !glowing { c = mix(c, HouseRGB(hex: "#8a90b0")!, 0.22) }
         return c
@@ -136,6 +141,12 @@ public struct HouseFrame {
         ctx.restoreGState()
     }
 }
+
+/// Values a reel sets on an item for one frame (HouseReel). They aren't JSON, so a scene file can't write them.
+/// A moving vehicle: its wheels' roll, which way its drawing faces, and the heads in its windows (M3, D-0055).
+struct HouseVehicleFrame { var roll: CGFloat; var facesLeft: Bool; var riders: [HouseRider] }
+/// An actor inside a vehicle: drawn only as a head in the vehicle's window.
+struct HouseHiddenItem {}
 
 extension HouseScene {
     /// The frame as compose.py draws it. `drawing` finds a catalogue drawing by its path.
@@ -256,6 +267,7 @@ extension HouseScene {
     // MARK: one item (stage_people.py `_item_svg`, stage_animals.py `animal_svg`)
 
     func item(_ it: [String: Any], _ r: HouseRecipe, drawing: (String) throws -> HouseRecipe) throws -> ([HouseMark], [(CGFloat, CGFloat, CGFloat)]) {
+        if it["_hidden"] is HouseHiddenItem { return ([], []) }      // a rider inside a vehicle (HouseReel)
         let use = it["use"] as! String
         let actor = use.split(separator: "/").dropFirst().first == "cast"
         let s = num(it["scale"]) ?? 1
@@ -303,6 +315,19 @@ extension HouseScene {
             style.head = (it["head"] as? [String: Any]) ?? [:]
             style.drawnHeadWithoutHouseHead = true
             let t = time
+            if let v = it["_vehicle"] as? HouseVehicleFrame {           // a reel's moving vehicle (HouseReel, M3)
+                style.roll = v.roll; style.facesLeft = v.facesLeft
+                style.riders = v.riders.map { rd in
+                    var out = rd
+                    let c = rd.colours
+                    out.colours = HouseHead.Colours(skin: HouseWorld.env(c.skin, time: t, glowing: false, actor: true),
+                                                    hair: HouseWorld.env(c.hair, time: t, glowing: false, actor: true),
+                                                    accent: HouseWorld.env(c.accent, time: t, glowing: false, actor: true),
+                                                    line: HouseWorld.env(c.line, time: t, glowing: false, actor: true),
+                                                    edge: HouseWorld.env(c.skin, time: t, glowing: false, actor: true).darker(0.55))
+                    return out
+                }
+            }
             style.headColours = { p in
                 HouseHead.Colours(skin: HouseWorld.env(p.skin, time: t, glowing: glow, actor: actor),
                                   hair: HouseWorld.env(.ink, time: t, glowing: false, actor: actor),
@@ -456,6 +481,9 @@ extension HouseScene {
             if snow {
                 walk = HouseWorld.env(HouseWorld.snowGround, time: t, glowing: false, actor: false)
                 road = HouseWorld.env(HouseWorld.snowRoad, time: t, glowing: false, actor: false)
+            }
+            if t == "dawn", let b = HouseWorld.band["dawn"] {          // first light, low behind the buildings (D-0131)
+                out.append(w.rect(CGRect(x: w.x0, y: H - 260, width: w.W, height: 260), b))
             }
             out.append(w.rect(CGRect(x: w.x0, y: 1450, width: w.W, height: 240), walk))
             out.append(w.rect(CGRect(x: w.x0, y: 1690, width: w.W, height: Y1 - 1690), road))

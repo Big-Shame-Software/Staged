@@ -258,6 +258,27 @@ Closed: M2 (D-0054): the planted foot holds within 1.24 world units over a stanc
 HouseStyle's accepted clips climb a ladder and pan the camera (D-0071). FORMAT-2 has no climb verb and says shots are hard cuts with no pans, so M2 didn't build them. The owner approved M2's proposal (a `climb` verb with `on` and `to`, the climber staying on the ladder at the top; a `pan` shot with `at` and `seconds`): FORMAT-2 §14, built in chunk M5.
 Source: M2 brief, deliverable 3; the PM, 2026-12-22 (owner's approval)
 
+## [task] house-head-strip-aa: Find why large house heads miss their strips by edge pixels {area: Engine, tags: house, tests, opened: 2026-12-22}
+HouseGoldenTests allows two strips past D-0029's 0.5% by name (D-0055): Street Scene's Willie Maurrant (measured 0.81%, allowed 0.85%) and Abraham Kaplan (0.61%, allowed 0.65%). The differing pixels are anti-aliasing along the house head's outline and brows, where the head is drawn large in its panel; the heads match by eye. The next worst are Vincent Jones (0.41%) and Plan 9's Officer Kelton (0.38%). Find the sub-pixel cause in the house head's pen strokes against HouseStyle's `front_head.py`, then remove the allowances.
+Source: M3 (St-D re-copy), the PM's decision, 2026-12-22
+
+## [idea] house-fly: Flying vehicles in house reels (Plan 9's saucers) {area: Format, tags: house, motion, vehicles, opened: 2026-12-22}
+FORMAT-2 had no flying word, so M3 didn't build one. The owner approved M3's proposal as FORMAT-2 §15.2: `fly` with `to` anywhere in the picture (or off-left, off-right, off-top), eased, tilting into its travel and hovering while it waits; `land` ends on the ground with the drawing's `LANDED` variant. Only for `moves_by: "fly"`. Chunk M6.
+Source: M3 brief, deliverable 2; the PM, 2026-12-22 (owner: "Later chunk")
+
+## [idea] house-vehicle-door: A vehicle's door opens as people get in and out {area: Engine, tags: house, vehicles, opened: 2026-12-22}
+FORMAT-2 §4.5 says a door on the near side opens. M3 doesn't draw one: people appear and go at the door point, just behind the vehicle (D-0055). A drawing could carry an `OPEN` variant step (the variant machinery already draws one), shown for the door seconds of a board or an alight.
+Source: M3 (D-0055, Consequences)
+
+## [idea] house-vehicle-aliases: Other words for the vehicle verbs {area: Format, tags: house, vehicles, opened: 2026-12-22}
+FORMAT-2 §4.7 gives each 1.0 verb a short list of words that mean it. M3 reads `drive`, `stop`, `park`, `board` and `alight` only as written, because by typo `park` reads as `walk` and `drive` as `give`. Aliases such as `get in`, `get out` and `pull up` need the owner's word list, and the verbs must stay out of the typo search.
+Source: M3 (D-0055)
+
+## [x] house-vehicle-stock-blocks: Re-copy HouseStyle's export once its stock cars have the vehicle block {area: Engine, tags: house, vehicles, opened: 2026-12-22, status: done, closed: 2026-12-22}
+HouseStyle's chunk 5 round 2 adds the §15.1 `vehicle` block to the stock vehicles and the 1920s taxi. Until Staged re-copies its export, people inside a stock car are hidden (with a note), and the guide and the LLM prompt say so. After the re-copy: drop those two sentences, and point M3's window tests at a real car if one fits, keeping `Tests/house/m3-catalogue/` only if it still tests something the export doesn't.
+Source: M3 (the PM's answer, 2026-12-22)
+Closed in M3 (St-D folded in): the re-copy brings the blocks on the saloon, the sports car and the taxi; the guide and the LLM prompt now say heads show. The window tests keep their fixture, which also covers a car drawn facing left.
+
 ## [task] rig-arm-under-coat: A near arm drawn under the body garment {area: Engine, tags: house, rig, opened: 2026-12-20}
 In drawings whose `arm-near` comes in an earlier step than `garment-body` (Tai, Jim Hawkins and others), a raised arm passes under the coat. The rig keeps HouseStyle's draw order (BACK_FIRST, D-0086), so existing frames have it too. The owner saw it in M1's ease clip; the PM made it chunk R1, for HouseStyle and Staged together, with re-baselined frames.
 Source: M1 clips deck, question ease (owner: "the arm moves under the cloak not over"); TRACKER chunk R1

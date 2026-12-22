@@ -1,0 +1,275 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M3 vehicles",
+  "credit": "A test reel from the M3 test catalogue: a saloon car drives, parks and stops; people get in and out (FORMAT-2 \u00a74.5, \u00a715.1).",
+  "needs": "1.0",
+  "catalogue": "../m3-catalogue",
+  "places": {
+    "street": {
+      "frame": "street",
+      "time": "day"
+    },
+    "street-night": {
+      "frame": "street",
+      "time": "night"
+    }
+  },
+  "scenes": [
+    {
+      "id": "drive-park",
+      "place": "street",
+      "camera": {
+        "x": 100,
+        "y": 1250,
+        "w": 1200
+      },
+      "actors": {
+        "car": {
+          "use": "fixture/settings/saloon-with-windows",
+          "driver": "robin"
+        },
+        "robin": {
+          "use": "stock/cast/robin-the-grown-up"
+        }
+      },
+      "start": {
+        "car": [
+          -400,
+          1840
+        ]
+      },
+      "actions": [
+        {
+          "actor": "car",
+          "verb": "drive",
+          "to": 500,
+          "seconds": 4
+        },
+        {
+          "actor": "car",
+          "verb": "park",
+          "to": 700,
+          "seconds": 2
+        },
+        {
+          "actor": "car",
+          "verb": "stop",
+          "seconds": 1
+        }
+      ]
+    },
+    {
+      "id": "alight",
+      "place": "street",
+      "camera": {
+        "x": 100,
+        "y": 1250,
+        "w": 1200
+      },
+      "actors": {
+        "car": {
+          "use": "fixture/settings/saloon-with-windows",
+          "driver": "robin"
+        },
+        "robin": {
+          "use": "stock/cast/robin-the-grown-up"
+        },
+        "kit": {
+          "use": "stock/cast/kit-the-child"
+        }
+      },
+      "start": {
+        "car": [
+          600,
+          1720
+        ]
+      },
+      "actions": [
+        {
+          "actor": "kit",
+          "verb": "stand",
+          "seconds": 1
+        },
+        {
+          "actor": "kit",
+          "verb": "alight",
+          "from": "car",
+          "to": [
+            900,
+            1600
+          ],
+          "seconds": 3
+        },
+        {
+          "actor": "kit",
+          "verb": "say",
+          "text": "Thank you!",
+          "seconds": 2
+        },
+        {
+          "actor": "robin",
+          "verb": "say",
+          "text": "Mind the step.",
+          "seconds": 2
+        },
+        {
+          "actor": "car",
+          "verb": "stop",
+          "seconds": 6
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "place": "street",
+      "camera": {
+        "x": 100,
+        "y": 1250,
+        "w": 1200
+      },
+      "actors": {
+        "car": {
+          "use": "fixture/settings/saloon-with-windows",
+          "driver": "robin"
+        },
+        "robin": {
+          "use": "stock/cast/robin-the-grown-up"
+        },
+        "kit": {
+          "use": "stock/cast/kit-the-child"
+        }
+      },
+      "start": {
+        "car": [
+          600,
+          1720
+        ],
+        "kit": [
+          300,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "kit",
+          "verb": "board",
+          "into": "car",
+          "seconds": 3
+        },
+        {
+          "actor": "car",
+          "verb": "stop",
+          "seconds": 3.5
+        },
+        {
+          "actor": "car",
+          "verb": "drive",
+          "to": "road-right",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "facing-left",
+      "place": "street",
+      "camera": {
+        "x": 100,
+        "y": 1250,
+        "w": 1200
+      },
+      "actors": {
+        "car": {
+          "use": "fixture/settings/saloon-facing-left",
+          "driver": "robin"
+        },
+        "robin": {
+          "use": "stock/cast/robin-the-grown-up"
+        }
+      },
+      "start": {
+        "car": [
+          800,
+          1760
+        ]
+      },
+      "actions": [
+        {
+          "actor": "car",
+          "verb": "drive",
+          "to": 200,
+          "seconds": 3
+        },
+        {
+          "actor": "car",
+          "verb": "drive",
+          "to": 700,
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "no-windows",
+      "place": "street",
+      "camera": {
+        "x": 100,
+        "y": 1250,
+        "w": 1200
+      },
+      "actors": {
+        "car": {
+          "use": "stock/settings/saloon-car"
+        },
+        "kit": {
+          "use": "stock/cast/kit-the-child"
+        }
+      },
+      "start": {
+        "car": [
+          600,
+          1720
+        ],
+        "kit": [
+          300,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "kit",
+          "verb": "board",
+          "into": "car",
+          "seconds": 3
+        },
+        {
+          "actor": "kit",
+          "verb": "stand",
+          "seconds": 3
+        },
+        {
+          "actor": "car",
+          "verb": "stop",
+          "seconds": 3
+        },
+        {
+          "actor": "car",
+          "verb": "drive",
+          "to": [
+            1000,
+            1500
+          ],
+          "seconds": 3
+        },
+        {
+          "actor": "kit",
+          "verb": "alight",
+          "from": "car",
+          "to": [
+            1200,
+            1600
+          ],
+          "seconds": 3
+        }
+      ]
+    }
+  ]
+}

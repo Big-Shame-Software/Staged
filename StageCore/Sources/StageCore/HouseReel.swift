@@ -15,15 +15,16 @@ public final class HouseReel {
     public static var catalogues: [URL] = []
 
     public static let frames = ["open", "street", "room"]
-    public static let times = ["day", "sunset", "night", "storm", "dim", "lit"]
+    public static let times = ["day", "dawn", "sunset", "night", "storm", "dim", "lit"]
     static let topKeys = ["format", "title", "credit", "needs", "catalogue", "places", "scenes", "opening", "notes"]
     static let placeKeys = ["frame", "time", "env", "room", "rain", "snowfall"]
     static let sceneKeys = ["id", "title", "place", "time", "camera", "pieces", "actors", "start", "actions", "card", "captions"]
     public static let pieceKeys = ["id", "use", "x", "y", "scale", "flip", "variant", "glow", "layer", "on", "sink", "skip", "solid", "lean", "head", "far"]
-    public static let actorKeys = ["use", "scale", "variant", "head", "glow", "layer", "holds", "far"]
+    public static let actorKeys = ["use", "scale", "variant", "head", "glow", "layer", "holds", "far", "driver"]
     public static let holdKeys = ["use", "hand", "glow"]
     public static let startKeys = ["on", "x"]
-    public static let actionKeys = ["actor", "verb", "to", "seconds", "pose", "facing", "on", "what", "text", "offstage", "say", "caption"]
+    public static let actionKeys = ["actor", "verb", "to", "seconds", "pose", "facing", "on", "what", "text", "offstage", "say", "caption",
+                                    "into", "from"]
     public static let cameraKeys = ["x", "y", "w", "fit", "pad"]
     public static let maxScenes = 500, maxItems = 500, maxActions = 5000, maxBytes = 5_000_000
     /// Pieces and actors over the whole reel; a reel with more is refused.
@@ -61,6 +62,26 @@ public final class HouseReel {
         return isHouseReel(top)
     }
 
+    /// The vehicle words (FORMAT-2 §4.5, M3, D-0055), read as written and never by typo: a vehicle drives, stops and
+    /// parks; a person boards and alights.
+    public static let vehicleVerbs = ["drive", "stop", "park"], riderVerbs = ["board", "alight"]
+    /// Seconds a rider takes at the door, getting in at the end of a board and out at the start of an alight.
+    public static let doorSeconds = 0.4
+    /// Seconds a drive takes to speed up and to slow down, or a third of the drive if that is less.
+    public static let driveRamp = 0.8
+    /// World units: a parked vehicle's ground line below the road's back edge (the kerb); the lanes' places in the road.
+    public static let parkInset: CGFloat = 20, farLaneInset: CGFloat = 60, nearLaneInset: CGFloat = 40
+    /// World units: a rider stands this far behind the vehicle's ground line at its door, so the body is in front.
+    public static let doorBehind: CGFloat = 3
+
+    /// Whether an action can happen inside a vehicle (M3): a say, a think, or a wait (a stand, or another verb that
+    /// stays put, with no pose). `verb` is as written or as resolved.
+    static func waitsInside(_ verb: String, posed: Bool) -> Bool {
+        if verb == "say" || verb == "think" { return true }
+        if posed || vehicleVerbs.contains(verb) || riderVerbs.contains(verb) || walks(verb) { return false }
+        return !["sit", "take", "give"].contains(StagePlay.resolveVerb(verb).0)
+    }
+
     /// Whether a verb walks: what it resolves to (by StagePlay.resolveVerb) is walk, enter or run.
     static func walks(_ verb: String) -> Bool { ["walk", "enter", "run"].contains(StagePlay.resolveVerb(verb).0) }
 
@@ -87,6 +108,32 @@ public final class HouseReel {
         var n = 0               // the action it belongs to, from 1
         /// A walk's hand that holds something (M2, D-0054): that arm keeps `pose`'s angle and elbow through the walk.
         var holding: HouseSide? = nil
+        /// A drive (M3): the fraction of its time spent speeding up and again slowing down (0: an even pace, as a walk),
+        /// and the y eased in and out (smoothstep) rather than kept in step with x, as a vehicle pulls in or out.
+        var ramp: Double = 0
+        var easeY = false
+    }
+
+    /// Where a moving segment is at fraction `u` of its time: the share of x and of y covered.
+    static func progress(_ s: Seg, _ u: Double) -> (x: CGFloat, y: CGFloat) {
+        let u = min(1, max(0, u))
+        var px = u
+        if s.ramp > 0 {
+            let r = min(0.5, s.ramp), v = 1 / (1 - r)
+            px = u < r ? v * u * u / (2 * r) : (u <= 1 - r ? v * (u - r / 2) : 1 - v * (1 - u) * (1 - u) / (2 * r))
+        }
+        return (CGFloat(px), s.easeY ? smoothstep(u) : CGFloat(px))
+    }
+
+    /// A person inside a vehicle between two times: the vehicle (an index into the plan's actors), the window the
+    /// head shows in (none: not shown), and the head as drawn there.
+    struct Ride {
+        var rider: Int, vehicle: Int
+        var t0: Double, t1: Double
+        var window: CGRect? = nil
+        var spec = HouseHeadSpec()
+        var colours = HouseHead.Colours.plain(skin: HouseRGB(hex: "#d9a066")!, accent: .ink)
+        var radius: CGFloat = 10
     }
 
     /// A reach laid over an actor's segments by what another actor does (a give), and a facing kept for a while.
@@ -114,6 +161,21 @@ public final class HouseReel {
         var hipL: CGFloat = 0, hipR: CGFloat = 0, width: CGFloat = 0     // hip x and drawn width, from the left edge, in world units
         /// The top of the drawn figure above its ground line, in drawing units (negative: up), before a pose's drop and bob.
         var top: CGFloat = 0
+        /// The drawing's left and right edges (HouseRig.span), in drawing units.
+        var spanL: CGFloat = 0, spanR: CGFloat = 0
+        /// A vehicle's block (or the plain one), and the actor named as its driver (M3).
+        var vehicle: HouseVehicleSpec? = nil
+        var driver: String? = nil
+        /// The scene's own head fields for this actor (`head`), over its drawing's.
+        var head: [String: Any]? = nil
+        var isVehicle: Bool { recipe.isVehicle }
+
+        /// A point of the drawing (canvas units) in world units, for the actor standing at `pos` facing `flip`.
+        func world(_ p: CGPoint, pos: CGPoint, flip: Bool) -> CGPoint {
+            CGPoint(x: pos.x + ((flip ? spanL + spanR - p.x : p.x) - spanL) * scale, y: pos.y + (p.y - recipe.ground) * scale)
+        }
+        /// A vehicle's door in canvas units: its block's, else the drawing's middle at its ground.
+        var doorPoint: CGPoint { vehicle?.door ?? CGPoint(x: (spanL + spanR) / 2, y: recipe.ground) }
     }
 
     struct Plan {
@@ -131,6 +193,8 @@ public final class HouseReel {
         /// Balloons, in the order they start, and captions, on the scene's own clock (after the lead).
         var balloons: [Balloon] = []
         var captions: [Caption] = []
+        /// Who is inside which vehicle, when (M3).
+        var rides: [Ride] = []
         /// Seconds before the scene's own clock starts: the opening's and the card's.
         var lead: Double { (opening?.seconds ?? 0) + (card?.seconds ?? 0) }
     }
@@ -249,6 +313,19 @@ public final class HouseReel {
                 items[a.index]["holds"] = h.holds                       // nil removes it
             }
         }
+        // vehicles (M3): wheels that have rolled, heads in the windows; riders inside are not drawn
+        if !p.rides.isEmpty || p.actors.contains(where: \.isVehicle) {
+            for (i, a) in p.actors.enumerated() {
+                if ride(p, i, t) != nil { items[a.index]["_hidden"] = HouseHiddenItem() }
+                guard a.recipe.rolls else { continue }
+                let roll = rolled(a, t)
+                let riders = p.rides.filter { $0.vehicle == i && $0.t0 <= t && t < $0.t1 && $0.window != nil }
+                    .map { HouseRider(spec: $0.spec, colours: $0.colours, window: $0.window!, radius: $0.radius) }
+                if roll != 0 || !riders.isEmpty {
+                    items[a.index]["_vehicle"] = HouseVehicleFrame(roll: roll, facesLeft: a.vehicle?.facesLeft ?? false, riders: riders)
+                }
+            }
+        }
         for h in p.hidden where t >= h.from { items[h.index]["skip"] = h.skip }
         var scene = p.template
         scene.items = items
@@ -273,8 +350,9 @@ public final class HouseReel {
         if t >= s.t1 { out = (s.to, s.flip, s.pose) }
         else if !s.walk { out = (s.from, s.flip, pose(s, t, overlay: reach ? a.overlays.first { $0.from < t && t < $0.to } : nil, reach: reach)) }
         else {
-            let u = CGFloat((t - s.t0) / (s.t1 - s.t0))
-            out = (CGPoint(x: s.from.x + (s.to.x - s.from.x) * u, y: s.from.y + (s.to.y - s.from.y) * u), s.flip, walkPose(a, s, u))
+            let u = progress(s, (t - s.t0) / (s.t1 - s.t0))
+            out = (CGPoint(x: s.from.x + (s.to.x - s.from.x) * u.x, y: s.from.y + (s.to.y - s.from.y) * u.y), s.flip,
+                   a.recipe.rolls ? nil : walkPose(a, s, u.x))
         }
         if let o = a.overlays.first(where: { $0.flip != nil && $0.from <= t && t < $0.flipUntil }) { out.flip = o.flip! }
         return out
@@ -289,6 +367,19 @@ public final class HouseReel {
         if case .person(let q)? = s.pose { carry = q }
         return .person(HouseRig.walk(a.recipe, distance: dist, variants: a.variants, holding: s.holding, carry: carry))
     }
+
+    /// How far a vehicle's wheels have rolled by t, in drawing units (M3): its drives' distances so far.
+    static func rolled(_ a: Actor, _ t: Double) -> CGFloat {
+        guard let k = lastSeg(a.segs, t) else { return 0 }
+        let s = a.segs[k]
+        guard s.walk, s.length > 0 else { return s.dist0 }
+        if t >= s.t1 { return s.dist0 + s.length / a.scale }
+        let u = progress(s, (t - s.t0) / (s.t1 - s.t0))
+        return s.dist0 + (abs(s.to.x - s.from.x) * u.x + abs(s.to.y - s.from.y) * u.y) / a.scale
+    }
+
+    /// The ride an actor is on at t, if inside a vehicle then.
+    static func ride(_ p: Plan, _ ai: Int, _ t: Double) -> Ride? { p.rides.first { $0.rider == ai && $0.t0 <= t && t < $0.t1 } }
 
     static func smoothstep(_ u: Double) -> CGFloat { let x = CGFloat(min(1, max(0, u))); return x * x * (3 - 2 * x) }
 
@@ -358,7 +449,13 @@ public final class HouseReel {
         if at < p.duration {
             for b in p.balloons where b.t0 <= at && at < b.t1 {
                 var spec = HouseText.BalloonSpec(text: b.text, thought: b.thought, head: nil, side: b.side)
-                if b.side == nil, let ai = b.actor, p.actors.indices.contains(ai) {
+                if b.side == nil, let ai = b.actor, p.actors.indices.contains(ai), let rd = ride(p, ai, at) {
+                    // inside a vehicle: the balloon points at the head in the window, or the vehicle's top
+                    let v = p.actors[rd.vehicle], vs = state(v, at)
+                    let c = rd.window.map { CGPoint(x: $0.midX, y: $0.maxY - 2 * rd.radius) }
+                        ?? CGPoint(x: (v.spanL + v.spanR) / 2, y: v.recipe.ground + v.top)
+                    spec.head = v.world(c, pos: vs.pos, flip: vs.flip)
+                } else if b.side == nil, let ai = b.actor, p.actors.indices.contains(ai) {
                     let a = p.actors[ai], s = state(a, at)
                     var drop: CGFloat = 0, bob: CGFloat = 0
                     if case .person(let q)? = s.pose { drop = q.drop; bob = q.bob }
@@ -769,6 +866,14 @@ extension HouseReel {
                 problem("place \(pn): \(k) must be a block of fields; it is ignored"); return nil
             }
             let env = block("env"), room = block("room"), rain = block("rain"), snow = block("snowfall")
+            // the road a vehicle drives on (M3): a street's road band, or a place's env road
+            var road: Road2? = nil
+            let rd = env?["road"] as? [String: Any]
+            if frame == "street" { road = Road2(y0: num(rd?["y0"]) ?? 1700, y1: num(rd?["y1"]) ?? 1880) }
+            else if let r0 = num(rd?["y0"]), let r1 = num(rd?["y1"]) { road = Road2(y0: r0, y1: r1) }
+            if let r = road, !(r.y1 > r.y0) { road = nil }
+            var view: (x0: CGFloat, x1: CGFloat) = (0, 1800)
+            if let c = s["camera"] as? [String: Any], let x = num(c["x"]), let w = num(c["w"]), w >= 10 { view = (x, x + w) }
 
             // pieces
             var pieces: [(item: [String: Any], recipe: HouseRecipe)] = []
@@ -842,6 +947,27 @@ extension HouseReel {
             if startDict.count > HouseReel.maxItems { problem("\(sl): start names more than \(HouseReel.maxItems) actors; the rest are ignored") }
             for n in startDict.keys.sorted().prefix(HouseReel.maxItems) where actorDicts[n] == nil { problem("\(sl): start names \(n), who is not an actor in this scene") }
 
+            // who starts inside a vehicle (M3): each vehicle's driver, and an actor whose first action is an alight
+            var insideOf: [String: String] = [:]
+            for n in actorDicts.keys.sorted() {
+                guard let dv = actorDicts[n]!["driver"] else { continue }
+                guard let dn = dv as? String, let dd = actorDicts[dn], dn != n else {
+                    problem("\(sl) actor \(n): driver must name another actor in this scene; it is ignored"); continue
+                }
+                _ = dd
+                if let other = insideOf[dn] { problem("\(sl) actor \(n): \(dn) already drives \(other); driver is ignored"); continue }
+                insideOf[dn] = n
+            }
+            if let list = s["actions"] as? [[String: Any]] {
+                var decided = Set<String>()
+                for a in list {
+                    guard let who = a["actor"] as? String, actorDicts[who] != nil, !decided.contains(who) else { continue }
+                    let v = (a["verb"] as? String)?.lowercased().trimmingCharacters(in: .whitespaces) ?? ""
+                    if HouseReel.waitsInside(v, posed: a["pose"] != nil) { continue }
+                    decided.insert(who)
+                    if v == "alight", let f = a["from"] as? String, actorDicts[f] != nil, insideOf[who] == nil { insideOf[who] = f }
+                }
+            }
             var actorOrder: [(String, [String: Any])] = []
             for n in actorDicts.keys.sorted() {
                 let label = "\(sl) actor \(n)"
@@ -849,6 +975,8 @@ extension HouseReel {
                 actorOrder.append((n, actorDicts[n]!))
             }
             var actorItems: [(name: String, item: [String: Any], recipe: HouseRecipe, start: CGPoint)] = []
+            var startsInside: [(name: String, item: [String: Any], recipe: HouseRecipe)] = []
+            var drivers: [String: String] = [:]          // vehicle -> its driver, once both are kept
             for (n, d) in actorOrder {
                 let label = "\(sl) actor \(n)"
                 var dd = d; let holdsRaw = dd.removeValue(forKey: "holds")
@@ -856,7 +984,13 @@ extension HouseReel {
                 if let h = holdsRaw, let hh = holds(h, actor: c.recipe, label: label) { c.item["holds"] = hh }
                 if index[n] != nil { problem("\(label): the name is also a piece's id; a camera fit names the piece") }
                 // where it starts
-                guard let sv = startDict[n] else { problem("\(label): has no start; it is left out"); continue }
+                if let dv = d["driver"] as? String, insideOf[dv] == n {
+                    if c.recipe.isVehicle { drivers[n] = dv } else { problem("\(label): driver is for vehicles; it is ignored") }
+                }
+                guard let sv = startDict[n] else {
+                    if insideOf[n] != nil { startsInside.append((n, c.item, c.recipe)) } else { problem("\(label): has no start; it is left out") }
+                    continue
+                }
                 let scale = num(c.item["scale"]) ?? 1
                 var at: CGPoint
                 if let arr = sv as? [Any], arr.count == 2, let x = num(arr[0]), let y = num(arr[1]) {
@@ -882,6 +1016,26 @@ extension HouseReel {
                     at = CGPoint(x: x, y: y + 2)
                 } else { problem("\(label): start must be [x, y] or { \"on\": a piece }; it is left out"); continue }
                 actorItems.append((n, c.item, c.recipe, at))
+            }
+            // an actor who starts inside a vehicle and has no start starts at its door
+            for it in startsInside {
+                let vn = insideOf[it.name]!
+                guard let v = actorItems.first(where: { $0.name == vn }), v.recipe.isVehicle else {
+                    problem("\(sl) actor \(it.name): has no start, and \(vn) is not a vehicle in this scene to start in; it is left out"); continue
+                }
+                let vv: Set<String> = (v.item["variant"] as? String).map { [$0] } ?? []
+                let vsp = HouseRig.span(v.recipe, variants: vv), vs = num(v.item["scale"]) ?? 1
+                let door = v.recipe.vehicle?.door ?? CGPoint(x: (vsp.left + vsp.right) / 2, y: v.recipe.ground)
+                let rv: Set<String> = (it.item["variant"] as? String).map { [$0] } ?? []
+                let rsp = HouseRig.span(it.recipe, variants: rv), rs = num(it.item["scale"]) ?? 1
+                let hx = HouseRig.hip(HouseRig.shown(it.recipe, variants: rv).map(\.add))?.x ?? (rsp.left + rsp.right) / 2
+                let at = CGPoint(x: v.start.x + (door.x - vsp.left) * vs - (hx - rsp.left) * rs,
+                                 y: v.start.y + (door.y - v.recipe.ground) * vs - HouseReel.doorBehind)
+                actorItems.append((it.name, it.item, it.recipe, at))
+            }
+            for (vn, dn) in drivers where !actorItems.contains(where: { $0.name == dn && $0.recipe.isPerson }) {
+                problem("\(sl) actor \(vn): driver \(dn) is not a person in this scene; it is ignored")
+                drivers[vn] = nil
             }
 
             // the actors' actions
@@ -912,7 +1066,10 @@ extension HouseReel {
                 actors.append(Actor(name: it.name, recipe: it.recipe, variants: variants, scale: scale, index: base.count, start: it.start, segs: [],
                                     layer: num(it.item["layer"]) ?? 0, use: it.item["use"] as? String ?? "", holds0: it.item["holds"] as? [String: Any],
                                     hipL: (hx - sp.left) * scale, hipR: (sp.right - hx) * scale, width: (sp.right - sp.left) * scale,
-                                    top: (HouseRig.shown(it.recipe, variants: variants).map(\.add.y).min() ?? it.recipe.ground) - it.recipe.ground))
+                                    top: (HouseRig.shown(it.recipe, variants: variants).map(\.add.y).min() ?? it.recipe.ground) - it.recipe.ground,
+                                    spanL: sp.left, spanR: sp.right,
+                                    vehicle: it.recipe.isVehicle ? (it.recipe.vehicle ?? .plain) : nil, driver: drivers[it.name],
+                                    head: it.item["head"] as? [String: Any]))
                 index[it.name] = index[it.name] ?? base.count
                 base.append(item)
             }
@@ -921,6 +1078,7 @@ extension HouseReel {
             let names = Set(actors.map(\.name))
             for a in actors { parsed.append(parseActions(name: a.name, recipe: a.recipe, actions[a.name] ?? [], scene: id, actorNames: names)) }
             var sim = Sim(scene: id, actors: actors, pieces: infos, pieceByID: Dictionary(infos.compactMap { p in p.id.map { ($0, p.base) } }) { _, b in b }, acts: parsed, solver: reach)
+            sim.road = road; sim.view = view
             let played = sim.run()
             for k in actors.indices { actors[k].segs = played.segs[k]; actors[k].holdsAt = played.holdsAt[k]; actors[k].overlays = played.overlays[k] }
             if reach.capped { note("note: the reel has more than \(HouseReel.maxReachSolves) reaches to work out; the rest reach straight out") }
@@ -986,7 +1144,7 @@ extension HouseReel {
                 let template = try HouseScene(json: ["format": HouseScene.format, "scene": sc])
                 return Plan(id: id, title: "", duration: duration, template: template, base: base, actors: actors, hasCamera: camera != nil,
                             hidden: played.hidden.map { (index: infos[$0.piece].base, from: $0.t, skip: infos[$0.piece].skipAll) },
-                            card: sceneCard, balloons: balloons, captions: caps)
+                            card: sceneCard, balloons: balloons, captions: caps, rides: played.rides)
             } catch { problem("\(sl): \(error); the scene is left out"); return nil }
         }
 
@@ -1002,6 +1160,8 @@ extension HouseReel {
                 guard let verb = d["verb"] as? String else { problem("\(label): needs a verb; it is left out"); continue }
                 let word = verb.lowercased().trimmingCharacters(in: .whitespaces)
                 let textVerb = word == "say" || word == "think"         // read here, so staging/1's verb table is untouched
+                let carVerb = HouseReel.vehicleVerbs.contains(word) || HouseReel.riderVerbs.contains(word)
+                let walking = !textVerb && !carVerb && HouseReel.walks(verb)
                 var given: Double? = nil
                 if let sv = d["seconds"] {
                     guard let n = num(sv), n >= 0, n <= CGFloat(StagePlay.maxActionSeconds) else {
@@ -1015,7 +1175,7 @@ extension HouseReel {
                     guard let fs = f as? String, ["left", "right"].contains(fs) else { problem("\(label): facing must be left or right; it is left out"); continue }
                     face = fs == "left"
                 }
-                let (resolved, how) = textVerb ? (word, "as written") : StagePlay.resolveVerb(verb)
+                let (resolved, how) = textVerb || carVerb ? (word, "as written") : StagePlay.resolveVerb(verb)
                 if how != "as written" { fallback("fallback: verb \(verb) -> \(resolved) (\(how); scene \(scene))") }
                 var act = Act(n: i + 1, verb: resolved, secs: secs, face: face)
                 if textVerb {
@@ -1027,13 +1187,47 @@ extension HouseReel {
                     if ps.count > 1 { note("note: \(label): the text is split into \(ps.count) balloons") }
                     act.balloon = ps; act.think = word == "think"
                     act.secs = given ?? (ps.last?.to ?? 0)
-                } else if HouseReel.walks(verb) {
+                } else if walking {
                     guard let arr = d["to"] as? [Any], arr.count == 2, let x = num(arr[0]), let y = num(arr[1]) else {
                         problem("\(label): a walk needs a \"to\" of [x, y]; it is left out"); continue
                     }
                     act.to = CGPoint(x: x, y: y)
+                } else if carVerb {
+                    // the vehicle words (M3): where a drive or park goes, the vehicle a person boards or leaves
+                    if resolved == "drive" || resolved == "park" {
+                        if let tv = d["to"] {
+                            if let x = num(tv) { act.road = .x(x) }
+                            else if let arr = tv as? [Any], arr.count == 2, let x = num(arr[0]), let y = num(arr[1]) { act.road = .point(CGPoint(x: x, y: y)) }
+                            else if let w = tv as? String, ["road-left", "road-right"].contains(w) { act.road = .off(left: w == "road-left") }
+                            else { problem("\(label): a \(resolved)'s \"to\" must be an x, an [x, y], road-left or road-right; it is left out"); continue }
+                        } else if resolved == "drive" {
+                            problem("\(label): a drive needs a \"to\": an x, an [x, y], road-left or road-right; it is left out"); continue
+                        }
+                    } else if resolved == "board" {
+                        guard let iv = d["into"] as? String, !iv.isEmpty else {
+                            problem("\(label): a board needs an \"into\" naming a vehicle in the scene; it is left out"); continue
+                        }
+                        act.into = iv
+                    } else if resolved == "alight" {
+                        if let fv = d["from"] {
+                            guard let f = fv as? String, !f.isEmpty else { problem("\(label): an alight's \"from\" must name a vehicle in the scene; it is left out"); continue }
+                            act.from = f
+                        }
+                        guard let arr = d["to"] as? [Any], arr.count == 2, let x = num(arr[0]), let y = num(arr[1]) else {
+                            problem("\(label): an alight needs a \"to\" of [x, y], where the person walks once out; it is left out"); continue
+                        }
+                        act.to = CGPoint(x: x, y: y)
+                    } else if d["to"] != nil {
+                        problem("\(label): \"to\" is not used on \(resolved); it is ignored")
+                    }
+                    if resolved != "board", d["into"] != nil { problem("\(label): \"into\" is for board; it is ignored") }
+                    if resolved != "alight", d["from"] != nil { problem("\(label): \"from\" is for alight; it is ignored") }
+                    if d["pose"] != nil { problem("\(label): \"pose\" is not used on \(resolved); it is ignored") }
                 }
-                if !(HouseReel.walks(verb) && !textVerb), recipe != nil, let pv = d["pose"] {
+                if !carVerb {
+                    for k in ["into", "from"] where d[k] != nil { problem("\(label): \"\(k)\" is for \(k == "into" ? "board" : "alight"); it is ignored") }
+                }
+                if !walking, !carVerb, recipe != nil, let pv = d["pose"] {
                     guard let rc = recipe, let q = pose(pv, recipe: rc, label: label) else { continue }
                     act.pose = q
                 }
@@ -1065,7 +1259,7 @@ extension HouseReel {
                     for k in ["say", "caption"] where d[k] != nil { problem("\(label): \"\(k)\" is not used on \(resolved); it is ignored") }
                 } else {
                     for k in ["text", "offstage"] where d[k] != nil { problem("\(label): \"\(k)\" is for say and think; it is ignored") }
-                    if d["to"] is String, !HouseReel.walks(verb), resolved != "give" {
+                    if d["to"] is String, !walking, !carVerb, resolved != "give" {
                         problem("\(label): \"to\" as an actor's name is for say, think and give; it is ignored")
                     }
                     if let sv = d["say"] {
@@ -1222,7 +1416,24 @@ extension HouseReel {
         var offstage: HouseText.Side? = nil     // a say or think from off the picture
         var toName: String? = nil               // a say or think turns to this actor
         var caption: String? = nil              // a caption riding on the action, for its length
+        var into: String? = nil                 // a board's vehicle
+        var from: String? = nil                 // an alight's vehicle
+        var road: Road? = nil                   // where a drive or park goes
     }
+
+    /// A place's road band (M3), in world y: its back edge (the kerb side) and its front edge.
+    struct Road2: Equatable {
+        var y0: CGFloat, y1: CGFloat
+        var farLane: CGFloat { y0 + HouseReel.farLaneInset }
+        var nearLane: CGFloat { y1 - HouseReel.nearLaneInset }
+        var kerb: CGFloat { y0 + HouseReel.parkInset }
+        func contains(_ y: CGFloat) -> Bool { y >= y0 && y <= y1 }
+        func nearestLane(_ y: CGFloat) -> CGFloat { abs(y - farLane) <= abs(y - nearLane) ? farLane : nearLane }
+    }
+
+    /// Where a drive or a park goes: an x on the road (the lane kept), an [x, y] (the y moved onto the road), or off
+    /// the picture on one side.
+    enum Road: Equatable { case x(CGFloat), point(CGPoint), off(left: Bool) }
 
     /// A kept piece of a scene, as the loader resolved it.
     struct PieceInfo {
@@ -1249,6 +1460,8 @@ extension HouseReel {
         var claims: [Claim] = []
         var takes: [(tm: Double, n: Int, piece: Int)] = []
         var gives: [(tm: Double, n: Int, to: Int, from: Double, until: Double)] = []
+        /// Times inside a vehicle (M3): from a board's end (or 0) to an alight's start (or for ever).
+        var insides: [(vehicle: Int, t0: Double, t1: Double, n: Int)] = []
         var problems: [String] = [], notes: [String] = []
     }
 
@@ -1259,6 +1472,7 @@ extension HouseReel {
         var segs: [[Seg]], holdsAt: [[(t: Double, holds: [String: Any]?)]], overlays: [[Overlay]]
         var hidden: [(piece: Int, t: Double)]
         var problems: [String], notes: [String]
+        var rides: [Ride] = []
     }
 
     /// A scene's motion in two passes: every actor's segments from its own actions, then the timed events between
@@ -1279,6 +1493,9 @@ extension HouseReel {
         /// Which way each say or think with a `to` faces (true: left), by action key; worked out from where the actors are.
         var faces: [String: Bool] = [:]
         let solver: ReachSolver
+        /// The place's road (M3), and the x span past which road-left and road-right lie.
+        var road: Road2? = nil
+        var view: (x0: CGFloat, x1: CGFloat) = (0, 1800)
 
         init(scene: String, actors: [Actor], pieces: [PieceInfo], pieceByID: [String: Int], acts: [[Act]], solver: ReachSolver) {
             self.solver = solver; self.scene = scene; self.actors = actors; self.pieces = pieces; self.pieceByID = pieceByID; self.acts = acts
@@ -1296,10 +1513,85 @@ extension HouseReel {
 
         // MARK: pass 1: one actor
 
+        /// Whether vehicle `vi` stands still from `t0` to `t1` (none of its drives overlaps them).
+        func standsStill(_ vi: Int, from t0: Double, to t1: Double) -> Bool {
+            !actors[vi].segs.contains { $0.walk && $0.length > 0 && $0.t0 < t1 && $0.t1 > t0 }
+        }
+        func vehicleIndex(_ name: String) -> Int? { actors.firstIndex { $0.name == name && $0.isVehicle } }
+
+        /// A vehicle's own actions (M3, FORMAT-2 §4.5): `drive` along its lane, `park` at the kerb, `stop` where it is.
+        func buildVehicle(_ ai: Int) -> Built {
+            let a = actors[ai]
+            var b = Built()
+            let facesLeft = a.vehicle?.facesLeft ?? false
+            var t = 0.0, pos = a.start, flip = false, rolled: CGFloat = 0
+            var lane: CGFloat? = road.map { $0.contains(pos.y) ? pos.y : $0.nearestLane(pos.y) }
+            for act in acts[ai] {
+                let n = act.n
+                if excluded.contains(key(a, n)) { continue }
+                let t1 = t + act.secs
+                let lbl = label(a, n)
+                switch act.verb {
+                case "drive", "park":
+                    guard let rd = road else {
+                        b.problems.append("\(lbl): a \(act.verb) needs a road: a street place, or a place whose env has a road with y0 and y1; it is left out"); continue
+                    }
+                    guard a.recipe.rolls else {
+                        b.problems.append("\(lbl): \(a.name) (\(a.use)) does not roll (\(a.recipe.movesBy.map { "moves_by \($0)" } ?? "no moves_by and no wheels")); it is left out"); continue
+                    }
+                    var dest = CGPoint(x: pos.x, y: lane ?? rd.nearLane)
+                    switch act.road {
+                    case .x(let x)?: dest.x = x
+                    case .point(let q)?:
+                        dest.x = q.x
+                        if rd.contains(q.y) { dest.y = q.y }
+                        else {
+                            dest.y = rd.nearestLane(q.y)
+                            b.notes.append("note: \(lbl): y \(String(format: "%g", Double(q.y))) is off the road; the vehicle keeps to the lane at \(String(format: "%g", Double(dest.y)))")
+                        }
+                        lane = dest.y
+                    case .off(let left)?: dest.x = left ? view.x0 - a.width - 40 : view.x1 + 40
+                    case nil: break
+                    }
+                    if act.verb == "park" { dest.y = rd.kerb }
+                    if dest.x != pos.x { flip = (dest.x < pos.x) != facesLeft }
+                    let len = abs(dest.x - pos.x) + abs(dest.y - pos.y)
+                    var sg = Seg(t0: t, t1: t1, from: pos, to: dest, walk: true, dist0: rolled, length: len, flip: flip, pose: nil)
+                    sg.ramp = t1 > t ? min(HouseReel.driveRamp / (t1 - t), 1.0 / 3) : 0
+                    sg.easeY = true
+                    sg.n = n
+                    b.segs.append(sg)
+                    rolled += len / a.scale
+                    pos = dest
+                case "stop":
+                    if let f = act.face { flip = f != facesLeft }
+                    var sg = Seg(t0: t, t1: t1, from: pos, to: pos, walk: false, dist0: rolled, length: 0, flip: flip, pose: nil)
+                    sg.n = n
+                    b.segs.append(sg)
+                default:
+                    // it may speak and wait where it is; anything else would slide it or pose it
+                    guard act.pose == nil, HouseReel.waitsInside(act.verb, posed: false) else {
+                        b.problems.append("\(lbl): a vehicle can drive, stop, park, say, think and wait; \(act.verb) is left out"); continue
+                    }
+                    var sg = Seg(t0: t, t1: t1, from: pos, to: pos, walk: false, dist0: rolled, length: 0, flip: flip, pose: nil)
+                    sg.n = n
+                    b.segs.append(sg)
+                }
+                t = t1
+            }
+            return b
+        }
+
         func build(_ ai: Int) -> Built {
+            if actors[ai].recipe.rolls { return buildVehicle(ai) }      // a saucer, a sleigh or a walker acts as before
             let a = actors[ai]
             let animal = a.recipe.kind == "animal"
             var b = Built()
+            // inside a vehicle (M3): a driver from the start, or someone whose first action gets them out
+            var inside: Int? = actors.firstIndex { $0.isVehicle && $0.driver == a.name }
+            if inside == nil, let first = acts[ai].first(where: { !excluded.contains(key(a, $0.n)) && !HouseReel.waitsInside($0.verb, posed: $0.pose != nil) }),
+               first.verb == "alight", let f = first.from { inside = vehicleIndex(f) }
+            var rideFrom = 0.0
             var t = 0.0, pos = a.start, flip = false, walked: CGFloat = 0
             var shown: ActorPose? = nil, held: ActorPose? = nil
             var moved = false, afterWalk = false, seated = false
@@ -1374,9 +1666,63 @@ extension HouseReel {
                 if excluded.contains(key(a, n)) { continue }
                 while let r = handed.first, r.t <= t { holding = r.hand; handed.removeFirst() }
                 let t1 = t + act.secs
+                if HouseReel.vehicleVerbs.contains(act.verb) {
+                    b.problems.append(a.isVehicle ? "\(lbl(n)): \(a.name) (\(a.use)) does not roll (\(a.recipe.movesBy.map { "moves_by \($0)" } ?? "no moves_by and no wheels")); it is left out"
+                                                  : "\(lbl(n)): only a vehicle can \(act.verb); it is left out"); continue
+                }
+                if let v = inside, act.verb != "alight", !HouseReel.waitsInside(act.verb, posed: act.pose != nil) {
+                    b.problems.append("\(lbl(n)): \(a.name) is inside \(actors[v].name); only alight, say, think and waits work there; it is left out"); continue
+                }
                 let firstSeg = b.segs.count
                 defer { for i in firstSeg..<b.segs.count { b.segs[i].n = n } }
                 switch act.verb {
+                case "board":
+                    if animal { b.problems.append("\(lbl(n)): an animal cannot board; it is left out"); continue }
+                    guard let vn = act.into, let vi = vehicleIndex(vn) else {
+                        b.problems.append("\(lbl(n)): into names \(act.into ?? ""), which is not a vehicle in this scene; it is left out"); continue
+                    }
+                    let v = actors[vi]
+                    let tDoor = t1 - min(HouseReel.doorSeconds, act.secs / 2)
+                    guard standsStill(vi, from: tDoor, to: t1) else { b.problems.append("\(lbl(n)): \(vn) is moving then; it is left out"); continue }
+                    let vs = HouseReel.state(v, tDoor, reach: false)
+                    let door = v.world(v.doorPoint, pos: vs.pos, flip: vs.flip)
+                    let left = door.x < hip(pos, flip)
+                    let dest = CGPoint(x: door.x - (left ? a.hipR : a.hipL), y: door.y - HouseReel.doorBehind)
+                    if seated { unseat(t) }
+                    var c = t
+                    if hypot(dest.x - pos.x, dest.y - pos.y) > 2 {
+                        standUp(&c, tDoor)
+                        walkSeg(c, max(c, tDoor), to: dest, face: nil, n)
+                        c = max(c, tDoor)
+                    }
+                    still(c, t1, at: pos, flip, from: shown, to: shown, window: (c, c))
+                    inside = vi; rideFrom = t1
+
+                case "alight":
+                    if animal { b.problems.append("\(lbl(n)): an animal cannot alight; it is left out"); continue }
+                    var vi: Int
+                    if let f = act.from {
+                        guard let i = vehicleIndex(f) else { b.problems.append("\(lbl(n)): from names \(f), which is not a vehicle in this scene; it is left out"); continue }
+                        vi = i
+                    } else if let i = inside { vi = i }
+                    else { b.problems.append("\(lbl(n)): \(a.name) is not inside a vehicle then; it is left out"); continue }
+                    guard inside == vi else {
+                        b.problems.append("\(lbl(n)): \(a.name) is not inside \(actors[vi].name) then\(inside.map { " (they are in \(actors[$0].name))" } ?? ""); it is left out"); continue
+                    }
+                    guard let dest = act.to else { continue }
+                    let tOut = t + min(HouseReel.doorSeconds, act.secs / 2)
+                    guard standsStill(vi, from: t, to: tOut) else { b.problems.append("\(lbl(n)): \(actors[vi].name) is moving then; it is left out"); continue }
+                    let v = actors[vi]
+                    let vs = HouseReel.state(v, t, reach: false)
+                    let door = v.world(v.doorPoint, pos: vs.pos, flip: vs.flip)
+                    flip = act.face ?? (dest.x + a.width / 2 < door.x)
+                    pos = CGPoint(x: door.x - (flip ? a.hipR : a.hipL), y: door.y - HouseReel.doorBehind)
+                    shown = nil; held = nil; afterWalk = false
+                    still(t, tOut, at: pos, flip, from: nil, to: nil, window: (t, t))
+                    walkSeg(tOut, t1, to: dest, face: act.face, n)
+                    b.insides.append((vi, rideFrom, t, n))
+                    inside = nil
+
                 case "walk", "enter", "run":
                     guard let dest = act.to else { continue }
                     if seated { unseat(t) }
@@ -1512,6 +1858,7 @@ extension HouseReel {
                 }
                 t = t1
             }
+            if let v = inside { b.insides.append((v, rideFrom, .infinity, 0)) }
             return b
         }
 
@@ -1664,6 +2011,8 @@ extension HouseReel {
         mutating func run() -> Played {
             var built: [Built] = [], res = Resolved(holdsAt: [], overlays: [])
             var steady = false
+            // vehicles first (M3): their drives depend on nobody, and boarding and alighting look at where they are
+            for i in actors.indices where actors[i].isVehicle { actors[i].segs = build(i).segs }
             for _ in 0..<8 {
                 built = actors.indices.map { build($0) }
                 for i in actors.indices { actors[i].segs = built[i].segs }
@@ -1684,9 +2033,52 @@ extension HouseReel {
                 for (k, v) in res.excludedProblems { excludedProblems[k] = v }
             }
             let hidden = res.hidden.sorted { $0.key < $1.key }.map { (piece: $0.key, t: $0.value) }
+            let seats = rides(built)
             return Played(segs: built.map(\.segs), holdsAt: res.holdsAt, overlays: res.overlays, hidden: hidden,
                           problems: built.flatMap(\.problems) + excludedProblems.sorted { $0.key < $1.key }.map(\.value) + res.problems,
-                          notes: built.flatMap(\.notes) + res.notes)
+                          notes: built.flatMap(\.notes) + res.notes + seats.notes, rides: seats.rides)
+        }
+
+        // MARK: riders and windows (M3)
+
+        /// Who sits in which window, in order of getting in (a driver first at the same time, then by name). A driver
+        /// takes the driver's window; anyone else takes the free window nearest the back, and leaves the driver's
+        /// window to a vehicle's driver. With no window free, or none drawn, the rider is not shown (a note).
+        func rides(_ built: [Built]) -> (rides: [Ride], notes: [String]) {
+            var entries: [(ai: Int, vi: Int, t0: Double, t1: Double, n: Int)] = []
+            for (ai, b) in built.enumerated() { for e in b.insides where e.t1 > e.t0 { entries.append((ai, e.vehicle, e.t0, e.t1, e.n)) } }
+            func drives(_ e: (ai: Int, vi: Int, t0: Double, t1: Double, n: Int)) -> Bool { actors[e.vi].driver == actors[e.ai].name }
+            entries.sort { ($0.t0, drives($0) ? 0 : 1, actors[$0.ai].name) < ($1.t0, drives($1) ? 0 : 1, actors[$1.ai].name) }
+            var out: [Ride] = [], notes: [String] = []
+            var taken: [Int: [(name: String, t0: Double, t1: Double)]] = [:]
+            var bare = Set<Int>()
+            for e in entries {
+                let v = actors[e.vi], r = actors[e.ai].recipe, spec0 = v.vehicle ?? .plain
+                var ride = Ride(rider: e.ai, vehicle: e.vi, t0: e.t0, t1: e.t1)
+                // the head as drawn in the window: the rider's house head at the rider's size, in the vehicle's units
+                let shown = HouseRig.shown(r, variants: actors[e.ai].variants).map(\.add)
+                var spec = (r.houseHead ?? HouseHeadSpec()).resolved(variants: r.variants.filter(actors[e.ai].variants.contains))
+                if let h = actors[e.ai].head, let m = try? spec.merging(json: h) { spec = m }
+                let R = shown.first { $0.part == "head" }.map { min($0.w, $0.h) / 2 } ?? HouseHead.r0
+                ride.spec = spec
+                ride.radius = R * (spec.child ? HouseRecipeDraw.childHead : 1) * actors[e.ai].scale / v.scale
+                ride.colours = HouseHead.Colours.plain(skin: HouseRecipeDraw.skins[spec.skin] ?? HouseRecipeDraw.skins["skin2"]!, accent: r.bodyColour)
+                if spec0.windows.isEmpty {
+                    if bare.insert(e.vi).inserted { notes.append("note: scene \(scene) actor \(v.name): its drawing has no windows; people inside it are not shown") }
+                } else {
+                    let back = spec0.windows.reversed().map(\.name)
+                    let dw = spec0.driverWindow
+                    let order = drives(e) ? [dw!] + back.filter { $0 != dw } : (v.driver != nil ? back.filter { $0 != dw } : back)
+                    if let w = order.first(where: { w in !(taken[e.vi] ?? []).contains { $0.name == w && $0.t0 < e.t1 && e.t0 < $0.t1 } }) {
+                        taken[e.vi, default: []].append((w, e.t0, e.t1))
+                        ride.window = spec0.windows.first { $0.name == w }!.box
+                    } else {
+                        notes.append("note: scene \(scene) actor \(actors[e.ai].name): no window of \(v.name) is free; \(actors[e.ai].name) is not shown inside")
+                    }
+                }
+                out.append(ride)
+            }
+            return (out, notes)
         }
     }
 }

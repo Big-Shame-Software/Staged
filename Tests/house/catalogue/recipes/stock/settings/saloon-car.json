@@ -139,7 +139,7 @@
      "h": 44,
      "rotate": 0,
      "colour": "black",
-     "part": "wheel",
+     "part": "wheel-far",
      "pivot": {
       "x": 398,
       "y": 958
@@ -153,7 +153,7 @@
      "h": 44,
      "rotate": 0,
      "colour": "black",
-     "part": "wheel",
+     "part": "wheel-far",
      "pivot": {
       "x": 587,
       "y": 958
@@ -173,7 +173,7 @@
      "h": 8,
      "rotate": 0,
      "colour": "body",
-     "part": "wheel",
+     "part": "wheel-far",
      "pivot": {
       "x": 398,
       "y": 958
@@ -187,7 +187,7 @@
      "h": 8,
      "rotate": 0,
      "colour": "body",
-     "part": "wheel",
+     "part": "wheel-far",
      "pivot": {
       "x": 587,
       "y": 958
@@ -373,5 +373,27 @@
     }
    ]
   }
- ]
+ ],
+ "vehicle": {
+  "faces": "right",
+  "windows": {
+   "back": [
+    405,
+    886,
+    65,
+    29
+   ],
+   "front": [
+    477,
+    886,
+    82,
+    29
+   ]
+  },
+  "driver": "front",
+  "door": [
+   473,
+   980
+  ]
+ }
 }

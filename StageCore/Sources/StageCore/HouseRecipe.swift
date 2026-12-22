@@ -160,6 +160,61 @@ public struct HouseHeadSpec: Equatable {
     }
 }
 
+/// A vehicle's `vehicle` block (FORMAT-2 §15.1, M3, D-0055): which way the drawing faces, the named windows where
+/// riders' heads show (canvas boxes, top-left first, y down), the driver's window, and the door point where people
+/// step off and on. Every field is optional; `HouseVehicleSpec.plain` is a drawing with no block.
+public struct HouseVehicleSpec: Equatable {
+    public static let maxWindows = 20
+    /// True when the drawing faces left; the default faces right.
+    public var facesLeft = false
+    /// The windows, front-most first (by their middles, toward `faces`).
+    public var windows: [(name: String, box: CGRect)] = []
+    public var driver: String? = nil
+    public var door: CGPoint? = nil
+
+    public static let plain = HouseVehicleSpec()
+    public init() {}
+
+    public static func == (a: HouseVehicleSpec, b: HouseVehicleSpec) -> Bool {
+        a.facesLeft == b.facesLeft && a.driver == b.driver && a.door == b.door
+            && a.windows.map(\.name) == b.windows.map(\.name) && a.windows.map(\.box) == b.windows.map(\.box)
+    }
+
+    /// Reads a `vehicle` block strictly: an unknown key, a bad box or point, or a driver that names no window is an error.
+    init(json d: [String: Any]) throws {
+        for k in d.keys where !["faces", "windows", "driver", "door"].contains(k) { throw HouseRecipeError.bad("vehicle \(k)") }
+        if let f = d["faces"] {
+            guard let s = f as? String, ["left", "right"].contains(s) else { throw HouseRecipeError.bad("vehicle faces") }
+            facesLeft = s == "left"
+        }
+        if let w = d["windows"] {
+            guard let wd = w as? [String: Any], wd.count <= Self.maxWindows else { throw HouseRecipeError.bad("vehicle windows") }
+            var out: [(name: String, box: CGRect)] = []
+            for (name, v) in wd {
+                guard !name.isEmpty, let a = v as? [Any], a.count == 4 else { throw HouseRecipeError.bad("vehicle window \(name)") }
+                let n = try a.map { try number($0, "vehicle window \(name)") }
+                guard n[2] > 0, n[3] > 0 else { throw HouseRecipeError.bad("vehicle window \(name) size") }
+                out.append((name, CGRect(x: n[0], y: n[1], width: n[2], height: n[3])))
+            }
+            let left = facesLeft
+            windows = out.sorted { a, b in
+                a.box.midX != b.box.midX ? (left ? a.box.midX < b.box.midX : a.box.midX > b.box.midX) : a.name < b.name
+            }
+        }
+        if let dv = d["driver"] {
+            guard let s = dv as? String, windows.contains(where: { $0.name == s }) else { throw HouseRecipeError.bad("vehicle driver") }
+            driver = s
+        }
+        if let p = d["door"] {
+            guard let a = p as? [Any], a.count == 2 else { throw HouseRecipeError.bad("vehicle door") }
+            door = CGPoint(x: try number(a[0], "vehicle door"), y: try number(a[1], "vehicle door"))
+        }
+    }
+
+    /// The driver's window: the one named, else the front-most; nil with no windows.
+    public var driverWindow: String? { driver ?? windows.first?.name }
+}
+
 public struct HouseRecipe {
     public static let format = "house-recipe/1"
     /// Bounds on a recipe from outside the app, so one can't stall a frame.
@@ -181,6 +236,18 @@ public struct HouseRecipe {
     /// The source story's licence and credit, when the drawing carries one (a string, or an object's string values
     /// joined); nil when it has none.
     public let licence: String?
+    /// How the drawing moves (`roll`, `fly`, `walk`, `still`), when it says.
+    public let movesBy: String?
+    /// A vehicle's block (§15.1), read only on `kind: "vehicle"`; nil when it has none.
+    public let vehicle: HouseVehicleSpec?
+
+    public var isVehicle: Bool { kind == "vehicle" }
+    /// Whether the drawing can `drive`: a vehicle that rolls, or one that doesn't say how it moves but has wheels.
+    public var rolls: Bool {
+        guard isVehicle else { return false }
+        if let m = movesBy { return m == "roll" }
+        return steps.contains { $0.add.contains { HouseRig.wheelParts.contains($0.part) } }
+    }
 
     /// People (and figures) get the house head in place of their drawn head, face, hair and hat.
     public var isPerson: Bool { kind == "person" || kind == "figure" }
@@ -266,6 +333,12 @@ public struct HouseRecipe {
                 licence = j.isEmpty ? nil : j
             } else { throw HouseRecipeError.bad("licence") }
         } else { licence = nil }
+
+        movesBy = o["moves_by"] as? String
+        if kind == "vehicle", let v = o["vehicle"] {
+            guard let d = v as? [String: Any] else { throw HouseRecipeError.bad("vehicle") }
+            vehicle = try HouseVehicleSpec(json: d)
+        } else { vehicle = nil }
     }
 }
 

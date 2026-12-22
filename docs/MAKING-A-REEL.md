@@ -384,6 +384,33 @@ What a person can do, beyond walking and standing:
 
 `StageRender --check` prints a note, not a problem, when a walk passes through a seat or a reach falls short. Read the notes: they usually mean a person is in the wrong place.
 
+### Vehicles
+
+A car is an actor too, once you list it under `actors` instead of `pieces`. It needs a road, so put it in a `street` place, on the road between y 1700 and 1880. The far lane is at 1760 and the near lane at 1840.
+
+- **drive** with `to`: an x, `road-left` or `road-right` (just off the picture). The car keeps its lane, speeds up, slows down and turns its wheels.
+- **park**: pulls in to the kerb, at y 1720, moving along to `to` if you give one. **stop**: stays put for its `seconds`.
+- **driver** on the car names a person, who starts inside and needs no `start`.
+- **board** with `into` and the car's name: the person walks to the door and gets in. **alight** with `from` and `to`: they step out at the door and walk to `to`. A person whose first action is an `alight` starts inside. The car must be standing still for both.
+
+Inside, a person shows only as a head in a window, and their balloons point there. They can talk, think and wait, and nothing else until they get out. The stock saloon car and the 1920s taxi (`stock/settings/old-taxi`) have two windows: the driver in front and a passenger behind. The sports car has one, for its driver. A car whose drawing marks no windows hides the people inside until they get out, and `--check` says so.
+
+```json
+"actors": {
+  "car": { "use": "stock/settings/saloon-car", "driver": "robin" },
+  "robin": { "use": "stock/cast/robin-the-grown-up" },
+  "kit": { "use": "stock/cast/kit-the-child" }
+},
+"start": { "car": [-400, 1840], "kit": [900, 1600] },
+"actions": [
+  { "actor": "car", "verb": "drive", "to": 500, "seconds": 4 },
+  { "actor": "car", "verb": "park", "to": 600, "seconds": 2 },
+  { "actor": "car", "verb": "stop", "seconds": 3 },
+  { "actor": "kit", "verb": "stand", "seconds": 6 },
+  { "actor": "kit", "verb": "board", "into": "car", "seconds": 3 }
+]
+```
+
 ### The camera
 
 The camera says what part of the place is in the picture. The picture is always 16:9.
@@ -856,16 +883,16 @@ A reel named `staging/2` whose places have a `frame` is a house reel: HouseStyle
 Places: `frame`, `time`, `env`, `room`, `rain`, `snowfall`.
 
 - **frame**: `open`, `street`, `room`; the default is `open`.
-- **time**: `day`, `sunset`, `night`, `storm`, `dim`, `lit`; the default is `day`. A scene may give its own `time`.
+- **time**: `day`, `dawn`, `sunset`, `night`, `storm`, `dim`, `lit`; the default is `day`. A scene may give its own `time`.
 - **env**, **room**, **rain**, **snowfall**: as HouseStyle's scenes write them (the water, road and kerb of an outdoor place, the wall, floor and openings of a room, the weather).
 
 Scene fields: `id`, `title`, `place`, `time`, `camera`, `pieces`, `actors`, `start`, `actions`, `card`, `captions`. An `id` is different within the reel.
 
 - **camera**: `{ "x": 360, "y": 1360, "w": 880 }`, or `{ "fit": [ids] }` (with an optional `pad`), where an id names a piece or an actor. The picture shows exactly what the camera frames, in its own shape, as HouseStyle composes it.
 - **pieces**: things that stand still. Keys: `id`, `use`, `x`, `y`, `scale`, `flip`, `variant`, `glow`, `layer`, `on`, `sink`, `skip`, `solid`, `lean`, `head`, `far`. `x` is the drawing's left edge and `y` its ground line, in world units (a grown-up is about 115 tall). `on` names another piece's `id` and stands on its outline, `sink` units into it. `far` is read and changes nothing in the house style; HouseStyle's scenes write it for things in the distance.
-- **actors**: a name for each, and a block with `use`, `scale`, `variant`, `head`, `glow`, `layer`, `holds`, `far`. `use` is any drawing: a person, a figure or an animal. `holds` is `{ "use": …, "hand": "near" or "far", "glow": … }` and is for people only.
+- **actors**: a name for each, and a block with `use`, `scale`, `variant`, `head`, `glow`, `layer`, `holds`, `far`, `driver`. `use` is any drawing: a person, a figure or an animal. `holds` is `{ "use": …, "hand": "near" or "far", "glow": … }` and is for people only.
 - **start**: each actor's place: `[x, y]`, or `{ "on": a piece's id, "x": … }` to stand on that piece's outline.
-- **actions**: in order for each actor, with `actor`, `verb`, `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`. `seconds` defaults to 3 and is at most 3600. `facing` is `left` or `right`.
+- **actions**: in order for each actor, with `actor`, `verb`, `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`, `into`, `from`. `seconds` defaults to 3 and is at most 3600. `facing` is `left` or `right`.
 
 A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` or `run` walks from where the actor is to `to`, in a straight line over `seconds`, facing the way it goes; `sit`, `take` and `give` are below; every other verb stands where the actor is, in the action's `pose`. An actor keeps its last pose and facing after its last action. A scene lasts as long as its busiest actor's actions added together, and at least 1 second.
 
@@ -875,6 +902,16 @@ A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` 
 - **take**: `what` is a piece's `id`: an `interiors` or prop drawing with no `variant`, held by no one. If the actor's hip is farther than 60 units from the middle of the piece it first walks to it (a seated actor does not walk, and so must be within reach). Over the last 1.0 second(s) the near hand (a reach always uses the near arm) goes to the prop's grip, leaning or crouching if it must (a seated actor keeps its legs), and the prop is in the hand from the middle of the reach. A held prop is drawn at the actor's size, so give the piece the actor's `scale`: a note says when they differ. With no `what` it only reaches.
 - **give**: `to` is another actor's name. At the middle of the reach the prop passes from the giver's hand to the receiver's, if the receiver is within 80 units and its hand is empty. Both reach to a point between them, and the receiver turns to face the giver until its next action. A receiver who is walking leaves the give a gesture. With no `to`, it only reaches. A giver never walks to its receiver.
 - **notes**: `--check` prints each note on its own line before the summary, and they are not problems. A note says a walk passes through a seat or prop (an `interiors` or prop piece on the same layer, within 8 units of the walk's ground line), a seat was taken, a reach that falls short of its prop, or a taken piece whose scale is not the taker's.
+
+**Vehicles.** An actor whose drawing is a `vehicle` drives, parks and stops; people get in with `board` and out with `alight`. These five verbs are read only as written, never by meaning or typo. A vehicle is placed like any actor: `x` its left edge, `y` its ground line. One that rolls may also say, think and wait, but not walk or take a pose; one that doesn't roll (a saucer, a sleigh, a walking machine) acts as any actor does. `--check` reports each mistake, with the action left out or the field ignored.
+
+- **drive**: `to` is an x (the vehicle keeps its lane), an `[x, y]` (a y on the road changes lane; one off the road is moved to the nearer lane, and a note says so), or `road-left` or `road-right`, just past the camera's edge (past 0 or 1800 with a `fit` camera or none). It needs a road: a `street` place (the road is 1700 to 1880), or a place whose `env` has a `road` with `y0` and `y1`. The far lane is 60 units in from the road's back edge, the near lane 40 in from its front; a vehicle that starts on the road keeps the y it starts at as its lane. It speeds up and slows down over 0.8 seconds each, or a third of the drive if that is less, faces the way it goes, and its `wheel` pieces turn by the distance covered. Only a drawing that rolls drives: `moves_by` `roll`, or no `moves_by` and wheels.
+- **park**: pulls in to the kerb, 20 units in from the road's back edge, moving along to `to` if it has one. The next `drive` goes back to the lane. **stop**: stays where it is for `seconds`; `facing` turns it.
+- **driver**: on a vehicle actor, another actor's name. The driver starts inside and needs no `start`.
+- **board**: `into` names a vehicle actor in the scene. The person walks to its door and gets in over the last 0.4 seconds; the vehicle must stand still then.
+- **alight**: `from` names the vehicle they are in, and `to` is `[x, y]`. They step out at the door over the first 0.4 seconds, then walk to `to`; the vehicle must stand still then. Someone whose first action, after any `say`, `think` or wait, is an `alight` starts inside, and needs no `start`.
+- **inside**: a person in a vehicle is drawn only as a head in one of its windows, and their balloons point there. They may `say`, `think`, wait and `alight`; anything else is reported and left out. The driver takes the driver's window; others take the free window nearest the back. The door is where people stand to get in and out, just behind the vehicle's ground line, so the vehicle is drawn in front of them.
+- **the drawing's vehicle block**: a vehicle drawing may say which way it faces, name its windows and its driver's window, and give its door (FORMAT.md, `vehicle`). Without windows, people inside aren't shown and a note says so once; without a door, they get in and out at the drawing's middle.
 
 **Text on screen.** House reels show text drawn over the picture, in the paper and plum of the house style, in a bundled monospaced face (Courier Prime; italic for sound captions). Text is never drawn into a drawing. The words are `say` and `think` (verbs), `card` and `captions` (scene fields), `opening` and `notes` (reel fields), and `text`, `offstage`, `say` and `caption` (action keys). `--check` reports each mistake with the field left out or ignored.
 

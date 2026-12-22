@@ -29,6 +29,10 @@
   "people": {
    "frame": "open",
    "time": "day"
+  },
+  "street-furniture": {
+   "frame": "street",
+   "time": "day"
   }
  },
  "scenes": [
@@ -229,6 +233,54 @@
      "verb": "stand",
      "seconds": 3,
      "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "street-furniture",
+   "title": "House stock: street furniture and an old taxi",
+   "place": "street-furniture",
+   "time": "day",
+   "camera": {
+    "x": 360,
+    "y": 1200,
+    "w": 1100
+   },
+   "pieces": [
+    {
+     "use": "stock/settings/lamp-post",
+     "x": 420,
+     "y": 1560
+    },
+    {
+     "use": "stock/settings/fire-hydrant",
+     "x": 520,
+     "y": 1660
+    },
+    {
+     "use": "stock/settings/ash-can",
+     "x": 600,
+     "y": 1640
+    },
+    {
+     "use": "stock/settings/garbage-can",
+     "x": 660,
+     "y": 1645
+    },
+    {
+     "use": "stock/settings/milk-bottles",
+     "x": 760,
+     "y": 1560
+    },
+    {
+     "use": "stock/settings/pram",
+     "x": 840,
+     "y": 1600
+    },
+    {
+     "use": "stock/settings/old-taxi",
+     "x": 1000,
+     "y": 1800
     }
    ]
   }

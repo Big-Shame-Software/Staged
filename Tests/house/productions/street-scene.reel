@@ -15,6 +15,14 @@
   "establishing": {
    "frame": "street",
    "time": "sunset"
+  },
+  "street-night": {
+   "frame": "street",
+   "time": "night"
+  },
+  "street-dawn": {
+   "frame": "street",
+   "time": "dawn"
   }
  },
  "scenes": [
@@ -102,6 +110,158 @@
      "verb": "stand",
      "seconds": 3,
      "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "street-night",
+   "title": "Street Scene: the street at night",
+   "place": "street-night",
+   "time": "night",
+   "camera": {
+    "x": 420,
+    "y": 960,
+    "w": 1520
+   },
+   "pieces": [
+    {
+     "use": "street-scene/settings/warehouse-corner",
+     "x": 1316,
+     "y": 1450
+    },
+    {
+     "use": "street-scene/settings/brick-tenement",
+     "x": 540,
+     "y": 1450,
+     "variant": "LIT"
+    },
+    {
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450,
+     "variant": "LIT"
+    },
+    {
+     "use": "stock/settings/ash-can",
+     "x": 800,
+     "y": 1660
+    },
+    {
+     "use": "stock/settings/garbage-can",
+     "x": 858,
+     "y": 1664
+    },
+    {
+     "use": "stock/settings/lamp-post",
+     "x": 1400,
+     "y": 1655,
+     "variant": "LIT",
+     "glow": true
+    },
+    {
+     "use": "stock/settings/old-taxi",
+     "x": 1010,
+     "y": 1800,
+     "flip": true
+    }
+   ],
+   "actors": {
+    "emma-jones": {
+     "use": "street-scene/cast/emma-jones"
+    },
+    "vincent-jones": {
+     "use": "street-scene/cast/vincent-jones"
+    }
+   },
+   "start": {
+    "emma-jones": [
+     1150,
+     1600
+    ],
+    "vincent-jones": [
+     1240,
+     1610
+    ]
+   },
+   "actions": [
+    {
+     "actor": "emma-jones",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "vincent-jones",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "street-dawn",
+   "title": "Street Scene: the street at dawn",
+   "place": "street-dawn",
+   "time": "dawn",
+   "camera": {
+    "x": 420,
+    "y": 960,
+    "w": 1520
+   },
+   "pieces": [
+    {
+     "use": "street-scene/settings/warehouse-corner",
+     "x": 1316,
+     "y": 1450
+    },
+    {
+     "use": "street-scene/settings/brick-tenement",
+     "x": 540,
+     "y": 1450
+    },
+    {
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/ash-can",
+     "x": 800,
+     "y": 1660
+    },
+    {
+     "use": "stock/settings/garbage-can",
+     "x": 858,
+     "y": 1664
+    },
+    {
+     "use": "stock/settings/lamp-post",
+     "x": 1400,
+     "y": 1655
+    },
+    {
+     "use": "stock/settings/milk-bottles",
+     "x": 1236,
+     "y": 1366,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "sam-kaplan": {
+     "use": "street-scene/cast/sam-kaplan",
+     "scale": 0.97
+    }
+   },
+   "start": {
+    "sam-kaplan": [
+     1150,
+     1530
+    ]
+   },
+   "actions": [
+    {
+     "actor": "sam-kaplan",
+     "verb": "stand",
+     "seconds": 3
     }
    ]
   }

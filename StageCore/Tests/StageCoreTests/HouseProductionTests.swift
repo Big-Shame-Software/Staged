@@ -25,7 +25,7 @@ final class HouseProductionTests: XCTestCase {
             }
             scenes += ids.count
         }
-        XCTAssertEqual(scenes, 81)
+        XCTAssertEqual(scenes, 84)
     }
 
     func testEveryFrameAgainstHouseStyle() throws {

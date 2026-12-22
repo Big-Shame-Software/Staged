@@ -124,7 +124,28 @@ public struct HouseItemStyle {
     /// A person whose drawing has no house head keeps their drawn head, face, hair and hat (a scene's people
     /// without a heads entry); otherwise they get the default house head, as on drawing sheets.
     public var drawnHeadWithoutHouseHead = false
+    /// A vehicle's distance rolled, in drawing units (M3, D-0055): each `wheel` piece turns about its pivot by this over
+    /// its wheel's radius, forward for the way the drawing faces. 0 draws the wheels as drawn.
+    public var roll: CGFloat = 0
+    /// Which way the vehicle's drawing faces (its `vehicle` block), for the wheels' sense and the riders' heads.
+    public var facesLeft = false
+    /// Heads shown in a vehicle's windows, drawn over the vehicle and clipped to their windows.
+    public var riders: [HouseRider] = []
     public init() {}
+}
+
+/// A person inside a vehicle, shown only as a head in a window (FORMAT-2 §4.5, §15.1): the house head, its centre
+/// and radius in the vehicle's canvas units, clipped to the window's box.
+public struct HouseRider {
+    public var spec: HouseHeadSpec
+    public var colours: HouseHead.Colours
+    public var window: CGRect
+    public var radius: CGFloat
+    public init(spec: HouseHeadSpec, colours: HouseHead.Colours, window: CGRect, radius: CGFloat) {
+        self.spec = spec; self.colours = colours; self.window = window; self.radius = radius
+    }
+    /// The head's centre: the window's middle, its chin on the window's foot.
+    public var centre: CGPoint { CGPoint(x: window.midX, y: window.maxY - radius) }
 }
 
 public enum HouseRig {
@@ -135,12 +156,12 @@ public enum HouseRig {
     }
 
     /// The drawing order in a scene (stage_people.py `BACK_FIRST` through layer_order.py `layered`): hair behind the
-    /// head, then far limbs, then near legs and feet (behind body garments, D-0086), then the rest, then the near arm
-    /// over the body and every garment, a cape too (HouseStyle D-0126), each group in the order drawn. The house head
-    /// and a held prop are drawn after all of these.
+    /// head, then far limbs and a vehicle's far wheels (FORMAT-2 §15.3), then near legs and feet (behind body
+    /// garments, D-0086), then the rest, then the near arm over the body and every garment, a cape too (HouseStyle
+    /// D-0126), each group in the order drawn. The house head and a held prop are drawn after all of these.
     static let backFirst: [String: Double] = [
         "hair-back": 0, "arm-far": 1, "leg-far": 1, "foot-far": 1, "garment-arm-far": 1, "garment-leg-far": 1,
-        "hand-far": 1, "leg-near": 1.5, "foot-near": 1.5,
+        "hand-far": 1, "wheel-far": 1, "leg-near": 1.5, "foot-near": 1.5,
         "arm-near": 3, "garment-arm-near": 3, "hand-near": 3]
     static let armParts: [HouseSide: [String]] = [.near: ["arm-near", "hand-near", "garment-arm-near"],
                                                  .far: ["arm-far", "hand-far", "garment-arm-far"]]
@@ -255,6 +276,7 @@ public enum HouseRig {
             return a.y + a.h / 2 > h.y
         }
         var out: [Draft] = []
+        let wheelR = style.roll != 0 && style.roll.isFinite ? wheelRadii(adds) : [:]
         for e in all {
             let a = e.add
             if houseHead && (HouseRecipeDraw.faceParts.contains(a.part) || (headPiece.map { $0.step == e.step && $0.index == e.index } ?? false)) { continue }
@@ -297,6 +319,9 @@ public enum HouseRig {
             if let side = lside, let deg = pose.leg[side], deg != 0, let leg = first("leg-\(side.rawValue)") {
                 each(turn(-deg, about: leg.pivot))
             }
+            if Self.wheelParts.contains(a.part), let rad = wheelR[wheelKey(a.pivot)], rad > 0 {
+                each(turn((style.facesLeft ? -1 : 1) * style.roll / rad * 180 / .pi, about: a.pivot))
+            }
             if pose.lean != 0, let h = hipPoint, !planted(a) { each(turn(pose.lean, about: h)) }
             if pose.bob != 0 && !isLeg(a.part) { each(CGAffineTransform(translationX: 0, y: pose.bob)) }
             out += drafts
@@ -338,6 +363,20 @@ public enum HouseRig {
                 }
             }
         }
+        // riders' heads in a vehicle's windows, over the drawing, each clipped to its window; a drawing that faces
+        // left mirrors them so they look the way it goes
+        for rd in style.riders where rd.radius > 0 && rd.radius.isFinite {
+            let c = rd.centre
+            var t = CGAffineTransform.identity
+            if style.facesLeft { t = CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: 2 * c.x, ty: 0) }
+            let clip = CGPath(rect: rd.window, transform: nil)
+            for m in HouseHead.marks(rd.spec, centre: c, radius: rd.radius, colours: rd.colours) {
+                var d = Draft(path: m.path, clip: nil, paint: m.paint, part: "rider", source: nil)
+                if !t.isIdentity { d.apply(t) }
+                d.clip = clip
+                out.append(d)
+            }
+        }
         var whole = CGAffineTransform.identity
         let sp = span(r, variants: variants, skip: style.skip)
         if flip { whole = CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: sp.left + sp.right, ty: 0) }
@@ -345,6 +384,28 @@ public enum HouseRig {
         if pose.drop != 0 { whole = whole.concatenating(CGAffineTransform(translationX: 0, y: pose.drop)) }
         if !whole.isIdentity { for i in out.indices { out[i].apply(whole) } }
         return out.map(\.mark)
+    }
+
+    // MARK: wheels (M3)
+
+    /// The parts that turn as wheels: near ones in step order, far ones drawn behind the body (FORMAT-2 §15.3).
+    static let wheelParts: Set<String> = ["wheel", "wheel-far"]
+
+    static func wheelKey(_ p: CGPoint) -> String { "\((p.x * 100).rounded()),\((p.y * 100).rounded())" }
+
+    /// Each wheel's radius, by its pivot: half the larger side of the biggest `wheel` piece turning about that point.
+    static func wheelRadii(_ adds: [HousePlacement]) -> [String: CGFloat] {
+        var out: [String: CGFloat] = [:]
+        for a in adds where wheelParts.contains(a.part) {
+            let k = wheelKey(a.pivot)
+            out[k] = max(out[k] ?? 0, max(a.w, a.h) / 2)
+        }
+        return out
+    }
+
+    /// The radius a vehicle's wheels roll on: the largest wheel's, or nil with none.
+    public static func wheelRadius(_ r: HouseRecipe, variants: Set<String> = []) -> CGFloat? {
+        wheelRadii(shown(r, variants: variants).map(\.add)).values.max()
     }
 
     // MARK: the walk

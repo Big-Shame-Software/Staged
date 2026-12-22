@@ -1,0 +1,651 @@
+{
+ "format": "house-recipe/1",
+ "name": "Old taxi",
+ "kind": "vehicle",
+ "moves_by": "roll",
+ "body_colour": "#e0b23a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 288,
+  "h": 126
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bow",
+   "name": "round bridge",
+   "path": "M0 100C0 42 21 0 50 0C79 0 100 42 100 100H84C84 55 69 20 50 20C31 20 16 55 16 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "rim",
+   "name": "thick ring",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 13A37 37 0 1 0 50 87A37 37 0 1 0 50 13Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cap",
+   "name": "round-top block",
+   "path": "M0 100V42Q0 0 50 0Q100 0 100 42V100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 362,
+     "y": 902,
+     "w": 265,
+     "h": 32,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 494.5,
+      "y": 918
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 370,
+     "y": 867,
+     "w": 153,
+     "h": 55,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 446.5,
+      "y": 894.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 363,
+     "y": 862,
+     "w": 167,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 446.5,
+      "y": 866
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 380,
+     "y": 874,
+     "w": 60,
+     "h": 28,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 410,
+      "y": 888
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 448,
+     "y": 874,
+     "w": 65,
+     "h": 28,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 480.5,
+      "y": 888
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 522,
+     "y": 896,
+     "w": 100,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 572,
+      "y": 901
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 622,
+     "y": 893,
+     "w": 9,
+     "h": 45,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 626.5,
+      "y": 915.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 436,
+     "y": 933,
+     "w": 116,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 494,
+      "y": 936.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bow",
+     "x": 355,
+     "y": 912,
+     "w": 87,
+     "h": 39,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 398.5,
+      "y": 931.5
+     }
+    },
+    {
+     "piece": "bow",
+     "x": 550,
+     "y": 912,
+     "w": 87,
+     "h": 39,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 593.5,
+      "y": 931.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "rim",
+     "x": 369,
+     "y": 922,
+     "w": 58,
+     "h": 58,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 398,
+      "y": 951
+     }
+    },
+    {
+     "piece": "rim",
+     "x": 565,
+     "y": 922,
+     "w": 58,
+     "h": 58,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 594,
+      "y": 951
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 396,
+     "y": 928,
+     "w": 4,
+     "h": 46,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 398,
+      "y": 951
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 396,
+     "y": 928,
+     "w": 4,
+     "h": 46,
+     "rotate": 45,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 398,
+      "y": 951
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 396,
+     "y": 928,
+     "w": 4,
+     "h": 46,
+     "rotate": 90,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 398,
+      "y": 951
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 396,
+     "y": 928,
+     "w": 4,
+     "h": 46,
+     "rotate": 135,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 398,
+      "y": 951
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 592,
+     "y": 928,
+     "w": 4,
+     "h": 46,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 594,
+      "y": 951
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 592,
+     "y": 928,
+     "w": 4,
+     "h": 46,
+     "rotate": 45,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 594,
+      "y": 951
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 592,
+     "y": 928,
+     "w": 4,
+     "h": 46,
+     "rotate": 90,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 594,
+      "y": 951
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 592,
+     "y": 928,
+     "w": 4,
+     "h": 46,
+     "rotate": 135,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 594,
+      "y": 951
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 391,
+     "y": 944,
+     "w": 14,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 398,
+      "y": 951
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 587,
+     "y": 944,
+     "w": 14,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 594,
+      "y": 951
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 375,
+     "y": 905,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 378.5,
+      "y": 908.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 389,
+     "y": 905,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 392.5,
+      "y": 908.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 403,
+     "y": 905,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 406.5,
+      "y": 908.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 417,
+     "y": 905,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 420.5,
+      "y": 908.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 431,
+     "y": 905,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 434.5,
+      "y": 908.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 445,
+     "y": 905,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 448.5,
+      "y": 908.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 459,
+     "y": 905,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 462.5,
+      "y": 908.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 473,
+     "y": 905,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 476.5,
+      "y": 908.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 487,
+     "y": 905,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 490.5,
+      "y": 908.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 501,
+     "y": 905,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 504.5,
+      "y": 908.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 515,
+     "y": 905,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 518.5,
+      "y": 908.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cap",
+     "x": 435,
+     "y": 854,
+     "w": 23,
+     "h": 10,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 446.5,
+      "y": 859
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 440,
+     "y": 857,
+     "w": 13,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 446.5,
+      "y": 859.5
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 625,
+     "y": 897,
+     "w": 18,
+     "h": 18,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 634,
+      "y": 906
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 629,
+     "y": 901,
+     "w": 10,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 634,
+      "y": 906
+     }
+    }
+   ]
+  }
+ ],
+ "vehicle": {
+  "faces": "right",
+  "windows": {
+   "back": [
+    380,
+    874,
+    60,
+    28
+   ],
+   "front": [
+    448,
+    874,
+    65,
+    28
+   ]
+  },
+  "driver": "front",
+  "door": [
+   480,
+   980
+  ]
+ }
+}

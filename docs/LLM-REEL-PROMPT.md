@@ -52,6 +52,13 @@ Use only these IDs, spelled exactly. Sizes are width and height in house units.
 
 - `stock/settings/saloon-car`: saloon car, vehicle, 300 wide and 100 tall.
 - `stock/settings/sports-car`: sports car, vehicle, 280 wide and 82 tall.
+- `stock/settings/old-taxi`: a 1920s taxi, vehicle, 288 wide and 126 tall.
+- `stock/settings/lamp-post`: lamp post, prop, 50 wide and 271 tall. Variant: `LIT` (the lamp on).
+- `stock/settings/fire-hydrant`: fire hydrant, prop, 42 wide and 60 tall.
+- `stock/settings/ash-can`: ash can, prop, 50 wide and 59 tall.
+- `stock/settings/garbage-can`: garbage can, prop, 56 wide and 55 tall.
+- `stock/settings/milk-bottles`: milk bottles, prop, 33 wide and 25 tall.
+- `stock/settings/pram`: pram, prop, 99 wide and 101 tall.
 - `stock/settings/shopping-cart`: shopping cart, prop, 65 wide and 68 tall.
 - `stock/settings/round-raft`: round raft, prop, 116 wide and 28 tall.
 - `stock/settings/crash-barrier`: crash barrier, prop, 250 wide and 50 tall.
@@ -109,11 +116,13 @@ A list of `{ "id": …, "use": …, "x": …, "y": … }`.
 
 `"actors": { "robin": { "use": "stock/cast/robin-the-grown-up", "variant": "STRIPES" }, "heron": { "use": "stock/animals/heron" } }`. The name is yours. Optional: `scale`, `variant`, and for a person `holds`: `{ "use": a prop's ID, "hand": "near" }`, a prop in the hand from the start.
 
+A car (`stock/settings/saloon-car`, `stock/settings/sports-car` or `stock/settings/old-taxi`) can be an actor too, to drive (see Actions). Give it `"driver": "robin"` to put Robin inside from the start; a driver needs no `start`, and nor does someone whose first action is `alight`. People inside show as heads in its windows. The sports car has one window, so it shows only its driver.
+
 `"start": { "heron": [1180, 1770] }` puts the actor's feet at `[x, y]`. To stand an actor on top of a piece, such as a rock ledge or a sofa, use `{ "on": "ledge", "x": 900 }`: the feet go on the piece's outline at that `x`, so you don't have to guess its height. Give that piece an `id`.
 
 ### Actions
 
-A list. Each action has an `actor` and a `verb`, and may have `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`. No other fields.
+A list. Each action has an `actor` and a `verb`, and may have `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`, `into`, `from`. No other fields.
 
 - `walk`: `to` must be a point `[x, y]`. The actor goes there in a straight line over `seconds`. Every `walk` needs a `to`; a walk without one is left out.
 - `stand`: stays where it is. With a `pose`, it holds that pose until another action changes it.
@@ -124,6 +133,9 @@ A list. Each action has an `actor` and a `verb`, and may have `to`, `seconds`, `
 - `take` (people only): `what` is the `id` of a piece in this scene, not its drawing ID. The piece must be a `stock/interiors/` drawing with no variant: a small thing to carry, such as the crisp packet or the golf bag. Nothing from `stock/settings/` can be picked up, such as the raft or the shopping cart; those stay where they are as pieces. The person walks to it if needed and picks it up.
 - `give` (people only): `to` is another actor's name. They must stand within 80 units of each other, and the other must not be walking at that moment. The giver doesn't walk, so place them close first.
 - `say`: a speech balloon. Needs `text`. `think`: a thought balloon. Needs `text`. Any actor on screen may say or think, an animal too; the balloon points to its head.
+- `drive` (cars only): `to` is an x, `road-left` or `road-right`. The car keeps its lane and turns its wheels. It needs a `street` place, with the car on the road (y 1700 to 1880; lanes at 1760 and 1840).
+- `park` (cars only): pulls in to the kerb (y 1720), moving to `to` if given. `stop` (cars only): stays put for `seconds`.
+- `board` (people only): `into` is a car actor's name. They walk to its door and get in. `alight`: `from` is the car's name, `to` a point `[x, y]`; they get out and walk there. The car must be standing still (a `stop`, or no action) for both. Inside, a person can only `say`, `think`, `stand` with no pose, and `alight`.
 - `facing`: `left` or `right`.
 - `seconds`: defaults to 3. A `say` or `think` without `seconds` lasts its reading time: 1.5 seconds plus 1 second for every 14 characters, at least 2.
 - `say` on any other action: a balloon said while that action plays. `caption` on any other action: a caption shown for that action's `seconds`.
@@ -152,7 +164,7 @@ The picture is always 16:9. Give every scene a camera.
 
 ## Rules to keep
 
-- Every scene has a `camera`, and every actor has a `start`.
+- Every scene has a `camera`, and every actor has a `start`, except a car's driver and someone whose first action is `alight`.
 - Use only the field names on this page. Words from other formats, such as `features`, `kind`, `shot`, `interior` or named spots like `"table"`, are wrong here.
 - Use only the drawing IDs listed, or ones the person pastes.
 - Your own words only. Don't quote a book, film, play or song.

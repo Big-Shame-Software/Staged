@@ -96,12 +96,12 @@ public enum HouseRecipeDraw {
         return out.map { (step: $0.0, index: $0.1, add: $0.2) }
     }
 
-    /// Drawing order: hair behind the head first, then legs and feet (behind garments, HouseStyle D-0086), then the
+    /// Drawing order: hair behind the head first, then legs and feet and a vehicle's far wheels (FORMAT-2 §15.3) (behind garments, HouseStyle D-0086), then the
     /// rest, then the near arm over the body and its garments (HouseStyle D-0126), each group in the order drawn.
     static func rank(_ part: String) -> Int {
         switch part {
         case "hair-back": return 0
-        case "leg-near", "leg-far", "foot-near", "foot-far": return 1
+        case "leg-near", "leg-far", "foot-near", "foot-far", "wheel-far": return 1
         case "arm-near", "garment-arm-near", "hand-near": return 3
         default: return 2
         }

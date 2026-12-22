@@ -1,0 +1,87 @@
+{
+  "format": "staging/2",
+  "title": "The Heron on the High Road",
+  "credit": "An original, written as the worked example in Staged's guide",
+  "catalogue": "../../Tests/house/catalogue",
+  "notes": "Uses house stock only. Three scenes: the bank, the road, the flat. Robin and Kit are the stock people.",
+  "opening": { "title": "The Heron on the High Road", "lines": ["An original"], "seconds": 3 },
+  "places": {
+    "bank": { "frame": "open", "time": "day", "env": { "water": [1610, 1700] } },
+    "road": { "frame": "street", "time": "sunset" },
+    "flat": { "frame": "room", "time": "lit", "room": { "wall": "plaster", "floor": "carpet" } }
+  },
+  "scenes": [
+    {
+      "id": "bank",
+      "title": "The heron leaves the river",
+      "place": "bank",
+      "camera": { "x": 520, "y": 1400, "w": 760 },
+      "pieces": [
+        { "id": "stage", "use": "stock/settings/landing-stage", "x": 560, "y": 1700 },
+        { "id": "raft", "use": "stock/settings/round-raft", "x": 980, "y": 1668 },
+        { "id": "reeds", "use": "stock/settings/reeds", "x": 820, "y": 1745 }
+      ],
+      "actors": {
+        "robin": { "use": "stock/cast/robin-the-grown-up", "variant": "STRIPES" },
+        "heron": { "use": "stock/animals/heron" }
+      },
+      "start": { "robin": [640, 1760], "heron": [1180, 1770] },
+      "actions": [
+        { "actor": "heron", "verb": "stand", "pose": "peck", "seconds": 2 },
+        { "actor": "heron", "verb": "walk", "to": [920, 1780], "seconds": 4 },
+        { "actor": "heron", "verb": "stand", "pose": "alert", "seconds": 3 },
+        { "actor": "robin", "verb": "say", "text": "Has anyone seen my raft?", "seconds": 3 },
+        { "actor": "robin", "verb": "walk", "to": [760, 1770], "seconds": 3 },
+        { "actor": "robin", "verb": "stand", "pose": "point", "seconds": 3, "say": "Oh. It's you." }
+      ],
+      "captions": [ { "text": "A splash.", "at": 6, "seconds": 2, "sound": true } ]
+    },
+    {
+      "id": "road",
+      "title": "The heron crosses the road",
+      "place": "road",
+      "card": { "title": "The high road", "lines": ["Later the same day"], "seconds": 3 },
+      "camera": { "x": 260, "y": 1300, "w": 1100 },
+      "pieces": [
+        { "use": "stock/settings/crash-barrier", "x": 380, "y": 1690 },
+        { "use": "stock/settings/saloon-car", "x": 300, "y": 1790 },
+        { "use": "stock/settings/sports-car", "x": 1060, "y": 1790, "flip": true }
+      ],
+      "actors": {
+        "kit": { "use": "stock/cast/kit-the-child", "variant": "SKIRT" },
+        "heron": { "use": "stock/animals/heron" }
+      },
+      "start": { "kit": [1180, 1600], "heron": [900, 1880] },
+      "actions": [
+        { "actor": "heron", "verb": "walk", "to": [760, 1640], "seconds": 6, "caption": "The traffic waits." },
+        { "actor": "kit", "verb": "stand", "pose": "point", "facing": "left", "seconds": 3 },
+        { "actor": "kit", "verb": "say", "text": "Look, a heron!", "to": "heron" },
+        { "actor": "driver", "verb": "say", "text": "Mind the bird!", "offstage": "right" }
+      ]
+    },
+    {
+      "id": "flat",
+      "title": "The heron finds the television",
+      "place": "flat",
+      "card": { "title": "That evening", "seconds": 3 },
+      "camera": { "fit": ["sofa", "tv", "kit"] },
+      "pieces": [
+        { "id": "sofa", "use": "stock/interiors/sofa", "x": 830, "y": 1800 },
+        { "id": "tv", "use": "stock/interiors/television", "x": 1080, "y": 1700, "variant": "ON" },
+        { "id": "crisps", "use": "stock/interiors/crisp-packet", "x": 1010, "y": 1815 }
+      ],
+      "actors": {
+        "kit": { "use": "stock/cast/kit-the-child", "variant": "SKIRT" },
+        "heron": { "use": "stock/animals/heron" }
+      },
+      "start": { "kit": [700, 1810], "heron": { "on": "sofa", "x": 900 } },
+      "actions": [
+        { "actor": "heron", "verb": "stand", "pose": "alert", "facing": "right", "seconds": 8 },
+        { "actor": "newsreader", "verb": "say", "text": "And a heron was seen on the high road today.", "offstage": "right" },
+        { "actor": "kit", "verb": "stand", "pose": "listen", "seconds": 4 },
+        { "actor": "kit", "verb": "think", "text": "I know where it went.", "seconds": 3 }
+      ],
+      "captions": [ { "text": "A window bangs shut.", "at": 5, "seconds": 2, "sound": true } ]
+    }
+  ]
+}

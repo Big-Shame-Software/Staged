@@ -25,6 +25,10 @@
     "wall": "plaster",
     "floor": "boards"
    }
+  },
+  "people": {
+   "frame": "open",
+   "time": "day"
   }
  },
  "scenes": [
@@ -183,6 +187,48 @@
      "use": "stock/interiors/crisp",
      "x": 1035,
      "y": 1818
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "title": "Stock: the people",
+   "place": "people",
+   "time": "day",
+   "camera": {
+    "x": 450,
+    "y": 1390,
+    "w": 800
+   },
+   "actors": {
+    "robin-the-grown-up": {
+     "use": "stock/cast/robin-the-grown-up"
+    },
+    "kit-the-child": {
+     "use": "stock/cast/kit-the-child"
+    }
+   },
+   "start": {
+    "robin-the-grown-up": [
+     760,
+     1780
+    ],
+    "kit-the-child": [
+     850,
+     1790
+    ]
+   },
+   "actions": [
+    {
+     "actor": "robin-the-grown-up",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "kit-the-child",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
     }
    ]
   }

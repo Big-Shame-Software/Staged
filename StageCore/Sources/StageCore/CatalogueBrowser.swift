@@ -97,7 +97,7 @@ public struct CatalogueBrowser {
 
         // House stock, by kind
         let stock = bundled.first { $0.id == "stock" }?.drawings ?? []
-        for s in sources where s != "cast" {
+        for s in sources {
             let gid = "stock:\(s)"
             let ds = stock.filter { $0.source == s }.map { $0.drawing(groupID: gid, catalogue: catalogue, use: .stock) }
             if !ds.isEmpty { out.append(CatalogueGroup(id: gid, section: .houseStock, title: sourceTitle(s), drawings: sorted(ds))) }

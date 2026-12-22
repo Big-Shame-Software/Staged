@@ -345,3 +345,28 @@ Source: D1 (D-0049)
 ## [idea] house-text-no-camera: Warn when a scene with text has no camera {area: Engine, tags: house, text, opened: 2026-12-21}
 Text in a house reel is sized to the picture's width (a letter is 2.4% of it). A scene with no `camera` shows the whole place as a strip about five times wider than tall, so balloons crowd and stack over the people. HouseStyle's cut reels have cameras since HS5 (one Plan 9 scene, u5, has none and no one to speak). `--check` could note a scene that has text and no camera.
 Source: D1 (D-0049), the engine's report
+
+## [idea] house-opened-catalogue: A house reel opened from a file finds its drawings in the on-device catalogue {area: Engine, tags: house, catalogue, opened: 2026-12-21}
+FORMAT-2 §13.3 says a reel the owner made looks in `Catalogue/`, but `HouseReel.catalogues` is never set, so a house reel opened with File ▸ Open finds drawings only through its own `"catalogue"` path. The guide tells people to keep a copy of the catalogue beside their reels. Setting the search folders (the app's bundled stock, then `Catalogue/`) would let a reel leave `catalogue` out, and would let it use the stock that added reels bring without copying files.
+Source: DOC1, found while writing the guide
+
+## [idea] house-place-words-unchecked: `--check` reports an unknown wall, floor or env word {area: Engine, tags: house, check, opened: 2026-12-21}
+A room's `wall` and `floor` words, and the fields inside `env`, `rain` and `snowfall`, are not checked: `"wall": "papr"` draws plaster and `--check` says nothing. The guide and the prompt list the words. A fallback line for each unknown word would catch a typo or a model's guess.
+Source: DOC1
+
+## [idea] house-stock-only-note: `--check` notes a reel of your own that names a production's drawing {area: Engine, tags: house, check, catalogue, opened: 2026-12-21}
+A reel you make should use stock only (FORMAT-2 §13.3, D-0044), but a reel whose `catalogue` points at the bundled catalogue can name any production's drawing (`plan-9/...`), and `--check` passes it. The guide says so. A note for a loose reel that uses a non-stock drawing would make the rule visible.
+Source: DOC1
+
+## [x] house-stock-people: House stock has people {area: Catalogue, tags: house, catalogue, stock, status: done, opened: 2026-12-21, closed: 2026-12-21}
+Closed: the owner chose to add two invented people; HouseStyle's HS8 re-filed Robin and Kit as `stock/cast/...` (D-0125), and DOC1 copied them into `Tests/house/`.
+House stock has no people, so a reel made from stock has animals, things and offstage voices but no one on screen. The guide and the LLM prompt say so. Proposed: HouseStyle exports its two invented, story-free house examples (Robin the grown-up, Kit the child) as stock under `house/`, which FORMAT-2 §13.2 already allows; the owner decides. HouseStyle's export, then a Staged re-copy.
+Source: DOC1, question to the PM (2026-12-21)
+
+## [idea] pack-manifest-tool: A command that writes a hand-made reel file's MANIFEST.json {area: Engine, tags: pack, opened: 2026-12-21}
+Someone making a `.stagedreel` by hand must write the SHA-256 of every file. The guide gives a one-line `python3` command. A `StageRender --pack-manifest <pack>` would be friendlier, and would sit beside `--check <pack>`.
+Source: DOC1
+
+## [idea] examples-house-checked: The gate checks the house worked example {area: Release, tags: examples, house, opened: 2026-12-21}
+`check-examples.sh` only looks at `Examples/*.reel`, which must match a bundled reel in `Resources/`, so the guide's house example (`Examples/house/`) is not bundled and not checked by the gate. A line running `StageRender --check` on `Examples/house/*.reel` would keep the example passing as the engine changes (D-0051).
+Source: DOC1

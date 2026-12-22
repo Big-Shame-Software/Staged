@@ -591,7 +591,7 @@ Made by: lead
 
 Date: 2026-12-20
 Status: Implemented
-Approval: Agent-selected, not user-approved
+Approval: User-approved (works, 2026-12-21)
 Made by: lead (Staged Coding, chunk X1s)
 
 **Decision:** `StageRender <reel> <outdir>` takes two optional flags.
@@ -605,6 +605,7 @@ Made by: lead (Staged Coding, chunk X1s)
 - `--width` works with `--samples`; `--t` does not, since the samples choose their own times.
 - Plan 9's scenes stand still today, so `--t` changes nothing in its pictures until house reels move (chunk M1).
 **Verified:** `RenderSizeTests`: Plan 9's first and last scenes at width 3600 and t 0 come out at the frame's own size and within D-0029's limit of `houseFrame(scene:t:0)` drawn directly; on the walking test reel `use`, t reaches the picture; without a width, a house still is byte-identical to before and 1280 wide, and a staging/1 reel ignores the width. `StageRender` on Plan 9 with `--width 3600 --t 0` wrote nine 3600-wide stills; without the flags, all 74 stills of the seven house reels are byte-identical to the build before the change; `check-parity.sh` 744 of 744.
+**Works (2026-12-21, DOC1):** HouseStyle's whole-chain check draws with `--width 3600 --t 0` in its StageRender stages and passed at FX1; DOC1 drew the worked example's stills with `--t 5` and a 1280-wide cover with `--width 1280`.
 
 ## D-0040 — House reels play poses over time, sit, take and give (FORMAT-2 §4.1, §4.4)
 
@@ -739,7 +740,7 @@ Made by: user, on the Staged PM's design (`FORMAT-2.md` §13 in the HouseStyle s
 
 Date: 2026-12-20
 Status: Implemented
-Approval: Agent-selected, not user-approved
+Approval: User-approved (works, 2026-12-21)
 Made by: lead (Staged Coding, chunk P2); `ReelPack.swift` and `PackStore.swift` built by implementation-specialist (Sonnet), reviewed by the lead and an independent reviewer (Sonnet)
 
 **Decision:** D-0042 (FORMAT-2 §13) is built as engine and command line, with no app UI and no network code.
@@ -768,6 +769,7 @@ Made by: lead (Staged Coding, chunk P2); `ReelPack.swift` and `PackStore.swift` 
 - The fixtures in `Tests/packs/` are made by `scripts/make-pack-fixtures.py` (never by hand). Plan 9's reel uses no stock, so the script places two house stock drawings (a television and a saloon car) in its scenes, and also builds a second good pack, `house-stock`, for the shared-stock tests. The stock-clash fixture is a version 2 of Plan 9, so it is offered as an update.
 - HouseStyle's P1 writes packs to this layout; the manifest format above is its contract.
 **Verified:** see the P2 hand-back in the tracker: `ReelPackTests`; the CLI on every fixture; an install, list and remove round trip; the gate; existing stills byte-identical.
+**Works (2026-12-21, DOC1):** the pack store is in daily use: P1's chain installs Plan 9's pack in its pack stage, the app's library adds and removes packs through it, and DOC1 built a reel file by hand from the guide, then ran `--check`, `--pack-install`, `--pack-list` and `--pack-remove` on a temporary store: `ok: pack heron-high-road version 1, 1 length(s), 10 drawing(s)`, installed, listed, and removed with its 10 stock drawings dropped.
 
 ## D-0044 — The Catalogue window and its read-only view of the pack store (G3)
 
@@ -1035,3 +1037,32 @@ Made by: lead (Staged Coding, chunk FX1 b), on the PM's brief and the owner's "Y
 - Text in a very short picture can be as small as 0.6 of the normal size.
 
 **Verified:** `scripts/gate.sh` PASS (277 passed, 0 failed; parity 744 of 744; Debug build). The 77 house stills are byte-identical to `cfce1cf`'s. `HouseTextTests` (55) checks wide strips, short pictures, the 0.6 floor, the offstage tip 0.4 letter in at each edge, and a 600-layout random sweep in which every part stays inside. `--check` is ok on `d1-text.reel` and on the bundled trailer. In the Debug player window, Plan 9's trailer u5 shows the arrow whole and inside; the owner accepted it (deck `fx1b-balloon-inside-2026-12-21`).
+
+## D-0051 — The house-reel guide's example and the LLM prompt: where they live
+
+Date: 2026-12-21
+Status: Implemented
+Approval: User-approved (works, 2026-12-21)
+Made by: lead (Staged Coding, chunk DOC1)
+
+**Decision:**
+- The worked example for writing a house reel is `Examples/house/the-heron-on-the-high-road.reel`, in a subfolder of `Examples/`. It names the source's catalogue with `"catalogue": "../../Tests/house/catalogue"`.
+- The ready-to-paste prompt for a language model is `docs/LLM-REEL-PROMPT.md`, in the repo and not in the app's Help, because it is copied whole into another program. Help ▸ Make your own reel names it and gives the write, check, fix loop.
+- The walk-through, the prompt loop and the reel-file (pack) guide are new sections of the existing Help page **Make your own reel** (and so of `docs/MAKING-A-REEL.md`), not a new page.
+**Why:** Every `Examples/*.reel` must match a bundled reel in `Resources/` (`check-examples.sh`), and every reel in `Resources/` is bundled and drawn by the parity check. A house example there would have bundled a new reel into the app and changed the parity count (744), which DOC1 must not do. The subfolder keeps it a plain file for readers. One Help page keeps one source for the guide and its Markdown copy (`build-help.py`).
+**Alternatives:** Bundle the example (changes the app and parity). Put it under `docs/`, where people look for text, not reels. A separate Help page for house reels (the page is long, but the reference at its end covers both formats).
+**Consequences:** The gate doesn't check the example; it was checked by hand (`StageRender --check`: ok, 3 scenes, no problems, 0 fallbacks). BACKLOG `examples-house-checked` proposes a gate line. The example uses house stock only, its people included (Robin and Kit, HouseStyle D-0125).
+**Verified:** `StageRender --check Examples/house/the-heron-on-the-high-road.reel` ok; the same reel with `"catalogue": "catalogue"` beside a copied catalogue ok; a `.stagedreel` built by hand from the guide's pack section passed `--check <pack>` and installed, listed and removed on a temporary store; `scripts/gate.sh` PASS (277 passed, parity 744 of 744, check-examples unchanged and passing); the example plays in the Debug player; the owner accepted the worked example, the Help page and the cold test's reel in deck `doc1-2026-12-21`.
+
+## D-0052 — The Catalogue window lists the stock people under House stock
+
+Date: 2026-12-21
+Status: Implemented
+Approval: User-approved (works, 2026-12-21)
+Made by: lead (Staged Coding, chunk DOC1), on the PM's scope
+
+**Decision:** `CatalogueBrowser.load` builds House stock from every source, `cast` included, so the stock people (`stock/cast/robin-the-grown-up`, `stock/cast/kit-the-child`, HouseStyle D-0125) show as a **Cast** group, first, with **Copy ID**. It refines D-0044 (G3), which left stock `cast` out because stock was then read as having no people; D-0044 itself is unchanged.
+**Why:** The owner chose to add two invented people to stock (HouseStyle HS8). A reel of your own can use them, so the window that offers drawings for reels must list them.
+**Alternatives:** Leave them out of the window and give their IDs only in the guide (people can't find them by looking).
+**Consequences:** House stock shows 25 drawings in four groups (Cast, Settings, Interiors, Animals). The productions' sections are unchanged.
+**Verified:** `CatalogueBrowserTests` (11 tests, 0 failures), with House stock's groups `["Cast", "Settings", "Interiors", "Animals"]`, 25 drawings, and a Cast group of exactly Robin and Kit; the window itself in the Debug build, where the owner accepted House stock ▸ Cast in deck `doc1-2026-12-21`.

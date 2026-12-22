@@ -15,7 +15,7 @@ Choose a page:
 - [Your library](library.html): the shelf of reels, play one, add one from a reel file, and remove one.
 - [Your own reels](your-reels.html): open a reel file, and what a message about a file means.
 - [The Catalogue](catalogue.html): every drawing that comes with Staged, and which ones a reel of yours can use.
-- [Make your own reel](make-your-own-reel.html): write a reel of your own, from any source, and check it.
+- [Make your own reel](make-your-own-reel.html): write a reel of your own, from any source, in the house style or the older look; have a language model write one; check it; and make a reel file to share.
 - [Settings](settings.html): the one setting, and what Staged remembers.
 - [Limitations](limitations.html): what the app does not do yet.
 

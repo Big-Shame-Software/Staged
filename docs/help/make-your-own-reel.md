@@ -15,6 +15,8 @@ You can build a reel from any source: a silent film, a comic, a book, a family s
 
 You need a text editor that keeps plain text, such as TextEdit set to plain text, or any code editor. You do not need Xcode for this part.
 
+There are two kinds of reel. This page starts with the older kind, `staging/1`, drawn in the look of *The Cabin on the Cliff*. To make a reel in the house style from the drawings in the Catalogue, the look of *Plan 9 from Outer Space*, go to **Write a house reel** below. You can also have a language model write one for you; that is in the same part.
+
 ## Scenes
 
 ### The smallest reel
@@ -250,74 +252,172 @@ At night, someone inside a house shows as a dark figure in the lit window of tha
 
 You should see: a dark figure in the lit window of the house, after someone has gone in.
 
-## House reels
+## Write a house reel
 
-A house reel draws its people, animals and things from a catalogue of drawings, the house style Staged shares with HouseStyle. It uses the format `staging/2`, and its places have a `frame`. Everything else on this page still works the same in a `staging/1` reel.
+A house reel is drawn in the house style, the look of the reels that come with Staged, such as *Plan 9 from Outer Space*. You don't draw anything. You pick finished drawings from the catalogue, put them in places, and say what happens. The format is `staging/2`. The older format above (`staging/1`) still works, but it has its own look and none of these drawings.
 
-### A catalogue
+This part of the guide follows one finished example, **The Heron on the High Road**, from start to end. It is in the Staged source as `Examples/house/the-heron-on-the-high-road.reel`. Open it in a text editor and read it beside this guide.
 
-A catalogue is a folder with a `recipes` folder inside it. Each drawing in it has a path of three names: the production, the source and the drawing's own name, for example `treasure-island/cast/jim-hawkins`. Put `"catalogue"` at the top of the reel, with the catalogue folder's path from the reel's own folder:
+### What you need
+
+- The Staged source folder, with the check tool built (see **Checking a reel** above).
+- A text editor that saves plain text.
+- The catalogue folder. It is in the Staged source at `Tests/house/catalogue`. The app holds the same drawings.
+
+Make a folder for your reels, and copy the catalogue folder into it, so you have `My reels/catalogue`. Your reel then names it with `"catalogue": "catalogue"`, and the folder works wherever you move it.
+
+You should see: inside `My reels/catalogue`, a file called `catalogue.json` and a folder called `recipes`.
+
+### Find drawings
+
+A drawing's ID has three names joined by `/`: where it comes from, what kind it is, and its own name. For example, `stock/interiors/sofa`.
+
+1. In Staged, choose **Window ▸ Catalogue**, or press **⇧⌘C**.
+
+    You should see: the Catalogue window, with **House stock** at the top of the list on the left.
+
+2. Click a drawing under **House stock**, then click **Copy ID**.
+
+    You should see: the button reads **Copied**. Paste the ID into your reel as the drawing's `use`.
+
+The inspector also shows the drawing's size in house units. Use it to place things: a sofa is 162 wide and 58 tall.
+
+What a reel of yours can use:
+
+- **House stock** (`stock/...`): people and ordinary things with no story attached. Two people, Robin and Kit; a road's cars and barrier; a waterside's reeds, raft and landing stage; rock and rope bridges; a room's furniture and television; and a heron. Use them in any reel.
+- **Stock from reels you add**: listed under **From reels** in the Catalogue window, also with `stock/` IDs. To use one, copy its file from the reel file's `catalogue/recipes/stock/` folder into the same place in your own `catalogue` folder.
+- **Not the house productions.** Their drawings (IDs that start with a production's name, such as `plan-9/...`) belong to that production. The check doesn't stop you naming one, but a reel you make shouldn't use them.
+
+
+### Places
+
+Each place has a `frame` and a `time`. The frame is the kind of place:
+
+- `open`: open land, with the horizon at a height of 1450. Give it `"env": { "water": [top, bottom] }` for a band of water, as in the example (`[1610, 1700]`).
+- `street`: a pavement from 1450 to 1690, then a road down to 1880.
+- `room`: a back wall that meets the floor at 1660. Give it `"room": { "wall": …, "floor": … }`. Walls are `plaster`, `stone`, `framing`, `rock`, `paper` or `metal`. Floors are `boards`, `flags`, `earth`, `carpet` or `plate`.
+
+The time is `day`, `sunset`, `night`, `storm`, `dim` or `lit`. A room is usually `lit` or `dim`. A scene can give its own `time` to change it for that scene only.
+
+Rain and snow are `"rain": { "density": 1 }` and `"snowfall": { "density": 1 }` on a place. Leave them out for clear weather.
+
+The check reports a wrong frame or time. It doesn't report a wall or floor word it doesn't know: that is drawn as plaster or boards. Copy those words from this page.
 
 ```json
-"catalogue": "../catalogue"
-```
-
-### The smallest house reel
-
-```json
-{
-  "format": "staging/2",
-  "title": "The Candle",
-  "credit": "An original by you",
-  "catalogue": "../catalogue",
-  "places": {
-    "inn": { "frame": "room", "time": "lit", "room": { "wall": "stone", "floor": "flags" } }
-  },
-  "scenes": [
-    {
-      "id": "one",
-      "place": "inn",
-      "camera": { "x": 360, "y": 1360, "w": 880 },
-      "actors": {
-        "jim": { "use": "treasure-island/cast/jim-hawkins",
-                 "holds": { "use": "treasure-island/interiors/candle", "hand": "near", "glow": true } }
-      },
-      "start": { "jim": [400, 1780] },
-      "actions": [
-        { "actor": "jim", "verb": "walk", "to": [650, 1780], "seconds": 3 },
-        { "actor": "jim", "verb": "stand", "seconds": 2, "pose": "point" }
-      ]
-    }
-  ]
+"places": {
+  "bank": { "frame": "open", "time": "day", "env": { "water": [1610, 1700] } },
+  "road": { "frame": "street", "time": "sunset" },
+  "flat": { "frame": "room", "time": "lit", "room": { "wall": "plaster", "floor": "carpet" } }
 }
 ```
 
-What the new words do:
+### Pieces: things that stand still
 
-- **frame** is the kind of place: `open` land, a `street`, or a `room`. **time** is `day`, `sunset`, `night`, `storm`, `dim` or `lit`.
-- **use** names a drawing in the catalogue. A person always gets the house head.
-- **pieces** are things that stand still in the scene, each with a `use`, an `x` and a `y`. The `x` is the drawing's left edge and the `y` is where it stands.
-- **holds** puts a prop in a person's `near` or `far` hand, by the prop's own grip. A prop with `"glow": true` lights up.
-- **on** stands a piece, or an actor's `start`, on top of another piece, following its outline, curves and all. For example: `"start": { "tai": { "on": "couch", "x": 700 } }`.
-- **pose** holds a person in one of the house poses, such as `point`, `plead` or `kneel`, while they `stand`.
+A piece is a drawing that stays put. Give it a `use`, an `x` and a `y`. The `x` is its left edge. The `y` is the line it stands on. Both are in house units, where a grown-up is about 115 tall. A piece that needs a name, so the camera or an actor can point at it, gets an `id`.
 
-You should see: Jim walks into the room with a lit candle, stops, and points.
+```json
+"pieces": [
+  { "id": "sofa", "use": "stock/interiors/sofa", "x": 830, "y": 1800 },
+  { "id": "tv", "use": "stock/interiors/television", "x": 1080, "y": 1700, "variant": "ON" }
+]
+```
 
-### What reels can say
+- A larger `y` is nearer the front, and is drawn over things behind it. In the example, the heron at 1880 walks in front of the cars at 1790. At 1720 it would have looked as if it stood on a car's roof.
+- `flip: true` turns a drawing to face the other way. `scale` makes it larger or smaller.
+- `variant` picks another look the drawing has. In house stock, only the television has one: `ON`.
+- `on` stands a piece on another piece's outline: `{ "use": …, "on": "sofa", "x": 900 }`.
+
+### Actors and what they do
+
+An actor is a drawing that moves. Name it, give it a `use`, a `start` and some `actions`:
+
+```json
+"actors": { "heron": { "use": "stock/animals/heron" } },
+"start": { "heron": [1180, 1770] },
+"actions": [
+  { "actor": "heron", "verb": "stand", "pose": "peck", "seconds": 2 },
+  { "actor": "heron", "verb": "walk", "to": [900, 1770], "seconds": 4 }
+]
+```
+
+- `start` is `[x, y]` for the actor's feet, or `{ "on": a piece's id, "x": … }` to stand on top of a piece, as the heron does on the sofa. With `on`, Staged finds the piece's top at that `x`, so you don't have to work out its height.
+- `walk` goes in a straight line to `to`, which is `[x, y]`, over `seconds`.
+- `stand` stays put. With a `pose`, it holds that pose. An animal's poses are `alert`, `fly`, `graze`, `lie`, `peck`, `run`, `sit`, `sniff`, `stand` and `walk`.
+- `facing` is `left` or `right`.
+- `seconds` is 3 if you leave it out.
+
+One actor's actions happen one after another. Different actors act at the same time. A scene lasts as long as its busiest actor, voices included. To have two actors take turns, give the one who answers a `stand` first, as long as the other's line lasts.
+
+### People: Robin and Kit
+
+House stock has two people, made up for the house style and free to use in any reel:
+
+- `stock/cast/robin-the-grown-up`: a grown-up, 115 tall. Variants: `DRESS`, `PANTS`, `SLEEVES`, `STRIPES`.
+- `stock/cast/kit-the-child`: a child, 83 tall. Variants: `SKIRT`, `CHEVRON`.
+
+A variant changes their clothes, so the same person looks the same from scene to scene when you give the same `variant` each time. Each person has the plain house head. Kit's third variant, `CAP`, shows no cap yet, so leave it out.
+
+Two people is not many. Two actors may use the same drawing in one scene, told apart by their variants, and the rest of a story's people can speak from off the picture (see **Words on screen**).
+
+```json
+"actors": {
+  "robin": { "use": "stock/cast/robin-the-grown-up", "variant": "STRIPES" },
+  "kit": { "use": "stock/cast/kit-the-child", "variant": "SKIRT" }
+},
+"start": { "robin": [640, 1760], "kit": [1180, 1600] },
+"actions": [
+  { "actor": "robin", "verb": "walk", "to": [760, 1770], "seconds": 3 },
+  { "actor": "robin", "verb": "stand", "pose": "point", "seconds": 3, "say": "Oh. It's you." },
+  { "actor": "kit", "verb": "say", "text": "Look, a heron!", "to": "heron" }
+]
+```
+
+What a person can do, beyond walking and standing:
+
+- **Poses**, held while they `stand`: `advance`, `climb`, `kneel`, `listen`, `plead`, `point`, `recoil`, `shelter`, `sit` and `threaten`. A pose eases in, and stays until another action changes it.
+- **sit** with `on` and a seat piece's `id`, such as a sofa, an office chair or a swivel stool. The person walks to it, turns and sits, and stays seated until they next walk. With no `on`, they sit on the ground where they are.
+- **take** with `what` and a piece's `id`: the person walks to it if it is out of reach, bends, and picks it up in the near hand. Give the piece the person's `scale` if you changed it. Take small things only: a car or the shopping cart stays a piece.
+- **give** with `to` and another actor's name: the prop passes from the giver's hand to the other's. It works only when they stand within 80 units of each other and the other isn't walking at that moment; otherwise it stays a gesture, and `--check` says why. The giver never walks to the other, so place them close first.
+- **holds** on an actor puts a prop in their hand from the start: `"holds": { "use": "stock/interiors/crisp-packet", "hand": "near" }`.
+
+`StageRender --check` prints a note, not a problem, when a walk passes through a seat or a reach falls short. Read the notes: they usually mean a person is in the wrong place.
+
+### The camera
+
+The camera says what part of the place is in the picture. The picture is always 16:9.
+
+```json
+"camera": { "x": 260, "y": 1300, "w": 1100 }
+```
+
+- `x` and `y` are the top-left corner, and `w` is the width. The picture is `w × 9 ÷ 16` tall, so this one runs down to 1919.
+- Check that the bottom (`y + w × 9 ÷ 16`) is a little below the lowest feet and the lowest piece, so nothing is cut off, and that the top shows enough sky or wall.
+- When a grown-up is in the picture, make `w` at least 680. A grown-up then takes up at most 30% of the picture's height, which is the house rule.
+
+The easier way is to name what must be in the picture, and let Staged frame it:
+
+```json
+"camera": { "fit": ["sofa", "tv"] }
+```
+
+`fit` takes pieces' `id`s and actors' names. It frames them at 16:9, follows the 30% rule by itself, and adds a margin (`pad`, 0.5 by default, in grown-up heights). An actor named in `fit` is followed: the camera moves as it walks. For a camera that stays still, name only pieces, or give `x`, `y` and `w`. A `fit` on one small thing shows a picture at least 383 units tall around it, which may be all ground and no sky.
+
+You should see: every scene filled edge to edge, with no bare paper. A scene with no camera shows the whole place, which is usually a long thin strip.
+
+### Words on screen
 
 A house reel can put words on screen: speech and thought balloons, title cards, and captions along the bottom. The lettering is the same everywhere: dark plum letters on paper.
 
 ```json
-"opening": { "title": "The Candle", "lines": ["An original by you"], "seconds": 3 },
+"opening": { "title": "The Heron on the High Road", "lines": ["An original"], "seconds": 3 },
 "scenes": [
   {
-    "id": "one",
-    "card": { "title": "Act One", "lines": ["Late, at the inn"], "seconds": 4 },
-    "captions": [ { "text": "A door bangs upstairs.", "at": 1, "seconds": 3, "sound": true } ],
+    "id": "road",
+    "card": { "title": "The high road", "lines": ["Later the same day"], "seconds": 3 },
+    "captions": [ { "text": "A splash.", "at": 6, "seconds": 2, "sound": true } ],
     "actions": [
-      { "actor": "jim", "verb": "walk", "to": [650, 1780], "seconds": 3, "say": "Is anyone there?" },
-      { "actor": "jim", "verb": "think", "text": "It must be the wind." },
-      { "actor": "cook", "verb": "say", "text": "Only me, lad.", "offstage": "right" }
+      { "actor": "heron", "verb": "walk", "to": [760, 1640], "seconds": 6, "caption": "The traffic waits." },
+      { "actor": "driver", "verb": "say", "text": "Mind the bird!", "offstage": "right" }
     ]
   }
 ]
@@ -325,17 +425,133 @@ A house reel can put words on screen: speech and thought balloons, title cards, 
 
 - **say** shows a speech balloon with a tail to the speaker's head, and **think** a thought balloon with a trail of small rings. `text` is the words. Each balloon stays up for its reading time: 1.5 seconds plus 1 second for every 14 characters (spaces count), and at least 2 seconds. A `seconds` of your own wins.
 - A balloon holds up to 140 characters. Longer text is split at the ends of sentences into balloons that follow one another, and `StageRender --check` says so in a note.
-- **to** names another actor in the scene, and the speaker turns to face them.
-- **offstage** is `left` or `right`: a voice from off that side of the picture. The balloon stands near that edge with an arrow pointing off the picture, and its `actor` doesn't need to be in the scene.
-- Any other action can carry **say** too, said while it plays, or **caption**, shown for as long as it lasts.
+- Any actor on screen can say or think, an animal too. **to** names another actor in the scene, and the speaker turns to face them.
+- **offstage** is `left` or `right`: a voice from off that side of the picture. The balloon stands near that edge with an arrow pointing off the picture, and its `actor` doesn't need to be in the scene. One voice's lines follow one another, but two different voices both start at the beginning of the scene. To have one answer the other, use one voice, or a caption with an `at`.
+- Any other action can carry **say** too, said while it plays, or **caption**, shown for as long as the action lasts.
 - **card** shows full screen before the scene, with a `title` and any `lines`, for `seconds` (4 if you leave it out). **opening** does the same once, before the first scene.
 - **captions** run along the bottom of the picture. `at` counts seconds from the start of the scene, after its card. A caption with `"sound": true` shows in square brackets, in italics.
 - **notes** at the top of the reel is for your own working notes. Staged keeps it and never shows it.
 - Limits, so text always fits: a caption holds 200 characters, a card's title 60, and a card has at most 3 lines of 80 characters. `StageRender --check` reports anything longer, and the rest is left out.
 
-Balloons stay inside the picture and never cover each other: a later balloon moves up, or beside. If they can't all fit, `StageRender --check` says when, and the nearest place is used. Give a scene with words a `camera`, so the picture is about as tall as a screen.
+Balloons stay inside the picture and never cover each other: a later balloon moves up, or beside. If they can't all fit, `StageRender --check` says when, and the nearest place is used.
 
-You should see: the opening card, then the Act One card, then Jim asking his question as he walks, a thought, the cook's voice from the right, and the caption [A door bangs upstairs.] along the bottom.
+You should see: in the example, the opening card, Robin asking about the raft, and the caption *[A splash.]* along the bottom.
+
+### Check it, read what it says, fix it
+
+Check the reel from the Staged folder, giving your reel's path:
+
+```bash
+StageCore/.build/release/StageRender --check "My reels/my-reel.reel"
+```
+
+Each line starts with what it is:
+
+- **problem:** something is wrong. The line names the scene and the item, and says what was done instead, such as "it is left out". Fix every problem.
+- **note:** something you may want to know, such as a balloon split in two. Notes don't stop a reel.
+- The last line is `ok:` with no problems, or `not ok:` with the count.
+
+Here is a real one, from writing the example. The flat scene's caption started at 4 seconds and lasted 2, but the scene's actions ended sooner:
+
+```text
+problem: scene flat caption 1: runs past the end of the scene (to 6 seconds; the scene's actions last 4.64286); it is cut at the end
+```
+
+The fix was to make the heron's last `stand` longer, so the scene lasts long enough for the caption.
+
+Problems you are likely to meet, and their fixes:
+
+- **is not in the catalogue**: the `use` is misspelled, or the `catalogue` path doesn't lead to your catalogue folder. Copy the ID again with **Copy ID**.
+- **a walk needs a "to" of [x, y]**: a walk's `to` is a point, not a name.
+- **names …, who is not an actor in this scene**: an action names someone missing from `actors`. Add them, or give the line `offstage` to make it a voice.
+- **"…" is not used here; it is ignored**: a field that doesn't belong there, often a `staging/1` word such as `features` or `shot`.
+- **has no start; it is left out**: every actor needs a `start`.
+- **camera fit names …, which is not a piece or an actor**: give that piece an `id`.
+
+The check doesn't see everything. It can't tell that a heron looks as if it stands on a car, or that the camera shows mostly wall. To look, draw one picture of each scene:
+
+```bash
+StageCore/.build/release/StageRender "My reels/my-reel.reel" stills --t 5
+```
+
+You should see: a `stills` folder with one picture per scene, five seconds into each.
+
+### Open it in Staged
+
+1. Choose **File ▸ Open…**, or press **⌘O**.
+2. Choose your `.reel` file, then click **Open**.
+
+    You should see: the reel in the player, listed under **Opened**, paused at its first scene. Press **Space** to play it.
+
+If Staged can't open it, run the check again: it names what is wrong. See [Your own reels](your-reels.html) for more about opened files.
+
+### Lengths: trailer, summary, abridged and full
+
+A reel you open from a file is one reel. A reel file you add to the library (a `.stagedreel`, below) can hold up to four lengths of the same story, and the reader picks one before it plays:
+
+- **trailer**: one to two minutes. It never gives anything away: no ending, no twist, no fate of a main character, nothing past the turn in the story.
+- **summary**: the turning points, five to ten minutes.
+- **abridged**: the main storyline, about half the full length.
+- **full**: everything.
+
+Each length is a reel of its own, written as above. Shorter lengths usually keep the same places and actors, with fewer scenes, and a `card` to bridge a gap ("Three days later").
+
+### Have a language model write it
+
+A language model can write a whole reel, if it is given the rules. The Staged source has a prompt ready to paste: `docs/LLM-REEL-PROMPT.md`. It holds the format, the drawing IDs a reel may use, and the rules to keep.
+
+1. Open `docs/LLM-REEL-PROMPT.md` and copy everything below its first line.
+2. Paste it to the model, and add your story in a sentence or two at the end, where it says.
+
+    You should see: the model answers with one block of JSON.
+
+3. Save that block as a `.reel` file in your reels folder, and run the check.
+4. If the check reports problems, paste its whole output back to the model and ask for the corrected reel. Then check again.
+
+Expect a few rounds. When it passes, draw the stills and look at them, because the check can't judge how a picture looks.
+
+What models tend to get wrong:
+
+- Words from the older format, such as `features`, `kind`, `shot`, or named spots like `table`. A house reel uses points `[x, y]`.
+- Drawing IDs that aren't in the list, or IDs from a house production.
+- Captions or balloons that outlast the scene's actions.
+- An actor with no `start`, or a line said by someone who isn't in the scene, with no `offstage`.
+- Two pieces at the same `y`, one over the other, or an actor whose `y` puts it on top of a car.
+- A trailer that gives the ending away.
+
+### Make a reel file to share
+
+A reel file (`.stagedreel`) is a folder that Finder shows as one file. It holds a story's lengths, every drawing they use, a cover and a list of checksums. Adding and removing one is in [Your library](library.html).
+
+```text
+The Heron on the High Road.stagedreel/
+  pack.json
+  reels/trailer.reel        (and summary.reel, abridged.reel, full.reel: the lengths you have)
+  catalogue/catalogue.json
+  catalogue/recipes/...     (every drawing the reels use)
+  cover.png
+  MANIFEST.json
+```
+
+- **pack.json**: `format` is `reel-pack/1`. `id` is a short name in lower-case letters, digits and hyphens (not `stock` or `house`). `version` is a whole number from 1, raised every time you change the file. `title`, `credit`, `licence` (`null`, or the text that covers the reel's own drawings) and `needs` (the lowest Staged version, such as `"0.1"`). `lengths` is a list of one to four, in the order trailer, summary, abridged, full, each written as `{ "length": "trailer", "reel": "reels/trailer.reel", "seconds": 95, "spoilers": false }`. `seconds` is the running time. `spoilers` says whether that length gives the ending away. A trailer must say `false`.
+- **reels**: one house reel per length, named after the length, each with `"catalogue": "../catalogue"`.
+- **catalogue**: every drawing the reels use, stock ones too, so the reel file plays on its own. `catalogue.json` is `house-catalogue/1`: a `productions` list, each with a `drawings` list, each drawing with its `recipe` path and `"share": "stock"` or `"share": "specific"`. Stock drawings keep their `stock/` IDs and have no licence. Drawings of your own go under your `id`.
+- **cover.png**: a PNG picture, 1280 pixels wide.
+- **MANIFEST.json**: `{ "format": "reel-pack-manifest/1", "files": { … } }`, the SHA-256 checksum of every other file, by its path inside the folder. Write it last, and again after any change. This command, run inside the `.stagedreel` folder, writes it:
+
+```bash
+python3 -c 'import hashlib,json,os; f={os.path.relpath(os.path.join(d,n)):hashlib.sha256(open(os.path.join(d,n),"rb").read()).hexdigest() for d,_,ns in os.walk(".") for n in ns if n!="MANIFEST.json"}; json.dump({"format":"reel-pack-manifest/1","files":dict(sorted(f.items()))},open("MANIFEST.json","w"),indent=1)'
+```
+
+Check the whole reel file before you add it:
+
+```bash
+StageCore/.build/release/StageRender --check "My reels/The Heron on the High Road.stagedreel"
+```
+
+It checks what Staged checks when you add one: plain files only, and nothing that leads outside the folder; the size limits (200 MB, 5,000 files); every checksum; `pack.json`; that the trailer is spoiler-free; that every reel passes the reel check; that every drawing the reels use is in the folder; that stock drawings have no licence; and the cover.
+
+You should see: a last line that starts `ok: pack`, with the number of lengths and drawings.
 
 ### Licences
 

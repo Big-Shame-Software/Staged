@@ -2,6 +2,7 @@
  "format": "house-recipe/1",
  "name": "Robin the grown-up",
  "kind": "person",
+ "moves_by": "walk",
  "body_colour": "#DF565F",
  "canvas": [
   1000,
@@ -9,6 +10,10 @@
  ],
  "ground": 980,
  "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 35,
+  "h": 115
+ },
  "variants": [
   "DRESS",
   "PANTS",
@@ -17,13 +22,6 @@
  ],
  "pieces": [
   {
-   "id": "bar",
-   "name": "block",
-   "path": "M0 0H100V100H0Z",
-   "fill": true,
-   "stroke_width": 0
-  },
-  {
    "id": "dot",
    "name": "round dot",
    "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
@@ -31,23 +29,23 @@
    "stroke_width": 0
   },
   {
-   "id": "peak",
-   "name": "pointed hill",
-   "path": "M0 100L50 0L100 100Z",
-   "fill": true,
-   "stroke_width": 0
-  },
-  {
-   "id": "tee",
-   "name": "cap and stem",
-   "path": "M0 0H100V28H63V100H37V28H0Z",
-   "fill": true,
-   "stroke_width": 0
-  },
-  {
    "id": "pill",
    "name": "rounded stick",
    "path": "M25 0H75A25 25 0 0 1 100 25V75A25 25 0 0 1 75 100H25A25 25 0 0 1 0 75V25A25 25 0 0 1 25 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "pointed hill",
+   "path": "M0 100L50 0L100 100Z",
    "fill": true,
    "stroke_width": 0
   }
@@ -338,8 +336,8 @@
    ]
   }
  ],
- "approved": {
-  "date": "2026-12-18",
-  "deck": "house-examples-2026-12-18-4"
+ "house_head": {
+  "skin": "skin2",
+  "top": "short"
  }
 }

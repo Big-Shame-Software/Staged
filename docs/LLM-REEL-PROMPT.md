@@ -1,0 +1,303 @@
+# A prompt for having a language model write a house reel
+
+Copy everything below the line into a language model, then add your story where the last section says. Save its answer as a `.reel` file in your reels folder, beside your copy of the catalogue folder, and check it with `StageRender --check`. If the check reports problems, paste its whole output back to the model and ask for the corrected reel. The guide (Help ▸ Make your own reel, or `docs/MAKING-A-REEL.md`) explains each step.
+
+---
+
+You are writing a reel for Staged, a Mac app that plays short animated pieces in a fixed drawing style. A reel is one JSON object. Staged draws it from finished drawings in a catalogue; you never draw anything. Follow every rule below exactly. Staged's checker reports anything else as a problem.
+
+## What to send back
+
+- One JSON object, the whole reel, and nothing else: no comments, no trailing commas, no text before or after it.
+- When you are given checker output, send back the whole corrected reel, not only the changed parts. Fix every line that starts with `problem:`. Lines that start with `note:` are advice.
+
+## The top of the reel
+
+```json
+{
+  "format": "staging/2",
+  "title": "…",
+  "credit": "…",
+  "catalogue": "catalogue",
+  "opening": { "title": "…", "lines": ["…"], "seconds": 3 },
+  "places": { … },
+  "scenes": [ … ]
+}
+```
+
+- `format` is exactly `"staging/2"`. `catalogue` is exactly `"catalogue"`.
+- `title` is the reel's name. `credit` is one line saying what it is, such as "An original".
+- `opening` is optional: a title card shown once before the first scene.
+- `notes` is optional: any working notes. Staged never shows them.
+- No other top-level fields.
+
+## Units
+
+Positions are in house units. `x` runs left to right. `y` runs top to bottom, so a larger `y` is lower in the picture and nearer the viewer. A grown-up is about 115 tall. Things stand on their `y`.
+
+## Places
+
+`places` is a block of named places. Each has a `frame` and a `time`, and may have the fields below. No other fields.
+
+- `frame`: `open`, `street` or `room`.
+  - `open`: open land. The horizon is at y 1450; stand things on the ground from about y 1650 to 1880. Optional `"env": { "water": [top, bottom] }` draws a band of water, for example `[1610, 1700]`; things on the bank stand below its bottom edge, and a raft floats inside it.
+  - `street`: a pavement from y 1450 to 1690, then a road from 1690 to 1880. Cars stand on the road (y 1750 to 1880).
+  - `room`: the back wall meets the floor at y 1660. Stand furniture and actors from about y 1680 to 1880. Optional `"room": { "wall": "plaster", "floor": "boards" }`. Walls: `plaster`, `stone`, `framing`, `rock`, `paper`, `metal`. Floors: `boards`, `flags`, `earth`, `carpet`, `plate`. Use only these words.
+- `time`: `day`, `sunset`, `night`, `storm`, `dim` or `lit`. Rooms are usually `lit` or `dim`.
+- `rain` or `snowfall`: optional, `{ "density": 1 }`.
+
+## Drawings you may use
+
+Use only these IDs, spelled exactly. Sizes are width and height in house units.
+
+- `stock/settings/saloon-car`: saloon car, vehicle, 300 wide and 100 tall.
+- `stock/settings/sports-car`: sports car, vehicle, 280 wide and 82 tall.
+- `stock/settings/shopping-cart`: shopping cart, prop, 65 wide and 68 tall.
+- `stock/settings/round-raft`: round raft, prop, 116 wide and 28 tall.
+- `stock/settings/crash-barrier`: crash barrier, prop, 250 wide and 50 tall.
+- `stock/settings/reeds`: reeds, prop, 43 wide and 86 tall.
+- `stock/settings/landing-stage`: landing stage, building, 224 wide and 59 tall.
+- `stock/settings/rope-bridge`: rope bridge, building, 326 wide and 80 tall.
+- `stock/settings/rope-bridge-broken`: broken rope bridge, building, 335 wide and 80 tall.
+- `stock/settings/rock-arch`: rock arch, building, 304 wide and 238 tall.
+- `stock/settings/rock-ledge`: rock ledge, building, 230 wide and 165 tall.
+- `stock/interiors/glass-desk`: glass desk, prop, 132 wide and 50 tall.
+- `stock/interiors/office-chair`: office chair, prop, 46 wide and 73 tall.
+- `stock/interiors/swivel-stool`: swivel stool, prop, 32 wide and 43 tall.
+- `stock/interiors/computer-bench`: computer bench, prop, 190 wide and 102 tall.
+- `stock/interiors/equipment-rack`: equipment rack, prop, 44 wide and 126 tall.
+- `stock/interiors/golf-bag`: golf bag, prop, 19 wide and 64.5 tall.
+- `stock/interiors/sofa`: sofa, prop, 162 wide and 58 tall.
+- `stock/interiors/television`: television, prop, 50 wide and 45 tall. Variant: `ON` (the screen lit).
+- `stock/interiors/crisp-packet`: crisp packet, prop, 10 wide and 14 tall.
+- `stock/interiors/crisp`: one crisp, prop, 5.9 wide and 2.6 tall.
+- `stock/interiors/tunnel-mouth`: tunnel mouth, building, 320 wide and 240 tall.
+- `stock/animals/heron`: heron, animal, 60 wide and 64 tall.
+- `stock/cast/robin-the-grown-up`: Robin, a grown-up person, 35 wide and 115 tall. Variants: `DRESS`, `PANTS`, `SLEEVES`, `STRIPES`.
+- `stock/cast/kit-the-child`: Kit, a child, 29 wide and 83 tall. Variants: `SKIRT`, `CHEVRON`. (Don't use `CAP`: it shows no cap.)
+
+The two people, the heron, and anything you choose to move, are the actors. A story's other characters can be voices from off the picture, or a second Robin or Kit in a different variant. Keep one variant per character through the whole reel, so they look the same in every scene.
+
+The person running this may paste more IDs from Staged's Catalogue window (**Copy ID**). Those may be used too. Never invent an ID.
+
+## Scenes
+
+`scenes` is a list, played in order. Each scene has these fields and no others:
+
+- `id`: a short name, different for every scene.
+- `title`: optional, shown in the scene list.
+- `place`: the name of one of the reel's places.
+- `time`: optional, overrides the place's time for this scene.
+- `camera`: required in practice (see Camera).
+- `pieces`: things that stand still.
+- `actors`: things that move or speak on screen.
+- `start`: where each actor begins. Every actor needs one.
+- `actions`: what happens, in order.
+- `card`: optional, a title card before the scene.
+- `captions`: optional, text along the bottom.
+
+### Pieces
+
+A list of `{ "id": …, "use": …, "x": …, "y": … }`.
+
+- `use` is a drawing ID. `x` is the drawing's left edge. `y` is the line it stands on.
+- `id` is optional, but give one to any piece the camera or an actor names.
+- Optional: `flip` (true faces it the other way), `scale` (1 is normal), `variant`, `on` (another piece's `id`: stand on that piece's outline at this `x`; the `y` is then not needed).
+- A larger `y` is drawn in front. Don't put two pieces at the same `y` where they overlap, and don't put an actor at a `y` that puts it on top of a car or a table by accident.
+
+### Actors
+
+`"actors": { "robin": { "use": "stock/cast/robin-the-grown-up", "variant": "STRIPES" }, "heron": { "use": "stock/animals/heron" } }`. The name is yours. Optional: `scale`, `variant`, and for a person `holds`: `{ "use": a prop's ID, "hand": "near" }`, a prop in the hand from the start.
+
+`"start": { "heron": [1180, 1770] }` puts the actor's feet at `[x, y]`. To stand an actor on top of a piece, such as a rock ledge or a sofa, use `{ "on": "ledge", "x": 900 }`: the feet go on the piece's outline at that `x`, so you don't have to guess its height. Give that piece an `id`.
+
+### Actions
+
+A list. Each action has an `actor` and a `verb`, and may have `to`, `seconds`, `pose`, `facing`, `on`, `text`, `offstage`, `say`, `caption`. No other fields.
+
+- `walk`: `to` must be a point `[x, y]`. The actor goes there in a straight line over `seconds`.
+- `stand`: stays where it is. With a `pose`, it holds that pose until another action changes it.
+  - A person's poses: `advance`, `climb`, `kneel`, `listen`, `plead`, `point`, `recoil`, `shelter`, `sit`, `threaten`.
+  - The heron's poses: `alert`, `fly`, `graze`, `lie`, `peck`, `run`, `sit`, `sniff`, `stand`, `walk`.
+- `sit`: a person with `on` and a seat piece's `id` (sofa, office chair, swivel stool) walks there and sits. With no `on` they sit where they are. An animal always sits where it is: give it no `on`, and to have the heron on a sofa, start it there with `{ "on": "sofa", "x": … }`.
+- `take` (people only): `what` is a piece's `id`: a small thing to carry, such as the crisp packet or the golf bag, with no variant. Big things, such as a car or the shopping cart, stay where they are as pieces. The person walks to it if needed and picks it up.
+- `give` (people only): `to` is another actor's name. They must stand within 80 units of each other, and the other must not be walking at that moment. The giver doesn't walk, so place them close first.
+- `say`: a speech balloon. Needs `text`. `think`: a thought balloon. Needs `text`. Any actor on screen may say or think, an animal too; the balloon points to its head.
+- `facing`: `left` or `right`.
+- `seconds`: defaults to 3. A `say` or `think` without `seconds` lasts its reading time: 1.5 seconds plus 1 second for every 14 characters, at least 2.
+- `say` on any other action: a balloon said while that action plays. `caption` on any other action: a caption shown for that action's `seconds`.
+
+One actor's actions follow one another. Different actors act at the same time, all from the start of the scene. A scene lasts as long as its busiest actor.
+
+To have two people take turns talking, give the one who answers a `stand` first, as long as the first line lasts (its `seconds`, or its reading time). A `say` field on another action can't name a listener; use a `say` action with `to` for that.
+
+### Voices from off the picture
+
+An action with `"offstage": "left"` or `"right"` is a voice from off that side. Its `actor` can be any name, and doesn't need to be in `actors`. Use it only with `say` or `think`, and give it no `pose`, `facing` or `to`. One voice's lines follow one another; two different voices both start at the beginning of the scene. This is how a reel with no people on screen has people in it.
+
+## Camera
+
+The picture is always 16:9. Give every scene a camera.
+
+- `{ "x": 260, "y": 1300, "w": 1100 }`: `x`, `y` is the top-left corner, `w` the width. The picture is `w × 9 / 16` tall, so its bottom is at `y + w × 9 / 16`. Make the bottom a little below the lowest `y` in the scene, feet and pieces alike (about 20 to 60 units), so nothing is cut off at the bottom, and keep `w` at least 680.
+- Or `{ "fit": ["sofa", "tv"] }`: names of pieces' `id`s or actors. Staged frames them. An actor named in `fit` is followed as it moves. Optional `pad` (default 0.5).
+
+## Words on screen
+
+- `card`: `{ "title": "…", "lines": ["…"], "seconds": 3 }`. Title at most 60 characters, at most 3 lines of at most 80. `seconds` 0.5 to 60, default 4. The scene's actions start after it.
+- `captions`: a list of `{ "text": "…", "at": 2, "seconds": 3, "sound": false }`. `at` counts in seconds from when the scene's actions start, which is after its card. `sound: true` is for a sound, such as "A door bangs.", shown in brackets. At most 200 characters.
+- Balloons hold 140 characters. Longer text is split into several, which is allowed but slower.
+- A caption must start before the scene's actions end, and should end before them too. If it runs past, make an actor's last action longer.
+
+## Rules to keep
+
+- Every scene has a `camera`, and every actor has a `start`.
+- Use only the field names on this page. Words from other formats, such as `features`, `kind`, `shot`, `interior` or named spots like `"table"`, are wrong here.
+- Use only the drawing IDs listed, or ones the person pastes.
+- Your own words only. Don't quote a book, film, play or song.
+- Keep each scene short: 5 to 20 seconds of actions.
+
+## Lengths
+
+If asked for a length, follow it:
+
+- `trailer`: 1 to 2 minutes. It never gives anything away: no ending, no twist, nothing past the turn in the story.
+- `summary`: the turning points, 5 to 10 minutes.
+- `abridged`: the main storyline, about half the full length.
+- `full`: the whole story.
+
+## A complete example
+
+```json
+{
+  "format": "staging/2",
+  "title": "The Heron at the Bank",
+  "credit": "An original",
+  "catalogue": "catalogue",
+  "places": {
+    "bank": {
+      "frame": "open",
+      "time": "day",
+      "env": {
+        "water": [
+          1610,
+          1700
+        ]
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "bank",
+      "place": "bank",
+      "card": {
+        "title": "Morning",
+        "seconds": 3
+      },
+      "camera": {
+        "x": 600,
+        "y": 1420,
+        "w": 760
+      },
+      "pieces": [
+        {
+          "id": "raft",
+          "use": "stock/settings/round-raft",
+          "x": 980,
+          "y": 1668
+        },
+        {
+          "id": "reeds",
+          "use": "stock/settings/reeds",
+          "x": 820,
+          "y": 1745
+        }
+      ],
+      "actors": {
+        "robin": {
+          "use": "stock/cast/robin-the-grown-up",
+          "variant": "STRIPES"
+        },
+        "heron": {
+          "use": "stock/animals/heron"
+        }
+      },
+      "start": {
+        "robin": [
+          700,
+          1760
+        ],
+        "heron": [
+          1180,
+          1770
+        ]
+      },
+      "actions": [
+        {
+          "actor": "heron",
+          "verb": "stand",
+          "pose": "peck",
+          "seconds": 2
+        },
+        {
+          "actor": "heron",
+          "verb": "walk",
+          "to": [
+            920,
+            1780
+          ],
+          "seconds": 4
+        },
+        {
+          "actor": "heron",
+          "verb": "stand",
+          "pose": "alert",
+          "seconds": 3
+        },
+        {
+          "actor": "robin",
+          "verb": "say",
+          "text": "Has anyone seen my raft?",
+          "seconds": 3
+        },
+        {
+          "actor": "robin",
+          "verb": "walk",
+          "to": [
+            800,
+            1770
+          ],
+          "seconds": 3
+        },
+        {
+          "actor": "robin",
+          "verb": "stand",
+          "pose": "point",
+          "seconds": 3,
+          "say": "Oh. It's you."
+        },
+        {
+          "actor": "ferryman",
+          "verb": "say",
+          "text": "Is that bird on my raft again?",
+          "offstage": "left"
+        }
+      ],
+      "captions": [
+        {
+          "text": "A splash.",
+          "at": 6,
+          "seconds": 2,
+          "sound": true
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Your story
+
+Write a reel of this story, in the length asked for (a full reel if none is):
+
+[Write your story here, in a sentence or a paragraph.]

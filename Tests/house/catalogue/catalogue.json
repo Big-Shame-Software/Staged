@@ -1,6 +1,6 @@
 {
  "format": "house-catalogue/1",
- "built": "2026-12-20T19:48:12-07:00",
+ "built": "2026-12-21T21:22:01-07:00",
  "about": "Every drawing in use in the house style, one self-contained recipe each; see FORMAT.md. Exported for Staged; productions with their own licence are not included.",
  "productions": [
   {
@@ -2648,8 +2648,47 @@
   },
   {
    "id": "stock",
-   "scenes": 3,
+   "scenes": 4,
    "drawings": [
+    {
+     "name": "Robin the grown-up",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/stock/cast/robin-the-grown-up.json",
+     "size": {
+      "w": 35,
+      "h": 115
+     },
+     "variants": [
+      "DRESS",
+      "PANTS",
+      "SLEEVES",
+      "STRIPES"
+     ],
+     "used_in": [
+      "people"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Kit the child",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/stock/cast/kit-the-child.json",
+     "size": {
+      "w": 29,
+      "h": 83
+     },
+     "variants": [
+      "CAP",
+      "SKIRT",
+      "CHEVRON"
+     ],
+     "used_in": [
+      "people"
+     ],
+     "status": "approved"
+    },
     {
      "name": "Saloon car",
      "kind": "vehicle",
@@ -4892,18 +4931,6 @@
    "name": "Little Finch cottage",
    "kind": "building",
    "recipe": "recipes/examples/little-finch-cottage.json",
-   "approved": "2026-12-18"
-  },
-  {
-   "name": "Robin the grown-up",
-   "kind": "person",
-   "recipe": "recipes/examples/robin-the-grown-up.json",
-   "approved": "2026-12-18"
-  },
-  {
-   "name": "Kit the child",
-   "kind": "person",
-   "recipe": "recipes/examples/kit-the-child.json",
    "approved": "2026-12-18"
   },
   {

@@ -35,11 +35,11 @@ Every other reel comes as a reel file that you add (see "Add a reel" below). The
 
 1. Click a reel's cover.
 
-   You should see: the player, with the reel playing from the start. A reel with more than one length asks which one first (see "Choosing a length" below). The reel you had open last picks up where you left it instead. The player works as described in [Quick Start](quick-start.html).
+    You should see: the player, with the reel playing from the start. A reel with more than one length asks which one first (see "Choosing a length" below). The reel you had open last picks up where you left it instead. The player works as described in [Quick Start](quick-start.html).
 
 2. To go back, click **Library** in the toolbar.
 
-   You should see: the library again. The reel is paused.
+    You should see: the library again. The reel is paused.
 
 ## Choosing a length
 
@@ -53,7 +53,7 @@ Some reels come in more than one length: a trailer, a summary, an abridged cut a
 1. Click the length you want, or move to it with the arrow keys.
 2. Click **Play**, press **Return**, or double-click the length.
 
-   You should see: the player, with that length playing. The window's title names the reel and the length, for example "Plan 9 from Outer Space · Summary".
+    You should see: the player, with that length playing. The window's title names the reel and the length, for example "Plan 9 from Outer Space · Summary".
 
 To close the list without playing, click **Cancel** or press **Escape**. You can also right-click a reel's cover and choose a length by name, such as **Play Summary**.
 
@@ -63,7 +63,7 @@ A reel with one length plays at once, with no list.
 
 1. Type part of a title in **Search by title** at the top of the window.
 
-   You should see: only the reels in the chosen part of the list whose titles match.
+    You should see: only the reels in the chosen part of the list whose titles match.
 
 2. To see the whole list again, clear the search field.
 
@@ -77,15 +77,17 @@ Click in the shelf first if the keys do nothing.
 
 ## Add a reel
 
-A reel file ends in `.stagedreel`. It holds a reel's lengths, its drawings, a cover and its credits.
+A reel file ends in `.stagedreel`. It holds a reel's lengths, its drawings, a cover and its credits. To make one of your own, see **Make a reel file to share** in [Make your own reel](make-your-own-reel.html).
 
 1. Choose **File ▸ Add Reel…**, or press **⇧⌘A**. You can also click **Add Reel…** in the toolbar.
 
-   You should see: a file dialog.
+    You should see: a file dialog.
 
 2. Choose a `.stagedreel` file, then click **Add**.
 
-   You should see: "Adding <name>…" in the toolbar while Staged adds the reel. Then the reel appears under **Added**.
+    You should see: "Adding <name>…" in the toolbar while Staged adds the reel. Then the reel appears under **Added**.
+
+The stock drawings the reel brings appear in the Catalogue window (**Window ▸ Catalogue**), under **From reels**. Its own cast and named things stay inside the reel.
 
 You can also drop a `.stagedreel` file on the Staged window, or double-click one in Finder.
 
@@ -103,11 +105,11 @@ Staged shows a message.
 
 1. Right-click the reel's cover under **Added** and choose **Remove from Library…**. Or outline an added reel and choose **File ▸ Remove from Library…**.
 
-   You should see: a sheet that asks "Remove “<title>” from your library?" It says: "Its reels and drawings are deleted from Staged. Stock drawings that another reel uses stay. To have it back, add its reel file again."
+    You should see: a sheet that asks "Remove “<title>” from your library?" It says: "Its reels and drawings are deleted from Staged. Stock drawings that another reel uses stay. To have it back, add its reel file again."
 
 2. Click **Remove**. To keep the reel, click **Cancel** or press **Escape**.
 
-   You should see: the reel leaves the library. **Remove** has no key, so you have to click it.
+    You should see: the reel leaves the library. **Remove** has no key, so you have to click it.
 
 Reels under **Comes with Staged** can't be removed. The menu item isn't offered for them.
 

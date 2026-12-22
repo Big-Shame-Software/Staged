@@ -6,6 +6,7 @@ h1 { font-size: 26px; margin: 0 0 12px; }
 h2 { font-size: 18px; margin-top: 24px; }
 a { color: LinkText; }
 code { font-family: ui-monospace, SFMono-Regular, monospace; }
+pre { padding: 10px 12px; overflow-x: auto; border: 1px solid GrayText; border-radius: 6px; font-size: 13px; }
 .stamp { color: GrayText; font-size: 13px; }
 </style></head><body>
 <h1>Make your own reel</h1>
@@ -13,39 +14,40 @@ code { font-family: ui-monospace, SFMono-Regular, monospace; }
 <p>A reel is a short piece made of scenes, played in order. You write a reel as a plain text file. Staged opens it and plays it, one scene at a time.</p>
 <p>You can build a reel from any source: a silent film, a comic, a book, a family story, or something you made up. This guide uses a made-up example, and the examples in the app work the same way. Open <strong>The Last Roll</strong> under <strong>Examples</strong> to see a finished reel of three scenes. Read it beside this guide.</p>
 <p>You need a text editor that keeps plain text, such as TextEdit set to plain text, or any code editor. You do not need Xcode for this part.</p>
+<p>There are two kinds of reel. This page starts with the older kind, <code>staging/1</code>, drawn in the look of <em>The Cabin on the Cliff</em>. To make a reel in the house style from the drawings in the Catalogue, the look of <em>Plan 9 from Outer Space</em>, go to <strong>Write a house reel</strong> below. You can also have a language model write one for you; that is in the same part.</p>
 <h2>Scenes</h2>
 <h3>The smallest reel</h3>
 <p>A reel needs a title, a credit line, a format and one scene. Copy this into a new file and save it as <code>my-first.reel</code>:</p>
-<p><code>json
-{
-  "title": "The Empty Cup",
-  "credit": "An original by you",
-  "format": "staging/1",
-  "places": {
-    "kitchen": {
-      "name": "kitchen",
-      "interior": true,
-      "kind": "hall",
-      "material": "plank",
-      "ground": "plank",
-      "weather": "clear",
-      "time": "day",
-      "features": ["table", "stool", "window"]
+<pre><code class="language-json">{
+  &quot;title&quot;: &quot;The Empty Cup&quot;,
+  &quot;credit&quot;: &quot;An original by you&quot;,
+  &quot;format&quot;: &quot;staging/1&quot;,
+  &quot;places&quot;: {
+    &quot;kitchen&quot;: {
+      &quot;name&quot;: &quot;kitchen&quot;,
+      &quot;interior&quot;: true,
+      &quot;kind&quot;: &quot;hall&quot;,
+      &quot;material&quot;: &quot;plank&quot;,
+      &quot;ground&quot;: &quot;plank&quot;,
+      &quot;weather&quot;: &quot;clear&quot;,
+      &quot;time&quot;: &quot;day&quot;,
+      &quot;features&quot;: [&quot;table&quot;, &quot;stool&quot;, &quot;window&quot;]
     }
   },
-  "scenes": [
+  &quot;scenes&quot;: [
     {
-      "id": "one",
-      "title": "Sam walks to the table",
-      "place": "kitchen",
-      "actors": { "sam": { "cast": { "build": "man", "hat": "brim" } } },
-      "start": { "sam": "off-left" },
-      "actions": [
-        { "actor": "sam", "verb": "walk", "to": "table", "seconds": 4 }
+      &quot;id&quot;: &quot;one&quot;,
+      &quot;title&quot;: &quot;Sam walks to the table&quot;,
+      &quot;place&quot;: &quot;kitchen&quot;,
+      &quot;actors&quot;: { &quot;sam&quot;: { &quot;cast&quot;: { &quot;build&quot;: &quot;man&quot;, &quot;hat&quot;: &quot;brim&quot; } } },
+      &quot;start&quot;: { &quot;sam&quot;: &quot;off-left&quot; },
+      &quot;actions&quot;: [
+        { &quot;actor&quot;: &quot;sam&quot;, &quot;verb&quot;: &quot;walk&quot;, &quot;to&quot;: &quot;table&quot;, &quot;seconds&quot;: 4 }
       ]
     }
   ]
-}</code></p>
+}
+</code></pre>
 <p>What each part does:</p>
 <ul>
 <li><strong>title</strong> is the name shown in the list of reels.</li>
@@ -71,12 +73,12 @@ code { font-family: ui-monospace, SFMono-Regular, monospace; }
 <h3>People and verbs</h3>
 <p>A person is an actor in a scene. Give each actor a name you choose, and say what they look like with a <code>cast</code> block. Then give the actor a <code>start</code> (where they begin) and a list of <code>actions</code>.</p>
 <p>A <code>cast</code> block lists traits: the build, the skin tone, the hair, the facial hair, the clothes, the hat and the size. Leave out a trait to take its default. <strong>Cast traits</strong> in the reference lists every trait, its values and its default. Every trait takes only those values, so <code>--check</code> reports any other value, and the reel plays with the default in its place. A <code>scale</code> outside its range is different: it is brought to the nearest end of the range, and listed as a fallback. Here is a woman with a bob and a skirt:</p>
-<p><code>json
-"actors": { "mira": { "cast": { "build": "woman", "hair": "bob", "bottom": "skirt" } } }</code></p>
+<pre><code class="language-json">&quot;actors&quot;: { &quot;mira&quot;: { &quot;cast&quot;: { &quot;build&quot;: &quot;woman&quot;, &quot;hair&quot;: &quot;bob&quot;, &quot;bottom&quot;: &quot;skirt&quot; } } }
+</code></pre>
 <p>Some traits limit others. A <code>child</code> is drawn smaller than the other builds. A moustache is for a <code>man</code> or a <code>neutral</code> build only; on a woman or a child, <code>--check</code> reports it and the person is drawn without one.</p>
 <p>To see what the traits look like before you write them, draw the cast sheets. Build the check tool first, as <strong>Checking a reel</strong> below describes, then run this from the Staged folder:</p>
-<p><code>bash
-StageCore/.build/release/StageRender --cast-sheet cast-sheets</code></p>
+<pre><code class="language-bash">StageCore/.build/release/StageRender --cast-sheet cast-sheets
+</code></pre>
 <p>You should see: a <code>cast-sheets</code> folder holding pictures of every build, the hair styles, the five skin tones, the moustache and the preset looks.</p>
 <p>There are two other kinds of actor. A dog is described further down. The <strong>preset looks</strong>, such as <code>prospector</code>, are the people of <em>The Cabin on the Cliff</em>. You can name one in place of a cast block, as in <code>"sam": "prospector"</code>, but a preset does not take traits. The reference describes each one.</p>
 <p>Each action has one verb. Walk, enter, eat, stand, use, take, give and fight are the verbs the app draws. Nothing sits: a sit is read, and drawn standing. Other words that mean the same thing also work, such as <code>tiptoe</code> for walk, or <code>pause</code> for stand. A misspelled verb close to a known one is read as that one. Any other verb the app does not know makes the actor walk, and Staged logs it. The <code>build</code> verb and the dog's <code>wag</code> are described further down.</p>
@@ -85,19 +87,19 @@ StageCore/.build/release/StageRender --cast-sheet cast-sheets</code></p>
 <p>Actions for one actor happen one after another. Actions for different actors happen at the same time.</p>
 <p>You should see: in the example reel <strong>The Last Roll</strong>, Mira walks to the table in the second scene and then takes the roll. Open that reel and watch it.</p>
 <p>The example reel shows cast blocks. Mira and Tom are not preset looks; each is written as a <code>cast</code> block, and the reel names its format at the top with <code>"format": "staging/1"</code>. Mira is a woman with a bob, plum hair and a blue skirt. Tom is a man with a short cut, a walrus moustache, a red brim hat and a darker skin tone than Mira's:</p>
-<p><code>json
-"actors": {
-  "mira": { "cast": { "build": "woman", "hair": "bob", "hairInk": "plum", "bottom": "skirt", "bottomInk": "blue" } },
-  "tom": { "cast": { "build": "man", "skin": "tone4", "hair": "short", "hairInk": "plum", "facial": "moustache", "hat": "brim", "hatInk": "red", "bottomInk": "plum" } }
-}</code></p>
+<pre><code class="language-json">&quot;actors&quot;: {
+  &quot;mira&quot;: { &quot;cast&quot;: { &quot;build&quot;: &quot;woman&quot;, &quot;hair&quot;: &quot;bob&quot;, &quot;hairInk&quot;: &quot;plum&quot;, &quot;bottom&quot;: &quot;skirt&quot;, &quot;bottomInk&quot;: &quot;blue&quot; } },
+  &quot;tom&quot;: { &quot;cast&quot;: { &quot;build&quot;: &quot;man&quot;, &quot;skin&quot;: &quot;tone4&quot;, &quot;hair&quot;: &quot;short&quot;, &quot;hairInk&quot;: &quot;plum&quot;, &quot;facial&quot;: &quot;moustache&quot;, &quot;hat&quot;: &quot;brim&quot;, &quot;hatInk&quot;: &quot;red&quot;, &quot;bottomInk&quot;: &quot;plum&quot; } }
+}
+</code></pre>
 <p>You should see: the same three scenes as before, with Mira and Tom drawn from their traits. <code>StageRender --check</code> on the example reports no problems.</p>
 <h3>Gags</h3>
 <p>A gag is a built-in effect: a thing that tilts, a person who is drawn as a prop for a while, or props that bob up and down. Gags are optional. A gag goes in the scene's <code>gags</code> list.</p>
 <p>Here a cabin leans over the drop. Two seconds into the scene it starts to turn about a point on the cliff top, and three seconds later it holds a slight lean:</p>
-<p><code>json
-"gags": [
-  { "gag": "tilt", "target": "cabin", "pivot": [1280, 1250], "angle": 0.07, "from": 2, "period": 3 }
-]</code></p>
+<pre><code class="language-json">&quot;gags&quot;: [
+  { &quot;gag&quot;: &quot;tilt&quot;, &quot;target&quot;: &quot;cabin&quot;, &quot;pivot&quot;: [1280, 1250], &quot;angle&quot;: 0.07, &quot;from&quot;: 2, &quot;period&quot;: 3 }
+]
+</code></pre>
 <p>The reference below gives the fields of each gag, with an example of each. The effects are not tied to one story: a tilt can show a ship in a storm just as well as a cabin on a cliff.</p>
 <p>You should see: the effect while the scene plays, at the times you set in the gag.</p>
 <h2>Playing it</h2>
@@ -107,12 +109,12 @@ StageCore/.build/release/StageRender --cast-sheet cast-sheets</code></p>
 <p>You should see: the picture change when you choose a different shot.</p>
 <h3>Checking a reel</h3>
 <p>Before you open a reel, you can check it. The check tool is part of the Staged source. Build it once, from the Staged folder:</p>
-<p><code>bash
-cd StageCore &amp;&amp; swift build -c release --product StageRender</code></p>
+<pre><code class="language-bash">cd StageCore &amp;&amp; swift build -c release --product StageRender
+</code></pre>
 <p>That command leaves you in the <code>StageCore</code> folder. Go back to the Staged folder, then check your reel. If the file is somewhere else, give its path in place of <code>my-first.reel</code>:</p>
-<p><code>bash
-cd ..
-StageCore/.build/release/StageRender --check my-first.reel</code></p>
+<pre><code class="language-bash">cd ..
+StageCore/.build/release/StageRender --check my-first.reel
+</code></pre>
 <p>It prints two kinds of line:</p>
 <ul>
 <li><strong>problem</strong>: something is wrong, and the reel will not play as you meant. Fix every problem before you open the file.</li>
@@ -137,99 +139,265 @@ StageCore/.build/release/StageRender --check my-first.reel</code></p>
 <p>You should see: the credit line name the work your reel is based on, or say that it is an original.</p>
 <h2>Night, the sky and building</h2>
 <p>A place can be set at night with <code>"time": "night"</code>. The outdoor sky turns indigo, the grass darkens, and the windows of a house light up. A reel named <code>"format": "staging/1"</code> can also have a moon. It is drawn behind every outdoor scene and moves across the whole reel, so it keeps moving across the scene cuts:</p>
-<p><code>json
-"sky": [ { "object": "moon", "shape": "crescent", "from": "low-left", "to": "low-right", "over": "reel" } ]</code></p>
+<pre><code class="language-json">&quot;sky&quot;: [ { &quot;object&quot;: &quot;moon&quot;, &quot;shape&quot;: &quot;crescent&quot;, &quot;from&quot;: &quot;low-left&quot;, &quot;to&quot;: &quot;low-right&quot;, &quot;over&quot;: &quot;reel&quot; } ]
+</code></pre>
 <p>You should see: in a night reel, a crescent moon that moves from the left toward the right over the whole reel.</p>
 <p>A house is built from parts. Give a place of kind <code>pass</code> or <code>claim</code> the feature <code>plot</code>, then give a scene a build action:</p>
-<p><code>json
-{ "actor": "tom", "verb": "build", "what": "house", "parts": ["base", "walls", "window", "door", "roof", "chimney"], "at": "plot", "seconds": 14 }</code></p>
+<pre><code class="language-json">{ &quot;actor&quot;: &quot;tom&quot;, &quot;verb&quot;: &quot;build&quot;, &quot;what&quot;: &quot;house&quot;, &quot;parts&quot;: [&quot;base&quot;, &quot;walls&quot;, &quot;window&quot;, &quot;door&quot;, &quot;roof&quot;, &quot;chimney&quot;], &quot;at&quot;: &quot;plot&quot;, &quot;seconds&quot;: 14 }
+</code></pre>
 <p>The builder walks to the plot, then puts the parts up one after another. Each part is traced like a pen drawing its outline, and its fill appears when the outline is complete. The walls take the place's <code>material</code>. A scene can also start with parts already standing, under a <code>built</code> key.</p>
 <p>You should see: the walls drawn line by line, the fill appearing once each part is traced, and the builder at the part they are working on.</p>
 <h2>Animals, extras and going inside</h2>
 <p>A dog is an actor of its own: <code>"rex": { "kind": "dog" }</code>. Its verbs are walk, stand and <code>wag</code>, which swings its tail. Nothing sits: a sit is drawn standing.</p>
 <p>You should see: a dog that walks, stands and wags its tail.</p>
 <p>A scene can ask for extras, drawn in the picture. Birds fly across the sky, outdoors, every so many seconds. Smoke rises from a house chimney once the chimney is built:</p>
-<p><code>json
-"extras": [ { "kind": "birds", "count": 3, "every": 40 }, { "kind": "smoke", "from": "chimney" } ]</code></p>
+<pre><code class="language-json">&quot;extras&quot;: [ { &quot;kind&quot;: &quot;birds&quot;, &quot;count&quot;: 3, &quot;every&quot;: 40 }, { &quot;kind&quot;: &quot;smoke&quot;, &quot;from&quot;: &quot;chimney&quot; } ]
+</code></pre>
 <p>You should see: a flock of gulls crossing the sky, and smoke rising from the chimney once it is built. The gulls are dark, so they are hard to make out against a night sky.</p>
 <p>To go into a house, give an <code>enter</code> action an <code>into</code> naming an interior place. The actor walks to the door and goes in: the door opens as they go, shuts after them, and they are no longer drawn. If the very next scene is at that interior, it starts them at its door.</p>
-<p><code>json
-{ "actor": "mira", "verb": "enter", "to": "door", "into": "kitchen", "seconds": 4 }</code></p>
+<pre><code class="language-json">{ &quot;actor&quot;: &quot;mira&quot;, &quot;verb&quot;: &quot;enter&quot;, &quot;to&quot;: &quot;door&quot;, &quot;into&quot;: &quot;kitchen&quot;, &quot;seconds&quot;: 4 }
+</code></pre>
 <p>You should see: Mira walk to the door, the door open, and then Mira gone; in the next scene, Mira stands at the kitchen door.</p>
 <p>At night, someone inside a house shows as a dark figure in the lit window of that house, in the outdoor scenes after they went in.</p>
 <p>You should see: a dark figure in the lit window of the house, after someone has gone in.</p>
-<h2>House reels</h2>
-<p>A house reel draws its people, animals and things from a catalogue of drawings, the house style Staged shares with HouseStyle. It uses the format <code>staging/2</code>, and its places have a <code>frame</code>. Everything else on this page still works the same in a <code>staging/1</code> reel.</p>
-<h3>A catalogue</h3>
-<p>A catalogue is a folder with a <code>recipes</code> folder inside it. Each drawing in it has a path of three names: the production, the source and the drawing's own name, for example <code>treasure-island/cast/jim-hawkins</code>. Put <code>"catalogue"</code> at the top of the reel, with the catalogue folder's path from the reel's own folder:</p>
-<p><code>json
-"catalogue": "../catalogue"</code></p>
-<h3>The smallest house reel</h3>
-<p><code>json
-{
-  "format": "staging/2",
-  "title": "The Candle",
-  "credit": "An original by you",
-  "catalogue": "../catalogue",
-  "places": {
-    "inn": { "frame": "room", "time": "lit", "room": { "wall": "stone", "floor": "flags" } }
-  },
-  "scenes": [
-    {
-      "id": "one",
-      "place": "inn",
-      "camera": { "x": 360, "y": 1360, "w": 880 },
-      "actors": {
-        "jim": { "use": "treasure-island/cast/jim-hawkins",
-                 "holds": { "use": "treasure-island/interiors/candle", "hand": "near", "glow": true } }
-      },
-      "start": { "jim": [400, 1780] },
-      "actions": [
-        { "actor": "jim", "verb": "walk", "to": [650, 1780], "seconds": 3 },
-        { "actor": "jim", "verb": "stand", "seconds": 2, "pose": "point" }
-      ]
-    }
-  ]
-}</code></p>
-<p>What the new words do:</p>
+<h2>Write a house reel</h2>
+<p>A house reel is drawn in the house style, the look of the reels that come with Staged, such as <em>Plan 9 from Outer Space</em>. You don't draw anything. You pick finished drawings from the catalogue, put them in places, and say what happens. The format is <code>staging/2</code>. The older format above (<code>staging/1</code>) still works, but it has its own look and none of these drawings.</p>
+<p>This part of the guide follows one finished example, <strong>The Heron on the High Road</strong>, from start to end. It is in the Staged source as <code>Examples/house/the-heron-on-the-high-road.reel</code>. Open it in a text editor and read it beside this guide.</p>
+<h3>What you need</h3>
 <ul>
-<li><strong>frame</strong> is the kind of place: <code>open</code> land, a <code>street</code>, or a <code>room</code>. <strong>time</strong> is <code>day</code>, <code>sunset</code>, <code>night</code>, <code>storm</code>, <code>dim</code> or <code>lit</code>.</li>
-<li><strong>use</strong> names a drawing in the catalogue. A person always gets the house head.</li>
-<li><strong>pieces</strong> are things that stand still in the scene, each with a <code>use</code>, an <code>x</code> and a <code>y</code>. The <code>x</code> is the drawing's left edge and the <code>y</code> is where it stands.</li>
-<li><strong>holds</strong> puts a prop in a person's <code>near</code> or <code>far</code> hand, by the prop's own grip. A prop with <code>"glow": true</code> lights up.</li>
-<li><strong>on</strong> stands a piece, or an actor's <code>start</code>, on top of another piece, following its outline, curves and all. For example: <code>"start": { "tai": { "on": "couch", "x": 700 } }</code>.</li>
-<li><strong>pose</strong> holds a person in one of the house poses, such as <code>point</code>, <code>plead</code> or <code>kneel</code>, while they <code>stand</code>.</li>
+<li>The Staged source folder, with the check tool built (see <strong>Checking a reel</strong> above).</li>
+<li>A text editor that saves plain text.</li>
+<li>The catalogue folder. It is in the Staged source at <code>Tests/house/catalogue</code>. The app holds the same drawings.</li>
 </ul>
-<p>You should see: Jim walks into the room with a lit candle, stops, and points.</p>
-<h3>What reels can say</h3>
+<p>Make a folder for your reels, and copy the catalogue folder into it, so you have <code>My reels/catalogue</code>. Your reel then names it with <code>"catalogue": "catalogue"</code>, and the folder works wherever you move it.</p>
+<p>You should see: inside <code>My reels/catalogue</code>, a file called <code>catalogue.json</code> and a folder called <code>recipes</code>.</p>
+<h3>Find drawings</h3>
+<p>A drawing's ID has three names joined by <code>/</code>: where it comes from, what kind it is, and its own name. For example, <code>stock/interiors/sofa</code>.</p>
+<ol>
+<li>
+<p>In Staged, choose <strong>Window ▸ Catalogue</strong>, or press <strong>⇧⌘C</strong>.</p>
+<p>You should see: the Catalogue window, with <strong>House stock</strong> at the top of the list on the left.</p>
+</li>
+<li>
+<p>Click a drawing under <strong>House stock</strong>, then click <strong>Copy ID</strong>.</p>
+<p>You should see: the button reads <strong>Copied</strong>. Paste the ID into your reel as the drawing's <code>use</code>.</p>
+</li>
+</ol>
+<p>The inspector also shows the drawing's size in house units. Use it to place things: a sofa is 162 wide and 58 tall.</p>
+<p>What a reel of yours can use:</p>
+<ul>
+<li><strong>House stock</strong> (<code>stock/...</code>): people and ordinary things with no story attached. Two people, Robin and Kit; a road's cars and barrier; a waterside's reeds, raft and landing stage; rock and rope bridges; a room's furniture and television; and a heron. Use them in any reel.</li>
+<li><strong>Stock from reels you add</strong>: listed under <strong>From reels</strong> in the Catalogue window, also with <code>stock/</code> IDs. To use one, copy its file from the reel file's <code>catalogue/recipes/stock/</code> folder into the same place in your own <code>catalogue</code> folder.</li>
+<li><strong>Not the house productions.</strong> Their drawings (IDs that start with a production's name, such as <code>plan-9/...</code>) belong to that production. The check doesn't stop you naming one, but a reel you make shouldn't use them.</li>
+</ul>
+<h3>Places</h3>
+<p>Each place has a <code>frame</code> and a <code>time</code>. The frame is the kind of place:</p>
+<ul>
+<li><code>open</code>: open land, with the horizon at a height of 1450. Give it <code>"env": { "water": [top, bottom] }</code> for a band of water, as in the example (<code>[1610, 1700]</code>).</li>
+<li><code>street</code>: a pavement from 1450 to 1690, then a road down to 1880.</li>
+<li><code>room</code>: a back wall that meets the floor at 1660. Give it <code>"room": { "wall": …, "floor": … }</code>. Walls are <code>plaster</code>, <code>stone</code>, <code>framing</code>, <code>rock</code>, <code>paper</code> or <code>metal</code>. Floors are <code>boards</code>, <code>flags</code>, <code>earth</code>, <code>carpet</code> or <code>plate</code>.</li>
+</ul>
+<p>The time is <code>day</code>, <code>sunset</code>, <code>night</code>, <code>storm</code>, <code>dim</code> or <code>lit</code>. A room is usually <code>lit</code> or <code>dim</code>. A scene can give its own <code>time</code> to change it for that scene only.</p>
+<p>Rain and snow are <code>"rain": { "density": 1 }</code> and <code>"snowfall": { "density": 1 }</code> on a place. Leave them out for clear weather.</p>
+<p>The check reports a wrong frame or time. It doesn't report a wall or floor word it doesn't know: that is drawn as plaster or boards. Copy those words from this page.</p>
+<pre><code class="language-json">&quot;places&quot;: {
+  &quot;bank&quot;: { &quot;frame&quot;: &quot;open&quot;, &quot;time&quot;: &quot;day&quot;, &quot;env&quot;: { &quot;water&quot;: [1610, 1700] } },
+  &quot;road&quot;: { &quot;frame&quot;: &quot;street&quot;, &quot;time&quot;: &quot;sunset&quot; },
+  &quot;flat&quot;: { &quot;frame&quot;: &quot;room&quot;, &quot;time&quot;: &quot;lit&quot;, &quot;room&quot;: { &quot;wall&quot;: &quot;plaster&quot;, &quot;floor&quot;: &quot;carpet&quot; } }
+}
+</code></pre>
+<h3>Pieces: things that stand still</h3>
+<p>A piece is a drawing that stays put. Give it a <code>use</code>, an <code>x</code> and a <code>y</code>. The <code>x</code> is its left edge. The <code>y</code> is the line it stands on. Both are in house units, where a grown-up is about 115 tall. A piece that needs a name, so the camera or an actor can point at it, gets an <code>id</code>.</p>
+<pre><code class="language-json">&quot;pieces&quot;: [
+  { &quot;id&quot;: &quot;sofa&quot;, &quot;use&quot;: &quot;stock/interiors/sofa&quot;, &quot;x&quot;: 830, &quot;y&quot;: 1800 },
+  { &quot;id&quot;: &quot;tv&quot;, &quot;use&quot;: &quot;stock/interiors/television&quot;, &quot;x&quot;: 1080, &quot;y&quot;: 1700, &quot;variant&quot;: &quot;ON&quot; }
+]
+</code></pre>
+<ul>
+<li>A larger <code>y</code> is nearer the front, and is drawn over things behind it. In the example, the heron at 1880 walks in front of the cars at 1790. At 1720 it would have looked as if it stood on a car's roof.</li>
+<li><code>flip: true</code> turns a drawing to face the other way. <code>scale</code> makes it larger or smaller.</li>
+<li><code>variant</code> picks another look the drawing has. In house stock, only the television has one: <code>ON</code>.</li>
+<li><code>on</code> stands a piece on another piece's outline: <code>{ "use": …, "on": "sofa", "x": 900 }</code>.</li>
+</ul>
+<h3>Actors and what they do</h3>
+<p>An actor is a drawing that moves. Name it, give it a <code>use</code>, a <code>start</code> and some <code>actions</code>:</p>
+<pre><code class="language-json">&quot;actors&quot;: { &quot;heron&quot;: { &quot;use&quot;: &quot;stock/animals/heron&quot; } },
+&quot;start&quot;: { &quot;heron&quot;: [1180, 1770] },
+&quot;actions&quot;: [
+  { &quot;actor&quot;: &quot;heron&quot;, &quot;verb&quot;: &quot;stand&quot;, &quot;pose&quot;: &quot;peck&quot;, &quot;seconds&quot;: 2 },
+  { &quot;actor&quot;: &quot;heron&quot;, &quot;verb&quot;: &quot;walk&quot;, &quot;to&quot;: [900, 1770], &quot;seconds&quot;: 4 }
+]
+</code></pre>
+<ul>
+<li><code>start</code> is <code>[x, y]</code> for the actor's feet, or <code>{ "on": a piece's id, "x": … }</code> to stand on top of a piece, as the heron does on the sofa. With <code>on</code>, Staged finds the piece's top at that <code>x</code>, so you don't have to work out its height.</li>
+<li><code>walk</code> goes in a straight line to <code>to</code>, which is <code>[x, y]</code>, over <code>seconds</code>.</li>
+<li><code>stand</code> stays put. With a <code>pose</code>, it holds that pose. An animal's poses are <code>alert</code>, <code>fly</code>, <code>graze</code>, <code>lie</code>, <code>peck</code>, <code>run</code>, <code>sit</code>, <code>sniff</code>, <code>stand</code> and <code>walk</code>.</li>
+<li><code>facing</code> is <code>left</code> or <code>right</code>.</li>
+<li><code>seconds</code> is 3 if you leave it out.</li>
+</ul>
+<p>One actor's actions happen one after another. Different actors act at the same time. A scene lasts as long as its busiest actor, voices included. To have two actors take turns, give the one who answers a <code>stand</code> first, as long as the other's line lasts.</p>
+<h3>People: Robin and Kit</h3>
+<p>House stock has two people, made up for the house style and free to use in any reel:</p>
+<ul>
+<li><code>stock/cast/robin-the-grown-up</code>: a grown-up, 115 tall. Variants: <code>DRESS</code>, <code>PANTS</code>, <code>SLEEVES</code>, <code>STRIPES</code>.</li>
+<li><code>stock/cast/kit-the-child</code>: a child, 83 tall. Variants: <code>SKIRT</code>, <code>CHEVRON</code>.</li>
+</ul>
+<p>A variant changes their clothes, so the same person looks the same from scene to scene when you give the same <code>variant</code> each time. Each person has the plain house head. Kit's third variant, <code>CAP</code>, shows no cap yet, so leave it out.</p>
+<p>Two people is not many. Two actors may use the same drawing in one scene, told apart by their variants, and the rest of a story's people can speak from off the picture (see <strong>Words on screen</strong>).</p>
+<pre><code class="language-json">&quot;actors&quot;: {
+  &quot;robin&quot;: { &quot;use&quot;: &quot;stock/cast/robin-the-grown-up&quot;, &quot;variant&quot;: &quot;STRIPES&quot; },
+  &quot;kit&quot;: { &quot;use&quot;: &quot;stock/cast/kit-the-child&quot;, &quot;variant&quot;: &quot;SKIRT&quot; }
+},
+&quot;start&quot;: { &quot;robin&quot;: [640, 1760], &quot;kit&quot;: [1180, 1600] },
+&quot;actions&quot;: [
+  { &quot;actor&quot;: &quot;robin&quot;, &quot;verb&quot;: &quot;walk&quot;, &quot;to&quot;: [760, 1770], &quot;seconds&quot;: 3 },
+  { &quot;actor&quot;: &quot;robin&quot;, &quot;verb&quot;: &quot;stand&quot;, &quot;pose&quot;: &quot;point&quot;, &quot;seconds&quot;: 3, &quot;say&quot;: &quot;Oh. It's you.&quot; },
+  { &quot;actor&quot;: &quot;kit&quot;, &quot;verb&quot;: &quot;say&quot;, &quot;text&quot;: &quot;Look, a heron!&quot;, &quot;to&quot;: &quot;heron&quot; }
+]
+</code></pre>
+<p>What a person can do, beyond walking and standing:</p>
+<ul>
+<li><strong>Poses</strong>, held while they <code>stand</code>: <code>advance</code>, <code>climb</code>, <code>kneel</code>, <code>listen</code>, <code>plead</code>, <code>point</code>, <code>recoil</code>, <code>shelter</code>, <code>sit</code> and <code>threaten</code>. A pose eases in, and stays until another action changes it.</li>
+<li><strong>sit</strong> with <code>on</code> and a seat piece's <code>id</code>, such as a sofa, an office chair or a swivel stool. The person walks to it, turns and sits, and stays seated until they next walk. With no <code>on</code>, they sit on the ground where they are.</li>
+<li><strong>take</strong> with <code>what</code> and a piece's <code>id</code>: the person walks to it if it is out of reach, bends, and picks it up in the near hand. Give the piece the person's <code>scale</code> if you changed it. Take small things only: a car or the shopping cart stays a piece.</li>
+<li><strong>give</strong> with <code>to</code> and another actor's name: the prop passes from the giver's hand to the other's. It works only when they stand within 80 units of each other and the other isn't walking at that moment; otherwise it stays a gesture, and <code>--check</code> says why. The giver never walks to the other, so place them close first.</li>
+<li><strong>holds</strong> on an actor puts a prop in their hand from the start: <code>"holds": { "use": "stock/interiors/crisp-packet", "hand": "near" }</code>.</li>
+</ul>
+<p><code>StageRender --check</code> prints a note, not a problem, when a walk passes through a seat or a reach falls short. Read the notes: they usually mean a person is in the wrong place.</p>
+<h3>The camera</h3>
+<p>The camera says what part of the place is in the picture. The picture is always 16:9.</p>
+<pre><code class="language-json">&quot;camera&quot;: { &quot;x&quot;: 260, &quot;y&quot;: 1300, &quot;w&quot;: 1100 }
+</code></pre>
+<ul>
+<li><code>x</code> and <code>y</code> are the top-left corner, and <code>w</code> is the width. The picture is <code>w × 9 ÷ 16</code> tall, so this one runs down to 1919.</li>
+<li>Check that the bottom (<code>y + w × 9 ÷ 16</code>) is a little below the lowest feet and the lowest piece, so nothing is cut off, and that the top shows enough sky or wall.</li>
+<li>When a grown-up is in the picture, make <code>w</code> at least 680. A grown-up then takes up at most 30% of the picture's height, which is the house rule.</li>
+</ul>
+<p>The easier way is to name what must be in the picture, and let Staged frame it:</p>
+<pre><code class="language-json">&quot;camera&quot;: { &quot;fit&quot;: [&quot;sofa&quot;, &quot;tv&quot;] }
+</code></pre>
+<p><code>fit</code> takes pieces' <code>id</code>s and actors' names. It frames them at 16:9, follows the 30% rule by itself, and adds a margin (<code>pad</code>, 0.5 by default, in grown-up heights). An actor named in <code>fit</code> is followed: the camera moves as it walks. For a camera that stays still, name only pieces, or give <code>x</code>, <code>y</code> and <code>w</code>. A <code>fit</code> on one small thing shows a picture at least 383 units tall around it, which may be all ground and no sky.</p>
+<p>You should see: every scene filled edge to edge, with no bare paper. A scene with no camera shows the whole place, which is usually a long thin strip.</p>
+<h3>Words on screen</h3>
 <p>A house reel can put words on screen: speech and thought balloons, title cards, and captions along the bottom. The lettering is the same everywhere: dark plum letters on paper.</p>
-<p><code>json
-"opening": { "title": "The Candle", "lines": ["An original by you"], "seconds": 3 },
-"scenes": [
+<pre><code class="language-json">&quot;opening&quot;: { &quot;title&quot;: &quot;The Heron on the High Road&quot;, &quot;lines&quot;: [&quot;An original&quot;], &quot;seconds&quot;: 3 },
+&quot;scenes&quot;: [
   {
-    "id": "one",
-    "card": { "title": "Act One", "lines": ["Late, at the inn"], "seconds": 4 },
-    "captions": [ { "text": "A door bangs upstairs.", "at": 1, "seconds": 3, "sound": true } ],
-    "actions": [
-      { "actor": "jim", "verb": "walk", "to": [650, 1780], "seconds": 3, "say": "Is anyone there?" },
-      { "actor": "jim", "verb": "think", "text": "It must be the wind." },
-      { "actor": "cook", "verb": "say", "text": "Only me, lad.", "offstage": "right" }
+    &quot;id&quot;: &quot;road&quot;,
+    &quot;card&quot;: { &quot;title&quot;: &quot;The high road&quot;, &quot;lines&quot;: [&quot;Later the same day&quot;], &quot;seconds&quot;: 3 },
+    &quot;captions&quot;: [ { &quot;text&quot;: &quot;A splash.&quot;, &quot;at&quot;: 6, &quot;seconds&quot;: 2, &quot;sound&quot;: true } ],
+    &quot;actions&quot;: [
+      { &quot;actor&quot;: &quot;heron&quot;, &quot;verb&quot;: &quot;walk&quot;, &quot;to&quot;: [760, 1640], &quot;seconds&quot;: 6, &quot;caption&quot;: &quot;The traffic waits.&quot; },
+      { &quot;actor&quot;: &quot;driver&quot;, &quot;verb&quot;: &quot;say&quot;, &quot;text&quot;: &quot;Mind the bird!&quot;, &quot;offstage&quot;: &quot;right&quot; }
     ]
   }
-]</code></p>
+]
+</code></pre>
 <ul>
 <li><strong>say</strong> shows a speech balloon with a tail to the speaker's head, and <strong>think</strong> a thought balloon with a trail of small rings. <code>text</code> is the words. Each balloon stays up for its reading time: 1.5 seconds plus 1 second for every 14 characters (spaces count), and at least 2 seconds. A <code>seconds</code> of your own wins.</li>
 <li>A balloon holds up to 140 characters. Longer text is split at the ends of sentences into balloons that follow one another, and <code>StageRender --check</code> says so in a note.</li>
-<li><strong>to</strong> names another actor in the scene, and the speaker turns to face them.</li>
-<li><strong>offstage</strong> is <code>left</code> or <code>right</code>: a voice from off that side of the picture. The balloon stands near that edge with an arrow pointing off the picture, and its <code>actor</code> doesn't need to be in the scene.</li>
-<li>Any other action can carry <strong>say</strong> too, said while it plays, or <strong>caption</strong>, shown for as long as it lasts.</li>
+<li>Any actor on screen can say or think, an animal too. <strong>to</strong> names another actor in the scene, and the speaker turns to face them.</li>
+<li><strong>offstage</strong> is <code>left</code> or <code>right</code>: a voice from off that side of the picture. The balloon stands near that edge with an arrow pointing off the picture, and its <code>actor</code> doesn't need to be in the scene. One voice's lines follow one another, but two different voices both start at the beginning of the scene. To have one answer the other, use one voice, or a caption with an <code>at</code>.</li>
+<li>Any other action can carry <strong>say</strong> too, said while it plays, or <strong>caption</strong>, shown for as long as the action lasts.</li>
 <li><strong>card</strong> shows full screen before the scene, with a <code>title</code> and any <code>lines</code>, for <code>seconds</code> (4 if you leave it out). <strong>opening</strong> does the same once, before the first scene.</li>
 <li><strong>captions</strong> run along the bottom of the picture. <code>at</code> counts seconds from the start of the scene, after its card. A caption with <code>"sound": true</code> shows in square brackets, in italics.</li>
 <li><strong>notes</strong> at the top of the reel is for your own working notes. Staged keeps it and never shows it.</li>
 <li>Limits, so text always fits: a caption holds 200 characters, a card's title 60, and a card has at most 3 lines of 80 characters. <code>StageRender --check</code> reports anything longer, and the rest is left out.</li>
 </ul>
-<p>Balloons stay inside the picture and never cover each other: a later balloon moves up, or beside. If they can't all fit, <code>StageRender --check</code> says when, and the nearest place is used. Give a scene with words a <code>camera</code>, so the picture is about as tall as a screen.</p>
-<p>You should see: the opening card, then the Act One card, then Jim asking his question as he walks, a thought, the cook's voice from the right, and the caption [A door bangs upstairs.] along the bottom.</p>
+<p>Balloons stay inside the picture and never cover each other: a later balloon moves up, or beside. If they can't all fit, <code>StageRender --check</code> says when, and the nearest place is used.</p>
+<p>You should see: in the example, the opening card, Robin asking about the raft, and the caption <em>[A splash.]</em> along the bottom.</p>
+<h3>Check it, read what it says, fix it</h3>
+<p>Check the reel from the Staged folder, giving your reel's path:</p>
+<pre><code class="language-bash">StageCore/.build/release/StageRender --check &quot;My reels/my-reel.reel&quot;
+</code></pre>
+<p>Each line starts with what it is:</p>
+<ul>
+<li><strong>problem:</strong> something is wrong. The line names the scene and the item, and says what was done instead, such as "it is left out". Fix every problem.</li>
+<li><strong>note:</strong> something you may want to know, such as a balloon split in two. Notes don't stop a reel.</li>
+<li>The last line is <code>ok:</code> with no problems, or <code>not ok:</code> with the count.</li>
+</ul>
+<p>Here is a real one, from writing the example. The flat scene's caption started at 4 seconds and lasted 2, but the scene's actions ended sooner:</p>
+<pre><code class="language-text">problem: scene flat caption 1: runs past the end of the scene (to 6 seconds; the scene's actions last 4.64286); it is cut at the end
+</code></pre>
+<p>The fix was to make the heron's last <code>stand</code> longer, so the scene lasts long enough for the caption.</p>
+<p>Problems you are likely to meet, and their fixes:</p>
+<ul>
+<li><strong>is not in the catalogue</strong>: the <code>use</code> is misspelled, or the <code>catalogue</code> path doesn't lead to your catalogue folder. Copy the ID again with <strong>Copy ID</strong>.</li>
+<li><strong>a walk needs a "to" of [x, y]</strong>: a walk's <code>to</code> is a point, not a name.</li>
+<li><strong>names …, who is not an actor in this scene</strong>: an action names someone missing from <code>actors</code>. Add them, or give the line <code>offstage</code> to make it a voice.</li>
+<li><strong>"…" is not used here; it is ignored</strong>: a field that doesn't belong there, often a <code>staging/1</code> word such as <code>features</code> or <code>shot</code>.</li>
+<li><strong>has no start; it is left out</strong>: every actor needs a <code>start</code>.</li>
+<li><strong>camera fit names …, which is not a piece or an actor</strong>: give that piece an <code>id</code>.</li>
+</ul>
+<p>The check doesn't see everything. It can't tell that a heron looks as if it stands on a car, or that the camera shows mostly wall. To look, draw one picture of each scene:</p>
+<pre><code class="language-bash">StageCore/.build/release/StageRender &quot;My reels/my-reel.reel&quot; stills --t 5
+</code></pre>
+<p>You should see: a <code>stills</code> folder with one picture per scene, five seconds into each.</p>
+<h3>Open it in Staged</h3>
+<ol>
+<li>Choose <strong>File ▸ Open…</strong>, or press <strong>⌘O</strong>.</li>
+<li>
+<p>Choose your <code>.reel</code> file, then click <strong>Open</strong>.</p>
+<p>You should see: the reel in the player, listed under <strong>Opened</strong>, paused at its first scene. Press <strong>Space</strong> to play it.</p>
+</li>
+</ol>
+<p>If Staged can't open it, run the check again: it names what is wrong. See <a href="your-reels.html">Your own reels</a> for more about opened files.</p>
+<h3>Lengths: trailer, summary, abridged and full</h3>
+<p>A reel you open from a file is one reel. A reel file you add to the library (a <code>.stagedreel</code>, below) can hold up to four lengths of the same story, and the reader picks one before it plays:</p>
+<ul>
+<li><strong>trailer</strong>: one to two minutes. It never gives anything away: no ending, no twist, no fate of a main character, nothing past the turn in the story.</li>
+<li><strong>summary</strong>: the turning points, five to ten minutes.</li>
+<li><strong>abridged</strong>: the main storyline, about half the full length.</li>
+<li><strong>full</strong>: everything.</li>
+</ul>
+<p>Each length is a reel of its own, written as above. Shorter lengths usually keep the same places and actors, with fewer scenes, and a <code>card</code> to bridge a gap ("Three days later").</p>
+<h3>Have a language model write it</h3>
+<p>A language model can write a whole reel, if it is given the rules. The Staged source has a prompt ready to paste: <code>docs/LLM-REEL-PROMPT.md</code>. It holds the format, the drawing IDs a reel may use, and the rules to keep.</p>
+<ol>
+<li>Open <code>docs/LLM-REEL-PROMPT.md</code> and copy everything below its first line.</li>
+<li>
+<p>Paste it to the model, and add your story in a sentence or two at the end, where it says.</p>
+<p>You should see: the model answers with one block of JSON.</p>
+</li>
+<li>
+<p>Save that block as a <code>.reel</code> file in your reels folder, and run the check.</p>
+</li>
+<li>If the check reports problems, paste its whole output back to the model and ask for the corrected reel. Then check again.</li>
+</ol>
+<p>Expect a few rounds. When it passes, draw the stills and look at them, because the check can't judge how a picture looks.</p>
+<p>What models tend to get wrong:</p>
+<ul>
+<li>Words from the older format, such as <code>features</code>, <code>kind</code>, <code>shot</code>, or named spots like <code>table</code>. A house reel uses points <code>[x, y]</code>.</li>
+<li>Drawing IDs that aren't in the list, or IDs from a house production.</li>
+<li>Captions or balloons that outlast the scene's actions.</li>
+<li>An actor with no <code>start</code>, or a line said by someone who isn't in the scene, with no <code>offstage</code>.</li>
+<li>Two pieces at the same <code>y</code>, one over the other, or an actor whose <code>y</code> puts it on top of a car.</li>
+<li>A trailer that gives the ending away.</li>
+</ul>
+<h3>Make a reel file to share</h3>
+<p>A reel file (<code>.stagedreel</code>) is a folder that Finder shows as one file. It holds a story's lengths, every drawing they use, a cover and a list of checksums. Adding and removing one is in <a href="library.html">Your library</a>.</p>
+<pre><code class="language-text">The Heron on the High Road.stagedreel/
+  pack.json
+  reels/trailer.reel        (and summary.reel, abridged.reel, full.reel: the lengths you have)
+  catalogue/catalogue.json
+  catalogue/recipes/...     (every drawing the reels use)
+  cover.png
+  MANIFEST.json
+</code></pre>
+<ul>
+<li><strong>pack.json</strong>: <code>format</code> is <code>reel-pack/1</code>. <code>id</code> is a short name in lower-case letters, digits and hyphens (not <code>stock</code> or <code>house</code>). <code>version</code> is a whole number from 1, raised every time you change the file. <code>title</code>, <code>credit</code>, <code>licence</code> (<code>null</code>, or the text that covers the reel's own drawings) and <code>needs</code> (the lowest Staged version, such as <code>"0.1"</code>). <code>lengths</code> is a list of one to four, in the order trailer, summary, abridged, full, each written as <code>{ "length": "trailer", "reel": "reels/trailer.reel", "seconds": 95, "spoilers": false }</code>. <code>seconds</code> is the running time. <code>spoilers</code> says whether that length gives the ending away. A trailer must say <code>false</code>.</li>
+<li><strong>reels</strong>: one house reel per length, named after the length, each with <code>"catalogue": "../catalogue"</code>.</li>
+<li><strong>catalogue</strong>: every drawing the reels use, stock ones too, so the reel file plays on its own. <code>catalogue.json</code> is <code>house-catalogue/1</code>: a <code>productions</code> list, each with a <code>drawings</code> list, each drawing with its <code>recipe</code> path and <code>"share": "stock"</code> or <code>"share": "specific"</code>. Stock drawings keep their <code>stock/</code> IDs and have no licence. Drawings of your own go under your <code>id</code>.</li>
+<li><strong>cover.png</strong>: a PNG picture, 1280 pixels wide.</li>
+<li><strong>MANIFEST.json</strong>: <code>{ "format": "reel-pack-manifest/1", "files": { … } }</code>, the SHA-256 checksum of every other file, by its path inside the folder. Write it last, and again after any change. This command, run inside the <code>.stagedreel</code> folder, writes it:</li>
+</ul>
+<pre><code class="language-bash">python3 -c 'import hashlib,json,os; f={os.path.relpath(os.path.join(d,n)):hashlib.sha256(open(os.path.join(d,n),&quot;rb&quot;).read()).hexdigest() for d,_,ns in os.walk(&quot;.&quot;) for n in ns if n!=&quot;MANIFEST.json&quot;}; json.dump({&quot;format&quot;:&quot;reel-pack-manifest/1&quot;,&quot;files&quot;:dict(sorted(f.items()))},open(&quot;MANIFEST.json&quot;,&quot;w&quot;),indent=1)'
+</code></pre>
+<p>Check the whole reel file before you add it:</p>
+<pre><code class="language-bash">StageCore/.build/release/StageRender --check &quot;My reels/The Heron on the High Road.stagedreel&quot;
+</code></pre>
+<p>It checks what Staged checks when you add one: plain files only, and nothing that leads outside the folder; the size limits (200 MB, 5,000 files); every checksum; <code>pack.json</code>; that the trailer is spoiler-free; that every reel passes the reel check; that every drawing the reels use is in the folder; that stock drawings have no licence; and the cover.</p>
+<p>You should see: a last line that starts <code>ok: pack</code>, with the number of lengths and drawings.</p>
 <h3>Licences</h3>
 <p>Some drawings come from stories with a licence of their own. When a reel uses one, its licence shows under the reel's credit. Staged's own catalogue only holds drawings it may share.</p>
 <h2>Reference</h2>
@@ -426,8 +594,8 @@ Reels that use a <code>cast</code> block name the format <code>staging/1</code> 
 <li><strong>seconds</strong>: the whole build. The builder walks to the plot for a quarter of it, then works on each part in turn, walking from one part's spot to the next. The walls take the place's <code>material</code>: log, plank or stone.</li>
 </ul>
 <p>A part an earlier scene in the same place built stands at the start of the scene. A scene can also start with parts already standing, under a <code>built</code> key. It names the scene's own place, and lists the parts. For a scene whose place is <code>yard</code>:</p>
-<p><code>json
-"built": { "yard": ["base", "walls", "roof"] }</code></p>
+<pre><code class="language-json">&quot;built&quot;: { &quot;yard&quot;: [&quot;base&quot;, &quot;walls&quot;, &quot;roof&quot;] }
+</code></pre>
 <p>A part that is not in the list above is dropped and logged.</p>
 <h3>Animals and extras</h3>
 <ul>
@@ -447,18 +615,18 @@ Reels that use a <code>cast</code> block name the format <code>staging/1</code> 
 <ul>
 <li><strong>tilt</strong>: things turn about a point, ease to an angle, and hold it to the end of the scene. <code>target</code> is <code>cabin</code> (the cabin, outside a cabin) or <code>room</code> (the whole room, indoors). <code>pivot</code> is the point they turn about, <code>[x, y]</code> (see Named spots). <code>angle</code> is in radians: <code>0.07</code> is a slight lean, and a minus value leans the other way. <code>from</code> (default 0) is when the turn starts, and <code>period</code> (default 1) is how long it takes to reach <code>angle</code>.</li>
 </ul>
-<p><code>json
-{ "gag": "tilt", "target": "cabin", "pivot": [1280, 1250], "angle": 0.07, "from": 2, "period": 3 }</code></p>
+<pre><code class="language-json">{ &quot;gag&quot;: &quot;tilt&quot;, &quot;target&quot;: &quot;cabin&quot;, &quot;pivot&quot;: [1280, 1250], &quot;angle&quot;: 0.07, &quot;from&quot;: 2, &quot;period&quot;: 3 }
+</code></pre>
 <ul>
 <li><strong>seen-as</strong>: one actor is drawn as a prop from <code>from</code> to <code>to</code>, then as themselves again. <code>actor</code> is one of the scene's actors, and <code>as</code> is a prop name (see Props).</li>
 </ul>
-<p><code>json
-{ "gag": "seen-as", "actor": "sam", "as": "chicken", "from": 0, "to": 6 }</code></p>
+<pre><code class="language-json">{ &quot;gag&quot;: &quot;seen-as&quot;, &quot;actor&quot;: &quot;sam&quot;, &quot;as&quot;: &quot;chicken&quot;, &quot;from&quot;: 0, &quot;to&quot;: 6 }
+</code></pre>
 <ul>
 <li><strong>prop-puppet</strong>: props bob up and down on the spot, one after another, from <code>from</code> to the end of the scene. <code>props</code> lists prop names, and <code>at</code> gives one named spot for each, in the same order. <code>period</code> (default 1) is the seconds for one bob, and <code>amp</code> (default 10) is how high they bob, in the same units as <code>[x, y]</code>.</li>
 </ul>
-<p><code>json
-{ "gag": "prop-puppet", "props": ["fork", "roll"], "at": ["fork-at", "roll-at"], "from": 0, "period": 1.2, "amp": 10 }</code></p>
+<pre><code class="language-json">{ &quot;gag&quot;: &quot;prop-puppet&quot;, &quot;props&quot;: [&quot;fork&quot;, &quot;roll&quot;], &quot;at&quot;: [&quot;fork-at&quot;, &quot;roll-at&quot;], &quot;from&quot;: 0, &quot;period&quot;: 1.2, &quot;amp&quot;: 10 }
+</code></pre>
 <h3>Shots</h3>
 <ul>
 <li><code>close</code>: tight on the middle of the scene.</li>

@@ -65,14 +65,17 @@ final class CatalogueBrowserTests: XCTestCase {
     func testBundledGroupsAndCounts() {
         let b = CatalogueBrowser.load(house: Self.house, store: nil)
         let stock = b.groups(in: .houseStock)
-        XCTAssertEqual(stock.map(\.title), ["Settings", "Interiors", "Animals"])
-        XCTAssertEqual(stock.map(\.drawings.count), [11, 11, 1])
-        XCTAssertEqual(b.count(in: .houseStock), 23)
+        XCTAssertEqual(stock.map(\.title), ["Cast", "Settings", "Interiors", "Animals"])
+        XCTAssertEqual(stock.map(\.drawings.count), [2, 11, 11, 1])
+        XCTAssertEqual(b.count(in: .houseStock), 25)
+        // the stock people (HouseStyle HS8, D-0052): exactly Robin and Kit, offered for reels you make
+        XCTAssertEqual(Set(stock.first { $0.title == "Cast" }!.drawings.map(\.drawingID)),
+                       ["stock/cast/robin-the-grown-up", "stock/cast/kit-the-child"])
         XCTAssertEqual(b.count(in: .fromReels), 0)
         XCTAssertTrue(b.groups(in: .fromReels).isEmpty)
         let made = b.groups(in: .productions)
         XCTAssertEqual(made.count, 7)
-        XCTAssertEqual(b.count(in: .productions), 300 - 23)
+        XCTAssertEqual(b.count(in: .productions), 302 - 25)
         XCTAssertFalse(made.contains { $0.id == "production:stock" })
         XCTAssertTrue(made.map(\.title).contains("Plan 9 from Outer Space"))
         // sections in order: house stock, from reels, the productions
@@ -101,7 +104,7 @@ final class CatalogueBrowserTests: XCTestCase {
     func testEveryDrawingHasANameASizeAndAReadableRecipe() {
         let b = CatalogueBrowser.load(house: Self.house, store: nil)
         let all = b.groups.flatMap(\.drawings)
-        XCTAssertEqual(all.count, 300)
+        XCTAssertEqual(all.count, 302)
         XCTAssertEqual(Set(all.map(\.id)).count, all.count)
         for d in all {
             XCTAssertFalse(d.name.isEmpty, d.drawingID)

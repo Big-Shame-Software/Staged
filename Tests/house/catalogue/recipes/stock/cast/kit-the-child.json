@@ -2,6 +2,7 @@
  "format": "house-recipe/1",
  "name": "Kit the child",
  "kind": "person",
+ "moves_by": "walk",
  "body_colour": "#4289D6",
  "canvas": [
   1000,
@@ -9,6 +10,10 @@
  ],
  "ground": 980,
  "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 29,
+  "h": 83
+ },
  "variants": [
   "CAP",
   "SKIRT",
@@ -16,23 +21,9 @@
  ],
  "pieces": [
   {
-   "id": "bar",
-   "name": "block",
-   "path": "M0 0H100V100H0Z",
-   "fill": true,
-   "stroke_width": 0
-  },
-  {
    "id": "dot",
    "name": "round dot",
    "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
-   "fill": true,
-   "stroke_width": 0
-  },
-  {
-   "id": "arch",
-   "name": "round-top block",
-   "path": "M0 100V50A50 50 0 0 1 100 50V100Z",
    "fill": true,
    "stroke_width": 0
   },
@@ -44,16 +35,23 @@
    "stroke_width": 0
   },
   {
-   "id": "curl",
-   "name": "open curl",
-   "path": "M85 22A40 40 0 1 0 85 78",
-   "fill": false,
-   "stroke_width": 20
-  },
-  {
    "id": "pill",
    "name": "rounded stick",
    "path": "M25 0H75A25 25 0 0 1 100 25V75A25 25 0 0 1 75 100H25A25 25 0 0 1 0 75V25A25 25 0 0 1 25 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "arch",
+   "name": "round-top block",
+   "path": "M0 100V50A50 50 0 0 1 100 50V100Z",
    "fill": true,
    "stroke_width": 0
   },
@@ -283,8 +281,9 @@
    ]
   }
  ],
- "approved": {
-  "date": "2026-12-18",
-  "deck": "house-examples-2026-12-18-4"
+ "house_head": {
+  "skin": "skin2",
+  "top": "short",
+  "child": true
  }
 }

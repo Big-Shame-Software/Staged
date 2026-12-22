@@ -450,6 +450,11 @@
    "id": "u5",
    "title": "Gravediggers Hear Noises",
    "place": "u5",
+   "camera": {
+    "x": 217.8,
+    "y": 1511.7,
+    "w": 681.5
+   },
    "pieces": [
     {
      "id": "place",

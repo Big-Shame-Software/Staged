@@ -1,0 +1,181 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M6 flying",
+  "credit": "A test reel from the test catalogue: Plan 9's flying saucer flies across and off the top, lands, and hovers (FORMAT-2 §15.2).",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "field": {
+      "frame": "open",
+      "time": "day"
+    },
+    "field-night": {
+      "frame": "open",
+      "time": "night"
+    }
+  },
+  "scenes": [
+    {
+      "id": "across",
+      "place": "field",
+      "camera": {
+        "x": 0,
+        "y": 900,
+        "w": 1600
+      },
+      "pieces": [
+        {
+          "id": "ranch",
+          "use": "plan-9/settings/ranch-house",
+          "x": 1050,
+          "y": 1520,
+          "scale": 0.8
+        }
+      ],
+      "actors": {
+        "saucer": {
+          "use": "plan-9/settings/flying-saucer",
+          "scale": 0.6
+        }
+      },
+      "start": {
+        "saucer": [
+          -400,
+          1300
+        ]
+      },
+      "actions": [
+        {
+          "actor": "saucer",
+          "verb": "fly",
+          "to": [
+            700,
+            1150
+          ],
+          "seconds": 5
+        },
+        {
+          "actor": "saucer",
+          "verb": "wait",
+          "seconds": 3
+        },
+        {
+          "actor": "saucer",
+          "verb": "fly",
+          "to": "off-top",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "place": "field",
+      "camera": {
+        "x": 0,
+        "y": 900,
+        "w": 1600
+      },
+      "actors": {
+        "saucer": {
+          "use": "plan-9/settings/flying-saucer",
+          "scale": 0.6
+        },
+        "eros": {
+          "use": "plan-9/cast/eros"
+        }
+      },
+      "start": {
+        "saucer": [
+          300,
+          1150
+        ]
+      },
+      "actions": [
+        {
+          "actor": "saucer",
+          "verb": "fly",
+          "to": [
+            700,
+            1640
+          ],
+          "land": true,
+          "seconds": 5
+        },
+        {
+          "actor": "saucer",
+          "verb": "wait",
+          "seconds": 4
+        },
+        {
+          "actor": "saucer",
+          "verb": "fly",
+          "to": "off-right",
+          "seconds": 4
+        },
+        {
+          "actor": "eros",
+          "verb": "wait",
+          "seconds": 5
+        },
+        {
+          "actor": "eros",
+          "verb": "alight",
+          "from": "saucer",
+          "to": [
+            1150,
+            1660
+          ],
+          "seconds": 2
+        },
+        {
+          "actor": "eros",
+          "verb": "say",
+          "text": "Greetings.",
+          "seconds": 2
+        }
+      ]
+    },
+    {
+      "id": "hover",
+      "place": "field-night",
+      "camera": {
+        "x": 0,
+        "y": 900,
+        "w": 1600
+      },
+      "actors": {
+        "saucer": {
+          "use": "plan-9/settings/flying-saucer",
+          "scale": 0.6,
+          "variant": "GLOW",
+          "glow": true
+        }
+      },
+      "start": {
+        "saucer": [
+          650,
+          1300
+        ]
+      },
+      "actions": [
+        {
+          "actor": "saucer",
+          "verb": "say",
+          "text": "We come in peace.",
+          "seconds": 3
+        },
+        {
+          "actor": "saucer",
+          "verb": "wait",
+          "seconds": 4
+        },
+        {
+          "actor": "saucer",
+          "verb": "fly",
+          "to": "off-left",
+          "seconds": 4
+        }
+      ]
+    }
+  ]
+}

@@ -172,8 +172,10 @@ extension HouseScene {
         func itemTop(_ i: Int) throws -> CGFloat {
             let rr = try r(i), v = variants(items[i])
             let ys = rr.steps.filter { !$0.variant || v.contains($0.label) }.flatMap(\.add).map(\.y)
-            return num(items[i]["y"])! - (rr.ground - (ys.min() ?? rr.ground)) * scale(items[i])
+            return layoutY(i) - (rr.ground - (ys.min() ?? rr.ground)) * scale(items[i])
         }
+        /// The y an item is laid out at: its own, or a flier's fixed height (HouseReel, M6), so the frame keeps one size.
+        func layoutY(_ i: Int) -> CGFloat { num(items[i]["_layoutY"]) ?? num(items[i]["y"])! }
         // standing on another item's outline: {"on": id} at the item's middle, `sink` (2) into it
         let byID = Dictionary(items.enumerated().compactMap { e in (e.element["id"] as? String).map { ($0, e.offset) } }) { _, b in b }          // a repeated id names the last, as a dict comprehension keeps
         for i in items.indices {
@@ -192,8 +194,14 @@ extension HouseScene {
                 var x0 = CGFloat.infinity, y0 = CGFloat.infinity, x1 = -CGFloat.infinity, y1 = -CGFloat.infinity
                 for i in fit {
                     guard items.indices.contains(i) else { throw HouseRecipeError.bad("camera fit") }
+                    // a flier (HouseReel, M6) counts the whole of its flight in the picture, not where it is, so the frame
+                    // keeps one size
+                    if let b = items[i]["_fitBox"] as? [Double], b.count == 3 {
+                        x0 = min(x0, CGFloat(b[0])); y0 = min(y0, try itemTop(i)); x1 = max(x1, CGFloat(b[1]) + (try width(i))); y1 = max(y1, CGFloat(b[2]))
+                        continue
+                    }
                     let x = num(items[i]["x"])!
-                    x0 = min(x0, x); y0 = min(y0, try itemTop(i)); x1 = max(x1, x + (try width(i))); y1 = max(y1, num(items[i]["y"])!)
+                    x0 = min(x0, x); y0 = min(y0, try itemTop(i)); x1 = max(x1, x + (try width(i))); y1 = max(y1, layoutY(i))
                 }
                 let pad = (num(c["pad"]) ?? 0.5) * 115
                 let h = max(y1 - y0 + 2 * pad, (x1 - x0 + 2 * pad) * 9 / 16, 115 / 0.30)
@@ -380,6 +388,26 @@ extension HouseScene {
         let place = CGAffineTransform(translationX: r1(x), y: r1(y)).scaledBy(x: Self.r4(s), y: Self.r4(s))
             .translatedBy(x: -r1(left), y: -r1(r.ground))
         let k = Self.r4(s)
+        // a flier's tilt (HouseReel, M6): the whole drawing turned about its middle
+        if let tl = num(it["_tilt"]), tl != 0 {
+            let sp = HouseRig.span(r, variants: variants)
+            let ys = HouseRig.shown(r, variants: variants).map(\.add)
+            let midY = ((ys.map(\.y).min() ?? r.ground) + (ys.map { $0.y + $0.h }.max() ?? r.ground)) / 2
+            let c = CGPoint(x: x + (sp.right - sp.left) / 2 * s, y: y + (midY - r.ground) * s)
+            let turn = CGAffineTransform(translationX: c.x, y: c.y).rotated(by: tl * .pi / 180).translatedBy(x: -c.x, y: -c.y)
+            let place = place.concatenating(turn)
+            marks = marks.map { m in
+                var t = place
+                let p = m.path.copy(using: &t) ?? m.path
+                var cl: CGPath? = nil
+                if let mc = m.clip { var t2 = place; cl = mc.copy(using: &t2) }
+                let paint: HouseMark.Paint
+                if case .stroke(let col, let w) = m.paint { paint = .stroke(col, width: w * k) } else { paint = m.paint }
+                return HouseMark(path: p, paint: paint, part: m.part, source: m.source, clip: cl)
+            }
+            discs = discs.map { d in let q = CGPoint(x: d.0, y: d.1).applying(turn); return (q.x, q.y, d.2) }
+            return (marks, discs)
+        }
         marks = marks.map { m in
             var t = place
             let p = m.path.copy(using: &t) ?? m.path

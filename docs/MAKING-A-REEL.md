@@ -412,6 +412,31 @@ Inside, a person shows only as a head in a window, and their balloons point ther
 ]
 ```
 
+### Flying
+
+A drawing that flies says so: `moves_by` is `fly`. Plan 9's flying saucer (`plan-9/settings/flying-saucer`) is the one that comes with Staged. List it under `actors` and give it a `start`; with a y less than 1450 outdoors (above the ground), it starts in the air.
+
+- **fly** with `to`: a point `[x, y]` anywhere in the picture, or `off-left`, `off-right` or `off-top`. It goes in a straight line, eases in and out, and tilts a little into its travel. While it waits in the air, it hovers.
+- **land**: add `"land": true` to a `fly`, and it sets down on the ground at `to`, with its legs down. The next `fly` lifts off.
+- People can **board** it or **alight** from it only once it has landed. `--check` says so if you try it in the air.
+
+```json
+"actors": {
+  "saucer": { "use": "plan-9/settings/flying-saucer", "scale": 0.6 },
+  "eros": { "use": "plan-9/cast/eros" }
+},
+"start": { "saucer": [300, 1150] },
+"actions": [
+  { "actor": "saucer", "verb": "fly", "to": [700, 1640], "land": true, "seconds": 5 },
+  { "actor": "saucer", "verb": "stand", "seconds": 4 },
+  { "actor": "saucer", "verb": "fly", "to": "off-right", "seconds": 4 },
+  { "actor": "eros", "verb": "stand", "seconds": 5 },
+  { "actor": "eros", "verb": "alight", "from": "saucer", "to": [1150, 1660], "seconds": 2 }
+]
+```
+
+Eros starts inside, because his first action after waiting is an `alight`. The saucer has no windows, so he isn't seen until he steps out.
+
 ### The camera
 
 The camera says what part of the place is in the picture. The picture is always 16:9.
@@ -893,7 +918,7 @@ Scene fields: `id`, `title`, `place`, `time`, `camera`, `pieces`, `actors`, `sta
 - **pieces**: things that stand still. Keys: `id`, `use`, `x`, `y`, `scale`, `flip`, `variant`, `glow`, `layer`, `on`, `sink`, `skip`, `solid`, `lean`, `head`, `far`. `x` is the drawing's left edge and `y` its ground line, in world units (a grown-up is about 115 tall). `on` names another piece's `id` and stands on its outline, `sink` units into it. `far` is read and changes nothing in the house style; HouseStyle's scenes write it for things in the distance.
 - **actors**: a name for each, and a block with `use`, `scale`, `variant`, `head`, `glow`, `layer`, `holds`, `far`, `driver`. `use` is any drawing: a person, a figure or an animal. `holds` is `{ "use": …, "hand": "near" or "far", "glow": … }` and is for people only.
 - **start**: each actor's place: `[x, y]`, or `{ "on": a piece's id, "x": … }` to stand on that piece's outline.
-- **actions**: in order for each actor, with `actor`, `verb`, `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`, `into`, `from`. `seconds` defaults to 3 and is at most 3600. `facing` is `left` or `right`.
+- **actions**: in order for each actor, with `actor`, `verb`, `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`, `into`, `from`, `land`. `seconds` defaults to 3 and is at most 3600. `facing` is `left` or `right`.
 
 A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` or `run` walks from where the actor is to `to`, in a straight line over `seconds`, facing the way it goes; `sit`, `take` and `give` are below; every other verb stands where the actor is, in the action's `pose`. Walk at about 80 units a second, as house reels do: a walk's `seconds` is its distance divided by 80. `--check` notes a walk or an enter below half or above double that pace. An actor keeps its last pose and facing after its last action. A scene lasts as long as its busiest actor's actions added together, and at least 1 second.
 
@@ -904,7 +929,7 @@ A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` 
 - **give**: `to` is another actor's name. At the middle of the reach the prop passes from the giver's hand to the receiver's, if the receiver is within 80 units and its hand is empty. Both reach to a point between them, and the receiver turns to face the giver until its next action. A receiver who is walking leaves the give a gesture. With no `to`, it only reaches. A giver never walks to its receiver.
 - **notes**: `--check` prints each note on its own line before the summary, and they are not problems. A note says a walk passes through a seat or prop (an `interiors` or prop piece on the same layer, within 8 units of the walk's ground line), a seat was taken, a reach that falls short of its prop, or a taken piece whose scale is not the taker's.
 
-**Vehicles.** An actor whose drawing is a `vehicle` drives, parks and stops; people get in with `board` and out with `alight`. These five verbs are read only as written, never by meaning or typo. A vehicle is placed like any actor: `x` its left edge, `y` its ground line. One that rolls may also say, think and wait, but not walk or take a pose; one that doesn't roll (a saucer, a sleigh, a walking machine) acts as any actor does. `--check` reports each mistake, with the action left out or the field ignored.
+**Vehicles.** An actor whose drawing is a `vehicle` drives, parks and stops; people get in with `board` and out with `alight`. These five verbs are read only as written, never by meaning or typo. A vehicle is placed like any actor: `x` its left edge, `y` its ground line. One that rolls may also say, think and wait, but not walk or take a pose; one that flies (`moves_by: "fly"`) flies instead (below); one that does neither (a sleigh, a walking machine) acts as any actor does. `--check` reports each mistake, with the action left out or the field ignored.
 
 - **drive**: `to` is an x (the vehicle keeps its lane), an `[x, y]` (a y on the road changes lane; one off the road is moved to the nearer lane, and a note says so), or `road-left` or `road-right`, just past the camera's edge (past 0 or 1800 with a `fit` camera or none). It needs a road: a `street` place (the road is 1700 to 1880), or a place whose `env` has a `road` with `y0` and `y1`. The far lane is 60 units in from the road's back edge, the near lane 40 in from its front; a vehicle that starts on the road keeps the y it starts at as its lane. It speeds up and slows down over 0.8 seconds each, or a third of the drive if that is less, faces the way it goes, and its `wheel` pieces turn by the distance covered. Only a drawing that rolls drives: `moves_by` `roll`, or no `moves_by` and wheels.
 - **park**: pulls in to the kerb, 20 units in from the road's back edge, moving along to `to` if it has one. The next `drive` goes back to the lane. **stop**: stays where it is for `seconds`; `facing` turns it.
@@ -931,6 +956,18 @@ A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` 
 ```json
 "camera": { "x": -400, "y": 1100, "w": 1400 },
 "shots": [ { "at": 0, "pan": { "x": 900, "y": 1100, "w": 1400 }, "seconds": 8 } ]
+```
+
+**Flying** (FORMAT-2 §15.2). `fly` is read only as written, never by meaning or typo. Only a vehicle whose drawing has `moves_by: "fly"` flies, such as Plan 9's saucer (`plan-9/settings/flying-saucer`).
+
+- **fly**: `to` is a point `[x, y]` anywhere in the picture, in the air or not, or `off-left`, `off-right` or `off-top` (just past that edge, the whole drawing gone). It goes there in a straight line over `seconds`, easing in and out, at any height and in no lane, with no wheels turning. While it moves it tilts into its travel, at most 6° at the middle of the move when it flies straight across, and less as the move is more up or down.
+- **hovering**: while it waits in the air (a `say`, a `think` or a wait), it rises and falls 3 units every 2 seconds. It starts in the air when its `start` is above the ground (y 1450 outdoors, 1660 in a room).
+- **land**: `true` on a `fly` sets it down standing on the ground at `to`, drawn with its `LANDED` variant if it has one (the saucer's legs come down). A `to` above the ground is moved down to where the ground starts, with a note. The next `fly` lifts off and drops the variant. Only a landed flier can be boarded or left: `board` and `alight` on one in the air are reported and left out.
+- A flier may also say, think and wait; `drive`, `park`, `stop`, a walk and a pose are reported and left out. A flier with no `fly` in its scene acts as before (as any actor does). The frame is laid out at the highest point the flier goes to in the picture, so it keeps one size while it flies.
+- `--check` reports a `fly` by a drawing that isn't `moves_by: "fly"`, and a `drive`, `park` or `stop` by one that is. It reports a fly with no `to`, or a `to` it can't read (house drawings have no named spots yet), and a `land` on a fly off an edge. It reports a board or alight while the flier is in the air, and notes a `land` with no ground under `to`.
+
+```json
+{ "actor": "saucer", "verb": "fly", "to": [700, 1640], "land": true, "seconds": 5 }
 ```
 
 **Text on screen.** House reels show text drawn over the picture, in the paper and plum of the house style, in a bundled monospaced face (Courier Prime; italic for sound captions). Text is never drawn into a drawing. The words are `say` and `think` (verbs), `card` and `captions` (scene fields), `opening` and `notes` (reel fields), and `text`, `offstage`, `say` and `caption` (action keys). `--check` reports each mistake with the field left out or ignored.

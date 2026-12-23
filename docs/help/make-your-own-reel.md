@@ -410,6 +410,31 @@ Inside, a person shows only as a head in a window, and their balloons point ther
 ]
 ```
 
+### Flying
+
+A drawing that flies says so: `moves_by` is `fly`. Plan 9's flying saucer (`plan-9/settings/flying-saucer`) is the one that comes with Staged. List it under `actors` and give it a `start`; with a y less than 1450 outdoors (above the ground), it starts in the air.
+
+- **fly** with `to`: a point `[x, y]` anywhere in the picture, or `off-left`, `off-right` or `off-top`. It goes in a straight line, eases in and out, and tilts a little into its travel. While it waits in the air, it hovers.
+- **land**: add `"land": true` to a `fly`, and it sets down on the ground at `to`, with its legs down. The next `fly` lifts off.
+- People can **board** it or **alight** from it only once it has landed. `--check` says so if you try it in the air.
+
+```json
+"actors": {
+  "saucer": { "use": "plan-9/settings/flying-saucer", "scale": 0.6 },
+  "eros": { "use": "plan-9/cast/eros" }
+},
+"start": { "saucer": [300, 1150] },
+"actions": [
+  { "actor": "saucer", "verb": "fly", "to": [700, 1640], "land": true, "seconds": 5 },
+  { "actor": "saucer", "verb": "stand", "seconds": 4 },
+  { "actor": "saucer", "verb": "fly", "to": "off-right", "seconds": 4 },
+  { "actor": "eros", "verb": "stand", "seconds": 5 },
+  { "actor": "eros", "verb": "alight", "from": "saucer", "to": [1150, 1660], "seconds": 2 }
+]
+```
+
+Eros starts inside, because his first action after waiting is an `alight`. The saucer has no windows, so he isn't seen until he steps out.
+
 ### The camera
 
 The camera says what part of the place is in the picture. The picture is always 16:9.

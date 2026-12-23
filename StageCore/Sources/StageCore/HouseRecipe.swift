@@ -248,6 +248,8 @@ public struct HouseRecipe {
         if let m = movesBy { return m == "roll" }
         return steps.contains { $0.add.contains { HouseRig.wheelParts.contains($0.part) } }
     }
+    /// Whether the drawing can `fly` (FORMAT-2 §15.2, M6): a vehicle that says `moves_by: "fly"`, such as Plan 9's saucer.
+    public var flies: Bool { isVehicle && movesBy == "fly" }
 
     /// People (and figures) get the house head in place of their drawn head, face, hair and hat.
     public var isPerson: Bool { kind == "person" || kind == "figure" }

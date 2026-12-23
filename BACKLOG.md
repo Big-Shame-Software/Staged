@@ -271,9 +271,22 @@ Source: M5 (a count over every drawing in `Tests/house/catalogue`)
 HouseGoldenTests allows two strips past D-0029's 0.5% by name (D-0055): Street Scene's Willie Maurrant (measured 0.81%, allowed 0.85%) and Abraham Kaplan (0.61%, allowed 0.65%). The differing pixels are anti-aliasing along the house head's outline and brows, where the head is drawn large in its panel; the heads match by eye. The next worst are Vincent Jones (0.41%) and Plan 9's Officer Kelton (0.38%). Find the sub-pixel cause in the house head's pen strokes against HouseStyle's `front_head.py`, then remove the allowances.
 Source: M3 (St-D re-copy), the PM's decision, 2026-12-22
 
-## [idea] house-fly: Flying vehicles in house reels (Plan 9's saucers) {area: Format, tags: house, motion, vehicles, opened: 2026-12-22}
+## [x] house-fly: Flying vehicles in house reels (Plan 9's saucers) {area: Format, tags: house, motion, vehicles, status: done, opened: 2026-12-22, closed: 2026-12-22}
 FORMAT-2 had no flying word, so M3 didn't build one. The owner approved M3's proposal as FORMAT-2 §15.2: `fly` with `to` anywhere in the picture (or off-left, off-right, off-top), eased, tilting into its travel and hovering while it waits; `land` ends on the ground with the drawing's `LANDED` variant. Only for `moves_by: "fly"`. Chunk M6.
+Closed: built in M6 (D-0057): `fly` and `land` in house reels, riders only when landed, `--check` problems and a note (HouseFlyTests); the owner accepted the deck `m6-fly-2026-12-22`.
 Source: M3 brief, deliverable 2; the PM, 2026-12-22 (owner: "Later chunk")
+
+## [idea] house-fly-spots: A fly's `to` naming a spot {area: Format, tags: house, vehicles, opened: 2026-12-22}
+FORMAT-2 §15.2 lets a fly's `to` be a spot (`field.landing`), but no house-recipe/1 drawing has spots and house reels resolve none, so M6 reports one and leaves the action out (D-0057). Needs spots in house recipes (HouseStyle) first, then the same resolution for walks and flies.
+Source: M6 (D-0057)
+
+## [idea] house-fly-variant: A landed flier keeps its own variant too {area: Engine, tags: house, vehicles, opened: 2026-12-22}
+A scene item draws one variant, so a landed saucer shows `LANDED` in place of any variant the scene gave it (a glowing saucer stops glowing when it lands; D-0057). Letting an item draw two variants would keep both.
+Source: M6 (D-0057, Consequences)
+
+## [question] house-fly-sleigh: Should the Snow Queen's white sleigh fly? {area: Catalogue, tags: house, vehicles, opened: 2026-12-22}
+Only Plan 9's saucer has `moves_by: "fly"`. The Snow Queen's white sleigh (`snow-queen/settings/white-sleigh`, `moves_by: still`) flies in the story. HouseStyle sets `moves_by`; Staged changes nothing.
+Source: M6 brief, deliverable 4
 
 ## [idea] house-vehicle-door: A vehicle's door opens as people get in and out {area: Engine, tags: house, vehicles, opened: 2026-12-22}
 FORMAT-2 §4.5 says a door on the near side opens. M3 doesn't draw one: people appear and go at the door point, just behind the vehicle (D-0055). A drawing could carry an `OPEN` variant step (the variant machinery already draws one), shown for the door seconds of a board or an alight.

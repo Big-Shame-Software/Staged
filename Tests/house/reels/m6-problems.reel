@@ -1,0 +1,315 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M6 flying problems",
+  "credit": "A test reel from the test catalogue: what --check reports about flying (FORMAT-2 §15.2).",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "field": {
+      "frame": "open",
+      "time": "day"
+    },
+    "road": {
+      "frame": "street",
+      "time": "day"
+    },
+    "room": {
+      "frame": "room",
+      "time": "day"
+    }
+  },
+  "scenes": [
+    {
+      "id": "not-fliers",
+      "place": "road",
+      "camera": {
+        "x": 0,
+        "y": 1000,
+        "w": 1800
+      },
+      "actors": {
+        "car": {
+          "use": "stock/settings/saloon-car"
+        },
+        "tanna": {
+          "use": "plan-9/cast/tanna"
+        }
+      },
+      "start": {
+        "car": [
+          200,
+          1840
+        ],
+        "tanna": [
+          900,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "car",
+          "verb": "fly",
+          "to": [
+            600,
+            1200
+          ],
+          "seconds": 2
+        },
+        {
+          "actor": "tanna",
+          "verb": "fly",
+          "to": [
+            1200,
+            1300
+          ],
+          "seconds": 2
+        }
+      ]
+    },
+    {
+      "id": "saucer-drives",
+      "place": "road",
+      "camera": {
+        "x": 0,
+        "y": 1000,
+        "w": 1800
+      },
+      "actors": {
+        "saucer": {
+          "use": "plan-9/settings/flying-saucer",
+          "scale": 0.5
+        }
+      },
+      "start": {
+        "saucer": [
+          200,
+          1300
+        ]
+      },
+      "actions": [
+        {
+          "actor": "saucer",
+          "verb": "drive",
+          "to": 900,
+          "seconds": 2
+        },
+        {
+          "actor": "saucer",
+          "verb": "walk",
+          "to": [
+            500,
+            1300
+          ],
+          "seconds": 2
+        },
+        {
+          "actor": "saucer",
+          "verb": "fly",
+          "to": [
+            900,
+            1250
+          ],
+          "seconds": 2
+        },
+        {
+          "actor": "saucer",
+          "verb": "park",
+          "seconds": 2
+        }
+      ]
+    },
+    {
+      "id": "board-aloft",
+      "place": "field",
+      "camera": {
+        "x": 0,
+        "y": 900,
+        "w": 1600
+      },
+      "actors": {
+        "saucer": {
+          "use": "plan-9/settings/flying-saucer",
+          "scale": 0.5
+        },
+        "eros": {
+          "use": "plan-9/cast/eros"
+        },
+        "tanna": {
+          "use": "plan-9/cast/tanna"
+        }
+      },
+      "start": {
+        "saucer": [
+          300,
+          1100
+        ],
+        "eros": [
+          900,
+          1650
+        ]
+      },
+      "actions": [
+        {
+          "actor": "saucer",
+          "verb": "fly",
+          "to": [
+            700,
+            1050
+          ],
+          "seconds": 4
+        },
+        {
+          "actor": "saucer",
+          "verb": "wait",
+          "seconds": 4
+        },
+        {
+          "actor": "eros",
+          "verb": "board",
+          "into": "saucer",
+          "seconds": 3
+        },
+        {
+          "actor": "tanna",
+          "verb": "alight",
+          "from": "saucer",
+          "to": [
+            1100,
+            1650
+          ],
+          "seconds": 2
+        }
+      ]
+    },
+    {
+      "id": "bad-flies",
+      "place": "field",
+      "camera": {
+        "x": 0,
+        "y": 900,
+        "w": 1600
+      },
+      "actors": {
+        "saucer": {
+          "use": "plan-9/settings/flying-saucer",
+          "scale": 0.5
+        }
+      },
+      "start": {
+        "saucer": [
+          300,
+          1100
+        ]
+      },
+      "actions": [
+        {
+          "actor": "saucer",
+          "verb": "fly",
+          "seconds": 2
+        },
+        {
+          "actor": "saucer",
+          "verb": "fly",
+          "to": "field.landing",
+          "seconds": 2
+        },
+        {
+          "actor": "saucer",
+          "verb": "fly",
+          "to": 7,
+          "seconds": 2
+        },
+        {
+          "actor": "saucer",
+          "verb": "fly",
+          "to": "off-top",
+          "land": true,
+          "seconds": 2
+        },
+        {
+          "actor": "saucer",
+          "verb": "fly",
+          "to": [
+            500,
+            1000
+          ],
+          "land": "yes",
+          "pose": "sit",
+          "seconds": 2
+        },
+        {
+          "actor": "saucer",
+          "verb": "wait",
+          "land": true,
+          "seconds": 1
+        }
+      ]
+    },
+    {
+      "id": "land-in-the-air",
+      "place": "field",
+      "camera": {
+        "x": 0,
+        "y": 900,
+        "w": 1600
+      },
+      "actors": {
+        "saucer": {
+          "use": "plan-9/settings/flying-saucer",
+          "scale": 0.5
+        }
+      },
+      "start": {
+        "saucer": [
+          300,
+          1100
+        ]
+      },
+      "actions": [
+        {
+          "actor": "saucer",
+          "verb": "fly",
+          "to": [
+            800,
+            1200
+          ],
+          "land": true,
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "land-in-a-room",
+      "place": "room",
+      "camera": {
+        "x": 0,
+        "y": 1000,
+        "w": 1800
+      },
+      "actors": {
+        "saucer": {
+          "use": "plan-9/settings/flying-saucer",
+          "scale": 0.3
+        }
+      },
+      "start": {
+        "saucer": [
+          300,
+          1300
+        ]
+      },
+      "actions": [
+        {
+          "actor": "saucer",
+          "verb": "fly",
+          "to": [
+            800,
+            1600
+          ],
+          "land": true,
+          "seconds": 3
+        }
+      ]
+    }
+  ]
+}

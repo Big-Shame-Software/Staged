@@ -191,7 +191,7 @@ final class ReelLengthsTests: XCTestCase {
         let plan9 = try XCTUnwrap(ReelShelf.added(storeRoot: try storeRoot([copy])).first)
         XCTAssertEqual(plan9.title, "Plan 9 from Outer Space")
         XCTAssertEqual(plan9.choices.map(\.word), ["Trailer", "Summary", "Abridged", "Full"])
-        XCTAssertEqual(plan9.choices.map(\.time), ["2 min 27 s", "29 min 45 s", "38 min 4 s", "54 min 10 s"])
+        XCTAssertEqual(plan9.choices.map(\.time), ["1 min 35 s", "29 min 45 s", "38 min 4 s", "54 min 10 s"])
         XCTAssertEqual(plan9.choices.map(\.endingNote), [nil, "Shows the ending", "Shows the ending", "Shows the ending"])
         XCTAssertEqual(ReelShelf.defaultChoice(plan9, remembered: nil)?.length, "trailer")
         // the summary is its own reel and opens as one (20 scenes in HouseStyle's cut)

@@ -290,7 +290,7 @@ final class HouseVehicleTests: XCTestCase {
         XCTAssertEqual(HouseReel.state(car, 2.5).pos, CGPoint(x: 520, y: 1840))
         XCTAssertEqual(HouseReel.state(car, 5).pos, CGPoint(x: 800, y: 1840), "the drive after the refused walk")
         XCTAssertEqual(Set(r.problems), [
-            "scene saucer actor saucer action 3: saucer (plan-9/settings/flying-saucer) does not roll (moves_by fly); it is left out",
+            "scene saucer actor saucer action 3: saucer (plan-9/settings/flying-saucer) flies (moves_by fly): drive is for vehicles that roll; use fly, or wait to stay put; it is left out",
             "scene car-talks actor car action 3: a vehicle can drive, stop, park, say, think and wait; walk is left out"])
         // a word near a vehicle verb is not one: it falls back as before, never to drive
         XCTAssertNotEqual(StagePlay.resolveVerb("drve").0, "drive")

@@ -24,7 +24,7 @@ public final class HouseReel {
     public static let holdKeys = ["use", "hand", "glow"]
     public static let startKeys = ["on", "x"]
     public static let actionKeys = ["actor", "verb", "to", "seconds", "pose", "facing", "on", "what", "text", "offstage", "say", "caption",
-                                    "into", "from"]
+                                    "into", "from", "land"]
     public static let cameraKeys = ["x", "y", "w", "fit", "pad"]
     /// A `shots` entry's keys (M5: only camera moves, FORMAT-2 §14.2), and a pan's.
     public static let shotKeys = ["at", "pan", "seconds"], panKeys = ["x", "y", "w"]
@@ -100,7 +100,7 @@ public final class HouseReel {
     /// stays put, with no pose). `verb` is as written or as resolved.
     static func waitsInside(_ verb: String, posed: Bool) -> Bool {
         if verb == "say" || verb == "think" { return true }
-        if posed || vehicleVerbs.contains(verb) || riderVerbs.contains(verb) || isClimb(verb) || walks(verb) { return false }
+        if posed || vehicleVerbs.contains(verb) || riderVerbs.contains(verb) || isClimb(verb) || isFly(verb) || walks(verb) { return false }
         return !["sit", "take", "give"].contains(StagePlay.resolveVerb(verb).0)
     }
 
@@ -111,6 +111,13 @@ public final class HouseReel {
     /// The climbing word (FORMAT-2 §14.1, M5, D-0056), read as written and never by typo. staging/1 keeps reading
     /// `climb` as a walk.
     static func isClimb(_ verb: String) -> Bool { verb.lowercased().trimmingCharacters(in: .whitespaces) == "climb" }
+
+    /// The flying word (FORMAT-2 §15.2, M6, D-0057), read as written and never by typo.
+    static func isFly(_ verb: String) -> Bool { verb.lowercased().trimmingCharacters(in: .whitespaces) == "fly" }
+    /// Degrees a flier tilts into its travel at most, and the hover's height (world units) and time (seconds).
+    public static let flyTilt: CGFloat = 6, hoverHeight: CGFloat = 3, hoverSeconds = 2.0
+    /// World units past a picture's edge that a fly off it ends, beyond the drawing's own size.
+    public static let flyOffMargin: CGFloat = 40
 
     // MARK: what a reel holds
 
@@ -144,6 +151,50 @@ public final class HouseReel {
         /// The layer the actor is drawn at during this segment, when not its own: a climber on a ladder is drawn in
         /// front of it.
         var layer: CGFloat? = nil
+        /// A flier's segment (M6): a flight, or a wait in the air or on the ground. None for everything else.
+        var flight: Flight? = nil
+    }
+
+    /// What a flier does in one segment (FORMAT-2 §15.2, M6): a move eases in and out (cosine) and tilts by `tilt`
+    /// (the signed share of the travel that is across, right positive); a wait in the air hovers, its phase counted
+    /// from `hoverFrom`. `aloft` is whether it is in the air during a wait, or at the end of a move. `landed` draws the
+    /// drawing's LANDED variant during a wait, or at the end of a move.
+    struct Flight {
+        var move: Bool
+        var tilt: CGFloat = 0
+        var aloft: Bool
+        var hoverFrom = 0.0
+        var landed = false
+    }
+
+    /// The share of a flight covered at fraction `u` of its time: eased in and out (cosine), as a pan.
+    static func flyEase(_ u: Double) -> CGFloat { CGFloat(0.5 - 0.5 * cos(Double.pi * min(1, max(0, u)))) }
+
+    /// A hover's rise at scene time t, in world units (negative: up): 3 up and back every 2 seconds from `from`.
+    static func hoverLift(_ t: Double, from: Double) -> CGFloat {
+        -HouseReel.hoverHeight * CGFloat(sin(2 * Double.pi * max(0, t - from) / HouseReel.hoverSeconds))
+    }
+
+    /// A flier's tilt at t, in degrees (positive: turned clockwise on the screen, its right side down): up to 6° into
+    /// the travel, most at the middle of a move. 0 for everything that doesn't fly.
+    static func tilt(_ a: Actor, _ t: Double) -> CGFloat {
+        guard let k = lastSeg(a.segs, t), let f = a.segs[k].flight, f.move, t < a.segs[k].t1, a.segs[k].t1 > a.segs[k].t0 else { return 0 }
+        let s = a.segs[k]
+        return HouseReel.flyTilt * f.tilt * CGFloat(sin(Double.pi * (t - s.t0) / (s.t1 - s.t0)))
+    }
+
+    /// Whether a flier is in the air at t (M6). False for any actor that never flies in the scene.
+    static func aloft(_ a: Actor, _ t: Double) -> Bool {
+        guard let k = lastSeg(a.segs, t), let f = a.segs[k].flight else { return false }
+        if f.move && t < a.segs[k].t1 { return true }
+        return f.aloft
+    }
+
+    /// Whether a flier is drawn with its LANDED variant at t (M6).
+    static func landedLook(_ a: Actor, _ t: Double) -> Bool {
+        guard let k = lastSeg(a.segs, t), let f = a.segs[k].flight else { return false }
+        if f.move && t < a.segs[k].t1 { return false }
+        return f.landed
     }
 
     /// Where a moving segment is at fraction `u` of its time: the share of x and of y covered.
@@ -200,7 +251,14 @@ public final class HouseReel {
         var driver: String? = nil
         /// The scene's own head fields for this actor (`head`), over its drawing's.
         var head: [String: Any]? = nil
+        /// A flier's height for the frame's layout (M6): the highest point it flies to in the picture, so the frame
+        /// keeps one size while it flies. None for every actor that doesn't fly.
+        var layoutY: CGFloat? = nil
+        /// A flier's flight in the picture (M6), for a `fit` camera: its leftmost and rightmost x and lowest y.
+        var fitBox: [Double]? = nil
         var isVehicle: Bool { recipe.isVehicle }
+        /// Whether it flies in this scene (M6): any of its segments is a flier's.
+        var flying: Bool { segs.contains { $0.flight != nil } }
 
         /// A point of the drawing (canvas units) in world units, for the actor standing at `pos` facing `flip`.
         func world(_ p: CGPoint, pos: CGPoint, flip: Bool) -> CGPoint {
@@ -368,13 +426,21 @@ public final class HouseReel {
                 items[a.index]["holds"] = h.holds                       // nil removes it
             }
             if let k = lastSeg(a.segs, t), let l = a.segs[k].layer { items[a.index]["layer"] = Double(l) }
+            // a flier (M6): its tilt, its LANDED look once down, and the height the frame is laid out for
+            if let ly = a.layoutY {
+                items[a.index]["_layoutY"] = Double(ly)
+                if let b = a.fitBox { items[a.index]["_fitBox"] = b }
+                let tl = tilt(a, t)
+                if tl != 0 { items[a.index]["_tilt"] = Double(tl) }
+                if landedLook(a, t) { items[a.index]["variant"] = "LANDED" }
+            }
         }
         // vehicles (M3): wheels that have rolled, heads in the windows; riders inside are not drawn
         if !p.rides.isEmpty || p.actors.contains(where: \.isVehicle) {
             for (i, a) in p.actors.enumerated() {
                 if ride(p, i, t) != nil { items[a.index]["_hidden"] = HouseHiddenItem() }
-                guard a.recipe.rolls else { continue }
-                let roll = rolled(a, t)
+                guard a.recipe.rolls || a.flying else { continue }
+                let roll = a.recipe.rolls ? rolled(a, t) : 0
                 let riders = p.rides.filter { $0.vehicle == i && $0.t0 <= t && t < $0.t1 && $0.window != nil }
                     .map { HouseRider(spec: $0.spec, colours: $0.colours, window: $0.window!, radius: $0.radius) }
                 if roll != 0 || !riders.isEmpty {
@@ -404,6 +470,13 @@ public final class HouseReel {
         guard let k = lastSeg(a.segs, t) else { return (a.start, false, nil) }
         let s = a.segs[k]
         var out: (pos: CGPoint, flip: Bool, pose: ActorPose?)
+        if let f = s.flight {
+            // a flier (M6): a move eased in and out, a wait in the air hovering
+            if t >= s.t1 || !f.move { out = (s.to, s.flip, nil) }
+            else { let e = flyEase((t - s.t0) / (s.t1 - s.t0)); out = (CGPoint(x: s.from.x + (s.to.x - s.from.x) * e, y: s.from.y + (s.to.y - s.from.y) * e), s.flip, nil) }
+            if f.aloft && (!f.move || t >= s.t1) { out.pos.y += hoverLift(t, from: f.move ? s.t1 : f.hoverFrom) }
+            return out
+        }
         if t >= s.t1 { out = (s.to, s.flip, s.pose) }
         else if let c = s.climb {
             let f = c.at((t - s.t0) / (s.t1 - s.t0))
@@ -1166,8 +1239,37 @@ extension HouseReel {
             var parsed: [[Act]] = []
             let names = Set(actors.map(\.name))
             for a in actors { parsed.append(parseActions(name: a.name, recipe: a.recipe, actions[a.name] ?? [], scene: id, actorNames: names)) }
+            // fliers (M6): where the ground starts, the height each is laid out at, and the picture's top for off-top
+            let groundTop = frame == "room" ? HouseWorld.wallLine : HouseWorld.horizon
+            var offTop = false
+            for k in actors.indices where actors[k].recipe.flies {
+                var ly: CGFloat? = nil
+                let s0 = actors[k].start
+                var box = (x0: s0.x, x1: s0.x, y1: s0.y)
+                for act in parsed[k] where HouseReel.isFly(act.verb) {
+                    ly = min(ly ?? s0.y, s0.y)
+                    if case .point(let q)? = act.fly {
+                        let y = act.land ? max(q.y, groundTop) : q.y
+                        ly = min(ly!, y)
+                        box = (min(box.x0, q.x), max(box.x1, q.x), max(box.y1, y))
+                    }
+                    if case .off? = act.fly { offTop = true }
+                }
+                actors[k].layoutY = ly
+                if ly != nil { actors[k].fitBox = [Double(box.x0), Double(box.x1), Double(box.y1)] }
+            }
+            var viewTop = HouseWorld.horizon
+            var flyX: (x0: CGFloat, x1: CGFloat)? = nil
+            if offTop { (viewTop, flyX) = flyViewTop(s, base: base, actors: actors, index: index, frame: frame, time: time) }
             var sim = Sim(scene: id, actors: actors, pieces: infos, pieceByID: Dictionary(infos.compactMap { p in p.id.map { ($0, p.base) } }) { _, b in b }, acts: parsed, solver: reach)
-            sim.road = road; sim.view = view
+            sim.road = road; sim.view = view; sim.groundTop = groundTop; sim.viewTop = viewTop
+            sim.flyView = view
+            if let fx = flyX { sim.flyView = (min(view.x0, fx.x0), max(view.x1, fx.x1)) }
+            for raw in (s["shots"] as? [Any]) ?? [] {
+                if let p = (raw as? [String: Any])?["pan"] as? [String: Any], let x = num(p["x"]), let w = num(p["w"]), w >= 10 {
+                    sim.flyView = (min(sim.flyView.x0, x), max(sim.flyView.x1, x + w))
+                }
+            }
             let played = sim.run()
             for k in actors.indices { actors[k].segs = played.segs[k]; actors[k].holdsAt = played.holdsAt[k]; actors[k].overlays = played.overlays[k] }
             if reach.capped { note("note: the reel has more than \(HouseReel.maxReachSolves) reaches to work out; the rest reach straight out") }
@@ -1238,6 +1340,40 @@ extension HouseReel {
                 if let sv = s["shots"] { shots(sv, into: &plan, scene: sl, pieces: infos) }
                 return plan
             } catch { problem("\(sl): \(error); the scene is left out"); return nil }
+        }
+
+        /// The top of a scene's picture in world y, for a fly off-top (M6): its camera's top, or the top of the frame
+        /// as laid out at its start, and above any pan's top; and, with a `fit` or no camera, the frame's x span, for
+        /// off-left and off-right. Worked out quietly: the scene's own reading reports what
+        /// is wrong with its camera and shots.
+        func flyViewTop(_ s: [String: Any], base: [[String: Any]], actors: [Actor], index: [String: Int], frame: String, time: String) -> (CGFloat, (x0: CGFloat, x1: CGFloat)?) {
+            var top = HouseWorld.horizon - 600
+            var xs: (x0: CGFloat, x1: CGFloat)? = nil
+            let c = s["camera"] as? [String: Any]
+            if let c = c, c["fit"] == nil, num(c["x"]) != nil, let y = num(c["y"]), let w = num(c["w"]), w >= 10 { top = y - 30 }
+            else {
+                var sc: [String: Any] = ["id": "fly", "time": time, "frame": frame, "items": base]
+                if let names = c?["fit"] as? [String] {
+                    let idx = names.prefix(HouseReel.maxItems).compactMap { index[$0] }
+                    if !idx.isEmpty { var cam: [String: Any] = ["fit": idx]; if let p = num(c?["pad"]) { cam["pad"] = Double(p) }; sc["camera"] = cam }
+                }
+                if var scene = try? HouseScene(json: ["format": HouseScene.format, "scene": sc]) {
+                    var items = base
+                    for a in actors {
+                        if let ly = a.layoutY { items[a.index]["_layoutY"] = Double(ly) }
+                        if let b = a.fitBox { items[a.index]["_fitBox"] = b }
+                    }
+                    scene.items = items
+                    let rs = recipes
+                    if let f = try? scene.render({ key in guard let r = rs[key] else { throw HouseRecipeError.bad("drawing \(key)") }; return r }, layoutOnly: true) {
+                        top = f.viewBox.minY; xs = (f.viewBox.minX, f.viewBox.maxX)
+                    }
+                }
+            }
+            for raw in (s["shots"] as? [Any]) ?? [] {
+                if let p = (raw as? [String: Any])?["pan"] as? [String: Any], let y = num(p["y"]) { top = min(top, y - 30) }
+            }
+            return (top, xs)
         }
 
         // MARK: camera moves (M5)
@@ -1317,7 +1453,8 @@ extension HouseReel {
                 let textVerb = word == "say" || word == "think"         // read here, so staging/1's verb table is untouched
                 let carVerb = HouseReel.vehicleVerbs.contains(word) || HouseReel.riderVerbs.contains(word)
                 let climbVerb = HouseReel.isClimb(word)
-                let walking = !textVerb && !carVerb && !climbVerb && HouseReel.walks(verb)
+                let flyVerb = HouseReel.isFly(word)
+                let walking = !textVerb && !carVerb && !climbVerb && !flyVerb && HouseReel.walks(verb)
                 var given: Double? = nil
                 if let sv = d["seconds"] {
                     guard let n = num(sv), n >= 0, n <= CGFloat(StagePlay.maxActionSeconds) else {
@@ -1331,7 +1468,7 @@ extension HouseReel {
                     guard let fs = f as? String, ["left", "right"].contains(fs) else { problem("\(label): facing must be left or right; it is left out"); continue }
                     face = fs == "left"
                 }
-                let (resolved, how) = textVerb || carVerb || climbVerb ? (word, "as written") : StagePlay.resolveVerb(verb)
+                let (resolved, how) = textVerb || carVerb || climbVerb || flyVerb ? (word, "as written") : StagePlay.resolveVerb(verb)
                 if how != "as written" { fallback("fallback: verb \(verb) -> \(resolved) (\(how); scene \(scene))") }
                 var act = Act(n: i + 1, verb: resolved, secs: secs, face: face)
                 if textVerb {
@@ -1396,11 +1533,29 @@ extension HouseReel {
                         act.rung = Int(k)
                     }
                     if d["pose"] != nil { problem("\(label): \"pose\" is not used on climb; the climb poses the climber; it is ignored") }
+                } else if flyVerb {
+                    // the flying word (M6, FORMAT-2 §15.2): where it goes, and whether it lands there
+                    guard let tv = d["to"] else {
+                        problem("\(label): a fly needs a \"to\": an [x, y], off-left, off-right or off-top; it is left out"); continue
+                    }
+                    if let arr = tv as? [Any], arr.count == 2, let x = num(arr[0]), let y = num(arr[1]) { act.fly = .point(CGPoint(x: x, y: y)) }
+                    else if let w = tv as? String, ["off-left", "off-right", "off-top"].contains(w) { act.fly = .off(w) }
+                    else if let w = tv as? String, w.contains(".") {
+                        problem("\(label): a fly's \"to\" names the spot \(w), but house drawings have no spots yet; use an [x, y]; it is left out"); continue
+                    } else { problem("\(label): a fly's \"to\" must be an [x, y], off-left, off-right or off-top; it is left out"); continue }
+                    if let lv = d["land"] {
+                        if let l = lv as? Bool, CFGetTypeID(lv as CFTypeRef) == CFBooleanGetTypeID() {
+                            if l, case .off(let w)? = act.fly { problem("\(label): a fly \(w) leaves the picture, so it cannot land; land is ignored") }
+                            else { act.land = l }
+                        } else { problem("\(label): land must be true or false; it is ignored") }
+                    }
+                    if d["pose"] != nil { problem("\(label): \"pose\" is not used on fly; it is ignored") }
                 }
+                if !flyVerb, d["land"] != nil { problem("\(label): \"land\" is for fly; it is ignored") }
                 if !carVerb {
                     for k in ["into", "from"] where d[k] != nil { problem("\(label): \"\(k)\" is for \(k == "into" ? "board" : "alight"); it is ignored") }
                 }
-                if !walking, !carVerb, !climbVerb, recipe != nil, let pv = d["pose"] {
+                if !walking, !carVerb, !climbVerb, !flyVerb, recipe != nil, let pv = d["pose"] {
                     guard let rc = recipe, let q = pose(pv, recipe: rc, label: label) else { continue }
                     act.pose = q
                 }
@@ -1432,7 +1587,7 @@ extension HouseReel {
                     for k in ["say", "caption"] where d[k] != nil { problem("\(label): \"\(k)\" is not used on \(resolved); it is ignored") }
                 } else {
                     for k in ["text", "offstage"] where d[k] != nil { problem("\(label): \"\(k)\" is for say and think; it is ignored") }
-                    if d["to"] is String, !walking, !carVerb, !climbVerb, resolved != "give" {
+                    if d["to"] is String, !walking, !carVerb, !climbVerb, !flyVerb, resolved != "give" {
                         problem("\(label): \"to\" as an actor's name is for say, think and give; it is ignored")
                     }
                     if let sv = d["say"] {
@@ -1593,7 +1748,12 @@ extension HouseReel {
         var from: String? = nil                 // an alight's vehicle
         var road: Road? = nil                   // where a drive or park goes
         var rung: Int? = nil                    // the rung a climb's hands end on, from 1 (nil: the top)
+        var fly: FlyTo? = nil                   // where a fly goes (M6)
+        var land = false                        // a fly that ends on the ground
     }
+
+    /// Where a fly goes (M6): a point in the picture, or off one of its edges.
+    enum FlyTo: Equatable { case point(CGPoint), off(String) }
 
     /// A place's road band (M3), in world y: its back edge (the kerb side) and its front edge.
     struct Road2: Equatable {
@@ -1672,6 +1832,12 @@ extension HouseReel {
         /// The place's road (M3), and the x span past which road-left and road-right lie.
         var road: Road2? = nil
         var view: (x0: CGFloat, x1: CGFloat) = (0, 1800)
+        /// Where the ground starts (M6): the top of an open or street place's ground, a room's floor line. A land above
+        /// it is moved down to it. And the top of the picture, in world y, that off-top flies past.
+        var groundTop: CGFloat = HouseWorld.horizon
+        var viewTop: CGFloat = 0
+        /// The x span off-left and off-right fly past (M6): the scene's view, widened by every pan.
+        var flyView: (x0: CGFloat, x1: CGFloat) = (0, 1800)
 
         init(scene: String, actors: [Actor], pieces: [PieceInfo], pieceByID: [String: Int], acts: [[Act]], solver: ReachSolver) {
             self.solver = solver; self.scene = scene; self.actors = actors; self.pieces = pieces; self.pieceByID = pieceByID; self.acts = acts
@@ -1694,6 +1860,78 @@ extension HouseReel {
             !actors[vi].segs.contains { $0.walk && $0.length > 0 && $0.t0 < t1 && $0.t1 > t0 }
         }
         func vehicleIndex(_ name: String) -> Int? { actors.firstIndex { $0.name == name && $0.isVehicle } }
+        /// Whether flier `vi` is in the air at any time from `t0` to `t1` (M6): riders board and alight only once it has
+        /// landed. False for a vehicle that doesn't fly in the scene.
+        func airborne(_ vi: Int, from t0: Double, to t1: Double) -> Bool {
+            let v = actors[vi]
+            guard v.flying else { return false }
+            if HouseReel.aloft(v, t0) || HouseReel.aloft(v, t1) { return true }
+            return v.segs.contains { s in s.t0 < t1 && s.t1 > t0 && (s.flight.map { $0.move || $0.aloft } ?? false) }
+        }
+        /// The message for a vehicle word said by a flier (M6), or by a vehicle that doesn't roll.
+        func notRolling(_ a: Actor, _ verb: String) -> String {
+            a.recipe.flies ? "\(a.name) (\(a.use)) flies (moves_by fly): \(verb) is for vehicles that roll; use fly, or wait to stay put"
+                           : "\(a.name) (\(a.use)) does not roll (\(a.recipe.movesBy.map { "moves_by \($0)" } ?? "no moves_by and no wheels"))"
+        }
+        func notFlying(_ a: Actor) -> String {
+            "\(a.name) (\(a.use)) cannot fly: only a vehicle with moves_by fly can (\(a.recipe.movesBy.map { "this one has moves_by \($0)" } ?? "this one has no moves_by"))"
+        }
+
+        /// A flier's own actions (M6, FORMAT-2 §15.2): `fly` to a point or off an edge, eased in and out, tilting into
+        /// its travel; landing with `land`; hovering while it waits in the air. It starts in the air when its start is
+        /// above the ground.
+        func buildFlier(_ ai: Int) -> Built {
+            let a = actors[ai]
+            var b = Built()
+            let facesLeft = a.vehicle?.facesLeft ?? false
+            let hasLanded = a.recipe.variants.contains("LANDED")
+            var t = 0.0, pos = a.start, flip = false
+            var aloft = pos.y < groundTop - 1e-9, landed = false, hoverFrom = 0.0
+            // the drawing's widest reach once tilted, past its own width and height
+            let margin = HouseReel.flyOffMargin + a.width * sin(HouseReel.flyTilt * .pi / 180)
+            for act in acts[ai] {
+                let n = act.n
+                if excluded.contains(key(a, n)) { continue }
+                let t1 = t + act.secs
+                let lbl = label(a, n)
+                if HouseReel.isFly(act.verb) {
+                    guard let to = act.fly else { continue }
+                    var dest = pos
+                    switch to {
+                    case .point(let q): dest = q
+                    case .off(let w):
+                        if w == "off-left" { dest.x = flyView.x0 - a.width - margin }
+                        else if w == "off-right" { dest.x = flyView.x1 + margin }
+                        else { dest.y = viewTop - margin }
+                    }
+                    if act.land && dest.y < groundTop - 1e-9 {
+                        b.notes.append("note: \(lbl): there is no ground under [\(String(format: "%g", Double(dest.x))), \(String(format: "%g", Double(dest.y)))]; it lands at y \(String(format: "%g", Double(groundTop))), where the ground starts")
+                        dest.y = groundTop
+                    }
+                    if let f = act.face { flip = f != facesLeft } else if dest.x != pos.x { flip = (dest.x < pos.x) != facesLeft }
+                    let len = hypot(dest.x - pos.x, dest.y - pos.y)
+                    var sg = Seg(t0: t, t1: t1, from: pos, to: dest, walk: true, dist0: 0, length: len, flip: flip, pose: nil)
+                    sg.flight = Flight(move: true, tilt: len > 0 ? (dest.x - pos.x) / len : 0, aloft: !act.land, hoverFrom: t1, landed: act.land && hasLanded)
+                    sg.n = n
+                    b.segs.append(sg)
+                    pos = dest; aloft = !act.land; landed = act.land && hasLanded; hoverFrom = t1
+                } else if HouseReel.vehicleVerbs.contains(act.verb) {
+                    b.problems.append("\(lbl): \(notRolling(a, act.verb)); it is left out"); continue
+                } else {
+                    // it may speak and wait where it is (hovering in the air); anything else would slide it or pose it
+                    guard act.pose == nil, HouseReel.waitsInside(act.verb, posed: false) else {
+                        b.problems.append("\(lbl): a flying vehicle can fly, say, think and wait; \(act.verb) is left out"); continue
+                    }
+                    if let f = act.face { flip = f != facesLeft }
+                    var sg = Seg(t0: t, t1: t1, from: pos, to: pos, walk: false, dist0: 0, length: 0, flip: flip, pose: nil)
+                    sg.flight = Flight(move: false, aloft: aloft, hoverFrom: hoverFrom, landed: landed)
+                    sg.n = n
+                    b.segs.append(sg)
+                }
+                t = t1
+            }
+            return b
+        }
 
         /// A vehicle's own actions (M3, FORMAT-2 §4.5): `drive` along its lane, `park` at the kerb, `stop` where it is.
         func buildVehicle(_ ai: Int) -> Built {
@@ -1739,6 +1977,8 @@ extension HouseReel {
                     b.segs.append(sg)
                     rolled += len / a.scale
                     pos = dest
+                case "fly":
+                    b.problems.append("\(lbl): \(notFlying(a)); it is left out"); continue
                 case "stop":
                     if let f = act.face { flip = f != facesLeft }
                     var sg = Seg(t0: t, t1: t1, from: pos, to: pos, walk: false, dist0: rolled, length: 0, flip: flip, pose: nil)
@@ -1759,7 +1999,9 @@ extension HouseReel {
         }
 
         func build(_ ai: Int) -> Built {
-            if actors[ai].recipe.rolls { return buildVehicle(ai) }      // a saucer, a sleigh or a walker acts as before
+            if actors[ai].recipe.rolls { return buildVehicle(ai) }
+            // a flier that flies in the scene (M6); one that doesn't acts as before, as a sleigh or a walker does
+            if actors[ai].recipe.flies && acts[ai].contains(where: { HouseReel.isFly($0.verb) }) { return buildFlier(ai) }
             let a = actors[ai]
             let animal = a.recipe.kind == "animal"
             var b = Built()
@@ -1861,9 +2103,10 @@ extension HouseReel {
                 while let r = handed.first, r.t <= t { holding = r.hand; handed.removeFirst() }
                 let t1 = t + act.secs
                 if HouseReel.vehicleVerbs.contains(act.verb) {
-                    b.problems.append(a.isVehicle ? "\(lbl(n)): \(a.name) (\(a.use)) does not roll (\(a.recipe.movesBy.map { "moves_by \($0)" } ?? "no moves_by and no wheels")); it is left out"
+                    b.problems.append(a.isVehicle ? "\(lbl(n)): \(notRolling(a, act.verb)); it is left out"
                                                   : "\(lbl(n)): only a vehicle can \(act.verb); it is left out"); continue
                 }
+                if HouseReel.isFly(act.verb) { b.problems.append("\(lbl(n)): \(notFlying(a)); it is left out"); continue }
                 if let l = onLadder, !HouseReel.isClimb(act.verb), !HouseReel.walks(act.verb), !HouseReel.waitsInside(act.verb, posed: act.pose != nil) {
                     b.problems.append("\(lbl(n)): \(a.name) is on \(pieces[l.piece].label); only climb, walk, say, think and waits work there; it is left out"); continue
                 }
@@ -1880,6 +2123,9 @@ extension HouseReel {
                     }
                     let v = actors[vi]
                     let tDoor = t1 - min(HouseReel.doorSeconds, act.secs / 2)
+                    guard !airborne(vi, from: tDoor, to: t1) else {
+                        b.problems.append("\(lbl(n)): \(vn) is in the air then; a board needs it landed (a fly with land: true); it is left out"); continue
+                    }
                     guard standsStill(vi, from: tDoor, to: t1) else { b.problems.append("\(lbl(n)): \(vn) is moving then; it is left out"); continue }
                     let vs = HouseReel.state(v, tDoor, reach: false)
                     let door = v.world(v.doorPoint, pos: vs.pos, flip: vs.flip)
@@ -1908,6 +2154,9 @@ extension HouseReel {
                     }
                     guard let dest = act.to else { continue }
                     let tOut = t + min(HouseReel.doorSeconds, act.secs / 2)
+                    guard !airborne(vi, from: t, to: tOut) else {
+                        b.problems.append("\(lbl(n)): \(actors[vi].name) is in the air then; an alight needs it landed (a fly with land: true); it is left out"); continue
+                    }
                     guard standsStill(vi, from: t, to: tOut) else { b.problems.append("\(lbl(n)): \(actors[vi].name) is moving then; it is left out"); continue }
                     let v = actors[vi]
                     let vs = HouseReel.state(v, t, reach: false)

@@ -123,7 +123,7 @@ A car (`stock/settings/saloon-car`, `stock/settings/sports-car` or `stock/settin
 
 ### Actions
 
-A list. Each action has an `actor` and a `verb`, and may have `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`, `into`, `from`. No other fields.
+A list. Each action has an `actor` and a `verb`, and may have `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`, `into`, `from`, `land`. No other fields.
 
 - `walk`: `to` must be a point `[x, y]`. The actor goes there in a straight line over `seconds`. Every `walk` needs a `to`; a walk without one is left out.
 - Walk at about 80 units a second: a walk's `seconds` is its distance divided by 80 (400 units take 5 seconds). `--check` notes a walk or an enter that is less than half or more than double that pace.
@@ -139,6 +139,7 @@ A list. Each action has an `actor` and a `verb`, and may have `to`, `seconds`, `
 - `park` (cars only): pulls in to the kerb (y 1720), moving to `to` if given. `stop` (cars only): stays put for `seconds`.
 - `board` (people only): `into` is a car actor's name. They walk to its door and get in. `alight`: `from` is the car's name, `to` a point `[x, y]`; they get out and walk there. The car must be standing still (a `stop`, or no action) for both. Inside, a person can only `say`, `think`, `stand` with no pose, and `alight`.
 - `climb` (people only): `on` is the `id` of a ladder piece in this scene, `to` the rung the hands end on (1 is the bottom rung; leave it out for the top). The person walks to the ladder's foot and climbs rung by rung, and stays on the ladder until a `climb` with a lower `to` or a `walk` (which climbs down first). Give it about 2 seconds for each rung it climbs. The listed drawings have no ladder, so use `climb` only with a ladder drawing the person pastes. Example: `{ "actor": "robin", "verb": "climb", "on": "ladder", "to": 6, "seconds": 8 }`.
+- `fly` (only a drawing with `moves_by: "fly"`, such as Plan 9's saucer `plan-9/settings/flying-saucer`): `to` is a point `[x, y]` anywhere in the picture, or `off-left`, `off-right` or `off-top`. It flies there in a straight line, tilting a little, and hovers while it waits in the air. Add `"land": true` to set it down on the ground at `to` (outdoors the ground starts at y 1450; a larger y is nearer the front). People can `board` it or `alight` from it only after it has landed. The listed drawings have nothing that flies, so use `fly` only with a flying drawing the person pastes. Example: `{ "actor": "saucer", "verb": "fly", "to": [700, 1640], "land": true, "seconds": 5 }`.
 - `facing`: `left` or `right`.
 - `seconds`: defaults to 3. A `say` or `think` without `seconds` lasts its reading time: 1.5 seconds plus 1 second for every 14 characters, at least 2.
 - `say` on any other action: a balloon said while that action plays. `caption` on any other action: a caption shown for that action's `seconds`.

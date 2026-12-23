@@ -1,0 +1,164 @@
+{
+ "format": "house-recipe/1",
+ "name": "Wardrobe",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#8a6448",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 102,
+  "h": 180
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pull",
+   "name": "square sided handle",
+   "path": "M100 0V20H45V80H100V100H0V0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 451,
+     "y": 807,
+     "w": 49,
+     "h": 165,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 475.5,
+      "y": 889.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 500,
+     "y": 807,
+     "w": 49,
+     "h": 165,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 524.5,
+      "y": 889.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 449,
+     "y": 800,
+     "w": 102,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 803.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 453,
+     "y": 972,
+     "w": 94,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 976
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 498,
+     "y": 807,
+     "w": 4,
+     "h": 165,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 889.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pull",
+     "x": 487,
+     "y": 879,
+     "w": 7,
+     "h": 22,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 490.5,
+      "y": 890
+     }
+    },
+    {
+     "piece": "pull",
+     "x": 506,
+     "y": 879,
+     "w": 7,
+     "h": 22,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 509.5,
+      "y": 890
+     }
+    }
+   ]
+  }
+ ]
+}

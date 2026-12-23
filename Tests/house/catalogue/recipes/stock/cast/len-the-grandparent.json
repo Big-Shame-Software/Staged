@@ -1,0 +1,273 @@
+{
+ "format": "house-recipe/1",
+ "name": "Len the grandparent",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#8a6a40",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 53,
+  "h": 111.6
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "belly",
+   "name": "round sided block",
+   "path": "M20 0H74Q100 25 100 65Q100 100 77 100H16Q0 98 0 68Q0 24 20 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "soft ended stick",
+   "path": "M50 0Q100 0 100 13V87Q100 100 50 100Q0 100 0 87V13Q0 0 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "notch",
+   "name": "deep V",
+   "path": "M0 0H26L50 57L74 0H100L59 100H41Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "toe",
+   "name": "long round toe",
+   "path": "M0 0H42L53 29Q100 29 100 76V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 487.4,
+     "y": 868.4,
+     "w": 27.2,
+     "h": 27.2,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 501,
+      "y": 882
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "belly",
+     "x": 481,
+     "y": 894,
+     "w": 41,
+     "h": 46,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 501.5,
+      "y": 917
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 518,
+     "y": 897,
+     "w": 9,
+     "h": 37,
+     "rotate": -15,
+     "colour": "black",
+     "part": "arm-far",
+     "pivot": {
+      "x": 518,
+      "y": 898.5
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 474,
+     "y": 897,
+     "w": 10,
+     "h": 38,
+     "rotate": 15,
+     "colour": "black",
+     "part": "arm-near",
+     "pivot": {
+      "x": 484,
+      "y": 898.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "notch",
+     "x": 495,
+     "y": 895,
+     "w": 17,
+     "h": 14,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 503.5,
+      "y": 902
+     }
+    },
+    {
+     "piece": "round",
+     "x": 503,
+     "y": 912,
+     "w": 4.5,
+     "h": 4.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 505.25,
+      "y": 914.25
+     }
+    },
+    {
+     "piece": "round",
+     "x": 503.5,
+     "y": 921,
+     "w": 4.5,
+     "h": 4.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 505.75,
+      "y": 923.25
+     }
+    },
+    {
+     "piece": "round",
+     "x": 503,
+     "y": 930.5,
+     "w": 4.5,
+     "h": 4.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 505.25,
+      "y": 932.75
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 503,
+     "y": 937,
+     "w": 11,
+     "h": 39,
+     "rotate": -3,
+     "colour": "black",
+     "part": "leg-far",
+     "pivot": {
+      "x": 507.5,
+      "y": 937.3
+     }
+    },
+    {
+     "piece": "block",
+     "x": 486,
+     "y": 937,
+     "w": 12,
+     "h": 39,
+     "rotate": 3,
+     "colour": "black",
+     "part": "leg-near",
+     "pivot": {
+      "x": 493,
+      "y": 937.3
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "toe",
+     "x": 503,
+     "y": 972.5,
+     "w": 18,
+     "h": 7.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 507.5,
+      "y": 937.3
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 484,
+     "y": 972,
+     "w": 17,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 493,
+      "y": 937.3
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin5",
+  "top": "bald",
+  "moustache": true
+ }
+}

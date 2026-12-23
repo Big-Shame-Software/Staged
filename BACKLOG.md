@@ -280,7 +280,7 @@ FORMAT-2 §14.1 finds rungs as motion.py's `ladder_rungs` does: crossbars wider 
 Source: M5 (a count over every drawing in `Tests/house/catalogue`)
 
 ## [task] house-head-strip-aa: Find why large house heads miss their strips by edge pixels {area: Engine, tags: house, tests, opened: 2026-12-22}
-HouseGoldenTests allows two strips past D-0029's 0.5% by name (D-0055): Street Scene's Willie Maurrant (measured 0.81%, allowed 0.85%) and Abraham Kaplan (0.61%, allowed 0.65%). The differing pixels are anti-aliasing along the house head's outline and brows, where the head is drawn large in its panel; the heads match by eye. The next worst are Vincent Jones (0.41%) and Plan 9's Officer Kelton (0.38%). Find the sub-pixel cause in the house head's pen strokes against HouseStyle's `front_head.py`, then remove the allowances.
+HouseGoldenTests allows three strips past D-0029's 0.5% by name (D-0055): Street Scene's Willie Maurrant (measured 0.81%, allowed 0.85%) and Abraham Kaplan (0.61%, allowed 0.65%), and house stock's Pip, a small child at rig ×0.66 (0.67%, allowed 0.70%; added in St-G on the PM's ruling, 2026-12-23). The differing pixels are anti-aliasing along the house head's outline and brows, where the head is drawn large in its panel; the heads match by eye. The next worst are Vincent Jones (0.41%) and Plan 9's Officer Kelton (0.38%). Find the sub-pixel cause in the house head's pen strokes against HouseStyle's `front_head.py`, then remove the allowances.
 Source: M3 (St-D re-copy), the PM's decision, 2026-12-22
 
 ## [x] house-fly: Flying vehicles in house reels (Plan 9's saucers) {area: Format, tags: house, motion, vehicles, status: done, opened: 2026-12-22, closed: 2026-12-22}
@@ -446,3 +446,12 @@ Source: HT1, the PM's ruling (2026-12-23)
 ## [idea] ht1-catalogues-unset: The app never sets HouseReel.catalogues {area: Engine, tags: house, opened: 2026-12-23}
 A reel with no `catalogue` key resolves its drawings through `HouseReel.catalogues`, but nothing in the app sets it, so such a reel finds no drawings. The export's licence rule covers whatever a reel resolves to (tested by setting it), but the app should say which catalogues a reel opened from a file can use.
 Source: HT1 (found while testing the licence rule)
+
+## [task] stg-house-spots: The house front's door and window places, for 1.1's door action {area: Format, tags: house, format, opened: 2026-12-23}
+HouseStyle D-0141 names the house front's places only in words (`staged/HOUSE-STYLE-FOR-STAGED.md`): the `door` sill at [355, 980] in its canvas, a doorway 70 × 140 from x 320; windows `w-1-1`, `w-2-1`, `w-2-2`; the garden fence's gate 150 from its left edge. house-recipe/1 has no building block, so today a reel reaches them only by position, like any piece: `front-door` or `front-door-open` at the house's `x` + 50 on the same `y`, and an actor walked to a point in front of the doorway. Opening the door means swapping the two drawings between scenes. 1.1's door action needs the places in the recipe (a format change, with HouseStyle's `hs9-house-spots`) or a rule in Staged that finds them; decide which with the PM.
+Source: St-G (STG-BRIEF step 3), HouseStyle D-0141
+
+## [task] docs-home-stock: Help pages beyond the Catalogue still say house stock has two people {area: Docs, tags: house, docs, llm, opened: 2026-12-23}
+St-G added the Home stock (six people, a cat, twenty room pieces, the house front, its two doors and a garden fence) and updated only Help ▸ The Catalogue. These still say house stock has two people, Robin and Kit, or list stock without the new pieces: `docs/help/limitations.md` ("People in house stock: two"), `docs/help/make-your-own-reel.md` and `docs/MAKING-A-REEL.md` (the House stock line and "People: Robin and Kit"), and `docs/LLM-REEL-PROMPT.md` (its hand-written stock list). Update them, with sizes from `Tests/house/catalogue/catalogue.json`, before the next release.
+Source: St-G (the brief named only the Catalogue page)
+

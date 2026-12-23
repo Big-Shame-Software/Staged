@@ -1,0 +1,171 @@
+{
+ "format": "house-recipe/1",
+ "name": "Front door",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#b03a30",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 70,
+  "h": 140
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "glass",
+   "name": "block with round shoulders",
+   "path": "M0 100V28Q0 0 22 0H78Q100 0 100 28V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "frame",
+   "name": "open rectangle",
+   "path": "M0 0H100V100H0ZM9 14V86H91V14Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "slot",
+   "name": "round-ended slot",
+   "path": "M10 0H90Q100 0 100 50Q100 100 90 100H10Q0 100 0 50Q0 0 10 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 465,
+     "y": 840,
+     "w": 70,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 910
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "glass",
+     "x": 483,
+     "y": 850,
+     "w": 34,
+     "h": 20,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 860
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "frame",
+     "x": 476,
+     "y": 877,
+     "w": 46,
+     "h": 26,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 499,
+      "y": 890
+     }
+    },
+    {
+     "piece": "frame",
+     "x": 476,
+     "y": 927,
+     "w": 46,
+     "h": 40,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 499,
+      "y": 947
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "slot",
+     "x": 482,
+     "y": 910,
+     "w": 32,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 498,
+      "y": 913
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 522,
+     "y": 909,
+     "w": 9,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 526.5,
+      "y": 913.5
+     }
+    }
+   ]
+  }
+ ]
+}

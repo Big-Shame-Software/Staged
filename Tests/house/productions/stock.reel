@@ -45,6 +45,62 @@
     "wall": "plaster",
     "floor": "boards"
    }
+  },
+  "home-living": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "paper",
+    "floor": "boards"
+   }
+  },
+  "home-kitchen": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "plaster",
+    "floor": "flags"
+   }
+  },
+  "home-bedroom": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "paper",
+    "floor": "carpet"
+   }
+  },
+  "home-bathroom": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "plaster",
+    "floor": "flags"
+   }
+  },
+  "home-basement": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "stone",
+    "floor": "flags"
+   }
+  },
+  "home-grandparents": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "paper",
+    "floor": "boards"
+   }
+  },
+  "home-front-day": {
+   "frame": "street",
+   "time": "day"
+  },
+  "home-front-night": {
+   "frame": "street",
+   "time": "night"
   }
  },
  "scenes": [
@@ -385,6 +441,669 @@
      "use": "stock/interiors/rolled-mattress",
      "x": 560,
      "y": 1800
+    }
+   ]
+  },
+  {
+   "id": "home-living",
+   "title": "House stock: the living room",
+   "place": "home-living",
+   "time": "lit",
+   "camera": {
+    "x": 330,
+    "y": 1300,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/bookcase",
+     "x": 380,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/framed-picture",
+     "x": 560,
+     "y": 1560
+    },
+    {
+     "use": "stock/interiors/floor-lamp",
+     "x": 490,
+     "y": 1668
+    },
+    {
+     "use": "stock/interiors/sofa",
+     "x": 600,
+     "y": 1690
+    },
+    {
+     "use": "stock/interiors/television",
+     "x": 1120,
+     "y": 1668,
+     "variant": "ON"
+    },
+    {
+     "use": "stock/interiors/armchair",
+     "x": 930,
+     "y": 1720
+    },
+    {
+     "use": "stock/interiors/rug",
+     "x": 660,
+     "y": 1735
+    }
+   ],
+   "actors": {
+    "alex-the-parent": {
+     "use": "stock/cast/alex-the-parent"
+    },
+    "jo-the-parent": {
+     "use": "stock/cast/jo-the-parent"
+    },
+    "sam-the-older-child": {
+     "use": "stock/cast/sam-the-older-child"
+    },
+    "pip-the-little-child": {
+     "use": "stock/cast/pip-the-little-child"
+    }
+   },
+   "start": {
+    "alex-the-parent": [
+     950,
+     1722
+    ],
+    "jo-the-parent": [
+     520,
+     1700
+    ],
+    "sam-the-older-child": [
+     700,
+     1745
+    ],
+    "pip-the-little-child": [
+     780,
+     1750
+    ]
+   },
+   "actions": [
+    {
+     "actor": "alex-the-parent",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "sit",
+      "arm-near": 30
+     }
+    },
+    {
+     "actor": "jo-the-parent",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "sam-the-older-child",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "pip-the-little-child",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "home-kitchen",
+   "title": "House stock: the kitchen",
+   "place": "home-kitchen",
+   "time": "lit",
+   "camera": {
+    "x": 330,
+    "y": 1300,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/fridge",
+     "x": 380,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/wall-cupboard",
+     "x": 462,
+     "y": 1520
+    },
+    {
+     "use": "stock/interiors/sink-unit",
+     "x": 460,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/kitchen-stove",
+     "x": 590,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/kitchen-table",
+     "x": 820,
+     "y": 1740
+    },
+    {
+     "use": "stock/interiors/kitchen-chair",
+     "x": 770,
+     "y": 1745
+    },
+    {
+     "use": "stock/interiors/kitchen-chair",
+     "x": 950,
+     "y": 1745,
+     "flip": true
+    }
+   ],
+   "actors": {
+    "jo-the-parent": {
+     "use": "stock/cast/jo-the-parent"
+    },
+    "alex-the-parent": {
+     "use": "stock/cast/alex-the-parent"
+    },
+    "sam-the-older-child": {
+     "use": "stock/cast/sam-the-older-child"
+    },
+    "pip-the-little-child": {
+     "use": "stock/cast/pip-the-little-child"
+    }
+   },
+   "start": {
+    "jo-the-parent": [
+     660,
+     1700
+    ],
+    "alex-the-parent": [
+     1010,
+     1760
+    ],
+    "sam-the-older-child": [
+     900,
+     1762
+    ],
+    "pip-the-little-child": [
+     690,
+     1775
+    ]
+   },
+   "actions": [
+    {
+     "actor": "jo-the-parent",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "alex-the-parent",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "sam-the-older-child",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "pip-the-little-child",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "home-bedroom",
+   "title": "House stock: the bedroom",
+   "place": "home-bedroom",
+   "time": "lit",
+   "camera": {
+    "x": 330,
+    "y": 1300,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/wardrobe",
+     "x": 380,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/bedside-table",
+     "x": 520,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/double-bed",
+     "x": 570,
+     "y": 1668
+    },
+    {
+     "use": "stock/interiors/framed-picture",
+     "x": 603,
+     "y": 1555
+    },
+    {
+     "use": "stock/interiors/chest-of-drawers",
+     "x": 900,
+     "y": 1665
+    }
+   ],
+   "actors": {
+    "pip-the-little-child": {
+     "use": "stock/cast/pip-the-little-child"
+    },
+    "jo-the-parent": {
+     "use": "stock/cast/jo-the-parent"
+    },
+    "alex-the-parent": {
+     "use": "stock/cast/alex-the-parent"
+    },
+    "sam-the-older-child": {
+     "use": "stock/cast/sam-the-older-child"
+    }
+   },
+   "start": {
+    "pip-the-little-child": [
+     720,
+     1720
+    ],
+    "jo-the-parent": [
+     790,
+     1735
+    ],
+    "alex-the-parent": [
+     860,
+     1745
+    ],
+    "sam-the-older-child": [
+     1000,
+     1750
+    ]
+   },
+   "actions": [
+    {
+     "actor": "pip-the-little-child",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "jo-the-parent",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "alex-the-parent",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "sam-the-older-child",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "home-bathroom",
+   "title": "House stock: the bathroom",
+   "place": "home-bathroom",
+   "time": "lit",
+   "camera": {
+    "x": 330,
+    "y": 1300,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/bath",
+     "x": 400,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/bathroom-mirror",
+     "x": 704,
+     "y": 1562
+    },
+    {
+     "use": "stock/interiors/washbasin",
+     "x": 700,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/toilet",
+     "x": 960,
+     "y": 1665
+    }
+   ],
+   "actors": {
+    "pip-the-little-child": {
+     "use": "stock/cast/pip-the-little-child"
+    },
+    "alex-the-parent": {
+     "use": "stock/cast/alex-the-parent"
+    }
+   },
+   "start": {
+    "pip-the-little-child": [
+     712,
+     1712
+    ],
+    "alex-the-parent": [
+     780,
+     1730
+    ]
+   },
+   "actions": [
+    {
+     "actor": "pip-the-little-child",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "alex-the-parent",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "home-basement",
+   "title": "House stock: the basement",
+   "place": "home-basement",
+   "time": "lit",
+   "camera": {
+    "x": 330,
+    "y": 1300,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/boiler",
+     "x": 380,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/storage-shelves",
+     "x": 500,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/washing-machine",
+     "x": 700,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/cardboard-boxes",
+     "x": 850,
+     "y": 1745
+    },
+    {
+     "use": "stock/interiors/steamer-trunk",
+     "x": 1080,
+     "y": 1765
+    }
+   ],
+   "actors": {
+    "alex-the-parent": {
+     "use": "stock/cast/alex-the-parent"
+    },
+    "sam-the-older-child": {
+     "use": "stock/cast/sam-the-older-child"
+    }
+   },
+   "start": {
+    "alex-the-parent": [
+     800,
+     1720
+    ],
+    "sam-the-older-child": [
+     965,
+     1748
+    ]
+   },
+   "actions": [
+    {
+     "actor": "alex-the-parent",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "sam-the-older-child",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "home-grandparents",
+   "title": "House stock: the grandparents and the cat",
+   "place": "home-grandparents",
+   "time": "lit",
+   "camera": {
+    "x": 330,
+    "y": 1300,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/bookcase",
+     "x": 380,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/framed-picture",
+     "x": 560,
+     "y": 1560
+    },
+    {
+     "use": "stock/interiors/floor-lamp",
+     "x": 490,
+     "y": 1668
+    },
+    {
+     "use": "stock/interiors/sofa",
+     "x": 600,
+     "y": 1690
+    },
+    {
+     "use": "stock/interiors/television",
+     "x": 1120,
+     "y": 1668,
+     "variant": "ON"
+    },
+    {
+     "use": "stock/interiors/rug",
+     "x": 660,
+     "y": 1735
+    },
+    {
+     "use": "stock/interiors/rocking-chair",
+     "x": 860,
+     "y": 1745
+    },
+    {
+     "use": "stock/animals/cat",
+     "x": 700,
+     "y": 1745
+    }
+   ],
+   "actors": {
+    "len-the-grandparent": {
+     "use": "stock/cast/len-the-grandparent"
+    },
+    "ada-the-grandparent": {
+     "use": "stock/cast/ada-the-grandparent"
+    }
+   },
+   "start": {
+    "len-the-grandparent": [
+     880,
+     1745
+    ],
+    "ada-the-grandparent": [
+     950,
+     1740
+    ]
+   },
+   "actions": [
+    {
+     "actor": "len-the-grandparent",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "sit",
+      "arm-near": 20
+     }
+    },
+    {
+     "actor": "ada-the-grandparent",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "home-front-day",
+   "title": "House stock: the house front by day",
+   "place": "home-front-day",
+   "time": "day",
+   "camera": {
+    "x": 215,
+    "y": 885,
+    "w": 1450
+   },
+   "pieces": [
+    {
+     "use": "stock/settings/house-front",
+     "x": 700,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/front-door",
+     "x": 750,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/garden-fence",
+     "x": 635,
+     "y": 1600
+    }
+   ],
+   "actors": {
+    "alex-the-parent": {
+     "use": "stock/cast/alex-the-parent"
+    },
+    "jo-the-parent": {
+     "use": "stock/cast/jo-the-parent"
+    },
+    "sam-the-older-child": {
+     "use": "stock/cast/sam-the-older-child"
+    },
+    "pip-the-little-child": {
+     "use": "stock/cast/pip-the-little-child"
+    }
+   },
+   "start": {
+    "alex-the-parent": [
+     770,
+     1655
+    ],
+    "jo-the-parent": [
+     870,
+     1660
+    ],
+    "sam-the-older-child": [
+     950,
+     1665
+    ],
+    "pip-the-little-child": [
+     900,
+     1672
+    ]
+   },
+   "actions": [
+    {
+     "actor": "alex-the-parent",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "jo-the-parent",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "sam-the-older-child",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "pip-the-little-child",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "home-front-night",
+   "title": "House stock: the house front at night",
+   "place": "home-front-night",
+   "time": "night",
+   "camera": {
+    "x": 215,
+    "y": 885,
+    "w": 1450
+   },
+   "pieces": [
+    {
+     "use": "stock/settings/house-front",
+     "x": 700,
+     "y": 1450,
+     "variant": "LIT"
+    },
+    {
+     "use": "stock/settings/front-door-open",
+     "x": 750,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/garden-fence",
+     "x": 635,
+     "y": 1600
+    }
+   ],
+   "actors": {
+    "jo-the-parent": {
+     "use": "stock/cast/jo-the-parent"
+    }
+   },
+   "start": {
+    "jo-the-parent": [
+     748,
+     1452
+    ]
+   },
+   "actions": [
+    {
+     "actor": "jo-the-parent",
+     "verb": "stand",
+     "seconds": 3
     }
    ]
   }

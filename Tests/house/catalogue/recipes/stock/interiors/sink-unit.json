@@ -1,0 +1,178 @@
+{
+ "format": "house-recipe/1",
+ "name": "Sink unit",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#8aa58a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 116,
+  "h": 130
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bend",
+   "name": "bent pipe",
+   "path": "M0 100V34C0 12 22 0 50 0C78 0 100 12 100 34V51H78V34C78 22 67 15 50 15C33 15 22 22 22 34V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bowl",
+   "name": "flat topped bowl",
+   "path": "M0 0H100V22Q100 100 70 100H30Q0 100 0 22Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 442,
+     "y": 890,
+     "w": 116,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 893.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 445,
+     "y": 897,
+     "w": 55,
+     "h": 83,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 472.5,
+      "y": 938.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 500,
+     "y": 897,
+     "w": 55,
+     "h": 83,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 527.5,
+      "y": 938.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bend",
+     "x": 483,
+     "y": 850,
+     "w": 27,
+     "h": 41,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 496.5,
+      "y": 870.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bowl",
+     "x": 472,
+     "y": 893,
+     "w": 56,
+     "h": 17,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 901.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 487,
+     "y": 919,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 490.5,
+      "y": 922.5
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 506,
+     "y": 919,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 509.5,
+      "y": 922.5
+     }
+    }
+   ]
+  }
+ ]
+}

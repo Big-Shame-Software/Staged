@@ -1,0 +1,254 @@
+{
+ "format": "house-recipe/1",
+ "name": "Kitchen stove",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#c9cfd4",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 60,
+  "h": 91
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ring-hs9",
+   "name": "open ring",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 26A24 24 0 1 0 50 74A24 24 0 1 0 50 26Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pad-hs9",
+   "name": "soft block",
+   "path": "M22 0H78Q100 0 100 22V78Q100 100 78 100H22Q0 100 0 78V22Q0 0 22 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 471,
+     "y": 910,
+     "w": 58,
+     "h": 63,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 941.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 470,
+     "y": 895,
+     "w": 60,
+     "h": 15,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 902.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 473,
+     "y": 973,
+     "w": 54,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 976.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ring-hs9",
+     "x": 475,
+     "y": 889,
+     "w": 21,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 485.5,
+      "y": 892.5
+     }
+    },
+    {
+     "piece": "ring-hs9",
+     "x": 504,
+     "y": 890,
+     "w": 20,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 514,
+      "y": 893
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pad-hs9",
+     "x": 477,
+     "y": 928,
+     "w": 46,
+     "h": 36,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 946
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 477,
+     "y": 915,
+     "w": 46,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 917.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 475,
+     "y": 899,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 478.5,
+      "y": 902.5
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 486,
+     "y": 899,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 489.5,
+      "y": 902.5
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 497,
+     "y": 899,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500.5,
+      "y": 902.5
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 508,
+     "y": 899,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 511.5,
+      "y": 902.5
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 519,
+     "y": 899,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 522.5,
+      "y": 902.5
+     }
+    }
+   ]
+  }
+ ]
+}

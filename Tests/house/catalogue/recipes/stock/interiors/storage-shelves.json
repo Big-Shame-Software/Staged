@@ -1,0 +1,178 @@
+{
+ "format": "house-recipe/1",
+ "name": "Storage shelves",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#8c949c",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 116,
+  "h": 159
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "plank",
+   "name": "slant ended plank",
+   "path": "M4 0H100L96 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 442,
+     "y": 821,
+     "w": 116,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 824.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 444,
+     "y": 824,
+     "w": 5,
+     "h": 156,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 446.5,
+      "y": 902
+     }
+    },
+    {
+     "piece": "block",
+     "x": 551,
+     "y": 824,
+     "w": 5,
+     "h": 156,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 553.5,
+      "y": 902
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 455,
+     "y": 828,
+     "w": 4,
+     "h": 152,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 457,
+      "y": 904
+     }
+    },
+    {
+     "piece": "block",
+     "x": 541,
+     "y": 828,
+     "w": 4,
+     "h": 152,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 543,
+      "y": 904
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 442,
+     "y": 868,
+     "w": 116,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 871.5
+     }
+    },
+    {
+     "piece": "plank",
+     "x": 442,
+     "y": 915,
+     "w": 116,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 918.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "plank",
+     "x": 442,
+     "y": 962,
+     "w": 116,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 965.5
+     }
+    }
+   ]
+  }
+ ]
+}

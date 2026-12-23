@@ -1,0 +1,178 @@
+{
+ "format": "house-recipe/1",
+ "name": "Armchair",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#6a8a4a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 82,
+  "h": 75
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pad-hs9",
+   "name": "soft block",
+   "path": "M22 0H78Q100 0 100 22V78Q100 100 78 100H22Q0 100 0 78V22Q0 0 22 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "arm-hs9",
+   "name": "round topped pad",
+   "path": "M0 100V25C0 9 19 0 50 0C81 0 100 9 100 25V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "foot-hs9",
+   "name": "short tapered foot",
+   "path": "M0 0H100L84 100H16Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 472,
+     "y": 960,
+     "w": 56,
+     "h": 13,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 966.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pad-hs9",
+     "x": 467,
+     "y": 905,
+     "w": 66,
+     "h": 57,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 933.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pad-hs9",
+     "x": 474,
+     "y": 949,
+     "w": 52,
+     "h": 17,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 957.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "arm-hs9",
+     "x": 459,
+     "y": 931,
+     "w": 18,
+     "h": 42,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 468,
+      "y": 952
+     }
+    },
+    {
+     "piece": "arm-hs9",
+     "x": 523,
+     "y": 932,
+     "w": 18,
+     "h": 41,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 532,
+      "y": 952.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "foot-hs9",
+     "x": 464,
+     "y": 973,
+     "w": 11,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 469.5,
+      "y": 976.5
+     }
+    },
+    {
+     "piece": "foot-hs9",
+     "x": 525,
+     "y": 973,
+     "w": 11,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 530.5,
+      "y": 976.5
+     }
+    }
+   ]
+  }
+ ]
+}

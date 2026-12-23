@@ -1,0 +1,151 @@
+{
+ "format": "house-recipe/1",
+ "name": "Fridge",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#b6ccd8",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 62,
+  "h": 170
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "top",
+   "name": "block with soft top corners",
+   "path": "M0 100V14Q0 0 12 0H88Q100 0 100 14V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "round ended stick",
+   "path": "M50 0C78 0 100 5 100 12V88C100 95 78 100 50 100C22 100 0 95 0 88V12C0 5 22 0 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 469,
+     "y": 858,
+     "w": 62,
+     "h": 115,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 915.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "top",
+     "x": 469,
+     "y": 810,
+     "w": 62,
+     "h": 48,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 834
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 471,
+     "y": 973,
+     "w": 58,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 976.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 469,
+     "y": 856,
+     "w": 62,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 858
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 518,
+     "y": 821,
+     "w": 6,
+     "h": 28,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 521,
+      "y": 835
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 518,
+     "y": 868,
+     "w": 6,
+     "h": 48,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 521,
+      "y": 892
+     }
+    }
+   ]
+  }
+ ]
+}

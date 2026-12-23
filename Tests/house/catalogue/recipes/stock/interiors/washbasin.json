@@ -1,0 +1,123 @@
+{
+ "format": "house-recipe/1",
+ "name": "Washbasin",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#a6d2cc",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 58,
+  "h": 88
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bowl-hs9",
+   "name": "round bottom block",
+   "path": "M0 0H100V20Q100 100 50 100Q0 100 0 20Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "tee-hs9x",
+   "name": "crossbar and stem",
+   "path": "M0 0H100V35H66V100H34V35H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 491,
+     "y": 921,
+     "w": 18,
+     "h": 59,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 950.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bowl-hs9",
+     "x": 473,
+     "y": 907,
+     "w": 54,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 917
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 471,
+     "y": 902,
+     "w": 58,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 905
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tee-hs9x",
+     "x": 492,
+     "y": 892,
+     "w": 16,
+     "h": 11,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 897.5
+     }
+    }
+   ]
+  }
+ ]
+}

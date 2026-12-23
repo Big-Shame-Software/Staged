@@ -1,6 +1,6 @@
 {
  "format": "house-catalogue/1",
- "built": "2026-12-22T18:30:42-07:00",
+ "built": "2026-12-23T13:22:46-07:00",
  "about": "Every drawing in use in the house style, one self-contained recipe each; see FORMAT.md. Exported for Staged; productions with their own licence are not included.",
  "productions": [
   {
@@ -2648,7 +2648,7 @@
   },
   {
    "id": "stock",
-   "scenes": 7,
+   "scenes": 15,
    "drawings": [
     {
      "name": "Robin the grown-up",
@@ -2686,6 +2686,113 @@
      ],
      "used_in": [
       "people"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Alex the parent",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/stock/cast/alex-the-parent.json",
+     "size": {
+      "w": 48,
+      "h": 118.4
+     },
+     "variants": [],
+     "used_in": [
+      "home-basement",
+      "home-bathroom",
+      "home-bedroom",
+      "home-front-day",
+      "home-kitchen",
+      "home-living"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Jo the parent",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/stock/cast/jo-the-parent.json",
+     "size": {
+      "w": 35.5,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "home-bedroom",
+      "home-front-day",
+      "home-front-night",
+      "home-kitchen",
+      "home-living"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Sam the older child",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/stock/cast/sam-the-older-child.json",
+     "size": {
+      "w": 34.5,
+      "h": 87.8
+     },
+     "variants": [],
+     "used_in": [
+      "home-basement",
+      "home-bedroom",
+      "home-front-day",
+      "home-kitchen",
+      "home-living"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Pip the little child",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/stock/cast/pip-the-little-child.json",
+     "size": {
+      "w": 34.0,
+      "h": 80.5
+     },
+     "variants": [],
+     "used_in": [
+      "home-bathroom",
+      "home-bedroom",
+      "home-front-day",
+      "home-kitchen",
+      "home-living"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Ada the grandparent",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/stock/cast/ada-the-grandparent.json",
+     "size": {
+      "w": 36.5,
+      "h": 110.4
+     },
+     "variants": [],
+     "used_in": [
+      "home-grandparents"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Len the grandparent",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/stock/cast/len-the-grandparent.json",
+     "size": {
+      "w": 53,
+      "h": 111.6
+     },
+     "variants": [],
+     "used_in": [
+      "home-grandparents"
      ],
      "status": "approved"
     },
@@ -3022,6 +3129,70 @@
      "status": "approved"
     },
     {
+     "name": "House front",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/house-front.json",
+     "size": {
+      "w": 460,
+      "h": 540
+     },
+     "variants": [
+      "LIT"
+     ],
+     "used_in": [
+      "home-front-day",
+      "home-front-night"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Front door",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/front-door.json",
+     "size": {
+      "w": 70,
+      "h": 140
+     },
+     "variants": [],
+     "used_in": [
+      "home-front-day"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Front door open",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/front-door-open.json",
+     "size": {
+      "w": 70,
+      "h": 140
+     },
+     "variants": [],
+     "used_in": [
+      "home-front-night"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Garden fence",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/garden-fence.json",
+     "size": {
+      "w": 300,
+      "h": 62
+     },
+     "variants": [],
+     "used_in": [
+      "home-front-day",
+      "home-front-night"
+     ],
+     "status": "approved"
+    },
+    {
      "name": "Glass desk",
      "kind": "prop",
      "source": "interiors",
@@ -3122,6 +3293,8 @@
      },
      "variants": [],
      "used_in": [
+      "home-grandparents",
+      "home-living",
       "room"
      ],
      "status": "approved"
@@ -3139,6 +3312,8 @@
       "ON"
      ],
      "used_in": [
+      "home-grandparents",
+      "home-living",
       "room"
      ],
      "status": "approved"
@@ -3197,6 +3372,7 @@
      },
      "variants": [],
      "used_in": [
+      "home-kitchen",
       "household"
      ],
      "status": "approved"
@@ -3212,6 +3388,7 @@
      },
      "variants": [],
      "used_in": [
+      "home-grandparents",
       "household"
      ],
      "status": "approved"
@@ -3227,6 +3404,7 @@
      },
      "variants": [],
      "used_in": [
+      "home-kitchen",
       "household"
      ],
      "status": "approved"
@@ -3242,6 +3420,7 @@
      },
      "variants": [],
      "used_in": [
+      "home-bedroom",
       "household"
      ],
      "status": "approved"
@@ -3272,6 +3451,7 @@
      },
      "variants": [],
      "used_in": [
+      "home-basement",
       "household"
      ],
      "status": "approved"
@@ -3292,6 +3472,311 @@
      "status": "approved"
     },
     {
+     "name": "Armchair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/armchair.json",
+     "size": {
+      "w": 82,
+      "h": 75
+     },
+     "variants": [],
+     "used_in": [
+      "home-living"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Floor lamp",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/floor-lamp.json",
+     "size": {
+      "w": 44,
+      "h": 159
+     },
+     "variants": [],
+     "used_in": [
+      "home-grandparents",
+      "home-living"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Rug",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/rug.json",
+     "size": {
+      "w": 190,
+      "h": 12
+     },
+     "variants": [],
+     "used_in": [
+      "home-grandparents",
+      "home-living"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Bookcase",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/bookcase.json",
+     "size": {
+      "w": 86,
+      "h": 144
+     },
+     "variants": [],
+     "used_in": [
+      "home-grandparents",
+      "home-living"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Framed picture",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/framed-picture.json",
+     "size": {
+      "w": 70,
+      "h": 55
+     },
+     "variants": [],
+     "used_in": [
+      "home-bedroom",
+      "home-grandparents",
+      "home-living"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Kitchen stove",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/kitchen-stove.json",
+     "size": {
+      "w": 60,
+      "h": 91
+     },
+     "variants": [],
+     "used_in": [
+      "home-kitchen"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Sink unit",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/sink-unit.json",
+     "size": {
+      "w": 116,
+      "h": 130
+     },
+     "variants": [],
+     "used_in": [
+      "home-kitchen"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Fridge",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/fridge.json",
+     "size": {
+      "w": 62,
+      "h": 170
+     },
+     "variants": [],
+     "used_in": [
+      "home-kitchen"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Wall cupboard",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/wall-cupboard.json",
+     "size": {
+      "w": 106,
+      "h": 65
+     },
+     "variants": [],
+     "used_in": [
+      "home-kitchen"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Double bed",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/double-bed.json",
+     "size": {
+      "w": 136,
+      "h": 90
+     },
+     "variants": [],
+     "used_in": [
+      "home-bedroom"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Wardrobe",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/wardrobe.json",
+     "size": {
+      "w": 102,
+      "h": 180
+     },
+     "variants": [],
+     "used_in": [
+      "home-bedroom"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Bedside table",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/bedside-table.json",
+     "size": {
+      "w": 42,
+      "h": 88
+     },
+     "variants": [],
+     "used_in": [
+      "home-bedroom"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Bath",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/bath.json",
+     "size": {
+      "w": 166,
+      "h": 59
+     },
+     "variants": [],
+     "used_in": [
+      "home-bathroom"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Washbasin",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/washbasin.json",
+     "size": {
+      "w": 58,
+      "h": 88
+     },
+     "variants": [],
+     "used_in": [
+      "home-bathroom"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Toilet",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/toilet.json",
+     "size": {
+      "w": 45.0,
+      "h": 78
+     },
+     "variants": [],
+     "used_in": [
+      "home-bathroom"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Bathroom mirror",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/bathroom-mirror.json",
+     "size": {
+      "w": 50,
+      "h": 61
+     },
+     "variants": [],
+     "used_in": [
+      "home-bathroom"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Boiler",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/boiler.json",
+     "size": {
+      "w": 60,
+      "h": 123
+     },
+     "variants": [],
+     "used_in": [
+      "home-basement"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Storage shelves",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/storage-shelves.json",
+     "size": {
+      "w": 116,
+      "h": 159
+     },
+     "variants": [],
+     "used_in": [
+      "home-basement"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cardboard boxes",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/cardboard-boxes.json",
+     "size": {
+      "w": 90,
+      "h": 75
+     },
+     "variants": [],
+     "used_in": [
+      "home-basement"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Washing machine",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/washing-machine.json",
+     "size": {
+      "w": 60,
+      "h": 86
+     },
+     "variants": [],
+     "used_in": [
+      "home-basement"
+     ],
+     "status": "approved"
+    },
+    {
      "name": "Heron",
      "kind": "animal",
      "source": "animals",
@@ -3303,6 +3788,21 @@
      "variants": [],
      "used_in": [
       "waterside"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cat",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/stock/animals/cat.json",
+     "size": {
+      "w": 51.4,
+      "h": 37.8
+     },
+     "variants": [],
+     "used_in": [
+      "home-grandparents"
      ],
      "status": "approved"
     }

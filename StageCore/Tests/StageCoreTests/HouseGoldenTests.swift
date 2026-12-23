@@ -24,6 +24,7 @@ final class HouseGoldenTests: XCTestCase {
     static let allowances: [String: (share: Double, why: String)] = [
         "street-scene/cast/willie-maurrant": (0.0085, "house-head outline anti-aliasing at a large (child) head size; measured 0.81%; heads matched by eye"),
         "street-scene/cast/abraham-kaplan": (0.0065, "house-head outline anti-aliasing at a large head size; measured 0.61%; heads matched by eye"),
+        "stock/cast/pip-the-little-child": (0.0070, "house-head outline anti-aliasing at a large (small child) head size; measured 0.67%; heads matched by eye"),
     ]
 
     static let house = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
@@ -53,7 +54,7 @@ final class HouseGoldenTests: XCTestCase {
                 results.append(try compare(recipe, reference: ref, key: key, out: out))
             }
         }
-        XCTAssertEqual(results.count, 356)
+        XCTAssertEqual(results.count, 387)
         let failed = results.filter { $0.share > (Self.allowances[$0.path]?.share ?? Self.tolerance) }
         for name in Self.allowances.keys.sorted() where !results.contains(where: { $0.path == name }) {
             XCTFail("the allowance for \(name) names no strip in the bundle; remove it")

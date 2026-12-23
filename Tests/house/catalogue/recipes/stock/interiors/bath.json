@@ -1,0 +1,123 @@
+{
+ "format": "house-recipe/1",
+ "name": "Bath",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#a6d2cc",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 166,
+  "h": 59
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "roll",
+   "name": "round ended bar",
+   "path": "M25 0H75A25 50 0 0 1 75 100H25A25 50 0 0 1 25 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "elbow-hs9",
+   "name": "bent pipe",
+   "path": "M0 0H100V100H65V32H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 421,
+     "y": 939,
+     "w": 158,
+     "h": 34,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 956
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 423,
+     "y": 973,
+     "w": 154,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 976.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "roll",
+     "x": 417,
+     "y": 932,
+     "w": 166,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "elbow-hs9",
+     "x": 558,
+     "y": 921,
+     "w": 17,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 566.5,
+      "y": 927
+     }
+    }
+   ]
+  }
+ ]
+}

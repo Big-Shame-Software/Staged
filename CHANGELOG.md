@@ -9,6 +9,7 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 - **File ▸ Share Reel File…**, also on a cover's right-click menu, shares the reel's own `.stagedreel` (or reel file) exactly as stored, for someone who has Staged.
 - `StageRender --export-html <reel or pack> [--length L] -o <file>` makes the same page from the command line, byte for byte.
 - Help: a page on sharing a reel as a web page.
+- House stock for a home: six more people (Alex and Jo, Sam, Pip, Ada and Len), a cat, twenty pieces for a living room, kitchen, bedroom, bathroom and basement, and a house front with a garden fence. The house front's door is two drawings, shut and open, placed in its doorway. The Catalogue window lists them, and Help ▸ The Catalogue pictures them. House stock's reel gains eight scenes of them.
 
 ### Known issues
 - Only house-style reels export: The Cabin on the Cliff, The Last Roll and The Window use the older format, and the menu item is greyed for them. A reel whose drawings carry a licence can't be exported or shared, and Staged quotes the licence.

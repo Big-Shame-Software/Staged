@@ -1,0 +1,150 @@
+{
+ "format": "house-recipe/1",
+ "name": "Cardboard boxes",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#c49a62",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 90,
+  "h": 75
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "tape",
+   "name": "folded strip",
+   "path": "M0 0H100V100H91V65H9V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 455,
+     "y": 936,
+     "w": 47,
+     "h": 44,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 478.5,
+      "y": 958
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 502,
+     "y": 936,
+     "w": 43,
+     "h": 44,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 523.5,
+      "y": 958
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tape",
+     "x": 455,
+     "y": 936,
+     "w": 47,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 478.5,
+      "y": 939.5
+     }
+    },
+    {
+     "piece": "tape",
+     "x": 502,
+     "y": 936,
+     "w": 43,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 523.5,
+      "y": 939.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 474,
+     "y": 905,
+     "w": 37,
+     "h": 31,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 492.5,
+      "y": 920.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tape",
+     "x": 474,
+     "y": 905,
+     "w": 37,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 492.5,
+      "y": 908.5
+     }
+    }
+   ]
+  }
+ ]
+}

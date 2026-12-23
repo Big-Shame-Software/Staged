@@ -1,9 +1,9 @@
 ---
 title: The Catalogue
-verified_version: 1.0.0
-verified_commit: bce1cb6
+verified_version: unreleased
+verified_commit: unreleased
 macos: "27.0.1"
-status: reviewed
+status: draft
 ---
 
 # The Catalogue
@@ -12,7 +12,7 @@ The Catalogue shows every drawing that comes with Staged, so you can see what a 
 
 ## What the list on the left holds
 
-- **House stock**: two people, Robin and Kit, and ordinary drawings, such as cars, a sofa, a lamp post and a heron, sorted into **Cast**, **Settings**, **Interiors** and **Animals**. You can use any of them in a reel of your own.
+- **House stock**: eight people (Robin and Kit, and a household of six), and ordinary drawings, such as cars, a sofa, a lamp post, a heron, a cat and a house front, sorted into **Cast**, **Settings**, **Interiors** and **Animals**. You can use any of them in a reel of your own.
 - **From reels**: stock drawings that reels you add bring with them, listed under the reel they came from. You can use these in your own reels too: copy the drawing's file from the reel file's `catalogue` folder into your own copy of the catalogue, as [Make your own reel](make-your-own-reel.html) describes. Until you add a reel, this part shows **No reels added yet**. A reel's own cast and named things stay inside that reel and never appear here.
 - **The house productions**: the drawings of HouseStyle's productions, listed by production and kind. They are examples of the house style. Each belongs to its production, and a reel you make can't use them.
 
@@ -27,6 +27,24 @@ These pictures are drawn by Staged from house stock, with each drawing's name un
 Robin, a grown-up, in their plain clothes and four variants; Kit, a child, plain and in two variants; and a heron. Kit has a third variant, `CAP`, that shows no cap yet, so it isn't shown here.
 
 ![Robin five times, plain and in a dress, trousers, dark sleeves and stripes; Kit three times, plain, in a skirt and with a chevron; and a grey heron.](images/stock-people.png)
+
+### A household
+
+Six more people, made up for the house style and free to use in any reel: Alex and Jo, two parents; Sam, an older child; Pip, a little child; and Ada and Len, two grandparents. They aren't related to Robin and Kit. A ginger cat goes with them. None of them has a variant.
+
+![Alex, Jo, Sam, Pip, Ada and Len standing in a row, from tallest to the small child Pip, and a ginger cat with a black tail tip.](images/stock-home-people.png)
+
+### Rooms in a home
+
+Twenty pieces for a living room, a kitchen, a bedroom, a bathroom and a basement. The armchair and the double bed are seats, so `sit` works on them. The framed picture, the bathroom mirror and the wall cupboard hang on a wall: give them a `y` above the floor. The sofa, the television, the kitchen table and chair, the chest of drawers and the rocking chair under **Furniture and things indoors** suit these rooms too.
+
+![An armchair, a floor lamp, a rug, a bookcase, a framed picture, a kitchen stove, a sink unit, a fridge, a wall cupboard, a double bed, a wardrobe, a bedside table, a bath, a washbasin, a toilet, a bathroom mirror, a boiler, storage shelves, cardboard boxes and a washing machine.](images/stock-home-rooms.png)
+
+### The house front
+
+A two-storey house front, with a garden fence that has a gate. Its doorway is an empty dark opening, and the door is two separate drawings, **front door** (shut) and **front door open**. To put a door in, place one of them with its `x` 50 more than the house front's `x` and the same `y`. To open the door during a reel, end one scene with **front door** and start the next with **front door open**. The `LIT` variant lights the windows, for night.
+
+![By day, the house front with its red front door shut in the doorway; at night, the house front with its windows lit and the door open; then the front door, the front door open and the garden fence on their own.](images/stock-home-front.png)
 
 ### Vehicles
 
@@ -78,4 +96,4 @@ To use the ID, paste it into a reel as a drawing's `use`. **Write a house reel**
 
 The Catalogue only shows drawings. It doesn't add or remove reels or drawings.
 
-Written for Staged 1.0.0 on macOS 27.0.1.
+Written for Staged after 1.0.0 (unreleased) on macOS 27.0.1.

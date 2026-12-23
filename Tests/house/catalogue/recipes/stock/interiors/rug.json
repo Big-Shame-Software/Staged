@@ -1,0 +1,124 @@
+{
+ "format": "house-recipe/1",
+ "name": "Rug",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#a3463c",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 190,
+  "h": 12
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "fringe",
+   "name": "three short teeth",
+   "path": "M0 0H100V22H32V39H92V61H32V78H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 414,
+     "y": 968,
+     "w": 172,
+     "h": 12,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 974
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 415,
+     "y": 969,
+     "w": 170,
+     "h": 2.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 970.25
+     }
+    },
+    {
+     "piece": "block",
+     "x": 415,
+     "y": 976.5,
+     "w": 170,
+     "h": 2.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 977.75
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "fringe",
+     "x": 405,
+     "y": 969,
+     "w": 10,
+     "h": 10,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 410,
+      "y": 974
+     }
+    },
+    {
+     "piece": "fringe",
+     "x": 585,
+     "y": 969,
+     "w": 10,
+     "h": 10,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 590,
+      "y": 974
+     }
+    }
+   ]
+  }
+ ]
+}

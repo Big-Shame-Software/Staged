@@ -1,0 +1,144 @@
+{
+ "format": "house-recipe/1",
+ "name": "Bathroom mirror",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#c6d2da",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 50,
+  "h": 61
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ledge",
+   "name": "bevelled ledge",
+   "path": "M0 0H100V65L93 100H7L0 65Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 483,
+     "y": 925,
+     "w": 34,
+     "h": 43,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 946.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 477,
+     "y": 925,
+     "w": 6,
+     "h": 43,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 480,
+      "y": 946.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 517,
+     "y": 925,
+     "w": 6,
+     "h": 43,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 520,
+      "y": 946.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 477,
+     "y": 919,
+     "w": 46,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 922
+     }
+    },
+    {
+     "piece": "block",
+     "x": 477,
+     "y": 968,
+     "w": 46,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 971
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ledge",
+     "x": 475,
+     "y": 974,
+     "w": 50,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 977
+     }
+    }
+   ]
+  }
+ ]
+}

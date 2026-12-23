@@ -1,0 +1,145 @@
+{
+ "format": "house-recipe/1",
+ "name": "Wall cupboard",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#8aa58a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 106,
+  "h": 65
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "rail-hs9",
+   "name": "rail with clipped ends",
+   "path": "M3 0H97L100 30V70L97 100H3L0 70V30Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 449,
+     "y": 920,
+     "w": 51,
+     "h": 55,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 474.5,
+      "y": 947.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 500,
+     "y": 920,
+     "w": 51,
+     "h": 55,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 525.5,
+      "y": 947.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "rail-hs9",
+     "x": 447,
+     "y": 915,
+     "w": 106,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 917.5
+     }
+    },
+    {
+     "piece": "rail-hs9",
+     "x": 447,
+     "y": 975,
+     "w": 106,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 977.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 487,
+     "y": 959,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 490.5,
+      "y": 962.5
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 506,
+     "y": 959,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 509.5,
+      "y": 962.5
+     }
+    }
+   ]
+  }
+ ]
+}

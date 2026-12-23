@@ -1,0 +1,191 @@
+{
+ "format": "house-recipe/1",
+ "name": "Double bed",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#5f7fb8",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 136,
+  "h": 90
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "soft",
+   "name": "soft corner block",
+   "path": "M16 0H84Q100 0 100 16V84Q100 100 84 100H16Q0 100 0 84V16Q0 0 16 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "puff-hs9",
+   "name": "puffy oval",
+   "path": "M0 54Q0 12 23 5Q50 -5 78 5Q100 12 100 54Q99 91 78 97Q50 103 22 97Q1 91 0 54Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 439,
+     "y": 936,
+     "w": 122,
+     "h": 25,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 948.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 432,
+     "y": 890,
+     "w": 8,
+     "h": 76,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 436,
+      "y": 928
+     }
+    },
+    {
+     "piece": "block",
+     "x": 560,
+     "y": 928,
+     "w": 8,
+     "h": 38,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 564,
+      "y": 947
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 440,
+     "y": 960,
+     "w": 120,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 963
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 435,
+     "y": 966,
+     "w": 7,
+     "h": 14,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 438.5,
+      "y": 973
+     }
+    },
+    {
+     "piece": "block",
+     "x": 557,
+     "y": 966,
+     "w": 7,
+     "h": 14,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 560.5,
+      "y": 973
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 471,
+     "y": 934,
+     "w": 88,
+     "h": 24,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 515,
+      "y": 946
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "puff-hs9",
+     "x": 441,
+     "y": 920,
+     "w": 34,
+     "h": 17,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 458,
+      "y": 928.5
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,435 @@
+{
+ "format": "house-recipe/1",
+ "name": "House front",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#d9b98a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 460,
+  "h": 540
+ },
+ "variants": [
+  "LIT"
+ ],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "pointed roof",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cap-hs9",
+   "name": "stepped cap",
+   "path": "M0 0H100V60H84V100H16V60H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cross",
+   "name": "window cross",
+   "path": "M47.5 0H52.5V46.25H100V53.75H52.5V100H47.5V53.75H0V46.25H47.5Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "sill",
+   "name": "ledge with sloping ends",
+   "path": "M0 0H100L96 100H4Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "brace",
+   "name": "right triangle",
+   "path": "M0 0H100L0 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "awning",
+   "name": "sloping cover",
+   "path": "M0 100L15 0H85L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 280,
+     "y": 540,
+     "w": 440,
+     "h": 440,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 270,
+     "y": 440,
+     "w": 460,
+     "h": 100,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 490
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 616,
+     "y": 462,
+     "w": 38,
+     "h": 48,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 635,
+      "y": 486
+     }
+    },
+    {
+     "piece": "cap-hs9",
+     "x": 610,
+     "y": 454,
+     "w": 50,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 635,
+      "y": 458
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 270,
+     "y": 536,
+     "w": 460,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 540
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 320,
+     "y": 640,
+     "w": 80,
+     "h": 80,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 360,
+      "y": 680
+     }
+    },
+    {
+     "piece": "block",
+     "x": 560,
+     "y": 640,
+     "w": 80,
+     "h": 80,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 600,
+      "y": 680
+     }
+    },
+    {
+     "piece": "block",
+     "x": 460,
+     "y": 850,
+     "w": 160,
+     "h": 80,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 540,
+      "y": 890
+     }
+    },
+    {
+     "piece": "block",
+     "x": 320,
+     "y": 840,
+     "w": 70,
+     "h": 140,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 355,
+      "y": 910
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cross",
+     "x": 320,
+     "y": 640,
+     "w": 80,
+     "h": 80,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 360,
+      "y": 680
+     }
+    },
+    {
+     "piece": "cross",
+     "x": 560,
+     "y": 640,
+     "w": 80,
+     "h": 80,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 600,
+      "y": 680
+     }
+    },
+    {
+     "piece": "cross",
+     "x": 460,
+     "y": 850,
+     "w": 160,
+     "h": 80,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 540,
+      "y": 890
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "sill",
+     "x": 313,
+     "y": 724,
+     "w": 94,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 360,
+      "y": 727
+     }
+    },
+    {
+     "piece": "sill",
+     "x": 553,
+     "y": 724,
+     "w": 94,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 600,
+      "y": 727
+     }
+    },
+    {
+     "piece": "sill",
+     "x": 452,
+     "y": 934,
+     "w": 176,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 540,
+      "y": 937
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "brace",
+     "x": 306,
+     "y": 826,
+     "w": 10,
+     "h": 20,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 311,
+      "y": 836
+     }
+    },
+    {
+     "piece": "brace",
+     "x": 394,
+     "y": 826,
+     "w": 10,
+     "h": 20,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 399,
+      "y": 836
+     }
+    },
+    {
+     "piece": "awning",
+     "x": 298,
+     "y": 805,
+     "w": 114,
+     "h": 23,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 355,
+      "y": 816.5
+     }
+    },
+    {
+     "piece": "awning",
+     "x": 298,
+     "y": 800,
+     "w": 114,
+     "h": 21,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 355,
+      "y": 810.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "LIT",
+   "add": [
+    {
+     "piece": "block",
+     "x": 326,
+     "y": 646,
+     "w": 68,
+     "h": 68,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 360,
+      "y": 680
+     }
+    },
+    {
+     "piece": "block",
+     "x": 566,
+     "y": 646,
+     "w": 68,
+     "h": 68,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 600,
+      "y": 680
+     }
+    },
+    {
+     "piece": "block",
+     "x": 466,
+     "y": 856,
+     "w": 148,
+     "h": 68,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 540,
+      "y": 890
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,370 @@
+{
+ "format": "house-recipe/1",
+ "name": "Milkman",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#9ab8d0",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 68,
+  "h": 115
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "soft",
+   "name": "soft corner stick",
+   "path": "M22 0H78Q100 0 100 22V78Q100 100 78 100H22Q0 100 0 78V22Q0 0 22 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoulder-r32",
+   "name": "round shoulder block",
+   "path": "M0 100V30Q0 0 30 0H70Q100 0 100 30V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "toe",
+   "name": "long round toe",
+   "path": "M0 0H52Q100 0 100 75V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "loop",
+   "name": "arched handle",
+   "path": "M0 100V45Q0 0 50 0Q100 0 100 45V100H76V48Q76 25 50 25Q24 25 24 48V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "rack",
+   "name": "square bottom U",
+   "path": "M0 0H14V72H86V0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bottle",
+   "name": "narrow neck bottle",
+   "path": "M30 0H70V27L94 44V100H6V44L30 27Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 486,
+     "y": 865,
+     "w": 28,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 879
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 489,
+     "y": 890,
+     "w": 22,
+     "h": 48,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 914
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 503,
+     "y": 934,
+     "w": 8,
+     "h": 42,
+     "rotate": -4,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 506,
+      "y": 936
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 489,
+     "y": 934,
+     "w": 8,
+     "h": 42,
+     "rotate": 4,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 494,
+      "y": 936
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 501.5,
+     "y": 932,
+     "w": 11,
+     "h": 40,
+     "rotate": -4,
+     "colour": "black",
+     "part": "garment-leg-far",
+     "pivot": {
+      "x": 506,
+      "y": 936
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 487.5,
+     "y": 932,
+     "w": 11,
+     "h": 40,
+     "rotate": 4,
+     "colour": "black",
+     "part": "garment-leg-near",
+     "pivot": {
+      "x": 494,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shoulder-r32",
+     "x": 485,
+     "y": 892,
+     "w": 30,
+     "h": 46,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 915
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 503,
+     "y": 969,
+     "w": 18,
+     "h": 11,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 506,
+      "y": 936
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 484,
+     "y": 969,
+     "w": 17,
+     "h": 11,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 494,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "soft",
+     "x": 513,
+     "y": 894,
+     "w": 8,
+     "h": 39,
+     "rotate": -13,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 513,
+      "y": 896
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 475,
+     "y": 894,
+     "w": 9,
+     "h": 41,
+     "rotate": 20,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 487,
+      "y": 896
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 511,
+     "y": 893,
+     "w": 11,
+     "h": 32,
+     "rotate": -13,
+     "colour": "body",
+     "part": "garment-arm-far",
+     "pivot": {
+      "x": 513,
+      "y": 896
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 475,
+     "y": 892,
+     "w": 12,
+     "h": 33,
+     "rotate": 20,
+     "colour": "body",
+     "part": "garment-arm-near",
+     "pivot": {
+      "x": 487,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 468,
+     "y": 927,
+     "w": 10,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "hand-near",
+     "pivot": {
+      "x": 487,
+      "y": 896
+     }
+    },
+    {
+     "piece": "loop",
+     "x": 456,
+     "y": 932,
+     "w": 32,
+     "h": 22,
+     "rotate": 0,
+     "colour": "black",
+     "part": "grip",
+     "pivot": {
+      "x": 473,
+      "y": 933
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "rack",
+     "x": 454,
+     "y": 949,
+     "w": 36,
+     "h": 17,
+     "rotate": 0,
+     "colour": "black",
+     "part": "hand-near",
+     "pivot": {
+      "x": 473,
+      "y": 933
+     }
+    },
+    {
+     "piece": "bottle",
+     "x": 462,
+     "y": 941,
+     "w": 9,
+     "h": 21,
+     "rotate": 0,
+     "colour": "black",
+     "part": "hand-near",
+     "pivot": {
+      "x": 473,
+      "y": 933
+     }
+    },
+    {
+     "piece": "bottle",
+     "x": 474,
+     "y": 943,
+     "w": 9,
+     "h": 19,
+     "rotate": 0,
+     "colour": "black",
+     "part": "hand-near",
+     "pivot": {
+      "x": 473,
+      "y": 933
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin1",
+  "top": "beanie"
+ }
+}

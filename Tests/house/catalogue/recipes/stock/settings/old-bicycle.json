@@ -1,0 +1,391 @@
+{
+ "format": "house-recipe/1",
+ "name": "Old bicycle",
+ "kind": "vehicle",
+ "moves_by": "roll",
+ "body_colour": "#4d6b3c",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 165.0,
+  "h": 101
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "triangle",
+   "name": "open triangle",
+   "path": "M0 91L69 0L100 100ZM19 83L86 89L65 23Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "hoop",
+   "name": "slim tyre ring",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 8A42 42 0 1 0 50 92A42 42 0 1 0 50 8Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "spokes",
+   "name": "crossed spokes",
+   "path": "M46 0H54V46H100V54H54V100H46V54H0V46H46Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "chain",
+   "name": "round ended guard",
+   "path": "M12 23L77 0C90 0 100 20 100 50C100 80 90 100 77 100L12 77Q0 75 0 50Q0 25 12 23Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "saddle",
+   "name": "saddle wedge",
+   "path": "M0 0H94Q100 0 100 32L56 62L40 100H13Q0 80 0 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "hook-r3",
+   "name": "backward curl",
+   "path": "M100 100H78V37Q78 19 57 19H0V0H59Q100 0 100 38Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pane",
+   "name": "soft corner block",
+   "path": "M13 0H87Q100 0 100 13V87Q100 100 87 100H13Q0 100 0 87V13Q0 0 13 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "triangle",
+     "x": 448,
+     "y": 903,
+     "w": 50,
+     "h": 51,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 473,
+      "y": 928.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 480,
+     "y": 903,
+     "w": 58,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 509,
+      "y": 905.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 512.5,
+     "y": 897.5,
+     "w": 5,
+     "h": 61,
+     "rotate": 43,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 515,
+      "y": 928
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 540,
+     "y": 901,
+     "w": 6,
+     "h": 49,
+     "rotate": -17,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 543,
+      "y": 925.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "hoop",
+     "x": 417.5,
+     "y": 915,
+     "w": 65,
+     "h": 65,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 450,
+      "y": 947.5
+     }
+    },
+    {
+     "piece": "hoop",
+     "x": 517.5,
+     "y": 915,
+     "w": 65,
+     "h": 65,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 550,
+      "y": 947.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "spokes",
+     "x": 420,
+     "y": 917.5,
+     "w": 60,
+     "h": 60,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 450,
+      "y": 947.5
+     }
+    },
+    {
+     "piece": "spokes",
+     "x": 420,
+     "y": 917.5,
+     "w": 60,
+     "h": 60,
+     "rotate": 45,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 450,
+      "y": 947.5
+     }
+    },
+    {
+     "piece": "spokes",
+     "x": 520,
+     "y": 917.5,
+     "w": 60,
+     "h": 60,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 550,
+      "y": 947.5
+     }
+    },
+    {
+     "piece": "spokes",
+     "x": 520,
+     "y": 917.5,
+     "w": 60,
+     "h": 60,
+     "rotate": 45,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 550,
+      "y": 947.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "chain",
+     "x": 447,
+     "y": 942,
+     "w": 57,
+     "h": 16,
+     "rotate": 4,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 475.5,
+      "y": 950
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 490,
+     "y": 946,
+     "w": 10,
+     "h": 10,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 495,
+      "y": 951
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 444,
+     "y": 941.5,
+     "w": 12,
+     "h": 12,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 450,
+      "y": 947.5
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 544,
+     "y": 941.5,
+     "w": 12,
+     "h": 12,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 550,
+      "y": 947.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 478,
+     "y": 892,
+     "w": 5,
+     "h": 16,
+     "rotate": -15,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 480.5,
+      "y": 900
+     }
+    },
+    {
+     "piece": "saddle",
+     "x": 466,
+     "y": 886,
+     "w": 27,
+     "h": 10,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 479.5,
+      "y": 891
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "hook-r3",
+     "x": 514,
+     "y": 880,
+     "w": 25,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 526.5,
+      "y": 894
+     }
+    },
+    {
+     "piece": "pane",
+     "x": 508,
+     "y": 879,
+     "w": 15,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "grip",
+     "pivot": {
+      "x": 515.5,
+      "y": 882.5
+     }
+    }
+   ]
+  }
+ ]
+}

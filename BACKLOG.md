@@ -409,3 +409,7 @@ Source: DOC1
 ## [idea] pace-note-other-walks: The pace note covers walks inside sit, take, board and alight {area: Engine, tags: house, check, opened: 2026-12-22}
 `--check`'s pace note looks only at `walk` and `enter` actions (and the verbs read as them). A `sit`, `take`, `board` or `alight` that walks part of its time is not looked at, and a run verb such as `hurry` or `run` is read as a walk, so a deliberately fast run gets a "fast" note. The note measures the straight-line distance, depth included, while HouseStyle's converter times a walk by its x distance only; Plan 9 v8 gives no note either way.
 Source: M4 part b
+
+## [task] llm-prompt-period-stock: The language-model prompt's stock list lacks the eleven period drawings {area: Docs, tags: house, docs, llm, opened: 2026-12-22}
+St-E re-copied HouseStyle's export with eleven new stock drawings: `stock/settings/old-car` (variant `POLICE`), `old-van`, `moving-van`, `old-bicycle`, and `stock/interiors/kitchen-chair`, `rocking-chair`, `kitchen-table`, `chest-of-drawers`, `iron-bedstead`, `steamer-trunk`, `rolled-mattress`. The Catalogue window shows them, but the stock list in `docs/LLM-REEL-PROMPT.md` (written by hand) doesn't, so a model told to use only that list won't pick them. Add them with their kind and size from `Tests/house/catalogue/catalogue.json`, and check that the guide's stock examples still hold.
+Source: St-E (the brief kept docs out of the chunk)

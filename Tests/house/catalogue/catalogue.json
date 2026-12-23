@@ -1,6 +1,6 @@
 {
  "format": "house-catalogue/1",
- "built": "2026-12-22T15:46:00-07:00",
+ "built": "2026-12-22T18:30:42-07:00",
  "about": "Every drawing in use in the house style, one self-contained recipe each; see FORMAT.md. Exported for Staged; productions with their own licence are not included.",
  "productions": [
   {
@@ -2648,7 +2648,7 @@
   },
   {
    "id": "stock",
-   "scenes": 5,
+   "scenes": 7,
    "drawings": [
     {
      "name": "Robin the grown-up",
@@ -2958,6 +2958,70 @@
      "status": "approved"
     },
     {
+     "name": "Old car",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/old-car.json",
+     "size": {
+      "w": 286,
+      "h": 110
+     },
+     "variants": [
+      "POLICE"
+     ],
+     "used_in": [
+      "old-traffic"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Old van",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/old-van.json",
+     "size": {
+      "w": 331,
+      "h": 147
+     },
+     "variants": [
+      "AMBULANCE"
+     ],
+     "used_in": [
+      "old-traffic"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Moving van",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/moving-van.json",
+     "size": {
+      "w": 514,
+      "h": 201
+     },
+     "variants": [],
+     "used_in": [
+      "old-traffic"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Old bicycle",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/old-bicycle.json",
+     "size": {
+      "w": 165.0,
+      "h": 101
+     },
+     "variants": [],
+     "used_in": [
+      "old-traffic"
+     ],
+     "status": "approved"
+    },
+    {
      "name": "Glass desk",
      "kind": "prop",
      "source": "interiors",
@@ -3123,6 +3187,111 @@
      "status": "approved"
     },
     {
+     "name": "Kitchen chair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/kitchen-chair.json",
+     "size": {
+      "w": 40,
+      "h": 64
+     },
+     "variants": [],
+     "used_in": [
+      "household"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Rocking chair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/rocking-chair.json",
+     "size": {
+      "w": 60,
+      "h": 89
+     },
+     "variants": [],
+     "used_in": [
+      "household"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Kitchen table",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/kitchen-table.json",
+     "size": {
+      "w": 120,
+      "h": 50
+     },
+     "variants": [],
+     "used_in": [
+      "household"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Chest of drawers",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/chest-of-drawers.json",
+     "size": {
+      "w": 86,
+      "h": 100
+     },
+     "variants": [],
+     "used_in": [
+      "household"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Iron bedstead",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/iron-bedstead.json",
+     "size": {
+      "w": 136,
+      "h": 90
+     },
+     "variants": [],
+     "used_in": [
+      "household"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Steamer trunk",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/steamer-trunk.json",
+     "size": {
+      "w": 94,
+      "h": 52
+     },
+     "variants": [],
+     "used_in": [
+      "household"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Rolled mattress",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/rolled-mattress.json",
+     "size": {
+      "w": 96,
+      "h": 42
+     },
+     "variants": [],
+     "used_in": [
+      "household"
+     ],
+     "status": "approved"
+    },
+    {
      "name": "Heron",
      "kind": "animal",
      "source": "animals",
@@ -3141,7 +3310,7 @@
   },
   {
    "id": "street-scene",
-   "scenes": 5,
+   "scenes": 10,
    "drawings": [
     {
      "name": "Rose Maurrant",
@@ -3223,7 +3392,9 @@
       "h": 109.2
      },
      "variants": [],
-     "used_in": [],
+     "used_in": [
+      "evening-stoop"
+     ],
      "status": "approved"
     },
     {
@@ -3276,6 +3447,7 @@
      },
      "variants": [],
      "used_in": [
+      "evening-stoop",
       "street-night"
      ],
      "status": "approved"
@@ -3296,6 +3468,323 @@
      "status": "approved"
     },
     {
+     "name": "George Jones",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/george-jones.json",
+     "size": {
+      "w": 35,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "afternoon-aftermath"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Mae Jones",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/mae-jones.json",
+     "size": {
+      "w": 34,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "night-return"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Dick McGann",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/dick-mcgann.json",
+     "size": {
+      "w": 42,
+      "h": 117.3
+     },
+     "variants": [],
+     "used_in": [
+      "night-return"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Filippo Fiorentino",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/filippo-fiorentino.json",
+     "size": {
+      "w": 52,
+      "h": 112.7
+     },
+     "variants": [],
+     "used_in": [
+      "evening-stoop"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Greta Fiorentino",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/greta-fiorentino.json",
+     "size": {
+      "w": 42,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "evening-stoop"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Karl Olsen",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/karl-olsen.json",
+     "size": {
+      "w": 61,
+      "h": 118.5
+     },
+     "variants": [],
+     "used_in": [
+      "dawn-milk",
+      "evening-stoop"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Olga Olsen",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/olga-olsen.json",
+     "size": {
+      "w": 36,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "afternoon-aftermath"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Daniel Buchanan",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/daniel-buchanan.json",
+     "size": {
+      "w": 41,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "night-return"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Laura Hildebrand",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/laura-hildebrand.json",
+     "size": {
+      "w": 39,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "morning-eviction"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Charlie Hildebrand",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/charlie-hildebrand.json",
+     "size": {
+      "w": 32,
+      "h": 85.4
+     },
+     "variants": [],
+     "used_in": [
+      "morning-eviction"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Mary Hildebrand",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/mary-hildebrand.json",
+     "size": {
+      "w": 29,
+      "h": 80.5
+     },
+     "variants": [],
+     "used_in": [
+      "morning-eviction"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Police officer",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/police-officer.json",
+     "size": {
+      "w": 45,
+      "h": 117.3
+     },
+     "variants": [],
+     "used_in": [
+      "afternoon-aftermath",
+      "dawn-milk"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "City marshal",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/city-marshal.json",
+     "size": {
+      "w": 57,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "morning-eviction"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Furniture mover",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/furniture-mover.json",
+     "size": {
+      "w": 64,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "morning-eviction"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Ambulance intern",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/ambulance-intern.json",
+     "size": {
+      "w": 39,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "afternoon-aftermath"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Doctor",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/doctor.json",
+     "size": {
+      "w": 59,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "night-return"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Milkman",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/milkman.json",
+     "size": {
+      "w": 68,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "dawn-milk"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Charity visitor",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/charity-visitor.json",
+     "size": {
+      "w": 53.5,
+      "h": 113
+     },
+     "variants": [],
+     "used_in": [
+      "morning-eviction"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Nursemaid",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/nursemaid.json",
+     "size": {
+      "w": 43,
+      "h": 112
+     },
+     "variants": [],
+     "used_in": [
+      "afternoon-aftermath"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Passer-by man",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/passer-by-man.json",
+     "size": {
+      "w": 43,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "afternoon-aftermath"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Passer-by woman",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/passer-by-woman.json",
+     "size": {
+      "w": 52.5,
+      "h": 114
+     },
+     "variants": [],
+     "used_in": [
+      "afternoon-aftermath"
+     ],
+     "status": "approved"
+    },
+    {
      "name": "Brownstone front",
      "kind": "building",
      "source": "settings",
@@ -3308,9 +3797,14 @@
       "LIT"
      ],
      "used_in": [
+      "afternoon-aftermath",
+      "dawn-milk",
       "establishing",
+      "evening-stoop",
       "front-day",
       "front-evening",
+      "morning-eviction",
+      "night-return",
       "street-dawn",
       "street-night"
      ],
@@ -3329,6 +3823,11 @@
       "LIT"
      ],
      "used_in": [
+      "afternoon-aftermath",
+      "dawn-milk",
+      "evening-stoop",
+      "morning-eviction",
+      "night-return",
       "street-dawn",
       "street-night"
      ],
@@ -3345,8 +3844,28 @@
      },
      "variants": [],
      "used_in": [
+      "afternoon-aftermath",
+      "dawn-milk",
+      "evening-stoop",
+      "morning-eviction",
+      "night-return",
       "street-dawn",
       "street-night"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Mrs. Jones's dog",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/street-scene/animals/mrs-jones-s-dog.json",
+     "size": {
+      "w": 52.5,
+      "h": 35.5
+     },
+     "variants": [],
+     "used_in": [
+      "evening-stoop"
      ],
      "status": "approved"
     }

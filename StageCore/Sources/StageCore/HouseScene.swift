@@ -479,6 +479,7 @@ extension HouseScene {
             let r0 = num(rd?["y0"]) ?? 1700, r1 = num(rd?["y1"]) ?? 1880
             var walk = HouseWorld.env(HouseRGB(hex: "#e4e4ea")!, time: t, glowing: false, actor: false)
             var road = HouseWorld.pick(HouseWorld.road, t)
+            if t == "day" { walk = HouseRGB(hex: "#d8cfbe")! }       // the day sidewalk, pale warm stone (HouseStyle D-0137)
             if snow {
                 walk = HouseWorld.env(HouseWorld.snowGround, time: t, glowing: false, actor: false)
                 road = HouseWorld.env(HouseWorld.snowRoad, time: t, glowing: false, actor: false)

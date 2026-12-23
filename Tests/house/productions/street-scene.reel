@@ -23,6 +23,26 @@
   "street-dawn": {
    "frame": "street",
    "time": "dawn"
+  },
+  "evening-stoop": {
+   "frame": "street",
+   "time": "sunset"
+  },
+  "night-return": {
+   "frame": "street",
+   "time": "night"
+  },
+  "dawn-milk": {
+   "frame": "street",
+   "time": "dawn"
+  },
+  "morning-eviction": {
+   "frame": "street",
+   "time": "day"
+  },
+  "afternoon-aftermath": {
+   "frame": "street",
+   "time": "day"
   }
  },
  "scenes": [
@@ -262,6 +282,655 @@
      "actor": "sam-kaplan",
      "verb": "stand",
      "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "evening-stoop",
+   "title": "Street Scene: a hot evening on the stoop",
+   "place": "evening-stoop",
+   "time": "sunset",
+   "camera": {
+    "x": 420,
+    "y": 960,
+    "w": 1520
+   },
+   "pieces": [
+    {
+     "use": "street-scene/settings/warehouse-corner",
+     "x": 1316,
+     "y": 1450
+    },
+    {
+     "use": "street-scene/settings/brick-tenement",
+     "x": 540,
+     "y": 1450
+    },
+    {
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/ash-can",
+     "x": 800,
+     "y": 1660
+    },
+    {
+     "use": "stock/settings/garbage-can",
+     "x": 858,
+     "y": 1664
+    },
+    {
+     "use": "stock/settings/lamp-post",
+     "x": 1400,
+     "y": 1655
+    },
+    {
+     "use": "street-scene/animals/mrs-jones-s-dog",
+     "x": 1070,
+     "y": 1650
+    }
+   ],
+   "actors": {
+    "karl-olsen": {
+     "use": "street-scene/cast/karl-olsen"
+    },
+    "emma-jones": {
+     "use": "street-scene/cast/emma-jones"
+    },
+    "greta-fiorentino": {
+     "use": "street-scene/cast/greta-fiorentino"
+    },
+    "filippo-fiorentino": {
+     "use": "street-scene/cast/filippo-fiorentino"
+    },
+    "abraham-kaplan": {
+     "use": "street-scene/cast/abraham-kaplan",
+     "scale": 0.95
+    }
+   },
+   "start": {
+    "karl-olsen": [
+     700,
+     1640
+    ],
+    "emma-jones": [
+     1000,
+     1630
+    ],
+    "greta-fiorentino": [
+     1150,
+     1610
+    ],
+    "filippo-fiorentino": [
+     1230,
+     1620
+    ],
+    "abraham-kaplan": [
+     1330,
+     1600
+    ]
+   },
+   "actions": [
+    {
+     "actor": "karl-olsen",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "emma-jones",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "greta-fiorentino",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "filippo-fiorentino",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "abraham-kaplan",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "night-return",
+   "title": "Street Scene: late at night",
+   "place": "night-return",
+   "time": "night",
+   "camera": {
+    "x": 420,
+    "y": 960,
+    "w": 1520
+   },
+   "pieces": [
+    {
+     "use": "street-scene/settings/warehouse-corner",
+     "x": 1316,
+     "y": 1450
+    },
+    {
+     "use": "street-scene/settings/brick-tenement",
+     "x": 540,
+     "y": 1450,
+     "variant": "LIT"
+    },
+    {
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450,
+     "variant": "LIT"
+    },
+    {
+     "use": "stock/settings/ash-can",
+     "x": 800,
+     "y": 1660
+    },
+    {
+     "use": "stock/settings/garbage-can",
+     "x": 858,
+     "y": 1664
+    },
+    {
+     "use": "stock/settings/lamp-post",
+     "x": 1400,
+     "y": 1655,
+     "variant": "LIT",
+     "glow": true
+    }
+   ],
+   "actors": {
+    "daniel-buchanan": {
+     "use": "street-scene/cast/daniel-buchanan"
+    },
+    "doctor": {
+     "use": "street-scene/cast/doctor"
+    },
+    "mae-jones": {
+     "use": "street-scene/cast/mae-jones"
+    },
+    "dick-mcgann": {
+     "use": "street-scene/cast/dick-mcgann"
+    }
+   },
+   "start": {
+    "daniel-buchanan": [
+     1130,
+     1560
+    ],
+    "doctor": [
+     1250,
+     1630
+    ],
+    "mae-jones": [
+     620,
+     1640
+    ],
+    "dick-mcgann": [
+     700,
+     1650
+    ]
+   },
+   "actions": [
+    {
+     "actor": "daniel-buchanan",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "doctor",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "mae-jones",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "dick-mcgann",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "dawn-milk",
+   "title": "Street Scene: first light",
+   "place": "dawn-milk",
+   "time": "dawn",
+   "camera": {
+    "x": 420,
+    "y": 960,
+    "w": 1520
+   },
+   "pieces": [
+    {
+     "use": "street-scene/settings/warehouse-corner",
+     "x": 1316,
+     "y": 1450
+    },
+    {
+     "use": "street-scene/settings/brick-tenement",
+     "x": 540,
+     "y": 1450
+    },
+    {
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/ash-can",
+     "x": 800,
+     "y": 1660
+    },
+    {
+     "use": "stock/settings/garbage-can",
+     "x": 858,
+     "y": 1664
+    },
+    {
+     "use": "stock/settings/lamp-post",
+     "x": 1400,
+     "y": 1655
+    },
+    {
+     "use": "stock/settings/milk-bottles",
+     "x": 1236,
+     "y": 1366,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "milkman": {
+     "use": "street-scene/cast/milkman"
+    },
+    "karl-olsen": {
+     "use": "street-scene/cast/karl-olsen"
+    },
+    "police-officer": {
+     "use": "street-scene/cast/police-officer"
+    }
+   },
+   "start": {
+    "milkman": [
+     1150,
+     1560
+    ],
+    "karl-olsen": [
+     890,
+     1650
+    ],
+    "police-officer": [
+     560,
+     1640
+    ]
+   },
+   "actions": [
+    {
+     "actor": "milkman",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "karl-olsen",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "police-officer",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "morning-eviction",
+   "title": "Street Scene: the eviction",
+   "place": "morning-eviction",
+   "time": "day",
+   "camera": {
+    "x": 420,
+    "y": 960,
+    "w": 1520
+   },
+   "pieces": [
+    {
+     "use": "street-scene/settings/warehouse-corner",
+     "x": 1316,
+     "y": 1450
+    },
+    {
+     "use": "street-scene/settings/brick-tenement",
+     "x": 540,
+     "y": 1450
+    },
+    {
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/moving-van",
+     "x": 430,
+     "y": 1810,
+     "flip": true
+    },
+    {
+     "use": "stock/interiors/chest-of-drawers",
+     "x": 960,
+     "y": 1650
+    },
+    {
+     "use": "stock/interiors/iron-bedstead",
+     "x": 1050,
+     "y": 1640
+    },
+    {
+     "use": "stock/interiors/rolled-mattress",
+     "x": 1070,
+     "y": 1680
+    },
+    {
+     "use": "stock/interiors/kitchen-table",
+     "x": 1190,
+     "y": 1655
+    },
+    {
+     "use": "stock/interiors/kitchen-chair",
+     "x": 1215,
+     "y": 1675,
+     "flip": true
+    },
+    {
+     "use": "stock/interiors/rocking-chair",
+     "x": 1300,
+     "y": 1670
+    },
+    {
+     "use": "stock/interiors/steamer-trunk",
+     "x": 1340,
+     "y": 1690
+    }
+   ],
+   "actors": {
+    "furniture-mover": {
+     "use": "street-scene/cast/furniture-mover",
+     "head": {
+      "top": "short",
+      "skin": "skin2"
+     }
+    },
+    "furniture-mover-2": {
+     "use": "street-scene/cast/furniture-mover"
+    },
+    "city-marshal": {
+     "use": "street-scene/cast/city-marshal"
+    },
+    "laura-hildebrand": {
+     "use": "street-scene/cast/laura-hildebrand"
+    },
+    "charity-visitor": {
+     "use": "street-scene/cast/charity-visitor"
+    },
+    "charlie-hildebrand": {
+     "use": "street-scene/cast/charlie-hildebrand"
+    },
+    "mary-hildebrand": {
+     "use": "street-scene/cast/mary-hildebrand"
+    }
+   },
+   "start": {
+    "furniture-mover": [
+     900,
+     1690
+    ],
+    "furniture-mover-2": [
+     1150,
+     1600
+    ],
+    "city-marshal": [
+     1440,
+     1630
+    ],
+    "laura-hildebrand": [
+     1530,
+     1615
+    ],
+    "charity-visitor": [
+     1640,
+     1625
+    ],
+    "charlie-hildebrand": [
+     1480,
+     1665
+    ],
+    "mary-hildebrand": [
+     1580,
+     1672
+    ]
+   },
+   "actions": [
+    {
+     "actor": "furniture-mover",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "furniture-mover-2",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "city-marshal",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "laura-hildebrand",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "charity-visitor",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "charlie-hildebrand",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "mary-hildebrand",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "afternoon-aftermath",
+   "title": "Street Scene: the afternoon, after the shots",
+   "place": "afternoon-aftermath",
+   "time": "day",
+   "camera": {
+    "x": 420,
+    "y": 960,
+    "w": 1520
+   },
+   "pieces": [
+    {
+     "use": "street-scene/settings/warehouse-corner",
+     "x": 1316,
+     "y": 1450
+    },
+    {
+     "use": "street-scene/settings/brick-tenement",
+     "x": 540,
+     "y": 1450
+    },
+    {
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/ash-can",
+     "x": 800,
+     "y": 1660
+    },
+    {
+     "use": "stock/settings/garbage-can",
+     "x": 858,
+     "y": 1664
+    },
+    {
+     "use": "stock/settings/old-van",
+     "x": 980,
+     "y": 1810,
+     "flip": true,
+     "variant": "AMBULANCE"
+    },
+    {
+     "use": "stock/settings/old-car",
+     "x": 560,
+     "y": 1810,
+     "flip": true,
+     "variant": "POLICE"
+    },
+    {
+     "use": "stock/settings/pram",
+     "x": 1640,
+     "y": 1640,
+     "flip": true
+    }
+   ],
+   "actors": {
+    "ambulance-intern": {
+     "use": "street-scene/cast/ambulance-intern"
+    },
+    "police-officer": {
+     "use": "street-scene/cast/police-officer"
+    },
+    "police-officer-2": {
+     "use": "street-scene/cast/police-officer",
+     "head": {
+      "top": "short",
+      "skin": "skin3",
+      "moustache": true
+     }
+    },
+    "passer-by-woman": {
+     "use": "street-scene/cast/passer-by-woman"
+    },
+    "passer-by-man": {
+     "use": "street-scene/cast/passer-by-man"
+    },
+    "george-jones": {
+     "use": "street-scene/cast/george-jones"
+    },
+    "olga-olsen": {
+     "use": "street-scene/cast/olga-olsen"
+    },
+    "nursemaid": {
+     "use": "street-scene/cast/nursemaid"
+    }
+   },
+   "start": {
+    "ambulance-intern": [
+     1180,
+     1560
+    ],
+    "police-officer": [
+     1100,
+     1640
+    ],
+    "police-officer-2": [
+     1290,
+     1640
+    ],
+    "passer-by-woman": [
+     1400,
+     1625
+    ],
+    "passer-by-man": [
+     1470,
+     1640
+    ],
+    "george-jones": [
+     620,
+     1620
+    ],
+    "olga-olsen": [
+     700,
+     1630
+    ],
+    "nursemaid": [
+     1580,
+     1620
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ambulance-intern",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "police-officer",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "police-officer-2",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "passer-by-woman",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "passer-by-man",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "george-jones",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "olga-olsen",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "nursemaid",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
     }
    ]
   }

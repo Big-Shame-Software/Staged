@@ -1,0 +1,267 @@
+{
+ "format": "house-recipe/1",
+ "name": "Nursemaid",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#6aa04a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 43,
+  "h": 112
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "dot",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "soft",
+   "name": "soft corner stick",
+   "path": "M22 0H78Q100 0 100 22V78Q100 100 78 100H22Q0 100 0 78V22Q0 0 22 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "toe",
+   "name": "long round toe",
+   "path": "M0 0H52Q100 0 100 75V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare-r32",
+   "name": "spreading block",
+   "path": "M16 0H84L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoulder-r32",
+   "name": "round shoulder block",
+   "path": "M0 100V30Q0 0 30 0H70Q100 0 100 30V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "apron",
+   "name": "slant sided panel",
+   "path": "M27 0H88L100 100H0L15 40Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 487,
+     "y": 868,
+     "w": 26,
+     "h": 26,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 500,
+      "y": 881
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 490,
+     "y": 892,
+     "w": 20,
+     "h": 46,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 915
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 503,
+     "y": 934,
+     "w": 7,
+     "h": 42,
+     "rotate": -3,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 490,
+     "y": 934,
+     "w": 7,
+     "h": 42,
+     "rotate": 3,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 503,
+     "y": 973,
+     "w": 15,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505,
+      "y": 936
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 487,
+     "y": 973,
+     "w": 14,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "flare-r32",
+     "x": 480,
+     "y": 894,
+     "w": 40,
+     "h": 71,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 929.5
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 513,
+     "y": 895,
+     "w": 7,
+     "h": 37,
+     "rotate": -12,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 513,
+      "y": 897
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 480,
+     "y": 895,
+     "w": 7,
+     "h": 38,
+     "rotate": 13,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 488,
+      "y": 897
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shoulder-r32",
+     "x": 511,
+     "y": 894,
+     "w": 11,
+     "h": 24,
+     "rotate": -12,
+     "colour": "body",
+     "part": "garment-arm-far",
+     "pivot": {
+      "x": 513,
+      "y": 897
+     }
+    },
+    {
+     "piece": "shoulder-r32",
+     "x": 479,
+     "y": 894,
+     "w": 11,
+     "h": 25,
+     "rotate": 13,
+     "colour": "body",
+     "part": "garment-arm-near",
+     "pivot": {
+      "x": 488,
+      "y": 897
+     }
+    },
+    {
+     "piece": "apron",
+     "x": 490,
+     "y": 902,
+     "w": 26,
+     "h": 58,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 503,
+      "y": 931
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin4",
+  "top": "long"
+ }
+}

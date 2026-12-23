@@ -33,6 +33,18 @@
   "street-furniture": {
    "frame": "street",
    "time": "day"
+  },
+  "old-traffic": {
+   "frame": "street",
+   "time": "day"
+  },
+  "household": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
   }
  },
  "scenes": [
@@ -280,6 +292,98 @@
     {
      "use": "stock/settings/old-taxi",
      "x": 1000,
+     "y": 1800
+    }
+   ]
+  },
+  {
+   "id": "old-traffic",
+   "title": "House stock: 1920s traffic",
+   "place": "old-traffic",
+   "time": "day",
+   "camera": {
+    "x": 240,
+    "y": 1250,
+    "w": 1250
+   },
+   "pieces": [
+    {
+     "use": "stock/settings/moving-van",
+     "x": 260,
+     "y": 1770
+    },
+    {
+     "use": "stock/settings/old-van",
+     "x": 900,
+     "y": 1770,
+     "variant": "AMBULANCE"
+    },
+    {
+     "use": "stock/settings/old-car",
+     "x": 330,
+     "y": 1890,
+     "flip": true,
+     "variant": "POLICE"
+    },
+    {
+     "use": "stock/settings/old-car",
+     "x": 760,
+     "y": 1890,
+     "flip": true
+    },
+    {
+     "use": "stock/settings/old-bicycle",
+     "x": 1210,
+     "y": 1890,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "id": "household",
+   "title": "House stock: 1920s household furniture",
+   "place": "household",
+   "time": "lit",
+   "camera": {
+    "x": 330,
+    "y": 1290,
+    "w": 1000
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/chest-of-drawers",
+     "x": 380,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/kitchen-table",
+     "x": 560,
+     "y": 1680
+    },
+    {
+     "use": "stock/interiors/kitchen-chair",
+     "x": 700,
+     "y": 1690
+    },
+    {
+     "use": "stock/interiors/iron-bedstead",
+     "x": 930,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/rocking-chair",
+     "x": 780,
+     "y": 1760,
+     "flip": true
+    },
+    {
+     "use": "stock/interiors/steamer-trunk",
+     "x": 1130,
+     "y": 1720
+    },
+    {
+     "use": "stock/interiors/rolled-mattress",
+     "x": 560,
      "y": 1800
     }
    ]

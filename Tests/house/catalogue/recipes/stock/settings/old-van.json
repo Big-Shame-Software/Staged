@@ -1,0 +1,480 @@
+{
+ "format": "house-recipe/1",
+ "name": "Old van",
+ "kind": "vehicle",
+ "moves_by": "roll",
+ "body_colour": "#e2dccb",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 331,
+  "h": 147
+ },
+ "variants": [
+  "AMBULANCE"
+ ],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pane",
+   "name": "soft corner block",
+   "path": "M13 0H87Q100 0 100 13V87Q100 100 87 100H13Q0 100 0 87V13Q0 0 13 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "road",
+   "name": "ring with a short spoke",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM20 45H51V55H20A30.4 30.4 0 1 0 20 45Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "guard",
+   "name": "curved mudguard",
+   "path": "M0 100C0 42 21 0 50 0C79 0 100 42 100 100H88C88 55 72 22 50 22C28 22 12 55 12 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "doors",
+   "name": "three sided frame",
+   "path": "M0 100V0H100V100H87V6H13V100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 340,
+     "y": 838,
+     "w": 175,
+     "h": 104,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 427.5,
+      "y": 890
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 336,
+     "y": 833,
+     "w": 183,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 427.5,
+      "y": 837
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 512,
+     "y": 863,
+     "w": 76,
+     "h": 79,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 550,
+      "y": 902.5
+     }
+    },
+    {
+     "piece": "pane",
+     "x": 510,
+     "y": 858,
+     "w": 85,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 552.5,
+      "y": 862
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 585,
+     "y": 903,
+     "w": 66,
+     "h": 39,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 618,
+      "y": 922.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 647,
+     "y": 898,
+     "w": 9,
+     "h": 46,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 651.5,
+      "y": 921
+     }
+    },
+    {
+     "piece": "pane",
+     "x": 525,
+     "y": 872,
+     "w": 51,
+     "h": 31,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 550.5,
+      "y": 887.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "road",
+     "x": 361,
+     "y": 922,
+     "w": 54,
+     "h": 54,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel-far",
+     "pivot": {
+      "x": 388,
+      "y": 949
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 381,
+     "y": 942,
+     "w": 14,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel-far",
+     "pivot": {
+      "x": 388,
+      "y": 949
+     }
+    },
+    {
+     "piece": "road",
+     "x": 573,
+     "y": 922,
+     "w": 54,
+     "h": 54,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel-far",
+     "pivot": {
+      "x": 600,
+      "y": 949
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 593,
+     "y": 942,
+     "w": 14,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel-far",
+     "pivot": {
+      "x": 600,
+      "y": 949
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "guard",
+     "x": 357,
+     "y": 914,
+     "w": 78,
+     "h": 39,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 396,
+      "y": 933.5
+     }
+    },
+    {
+     "piece": "guard",
+     "x": 569,
+     "y": 914,
+     "w": 78,
+     "h": 39,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 608,
+      "y": 933.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 434,
+     "y": 940,
+     "w": 137,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 502.5,
+      "y": 943.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "road",
+     "x": 369,
+     "y": 926,
+     "w": 54,
+     "h": 54,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 396,
+      "y": 953
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 389,
+     "y": 946,
+     "w": 14,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 396,
+      "y": 953
+     }
+    },
+    {
+     "piece": "road",
+     "x": 581,
+     "y": 926,
+     "w": 54,
+     "h": 54,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 608,
+      "y": 953
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 601,
+     "y": 946,
+     "w": 14,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 608,
+      "y": 953
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "doors",
+     "x": 345,
+     "y": 848,
+     "w": 34,
+     "h": 64,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 362,
+      "y": 880
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 360,
+     "y": 850,
+     "w": 4,
+     "h": 62,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 362,
+      "y": 881
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 651,
+     "y": 891,
+     "w": 16,
+     "h": 16,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 659,
+      "y": 899
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 655,
+     "y": 895,
+     "w": 8,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 659,
+      "y": 899
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "AMBULANCE",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 419,
+     "y": 873,
+     "w": 48,
+     "h": 16,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 443,
+      "y": 881
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 435,
+     "y": 857,
+     "w": 16,
+     "h": 48,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 443,
+      "y": 881
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 574,
+     "y": 846,
+     "w": 14,
+     "h": 14,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 581,
+      "y": 853
+     }
+    }
+   ]
+  }
+ ],
+ "vehicle": {
+  "faces": "right",
+  "windows": {
+   "cab": [
+    525,
+    872,
+    51,
+    31
+   ]
+  },
+  "driver": "cab",
+  "door": [
+   550,
+   980
+  ]
+ }
+}

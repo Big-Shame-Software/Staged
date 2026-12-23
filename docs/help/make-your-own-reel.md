@@ -1,13 +1,14 @@
 ---
 title: Make your own reel
-verified_version: 0.1.0
+verified_version: 1.0.0
+verified_commit: bce1cb6
 macos: "27.0.1"
-status: reviewed
+status: draft
 ---
 
 # Make your own reel
 
-Written for Staged 0.1.0 on macOS 27.0.1.
+Written for Staged 1.0.0 on macOS 27.0.1.
 
 A reel is a short piece made of scenes, played in order. You write a reel as a plain text file. Staged opens it and plays it, one scene at a time.
 
@@ -284,7 +285,7 @@ The inspector also shows the drawing's size in house units. Use it to place thin
 
 What a reel of yours can use:
 
-- **House stock** (`stock/...`): people and ordinary things with no story attached. Two people, Robin and Kit; a road's cars and barrier; a waterside's reeds, raft and landing stage; rock and rope bridges; a room's furniture and television; and a heron. Use them in any reel.
+- **House stock** (`stock/...`): people and ordinary things with no story attached. Two people, Robin and Kit, and a heron; cars, vans, a taxi and a bicycle, old and new; street things such as a lamp post, a fire hydrant and a pram; furniture for a room; and reeds, a raft, rocks and rope bridges. Use them in any reel. [The Catalogue](catalogue.html) has a picture of each.
 - **Stock from reels you add**: listed under **From reels** in the Catalogue window, also with `stock/` IDs. To use one, copy its file from the reel file's `catalogue/recipes/stock/` folder into the same place in your own `catalogue` folder.
 - **Not the house productions.** Their drawings (IDs that start with a production's name, such as `plan-9/...`) belong to that production. The check doesn't stop you naming one, but a reel you make shouldn't use them.
 
@@ -297,7 +298,11 @@ Each place has a `frame` and a `time`. The frame is the kind of place:
 - `street`: a pavement from 1450 to 1690, then a road down to 1880.
 - `room`: a back wall that meets the floor at 1660. Give it `"room": { "wall": …, "floor": … }`. Walls are `plaster`, `stone`, `framing`, `rock`, `paper` or `metal`. Floors are `boards`, `flags`, `earth`, `carpet` or `plate`.
 
-The time is `day`, `sunset`, `night`, `storm`, `dim` or `lit`. A room is usually `lit` or `dim`. A scene can give its own `time` to change it for that scene only.
+The time is `day`, `dawn`, `sunset`, `night`, `storm`, `dim` or `lit`. `dawn` is first light: a rose sky with a pale band low behind the buildings, and everything a little cooler. A room is usually `lit` or `dim`. A scene can give its own `time` to change it for that scene only:
+
+```json
+{ "id": "morning", "place": "road", "time": "dawn" }
+```
 
 Rain and snow are `"rain": { "density": 1 }` and `"snowfall": { "density": 1 }` on a place. Leave them out for clear weather.
 
@@ -324,7 +329,7 @@ A piece is a drawing that stays put. Give it a `use`, an `x` and a `y`. The `x` 
 
 - A larger `y` is nearer the front, and is drawn over things behind it. In the example, the heron at 1880 walks in front of the cars at 1790. At 1720 it would have looked as if it stood on a car's roof.
 - `flip: true` turns a drawing to face the other way. `scale` makes it larger or smaller.
-- `variant` picks another look the drawing has. In house stock, only the television has one: `ON`.
+- `variant` picks another look the drawing has. In house stock: the television `ON`, the lamp post `LIT`, the old car `POLICE`, the old van `AMBULANCE`, and the people's clothes (below).
 - `on` stands a piece on another piece's outline: `{ "use": …, "on": "sofa", "x": 900 }`.
 
 ### Actors and what they do
@@ -347,7 +352,7 @@ An actor is a drawing that moves. Name it, give it a `use`, a `start` and some `
 - `facing` is `left` or `right`.
 - `seconds` is 3 if you leave it out.
 
-One actor's actions happen one after another. Different actors act at the same time. A scene lasts as long as its busiest actor, voices included. To have two actors take turns, give the one who answers a `stand` first, as long as the other's line lasts.
+One actor's actions happen one after another. Different actors act at the same time. A scene lasts as long as its busiest actor, voices included, plus its title card if it has one (and the opening card, for the first scene). To have two actors take turns, give the one who answers a `stand` first, as long as the other's line lasts.
 
 ### People: Robin and Kit
 
@@ -392,7 +397,9 @@ A car is an actor too, once you list it under `actors` instead of `pieces`. It n
 - **driver** on the car names a person, who starts inside and needs no `start`.
 - **board** with `into` and the car's name: the person walks to the door and gets in. **alight** with `from` and `to`: they step out at the door and walk to `to`. A person whose first action is an `alight` starts inside. The car must be standing still for both.
 
-Inside, a person shows only as a head in a window, and their balloons point there. They can talk, think and wait, and nothing else until they get out. The stock saloon car and the 1920s taxi (`stock/settings/old-taxi`) have two windows: the driver in front and a passenger behind. The sports car has one, for its driver. A car whose drawing marks no windows hides the people inside until they get out, and `--check` says so.
+Inside, a person shows only as a head in a window, and their balloons point there. They can talk, think and wait, and nothing else until they get out.
+
+House stock has seven things that drive: the saloon car, the sports car, the old car (`POLICE` makes it a police car), the 1920s taxi (`stock/settings/old-taxi`), the old van (`AMBULANCE` makes it an ambulance), the moving van and the old bicycle. The saloon car, the old car and the taxi have two windows: the driver in front and a passenger behind. The sports car and the two vans have one, for the driver. The bicycle marks no windows, so whoever boards it is hidden until they get off, and `--check` says so.
 
 ```json
 "actors": {
@@ -412,7 +419,7 @@ Inside, a person shows only as a head in a window, and their balloons point ther
 
 ### Flying
 
-A drawing that flies says so: `moves_by` is `fly`. Plan 9's flying saucer (`plan-9/settings/flying-saucer`) is the one that comes with Staged. List it under `actors` and give it a `start`; with a y less than 1450 outdoors (above the ground), it starts in the air.
+A drawing that flies says so: `moves_by` is `fly`. No house stock drawing flies in this version. The one that comes with Staged is Plan 9's flying saucer (`plan-9/settings/flying-saucer`), and it belongs to Plan 9, so use it to try flying out, and leave it out of a reel you share. List it under `actors` and give it a `start`; with a y less than 1450 outdoors (above the ground), it starts in the air.
 
 - **fly** with `to`: a point `[x, y]` anywhere in the picture, or `off-left`, `off-right` or `off-top`. It goes in a straight line, eases in and out, and tilts a little into its travel. While it waits in the air, it hovers.
 - **land**: add `"land": true` to a `fly`, and it sets down on the ground at `to`, with its legs down. The next `fly` lifts off.
@@ -435,6 +442,47 @@ A drawing that flies says so: `moves_by` is `fly`. Plan 9's flying saucer (`plan
 
 Eros starts inside, because his first action after waiting is an `alight`. The saucer has no windows, so he isn't seen until he steps out.
 
+### Climbing
+
+A person can **climb** a ladder: `on` names the ladder piece's `id`, and `to` is the rung the hands end on, counting the bottom rung as 1. Leave out `to` to climb to the top.
+
+```json
+{ "actor": "robin", "verb": "climb", "on": "ladder", "to": 6, "seconds": 8 }
+```
+
+- The person walks to the ladder's foot, steps on, and goes up a hand or a foot at a time. Give it about 2 seconds for each rung.
+- They stay on the ladder until the next `climb` (a lower `to` climbs down) or a `walk`, which climbs down first. Up there, they can also talk, think and wait.
+- `--check` reports a climb on a piece with no rungs, or a `to` past the top. It notes a hand or foot that misses its rung.
+
+House stock has no ladder in this version. The one ladder in the Catalogue window belongs to a house production, so for now a reel of your own can't climb.
+
+### Camera moves
+
+A scene's `shots` list moves the camera. Each move starts at second `at`, eases from where the camera is to the `pan` camera over `seconds`, and the camera stays there afterwards:
+
+```json
+"camera": { "x": -400, "y": 1100, "w": 1400 },
+"shots": [ { "at": 0, "pan": { "x": 900, "y": 1100, "w": 1400 }, "seconds": 8 } ]
+```
+
+- The scene needs a `camera` to start from.
+- Keep `at` plus `seconds` within the scene's length, and keep `w` at least 682 at both ends when a grown-up is in the scene.
+- Stay over the scene's pieces: past them the ground is bare, and `--check` notes it.
+- The **Shot** control under the picture, set to **Wide**, **Middle** or **Close**, holds the scene's own camera still. **Scene's own** plays the moves.
+
+### The parts of a person and a vehicle
+
+The picture below is drawn by Staged from house stock, with labels added. It shows what a reel can name.
+
+![A labelled house person, Robin, holding a crisp packet: the head, where the horns mark and a balloon's tail go; the near hand, which holds, takes and gives; the far hand; the near and far feet. The near side is lighter and drawn in front, the far side darker and behind. Below, a saloon car with a passenger in the back window and the driver in the front window, its door, its near wheel and a far wheel. Last, Robin in each of the ten person poses: advance, climb, kneel, listen, plead, point, recoil, shelter, sit and threaten.](images/actor-diagram.png)
+
+- **Near and far.** A person has a near side, toward you, and a far side. The near arm and leg are lighter and drawn over the body; the far ones are darker and behind it.
+- **Hands.** `holds` puts a prop in the `near` or `far` hand. `take` and `give` always use the near hand.
+- **Head.** Balloons point to the head, and a `mark` sits on it.
+- **Feet.** The feet stand on the actor's `y`.
+- **Poses.** `stand` with a `pose` holds it until another action changes it.
+- **A vehicle** has wheels that turn as it drives, a door where people `board` and `alight`, and windows where the people inside show. The driver takes the front window.
+
 ### The camera
 
 The camera says what part of the place is in the picture. The picture is always 16:9.
@@ -445,7 +493,7 @@ The camera says what part of the place is in the picture. The picture is always 
 
 - `x` and `y` are the top-left corner, and `w` is the width. The picture is `w × 9 ÷ 16` tall, so this one runs down to 1919.
 - Check that the bottom (`y + w × 9 ÷ 16`) is a little below the lowest feet and the lowest piece, so nothing is cut off, and that the top shows enough sky or wall.
-- When a grown-up is in the picture, make `w` at least 680. A grown-up then takes up at most 30% of the picture's height, which is the house rule.
+- When a grown-up is in the picture, make `w` at least 682. A grown-up then takes up at most 30% of the picture's height, which is the house rule.
 
 The easier way is to name what must be in the picture, and let Staged frame it:
 

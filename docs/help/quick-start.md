@@ -1,13 +1,14 @@
 ---
 title: Quick Start
-verified_version: 0.1.0
+verified_version: 1.0.0
+verified_commit: bce1cb6
 macos: "27.0.1"
-status: reviewed
+status: draft
 ---
 
 # Quick Start
 
-Written for Staged 0.1.0 on macOS 27.0.1.
+Written for Staged 1.0.0 on macOS 27.0.1.
 
 Staged opens on your library, a shelf of reels. See [Your library](library.html).
 
@@ -17,6 +18,8 @@ Staged opens on your library, a shelf of reels. See [Your library](library.html)
     - You should see: the player, with the reel playing from the start. The reel you had open last picks up where you left it.
 2. To go back to the library, click **Library** in the toolbar.
     - You should see: the library, and the reel paused.
+
+A reel with more than one length, such as **Plan 9 from Outer Space**, lists its lengths first. Press **Return** to play the first one. See [Your library](library.html).
 
 ## Play and pause
 

@@ -4,18 +4,21 @@
 
 Filed under: Graphics, Generative and Fractal
 
-Staged plays reels, one scene at a time, and it can open reel files of your own. A reel can be built from any source: a silent film, a comic, a book, or something you made up. It is source only: there is no prebuilt download, so build it yourself before you invest any time. It needs macOS 27.0 or later and Xcode 27.2 (the version it was built and tested with; earlier Xcode 27 releases may work but weren't tried).
+Staged plays reels, one scene at a time: drawn productions with people who walk, sit, drive, climb and talk in speech balloons. A reel can be built from any source: a silent film, a comic, a book, a play, or something you made up. Version 1.0, "City Street", comes with two reels in the house style: *Plan 9 from Outer Space*, and Elmer Rice's 1929 play *Street Scene*. It is source only: there is no prebuilt download, so build it yourself before you invest any time. It needs macOS 27.0 or later and Xcode 27.2 (the version it was built and tested with; earlier Xcode 27 releases may work but weren't tried).
 
-The first reel is an original based on Chaplin's *The Gold Rush* (1925 cut). It has its own names and title, and it uses no frames from the film.
+*Street Scene* is in the public domain in the United States, and may still be under copyright elsewhere, including the UK and the EU, until the end of 2037. Check its status where you live before you share or show it.
 
 ## What it does
 
-- Plays the bundled reel scene by scene, with a reel list and a scene list, each with its title.
-- Plays and pauses, moves between scenes, scrubs through the film, and changes the speed (0.5× to 4×) and the shot.
+- Opens on a library of reels, each with a cover, and plays the one you choose. A reel can come in up to four lengths (trailer, summary, abridged and full), and says which ones give the ending away.
+- Comes with *Plan 9 from Outer Space* and *Street Scene*, each in four lengths, a **House stock** sampler, and Staged's own three reels in their older look.
+- Plays house reels with motion: people walk, sit, take and give things, and climb ladders; cars drive, park and pick people up; a saucer flies and lands; the camera pans. Lines show in speech and thought balloons, with title cards and captions.
+- Marks a bigoted line with red horns on the speaker, and shows a reel's rights notice on its opening card.
+- Shows every drawing that comes with it in **Window ▸ Catalogue**, with the ID to use in a reel of your own.
+- Adds reel files (`.stagedreel`) to the library, after checking them, and removes them again.
 - Opens your own reel files (`.reel` and plain `.json` reels) from the File menu, by dragging them onto the window, or from the Dock or Finder.
-- Remembers the reel you were on, the time and the shot, and the window's size. It returns to that point paused.
-- Plays night skies with a moon that crosses the reel, houses built stroke by stroke, a dog, birds, smoke, and going indoors.
-- Includes a **Make your own reel** guide, in the app's Help and in [docs/MAKING-A-REEL.md](docs/MAKING-A-REEL.md). It covers cast blocks, which set what each person looks like.
+- Plays and pauses, moves between scenes, scrubs, and changes the speed (0.5× to 4×) and the shot. It remembers where you were.
+- Includes a **Make your own reel** guide, in the app's Help and in [docs/MAKING-A-REEL.md](docs/MAKING-A-REEL.md). It comes with a prompt for having a language model write a reel ([docs/LLM-REEL-PROMPT.md](docs/LLM-REEL-PROMPT.md)). Help also has a page on how *Street Scene* was made.
 
 ## Tests
 
@@ -27,8 +30,10 @@ cd StageCore && swift test
 
 ## What it doesn't do yet
 
-- It does not change your files. It reads the reel files you open.
-- It has three bundled reels: *The Cabin on the Cliff*, and two examples under **Examples**, *The Last Roll* and *The Window*. There is no reel editor.
+- There is no reel maker: you write a reel as a text file, by hand or with a language model, and check it with `StageRender --check`.
+- There is no list of reels to download. Reels come with the app, or you add a reel file you have.
+- It does not change your files. It reads the reel files you open, and keeps its own copy of a reel file you add.
+- House stock has two people, and no ladder or flying drawing for reels of your own.
 - It has no sound.
 - It is not signed with a developer ID and is not notarized.
 - The 16 pt icon is only a blob: the curtain and spotlight don't read at that size.
@@ -38,15 +43,15 @@ cd StageCore && swift test
 ## Use
 
 1. Open Staged.
-   - You should see: the first reel, *The Cabin on the Cliff*, in the list on the left, and its first scene in the window.
-2. Press **Space**.
-   - You should see: the scene plays, and the button reads **Pause**.
-3. Choose **File ▸ Open…**, then choose a `.reel` or `.json` file.
-   - You should see: the file appears under **Opened**, with its first scene shown, paused.
+   - You should see: the library, a shelf of reel covers.
+2. Click the cover of **Plan 9 from Outer Space**.
+   - You should see: its four lengths, with their running times. The trailer is chosen.
+3. Press **Return**.
+   - You should see: the trailer plays in the player. Press **Space** to pause it, and click **Library** to go back.
 
 Staged's own Help is under **Help ▸ Staged Help**.
 
-![The Staged window playing The Window: a night sky with a crescent moon over a house with a smoking chimney, a dog, and someone at the door. The reel list shows the bundled reel and two examples, above the scene list and playback controls.](docs/screenshots/main-window.png)
+![The Staged player, as it looked in version 0.1.0, playing The Window: a night sky with a crescent moon over a house with a smoking chimney, a dog, and someone at the door. The reel list shows the bundled reel and two examples, above the scene list and playback controls.](docs/screenshots/main-window.png)
 
 ## Requirements
 
@@ -73,6 +78,11 @@ This repository does not take pull requests. Outside commits would break its bot
 
 ## Credits and thanks
 
+- *Street Scene* is adapted from the 1929 play by Elmer Rice (Samuel French, New York, 1929), which is in the public domain in the United States. Its notice: "Adapted from *Street Scene* (1929) by Elmer Rice, which is in the public domain in the United States. It may still be under copyright elsewhere, including the UK and the EU, until the end of 2037. Check its status where you live before you share or show this reel." How the reel was made, with every cut, respelling and marked line, is in Help ▸ How we made Street Scene.
+- The play's text comes from English Wikisource's transcription, "Street Scene (1929)", proofread and validated by Wikisource's volunteers. Wikisource's site text is under CC BY-SA 4.0.
+- *Plan 9 from Outer Space* is drawn in the house style from the public-domain film, with drawings of its own.
+- The lettering in balloons, cards and captions is Courier Prime, which comes with the app under the SIL Open Font License 1.1 (`StageCore/Sources/StageCore/Fonts/OFL.txt`).
+- The drawings are in Big Shame Software's house style, made for these reels.
 - The bundled reel, *The Cabin on the Cliff*, is after Charles Chaplin's *The Gold Rush* (1925). It uses its own drawings and characters, and no frames, music or likenesses from the film.
 - The feedback menus come from the Big Shame Software Gadgets package, vendored under `Packages/Gadgets`.
 - AI disclosure: written with Claude (Claude Code). No other AI models were used, and never Grok.

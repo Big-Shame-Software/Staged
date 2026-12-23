@@ -29,6 +29,7 @@ You are writing a reel for Staged, a Mac app that plays short animated pieces in
 - `title` is the reel's name. `credit` is one line saying what it is, such as "An original".
 - `opening` is optional: a title card shown once before the first scene.
 - `notes` is optional: any working notes. Staged never shows them.
+- `rights` is optional: a notice for a story that isn't free everywhere (see Marks and rights).
 - No other top-level fields.
 
 ## Units
@@ -43,7 +44,7 @@ Positions are in house units. `x` runs left to right. `y` runs top to bottom, so
   - `open`: open land. The horizon is at y 1450; stand things on the ground from about y 1650 to 1880. Optional `"env": { "water": [top, bottom] }` draws a band of water, for example `[1610, 1700]`; things on the bank stand below its bottom edge, and a raft floats inside it.
   - `street`: a pavement from y 1450 to 1690, then a road from 1690 to 1880. Cars stand on the road (y 1750 to 1880).
   - `room`: the back wall meets the floor at y 1660. Stand furniture and actors from about y 1680 to 1880. Optional `"room": { "wall": "plaster", "floor": "boards" }`. Walls: `plaster`, `stone`, `framing`, `rock`, `paper`, `metal`. Floors: `boards`, `flags`, `earth`, `carpet`, `plate`. Use only these words.
-- `time`: `day`, `sunset`, `night`, `storm`, `dim` or `lit`. Rooms are usually `lit` or `dim`.
+- `time`: `day`, `dawn`, `sunset`, `night`, `storm`, `dim` or `lit`. `dawn` is first light, a rose sky. Rooms are usually `lit` or `dim`.
 - `rain` or `snowfall`: optional, `{ "density": 1 }`.
 
 ## Drawings you may use
@@ -53,6 +54,10 @@ Use only these IDs, spelled exactly. Sizes are width and height in house units.
 - `stock/settings/saloon-car`: saloon car, vehicle, 300 wide and 100 tall.
 - `stock/settings/sports-car`: sports car, vehicle, 280 wide and 82 tall.
 - `stock/settings/old-taxi`: a 1920s taxi, vehicle, 288 wide and 126 tall.
+- `stock/settings/old-car`: a 1920s car, vehicle, 286 wide and 110 tall. Variant: `POLICE` (a police car).
+- `stock/settings/old-van`: a 1920s van, vehicle, 331 wide and 147 tall. Variant: `AMBULANCE` (an ambulance).
+- `stock/settings/moving-van`: a 1920s moving van, vehicle, 514 wide and 201 tall.
+- `stock/settings/old-bicycle`: an old bicycle, vehicle, 165 wide and 101 tall. It has no windows, so whoever boards it is hidden until they get off.
 - `stock/settings/lamp-post`: lamp post, prop, 50 wide and 271 tall. Variant: `LIT` (the lamp on).
 - `stock/settings/fire-hydrant`: fire hydrant, prop, 42 wide and 60 tall.
 - `stock/settings/ash-can`: ash can, prop, 50 wide and 59 tall.
@@ -75,6 +80,13 @@ Use only these IDs, spelled exactly. Sizes are width and height in house units.
 - `stock/interiors/equipment-rack`: equipment rack, prop, 44 wide and 126 tall.
 - `stock/interiors/golf-bag`: golf bag, prop, 19 wide and 64.5 tall.
 - `stock/interiors/sofa`: sofa, prop, 162 wide and 58 tall.
+- `stock/interiors/kitchen-chair`: kitchen chair, prop, 40 wide and 64 tall.
+- `stock/interiors/rocking-chair`: rocking chair, prop, 60 wide and 89 tall.
+- `stock/interiors/kitchen-table`: kitchen table, prop, 120 wide and 50 tall.
+- `stock/interiors/chest-of-drawers`: chest of drawers, prop, 86 wide and 100 tall.
+- `stock/interiors/iron-bedstead`: iron bedstead, prop, 136 wide and 90 tall.
+- `stock/interiors/steamer-trunk`: steamer trunk, prop, 94 wide and 52 tall.
+- `stock/interiors/rolled-mattress`: rolled mattress, prop, 96 wide and 42 tall.
 - `stock/interiors/television`: television, prop, 50 wide and 45 tall. Variant: `ON` (the screen lit).
 - `stock/interiors/crisp-packet`: crisp packet, prop, 10 wide and 14 tall.
 - `stock/interiors/crisp`: one crisp, prop, 5.9 wide and 2.6 tall.
@@ -117,7 +129,7 @@ A list of `{ "id": …, "use": …, "x": …, "y": … }`.
 
 `"actors": { "robin": { "use": "stock/cast/robin-the-grown-up", "variant": "STRIPES" }, "heron": { "use": "stock/animals/heron" } }`. The name is yours. Optional: `scale`, `variant`, and for a person `holds`: `{ "use": a prop's ID, "hand": "near" }`, a prop in the hand from the start.
 
-A car (`stock/settings/saloon-car`, `stock/settings/sports-car` or `stock/settings/old-taxi`) can be an actor too, to drive (see Actions). Give it `"driver": "robin"` to put Robin inside from the start; a driver needs no `start`, and nor does someone whose first action is `alight`. People inside show as heads in its windows. The sports car has one window, so it shows only its driver.
+Any drawing listed as a vehicle can be an actor too, to drive (see Actions). Give it `"driver": "robin"` to put Robin inside from the start; a driver needs no `start`, and nor does someone whose first action is `alight`. People inside show as heads in its windows. The saloon car, the old car and the old taxi have two windows, driver in front; the sports car and the two vans have one, so they show only the driver.
 
 `"start": { "heron": [1180, 1770] }` puts the actor's feet at `[x, y]`. To stand an actor on top of a piece, such as a rock ledge or a sofa, use `{ "on": "ledge", "x": 900 }`: the feet go on the piece's outline at that `x`, so you don't have to guess its height. Give that piece an `id`.
 
@@ -135,8 +147,8 @@ A list. Each action has an `actor` and a `verb`, and may have `to`, `seconds`, `
 - `take` (people only): `what` is the `id` of a piece in this scene, not its drawing ID. The piece must be a `stock/interiors/` drawing with no variant: a small thing to carry, such as the crisp packet or the golf bag. Nothing from `stock/settings/` can be picked up, such as the raft or the shopping cart; those stay where they are as pieces. The person walks to it if needed and picks it up.
 - `give` (people only): `to` is another actor's name. They must stand within 80 units of each other, and the other must not be walking at that moment. The giver doesn't walk, so place them close first.
 - `say`: a speech balloon. Needs `text`. `think`: a thought balloon. Needs `text`. Any actor on screen may say or think, an animal too; the balloon points to its head.
-- `drive` (cars only): `to` is an x, `road-left` or `road-right`. The car keeps its lane and turns its wheels. It needs a `street` place, with the car on the road (y 1700 to 1880; lanes at 1760 and 1840).
-- `park` (cars only): pulls in to the kerb (y 1720), moving to `to` if given. `stop` (cars only): stays put for `seconds`.
+- `drive` (vehicles only): `to` is an x, `road-left` or `road-right`. The vehicle keeps its lane and turns its wheels. It needs a `street` place, with the vehicle on the road (y 1700 to 1880; lanes at 1760 and 1840).
+- `park` (vehicles only): pulls in to the kerb (y 1720), moving to `to` if given. `stop` (vehicles only): stays put for `seconds`.
 - `board` (people only): `into` is a car actor's name. They walk to its door and get in. `alight`: `from` is the car's name, `to` a point `[x, y]`; they get out and walk there. The car must be standing still (a `stop`, or no action) for both. Inside, a person can only `say`, `think`, `stand` with no pose, and `alight`.
 - `climb` (people only): `on` is the `id` of a ladder piece in this scene, `to` the rung the hands end on (1 is the bottom rung; leave it out for the top). The person walks to the ladder's foot and climbs rung by rung, and stays on the ladder until a `climb` with a lower `to` or a `walk` (which climbs down first). Give it about 2 seconds for each rung it climbs. The listed drawings have no ladder, so use `climb` only with a ladder drawing the person pastes. Example: `{ "actor": "robin", "verb": "climb", "on": "ladder", "to": 6, "seconds": 8 }`.
 - `fly` (only a drawing with `moves_by: "fly"`, such as Plan 9's saucer `plan-9/settings/flying-saucer`): `to` is a point `[x, y]` anywhere in the picture, or `off-left`, `off-right` or `off-top`. It flies there in a straight line, tilting a little, and hovers while it waits in the air. Add `"land": true` to set it down on the ground at `to` (outdoors the ground starts at y 1450; a larger y is nearer the front). People can `board` it or `alight` from it only after it has landed. The listed drawings have nothing that flies, so use `fly` only with a flying drawing the person pastes. Example: `{ "actor": "saucer", "verb": "fly", "to": [700, 1640], "land": true, "seconds": 5 }`.
@@ -156,7 +168,7 @@ An action with `"offstage": "left"` or `"right"` is a voice from off that side. 
 
 The picture is always 16:9. Give every scene a camera.
 
-- `{ "x": 260, "y": 1300, "w": 1100 }`: `x`, `y` is the top-left corner, `w` the width. The picture is `w × 9 / 16` tall, so its bottom is at `y + w × 9 / 16`. Make the bottom a little below the lowest `y` in the scene, feet and pieces alike (about 20 to 60 units), so nothing is cut off at the bottom, and keep `w` at least 680.
+- `{ "x": 260, "y": 1300, "w": 1100 }`: `x`, `y` is the top-left corner, `w` the width. The picture is `w × 9 / 16` tall, so its bottom is at `y + w × 9 / 16`. Make the bottom a little below the lowest `y` in the scene, feet and pieces alike (about 20 to 60 units), so nothing is cut off at the bottom, and keep `w` at least 682.
 - Or `{ "fit": ["sofa", "tv"] }`: the `id`s of pieces in this scene, or the names of its actors, never drawing IDs such as `stock/settings/saloon-car`. Staged frames them. An actor named in `fit` is followed as it moves. Optional `pad` (default 0.5).
 - To move the camera across a scene, add `"shots": [ { "at": 0, "pan": { "x": 900, "y": 1100, "w": 1400 }, "seconds": 8 } ]` to the scene. The camera eases from the scene's `camera` to the `pan` camera, starting at second `at`, over `seconds`. Keep `at` plus `seconds` within the scene's length, keep `w` at least 682 at both ends, and stay over the scene's pieces: past them the ground is bare.
 
@@ -166,6 +178,12 @@ The picture is always 16:9. Give every scene a camera.
 - `captions`: a list of `{ "text": "…", "at": 2, "seconds": 3, "sound": false }`. `at` counts in seconds from when the scene's actions start, which is after its card. `sound: true` is for a sound, such as "A door bangs.", shown in brackets. At most 200 characters.
 - Balloons hold 140 characters. Longer text is split into several, which is allowed but slower.
 - A caption must start before the scene's actions end, and should end before them too. Add up the busiest actor's `seconds` (the scene's length) and keep every caption's `at` plus `seconds` within it. If it runs past, make an actor's last action longer.
+
+## Marks and rights
+
+- To call out a bigoted line where it is said, add `"mark": "horns"` to that action. Red horns show on the speaker's head, and on their balloon, while the action lasts. Only people can wear it, and `horns` is the only mark.
+- To mark someone for part of a scene instead, give the scene `"marks": [ { "mark": "horns", "actor": "robin", "from": 2, "to": 6 } ]`. `from` and `to` count seconds from when the scene's actions start.
+- If the story adapts a work that isn't free everywhere, add `"rights": { "notice": "…" }` at the top of the reel, at most 400 characters. It shows on the opening card.
 
 ## Rules to keep
 

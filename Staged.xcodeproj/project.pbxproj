@@ -13,6 +13,7 @@
 		2350F3C4BF9A84E87035FB9B /* catalogue.html in Resources */ = {isa = PBXBuildFile; fileRef = 6C175361B25AFE394BCC0648 /* catalogue.html */; };
 		2607F814399A709DC7BF0A09 /* the-last-roll.reel in Resources */ = {isa = PBXBuildFile; fileRef = 425FA9920C0A962706C0D338 /* the-last-roll.reel */; };
 		26BEA35A7817D0691707A33F /* catalogue in Resources */ = {isa = PBXBuildFile; fileRef = 3D626514A9E793FBB724B731 /* catalogue */; };
+		368C89C9361F63A1268A6BBE /* how-we-made-street-scene.html in Resources */ = {isa = PBXBuildFile; fileRef = E60778BDF15A2DC4F2FBB736 /* how-we-made-street-scene.html */; };
 		43DC002CC4CDF6CD7E359BE7 /* library.html in Resources */ = {isa = PBXBuildFile; fileRef = B82F72888DED228FDC5FE96F /* library.html */; };
 		4837CE00824F926223055BB9 /* Staged.icon in Resources */ = {isa = PBXBuildFile; fileRef = 40DBAB5C1BF2B663EE399F0E /* Staged.icon */; };
 		4A9AC849C0224D04AE5C0F78 /* BSSFeedback in Frameworks */ = {isa = PBXBuildFile; productRef = C9E77F8A9DC3021BAAF86C3A /* BSSFeedback */; };
@@ -21,6 +22,7 @@
 		524465A019A596BE950D7023 /* limitations.html in Resources */ = {isa = PBXBuildFile; fileRef = 756A7F9B482522BFDB8AB3D3 /* limitations.html */; };
 		6DB1157456BD73FC0A10DAA9 /* LibraryWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA6F18BB0E24571BA93CEED2 /* LibraryWindow.swift */; };
 		723E7E755142A2FCD306CF93 /* RememberedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E21492F4D487AFCEDE5C4CCB /* RememberedState.swift */; };
+		7C71B93F33290E366EB567C4 /* street-scene-respellings.html in Resources */ = {isa = PBXBuildFile; fileRef = CE9DA960C2E1262201102525 /* street-scene-respellings.html */; };
 		8F38E4ECBE44857416E64CB7 /* AboutAndHelp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2A5DCC6B40BCA01984D3A2C /* AboutAndHelp.swift */; };
 		9EEAD384B963B4575322B4A5 /* your-reels.html in Resources */ = {isa = PBXBuildFile; fileRef = CE0CD9E62E60B773C7249684 /* your-reels.html */; };
 		B2FC97385F887D027853006E /* productions in Resources */ = {isa = PBXBuildFile; fileRef = 9FAC1DDF864C02D3592437A0 /* productions */; };
@@ -52,10 +54,12 @@
 		A94382BF2E973C84EB0D20F7 /* StagedApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StagedApp.swift; sourceTree = "<group>"; };
 		B82F72888DED228FDC5FE96F /* library.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = library.html; sourceTree = "<group>"; };
 		CE0CD9E62E60B773C7249684 /* your-reels.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "your-reels.html"; sourceTree = "<group>"; };
+		CE9DA960C2E1262201102525 /* street-scene-respellings.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "street-scene-respellings.html"; sourceTree = "<group>"; };
 		D013F5BCB64726249CC3D528 /* Packs */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Packs; path = Resources/Packs; sourceTree = SOURCE_ROOT; };
 		DA6F18BB0E24571BA93CEED2 /* LibraryWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryWindow.swift; sourceTree = "<group>"; };
 		DCA0FA6170730974CB6A781E /* settings.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = settings.html; sourceTree = "<group>"; };
 		E21492F4D487AFCEDE5C4CCB /* RememberedState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RememberedState.swift; sourceTree = "<group>"; };
+		E60778BDF15A2DC4F2FBB736 /* how-we-made-street-scene.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "how-we-made-street-scene.html"; sourceTree = "<group>"; };
 		E7997EB204ABEEA3ABBF73F6 /* mark.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = mark.png; sourceTree = "<group>"; };
 		EB0A45276C7057C4CC28F787 /* make-your-own-reel.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "make-your-own-reel.html"; sourceTree = "<group>"; };
 		ED82B9BC6518E8854A396145 /* Staged.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Staged.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -95,12 +99,14 @@
 			isa = PBXGroup;
 			children = (
 				6C175361B25AFE394BCC0648 /* catalogue.html */,
+				E60778BDF15A2DC4F2FBB736 /* how-we-made-street-scene.html */,
 				6642AF392E51D97D892B7760 /* index.html */,
 				B82F72888DED228FDC5FE96F /* library.html */,
 				756A7F9B482522BFDB8AB3D3 /* limitations.html */,
 				EB0A45276C7057C4CC28F787 /* make-your-own-reel.html */,
 				8B7FC87E23B64427D8B801F9 /* quick-start.html */,
 				DCA0FA6170730974CB6A781E /* settings.html */,
+				CE9DA960C2E1262201102525 /* street-scene-respellings.html */,
 				CE0CD9E62E60B773C7249684 /* your-reels.html */,
 			);
 			path = Help;
@@ -234,6 +240,7 @@
 				4837CE00824F926223055BB9 /* Staged.icon in Resources */,
 				26BEA35A7817D0691707A33F /* catalogue in Resources */,
 				2350F3C4BF9A84E87035FB9B /* catalogue.html in Resources */,
+				368C89C9361F63A1268A6BBE /* how-we-made-street-scene.html in Resources */,
 				E2763AD5AA4D46B805B91527 /* index.html in Resources */,
 				43DC002CC4CDF6CD7E359BE7 /* library.html in Resources */,
 				524465A019A596BE950D7023 /* limitations.html in Resources */,
@@ -242,6 +249,7 @@
 				B2FC97385F887D027853006E /* productions in Resources */,
 				50C6BEC5844E948900270EEB /* quick-start.html in Resources */,
 				0A3B9E4DF857C7B8594E8702 /* settings.html in Resources */,
+				7C71B93F33290E366EB567C4 /* street-scene-respellings.html in Resources */,
 				CB21DE60EEA552975068AE85 /* the-cabin-on-the-cliff.reel in Resources */,
 				2607F814399A709DC7BF0A09 /* the-last-roll.reel in Resources */,
 				E4C3C741516C5AF5D4310A98 /* the-window.reel in Resources */,

@@ -51,7 +51,13 @@ cd StageCore && swift test
 
 Staged's own Help is under **Help ▸ Staged Help**.
 
-![The Staged player, as it looked in version 0.1.0, playing The Window: a night sky with a crescent moon over a house with a smoking chimney, a dog, and someone at the door. The reel list shows the bundled reel and two examples, above the scene list and playback controls.](docs/screenshots/main-window.png)
+![The Staged library: a shelf of six reel covers, House stock, Plan 9 from Outer Space, Street Scene, The Cabin on the Cliff, The Last Roll and The Window, each with the lengths it has. The sidebar has All Reels, Added and Comes with Staged.](docs/screenshots/library.png)
+
+![Choosing a length of Street Scene: Trailer, 1 min 59 s, No spoilers; Summary, Abridged and Full, each marked Shows the ending, with Cancel and Play Trailer buttons.](docs/screenshots/lengths.png)
+
+![Street Scene's abridged length playing a marked line. A woman on a tenement sidewalk says a bigoted line about Jews in a speech balloon; two small red horns sit on her head and on her balloon, which has a red ring. The player shows the scene list and playback controls.](docs/screenshots/street-scene-marked.png)
+
+![The Catalogue window, showing House stock's settings: an ash can, a fire hydrant, a lamp post, old cars and vans and more. The old taxi is chosen, shown larger with its ID, stock/settings/old-taxi, a Copy ID button, its kind and its size.](docs/screenshots/catalogue.png)
 
 ## Requirements
 

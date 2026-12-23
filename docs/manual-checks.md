@@ -1,6 +1,6 @@
 ---
 title: Manual checks
-verified_version: 0.1.0
+verified_version: 1.0.0
 macos: "27.0.1"
 status: reviewed
 ---
@@ -70,3 +70,24 @@ These need a person. Tick a check in Help ▸ Manual Checks… when it passes.
 - [x] **A cast block draws the person it describes** (added 2026-11-24; passed 2026-11-25)
   - Do: in that one-scene reel, replace the person's look name with a `cast` block that sets a build, a skin tone, a hair style and one piece of clothing, for example `"mira": { "cast": { "build": "woman", "skin": "tone4", "hair": "bob", "bottom": "skirt" } }`. Set `"format": "staging/1"` at the top. Run the check, then open the reel.
   - Look for: the check ends with `ok:` and no problems, and the person on screen has those traits: the build, the skin tone, the hair and the skirt.
+
+## 5. Before 1.0.0
+
+- [ ] **Plan 9's trailer and summary play** (added 2026-12-23)
+  - Do: on the shelf, click **Plan 9 from Outer Space**, press **Return** to play the trailer, and watch it to the end. Click **Library**, click the cover again, choose **Summary**, and play its first minutes.
+  - Look for: the trailer plays to its end with its balloons inside the picture; the summary says **Shows the ending** in the list, and the window's title reads "Plan 9 from Outer Space · Summary".
+- [ ] **Street Scene's trailer and a marked line** (added 2026-12-23)
+  - Do: play **Street Scene**'s trailer. Then play its **Abridged** length and scrub to a line listed in Help ▸ How we made Street Scene as marked with horns.
+  - Look for: the trailer plays to its end; on the marked line, two small red horns sit on the speaker's head and the balloon has a red ring.
+- [ ] **The opening card's notice and content note** (added 2026-12-23)
+  - Do: play any length of **Street Scene** from its start.
+  - Look for: the opening card shows the rights notice: public domain in the United States, maybe under copyright elsewhere until the end of 2037. It also says that bigoted remarks are marked with red horns. It stays up long enough to read.
+- [ ] **Credits** (added 2026-12-23)
+  - Do: choose **Help ▸ Credits**.
+  - Look for: an entry for Street Scene that names Elmer Rice, with its rights notice beside it; an entry for Plan 9 from Outer Space; and entries for the house productions.
+- [ ] **The Catalogue window** (added 2026-12-23)
+  - Do: choose **Window ▸ Catalogue** (⇧⌘C). Look through House stock, choose a drawing, then search for "taxi".
+  - Look for: the drawings by kind, a chosen drawing shown larger with its ID, kind and size, and the search finding the taxis.
+- [ ] **Add and remove a reel file** (added 2026-12-23)
+  - Do: choose **File ▸ Add Reel…** and add `Tests/packs/house-stock.stagedreel`. Then add `Tests/packs/broken/escape.stagedreel`. Right-click the added cover, choose **Remove from Library…**, and click **Remove**.
+  - Look for: the first file appears under **Added**; the broken one is not added, and Staged says why; the remove asks first, then the cover is gone and the reels that come with Staged are still there.

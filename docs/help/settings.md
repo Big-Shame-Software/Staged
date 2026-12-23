@@ -3,7 +3,7 @@ title: Settings
 verified_version: 1.0.0
 verified_commit: bce1cb6
 macos: "27.0.1"
-status: draft
+status: reviewed
 ---
 
 # Settings

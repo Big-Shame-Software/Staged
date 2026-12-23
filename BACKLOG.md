@@ -1,6 +1,7 @@
 # Staged backlog
 
 ## [x] rel-identity: Identity settings are the BSS ones {area: Release, tags: release, status: done, closed: 2026-11-25}
+1.0.0 (2026-12-23): bss-check --push --app clean on a clean clone of the release tree (identity patterns, home paths, bundle IDs, N©! line, Unlicense).
 Closed: bss-check.sh . clean (identity patterns, home paths, bundle IDs, N©! line, Unlicense).
 Bundle IDs io.github.big-shame-software.<App>, empty DEVELOPMENT_TEAM, ad hoc signing, N©! copyright line, Unlicense LICENSE. Not copied from a private project.
 Source: bss-release SKILL.md §A
@@ -11,11 +12,13 @@ Closed: local git config shows the big-shame-bot noreply email, user.name Big Sh
 Source: bss-release SKILL.md §A
 
 ## [x] rel-sanitize: Source, fixtures, comments and sample data sanitized {area: Release, tags: release, status: done, closed: 2026-11-25}
+1.0.0 (2026-12-23): bss-check clean on the release tree: no identity strings or home paths in contents, names or binaries.
 Closed: bss-check.sh . clean: no identity strings or home paths in contents, names or binaries.
 No personal names, paths, real data or private notes (Spikes/, notes, PROJECT_STATUS). Sample data only.
 Source: bss-release SKILL.md §B.2
 
 ## [x] rel-backlog: Backlog is clear for release {area: Release, tags: release, status: done, closed: 2026-11-28}
+1.0.0 (2026-12-23): no blocker or major bug open; bug-fallback-log-grows, bug-render-id-path and bug-birds-night are minor and stay open.
 Closed: no blocker or major bug open (2026-11-28); bug-fallback-log-grows and bug-render-id-path are minor and stay open.
 No open blocker or major bug; every UNVERIFIED item verified, failed, or open with a reason; no untracked or stale code markers; private backlog and .statusque are not in the repo.
 Source: StatusQué docs/BACKLOG-FORMAT.md
@@ -26,36 +29,43 @@ Shelf confirmed and registered, icon, About window with the N©! line, empty sta
 Source: bss-brand
 
 ## [x] rel-version: Version bumped and changelog written {area: Release, tags: release, status: done, closed: 2026-11-25}
+1.0.0 (2026-12-23): CFBundleShortVersionString 1.0.0, CFBundleVersion 3 (project.yml and Info.plist); CHANGELOG [1.0.0] - 2026-12-23, no [Unreleased] left; barker-check 0 findings.
 Closed: MARKETING_VERSION 1.0.0 in project.yml; CHANGELOG [1.0.0] dated; [Unreleased] empty.
 MARKETING_VERSION and build number, CHANGELOG.md entry, no Unreleased section left behind.
 Source: bss-version
 
 ## [x] rel-tests: Tests pass in Debug {area: Release, tags: release, status: done, closed: 2026-11-25}
+1.0.0 (2026-12-23): scripts/gate.sh PASS: 350 tests passed, 0 failed; parity 744 of 744; examples; Debug build succeeded.
 Closed: 58 StageCore tests pass (swift test); Debug and Release builds succeed.
 All unit tests green, no new warnings.
 Source: bss-release SKILL.md §B.5
 
 ## [x] rel-build: Release build from a neutral path {area: Release, tags: release, status: done, closed: 2026-11-25}
+1.0.0 (2026-12-23): scripts/release-build.sh --clean: BUILD SUCCEEDED and every built-app check passed. Its closing bss-check failed only on worktree artifacts (the .git pointer file, an ignored .claude/.DS_Store); bss-check --push --app on a clean clone of the same tree is clean.
 Closed: scripts/release-build.sh --clean exit 0 on 2026-11-25 (Release, Staged.app bundle check passed).
 Built under /Users/Shared/bss-release, ad hoc signed, coverage off; bss-check.sh --app on the .app is clean (no username in the binary).
 Source: bss-release SKILL.md §B.5
 
 ## [x] rel-screens: Screenshots taken with shot.sh {area: Release, tags: release, status: done, closed: 2026-11-28}
+1.0.0 (2026-12-23): docs/screenshots/library.png, lengths.png, street-scene-marked.png and catalogue.png: window only, from the Debug build with its screenshot launch arguments and an empty test library, converted to sRGB, metadata chunks removed. shot.sh itself can't drive Staged (it builds Release, where those arguments are off); its window-id and screencapture steps were used. main-window.png (0.1.0) removed.
 Closed: docs/screenshots/main-window.png retaken with shot.sh: window only, bundled reels, colour profile stripped.
 Window only, sample data, ICC profile stripped from all art.
 Source: bss-release SKILL.md §B.6
 
 ## [x] rel-readme: README written in the standard order {area: Release, tags: release, status: done, closed: 2026-11-25}
+1.0.0 (2026-12-23): README describes 1.0 (chunk 8) with the four new screenshots; barker-check 0 findings.
 Closed: barker-check on README.md: 0 findings (2026-11-25).
 Source only, requirements, what it doesn't do yet, how to help (issues only), credits and AI disclosure, versioning line, N©! footer. No invented facts; no [TODO: confirm] left.
 Source: bss-release SKILL.md §B.7
 
 ## [x] rel-commit: One bot commit in UTC {area: Release, tags: release, status: done, closed: 2026-11-29}
+1.0.0 (2026-12-23): one commit, "Release 1.0.0", by the bot, +0000.
 Closed: one commit, "Staged 1.0.0", by the bot, +0000 (2026-11-29).
 TZ=UTC git commit. Lightweight tag vX.Y.Z only.
 Source: bss-release SKILL.md §B.8
 
 ## [x] rel-gate: bss-check.sh --push is clean {area: Release, tags: release, status: done, closed: 2026-11-25}
+1.0.0 (2026-12-23): bss-check --push --app clean on a clean clone of the release tree; in the worktree it fails only on worktree artifacts.
 Closed: bss-check.sh . --push clean; only warning: no origin remote yet (2026-11-25).
 The identity gate passes with no findings (source, settings, git, built app).
 Source: bss-release SKILL.md §B.9

@@ -3,7 +3,7 @@ title: "Street Scene: every respelling"
 verified_version: 1.0.0
 verified_commit: bce1cb6
 macos: "27.0.1"
-status: draft
+status: reviewed
 ---
 
 # Street Scene: every respelling

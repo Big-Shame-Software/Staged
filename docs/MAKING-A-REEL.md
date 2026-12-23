@@ -344,6 +344,7 @@ An actor is a drawing that moves. Name it, give it a `use`, a `start` and some `
 
 - `start` is `[x, y]` for the actor's feet, or `{ "on": a piece's id, "x": … }` to stand on top of a piece, as the heron does on the sofa. With `on`, Staged finds the piece's top at that `x`, so you don't have to work out its height.
 - `walk` goes in a straight line to `to`, which is `[x, y]`, over `seconds`.
+- Walk at about 80 units a second, as Plan 9 does: a walk's `seconds` is its distance divided by 80, so 400 units take 5 seconds. `--check` prints a note when a walk or an enter is less than half or more than double that pace.
 - `stand` stays put. With a `pose`, it holds that pose. An animal's poses are `alert`, `fly`, `graze`, `lie`, `peck`, `run`, `sit`, `sniff`, `stand` and `walk`.
 - `facing` is `left` or `right`.
 - `seconds` is 3 if you leave it out.

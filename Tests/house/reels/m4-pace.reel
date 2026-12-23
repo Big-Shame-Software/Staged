@@ -1,0 +1,41 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M4 pace",
+  "credit": "A test reel from the test catalogue.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": { "den": { "frame": "room", "time": "lit", "room": { "wall": "plaster", "floor": "boards" } } },
+  "scenes": [
+    {
+      "id": "fast", "title": "A walk far too fast", "place": "den",
+      "actors": { "tai": { "use": "turk-street/cast/tai" } },
+      "start": { "tai": [200, 1760] },
+      "actions": [ { "actor": "tai", "verb": "walk", "to": [900, 1760], "seconds": 2 } ]
+    },
+    {
+      "id": "slow", "title": "A walk far too slow", "place": "den",
+      "actors": { "jim": { "use": "treasure-island/cast/jim-hawkins" } },
+      "start": { "jim": [100, 1790] },
+      "actions": [ { "actor": "jim", "verb": "walk", "to": [700, 1790], "seconds": 30 } ]
+    },
+    {
+      "id": "at-pace", "title": "Walks at the house pace", "place": "den",
+      "actors": { "tai": { "use": "turk-street/cast/tai" }, "jim": { "use": "treasure-island/cast/jim-hawkins" } },
+      "start": { "tai": [200, 1760], "jim": [700, 1790] },
+      "actions": [
+        { "actor": "tai", "verb": "walk", "to": [840, 1760], "seconds": 8 },
+        { "actor": "jim", "verb": "walk", "to": [720, 1790], "seconds": 1 },
+        { "actor": "jim", "verb": "walk", "to": [400, 1790], "seconds": 7 }
+      ]
+    },
+    {
+      "id": "enter-exit", "title": "An enter too fast and an exit too slow", "place": "den",
+      "actors": { "tai": { "use": "turk-street/cast/tai" }, "jim": { "use": "treasure-island/cast/jim-hawkins" } },
+      "start": { "tai": [-150, 1760], "jim": [700, 1790] },
+      "actions": [
+        { "actor": "tai", "verb": "enter", "to": [600, 1760], "seconds": 2 },
+        { "actor": "jim", "verb": "walk", "to": [-150, 1790], "seconds": 40 }
+      ]
+    }
+  ]
+}

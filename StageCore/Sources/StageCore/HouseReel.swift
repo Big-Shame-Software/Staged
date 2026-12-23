@@ -34,6 +34,22 @@ public final class HouseReel {
     public static let poseEase = 0.4
     /// Seconds of the reach in a take or a give, or all that is left of the action if that is less.
     public static let reachSeconds = 1.0
+    /// World units a second: the house walking pace (HouseStyle D-0135, the owner's "about right"). `--check` notes a
+    /// walk or an enter whose seconds give a pace below half or above double it; the walk is played as written.
+    public static let pace: CGFloat = 80
+    /// A walk this short or shorter (its walking seconds, after any stand-up) is never noted as slow: HouseStyle's
+    /// converter gives every walk at least one second, even one with almost nowhere to go.
+    public static let paceFloorSeconds = 1.0
+    /// The note for a walk of `distance` world units over `seconds`, or nil when its pace is within half to double.
+    static func paceNote(_ label: String, distance: CGFloat, seconds: Double) -> String? {
+        guard seconds > 0 else { return nil }
+        let v = Double(distance) / seconds, p = Double(pace)
+        let slow = v < p / 2 && seconds > paceFloorSeconds, fast = v > p * 2
+        guard slow || fast else { return nil }
+        func g(_ x: Double) -> String { String(format: "%g", (x * 10).rounded() / 10) }
+        return "note: \(label): walks \(g(Double(distance))) units in \(g(seconds)) seconds, \(g(v)) units a second, "
+            + "\(slow ? "slow" : "fast") against the house pace of about \(Int(p)) (\(g(max(Double(distance) / p, paceFloorSeconds))) seconds would match it)"
+    }
     /// World units: a take is "there" when the actor's hip is this near the prop's middle.
     public static let takeReach: CGFloat = 60
     /// World units: a give is "there" when the two hips are this near, with the ground within 30.
@@ -1728,6 +1744,7 @@ extension HouseReel {
                     if seated { unseat(t) }
                     var c = t
                     standUp(&c, t1)
+                    if let m = HouseReel.paceNote(lbl(n), distance: hypot(dest.x - pos.x, dest.y - pos.y), seconds: t1 - c) { b.notes.append(m) }
                     walkSeg(c, t1, to: dest, face: act.face, n)
 
                 case "sit":

@@ -62,17 +62,17 @@
     {
      "actor": "criswell",
      "verb": "sit",
-     "seconds": 3
+     "seconds": 2.0
     },
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "criswell",
@@ -139,12 +139,12 @@
     {
      "actor": "old-man",
      "verb": "take",
-     "seconds": 3
+     "seconds": 2.0
     },
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 3.0
+     "seconds": 2.0
     },
     {
      "actor": "criswell",
@@ -172,7 +172,7 @@
     {
      "actor": "old-man",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.5,
      "to": [
       660,
       1780
@@ -181,7 +181,7 @@
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 3.0
+     "seconds": 4.5
     },
     {
      "actor": "criswell",
@@ -198,7 +198,7 @@
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 0.0
     }
    ]
   },
@@ -258,7 +258,7 @@
     {
      "actor": "jeff",
      "verb": "sit",
-     "seconds": 3
+     "seconds": 2.0
     }
    ]
   },
@@ -355,7 +355,7 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     }
    ],
    "captions": [

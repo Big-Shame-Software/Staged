@@ -485,12 +485,12 @@ final class HouseMotionTests: XCTestCase {
         let r = try HouseReel(path: path)
         XCTAssertEqual(r.problems, [])
         // one walk goes through the chair on its ground line (and one through an unnamed settee, the other way)
-        XCTAssertEqual(r.notes, [
+        XCTAssertEqual(r.notes.filter { !Self.isPaceNote($0) }, [
             "note: scene through actor tai action 1: the walk passes through chair (frankenstein/interiors/chair) on the same ground line",
             "note: scene back actor tai action 1: the walk passes through piece 1 (turk-street/interiors/settee) on the same ground line",
         ])
         // up to the chair, behind it (40 units of ground away) and in another layer: no note
-        for id in ["up-to", "other-line", "other-layer"] { XCTAssertFalse(r.notes.contains { $0.contains("scene \(id) ") }, id) }
+        for id in ["up-to", "other-line", "other-layer"] { XCTAssertFalse(r.notes.contains { $0.contains("scene \(id) ") && !Self.isPaceNote($0) }, id) }
         // the check carries the notes, and they are no problems and no fallbacks
         let c = HouseReel.check(path)
         XCTAssertEqual(c.notes, r.notes)
@@ -499,8 +499,50 @@ final class HouseMotionTests: XCTestCase {
         XCTAssertEqual(c.scenes, 5)
         XCTAssertEqual(StageReference.check(path).notes, r.notes)
         // a reel with nothing to note, and a staging/1 reel, have none
-        XCTAssertEqual(try reel("use").notes, [])
+        XCTAssertEqual(try reel("use").notes.filter { !Self.isPaceNote($0) }, [])
         XCTAssertEqual(StageReference.check(HouseGoldenTests.house.deletingLastPathComponent().appendingPathComponent("reels/the-last-roll.reel").path).notes, [])
+    }
+
+    // MARK: 8b. the pace note (M4b): a walk or an enter far from the house pace of 80 units a second
+
+    static func isPaceNote(_ n: String) -> Bool { n.contains(" units a second, ") }
+
+    func testPaceNote() throws {
+        let path = Self.path("m4-pace")
+        let r = try HouseReel(path: path)
+        XCTAssertEqual(r.problems, [])
+        XCTAssertEqual(r.notes.sorted(), [
+            "note: scene enter-exit actor jim action 1: walks 850 units in 40 seconds, 21.3 units a second, slow against the house pace of about 80 (10.6 seconds would match it)",
+            "note: scene enter-exit actor tai action 1: walks 750 units in 2 seconds, 375 units a second, fast against the house pace of about 80 (9.4 seconds would match it)",
+            "note: scene fast actor tai action 1: walks 700 units in 2 seconds, 350 units a second, fast against the house pace of about 80 (8.8 seconds would match it)",
+            "note: scene slow actor jim action 1: walks 600 units in 30 seconds, 20 units a second, slow against the house pace of about 80 (7.5 seconds would match it)",
+        ])
+        // at the pace, and a one-second walk with almost nowhere to go (HouseStyle's shortest): no note
+        XCTAssertFalse(r.notes.contains { $0.contains("scene at-pace ") })
+        // a note, never a problem: the check passes and the walk is played as written
+        let c = HouseReel.check(path)
+        XCTAssertEqual(c.notes, r.notes)
+        XCTAssertEqual(c.problems, [])
+        XCTAssertEqual(c.scenes, 4)
+        let fast = try XCTUnwrap(r.plans.first { $0.id == "fast" }?.actors.first)
+        XCTAssertEqual(HouseReel.state(fast, 2).pos.x, 900, accuracy: 0.5)
+        // the edges: half and double the pace are within it
+        XCTAssertNil(HouseReel.paceNote("x", distance: 400, seconds: 10))     // 40
+        XCTAssertNil(HouseReel.paceNote("x", distance: 320, seconds: 2))      // 160
+        XCTAssertNotNil(HouseReel.paceNote("x", distance: 390, seconds: 10))
+        XCTAssertNotNil(HouseReel.paceNote("x", distance: 330, seconds: 2))
+        XCTAssertNil(HouseReel.paceNote("x", distance: 10, seconds: 1))       // the one-second floor
+    }
+
+    func testPaceNoteIsSilentOnPlan9() throws {
+        let pack = StarterSetTests.bundled.appendingPathComponent("reels")
+        let files = try FileManager.default.contentsOfDirectory(atPath: pack.path).filter { $0.hasSuffix(".reel") }.sorted()
+        XCTAssertEqual(files, ["abridged.reel", "full.reel", "summary.reel", "trailer.reel"])
+        for f in files {
+            let c = HouseReel.check(pack.appendingPathComponent(f).path)
+            XCTAssertEqual(c.problems, [], f)
+            XCTAssertEqual(c.notes.filter(Self.isPaceNote), [], f)
+        }
     }
 
     // MARK: 9. Plan 9's skeleton (not in this repository: HouseStyle keeps it)

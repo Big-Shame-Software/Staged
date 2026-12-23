@@ -118,17 +118,17 @@
     {
      "actor": "criswell",
      "verb": "sit",
-     "seconds": 3
+     "seconds": 2.0
     },
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "criswell",
@@ -195,12 +195,12 @@
     {
      "actor": "old-man",
      "verb": "take",
-     "seconds": 3
+     "seconds": 2.0
     },
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 3.0
+     "seconds": 2.0
     },
     {
      "actor": "criswell",
@@ -228,7 +228,7 @@
     {
      "actor": "old-man",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.5,
      "to": [
       660,
       1780
@@ -237,7 +237,7 @@
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 3.0
+     "seconds": 4.5
     },
     {
      "actor": "criswell",
@@ -254,7 +254,7 @@
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 0.0
     }
    ]
   },
@@ -319,7 +319,7 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     }
    ],
    "captions": [
@@ -377,17 +377,17 @@
     {
      "actor": "old-man",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "old-man",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "old-man",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.5,
      "to": [
       660,
       1780
@@ -396,27 +396,27 @@
     {
      "actor": "old-man",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "old-man",
      "verb": "take",
-     "seconds": 3
+     "seconds": 2.0
     },
     {
      "actor": "old-man",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "old-man",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "old-man",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.5,
      "to": [
       1020,
       1780
@@ -425,7 +425,7 @@
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 24
+     "seconds": 16.0
     },
     {
      "actor": "criswell",
@@ -436,7 +436,7 @@
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 0.0
     }
    ]
   },
@@ -486,12 +486,12 @@
     {
      "actor": "man",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "girl",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "girl",
@@ -524,17 +524,17 @@
     {
      "actor": "girl",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "man",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "girl",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.5,
      "to": [
       660,
       1780
@@ -543,7 +543,7 @@
     {
      "actor": "man",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.5,
      "to": [
       960,
       1780
@@ -552,22 +552,17 @@
     {
      "actor": "girl",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "man",
      "verb": "stand",
-     "seconds": 3.0
-    },
-    {
-     "actor": "man",
-     "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 20.0
     }
    ],
    "card": {
@@ -651,12 +646,12 @@
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "larry",
@@ -711,17 +706,17 @@
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 9.0
+     "seconds": 6.0
     },
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "inspector-clay",
@@ -732,7 +727,7 @@
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 6.3
+     "seconds": 3.3
     },
     {
      "actor": "larry",
@@ -748,27 +743,27 @@
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 28.2
     },
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 28.2
     },
     {
      "actor": "man",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 28.2
     },
     {
      "actor": "girl",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 28.2
     }
    ]
   },
@@ -817,12 +812,12 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "paula",
@@ -849,12 +844,12 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 18.0
+     "seconds": 16.0
     },
     {
      "actor": "paula",
@@ -977,7 +972,7 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "jeff",
@@ -988,38 +983,38 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 11.5
+     "seconds": 7.5
     },
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     }
    ],
    "captions": [
     {
      "text": "interrupted by the distant sound of the siren",
-     "at": 3,
+     "at": 1.0,
      "seconds": 4.8,
      "sound": true
     }
@@ -1092,52 +1087,37 @@
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "dracula-character",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "dracula-character",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "dracula-character",
      "verb": "stand",
-     "seconds": 3
-    },
-    {
-     "actor": "dracula-character",
-     "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "vampire-girl",
      "verb": "stand",
-     "seconds": 12
-    },
-    {
-     "actor": "vampire-girl",
-     "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 12
-    },
-    {
-     "actor": "inspector-clay",
-     "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 21.4
+     "seconds": 6.4
     },
     {
      "actor": "harper",
@@ -1148,7 +1128,7 @@
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 24.4
+     "seconds": 9.4
     },
     {
      "actor": "larry",
@@ -1170,7 +1150,7 @@
     {
      "actor": "harper",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 12.4,
      "to": [
       -150,
       1780
@@ -1184,7 +1164,7 @@
     {
      "actor": "larry",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 11.7,
      "to": [
       1950,
       1780
@@ -1194,7 +1174,7 @@
    "captions": [
     {
      "text": "scream from Inspector Clay",
-     "at": 18,
+     "at": 3.0,
      "seconds": 3.4,
      "sound": true
     }
@@ -1253,12 +1233,12 @@
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "eros",
@@ -1270,7 +1250,7 @@
     {
      "actor": "eros",
      "verb": "enter",
-     "seconds": 3,
+     "seconds": 5.7,
      "to": [
       300,
       1780
@@ -1279,16 +1259,21 @@
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 7.8
+     "seconds": 5.8
     },
     {
      "actor": "tanna",
      "verb": "enter",
-     "seconds": 3,
+     "seconds": 9.4,
      "to": [
       600,
       1780
      ]
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3.7
     },
     {
      "actor": "eros",
@@ -1305,7 +1290,7 @@
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 25.5
+     "seconds": 31.9
     },
     {
      "actor": "the-ruler",
@@ -1338,7 +1323,7 @@
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "the-ruler",
@@ -1355,7 +1340,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 18.8
+     "seconds": 16.8
     },
     {
      "actor": "eros",
@@ -1371,7 +1356,7 @@
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "the-ruler",
@@ -1382,7 +1367,7 @@
     {
      "actor": "the-ruler",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 13.2,
      "to": [
       -150,
       1780
@@ -1391,7 +1376,7 @@
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 63.2
+     "seconds": 69.4
     },
     {
      "actor": "tanna",
@@ -1402,7 +1387,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 16.9
+     "seconds": 25.1
     },
     {
      "actor": "eros",
@@ -1429,12 +1414,12 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "eros",
@@ -1504,7 +1489,7 @@
     {
      "actor": "paula",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.5,
      "to": [
       660,
       1780
@@ -1512,13 +1497,8 @@
     },
     {
      "actor": "inspector-clay",
-     "verb": "stand",
-     "seconds": 3
-    },
-    {
-     "actor": "inspector-clay",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 8.5,
      "to": [
       -150,
       1780
@@ -1527,12 +1507,12 @@
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 3.0
     },
     {
      "actor": "paula",
@@ -1544,12 +1524,12 @@
     {
      "actor": "vampire-girl",
      "verb": "stand",
-     "seconds": 16.3
+     "seconds": 15.8
     },
     {
      "actor": "vampire-girl",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.5,
      "to": [
       1110,
       1780
@@ -1558,17 +1538,17 @@
     {
      "actor": "vampire-girl",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 13.3
+     "seconds": 11.8
     },
     {
      "actor": "inspector-clay",
      "verb": "enter",
-     "seconds": 3,
+     "seconds": 8.5,
      "to": [
       525,
       1780
@@ -1577,18 +1557,18 @@
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "dracula-character",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 29.8
     }
    ],
    "captions": [
     {
      "text": "The old Farmer looks up as the sound of crashing",
-     "at": 11.3,
+     "at": 10.8,
      "seconds": 5.0,
      "sound": true
     }
@@ -1647,7 +1627,7 @@
     {
      "actor": "harper",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.5,
      "to": [
       660,
       1780
@@ -1656,7 +1636,7 @@
     {
      "actor": "larry",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.5,
      "to": [
       960,
       1780
@@ -1665,7 +1645,7 @@
     {
      "actor": "kelton",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.5,
      "to": [
       1260,
       1780
@@ -1674,17 +1654,17 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "harper",
@@ -1778,12 +1758,12 @@
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 6.2
+     "seconds": 4.2
     },
     {
      "actor": "harper",
@@ -1805,7 +1785,7 @@
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 13.9
+     "seconds": 11.9
     },
     {
      "actor": "kelton",
@@ -1877,7 +1857,7 @@
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "kelton",
@@ -1888,12 +1868,12 @@
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "kelton",
@@ -1904,7 +1884,7 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 25.8
+     "seconds": 19.8
     },
     {
      "actor": "harper",
@@ -1937,17 +1917,17 @@
     {
      "actor": "harper",
      "verb": "take",
-     "seconds": 3
+     "seconds": 2.0
     },
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 5.8
+     "seconds": 2.8
     },
     {
      "actor": "kelton",
      "verb": "fight",
-     "seconds": 3
+     "seconds": 3.0
     },
     {
      "actor": "kelton",
@@ -2007,7 +1987,7 @@
     {
      "actor": "colonel-rance",
      "verb": "enter",
-     "seconds": 3,
+     "seconds": 5.7,
      "to": [
       300,
       1780
@@ -2030,12 +2010,12 @@
     {
      "actor": "colonel-rance",
      "verb": "sit",
-     "seconds": 3
+     "seconds": 2.0
     },
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "colonel-rance",
@@ -2226,7 +2206,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 160.1
+     "seconds": 159.8
     },
     {
      "actor": "eros",
@@ -2298,7 +2278,7 @@
     {
      "actor": "colonel-rance",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.9,
      "to": [
       660,
       1780
@@ -2333,7 +2313,7 @@
     {
      "actor": "colonel-rance",
      "verb": "give",
-     "seconds": 3
+     "seconds": 2.0
     },
     {
      "actor": "colonel-rance",
@@ -2357,7 +2337,7 @@
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "colonel-rance",
@@ -2381,7 +2361,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 70.8
     }
    ],
    "captions": [
@@ -2393,7 +2373,7 @@
     },
     {
      "text": "the voice of EROS is heard",
-     "at": 156.7,
+     "at": 156.4,
      "seconds": 3.4,
      "sound": true
     }
@@ -2511,7 +2491,7 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "colonel-rance",
@@ -2521,7 +2501,7 @@
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "jeff",
@@ -2531,7 +2511,7 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "paula",
@@ -2541,12 +2521,12 @@
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "jeff",
@@ -2557,7 +2537,7 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 6.1
+     "seconds": 4.1
     },
     {
      "actor": "harper",
@@ -2569,7 +2549,7 @@
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 38.1
+     "seconds": 34.1
     },
     {
      "actor": "kelton",
@@ -2591,27 +2571,27 @@
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 23.7
+     "seconds": 20.7
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 33.6
+     "seconds": 28.6
     },
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "harper",
@@ -2622,7 +2602,7 @@
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 40.1
+     "seconds": 33.1
     },
     {
      "actor": "paula",
@@ -2638,7 +2618,7 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "colonel-rance",
@@ -2648,32 +2628,27 @@
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "dracula-character",
      "verb": "stand",
-     "seconds": 75.3
+     "seconds": 63.3
     },
     {
      "actor": "dracula-character",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 3.0
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 6.0
+     "seconds": 1.0
     },
     {
      "actor": "colonel-rance",
@@ -2701,12 +2676,12 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 38.7
+     "seconds": 26.7
     },
     {
      "actor": "kelton",
@@ -2751,19 +2726,19 @@
    "captions": [
     {
      "text": "sound of the footsteps",
-     "at": 46.6,
+     "at": 42.6,
      "seconds": 3.1,
      "sound": true
     },
     {
      "text": "Harper's eyes search Kelton's scream jerks",
-     "at": 49.7,
+     "at": 45.7,
      "seconds": 4.5,
      "sound": true
     },
     {
      "text": "Paula screams the others jump to their feet",
-     "at": 54.2,
+     "at": 50.2,
      "seconds": 4.6,
      "sound": true
     }
@@ -2822,12 +2797,12 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "eros",
@@ -2882,12 +2857,12 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "eros",
@@ -2898,32 +2873,32 @@
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 38.7
+     "seconds": 34.7
     },
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 71.5
+     "seconds": 63.5
     },
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 10.3
+     "seconds": 5.3
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "eros",
@@ -2935,7 +2910,7 @@
    "captions": [
     {
      "text": "is the whirring sound of the electrode",
-     "at": 67.2,
+     "at": 59.2,
      "seconds": 4.3,
      "sound": true
     }
@@ -3086,17 +3061,17 @@
     {
      "actor": "tanna",
      "verb": "use",
-     "seconds": 3
+     "seconds": 2.5
     },
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 41.2
+     "seconds": 38.2
     },
     {
      "actor": "colonel-rance",
      "verb": "enter",
-     "seconds": 3,
+     "seconds": 12.4,
      "to": [
       840,
       1780
@@ -3105,12 +3080,12 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 41.2
+     "seconds": 38.2
     },
     {
      "actor": "harper",
      "verb": "enter",
-     "seconds": 3,
+     "seconds": 10.2,
      "to": [
       660,
       1780
@@ -3119,16 +3094,21 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 41.2
+     "seconds": 38.2
     },
     {
      "actor": "jeff",
      "verb": "enter",
-     "seconds": 3,
+     "seconds": 11.7,
      "to": [
       1020,
       1780
      ]
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 2.2
     },
     {
      "actor": "harper",
@@ -3139,7 +3119,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 10.0
+     "seconds": 16.4
     },
     {
      "actor": "eros",
@@ -3200,7 +3180,7 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 40.8
+     "seconds": 41.5
     },
     {
      "actor": "jeff",
@@ -3282,7 +3262,7 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "jeff",
@@ -3293,7 +3273,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 7.7
+     "seconds": 5.7
     },
     {
      "actor": "eros",
@@ -3304,7 +3284,7 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 25.5
+     "seconds": 23.5
     },
     {
      "actor": "harper",
@@ -3320,12 +3300,12 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 102.9
+     "seconds": 98.9
     },
     {
      "actor": "colonel-rance",
@@ -3474,12 +3454,12 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 126.5
+     "seconds": 124.5
     },
     {
      "actor": "jeff",
      "verb": "fight",
-     "seconds": 3
+     "seconds": 3.0
     },
     {
      "actor": "jeff",
@@ -3490,7 +3470,7 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 120.8
+     "seconds": 118.8
     },
     {
      "actor": "harper",
@@ -3565,12 +3545,12 @@
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 283.9
+     "seconds": 286.8
     },
     {
      "actor": "tanna",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.5,
      "to": [
       840,
       1780
@@ -3585,12 +3565,12 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 25.9
+     "seconds": 27.4
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     }
    ],
    "card": {
@@ -3661,47 +3641,32 @@
     {
      "actor": "tanna",
      "verb": "sit",
-     "seconds": 3
+     "seconds": 2.0
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 3
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
-    },
-    {
-     "actor": "jeff",
-     "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 3
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 6
+     "seconds": 1.0
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "eros",
@@ -3712,7 +3677,7 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 16.7
+     "seconds": 14.7
     },
     {
      "actor": "harper",
@@ -3728,12 +3693,12 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 3.0
+     "seconds": 1.0
     },
     {
      "actor": "harper",
@@ -3749,7 +3714,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "eros",
@@ -3760,12 +3725,12 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 50.4
+     "seconds": 44.4
     },
     {
      "actor": "jeff",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.5,
      "to": [
       660,
       1780
@@ -3774,12 +3739,12 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 6.0
+     "seconds": 5.5
     },
     {
      "actor": "eros",
@@ -3849,7 +3814,7 @@
     {
      "actor": "kelton",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.5,
      "to": [
       885,
       1780
@@ -3858,7 +3823,7 @@
     {
      "actor": "larry",
      "verb": "walk",
-     "seconds": 3,
+     "seconds": 4.5,
      "to": [
       660,
       1780
@@ -3873,22 +3838,17 @@
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 11.1
+     "seconds": 9.6
     },
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 3
-    },
-    {
-     "actor": "larry",
-     "verb": "stand",
-     "seconds": 3.0
+     "seconds": 1.0
     },
     {
      "actor": "larry",
@@ -3899,7 +3859,7 @@
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 16.3
+     "seconds": 11.3
     },
     {
      "actor": "kelton",
@@ -3959,52 +3919,47 @@
     {
      "actor": "larry",
      "verb": "take",
-     "seconds": 3
+     "seconds": 2.0
     },
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 3.0
+     "seconds": 2.0
     },
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 74.4
+     "seconds": 65.4
     },
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 3
-    },
-    {
-     "actor": "kelton",
-     "verb": "stand",
-     "seconds": 6.0
+     "seconds": 1.0
     },
     {
      "actor": "kelton",
      "verb": "use",
-     "seconds": 3
+     "seconds": 2.5
     },
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 6.0
+     "seconds": 1.5
     },
     {
      "actor": "larry",
@@ -4015,7 +3970,7 @@
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 86.3
     }
    ]
   },
@@ -4154,42 +4109,42 @@
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 34.9
+     "seconds": 31.9
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 29.1
+     "seconds": 24.1
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 6.4
+     "seconds": 3.4
     },
     {
      "actor": "jeff",
      "verb": "use",
-     "seconds": 3
+     "seconds": 2.5
     },
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 47.3
+     "seconds": 38.8
     },
     {
      "actor": "colonel-rance",
@@ -4200,7 +4155,7 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 36.5
+     "seconds": 28.0
     },
     {
      "actor": "harper",
@@ -4216,54 +4171,49 @@
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 3.0
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 61.9
+     "seconds": 47.4
     },
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 22.3
+     "seconds": 14.3
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 22.2
     }
    ],
    "captions": [
     {
      "text": "sound of Larry's hammering",
-     "at": 37.9,
+     "at": 32.9,
      "seconds": 3.4,
      "sound": true
     },
     {
      "text": "is a whirring sound as if motors are started",
-     "at": 64.9,
+     "at": 48.4,
      "seconds": 4.7,
      "sound": true
     }
@@ -4342,32 +4292,27 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
-    },
-    {
-     "actor": "jeff",
-     "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 6
+     "seconds": 1.0
     },
     {
      "actor": "colonel-rance",
@@ -4378,12 +4323,12 @@
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 14.9
+     "seconds": 7.9
     },
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "larry",
@@ -4394,7 +4339,7 @@
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 20.7
+     "seconds": 11.7
     },
     {
      "actor": "paula",
@@ -4405,7 +4350,7 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 22.7
+     "seconds": 15.7
     },
     {
      "actor": "harper",
@@ -4416,27 +4361,27 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 16.2
+     "seconds": 14.2
     },
     {
      "actor": "colonel-rance",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 22.1
+     "seconds": 20.1
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "paula",
@@ -4446,7 +4391,7 @@
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "larry",
@@ -4456,17 +4401,17 @@
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     },
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 31.1
+     "seconds": 22.1
     },
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 3
+     "seconds": 1.0
     }
    ]
   }

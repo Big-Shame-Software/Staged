@@ -231,6 +231,7 @@ StageCore/.build/release/StageRender --check my-first.reel
 <ul>
 <li><code>start</code> is <code>[x, y]</code> for the actor's feet, or <code>{ "on": a piece's id, "x": … }</code> to stand on top of a piece, as the heron does on the sofa. With <code>on</code>, Staged finds the piece's top at that <code>x</code>, so you don't have to work out its height.</li>
 <li><code>walk</code> goes in a straight line to <code>to</code>, which is <code>[x, y]</code>, over <code>seconds</code>.</li>
+<li>Walk at about 80 units a second, as Plan 9 does: a walk's <code>seconds</code> is its distance divided by 80, so 400 units take 5 seconds. <code>--check</code> prints a note when a walk or an enter is less than half or more than double that pace.</li>
 <li><code>stand</code> stays put. With a <code>pose</code>, it holds that pose. An animal's poses are <code>alert</code>, <code>fly</code>, <code>graze</code>, <code>lie</code>, <code>peck</code>, <code>run</code>, <code>sit</code>, <code>sniff</code>, <code>stand</code> and <code>walk</code>.</li>
 <li><code>facing</code> is <code>left</code> or <code>right</code>.</li>
 <li><code>seconds</code> is 3 if you leave it out.</li>

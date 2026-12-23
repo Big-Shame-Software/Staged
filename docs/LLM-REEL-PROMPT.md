@@ -125,6 +125,7 @@ A car (`stock/settings/saloon-car`, `stock/settings/sports-car` or `stock/settin
 A list. Each action has an `actor` and a `verb`, and may have `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`, `into`, `from`. No other fields.
 
 - `walk`: `to` must be a point `[x, y]`. The actor goes there in a straight line over `seconds`. Every `walk` needs a `to`; a walk without one is left out.
+- Walk at about 80 units a second: a walk's `seconds` is its distance divided by 80 (400 units take 5 seconds). `--check` notes a walk or an enter that is less than half or more than double that pace.
 - `stand`: stays where it is. With a `pose`, it holds that pose until another action changes it.
   - A person's poses: `advance`, `climb`, `kneel`, `listen`, `plead`, `point`, `recoil`, `shelter`, `sit`, `threaten`.
   - The heron's poses: `alert`, `fly`, `graze`, `lie`, `peck`, `run`, `sit`, `sniff`, `stand`, `walk`.

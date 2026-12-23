@@ -396,3 +396,7 @@ Source: DOC1
 ## [idea] examples-house-checked: The gate checks the house worked example {area: Release, tags: examples, house, opened: 2026-12-21}
 `check-examples.sh` only looks at `Examples/*.reel`, which must match a bundled reel in `Resources/`, so the guide's house example (`Examples/house/`) is not bundled and not checked by the gate. A line running `StageRender --check` on `Examples/house/*.reel` would keep the example passing as the engine changes (D-0051).
 Source: DOC1
+
+## [idea] pace-note-other-walks: The pace note covers walks inside sit, take, board and alight {area: Engine, tags: house, check, opened: 2026-12-22}
+`--check`'s pace note looks only at `walk` and `enter` actions (and the verbs read as them). A `sit`, `take`, `board` or `alight` that walks part of its time is not looked at, and a run verb such as `hurry` or `run` is read as a walk, so a deliberately fast run gets a "fast" note. The note measures the straight-line distance, depth included, while HouseStyle's converter times a walk by its x distance only; Plan 9 v8 gives no note either way.
+Source: M4 part b

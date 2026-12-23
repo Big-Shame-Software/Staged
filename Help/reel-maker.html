@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Making a reel in Staged (first steps)</title><style>
+:root { color-scheme: light dark; --plum: #2A0B1E; --cream: #FFF4DE; --dust: #8A7560; }
+body { font: 15px/1.5 -apple-system, system-ui, sans-serif; margin: 0; padding: 28px 36px; background: Canvas; color: CanvasText; }
+h1 { font-size: 26px; margin: 0 0 12px; }
+h2 { font-size: 18px; margin-top: 24px; }
+a { color: LinkText; }
+code { font-family: ui-monospace, SFMono-Regular, monospace; }
+pre { padding: 10px 12px; overflow-x: auto; border: 1px solid GrayText; border-radius: 6px; font-size: 13px; }
+.stamp { color: GrayText; font-size: 13px; }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertical-align: top; }
+</style></head><body>
+<h1>Making a reel in Staged (first steps)</h1>
+<p>Written for the next version of Staged (unreleased) on macOS 27.0.1.</p>
+<p>The reel maker is a window for making and changing a house-style reel without writing its text by hand. This first version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes whole scenes only: the reel's title, which scenes there are and in what order, and each scene's place, time of day and name.</p>
+<p>It doesn't yet put people or things on the stage, move them, or set what they do. For those, edit the reel's text as <a href="make-your-own-reel.html">Make your own reel</a> describes. A later version adds them to this window.</p>
+<h2>Start a new reel</h2>
+<ol>
+<li>
+<p>Choose <strong>File ▸ New Reel</strong> or press <strong>⌘N</strong>.</p>
+<p>You should see: a window called <strong>Untitled</strong>, with one scene on a street by day and a lamp post at the kerb. The <strong>Check</strong> list under the stage says <strong>No problems.</strong></p>
+<p>The lamp post is there because a scene with nothing in it isn't drawn. It is house stock, which every reel on this Mac can use.</p>
+</li>
+<li>
+<p>Type a title in the box at the top. It's kept when you press <strong>Return</strong> or click anywhere else.</p>
+</li>
+<li>
+<p>Choose <strong>File ▸ Save</strong> or press <strong>⌘S</strong>, and choose a name and a place for the file.</p>
+<p>You should see: the file name as the window's title. A saved reel is an ordinary <code>.reel</code> file.</p>
+</li>
+</ol>
+<h2>Open a reel you have</h2>
+<ol>
+<li>Choose <strong>File ▸ Open in Reel Maker…</strong> or press <strong>⌥⌘O</strong>.</li>
+<li>
+<p>Choose a <code>.reel</code> file and click <strong>Open</strong>.</p>
+<p>You should see: the reel's scenes in the list on the left, each with its place, its frame, its time of day and its length. The first scene is drawn on the stage.</p>
+</li>
+</ol>
+<p>To change the reel the player is showing, choose <strong>File ▸ Edit in Reel Maker</strong>. It is greyed on the library and for a reel in the older format.</p>
+<h3>Two ways to open a reel</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Opens the reel in</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File ▸ Open…</strong> (<strong>⌘O</strong>), <strong>Open Recent</strong>, a double-click in Finder, a file dropped on Staged</td>
+<td>the player</td>
+<td>watch it</td>
+</tr>
+<tr>
+<td><strong>File ▸ Open in Reel Maker…</strong> (<strong>⌥⌘O</strong>), <strong>File ▸ Edit in Reel Maker</strong></td>
+<td>the reel maker</td>
+<td>change it</td>
+</tr>
+</tbody>
+</table>
+<p>Both use the same <strong>Open Recent</strong> list, and <strong>Open Recent</strong> plays a reel in the player.</p>
+<p>The reel maker opens only house-style reels (<code>"format": "staging/2"</code>). A reel in the older <code>staging/1</code> format doesn't open here; Staged says so, and it still plays with <strong>File ▸ Open…</strong>.</p>
+<p>A reel inside a reel file (<code>.stagedreel</code>) or inside Staged itself opens, but it can't be changed in place. The window says so, and <strong>Save</strong> asks where to put a copy. A copy saved somewhere else may not find its drawings, because the reel names its drawings' folder relative to where it sat; the <strong>Check</strong> list then says which drawings it can't find.</p>
+<h2>Look at a scene</h2>
+<ul>
+<li>Click a scene in the list to show it on the stage.</li>
+<li>Drag the slider under the stage to see the scene at any moment.</li>
+</ul>
+<h2>Play the reel</h2>
+<ol>
+<li>
+<p>Click <strong>Play</strong> at the top right.</p>
+<p>You should see: the reel playing from the scene you chose, as the player plays it. The list follows the scene that's playing.</p>
+</li>
+<li>
+<p>Click <strong>Pause</strong> to stop, or <strong>From This Scene</strong> to start again from the chosen scene.</p>
+</li>
+<li>Click <strong>Edit</strong> to go back to changing the reel.</li>
+</ol>
+<h2>Change scenes</h2>
+<p>Each change can be undone with <strong>Edit ▸ Undo</strong> (<strong>⌘Z</strong>).</p>
+<ul>
+<li><strong>Add a scene:</strong> click <strong>+</strong> under the list. The new scene follows the chosen one, on the same set: the same place, camera and pieces, with no people in it.</li>
+<li><strong>Duplicate a scene:</strong> click the button beside <strong>+</strong>. The copy is the whole scene, people and all, with a new id.</li>
+<li><strong>Remove a scene:</strong> click <strong>−</strong>. A reel keeps at least one scene.</li>
+<li><strong>Move a scene:</strong> click the up and down arrows under the list.</li>
+<li><strong>Rename a scene:</strong> type in <strong>Scene name</strong> under the stage, then press <strong>Return</strong> or click anywhere else. An empty name shows as "Scene 1", "Scene 2" and so on.</li>
+<li><strong>Change the place:</strong> choose one of the reel's places from <strong>Place</strong>. <strong>New Place</strong> adds a place with a street, a room or open country, by day, and uses it for this scene.</li>
+<li><strong>Change the time of day:</strong> choose from <strong>Time</strong>. <strong>The place's</strong> uses the place's own time; any other choice is for this scene only.</li>
+</ul>
+<p>These are the choices the reel format has. For the rest of what a scene holds, edit the reel's text.</p>
+<h2>The Check list</h2>
+<p>The <strong>Check</strong> list under the stage is the check <code>StageRender --check</code> makes, using the drawings on this Mac. It runs again after every change. On a long reel it takes a few seconds, and the stage shows <strong>Drawing…</strong> until it's done.</p>
+<ul>
+<li>A <strong>problem</strong> is something left out when the reel plays: a drawing that can't be found, a scene with nothing to draw. Click a problem to show its scene.</li>
+<li>A <strong>note</strong> is worth a look but isn't a mistake, such as a line of speech split into two balloons.</li>
+</ul>
+<p>A reel with problems still saves. The list says so, and the player leaves out what each problem names.</p>
+<h2>What saving keeps</h2>
+<ul>
+<li>A reel you open and save without a change is saved exactly as it was, byte for byte.</li>
+<li>A change rewrites only what it changes. Fields the reel maker doesn't edit, including ones Staged doesn't know, stay as they are and where they are, and so do your line breaks and spacing.</li>
+<li>New text, such as an added scene, is written the way the rest of the file is written: the same indent, and the same way of writing letters beyond plain ASCII.</li>
+</ul>
+<h2>Where a new reel's drawings come from</h2>
+<p>A reel with no <code>catalogue</code> field, such as a new one, draws from the drawings on this Mac: first the house stock that comes with Staged, then the stock of every reel file you've added. To share such a reel with someone, add it to a reel file as <a href="make-your-own-reel.html">Make your own reel</a> describes.</p>
+<h2>If something didn't work</h2>
+<ul>
+<li><strong>"The reel maker can't edit this file."</strong> The file is a <code>staging/1</code> reel, or not a house-style reel. Play it with <strong>File ▸ Open…</strong> instead.</li>
+<li><strong>A scene shows "not drawn".</strong> The engine left it out; the <strong>Check</strong> list has a problem that says why. A scene needs at least one piece or person.</li>
+<li><strong>Save asks for a place for a reel you opened.</strong> The reel sits inside a reel file or inside Staged, which the reel maker never changes. Save a copy.</li>
+</ul>
+</body></html>

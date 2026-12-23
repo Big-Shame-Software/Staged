@@ -44,6 +44,12 @@ struct StagedApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     init() {
+        // the reel maker's document controller (RM1, D-0061): the first one made is NSDocumentController.shared
+        _ = ReelDocumentController()
+        if !(NSDocumentController.shared is ReelDocumentController) { debugLog("maker: the document controller was made before the reel maker's") }
+        assert(NSDocumentController.shared is ReelDocumentController, "the reel maker's document controller must be the shared one")
+        // a reel with no catalogue of its own draws from the Mac's: the bundled house stock, then the packs' (RM1)
+        HouseReel.catalogues = HouseReel.macCatalogues(resources: Bundle.main.resourceURL, store: Library.storeRoot)
         // Space and the plain arrow keys reach the window before any focused control (the scene list takes arrows for its
         // own selection, a button takes space), so the transport keys are read here. Keys with a modifier pass through.
         // Only in the player's own window: a space or an arrow typed in another window belongs to that window.
@@ -62,6 +68,7 @@ struct StagedApp: App {
         else if CommandLine.arguments.contains("--selftest") { SelfTest.start() }
         CatalogueWindow.launchIfAsked()
         WebExport.applyLaunchArguments()
+        ReelMakerDocument.applyLaunchArguments()
         #endif
     }
 
@@ -72,6 +79,7 @@ struct StagedApp: App {
             RootView(player: player, library: library)
         }
         .defaultSize(width: 1280, height: 800)
+        .commands { ReelMakerCommands() }
         .commands { ReelCommands(player: player) }
         .commands { LibraryCommands(library: library, player: player) }
         .commands {
@@ -257,6 +265,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         for u in urls { openAnyFile(u, player, "open") }
     }
 
+    /// Quit: text typed in a reel maker window without Return becomes an edit first, so the unsaved-reel prompt sees it.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        for case let d as ReelMakerDocument in NSDocumentController.shared.documents { d.model.commitText() }
+        return .terminateNow
+    }
+
+    /// No untitled reel at launch or on a Dock click: the window is the shelf (File ▸ New Reel makes one).
+    func applicationShouldOpenUntitledFile(_ sender: NSApplication) -> Bool { false }
+
     func applicationWillTerminate(_ notification: Notification) {
         player.persistPosition()
     }
@@ -268,6 +285,14 @@ struct ReelCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
+            // the reel maker (RM1, D-0061): a document window for a house reel
+            Button("New Reel") { ReelMakerCommands.newReel() }
+                .keyboardShortcut("n", modifiers: .command)
+            Button("Open in Reel Maker…") { ReelMakerCommands.openInMaker() }
+                .keyboardShortcut("o", modifiers: [.command, .option])
+            Button("Edit in Reel Maker") { if let url = ReelCommands.editable(player) { ReelMakerCommands.edit(url) } }
+                .disabled(ReelCommands.editable(player) == nil)
+            Divider()
             Button("Open…") { ReelCommands.showOpenPanel(player) }
                 .keyboardShortcut("o", modifiers: .command)
             Menu("Open Recent") {
@@ -286,6 +311,17 @@ struct ReelCommands: Commands {
         }
         #endif
     }
+
+    /// The reel the player shows, if the reel maker can edit it (PM, RM1): a house reel (staging/2) on screen in the
+    /// player. A reel in a pack or the app opens too, and saves only as a copy. Nil on the shelf or for a staging/1 reel.
+    static func editable(_ p: Player) -> URL? {
+        guard !p.onShelf, let c = p.current, !c.missing, c.path.hasSuffix(".reel") else { return nil }
+        // the menu is drawn often, so whether a file is a house reel is read once per file
+        let house = houseCache[c.path] ?? HouseReel.peekIsHouseReel(c.path)
+        houseCache[c.path] = house
+        return house ? URL(fileURLWithPath: c.path) : nil
+    }
+    private static var houseCache: [String: Bool] = [:]
 
     static func showOpenPanel(_ p: Player) {
         let panel = NSOpenPanel()

@@ -365,13 +365,20 @@ public final class HouseReel {
 
     // MARK: loading
 
-    public init(path: String) throws {
+    public convenience init(path: String) throws {
         let url = URL(fileURLWithPath: path)
         guard let plain = plainFile(url) else { throw StageError("the file is not a plain file that can be read") }
         guard plain.size <= Self.maxBytes else { throw StageError("the file is too big to be a reel") }
         guard let data = FileManager.default.contents(atPath: plain.url.path) else { throw StageError("the file could not be read") }
+        try self.init(data: data, reelDir: url.deletingLastPathComponent())
+    }
+
+    /// A reel from its text, as if it were a file in `reelDir` (a `catalogue` key is read relative to it). The reel
+    /// maker (RM1) checks and draws the reel it is editing this way, before it is saved.
+    public init(data: Data, reelDir: URL) throws {
+        guard data.count <= Self.maxBytes else { throw StageError("the file is too big to be a reel") }
         guard let top = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { throw StageError("not a JSON object") }
-        var L = Loader(reelDir: url.deletingLastPathComponent())
+        var L = Loader(reelDir: reelDir)
         let built = L.load(top)
         guard !L.tooManyItems else { throw StageError("the reel has more than \(Self.maxReelItems) pieces and actors") }
         guard !built.plans.isEmpty else {
@@ -393,20 +400,34 @@ public final class HouseReel {
 
     /// The reel checked: its problems and fallbacks, and a draw of every scene's middle.
     public static func check(_ path: String) -> StageReference.Check {
+        check(scenes: FileManager.default.contents(atPath: path)) { try HouseReel(path: path) }.check
+    }
+
+    /// The same check of a reel's text, as if it were a file in `reelDir` (the reel maker's live check, RM1).
+    public static func check(data: Data, reelDir: URL) -> StageReference.Check {
+        checked(data: data, reelDir: reelDir).check
+    }
+
+    /// The check, and the reel it opened (nil when it won't open), so the reel maker draws the reel it checked.
+    public static func checked(data: Data, reelDir: URL) -> (check: StageReference.Check, reel: HouseReel?) {
+        check(scenes: data) { try HouseReel(data: data, reelDir: reelDir) }
+    }
+
+    static func check(scenes d: Data?, _ open: () throws -> HouseReel) -> (check: StageReference.Check, reel: HouseReel?) {
         var scenes = 0
-        if let d = FileManager.default.contents(atPath: path), let top = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] {
+        if let d, let top = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] {
             scenes = (top["scenes"] as? [Any])?.count ?? 0
         }
         do {
-            let r = try HouseReel(path: path)
+            let r = try open()
             var problems = r.problems
             for i in 0..<r.sceneCount where r.image(scene: i, t: r.lead(scene: i) + r.plans[i].duration / 2) == nil {
                 problems.append("scene \(r.sceneIDs[i]) could not be drawn")
             }
-            return StageReference.Check(problems: problems, fallbacks: r.fallbacks, scenes: scenes, notes: r.notes)
+            return (StageReference.Check(problems: problems, fallbacks: r.fallbacks, scenes: scenes, notes: r.notes), r)
         } catch {
-            return StageReference.Check(problems: ["the app will not open the file: \((error as? StageError)?.message ?? "\(error)")"],
-                                        fallbacks: [], scenes: scenes)
+            return (StageReference.Check(problems: ["the app will not open the file: \((error as? StageError)?.message ?? "\(error)")"],
+                                         fallbacks: [], scenes: scenes), nil)
         }
     }
 

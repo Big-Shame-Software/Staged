@@ -443,9 +443,14 @@ Source: St-E (the brief kept docs out of the chunk)
 The Cabin on the Cliff, The Last Roll and The Window can't be exported in HT1: File ▸ Export as Web Page… is greyed for them, with "This older kind of reel can't be saved as a web page yet." To export them, split `StagePlay.image` into "the marks for this frame" and "paint them" (Printshop marks, trims, detail filters, the host's drawFrame hook), prove the split by parity (744 of 744), bake those marks as the house reels' are, and give it its own match test.
 Source: HT1, the PM's ruling (2026-12-23)
 
-## [idea] ht1-catalogues-unset: The app never sets HouseReel.catalogues {area: Engine, tags: house, opened: 2026-12-23}
+## [x] ht1-catalogues-unset: The app never sets HouseReel.catalogues {area: Engine, tags: house, opened: 2026-12-23, status: done, closed: 2026-12-23}
 A reel with no `catalogue` key resolves its drawings through `HouseReel.catalogues`, but nothing in the app sets it, so such a reel finds no drawings. The export's licence rule covers whatever a reel resolves to (tested by setting it), but the app should say which catalogues a reel opened from a file can use.
 Source: HT1 (found while testing the licence rule)
+Closed: RM1 (D-0061). The app sets `HouseReel.catalogues` once, at launch, to `HouseReel.macCatalogues`: the bundled house stock, then the pack store's `Catalogue/`. Tested in `ReelMakerTests` (the stock is found only with them set; the app sets them in one place). The licence rule already covers whatever a reel resolves to (`ReelExportTests.testALicensedDrawingFromTheMacsCataloguesRefusesTheExport`, still passing).
+
+## [idea] rm1-render-catalogues: StageRender --check doesn't know the Mac's catalogues {area: Engine, tags: house, cli, opened: 2026-12-23}
+A reel with no `catalogue` key, such as one the reel maker makes, finds its house stock in the app but not with `StageRender --check` on the command line, which sets no catalogues. A `--catalogue <folder>` option (or the bundled catalogue beside StageRender) would make the two agree.
+Source: RM1
 
 ## [task] stg-house-spots: The house front's door and window places, for 1.1's door action {area: Format, tags: house, format, opened: 2026-12-23}
 HouseStyle D-0141 names the house front's places only in words (`staged/HOUSE-STYLE-FOR-STAGED.md`): the `door` sill at [355, 980] in its canvas, a doorway 70 × 140 from x 320; windows `w-1-1`, `w-2-1`, `w-2-2`; the garden fence's gate 150 from its left edge. house-recipe/1 has no building block, so today a reel reaches them only by position, like any piece: `front-door` or `front-door-open` at the house's `x` + 50 on the same `y`, and an actor walked to a point in front of the doorway. Opening the door means swapping the two drawings between scenes. 1.1's door action needs the places in the recipe (a format change, with HouseStyle's `hs9-house-spots`) or a rule in Staged that finds them; decide which with the PM.

@@ -9,12 +9,16 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 - **File ▸ Share Reel File…**, also on a cover's right-click menu, shares the reel's own `.stagedreel` (or reel file) exactly as stored, for someone who has Staged.
 - `StageRender --export-html <reel or pack> [--length L] -o <file>` makes the same page from the command line, byte for byte.
 - Help: a page on sharing a reel as a web page.
+- The reel maker, first steps (D-0061): **File ▸ New Reel** (⌘N) and **File ▸ Open in Reel Maker…** (⌥⌘O) open a house-style reel in its own window. It has the scene list, the chosen scene drawn on the stage at a play head, **Edit** and **Play**, and the check under the stage, which runs again after every change. It changes whole scenes only: the reel's title; adding, duplicating, removing and reordering scenes; a scene's place, time of day and name. Each change can be undone. Save, Save As…, Revert to Saved and Open Recent work as in other Mac apps. A reel saved without a change keeps its exact bytes, and a change rewrites only what it changes, keeping fields Staged doesn't know. Older staging/1 reels don't open in it and still play. A reel inside a reel file or inside Staged saves as a copy. **File ▸ Edit in Reel Maker** opens the reel the player is showing. **File ▸ Open…**, Open Recent and Finder still play a reel in the player.
+- A reel with no `catalogue` field draws from the drawings on this Mac: the house stock that comes with Staged, then the stock of the reel files you've added. Before, such a reel found no drawings in the app.
+- Help: a page on making a reel in Staged (first steps).
 - House stock for a home: six more people (Alex and Jo, Sam, Pip, Ada and Len), a cat, twenty pieces for a living room, kitchen, bedroom, bathroom and basement, and a house front with a garden fence. The house front's door is two drawings, shut and open, placed in its doorway. The Catalogue window lists them, and Help ▸ The Catalogue pictures them. House stock's reel gains eight scenes of them.
 
 ### Changed
 - Docs: Help ▸ Make your own reel (and `docs/MAKING-A-REEL.md`) lists all eight stock people with their sizes and variants, and the cat. Two new sections show a living room with Len, Pip and the cat, and how to put the house front in a street with its door shut or open. Limitations, the README and the language-model prompt now say house stock has eight people, and the prompt lists the new drawings.
 
 ### Known issues
+- The reel maker doesn't yet place people or pieces or set what they do; those are still written in the reel's text. `StageRender --check` on the command line doesn't find house stock for a reel with no `catalogue` field.
 - Only house-style reels export: The Cabin on the Cliff, The Last Roll and The Window use the older format, and the menu item is greyed for them. A reel whose drawings carry a licence can't be exported or shared, and Staged quotes the licence.
 - The page needs Safari 16.4, Chrome 80, Firefox 113 or later.
 

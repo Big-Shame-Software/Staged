@@ -1,0 +1,787 @@
+import SwiftUI
+import AppKit
+import UniformTypeIdentifiers
+import StageCore
+
+// The reel maker's window (RM1, D-0061): File ▸ New Reel and File ▸ Open in Reel Maker… make a document window for a
+// house reel. It shows the scene list, the selected scene drawn by StageCore at a play head, Edit and Play, the
+// scene-level edits (each undoable), and the live check under the stage. The `.reel` file is the source: an untouched
+// reel saves as the same bytes, and an edit rewrites only what it changes (ReelDraft). The window uses AppKit's
+// document architecture (NSDocument), which gives Save, Save As, Revert, the edited dot, Open Recent and window
+// restoration. The player's File ▸ Open…, Finder, the Dock and drops still go to the player and the shelf.
+
+/// The document controller: it makes reel maker documents for the reel type, and nothing at launch. Created first
+/// thing in StagedApp.init, so it is `NSDocumentController.shared`.
+final class ReelDocumentController: NSDocumentController {
+    override var documentClassNames: [String] { [NSStringFromClass(ReelMakerDocument.self)] }
+    override var defaultType: String? { reelType.identifier }
+    override func documentClass(forType typeName: String) -> AnyClass? {
+        UTType(typeName)?.conforms(to: reelType) == true ? ReelMakerDocument.self : nil
+    }
+    /// A `.reel` file is the reel type, whatever case the system spells its identifier in.
+    override func typeForContents(of url: URL) throws -> String {
+        url.pathExtension.lowercased() == "reel" ? reelType.identifier : try super.typeForContents(of: url)
+    }
+    /// Whether an open was asked of the reel maker (File ▸ Open in Reel Maker…, or a Debug launch argument). Any other
+    /// open that reaches the document controller (Finder, the Dock, a command-line path) goes where it always went:
+    /// the player and the shelf, through `openAnyFile`.
+    var openingInMaker = false
+
+    /// File ▸ Open in Reel Maker…: the maker's own panel (reel files only), then each file through `openInMaker`, so
+    /// the open never depends on when AppKit's own panel hands its files over.
+    override func openDocument(_ sender: Any?) {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [reelType]
+        panel.allowsMultipleSelection = true
+        panel.canChooseDirectories = false
+        panel.message = "Choose a house reel to edit. To play a reel, use File ▸ Open…"
+        guard panel.runModal() == .OK else { return }
+        for url in panel.urls {
+            openInMaker(url) { _, error in if let error { NSApp.presentError(error) } }
+        }
+    }
+
+    /// Opens a reel in the reel maker.
+    func openInMaker(_ url: URL, completion: @escaping (NSDocument?, Error?) -> Void) {
+        openingInMaker = true
+        openDocument(withContentsOf: url, display: true) { doc, _, error in completion(doc, error) }
+        openingInMaker = false
+    }
+
+    override func openDocument(withContentsOf url: URL, display displayDocument: Bool,
+                               completionHandler: @escaping (NSDocument?, Bool, Error?) -> Void) {
+        guard openingInMaker else {
+            // a path given as a launch argument (`--log <file>`, `--reel <file>`) is not a file to open: with a document
+            // class registered, AppKit would hand it here, which it never did before the reel maker
+            if CommandLine.arguments.dropFirst().contains(where: { URL(fileURLWithPath: $0).standardizedFileURL == url.standardizedFileURL }) {
+                completionHandler(nil, false, nil)
+                return
+            }
+            debugLog("open: \(url.lastPathComponent) goes to the player, not the reel maker")
+            openAnyFile(url, player, "open")
+            completionHandler(nil, false, nil)
+            return
+        }
+        super.openDocument(withContentsOf: url, display: displayDocument, completionHandler: completionHandler)
+    }
+
+}
+
+final class ReelMakerDocument: NSDocument {
+    override class var readableTypes: [String] { [reelType.identifier] }
+    override class var writableTypes: [String] { [reelType.identifier] }
+    override class func isNativeType(_ type: String) -> Bool { UTType(type)?.conforms(to: reelType) == true }
+    /// The classic Save (the edited dot, Save asks first): a reel is a file people write by hand too.
+    override class var autosavesInPlace: Bool { false }
+
+    let model = ReelMakerModel()
+    /// A reel that sits inside a reel pack or the app: it opens, but saving makes a copy, so the pack never changes.
+    private(set) var protectedName: String? = nil
+
+    override init() {
+        super.init()
+        model.document = self
+    }
+
+    /// A new reel's text.
+    func startNew() {
+        model.load(ReelDraft.newReel(), reelDir: FileManager.default.temporaryDirectory)
+    }
+
+    override func makeWindowControllers() {
+        if model.draft == nil { startNew() }
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1240, height: 820),
+                              styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
+        window.contentView = NSHostingView(rootView: ReelMakerView(model: model))
+        window.minSize = NSSize(width: 980, height: 680)
+        window.identifier = NSUserInterfaceItemIdentifier("reelMaker")
+        // a saved reel's window comes back at the next launch; a new one, or a pack's reel saved as a copy, doesn't
+        window.isRestorable = fileURL != nil && protectedName == nil
+        window.center()
+        let wc = NSWindowController(window: window)
+        wc.shouldCascadeWindows = true
+        addWindowController(wc)
+    }
+
+    private var readingDir: URL? = nil
+
+    override func read(from url: URL, ofType typeName: String) throws {
+        readingDir = url.deletingLastPathComponent()
+        try super.read(from: url, ofType: typeName)
+        if Self.isProtected(url) {
+            protectedName = url.lastPathComponent
+            // no file to save over: Save asks where to put a copy, and the copy can't be mistaken for the pack's
+            DispatchQueue.main.async {
+                self.fileURL = nil
+                self.model.protectedNote = true
+                for wc in self.windowControllers { wc.window?.isRestorable = false; wc.synchronizeWindowTitleWithDocumentName() }
+            }
+        }
+    }
+
+    override func read(from data: Data, ofType typeName: String) throws {
+        let draft: ReelDraft
+        do { draft = try ReelDraft(data: data) } catch let e as ReelDraft.NotEditable {
+            throw NSError(domain: "Staged.ReelMaker", code: 1, userInfo: [NSLocalizedDescriptionKey: "The reel maker can't edit this file.",
+                                                                       NSLocalizedRecoverySuggestionErrorKey: e.message])
+        }
+        model.load(draft, reelDir: readingDir ?? FileManager.default.temporaryDirectory, original: data)
+        debugLog("maker: opened \(fileURL?.lastPathComponent ?? "a reel"), \(draft.scenes.count) scenes\(protectedName == nil ? "" : " (in a pack or the app: saves a copy)")")
+    }
+
+    override func data(ofType typeName: String) throws -> Data {
+        guard let d = model.draft else { throw NSError(domain: "Staged.ReelMaker", code: 2) }
+        // untouched: the bytes that were read, exactly
+        if let o = model.original, o == d.data { return o }     // the same bytes, by construction; kept as the guarantee
+        return d.data
+    }
+
+    override var displayName: String! {
+        get { protectedName.map { ($0 as NSString).deletingPathExtension + " (copy)" } ?? super.displayName }
+        set { super.displayName = newValue }
+    }
+
+    override func save(to url: URL, ofType typeName: String, for saveOperation: NSDocument.SaveOperationType,
+                       completionHandler: @escaping (Error?) -> Void) {
+        model.commitText()                                   // a title or name typed without Return is saved too
+        super.save(to: url, ofType: typeName, for: saveOperation) { [weak self] error in
+            if error == nil, let self, saveOperation != .autosaveElsewhereOperation {
+                self.protectedName = nil
+                self.model.saved(at: url)
+                debugLog("maker: saved \(url.lastPathComponent)")
+            }
+            completionHandler(error)
+        }
+    }
+
+    override func canClose(withDelegate delegate: Any, shouldClose shouldCloseSelector: Selector?, contextInfo: UnsafeMutableRawPointer?) {
+        model.commitText()                                   // so closing asks to save a title typed without Return
+        super.canClose(withDelegate: delegate, shouldClose: shouldCloseSelector, contextInfo: contextInfo)
+    }
+
+    /// Inside a reel pack (`.stagedreel`) or the app itself: saved only as a copy (ReelDraft.savesAsCopy).
+    static func isProtected(_ url: URL) -> Bool { ReelDraft.savesAsCopy(url, appBundle: Bundle.main.bundleURL) }
+
+    /// An edit: the new draft goes in, and undo puts the old one back.
+    func apply(_ new: ReelDraft, _ name: String, select: Int? = nil) {
+        guard let old = model.draft, new != old else { return }
+        let oldSelection = model.selection
+        undoManager?.registerUndo(withTarget: self) { doc in doc.apply(old, name, select: oldSelection) }   // redo, likewise
+        undoManager?.setActionName(name)
+        model.replace(new, select: select)
+        debugLog("maker: \(name.lowercased())")
+    }
+}
+
+/// One window's state: the draft, the scene chosen, Edit or Play, the play head, and the latest check.
+final class ReelMakerModel: ObservableObject {
+    weak var document: ReelMakerDocument?
+    @Published private(set) var draft: ReelDraft? = nil
+    private(set) var original: Data? = nil
+    @Published private(set) var selection: Int = 0
+    /// The reel's title and the chosen scene's name as typed; they become an edit on Return, when the field loses
+    /// focus, and before a save, a close, another scene or any other edit.
+    @Published var titleText = ""
+    @Published var sceneNameText = ""
+    private var sceneNameIndex = 0
+    enum Mode: String { case edit, play }
+    @Published var mode: Mode = .edit { didSet { if mode != oldValue { modeChanged() } } }
+    /// The play head within the selected scene (Edit), in seconds.
+    @Published var playHead: Double = 0
+    /// The reel as the check last opened it, drawn by StageCore; nil until the first check or when it won't open.
+    @Published private(set) var reel: HouseReel? = nil
+    @Published private(set) var problems: [String] = []
+    @Published private(set) var fallbacks: [String] = []
+    @Published private(set) var notes: [String] = []
+    @Published private(set) var checking = false
+    /// The reel sits in a reel pack or the app: Save makes a copy.
+    @Published var protectedNote = false
+    /// Play: the clock across the reel's drawn scenes, as the player keeps it.
+    @Published private(set) var playing = false
+    private var playBase: Double = 0
+    private var playStart: Date? = nil
+    private(set) var reelDir: URL = FileManager.default.temporaryDirectory
+    private let checks = ReelCheckQueue()
+
+    func load(_ d: ReelDraft, reelDir: URL, original: Data? = nil) {
+        self.reelDir = reelDir
+        self.original = original
+        draft = d
+        selection = 0
+        playHead = 0
+        syncText()
+        recheck()
+    }
+
+    private func syncText() {
+        titleText = draft?.title ?? ""
+        sceneNameIndex = selection
+        sceneNameText = draft.flatMap { $0.scenes.indices.contains(selection) ? $0.scenes[selection].title : nil } ?? ""
+    }
+
+    /// Turns typed text into edits (two, each undoable, when both changed).
+    func commitText() {
+        guard let d = draft else { return }
+        let title = titleText, name = sceneNameText, at = sceneNameIndex
+        if title != d.title { editNow("Change Reel Title") { $0.setTitle(title) } }
+        if let d2 = draft, d2.scenes.indices.contains(at), name != d2.scenes[at].title {
+            editNow("Rename Scene") { $0.setSceneTitle(at, name) }
+        }
+        syncText()
+    }
+
+    /// Chooses a scene (the list, a problem, Play following the reel), keeping what was typed for the last one.
+    func choose(_ i: Int) {
+        guard i != selection else { return }
+        commitText()
+        selection = i
+        playHead = 0
+        syncText()
+    }
+
+    func replace(_ d: ReelDraft, select: Int?) {
+        draft = d
+        if let s = select { selection = s }
+        selection = min(max(0, selection), max(0, d.scenes.count - 1))
+        syncText()
+        recheck()
+    }
+
+    /// After a save: a `catalogue` key is now read beside the new file.
+    func saved(at url: URL) {
+        let dir = url.deletingLastPathComponent()
+        protectedNote = false
+        if dir != reelDir { reelDir = dir; recheck() }
+        original = draft?.data
+    }
+
+    func recheck() {
+        guard let d = draft else { return }
+        checking = true
+        checks.submit(d.data, reelDir: reelDir) { [weak self] r in
+            guard let self else { return }
+            self.reel = r.reel
+            self.problems = r.problems
+            self.fallbacks = r.fallbacks
+            self.notes = r.notes
+            self.checking = false
+            self.playHead = min(self.playHead, self.sceneLength(self.selection))
+            debugLog("maker: check \(r.generation): \(r.problems.count) problems, \(r.fallbacks.count) fallbacks, \(r.notes.count) notes")
+        }
+    }
+
+    // MARK: the reel as drawn
+
+    /// The drawn scene that is draft scene i (the engine leaves out a scene it can't draw), by id.
+    func drawn(_ i: Int) -> Int? {
+        guard let d = draft, d.scenes.indices.contains(i), let r = reel else { return nil }
+        return r.sceneIDs.firstIndex(of: d.scenes[i].id)
+    }
+
+    /// Seconds draft scene i takes, as the player times it (at least 1); 0 when it isn't drawn.
+    func sceneLength(_ i: Int) -> Double {
+        guard let k = drawn(i), let r = reel else { return 0 }
+        return max(1, r.duration(scene: k))
+    }
+
+    /// The player's timeline over the drawn scenes.
+    var timeline: StageTimeline {
+        guard let r = reel else { return StageTimeline(durations: []) }
+        return StageTimeline(durations: (0..<r.sceneCount).map { max(1, r.duration(scene: $0)) })
+    }
+
+    /// The frame on the stage now: Edit draws the selected scene at the play head; Play draws the reel's clock, the
+    /// way the player does (StageRunner draws a house reel through the same `image(scene:t:width:pans:)`).
+    func frame(at date: Date, width: Int?) -> CGImage? {
+        guard let r = reel else { return nil }
+        let w = CGFloat(width ?? 1280)
+        if mode == .play {
+            let tl = timeline
+            guard tl.count > 0 else { return nil }
+            let c = clock(date)
+            let k = tl.index(at: c)
+            return r.image(scene: k, t: tl.localTime(at: c), width: w, pans: true)
+        }
+        guard let k = drawn(selection) else { return nil }
+        return r.image(scene: k, t: playHead, width: w, pans: true)
+    }
+
+    /// The reel clock in Play; it stops at the end, as the player's does.
+    func clock(_ date: Date) -> Double {
+        let tl = timeline
+        guard playing, let s = playStart else { return playBase }
+        let t = tl.advance(from: playBase, by: date.timeIntervalSince(s), speed: 1)
+        if t >= tl.total {
+            DispatchQueue.main.async { self.playBase = tl.total; self.playStart = nil; self.playing = false }
+            return tl.total
+        }
+        return t
+    }
+
+    /// The draft scene playing at the reel clock.
+    func sceneAt(_ date: Date) -> Int? {
+        guard let r = reel, let d = draft else { return nil }
+        let tl = timeline
+        guard tl.count > 0 else { return nil }
+        let id = r.sceneIDs[tl.index(at: clock(date))]
+        return d.scenes.firstIndex { $0.id == id }
+    }
+
+    private func modeChanged() {
+        if mode == .play { commitText() }
+        if mode == .play { play(fromSelection: true) } else { pause(); playing = false }
+        debugLog("maker: mode \(mode.rawValue)")
+    }
+
+    /// Play: the list follows the scene playing (no text is pending: the fields are off while it plays).
+    func follow(_ i: Int) {
+        selection = i
+        syncText()
+    }
+
+    /// Play from the selected scene (or from where it paused).
+    func play(fromSelection: Bool = false) {
+        let tl = timeline
+        if fromSelection { playBase = drawn(selection).map { tl.start(of: $0) } ?? 0 }
+        if playBase >= tl.total { playBase = 0 }
+        playStart = Date()
+        playing = true
+    }
+
+    func pause() {
+        playBase = clock(Date())
+        playStart = nil
+        playing = false
+        if let i = sceneAtBase() { selection = i; syncText() }
+    }
+
+    private func sceneAtBase() -> Int? {
+        guard let r = reel, let d = draft, timeline.count > 0 else { return nil }
+        let id = r.sceneIDs[timeline.index(at: playBase)]
+        return d.scenes.firstIndex { $0.id == id }
+    }
+
+    // MARK: edits (each through the document, so it can be undone)
+
+    private func edit(_ name: String, select: Int? = nil, _ change: (inout ReelDraft) -> Bool) {
+        commitText()
+        editNow(name, select: select, change)
+    }
+
+    /// Every edit path calls `commitText()` first (through `edit`, or itself, as addScene and duplicateScene do):
+    /// `replace` resets the typed text to the draft's, so an edit that skipped it would drop what was typed.
+    private func editNow(_ name: String, select: Int? = nil, _ change: (inout ReelDraft) -> Bool) {
+        guard var d = draft, change(&d) else { return }
+        document?.apply(d, name, select: select)
+    }
+
+    func setPlace(_ i: Int, _ p: String) { edit("Change Place") { $0.setPlace(i, p) } }
+    func setTime(_ i: Int, _ t: String?) { edit("Change Time of Day") { $0.setTime(i, t) } }
+    func newPlace(_ i: Int, frame: String) {
+        edit("New Place") { d in d.addPlace(frame: frame).map { d.setPlace(i, $0) } ?? false }
+    }
+    func addScene() {
+        commitText()
+        guard var d = draft, let at = d.addScene(after: selection) else { return }
+        document?.apply(d, "Add Scene", select: at)
+    }
+    func duplicateScene() {
+        commitText()
+        guard var d = draft, let at = d.duplicateScene(selection) else { return }
+        document?.apply(d, "Duplicate Scene", select: at)
+    }
+    func removeScene() { edit("Remove Scene", select: max(0, selection - 1)) { $0.removeScene(selection) } }
+    func moveScene(by n: Int) {
+        let to = selection + n
+        guard let d = draft, d.scenes.indices.contains(to) else { return }
+        edit("Move Scene", select: to) { $0.moveScene(from: selection, to: to) }
+    }
+    func moveScenes(from: IndexSet, to: Int) {
+        guard let f = from.first, from.count == 1 else { return }
+        let dest = to > f ? to - 1 : to
+        edit("Move Scene", select: dest) { $0.moveScene(from: f, to: dest) }
+    }
+
+    /// The scene a check line is about, chosen (Edit).
+    func selectProblem(_ line: String) {
+        guard let i = draft?.scene(forProblem: line) else { return }
+        mode = .edit
+        choose(i)
+    }
+}
+
+// MARK: the window
+
+struct ReelMakerView: View {
+    @ObservedObject var model: ReelMakerModel
+    @Environment(\.displayScale) private var displayScale
+    enum Field { case title, sceneName }
+    @FocusState private var focus: Field?
+    @State private var drawWidth: Int? = nil
+
+    var body: some View {
+        if let d = model.draft {
+            HStack(spacing: 0) {
+                sceneList(d)
+                    .frame(width: 260)
+                Divider()
+                VStack(spacing: 10) {
+                    header(d)
+                    if model.protectedNote {
+                        Text("This reel is part of a reel pack or of Staged itself. Saving makes a copy where you choose; the original isn't changed.")
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .accessibilityIdentifier("maker.protected")
+                    }
+                    stage(d)
+                    if model.mode == .edit { editControls(d) } else { playControls() }
+                    Divider()
+                    checkList(d)
+                }
+                .padding(14)
+            }
+            .frame(minWidth: 980, minHeight: 680)
+            .onChange(of: focus) { old, _ in if old != nil { model.commitText() } }   // leaving a field keeps its text
+        } else {
+            Text("No reel.").frame(minWidth: 980, minHeight: 680)
+        }
+    }
+
+
+    // MARK: header: the reel's title and the mode
+
+    private func header(_ d: ReelDraft) -> some View {
+        HStack(spacing: 12) {
+            TextField("Reel title", text: $model.titleText)
+                .focused($focus, equals: .title)
+                .textFieldStyle(.roundedBorder)
+                .font(.title3)
+                .onSubmit { model.commitText() }
+                .accessibilityLabel("Reel title")
+                .accessibilityIdentifier("maker.title")
+                .disabled(model.mode == .play)
+            Picker("Mode", selection: $model.mode) {
+                Text("Edit").tag(ReelMakerModel.Mode.edit)
+                Text("Play").tag(ReelMakerModel.Mode.play)
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .frame(width: 140)
+            .accessibilityLabel("Mode")
+            .accessibilityIdentifier("maker.mode")
+        }
+    }
+
+    // MARK: the scene list
+
+    private func sceneList(_ d: ReelDraft) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("Scenes")
+                .font(.headline)
+                .padding(.horizontal, 12)
+                .padding(.top, 12)
+                .padding(.bottom, 6)
+            List(selection: Binding(get: { model.selection }, set: { if let s = $0 { model.choose(s) } })) {
+                ForEach(Array(d.scenes.enumerated()), id: \.offset) { i, s in
+                    sceneRow(d, i, s).tag(i)
+                }
+                .onMove { from, to in model.moveScenes(from: from, to: to) }
+            }
+            .listStyle(.sidebar)
+            .disabled(model.mode == .play)
+            .accessibilityIdentifier("maker.scenes")
+            HStack(spacing: 6) {
+                Button { model.addScene() } label: { Image(systemName: "plus") }
+                    .help("Add a scene after this one, on the same set")
+                    .accessibilityLabel("Add scene")
+                    .accessibilityIdentifier("maker.add")
+                Button { model.duplicateScene() } label: { Image(systemName: "plus.square.on.square") }
+                    .help("Duplicate this scene")
+                    .accessibilityLabel("Duplicate scene")
+                    .accessibilityIdentifier("maker.duplicate")
+                Button { model.removeScene() } label: { Image(systemName: "minus") }
+                    .help("Remove this scene")
+                    .disabled(d.scenes.count < 2)
+                    .accessibilityLabel("Remove scene")
+                    .accessibilityIdentifier("maker.remove")
+                Spacer()
+                Button { model.moveScene(by: -1) } label: { Image(systemName: "chevron.up") }
+                    .help("Move this scene earlier")
+                    .disabled(model.selection == 0)
+                    .accessibilityLabel("Move scene up")
+                    .accessibilityIdentifier("maker.up")
+                Button { model.moveScene(by: 1) } label: { Image(systemName: "chevron.down") }
+                    .help("Move this scene later")
+                    .disabled(model.selection >= d.scenes.count - 1)
+                    .accessibilityLabel("Move scene down")
+                    .accessibilityIdentifier("maker.down")
+            }
+            .buttonStyle(.borderless)
+            .padding(10)
+            .disabled(model.mode == .play)
+        }
+    }
+
+    private func sceneRow(_ d: ReelDraft, _ i: Int, _ s: ReelDraft.Scene) -> some View {
+        let length = model.sceneLength(i)
+        let name = s.title.isEmpty ? "Scene \(i + 1)" : s.title
+        let place = [s.place.isEmpty ? "no place" : s.place, s.frame, s.time].compactMap { $0 }.joined(separator: " · ")
+        return VStack(alignment: .leading, spacing: 2) {
+            Text("\(i + 1). \(name)").lineLimit(2)
+            Text(model.drawn(i) == nil && model.reel != nil && !model.checking ? "\(place) · not drawn" : "\(place) · \(length > 0 ? String(format: "%.0f s", length) : "…")")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+        }
+        .padding(.vertical, 2)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("maker.scene.\(i + 1)")
+        .contextMenu {
+            Button("Add Scene") { model.choose(i); model.addScene() }
+            Button("Duplicate Scene") { model.choose(i); model.duplicateScene() }
+            Button("Remove Scene") { model.choose(i); model.removeScene() }.disabled(d.scenes.count < 2)
+        }
+    }
+
+    // MARK: the stage
+
+    private func stage(_ d: ReelDraft) -> some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 12, paused: !(model.mode == .play && model.playing))) { tl in
+            let img = model.frame(at: tl.date, width: drawWidth)
+            GeometryReader { geo in
+                let box = PictureFit.box(space: geo.size, image: img.map { CGSize(width: $0.width, height: $0.height) })
+                let want = PictureFit.renderWidth(boxWidth: box.width, scale: displayScale, cap: PictureFit.playerCap)
+                ZStack {
+                    if let img {
+                        Image(decorative: img, scale: 1)
+                            .resizable()
+                            .interpolation(.high)
+                            .frame(width: box.width, height: box.height)
+                            .border(Color.black, width: 2)
+                    } else {
+                        Text(stageMessage(d))
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: 480)
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .onAppear { drawWidth = want.map { ($0 + 63) / 64 * 64 } }
+                .onChange(of: want) { _, w in
+                    let r = w.map { ($0 + 63) / 64 * 64 }      // a few pixels either way is the same box
+                    if r != drawWidth { drawWidth = r }
+                }
+                .onChange(of: model.mode == .play ? model.sceneAt(tl.date) : nil) { _, i in
+                    if let i, model.playing { model.follow(i) }
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Stage")
+            .accessibilityIdentifier("maker.stage")
+        }
+        .frame(minHeight: 300)
+    }
+
+    private func stageMessage(_ d: ReelDraft) -> String {
+        if model.checking { return "Drawing…" }
+        if model.reel == nil { return "The reel can't be drawn yet. The check below says why." }
+        let id = d.scenes.indices.contains(model.selection) ? d.scenes[model.selection].id : ""
+        let why = model.problems.first { d.scene(forProblem: $0) == model.selection } ?? "it has nothing in it that can be drawn"
+        return "This scene isn't drawn\(id.isEmpty ? "" : " (\(id))"): \(why)."
+    }
+
+    // MARK: Edit: the play head and the scene's fields
+
+    private func editControls(_ d: ReelDraft) -> some View {
+        let i = model.selection
+        let s = d.scenes.indices.contains(i) ? d.scenes[i] : nil
+        let length = model.sceneLength(i)
+        return VStack(spacing: 8) {
+            HStack(spacing: 12) {
+                Slider(value: $model.playHead, in: 0...max(1, length))
+                    .disabled(length == 0)
+                    .accessibilityLabel("Play head")
+                    .accessibilityValue(String(format: "%.1f of %.0f seconds", model.playHead, length))
+                    .accessibilityIdentifier("maker.playhead")
+                Text(String(format: "%.1f / %.0f s", model.playHead, length))
+                    .monospacedDigit()
+                    .frame(width: 90, alignment: .trailing)
+            }
+            if let s {
+                HStack(spacing: 12) {
+                    TextField("Scene name", text: $model.sceneNameText)
+                        .focused($focus, equals: .sceneName)
+                        .textFieldStyle(.roundedBorder)
+                        .onSubmit { model.commitText() }
+                        .frame(minWidth: 200)
+                        .accessibilityLabel("Scene name")
+                        .accessibilityIdentifier("maker.sceneName")
+                    Picker("Place", selection: Binding(get: { s.place }, set: { model.setPlace(i, $0) })) {
+                        if !d.places.contains(where: { $0.name == s.place }) { Text(s.place.isEmpty ? "None" : s.place).tag(s.place) }
+                        ForEach(d.places, id: \.name) { p in Text("\(p.name) (\(p.frame), \(p.time))").tag(p.name) }
+                    }
+                    .frame(width: 250)
+                    .accessibilityIdentifier("maker.place")
+                    Menu("New Place") {
+                        ForEach(HouseReel.frames, id: \.self) { f in
+                            Button(Self.frameName(f)) { model.newPlace(i, frame: f) }
+                        }
+                    }
+                    .fixedSize()
+                    .help("Add a place with one of the format's frames, by day, and use it for this scene")
+                    .accessibilityIdentifier("maker.newPlace")
+                    Picker("Time", selection: Binding(get: { s.ownTime ?? "" }, set: { model.setTime(i, $0.isEmpty ? nil : $0) })) {
+                        Text("The place's (\(s.placeTime ?? "day"))").tag("")
+                        ForEach(HouseReel.times, id: \.self) { t in Text(t).tag(t) }
+                    }
+                    .frame(width: 200)
+                    .accessibilityIdentifier("maker.time")
+                }
+            }
+        }
+    }
+
+    static func frameName(_ f: String) -> String {
+        switch f {
+        case "street": return "Street"
+        case "room": return "Room"
+        default: return "Open Country"
+        }
+    }
+
+    // MARK: Play
+
+    private func playControls() -> some View {
+        HStack(spacing: 12) {
+            Button { model.playing ? model.pause() : model.play() } label: { Text(model.playing ? "Pause" : "Play").frame(width: 60) }
+                .keyboardShortcut(.space, modifiers: [])
+                .accessibilityIdentifier("maker.play")
+            Button("From This Scene") { model.play(fromSelection: true) }
+                .accessibilityIdentifier("maker.playFromScene")
+            Spacer()
+            Text("Playing the reel as the player plays it. Switch to Edit to change it.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    // MARK: the check
+
+    private func checkList(_ d: ReelDraft) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text("Check").font(.headline)
+                if model.checking { ProgressView().controlSize(.small) }
+                Text(checkSummary)
+                    .font(.callout)
+                    .foregroundStyle(model.problems.isEmpty ? Color.secondary : Color.primary)
+                    .accessibilityIdentifier("maker.checkSummary")
+            }
+            List {
+                ForEach(model.problems.indices.map { "p\($0)" }, id: \.self) { key in
+                    let line = model.problems[Int(key.dropFirst())!]
+                    Button { model.selectProblem(line) } label: {
+                        Label(line, systemImage: "exclamationmark.triangle")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .help(d.scene(forProblem: line) == nil ? "A problem with the reel as a whole" : "Show the scene")
+                    .accessibilityIdentifier("maker.problem")
+                }
+                ForEach(model.fallbacks.indices.map { "f\($0)" }, id: \.self) { key in
+                    let line = model.fallbacks[Int(key.dropFirst())!]
+                    Label(line, systemImage: "arrow.triangle.swap").foregroundStyle(.secondary)
+                }
+                ForEach(model.notes.indices.map { "n\($0)" }, id: \.self) { key in
+                    let line = model.notes[Int(key.dropFirst())!]
+                    Button { model.selectProblem(line) } label: {
+                        Label(line, systemImage: "info.circle").foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .listStyle(.inset)
+            .frame(height: 130)
+            .accessibilityIdentifier("maker.check")
+        }
+    }
+
+    private var checkSummary: String {
+        let p = model.problems.count, f = model.fallbacks.count, n = model.notes.count
+        if p == 0 && f == 0 && n == 0 { return model.checking ? "Checking…" : "No problems." }
+        var parts: [String] = []
+        if p > 0 { parts.append("\(p) problem\(p == 1 ? "" : "s")") }
+        if f > 0 { parts.append("\(f) word\(f == 1 ? "" : "s") replaced") }
+        if n > 0 { parts.append("\(n) note\(n == 1 ? "" : "s")") }
+        return parts.joined(separator: ", ") + (p > 0 ? ". The reel still saves; the player leaves out what a problem names." : ".")
+    }
+}
+
+// MARK: menus
+
+/// File ▸ Save (⌘S), Save As… (⇧⌘S) and Revert to Saved, for the reel maker window in front (the document of the
+/// main window). File ▸ New Reel and Open in Reel Maker… are at the top of the File menu (`ReelCommands`).
+struct ReelMakerCommands: Commands {
+    var body: some Commands {
+        CommandGroup(replacing: .saveItem) {
+            Button("Close") { (NSApp.keyWindow ?? NSApp.mainWindow)?.performClose(nil) }
+                .keyboardShortcut("w", modifiers: .command)
+            Button("Save") { ReelMakerCommands.current { $0.save(nil) } }
+                .keyboardShortcut("s", modifiers: .command)
+            Button("Save As…") { ReelMakerCommands.current { $0.saveAs(nil) } }
+                .keyboardShortcut("s", modifiers: [.command, .shift])
+            Button("Revert to Saved") { ReelMakerCommands.current { $0.revertToSaved(nil) } }
+        }
+    }
+
+    /// The reel maker document of the main window; a beep when the window in front is the shelf or the player.
+    static func current(_ act: (NSDocument) -> Void) {
+        if let d = NSDocumentController.shared.currentDocument { act(d) } else { NSSound.beep() }
+    }
+
+    /// File ▸ New Reel (⌘N) and Open in Reel Maker… (⌥⌘O).
+    static func newReel() { NSDocumentController.shared.newDocument(nil) }
+    static func openInMaker() { NSDocumentController.shared.openDocument(nil) }
+    /// File ▸ Edit in Reel Maker: the player's reel file, in the reel maker.
+    static func edit(_ url: URL) {
+        (NSDocumentController.shared as? ReelDocumentController)?.openInMaker(url) { _, error in
+            if let error { NSApp.presentError(error) }
+        }
+    }
+}
+
+#if DEBUG
+extension ReelMakerDocument {
+    /// Debug only, for the screenshots and the scripted check: `--maker-new` makes a new reel; `--maker-open <reel>`
+    /// opens one in the reel maker; then `--maker-select <n>` chooses scene n (from 1), `--maker-at <s>` sets the play
+    /// head, `--maker-mode play` plays, and `--maker-edit-time <time>` changes the chosen scene's time (an edit, so the
+    /// check reruns and the window shows the edited dot).
+    static func applyLaunchArguments() {
+        let a = CommandLine.arguments
+        func value(_ k: String) -> String? { a.firstIndex(of: k).flatMap { a.count > $0 + 1 ? a[$0 + 1] : nil } }
+        let open = value("--maker-open")
+        guard a.contains("--maker-new") || open != nil else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            func then(_ doc: NSDocument?) {
+                guard let doc = doc as? ReelMakerDocument else { debugLog("maker: no document"); return }
+                let m = doc.model
+                if let s = value("--maker-select"), let n = Int(s) { m.choose(n - 1) }
+                if let s = value("--maker-at"), let t = Double(s) { m.playHead = t }
+                if let t = value("--maker-edit-time") { m.setTime(m.selection, t) }
+                if value("--maker-mode") == "play" { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { m.mode = .play } }
+            }
+            if let open {
+                (NSDocumentController.shared as? ReelDocumentController)?.openInMaker(URL(fileURLWithPath: open)) { doc, error in
+                    if let error { debugLog("maker: open failed: \(error.localizedDescription)") }
+                    then(doc)
+                }
+            } else {
+                then(try? NSDocumentController.shared.openUntitledDocumentAndDisplay(true))
+            }
+        }
+    }
+}
+#endif

@@ -84,6 +84,8 @@ Please open an issue. The most useful report says what you opened, what you expe
 
 This repository does not take pull requests. Outside commits would break its bot-only, UTC commit rule, and they would need public-domain dedications.
 
+Giving money is optional and unlocks nothing. If you'd like to anyway, the Bitcoin address is under **Support** on the [Big Shame Software profile](https://github.com/Big-Shame-Software).
+
 ## Credits and thanks
 
 - *Street Scene* is adapted from the 1929 play by Elmer Rice (Samuel French, New York, 1929), which is in the public domain in the United States. Its notice: "Adapted from *Street Scene* (1929) by Elmer Rice, which is in the public domain in the United States. It may still be under copyright elsewhere, including the UK and the EU, until the end of 2037. Check its status where you live before you share or show this reel." How the reel was made, with every cut, respelling and marked line, is in Help ▸ How we made Street Scene.

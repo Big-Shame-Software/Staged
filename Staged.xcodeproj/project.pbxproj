@@ -24,8 +24,10 @@
 		723E7E755142A2FCD306CF93 /* RememberedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E21492F4D487AFCEDE5C4CCB /* RememberedState.swift */; };
 		7C71B93F33290E366EB567C4 /* street-scene-respellings.html in Resources */ = {isa = PBXBuildFile; fileRef = CE9DA960C2E1262201102525 /* street-scene-respellings.html */; };
 		8F38E4ECBE44857416E64CB7 /* AboutAndHelp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2A5DCC6B40BCA01984D3A2C /* AboutAndHelp.swift */; };
+		9455D7F4DE6BDA370FA0CE40 /* WebExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = C71887561100EA4436068E2F /* WebExport.swift */; };
 		9EEAD384B963B4575322B4A5 /* your-reels.html in Resources */ = {isa = PBXBuildFile; fileRef = CE0CD9E62E60B773C7249684 /* your-reels.html */; };
 		B2FC97385F887D027853006E /* productions in Resources */ = {isa = PBXBuildFile; fileRef = 9FAC1DDF864C02D3592437A0 /* productions */; };
+		C73AA57E42487FF77C2ACD5D /* sharing.html in Resources */ = {isa = PBXBuildFile; fileRef = EEEAD726DDCD308D75D6A11C /* sharing.html */; };
 		CB21DE60EEA552975068AE85 /* the-cabin-on-the-cliff.reel in Resources */ = {isa = PBXBuildFile; fileRef = 6FBBFC4E1C8EEB8616862357 /* the-cabin-on-the-cliff.reel */; };
 		D9CA1ED4AFD6D8E54AC89752 /* StagedApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A94382BF2E973C84EB0D20F7 /* StagedApp.swift */; };
 		DB73FB95B9482CA1B4443EF4 /* CatalogueWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322CE507784E843A0ADDF67F /* CatalogueWindow.swift */; };
@@ -53,6 +55,7 @@
 		A2A5DCC6B40BCA01984D3A2C /* AboutAndHelp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutAndHelp.swift; sourceTree = "<group>"; };
 		A94382BF2E973C84EB0D20F7 /* StagedApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StagedApp.swift; sourceTree = "<group>"; };
 		B82F72888DED228FDC5FE96F /* library.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = library.html; sourceTree = "<group>"; };
+		C71887561100EA4436068E2F /* WebExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebExport.swift; sourceTree = "<group>"; };
 		CE0CD9E62E60B773C7249684 /* your-reels.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "your-reels.html"; sourceTree = "<group>"; };
 		CE9DA960C2E1262201102525 /* street-scene-respellings.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "street-scene-respellings.html"; sourceTree = "<group>"; };
 		D013F5BCB64726249CC3D528 /* Packs */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Packs; path = Resources/Packs; sourceTree = SOURCE_ROOT; };
@@ -63,6 +66,7 @@
 		E7997EB204ABEEA3ABBF73F6 /* mark.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = mark.png; sourceTree = "<group>"; };
 		EB0A45276C7057C4CC28F787 /* make-your-own-reel.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "make-your-own-reel.html"; sourceTree = "<group>"; };
 		ED82B9BC6518E8854A396145 /* Staged.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Staged.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EEEAD726DDCD308D75D6A11C /* sharing.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = sharing.html; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -106,6 +110,7 @@
 				EB0A45276C7057C4CC28F787 /* make-your-own-reel.html */,
 				8B7FC87E23B64427D8B801F9 /* quick-start.html */,
 				DCA0FA6170730974CB6A781E /* settings.html */,
+				EEEAD726DDCD308D75D6A11C /* sharing.html */,
 				CE9DA960C2E1262201102525 /* street-scene-respellings.html */,
 				CE0CD9E62E60B773C7249684 /* your-reels.html */,
 			);
@@ -147,6 +152,7 @@
 				DA6F18BB0E24571BA93CEED2 /* LibraryWindow.swift */,
 				E21492F4D487AFCEDE5C4CCB /* RememberedState.swift */,
 				A94382BF2E973C84EB0D20F7 /* StagedApp.swift */,
+				C71887561100EA4436068E2F /* WebExport.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -249,6 +255,7 @@
 				B2FC97385F887D027853006E /* productions in Resources */,
 				50C6BEC5844E948900270EEB /* quick-start.html in Resources */,
 				0A3B9E4DF857C7B8594E8702 /* settings.html in Resources */,
+				C73AA57E42487FF77C2ACD5D /* sharing.html in Resources */,
 				7C71B93F33290E366EB567C4 /* street-scene-respellings.html in Resources */,
 				CB21DE60EEA552975068AE85 /* the-cabin-on-the-cliff.reel in Resources */,
 				2607F814399A709DC7BF0A09 /* the-last-roll.reel in Resources */,
@@ -270,6 +277,7 @@
 				6DB1157456BD73FC0A10DAA9 /* LibraryWindow.swift in Sources */,
 				723E7E755142A2FCD306CF93 /* RememberedState.swift in Sources */,
 				D9CA1ED4AFD6D8E54AC89752 /* StagedApp.swift in Sources */,
+				9455D7F4DE6BDA370FA0CE40 /* WebExport.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

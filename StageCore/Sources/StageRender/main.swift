@@ -101,6 +101,32 @@ if args.count == 3 && args[1] == "--check" {
                              : "not ok: \(c.problems.count) problem(s), \(c.fallbacks.count) fallback(s)")
     exit(c.problems.isEmpty ? 0 : 1)
 }
+// --export-html <reel or pack> [--length L] -o <file>: the reel as one self-contained web page (HT1). A pack gives all
+// its lengths, or the one named.
+if args.count >= 2 && args[1] == "--export-html" {
+    var a = Array(args.dropFirst(2))
+    var length: String? = nil, out: String? = nil, fps: Double? = nil, workers: String? = nil
+    func take(_ flag: String) -> String? {
+        guard let k = a.firstIndex(of: flag), a.count > k + 1 else { return nil }
+        let v = a[k + 1]; a.removeSubrange(k...(k + 1)); return v
+    }
+    length = take("--length"); out = take("-o"); fps = take("--fps").flatMap(Double.init); workers = take("--workers")
+    guard a.count == 1, let o = out else { fail2("usage: StageRender --export-html <reel or pack> [--length L] -o <file>") }
+    let source: ReelExport.Source
+    do { source = try ReelExport.source(URL(fileURLWithPath: a[0]), length: length) }
+    catch let r as ReelExport.Refused { print("refused: \(r.message)"); exit(1) }
+    catch { fail2("export failed: \(error)") }
+    var opts = ReelExport.Options()
+    if let f = fps { guard f.isFinite, f >= 1, f <= 120 else { fail2("--fps needs a number from 1 to 120") }; opts.fps = f }
+    if let w = workers.flatMap(Int.init), w >= 1, w <= 16 { opts.workers = w }
+    do {
+        let start = Date()
+        let s = try ReelExport.write(source, to: URL(fileURLWithPath: o), options: opts)
+        print("wrote \(o): \(s.pageBytes) bytes (data \(s.dataBytes), gzip \(s.gzipBytes)); \(s.scenes) scene(s), \(String(format: "%.1f", s.seconds)) s; \(s.shapes) shapes, \(s.paints) paints, \(s.texts) texts, \(s.tracks) tracks, \(s.keyframes) keyframes from \(s.samples) samples; \(String(format: "%.1f", Date().timeIntervalSince(start))) s to bake with \(opts.workers) worker(s)")
+        exit(0)
+    } catch let r as ReelExport.Refused { print("refused: \(r.message)"); exit(1)
+    } catch { fail2("export failed: \((error as? StageError)?.message ?? "\(error)")") }
+}
 // --cast-sheet <dir>: the cast trait study images, drawn by StageCore (cast plan, Phase 2)
 if args.count == 3 && args[1] == "--cast-sheet" {
     try FileManager.default.createDirectory(atPath: args[2], withIntermediateDirectories: true)

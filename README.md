@@ -18,6 +18,7 @@ Staged plays reels, one scene at a time: drawn productions with people who walk,
 - Adds reel files (`.stagedreel`) to the library, after checking them, and removes them again.
 - Opens your own reel files (`.reel` and plain `.json` reels) from the File menu, by dragging them onto the window, or from the Dock or Finder.
 - Plays and pauses, moves between scenes, scrubs, and changes the speed (0.5× to 4×) and the shot. It remembers where you were.
+- Saves a house-style reel as one web page (**File ▸ Export as Web Page…**) that plays offline in a browser, with chapters and speeds. The file is made on your Mac and nothing is uploaded; you send it however you like.
 - Includes a **Make your own reel** guide, in the app's Help and in [docs/MAKING-A-REEL.md](docs/MAKING-A-REEL.md). It comes with a prompt for having a language model write a reel ([docs/LLM-REEL-PROMPT.md](docs/LLM-REEL-PROMPT.md)). Help also has a page on how *Street Scene* was made.
 
 ## Tests
@@ -35,6 +36,7 @@ cd StageCore && swift test
 - It does not change your files. It reads the reel files you open, and keeps its own copy of a reel file you add.
 - House stock has two people, and no ladder or flying drawing for reels of your own.
 - It has no sound.
+- The web page export plays the reel only: you can't edit it in the browser. Only house-style reels export, and a reel whose drawings carry a licence is refused.
 - It is not signed with a developer ID and is not notarized.
 - The 16 pt icon is only a blob: the curtain and spotlight don't read at that size.
 - Accessibility checks, such as the VoiceOver labels, are deferred to 2.0.

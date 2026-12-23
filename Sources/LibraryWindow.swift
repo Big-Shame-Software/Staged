@@ -418,8 +418,21 @@ struct ShelfGrid: View {
                                     } else {
                                         Button("Play") { library.play(item) }
                                     }
+                                    Divider()
+                                    let why = WebExport.whyNot(WebExport.source(for: item).url)
+                                    Button("Export as Web Page…") {
+                                        library.focusedID = item.id
+                                        let s = WebExport.source(for: item)
+                                        webExport.begin(s.url, title: s.title)
+                                    }
+                                    .disabled(why != nil)
+                                    .help(why ?? "Save the reel as one web page that plays in a browser, offline.")
+                                    Button("Share Reel File…") {
+                                        library.focusedID = item.id
+                                        let s = WebExport.source(for: item)
+                                        webExport.share(s.url, title: s.title)
+                                    }
                                     if item.removable {
-                                        Divider()
                                         Button("Remove from Library…") { library.askToRemove(item) }
                                     }
                                 }

@@ -70,7 +70,8 @@ Closed: bss-check.sh . --push clean; only warning: no origin remote yet (2026-11
 The identity gate passes with no findings (source, settings, git, built app).
 Source: bss-release SKILL.md §B.9
 
-## [task] rel-push: Owner approved the push; gh user is big-shame-bot {area: Release, tags: release, lane: then}
+## [x] rel-push: Owner approved the push; gh user is big-shame-bot {area: Release, tags: release, lane: then, status: done, closed: 2026-12-23}
+Closed: 1.0.0 was pushed with the owner's yes in chunk 9 (7cd379a, tag v1.0.0); closed in HT1's first commit as its brief asks.
 Public action: ask first.
 Source: bss-release SKILL.md §B.10
 
@@ -84,7 +85,8 @@ Closed: Owner: drag onto the window and the Dock icon passed (2026-11-25).
 Drop onto the window opens the file in the Opened list; drop onto the Dock icon does the same. The self-test covers the window's drop handler; the real pointer drag is for the owner.
 Source: owner's review
 
-## [task] rel-org: Org profile updated if the app list changed {area: Release, tags: release, lane: then}
+## [x] rel-org: Org profile updated if the app list changed {area: Release, tags: release, lane: then, status: done, closed: 2026-12-23}
+Closed: the org profile was updated in chunk 9 for 1.0.0; closed in HT1's first commit as its brief asks.
 BigShame/org-profile, gated too.
 Source: bss-release SKILL.md §B.11
 
@@ -436,3 +438,11 @@ Source: M4 part b
 ## [task] llm-prompt-period-stock: The language-model prompt's stock list lacks the eleven period drawings {area: Docs, tags: house, docs, llm, opened: 2026-12-22}
 St-E re-copied HouseStyle's export with eleven new stock drawings: `stock/settings/old-car` (variant `POLICE`), `old-van`, `moving-van`, `old-bicycle`, and `stock/interiors/kitchen-chair`, `rocking-chair`, `kitchen-table`, `chest-of-drawers`, `iron-bedstead`, `steamer-trunk`, `rolled-mattress`. The Catalogue window shows them, but the stock list in `docs/LLM-REEL-PROMPT.md` (written by hand) doesn't, so a model told to use only that list won't pick them. Add them with their kind and size from `Tests/house/catalogue/catalogue.json`, and check that the guide's stock examples still hold.
 Source: St-E (the brief kept docs out of the chunk)
+
+## [task] ht1-staging1: Export the older staging/1 reels as web pages {area: Export, tags: export, engine, opened: 2026-12-23}
+The Cabin on the Cliff, The Last Roll and The Window can't be exported in HT1: File ▸ Export as Web Page… is greyed for them, with "This older kind of reel can't be saved as a web page yet." To export them, split `StagePlay.image` into "the marks for this frame" and "paint them" (Printshop marks, trims, detail filters, the host's drawFrame hook), prove the split by parity (744 of 744), bake those marks as the house reels' are, and give it its own match test.
+Source: HT1, the PM's ruling (2026-12-23)
+
+## [idea] ht1-catalogues-unset: The app never sets HouseReel.catalogues {area: Engine, tags: house, opened: 2026-12-23}
+A reel with no `catalogue` key resolves its drawings through `HouseReel.catalogues`, but nothing in the app sets it, so such a reel finds no drawings. The export's licence rule covers whatever a reel resolves to (tested by setting it), but the app should say which catalogues a reel opened from a file can use.
+Source: HT1 (found while testing the licence rule)

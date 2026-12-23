@@ -2,6 +2,18 @@
 
 All notable changes to Staged are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the version numbers follow the Big Shame Software rules in `bss-version`.
 
+## [Unreleased]
+
+### Added
+- **File ▸ Export as Web Page…** (⇧⌘E), also on a cover's right-click menu, saves a house-style reel as one web page that plays in a browser, offline. It has chapters (one for each scene), speeds from 0.5× to 2× and an **About this reel** panel. The page carries the reel's opening card and rights notice, its horns marks and its credit. Lengths start on the trailer and the length you're watching; all lengths or any one can go in the file instead. The file is made on your Mac and nothing is uploaded: **Share…** opens the Mac's share menu, and only a target you choose sends it. A long reel shows progress with **Cancel** and doesn't stop you using Staged; Street Scene in full makes a 12 MB page (D-0060).
+- **File ▸ Share Reel File…**, also on a cover's right-click menu, shares the reel's own `.stagedreel` (or reel file) exactly as stored, for someone who has Staged.
+- `StageRender --export-html <reel or pack> [--length L] -o <file>` makes the same page from the command line, byte for byte.
+- Help: a page on sharing a reel as a web page.
+
+### Known issues
+- Only house-style reels export: The Cabin on the Cliff, The Last Roll and The Window use the older format, and the menu item is greyed for them. A reel whose drawings carry a licence can't be exported or shared, and Staged quotes the licence.
+- The page needs Safari 16.4, Chrome 80, Firefox 113 or later.
+
 ## [1.0.0] - 2026-12-23
 
 The first published version, "City Street". Version 0.1.0 was never released, so everything below is new to anyone who isn't us. It comes with two reels in the house style, *Plan 9 from Outer Space* and Elmer Rice's 1929 play *Street Scene*, and as before it is source only: build it yourself.

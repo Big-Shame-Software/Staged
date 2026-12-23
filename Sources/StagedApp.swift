@@ -61,6 +61,7 @@ struct StagedApp: App {
         if CommandLine.arguments.contains("--ax-dump") { AXDump.start() }
         else if CommandLine.arguments.contains("--selftest") { SelfTest.start() }
         CatalogueWindow.launchIfAsked()
+        WebExport.applyLaunchArguments()
         #endif
     }
 
@@ -91,6 +92,7 @@ struct StagedApp: App {
         }
         .commands { FeedbackCommands(app: "Staged") }
         .commands { PlaybackCommands(player: player) }
+        .commands { ExportCommands(player: player, library: library, export: webExport) }
         Settings {
             SettingsView()
         }

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sharing a reel as a web page</title><style>
+:root { color-scheme: light dark; --plum: #2A0B1E; --cream: #FFF4DE; --dust: #8A7560; }
+body { font: 15px/1.5 -apple-system, system-ui, sans-serif; margin: 0; padding: 28px 36px; background: Canvas; color: CanvasText; }
+h1 { font-size: 26px; margin: 0 0 12px; }
+h2 { font-size: 18px; margin-top: 24px; }
+a { color: LinkText; }
+code { font-family: ui-monospace, SFMono-Regular, monospace; }
+pre { padding: 10px 12px; overflow-x: auto; border: 1px solid GrayText; border-radius: 6px; font-size: 13px; }
+.stamp { color: GrayText; font-size: 13px; }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertical-align: top; }
+</style></head><body>
+<h1>Sharing a reel as a web page</h1>
+<p>Written for the next version of Staged (unreleased) on macOS 27.0.1.</p>
+<p>Staged can save a reel as one web page: a single <code>.html</code> file that plays the reel in a browser, with no Staged needed. The file is made on your Mac. Staged uploads nothing and keeps no copy anywhere else. You send the file however you like, or not at all.</p>
+<h2>Save a reel as a web page</h2>
+<ol>
+<li>Play the reel, or in the library move the outline to its cover with the arrow keys.</li>
+<li>
+<p>Choose <strong>File ▸ Export as Web Page…</strong> or press <strong>⇧⌘E</strong>. In the library you can also right-click a cover and choose <strong>Export as Web Page…</strong>.</p>
+<p>You should see: a save panel. The name is the reel's title with <code>.html</code> on the end.</p>
+</li>
+<li>
+<p>For a reel with more than one length, choose under <strong>Lengths</strong>. It starts on the trailer, and on the length you're watching too if that's another one, such as <strong>The trailer and the summary</strong>. A reel with no trailer starts on its first length.</p>
+<ul>
+<li><strong>All 4 lengths, with a chooser in the page</strong> puts every length in the one file. The page has a <strong>Length</strong> menu.</li>
+<li><strong>Only the trailer</strong> (or another length) puts just that length in the file, which makes it smaller.</li>
+</ul>
+</li>
+<li>
+<p>Choose where to save it, and click <strong>Save</strong>.</p>
+<p>You should see: a small window, <strong>Export as Web Page</strong>, with a progress bar and <strong>Cancel</strong>. A short reel takes a few seconds. Street Scene in full, nearly three hours, took 8 to 10 minutes on our Mac. You can keep using Staged while it works. <strong>Cancel</strong> stops it and leaves no file behind.</p>
+</li>
+<li>
+<p>When it's done, the window says <strong>Saved</strong> and the file's name and size.</p>
+<ul>
+<li><strong>Show in Finder</strong> shows the file.</li>
+<li><strong>Share…</strong> opens the Mac's own share menu (AirDrop, Messages, Mail and so on). Nothing is sent unless you pick one of those.</li>
+<li><strong>Done</strong> closes the window.</li>
+</ul>
+</li>
+</ol>
+<h2>What's in the file</h2>
+<ul>
+<li>The reel's drawings and every scene, with its balloons, captions and title cards.</li>
+<li>The reel's opening card and its rights notice, shown first, as in the app. Street Scene's notice and content note always come with it.</li>
+<li>The red horns that mark a bigoted line, on the speaker's head and on their balloon.</li>
+<li><strong>About this reel</strong>: the reel's title, its credit and its rights notice.</li>
+<li>The lettering's typeface, Courier Prime, and its licence, the SIL Open Font License 1.1.</li>
+<li>One line about the app: "Made with Staged 1.0".</li>
+</ul>
+<p>Nothing else goes in. There is no file path, user name, Mac name, date or tracking in the file. The page makes no network requests: it doesn't ask for anything from the internet, and it plays with Wi-Fi off.</p>
+<p>Sizes we measured: Plan 9's trailer is about 0.3 MB. Street Scene in full is about 12 MB.</p>
+<h2>Play the page</h2>
+<p>Open the file in a browser: double-click it, or drag it onto a browser window.</p>
+<ul>
+<li><strong>Play</strong> and <strong>Pause</strong>: the button, or <strong>Space</strong>.</li>
+<li>The bar under the picture moves through the reel. Its red ticks are the chapters, one for each scene.</li>
+<li><strong>Chapter</strong> lists every scene by name, with the time it starts. The two buttons beside <strong>Play</strong> go to the previous and next chapter. <strong>[</strong> and <strong>]</strong> do the same, and <strong>←</strong> and <strong>→</strong> move 5 seconds.</li>
+<li><strong>Speed</strong>: 0.5×, 0.75×, 1×, 1.5× or 2×.</li>
+<li><strong>Length</strong>: shown only when the file has more than one length.</li>
+<li><strong>About this reel</strong>: the credit, the notice and the typeface's licence.</li>
+</ul>
+<p>The page needs a browser from 2023 or later: Safari 16.4, Chrome 80, Firefox 113 or later. An older browser shows one line saying so instead of the reel.</p>
+<h2>Share the reel file itself</h2>
+<p>For someone who has Staged, you can send the reel file instead: the <code>.stagedreel</code> they can add to their library.</p>
+<ol>
+<li>Play the reel, or in the library move the outline to its cover with the arrow keys.</li>
+<li>
+<p>Choose <strong>File ▸ Share Reel File…</strong>, or right-click the cover and choose <strong>Share Reel File…</strong>.</p>
+<p>You should see: a window that names the reel file, with <strong>Show in Finder</strong>, <strong>Share…</strong> and <strong>Done</strong>.</p>
+</li>
+</ol>
+<p>The file goes exactly as it is stored: Staged doesn't rewrite it or send it anywhere, and only a share target you choose sends it. For a reel you added, that's the copy in your library; for a reel that comes with Staged, its own file in the app; for a reel you opened from a file, that file. A reel whose drawings carry a licence can't be shared this way either.</p>
+<h2>Before you share</h2>
+<ul>
+<li>Some reels have a rights notice. Read it first. Street Scene is in the public domain in the United States only; elsewhere it may still be under copyright until the end of 2037.</li>
+<li>A reel whose drawings carry a licence of their own can't be exported. Staged shows the licence's words and saves nothing, because it can't tell from those words whether sharing is allowed.</li>
+</ul>
+<h2>If this didn't work</h2>
+<ul>
+<li><strong>Export as Web Page… is greyed, with "This older kind of reel can't be saved as a web page yet."</strong> The Cabin on the Cliff, The Last Roll and The Window use the older reel format. Only house-style reels export in this version, but <strong>Share Reel File…</strong> still works for them.</li>
+<li><strong>"This reel can't be exported as a web page: its drawings carry a licence, …"</strong> See "Before you share" above.</li>
+<li><strong>The page shows "This page needs a newer browser to play"</strong>: open it in a current Safari, Chrome or Firefox.</li>
+<li><strong>The save failed</strong>: Staged couldn't write in that folder. Try your Documents folder. Nothing half-written is left behind.</li>
+</ul>
+</body></html>

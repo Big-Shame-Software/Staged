@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+{{FONTS}}{{CSS}}</style>
+</head>
+<body>
+<main id="player">
+  <p id="needs" hidden>This page needs a newer browser to play: Safari 16.4, Chrome 80, Firefox 113 or later.</p>
+  <div id="frame">
+    <svg id="stage" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="{{TITLE}}">
+      <defs id="shapes"></defs>
+      <defs id="clips"></defs>
+      <g id="marks"></g>
+      <g id="words"></g>
+    </svg>
+  </div>
+  <div id="bar">
+    <div id="scrub">
+      <div id="ticks"></div>
+      <input id="time" type="range" min="0" max="1" step="any" value="0" aria-label="Time">
+    </div>
+    <div id="controls">
+      <button id="prev" type="button" title="Previous chapter" aria-label="Previous chapter">&#x23EE;&#xFE0E;</button>
+      <button id="play" type="button" title="Play (space)" aria-label="Play">&#x25B6;&#xFE0E;</button>
+      <button id="next" type="button" title="Next chapter" aria-label="Next chapter">&#x23ED;&#xFE0E;</button>
+      <span id="clock">0:00 / 0:00</span>
+      <label class="pick">Chapter <select id="chapter"></select></label>
+      <label class="pick">Speed <select id="speed">
+        <option value="0.5">0.5&#xD7;</option>
+        <option value="0.75">0.75&#xD7;</option>
+        <option value="1" selected>1&#xD7;</option>
+        <option value="1.5">1.5&#xD7;</option>
+        <option value="2">2&#xD7;</option>
+      </select></label>
+      <label class="pick" id="lengthpick">Length <select id="length"></select></label>
+      <button id="aboutbtn" type="button">About this reel</button>
+    </div>
+  </div>
+</main>
+<dialog id="about">
+  <h1 id="a-title"></h1>
+  <p id="a-credit"></p>
+  <p id="a-notice" class="notice" hidden></p>
+  <p>This page plays the reel on its own, offline. It makes no network requests and keeps nothing about you.</p>
+  <p id="a-made"></p>
+  <h2>Lettering</h2>
+  <p>Balloons, cards and captions use Courier Prime, by The Courier Prime Project Authors, under the SIL Open Font License 1.1, embedded in this page.</p>
+  <details><summary>SIL Open Font License 1.1</summary><pre>{{OFL}}</pre></details>
+  <form method="dialog"><button type="submit">Close</button></form>
+</dialog>
+<script id="reel-data" type="application/octet-stream">{{DATA}}</script>
+<script>
+{{JS}}</script>
+</body>
+</html>

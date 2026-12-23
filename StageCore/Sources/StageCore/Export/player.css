@@ -1,0 +1,31 @@
+:root{color-scheme:light dark;--ink:#2a1633;--paper:#f6ecd6;--back:#e9e1cf;--red:#c8402f}
+@media (prefers-color-scheme:dark){:root{--back:#1d1520}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--back);color:CanvasText;font:14px/1.4 'Courier Prime',ui-monospace,monospace}
+#player{max-width:1280px;margin:0 auto;padding:12px}
+#frame{background:#f4efe1;line-height:0}
+#stage{display:block;width:100%;height:auto;aspect-ratio:1280/776;background:#f4efe1}
+#stage text{font-family:'Courier Prime',ui-monospace,monospace;fill:#2a1633;stroke:none;white-space:pre;font-kerning:none;font-variant-ligatures:none}
+#stage .tx{stroke-linejoin:round;stroke-linecap:round}
+#stage .tpaper{fill:#f6ecd6;stroke:none}
+#stage .tline{fill:none;stroke:#2a1633}
+#stage .tbody{fill:#f6ecd6;stroke:#2a1633}
+#stage .tring{fill:none;stroke:#c8402f}
+#stage .thorn{fill:#c8402f;stroke:#2a1633}
+#stage .tborder{fill:none;stroke:#2a1633}
+#bar{padding:8px 0}
+#scrub{position:relative;height:26px}
+#time{position:absolute;left:0;right:0;top:4px;width:100%;margin:0;accent-color:var(--red)}
+#ticks{position:absolute;left:8px;right:8px;top:0;height:26px;pointer-events:none}
+#ticks span{position:absolute;top:2px;width:2px;height:22px;background:var(--red);opacity:.65;transform:translateX(-1px)}
+#controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+#controls button{font:inherit;min-width:2.6em;padding:3px 8px;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;cursor:pointer}
+#controls select{font:inherit}
+#clock{font-variant-numeric:tabular-nums;min-width:11ch}
+#aboutbtn{margin-left:auto}
+dialog{max-width:640px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink)}
+dialog h1{font-size:20px;margin:0 0 8px}
+dialog h2{font-size:16px;margin:16px 0 4px}
+dialog pre{white-space:pre-wrap;font-size:12px;max-height:260px;overflow:auto}
+dialog .notice{border-left:3px solid var(--red);padding-left:10px}
+dialog::backdrop{background:rgba(0,0,0,.4)}

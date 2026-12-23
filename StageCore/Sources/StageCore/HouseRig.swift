@@ -131,6 +131,8 @@ public struct HouseItemStyle {
     public var facesLeft = false
     /// Heads shown in a vehicle's windows, drawn over the vehicle and clipped to their windows.
     public var riders: [HouseRider] = []
+    /// The `horns` mark on the house head (FORMAT-2 §3.6, D-0058): drawn over the head, taking its every move.
+    public var horns = false
     public init() {}
 }
 
@@ -141,8 +143,10 @@ public struct HouseRider {
     public var colours: HouseHead.Colours
     public var window: CGRect
     public var radius: CGFloat
-    public init(spec: HouseHeadSpec, colours: HouseHead.Colours, window: CGRect, radius: CGFloat) {
-        self.spec = spec; self.colours = colours; self.window = window; self.radius = radius
+    /// The `horns` mark on this head (D-0058), in the horns' own colours.
+    public var horns: HouseHead.Colours? = nil
+    public init(spec: HouseHeadSpec, colours: HouseHead.Colours, window: CGRect, radius: CGFloat, horns: HouseHead.Colours? = nil) {
+        self.spec = spec; self.colours = colours; self.window = window; self.radius = radius; self.horns = horns
     }
     /// The head's centre: the window's middle, its chin on the window's foot.
     public var centre: CGPoint { CGPoint(x: window.midX, y: window.maxY - radius) }
@@ -336,7 +340,9 @@ public enum HouseRig {
             var t = h.transform.inverted().concatenating(place(h))
             if pose.lean != 0, let hp = hipPoint { t = t.concatenating(turn(pose.lean, about: hp)) }
             if pose.bob != 0 { t = t.concatenating(CGAffineTransform(translationX: 0, y: pose.bob)) }
-            for m in HouseHead.marks(spec, over: h, colours: colours) {
+            var head = HouseHead.marks(spec, over: h, colours: colours)
+            if style.horns { head += HouseHorns.marks(over: h, child: spec.child, colours: HouseHorns.colours(style.headColours)) }
+            for m in head {
                 var d = Draft(path: m.path, clip: nil, paint: m.paint, part: m.part, source: nil)
                 if !t.isIdentity { d.apply(t) }
                 out.append(d)
@@ -375,6 +381,17 @@ public enum HouseRig {
                 if !t.isIdentity { d.apply(t) }
                 d.clip = clip
                 out.append(d)
+            }
+            // the horns stand up out of the window: clipped only at the window's sides and foot
+            if let hc = rd.horns {
+                let w = rd.window, up = 3 * rd.radius
+                let hornClip = CGPath(rect: CGRect(x: w.minX, y: w.minY - up, width: w.width, height: w.height + up), transform: nil)
+                for m in HouseHorns.marks(centre: c, radius: rd.radius, colours: hc) {
+                    var d = Draft(path: m.path, clip: nil, paint: m.paint, part: "horns", source: nil)
+                    if !t.isIdentity { d.apply(t) }
+                    d.clip = hornClip
+                    out.append(d)
+                }
             }
         }
         var whole = CGAffineTransform.identity

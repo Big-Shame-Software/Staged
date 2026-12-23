@@ -89,7 +89,7 @@ enum HelpWindow {
     /// Help ▸ Credits: one entry for each bundled reel, read from its own file when the page opens. Nothing is typed in
     /// here, so a new reel credits itself. The film's name is set in italics when the reel gives it as "film".
     static func showCredits() {
-        var entries: [(title: String, credit: String, film: String)] = []
+        var entries: [ReelCredits.Entry] = []
         let files = (Bundle.main.urls(forResourcesWithExtension: "reel", subdirectory: nil) ?? [])
             + (Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? [])
             + Player.houseReels()
@@ -98,36 +98,16 @@ enum HelpWindow {
                   let top = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
                   top["scenes"] != nil else { continue }                       // only staging files are reels
             let title = StageRunner.field("title", path: url.path)
-            let credit = StageRunner.field("credit", path: url.path)
-            let film = StageRunner.field("film", path: url.path)
-            entries.append((title.isEmpty ? url.deletingPathExtension().lastPathComponent : title, credit, film))
+            entries.append(ReelCredits.Entry(title: title.isEmpty ? url.deletingPathExtension().lastPathComponent : title,
+                                             credit: StageRunner.field("credit", path: url.path),
+                                             film: StageRunner.field("film", path: url.path), notice: ReelCredits.notice(top: top)))
         }
-        // the starter set's packs (P3, D-0048): each pack's own title and credit, once
+        // the starter set's packs (P3, D-0048): each pack's own title and credit, once, with its reels' notice (D-0058)
         for pack in Library.bundledPacks {
-            guard let data = try? Data(contentsOf: pack.appendingPathComponent("pack.json")),
-                  let top = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-                  let title = top["title"] as? String, let credit = top["credit"] as? String,
-                  !entries.contains(where: { $0.title == title && $0.credit == credit }) else { continue }
-            entries.append((title, credit, ""))
+            if let e = ReelCredits.entry(pack: pack) { ReelCredits.add(e, to: &entries) }
         }
-        var body = "<h1>Credits</h1>\n<p>Each reel credits the work it is based on.</p>\n"
-        for e in entries {
-            var credit = escape(e.credit)
-            if !e.film.isEmpty { credit = credit.replacingOccurrences(of: escape(e.film), with: "<em>\(escape(e.film))</em>") }
-            body += "<h2>\(escape(e.title))</h2>\n<p>\(credit.isEmpty ? "No credit given." : credit)</p>\n"
-        }
-        if entries.isEmpty { body += "<p>No reels are bundled with this copy.</p>\n" }
-        // the lettering in reels (D-0049): its licence file is bundled beside the font
-        body += "<h2>Lettering</h2>\n<p>Balloons, cards and captions use Courier Prime, by The Courier Prime Project Authors, under the SIL Open Font License 1.1.</p>\n"
-        let html = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><style>"
-            + "body{font:15px/1.5 -apple-system,system-ui,sans-serif;margin:0;padding:28px 36px;background:Canvas;color:CanvasText}"
-            + "h1{font-size:26px;margin:0 0 12px}h2{font-size:18px;margin-top:24px}</style></head><body>\n"
-            + body + "</body></html>"
+        let html = ReelCredits.html(entries)
         openPage(title: "Credits") { $0.loadHTMLString(html, baseURL: nil) }
-    }
-
-    private static func escape(_ s: String) -> String {
-        s.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;")
     }
 
     /// Shows the Help window with the given load, creating the window the first time.

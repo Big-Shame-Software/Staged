@@ -1,0 +1,265 @@
+{
+ "format": "house-recipe/1",
+ "name": "Anna Maurrant",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#9d84b7",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 45,
+  "h": 115
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "barrel",
+   "name": "soft barrel",
+   "path": "M24 0H76Q100 12 100 52Q100 86 82 100H18Q0 86 0 52Q0 12 24 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "soft-ended stick",
+   "path": "M50 0Q100 0 100 12V88Q100 100 50 100Q0 100 0 88V12Q0 0 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "square block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe",
+   "name": "low round toe",
+   "path": "M0 0H45L60 29Q100 29 100 72V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare",
+   "name": "opening wedge",
+   "path": "M19 0H81L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bib",
+   "name": "round-bottom patch",
+   "path": "M0 0H100V81Q100 100 76 100H24Q0 100 0 81Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 487,
+     "y": 865,
+     "w": 28,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 501,
+      "y": 879
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "barrel",
+     "x": 484,
+     "y": 891,
+     "w": 33,
+     "h": 49,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.5,
+      "y": 915.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 513,
+     "y": 894,
+     "w": 9,
+     "h": 37,
+     "rotate": -12,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 514,
+      "y": 896
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 479,
+     "y": 894,
+     "w": 9,
+     "h": 38,
+     "rotate": 13,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 487,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 503,
+     "y": 933,
+     "w": 9,
+     "h": 43,
+     "rotate": -3,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 506.5,
+      "y": 936
+     }
+    },
+    {
+     "piece": "block",
+     "x": 488,
+     "y": 933,
+     "w": 9,
+     "h": 43,
+     "rotate": 4,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 494,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 505,
+     "y": 973,
+     "w": 15,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 506.5,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 487,
+     "y": 972,
+     "w": 15,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 494,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "flare",
+     "x": 478,
+     "y": 915,
+     "w": 45,
+     "h": 54,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500.5,
+      "y": 942
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bib",
+     "x": 492,
+     "y": 905,
+     "w": 17,
+     "h": 17,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500.5,
+      "y": 913.5
+     }
+    },
+    {
+     "piece": "flare",
+     "x": 485.5,
+     "y": 920,
+     "w": 30,
+     "h": 41,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500.5,
+      "y": 940.5
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin1",
+  "top": "bun"
+ }
+}

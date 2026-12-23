@@ -16,15 +16,19 @@ public final class HouseReel {
 
     public static let frames = ["open", "street", "room"]
     public static let times = ["day", "dawn", "sunset", "night", "storm", "dim", "lit"]
-    static let topKeys = ["format", "title", "credit", "needs", "catalogue", "places", "scenes", "opening", "notes"]
+    static let topKeys = ["format", "title", "credit", "needs", "catalogue", "places", "scenes", "opening", "notes", "rights"]
     static let placeKeys = ["frame", "time", "env", "room", "rain", "snowfall"]
-    static let sceneKeys = ["id", "title", "place", "time", "camera", "pieces", "actors", "start", "actions", "card", "captions", "shots"]
+    static let sceneKeys = ["id", "title", "place", "time", "camera", "pieces", "actors", "start", "actions", "card", "captions", "shots", "marks"]
     public static let pieceKeys = ["id", "use", "x", "y", "scale", "flip", "variant", "glow", "layer", "on", "sink", "skip", "solid", "lean", "head", "far"]
     public static let actorKeys = ["use", "scale", "variant", "head", "glow", "layer", "holds", "far", "driver"]
     public static let holdKeys = ["use", "hand", "glow"]
     public static let startKeys = ["on", "x"]
     public static let actionKeys = ["actor", "verb", "to", "seconds", "pose", "facing", "on", "what", "text", "offstage", "say", "caption",
-                                    "into", "from", "land"]
+                                    "into", "from", "land", "mark"]
+    /// A scene's `marks` entry's keys (FORMAT-2 §3.6, D-0058).
+    public static let markKeys = ["mark", "actor", "from", "to"]
+    /// The most characters of a `rights` notice; the opening card holds this many at a 16:9 view.
+    public static let maxNoticeChars = 400
     public static let cameraKeys = ["x", "y", "w", "fit", "pad"]
     /// A `shots` entry's keys (M5: only camera moves, FORMAT-2 §14.2), and a pan's.
     public static let shotKeys = ["at", "pan", "seconds"], panKeys = ["x", "y", "w"]
@@ -287,6 +291,8 @@ public final class HouseReel {
         var rides: [Ride] = []
         /// Camera moves, in the order they start (M5).
         var pans: [Pan] = []
+        /// The `horns` mark (D-0058): on which actor, from when until when, on the scene's own clock.
+        var marks: [Mark] = []
         /// Seconds before the scene's own clock starts: the opening's and the card's.
         var lead: Double { (opening?.seconds ?? 0) + (card?.seconds ?? 0) }
     }
@@ -312,6 +318,15 @@ public final class HouseReel {
     }
 
     /// A balloon on the scene's clock: said by an actor (an index into the plan's actors), or by a voice off one side.
+    /// A mark on an actor's head (FORMAT-2 §3.6): only `horns` in 1.0.
+    struct Mark: Equatable {
+        var actor: Int
+        var t0: Double, t1: Double
+    }
+
+    /// Whether actor `ai` wears the mark at scene time t.
+    static func marked(_ p: Plan, _ ai: Int, _ t: Double) -> Bool { p.marks.contains { $0.actor == ai && $0.t0 <= t && t < $0.t1 } }
+
     struct Balloon {
         var actor: Int?
         var side: HouseText.Side?
@@ -341,6 +356,8 @@ public final class HouseReel {
     public let licences: [String]
     /// The reel's `notes`, any JSON value: kept, never drawn and never a problem.
     public let reelNotes: Any?
+    /// The reel's `rights` notice (FORMAT-2 §6, D-0058), shown on its opening card and in Help ▸ Credits.
+    public let rightsNotice: String?
     let plans: [Plan]
     let recipes: [String: HouseRecipe]
 
@@ -371,6 +388,7 @@ public final class HouseReel {
         recipes = L.recipes
         licences = built.licences
         reelNotes = top["notes"]
+        rightsNotice = L.notice
     }
 
     /// The reel checked: its problems and fallbacks, and a draw of every scene's middle.
@@ -412,7 +430,7 @@ public final class HouseReel {
         // later: the world's background and the pieces don't change from frame to frame; their marks could be kept per scene
         let t = t0.isFinite ? max(0, t0) : 0
         var items = p.base
-        for a in p.actors {
+        for (ai, a) in p.actors.enumerated() {
             let s = state(a, t)
             items[a.index]["x"] = Double(s.pos.x)
             items[a.index]["y"] = Double(s.pos.y)
@@ -426,6 +444,7 @@ public final class HouseReel {
                 items[a.index]["holds"] = h.holds                       // nil removes it
             }
             if let k = lastSeg(a.segs, t), let l = a.segs[k].layer { items[a.index]["layer"] = Double(l) }
+            if marked(p, ai, t) { items[a.index]["_horns"] = HouseHornsOn() }
             // a flier (M6): its tilt, its LANDED look once down, and the height the frame is laid out for
             if let ly = a.layoutY {
                 items[a.index]["_layoutY"] = Double(ly)
@@ -442,7 +461,8 @@ public final class HouseReel {
                 guard a.recipe.rolls || a.flying else { continue }
                 let roll = a.recipe.rolls ? rolled(a, t) : 0
                 let riders = p.rides.filter { $0.vehicle == i && $0.t0 <= t && t < $0.t1 && $0.window != nil }
-                    .map { HouseRider(spec: $0.spec, colours: $0.colours, window: $0.window!, radius: $0.radius) }
+                    .map { HouseRider(spec: $0.spec, colours: $0.colours, window: $0.window!, radius: $0.radius,
+                                      horns: marked(p, $0.rider, t) ? HouseHorns.colours(nil) : nil) }
                 if roll != 0 || !riders.isEmpty {
                     items[a.index]["_vehicle"] = HouseVehicleFrame(roll: roll, facesLeft: a.vehicle?.facesLeft ?? false, riders: riders)
                 }
@@ -584,17 +604,20 @@ public final class HouseReel {
         if at < p.duration {
             for b in p.balloons where b.t0 <= at && at < b.t1 {
                 var spec = HouseText.BalloonSpec(text: b.text, thought: b.thought, head: nil, side: b.side)
+                if let ai = b.actor, marked(p, ai, at) { spec.horns = true }
                 if b.side == nil, let ai = b.actor, p.actors.indices.contains(ai), let rd = ride(p, ai, at) {
                     // inside a vehicle: the balloon points at the head in the window, or the vehicle's top
                     let v = p.actors[rd.vehicle], vs = state(v, at)
-                    let c = rd.window.map { CGPoint(x: $0.midX, y: $0.maxY - 2 * rd.radius) }
+                    let up = marked(p, ai, at) ? HouseHorns.rise * rd.radius / HouseHead.r0 : 0
+                    let c = rd.window.map { CGPoint(x: $0.midX, y: $0.maxY - 2 * rd.radius - up) }
                         ?? CGPoint(x: (v.spanL + v.spanR) / 2, y: v.recipe.ground + v.top)
                     spec.head = v.world(c, pos: vs.pos, flip: vs.flip)
                 } else if b.side == nil, let ai = b.actor, p.actors.indices.contains(ai) {
                     let a = p.actors[ai], s = state(a, at)
                     var drop: CGFloat = 0, bob: CGFloat = 0
                     if case .person(let q)? = s.pose { drop = q.drop; bob = q.bob }
-                    spec.head = CGPoint(x: s.pos.x + (s.flip ? a.hipR : a.hipL), y: s.pos.y + (a.top + drop + bob) * a.scale)
+                    let up = marked(p, ai, at) ? HouseHorns.lift(a.recipe, variants: a.variants) : 0
+                    spec.head = CGPoint(x: s.pos.x + (s.flip ? a.hipR : a.hipL), y: s.pos.y + (a.top - up + drop + bob) * a.scale)
                 }
                 balloons.append(spec)
             }
@@ -647,6 +670,8 @@ extension HouseReel {
         var recipes: [String: HouseRecipe] = [:]
         var failed: [String: String] = [:]
         var dirs: [URL] = []
+        /// The reel's `rights` notice, read (D-0058).
+        var notice: String? = nil
 
         init(reelDir: URL) { self.reelDir = reelDir }
 
@@ -713,6 +738,15 @@ extension HouseReel {
                 }
             }
             if let ov = top["opening"], !plans.isEmpty, let c = card(ov, what: "opening", prefix: "") { plans[0].opening = c }
+            // the rights notice (FORMAT-2 §6, D-0058): on the opening card, or on a plain one with the reel's title
+            if let rv = top["rights"] { notice = rights(rv) }
+            if let n = notice, !plans.isEmpty {
+                let t = (top["title"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                var c = plans[0].opening ?? HouseCard(title: String((t.isEmpty ? "Notice" : t).prefix(HouseText.maxTitleChars)))
+                c.notice = n
+                c.seconds = max(c.seconds, HouseText.readingSeconds(([c.title] + c.lines + [n]).joined(separator: " ")))
+                plans[0].opening = c
+            }
             // licences: every drawing a kept item uses, in first-use order
             var lic: [String] = []
             for p in plans {
@@ -728,6 +762,56 @@ extension HouseReel {
         }
 
         // MARK: text: cards, captions, and whether balloons fit (D1)
+
+        /// A mark's name as a problem quotes it.
+        static func markName(_ v: Any) -> String { (v as? String).map { "\"\($0)\"" } ?? "(not text)" }
+
+        /// A scene's `marks` read (FORMAT-2 §3.6): each names a mark, an actor in the scene with a house head, and its
+        /// times on the scene's clock (from 0 and to the scene's end when left out). Times outside the scene are
+        /// reported and cut to it; a mark that is then empty is left out.
+        mutating func sceneMarks(_ v: Any, scene id: String, actors: [Actor], end: Double, headless: (Int) -> Bool) -> [Mark] {
+            let sl = "scene \(id)"
+            guard let list = v as? [Any] else { problem("\(sl): marks must be a list; there are no marks"); return [] }
+            if list.count > HouseReel.maxItems { problem("\(sl): a scene has at most \(HouseReel.maxItems) marks; the rest are left out") }
+            var out: [Mark] = []
+            for (i, raw) in list.prefix(HouseReel.maxItems).enumerated() {
+                let label = "\(sl) mark \(i + 1)"
+                guard let d = raw as? [String: Any] else { problem("\(label): must be a block of fields; it is left out"); continue }
+                for k in d.keys.sorted() where !HouseReel.markKeys.contains(k) { problem("\(label): \"\(k)\" is not used here; it is ignored") }
+                guard let mv = d["mark"], let ms = mv as? String, HouseHorns.resolve(ms) != nil else {
+                    problem("\(label): mark \(d["mark"].map(Self.markName) ?? "is missing;") is not a mark (only horns, also read as devil-ears or anti-halo); it is left out"); continue
+                }
+                guard let who = d["actor"] as? String, let ai = actors.firstIndex(where: { $0.name == who }) else {
+                    problem("\(label): actor \((d["actor"] as? String) ?? "") is not an actor in this scene; it is left out"); continue
+                }
+                if headless(ai) { problem("\(label): \(who) has no house head for the mark; it is left out"); continue }
+                var t0 = 0.0, t1 = end
+                if let f = d["from"] { if let n = num(f), n.isFinite { t0 = Double(n) } else { problem("\(label): from must be a number; it is left out"); continue } }
+                if let f = d["to"] { if let n = num(f), n.isFinite { t1 = Double(n) } else { problem("\(label): to must be a number; it is left out"); continue } }
+                func g(_ x: Double) -> String { String(format: "%g", (x * 10).rounded() / 10) }
+                if t0 < 0 || t1 > end {
+                    problem("\(label): from \(g(t0)) to \(g(t1)) runs outside the scene (0 to \(g(end)) seconds); it is cut to the scene")
+                    t0 = max(0, t0); t1 = min(end, t1)
+                }
+                guard t1 > t0 else { problem("\(label): to must be after from, inside the scene; it is left out"); continue }
+                out.append(Mark(actor: ai, t0: t0, t1: t1))
+            }
+            return out
+        }
+
+        /// The reel's `rights` read: its notice, trimmed and at most `maxNoticeChars`; nil (reported) without one.
+        mutating func rights(_ v: Any) -> String? {
+            guard let d = v as? [String: Any] else { problem("rights must be a block of fields; there is no notice"); return nil }
+            for k in d.keys.sorted() where k != "notice" { problem("rights \"\(k)\" is not used here; it is ignored") }
+            guard let n = (d["notice"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines), !n.isEmpty else {
+                problem("rights needs a notice (text that is not empty); there is no notice"); return nil
+            }
+            if n.count > HouseReel.maxNoticeChars {
+                problem("the rights notice is longer than \(HouseReel.maxNoticeChars) characters; the rest is left out")
+                return String(n.prefix(HouseReel.maxNoticeChars))
+            }
+            return n
+        }
 
         /// A card (a scene's `card`, or the reel's `opening`) read; nil (reported) when there is no card.
         mutating func card(_ v: Any, what: String, prefix: String) -> HouseCard? {
@@ -1290,6 +1374,7 @@ extension HouseReel {
             for name in voices.keys.sorted() {
                 var t = 0.0
                 for act in parseActions(name: name, recipe: nil, voices[name]!, scene: id, actorNames: names) {
+                    if act.mark { problem("scene \(id) actor \(name) action \(act.n): \(name) is not in the scene, so the mark has no head to go on; it is ignored") }
                     for p in act.balloon { balloons.append(Balloon(actor: nil, side: act.offstage, thought: act.think, text: p.text, t0: t + p.from, t1: t + p.to)) }
                     t += act.secs
                 }
@@ -1302,6 +1387,18 @@ extension HouseReel {
             var caps = riding
             if let cv = s["captions"] { caps += captions(cv, scene: sl, end: duration) }
             caps = caps.enumerated().sorted { ($0.element.t0, $0.offset) < ($1.element.t0, $1.offset) }.map(\.element)
+
+            // marks (FORMAT-2 §3.6, D-0058): an action's for its length, and the scene's own list
+            var marks: [Mark] = []
+            func headless(_ ai: Int) -> Bool { !(actors[ai].recipe.isPerson && actors[ai].recipe.houseHead != nil) }
+            for (ai, list) in parsed.enumerated() {
+                for act in list where act.mark && !sim.excluded.contains(sim.key(actors[ai], act.n)) {
+                    if headless(ai) { problem("scene \(id) actor \(actors[ai].name) action \(act.n): \(actors[ai].name) has no house head for the mark; it is ignored"); continue }
+                    guard let t0 = actors[ai].segs.first(where: { $0.n == act.n })?.t0 else { continue }
+                    marks.append(Mark(actor: ai, t0: t0, t1: t0 + act.secs))
+                }
+            }
+            if let mv = s["marks"] { marks += sceneMarks(mv, scene: id, actors: actors, end: duration, headless: headless) }
 
             // the camera
             var camera: [String: Any]? = nil
@@ -1336,7 +1433,7 @@ extension HouseReel {
                 let template = try HouseScene(json: ["format": HouseScene.format, "scene": sc])
                 var plan = Plan(id: id, title: "", duration: duration, template: template, base: base, actors: actors, hasCamera: camera != nil,
                                 hidden: played.hidden.map { (index: infos[$0.piece].base, from: $0.t, skip: infos[$0.piece].skipAll) },
-                                card: sceneCard, balloons: balloons, captions: caps, rides: played.rides)
+                                card: sceneCard, balloons: balloons, captions: caps, rides: played.rides, marks: marks)
                 if let sv = s["shots"] { shots(sv, into: &plan, scene: sl, pieces: infos) }
                 return plan
             } catch { problem("\(sl): \(error); the scene is left out"); return nil }
@@ -1572,6 +1669,10 @@ extension HouseReel {
                 if recipe == nil {
                     for k in ["pose", "facing", "to"] where d[k] != nil { problem("\(label): an offstage voice is not drawn; \"\(k)\" is ignored") }
                 }
+                if let mv = d["mark"] {
+                    if let ms = mv as? String, HouseHorns.resolve(ms) != nil { act.mark = true }
+                    else { problem("\(label): mark \(Self.markName(mv)) is not a mark (only horns, also read as devil-ears or anti-halo); it is ignored") }
+                }
                 if textVerb {
                     if let ov = d["offstage"] {
                         if let o = ov as? String, let side = HouseText.Side(rawValue: o) { act.offstage = side }
@@ -1750,6 +1851,7 @@ extension HouseReel {
         var rung: Int? = nil                    // the rung a climb's hands end on, from 1 (nil: the top)
         var fly: FlyTo? = nil                   // where a fly goes (M6)
         var land = false                        // a fly that ends on the ground
+        var mark = false                        // the horns mark for the action's length (D-0058)
     }
 
     /// Where a fly goes (M6): a point in the picture, or off one of its edges.

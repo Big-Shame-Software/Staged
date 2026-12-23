@@ -2,8 +2,8 @@ import XCTest
 import CryptoKit
 @testable import StageCore
 
-/// The starter set (P3, D-0048): Plan 9's pack, bundled in Resources/Packs and read in place; the shelf showing it with
-/// Staged 1.0's three reels and no house reels; and scripts/bundle-packs.py, which refuses licensed packs and manifest
+/// The starter set (P3, D-0048; chunk 7b, D-0058): Plan 9's and Street Scene's packs, bundled in Resources/Packs and
+/// read in place; the shelf showing them with Staged 1.0's three reels and no house reels; and scripts/bundle-packs.py, which refuses licensed packs and manifest
 /// mismatches. Changed copies and stores are made under the temporary folder; the bundled pack is never written.
 final class StarterSetTests: XCTestCase {
     static let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
@@ -13,7 +13,9 @@ final class StarterSetTests: XCTestCase {
     static let fixtures = repo.appendingPathComponent("Tests/packs")
     static let productions = repo.appendingPathComponent("Tests/house/productions")
     static let script = repo.appendingPathComponent("scripts/bundle-packs.py")
-    static let starterTitles = ["Plan 9 from Outer Space", "The Cabin on the Cliff", "The Last Roll", "The Window"]
+    static let streetScene = resources.appendingPathComponent("Packs/Street Scene.stagedreel")
+    static let starterTitles = ["Plan 9 from Outer Space", "Street Scene", "The Cabin on the Cliff", "The Last Roll", "The Window"]
+    static let starterPacks = ["Plan 9 from Outer Space.stagedreel", "Street Scene.stagedreel"]
 
     var temps: [URL] = []
     override func tearDown() {
@@ -101,10 +103,41 @@ final class StarterSetTests: XCTestCase {
         let top = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: Self.bundled.appendingPathComponent("pack.json"))) as? [String: Any])
         XCTAssertTrue(top["licence"] is NSNull, "the bundled pack must say \"licence\": null")
         XCTAssertEqual(report.drawings.count, 25)
-        // only Plan 9 ships in the app: Resources/Packs holds exactly this pack
+        // Plan 9 and Street Scene ship in the app: Resources/Packs holds exactly these two packs
         let names = try FileManager.default.contentsOfDirectory(atPath: Self.bundled.deletingLastPathComponent().path)
-            .filter { !$0.hasPrefix(".") }
-        XCTAssertEqual(names, ["Plan 9 from Outer Space.stagedreel"])
+            .filter { !$0.hasPrefix(".") }.sorted()
+        XCTAssertEqual(names, Self.starterPacks)
+    }
+
+    /// Street Scene (chunk 7, D-0021 to D-0023): unlicensed, four lengths, every reel with D-0022's notice, and its
+    /// stock the app's own house stock byte for byte.
+    func testStreetSceneIsBundledUnlicensedWithItsNotice() throws {
+        let report = ReelPack.check(Self.streetScene)
+        XCTAssertTrue(report.ok, report.problems.joined(separator: "; "))
+        let info = try XCTUnwrap(report.info)
+        XCTAssertEqual(info.id, "street-scene")
+        XCTAssertEqual(info.version, 2)
+        XCTAssertNil(info.licence)
+        XCTAssertEqual(info.lengths.map(\.length), ["trailer", "summary", "abridged", "full"])
+        XCTAssertEqual(info.lengths.map(\.spoilers), [false, true, true, true])
+        XCTAssertEqual(report.drawings.count, 39)
+        for l in info.lengths {
+            let r = try HouseReel(path: Self.streetScene.appendingPathComponent(l.reel).path)
+            XCTAssertEqual(r.problems, [], l.length)
+            XCTAssertEqual(r.rightsNotice, Self.d22, l.length)
+            XCTAssertEqual(r.plans[0].opening?.notice, Self.d22, l.length)
+            XCTAssertEqual(r.plans[0].opening?.title, "Street Scene", l.length)
+            XCTAssertEqual(r.plans[0].opening?.lines, ["This 1929 play has bigoted remarks of its time.", "Each is marked with red horns on the speaker."], l.length)
+        }
+        XCTAssertEqual(ReelCredits.entry(pack: Self.streetScene)?.notice, Self.d22)
+        // the trailer, with its opening card timed as Staged times it, stays within a trailer's 120 s
+        let trailer = try HouseReel(path: Self.streetScene.appendingPathComponent("reels/trailer.reel").path)
+        XCTAssertLessThanOrEqual((0..<trailer.sceneCount).map { trailer.duration(scene: $0) }.reduce(0, +), 120)
+        let house = Self.repo.appendingPathComponent("Tests/house/catalogue/recipes")
+        for d in report.drawings where d.share == .stock {
+            XCTAssertEqual(try Data(contentsOf: Self.streetScene.appendingPathComponent("catalogue/recipes/\(d.id).json")),
+                           try Data(contentsOf: house.appendingPathComponent("\(d.id).json")), d.id)
+        }
     }
 
     /// A bundled pack's stock is the app's own house stock, byte for byte (§13.3: one drawing per stock id), and no
@@ -152,25 +185,25 @@ final class StarterSetTests: XCTestCase {
 
     // MARK: the shelf
 
-    /// The owner kept House stock on the shelf as a showcase (P3 deck): the app's shelf is Plan 9, the three 1.0 reels
+    /// The owner kept House stock on the shelf as a showcase (P3 deck): the app's shelf is Plan 9, Street Scene, the three 1.0 reels
     /// and House stock, and no other house reel.
-    func testTheAppsShelfIsPlan9The1_0ReelsAndHouseStock() throws {
+    func testTheAppsShelfIsPlan9StreetSceneThe1_0ReelsAndHouseStock() throws {
         let r = try appResources()
         XCTAssertEqual(ReelShelf.showcase, ["stock.reel"])
         let (reels, packs) = ReelShelf.starter(resources: r)
         XCTAssertEqual(reels.map(\.lastPathComponent), ["the-cabin-on-the-cliff.reel", "the-last-roll.reel", "the-window.reel", "stock.reel"])
-        XCTAssertEqual(packs.map(\.lastPathComponent), ["Plan 9 from Outer Space.stagedreel"])
+        XCTAssertEqual(packs.map(\.lastPathComponent), Self.starterPacks)
         let shelf = ReelShelf.load(bundledReels: reels, bundledPacks: packs, storeRoot: nil)
         XCTAssertEqual(shelf.map(\.title), ["House stock"] + Self.starterTitles)
         XCTAssertEqual(shelf.filter { $0.reel.path.contains("/productions/") }.map(\.reel.lastPathComponent), ["stock.reel"])
         XCTAssertTrue(shelf.allSatisfy { $0.kind == .bundled && !$0.removable && !$0.outside })
     }
 
-    func testWithoutAShowcaseTheShelfIsPlan9AndThe1_0ReelsOnly() throws {
+    func testWithoutAShowcaseTheShelfIsThePacksAndThe1_0ReelsOnly() throws {
         let r = try appResources()
         let (reels, packs) = ReelShelf.starter(resources: r, showcase: [])
         XCTAssertEqual(reels.map(\.lastPathComponent), ["the-cabin-on-the-cliff.reel", "the-last-roll.reel", "the-window.reel"])
-        XCTAssertEqual(packs.map(\.lastPathComponent), ["Plan 9 from Outer Space.stagedreel"])
+        XCTAssertEqual(packs.map(\.lastPathComponent), Self.starterPacks)
         let shelf = ReelShelf.load(bundledReels: reels, bundledPacks: packs, storeRoot: nil)
         XCTAssertEqual(shelf.map(\.title), Self.starterTitles)
         XCTAssertFalse(shelf.contains { $0.reel.path.contains("/productions/") }, "no house reel is on the shelf")
@@ -289,6 +322,74 @@ final class StarterSetTests: XCTestCase {
         XCTAssertEqual(listing(to), before)
     }
 
+    /// A copy of a pack with one reel changed by `edit` (and pack.json by `info`), MANIFEST.json brought up to date.
+    func editedReelCopy(_ src: URL, in folder: URL, name: String, reel: String, info: (inout [String: Any]) -> Void = { _ in },
+                        _ edit: (inout [String: Any]) -> Void) throws -> URL {
+        let dst = try editedCopy(src, in: folder, name: name, info)
+        let reelURL = dst.appendingPathComponent(reel)
+        var top = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: reelURL)) as? [String: Any])
+        edit(&top)
+        try JSONSerialization.data(withJSONObject: top, options: [.prettyPrinted, .sortedKeys]).write(to: reelURL)
+        let manURL = dst.appendingPathComponent("MANIFEST.json")
+        var man = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: manURL)) as? [String: Any])
+        var files = try XCTUnwrap(man["files"] as? [String: String])
+        files[reel] = try XCTUnwrap(ReelPack.sha256(of: reelURL.path))
+        man["files"] = files
+        try JSONSerialization.data(withJSONObject: man, options: [.prettyPrinted, .sortedKeys]).write(to: manURL)
+        return dst
+    }
+
+    static let d22 = "Adapted from Street Scene (1929) by Elmer Rice, which is in the public domain in the United States. It may still be under copyright elsewhere, including the UK and the EU, until the end of 2037. Check its status where you live before you share or show this reel."
+
+    func testTheScriptSparesOnlyAReelsOwnRightsNotice() throws {
+        // D-0058: a reel's top-level rights.notice may say "copyright" (D-0022's wording); nothing else may
+        let tmp = try tempFolder()
+        let from = tmp.appendingPathComponent("from", isDirectory: true), to = tmp.appendingPathComponent("to", isDirectory: true)
+        try FileManager.default.createDirectory(at: from, withIntermediateDirectories: true)
+        let src = Self.fixtures.appendingPathComponent("plan-9.stagedreel"), reel = "reels/trailer.reel"
+        _ = try editedReelCopy(src, in: from, name: "notice.stagedreel", reel: reel) { $0["rights"] = ["notice": Self.d22] }
+        var r = try runScript(["--from", from.path, "--to", to.path, "notice"])
+        XCTAssertEqual(r.status, 0, r.output)
+        XCTAssertTrue(r.output.contains("bundled: notice.stagedreel"), r.output)
+
+        // the same notice, and "copyright" in another field of the same reel: refused
+        _ = try editedReelCopy(src, in: from, name: "elsewhere.stagedreel", reel: reel) {
+            $0["rights"] = ["notice": Self.d22]; $0["notes"] = "Copyright 2026 somebody."
+        }
+        r = try runScript(["--from", from.path, "--to", to.path, "elsewhere"])
+        XCTAssertEqual(r.status, 1, r.output)
+        XCTAssertTrue(r.output.contains("\(reel): mentions a licence or rights (\"copyright\")"), r.output)
+
+        // the notice's own text a second time, elsewhere: one copy is spared, the other is still read
+        _ = try editedReelCopy(src, in: from, name: "twice.stagedreel", reel: reel) {
+            $0["rights"] = ["notice": Self.d22]; $0["notes"] = Self.d22
+        }
+        XCTAssertEqual(try runScript(["--from", from.path, "--to", to.path, "twice"]).status, 1)
+
+        // a rights block anywhere but the top of the reel is not spared
+        _ = try editedReelCopy(src, in: from, name: "nested.stagedreel", reel: reel) {
+            var sc = $0["scenes"] as! [[String: Any]]; sc[0]["rights"] = ["notice": Self.d22]; $0["scenes"] = sc
+        }
+        XCTAssertEqual(try runScript(["--from", from.path, "--to", to.path, "nested"]).status, 1)
+
+        // the word in pack.json is still refused, notice or not
+        _ = try editedReelCopy(src, in: from, name: "packjson.stagedreel", reel: reel, info: { $0["credit"] = "Copyright elsewhere." }) {
+            $0["rights"] = ["notice": Self.d22]
+        }
+        r = try runScript(["--from", from.path, "--to", to.path, "packjson"])
+        XCTAssertEqual(r.status, 1, r.output)
+        XCTAssertTrue(r.output.contains("pack.json: mentions a licence or rights (\"copyright\")"), r.output)
+
+        // and a pack with a licence is still refused, notice or not
+        _ = try editedReelCopy(src, in: from, name: "licensed.stagedreel", reel: reel, info: { $0["licence"] = "CC BY-NC-SA 4.0" }) {
+            $0["rights"] = ["notice": Self.d22]
+        }
+        r = try runScript(["--from", from.path, "--to", to.path, "licensed"])
+        XCTAssertEqual(r.status, 1, r.output)
+        XCTAssertTrue(r.output.contains("pack.json names a licence (CC BY-NC-SA 4.0)"), r.output)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: to.path), ["notice.stagedreel"], "only the first was bundled")
+    }
+
     func testTheScriptRefusesALicenceNamedInWordsOrAHiddenDuplicateKey() throws {
         let tmp = try tempFolder()
         let from = tmp.appendingPathComponent("from", isDirectory: true), to = tmp.appendingPathComponent("to", isDirectory: true)
@@ -347,6 +448,6 @@ final class StarterSetTests: XCTestCase {
     func testTheRepositorysBundledPacksVerify() throws {
         let r = try runScript(["--verify"])
         XCTAssertEqual(r.status, 0, r.output)
-        XCTAssertTrue(r.output.contains("verify: 1 pack(s), 0 refused"), r.output)
+        XCTAssertTrue(r.output.contains("verify: 2 pack(s), 0 refused"), r.output)
     }
 }

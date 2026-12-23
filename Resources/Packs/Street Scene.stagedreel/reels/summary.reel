@@ -1,0 +1,1964 @@
+{
+ "format": "staging/2",
+ "title": "Street Scene (summary)",
+ "credit": "HouseStyle's sample production of Street Scene, from the play by Elmer Rice, which is in the public domain in the United States.",
+ "rights": {
+  "notice": "Adapted from Street Scene (1929) by Elmer Rice, which is in the public domain in the United States. It may still be under copyright elsewhere, including the UK and the EU, until the end of 2037. Check its status where you live before you share or show this reel."
+ },
+ "opening": {
+  "title": "Street Scene",
+  "lines": [
+   "This 1929 play has bigoted remarks of its time.",
+   "Each is marked with red horns on the speaker."
+  ],
+  "seconds": 27.9
+ },
+ "catalogue": "../catalogue",
+ "places": {
+  "u10": {
+   "frame": "street",
+   "time": "night"
+  },
+  "u31": {
+   "frame": "street",
+   "time": "day"
+  },
+  "u33": {
+   "frame": "street",
+   "time": "day"
+  },
+  "u41": {
+   "frame": "street",
+   "time": "day"
+  },
+  "u44": {
+   "frame": "street",
+   "time": "day"
+  }
+ },
+ "scenes": [
+  {
+   "id": "u10",
+   "title": "Sankey Stops the Dance",
+   "place": "u10",
+   "camera": {
+    "x": -57.5,
+    "y": 817.8,
+    "w": 1915.0
+   },
+   "pieces": [
+    {
+     "id": "place-right",
+     "use": "street-scene/settings/warehouse-corner",
+     "x": 1316,
+     "y": 1450
+    },
+    {
+     "id": "place-left",
+     "use": "street-scene/settings/brick-tenement",
+     "x": 540,
+     "y": 1450,
+     "variant": "LIT"
+    },
+    {
+     "id": "place",
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450,
+     "variant": "LIT"
+    },
+    {
+     "id": "place-ash-can",
+     "use": "stock/settings/ash-can",
+     "x": 800,
+     "y": 1660
+    },
+    {
+     "id": "place-garbage-can",
+     "use": "stock/settings/garbage-can",
+     "x": 858,
+     "y": 1664
+    },
+    {
+     "id": "place-lamp-post",
+     "use": "stock/settings/lamp-post",
+     "x": 1400,
+     "y": 1655,
+     "variant": "LIT",
+     "glow": true
+    }
+   ],
+   "actors": {
+    "sankey": {
+     "use": "street-scene/cast/steve-sankey"
+    },
+    "mrs-maurrant": {
+     "use": "street-scene/cast/anna-maurrant"
+    },
+    "maurrant": {
+     "use": "street-scene/cast/frank-maurrant"
+    },
+    "lippo": {
+     "use": "street-scene/cast/filippo-fiorentino"
+    },
+    "willie": {
+     "use": "street-scene/cast/willie-maurrant"
+    },
+    "mrs-jones": {
+     "use": "street-scene/cast/emma-jones"
+    },
+    "sam": {
+     "use": "street-scene/cast/sam-kaplan"
+    },
+    "mrs-fiorentino": {
+     "use": "street-scene/cast/greta-fiorentino"
+    }
+   },
+   "start": {
+    "sankey": [
+     -150,
+     1680
+    ],
+    "mrs-maurrant": [
+     712,
+     1680
+    ],
+    "maurrant": [
+     824,
+     1680
+    ],
+    "lippo": [
+     936,
+     1680
+    ],
+    "willie": [
+     1950,
+     1680
+    ],
+    "mrs-jones": [
+     1160,
+     1680
+    ],
+    "sam": [
+     1272,
+     1680
+    ],
+    "mrs-fiorentino": [
+     1384,
+     1680
+    ]
+   },
+   "actions": [
+    {
+     "actor": "sankey",
+     "verb": "enter",
+     "seconds": 9.4,
+     "to": [
+      600,
+      1680
+     ]
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "stand",
+     "seconds": 9.4
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "Look out! You\u2019re blocking traffic!",
+     "seconds": 4.0
+    },
+    {
+     "actor": "sankey",
+     "verb": "stand",
+     "seconds": 4.0
+    },
+    {
+     "actor": "sankey",
+     "verb": "say",
+     "text": "I see you\u2019re having a little dance.",
+     "seconds": 4.0
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 17.4
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "sankey",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "sankey",
+     "verb": "say",
+     "text": "Say, go right ahead. Don\u2019t let me stop you.",
+     "seconds": 4.6
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 4.6
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "Oh, that\u2019s all right. I guess we\u2019ve danced about enough.",
+     "seconds": 5.5
+    },
+    {
+     "actor": "sankey",
+     "verb": "stand",
+     "seconds": 5.5
+    },
+    {
+     "actor": "sankey",
+     "verb": "say",
+     "text": "It\u2019s a pretty hot night for dancing.",
+     "seconds": 4.1
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 4.1
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "Yes, it is.",
+     "seconds": 2.3
+    },
+    {
+     "actor": "sankey",
+     "verb": "stand",
+     "seconds": 2.3
+    },
+    {
+     "actor": "sankey",
+     "verb": "say",
+     "text": "Well, I got to be going along. Good night, folks.",
+     "seconds": 5.0
+    },
+    {
+     "actor": "lippo",
+     "verb": "stand",
+     "seconds": 39.9
+    },
+    {
+     "actor": "lippo",
+     "verb": "say",
+     "text": "Stop the music, Margherita!",
+     "seconds": 3.5
+    },
+    {
+     "actor": "sankey",
+     "verb": "stand",
+     "seconds": 3.5
+    },
+    {
+     "actor": "sankey",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 43.4
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "Who\u2019s that bird?",
+     "seconds": 2.7
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 12.2
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "Why, that\u2019s Mr. Sankey. He\u2019s the milk-collector.",
+     "seconds": 5.0
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 5.0
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "Oh, he is, is he? Well, what\u2019s he hanging around here for?",
+     "seconds": 5.7
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 5.7
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "Well, he lives just down the block, somewhere.",
+     "seconds": 4.8
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "stand",
+     "seconds": 49.2
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "He\u2019s just been down to the drug-store, getting some ginger-ale for his wife.",
+     "seconds": 7.0
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 11.8
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "Yeah? Well, what I want to know is, why ain\u2019t Rose home yet?",
+     "seconds": 5.8
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 12.8
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "I told you, Frank\u2014",
+     "seconds": 2.8
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 2.8
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "I know all about what you told me. What I\u2019m saying is, you oughta be looking after your kids, instead of doing so much dancing.",
+     "seconds": 10.6
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 10.6
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "Why, it\u2019s the first time I\u2019ve danced, in I don\u2019t know when.",
+     "seconds": 5.8
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 5.8
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "That\u2019s all right, about that. But I want them home, instead of batting around the streets, hear me?",
+     "seconds": 8.6
+    },
+    {
+     "actor": "willie",
+     "verb": "stand",
+     "seconds": 103.2
+    },
+    {
+     "actor": "willie",
+     "verb": "enter",
+     "seconds": 11.3,
+     "to": [
+      1048,
+      1680
+     ]
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 19.9
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "Why, Willie, what\u2019s the matter?",
+     "seconds": 3.8,
+     "to": "willie"
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "Have you been fighting again?",
+     "seconds": 3.6
+    },
+    {
+     "actor": "willie",
+     "verb": "stand",
+     "seconds": 7.4
+    },
+    {
+     "actor": "willie",
+     "verb": "say",
+     "text": "Well, that big bum ain\u2019t gonna say that to me. I\u2019ll knock the stuffings out of him, that\u2019s what I\u2019ll do!",
+     "seconds": 9.0
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 27.7
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "Who\u2019s been saying things to you?",
+     "seconds": 3.8
+    },
+    {
+     "actor": "willie",
+     "verb": "stand",
+     "seconds": 3.8
+    },
+    {
+     "actor": "willie",
+     "verb": "say",
+     "text": "That big bum, Joe Connolly, that\u2019s who!",
+     "seconds": 4.3
+    },
+    {
+     "actor": "willie",
+     "verb": "say",
+     "text": "I\u2019ll knock his goddam eye out, next time!",
+     "seconds": 4.5
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 21.6
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "Willie!",
+     "seconds": 2.0,
+     "to": "willie"
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 10.8
+    },
+    {
+     "actor": "maurrant",
+     "verb": "take",
+     "seconds": 2.0
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "Shut up your swearing, do you hear?\u2014or I\u2019ll give you something to bawl for. What did he say to you, huh? What did he say to you?",
+     "seconds": 10.7
+    },
+    {
+     "actor": "willie",
+     "verb": "stand",
+     "seconds": 14.7
+    },
+    {
+     "actor": "willie",
+     "verb": "say",
+     "text": "Ow! Leggo my arm!",
+     "seconds": 2.8
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 15.5
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "What difference does it make what a little street-loafer like that says?",
+     "seconds": 6.7
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 9.5
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "Nobody\u2019s asking you!",
+     "seconds": 3.0
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "What did he say?",
+     "seconds": 2.7
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "G\u2019wan up to bed now, and don\u2019t let me hear no more out of you.",
+     "seconds": 6.0
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "G\u2019wan now. Beat it!",
+     "seconds": 2.9
+    },
+    {
+     "actor": "willie",
+     "verb": "stand",
+     "seconds": 21.3
+    },
+    {
+     "actor": "willie",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 15.6
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "Wait, Willie, I\u2019ll go with you.",
+     "seconds": 3.8,
+     "to": "willie"
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "Are you coming up, Frank?",
+     "seconds": 3.3
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 8.1
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "No I ain\u2019t. I\u2019m going around to Callahan\u2019s for a drink, and if Rose ain\u2019t home, when I get back, there\u2019s gonna be trouble.",
+     "seconds": 10.3
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 11.3
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "Well, good night, all.",
+     "seconds": 3.1
+    },
+    {
+     "actor": "lippo",
+     "verb": "stand",
+     "seconds": 161.4
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "stand",
+     "seconds": 135.2
+    },
+    {
+     "actor": "sam",
+     "verb": "stand",
+     "seconds": 204.8
+    },
+    {
+     "actor": "mrs-fiorentino",
+     "verb": "stand",
+     "seconds": 204.8
+    }
+   ]
+  },
+  {
+   "id": "u31",
+   "title": "Come Up",
+   "place": "u31",
+   "camera": {
+    "x": -57.5,
+    "y": 1136.4,
+    "w": 1348.6
+   },
+   "pieces": [
+    {
+     "id": "place-right",
+     "use": "street-scene/settings/warehouse-corner",
+     "x": 1316,
+     "y": 1450
+    },
+    {
+     "id": "place-left",
+     "use": "street-scene/settings/brick-tenement",
+     "x": 540,
+     "y": 1450
+    },
+    {
+     "id": "place",
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450
+    },
+    {
+     "id": "place-ash-can",
+     "use": "stock/settings/ash-can",
+     "x": 800,
+     "y": 1660
+    },
+    {
+     "id": "place-garbage-can",
+     "use": "stock/settings/garbage-can",
+     "x": 858,
+     "y": 1664
+    },
+    {
+     "id": "place-lamp-post",
+     "use": "stock/settings/lamp-post",
+     "x": 1400,
+     "y": 1655
+    }
+   ],
+   "actors": {
+    "sankey": {
+     "use": "street-scene/cast/steve-sankey"
+    },
+    "mrs-maurrant": {
+     "use": "street-scene/cast/anna-maurrant"
+    },
+    "sam": {
+     "use": "street-scene/cast/sam-kaplan"
+    }
+   },
+   "start": {
+    "sankey": [
+     -150,
+     1680
+    ],
+    "mrs-maurrant": [
+     900,
+     1680
+    ],
+    "sam": [
+     1200,
+     1680
+    ]
+   },
+   "actions": [
+    {
+     "actor": "sankey",
+     "verb": "enter",
+     "seconds": 9.4,
+     "to": [
+      600,
+      1680
+     ]
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "sankey",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 9.4
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "Come up.",
+     "seconds": 2.1
+    },
+    {
+     "actor": "sankey",
+     "verb": "stand",
+     "seconds": 2.1
+    },
+    {
+     "actor": "sankey",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "sankey",
+     "verb": "say",
+     "text": "Now?",
+     "seconds": 2.0
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 3.0
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "Yes. I got to talk to you.",
+     "seconds": 3.4
+    },
+    {
+     "actor": "sankey",
+     "verb": "stand",
+     "seconds": 3.4
+    },
+    {
+     "actor": "sankey",
+     "verb": "say",
+     "text": "Is it all right?",
+     "seconds": 2.7
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 2.7
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "Yes. He\u2019s gone to Stamford.",
+     "seconds": 3.5
+    },
+    {
+     "actor": "sankey",
+     "verb": "stand",
+     "seconds": 3.5
+    },
+    {
+     "actor": "sankey",
+     "verb": "say",
+     "text": "How about later?",
+     "seconds": 2.7
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 2.7
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "No. Rose\u2019ll be home in a hour. She\u2019s not working to-day.",
+     "seconds": 5.5
+    },
+    {
+     "actor": "sankey",
+     "verb": "stand",
+     "seconds": 5.5
+    },
+    {
+     "actor": "sankey",
+     "verb": "say",
+     "text": "All right.",
+     "seconds": 2.3
+    },
+    {
+     "actor": "sam",
+     "verb": "stand",
+     "seconds": 35.6
+    }
+   ],
+   "card": {
+    "title": "The neighbors are sure Mrs. Maurrant and Sankey are lovers.",
+    "lines": [
+     "Next morning, her husband sets out for Stamford."
+    ],
+    "seconds": 9.3
+   }
+  },
+  {
+   "id": "u33",
+   "title": "The Shooting",
+   "place": "u33",
+   "camera": {
+    "x": 542.5,
+    "y": 1360.1,
+    "w": 920.5
+   },
+   "pieces": [
+    {
+     "id": "place-right",
+     "use": "street-scene/settings/warehouse-corner",
+     "x": 1316,
+     "y": 1450
+    },
+    {
+     "id": "place-left",
+     "use": "street-scene/settings/brick-tenement",
+     "x": 540,
+     "y": 1450
+    },
+    {
+     "id": "place",
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450
+    },
+    {
+     "id": "place-ash-can",
+     "use": "stock/settings/ash-can",
+     "x": 800,
+     "y": 1660
+    },
+    {
+     "id": "place-garbage-can",
+     "use": "stock/settings/garbage-can",
+     "x": 858,
+     "y": 1664
+    },
+    {
+     "id": "place-lamp-post",
+     "use": "stock/settings/lamp-post",
+     "x": 1400,
+     "y": 1655
+    }
+   ],
+   "actors": {
+    "maurrant": {
+     "use": "street-scene/cast/frank-maurrant"
+    },
+    "mrs-jones": {
+     "use": "street-scene/cast/emma-jones"
+    },
+    "sam": {
+     "use": "street-scene/cast/sam-kaplan"
+    },
+    "mrs-olsen": {
+     "use": "street-scene/cast/olga-olsen"
+    },
+    "the-marshal": {
+     "use": "street-scene/cast/city-marshal"
+    },
+    "mrs-maurrant": {
+     "use": "street-scene/cast/anna-maurrant"
+    },
+    "sankey": {
+     "use": "street-scene/cast/steve-sankey"
+    }
+   },
+   "start": {
+    "maurrant": [
+     600,
+     1680
+    ],
+    "mrs-jones": [
+     728,
+     1680
+    ],
+    "sam": [
+     856,
+     1680
+    ],
+    "mrs-olsen": [
+     984,
+     1680
+    ],
+    "the-marshal": [
+     1112,
+     1680
+    ],
+    "mrs-maurrant": [
+     1240,
+     1680
+    ],
+    "sankey": [
+     1368,
+     1680
+    ]
+   },
+   "actions": [
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "Why, hello, Mr. Maurrant.",
+     "seconds": 3.3
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "I thought you was off to Stamford.",
+     "seconds": 4.0
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 7.3
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "I changed me\u2014",
+     "seconds": 2.5
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "sam",
+     "verb": "stand",
+     "seconds": 9.8
+    },
+    {
+     "actor": "sam",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "sam",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "sam",
+     "verb": "say",
+     "text": "No! No! For God\u2019s sake\u2014!",
+     "seconds": 3.3
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 3.3
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "Out of me way, you goddam little rat!",
+     "seconds": 4.2
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "maurrant",
+     "verb": "enter",
+     "seconds": 1.0,
+     "to": [
+      600,
+      1680
+     ]
+    },
+    {
+     "actor": "sam",
+     "verb": "stand",
+     "seconds": 4.2
+    },
+    {
+     "actor": "sam",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "sam",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "sam",
+     "verb": "say",
+     "text": "Mrs. Maurrant! Mrs. Maurrant!",
+     "seconds": 3.6,
+     "to": "mrs-maurrant"
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "stand",
+     "seconds": 17.6
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "What\u2019s the matter?",
+     "seconds": 2.8
+    },
+    {
+     "actor": "sam",
+     "verb": "stand",
+     "seconds": 2.8
+    },
+    {
+     "actor": "sam",
+     "verb": "say",
+     "text": "Quick! Run and tell her! Quick!",
+     "seconds": 3.8
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "stand",
+     "seconds": 3.8
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "What is it?",
+     "seconds": 2.3
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "Oh, God, is he in there?",
+     "seconds": 3.3
+    },
+    {
+     "actor": "sam",
+     "verb": "stand",
+     "seconds": 5.6
+    },
+    {
+     "actor": "sam",
+     "verb": "say",
+     "text": "Yes! Mrs. Maurrant! Mrs. Maurrant!",
+     "seconds": 4.0
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 44.6
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "say",
+     "text": "Frank! Frank!",
+     "seconds": 2.5,
+     "offstage": "left"
+    },
+    {
+     "actor": "sankey",
+     "verb": "stand",
+     "seconds": 47.1
+    },
+    {
+     "actor": "sankey",
+     "verb": "use",
+     "seconds": 2.5
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 25.8
+    },
+    {
+     "actor": "maurrant",
+     "verb": "use",
+     "seconds": 2.5
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "stand",
+     "seconds": 12.5
+    },
+    {
+     "actor": "mrs-olsen",
+     "verb": "stand",
+     "seconds": 49.6
+    },
+    {
+     "actor": "the-marshal",
+     "verb": "stand",
+     "seconds": 49.6
+    },
+    {
+     "actor": "mrs-maurrant",
+     "verb": "stand",
+     "seconds": 2.5
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 6.7
+    }
+   ],
+   "captions": [
+    {
+     "text": "A scream of terror is heard",
+     "at": 41.1,
+     "seconds": 3.5,
+     "sound": true
+    },
+    {
+     "text": "Sankey\u2019s voice is heard",
+     "at": 49.6,
+     "seconds": 3.2,
+     "sound": true
+    },
+    {
+     "text": "Then another shot is heard",
+     "at": 52.8,
+     "seconds": 3.4,
+     "sound": true
+    }
+   ],
+   "card": {
+    "title": "Sam, the young neighbor who loves Rose, sits uneasily on the",
+    "lines": [
+     "stoop below the drawn shades."
+    ],
+    "seconds": 8.0
+   }
+  },
+  {
+   "id": "u41",
+   "title": "Maurrant's Farewell",
+   "place": "u41",
+   "camera": {
+    "x": -57.5,
+    "y": 817.8,
+    "w": 1915.0
+   },
+   "pieces": [
+    {
+     "id": "place-right",
+     "use": "street-scene/settings/warehouse-corner",
+     "x": 1316,
+     "y": 1450
+    },
+    {
+     "id": "place-left",
+     "use": "street-scene/settings/brick-tenement",
+     "x": 540,
+     "y": 1450
+    },
+    {
+     "id": "place",
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450
+    },
+    {
+     "id": "place-ash-can",
+     "use": "stock/settings/ash-can",
+     "x": 800,
+     "y": 1660
+    },
+    {
+     "id": "place-garbage-can",
+     "use": "stock/settings/garbage-can",
+     "x": 858,
+     "y": 1664
+    },
+    {
+     "id": "place-lamp-post",
+     "use": "stock/settings/lamp-post",
+     "x": 1400,
+     "y": 1655
+    },
+    {
+     "id": "carriage",
+     "use": "stock/settings/pram",
+     "x": 1560,
+     "y": 1700
+    }
+   ],
+   "actors": {
+    "maurrant": {
+     "use": "street-scene/cast/frank-maurrant"
+    },
+    "rose": {
+     "use": "street-scene/cast/rose-maurrant"
+    },
+    "first-policeman": {
+     "use": "street-scene/cast/police-officer"
+    },
+    "second-policeman": {
+     "use": "street-scene/cast/police-officer",
+     "head": {
+      "skin": "skin1",
+      "top": "short"
+     }
+    },
+    "sam": {
+     "use": "street-scene/cast/sam-kaplan"
+    },
+    "lippo": {
+     "use": "street-scene/cast/filippo-fiorentino"
+    },
+    "mrs-jones": {
+     "use": "street-scene/cast/emma-jones"
+    },
+    "kaplan": {
+     "use": "street-scene/cast/abraham-kaplan"
+    },
+    "mrs-fiorentino": {
+     "use": "street-scene/cast/greta-fiorentino"
+    },
+    "mrs-olsen": {
+     "use": "street-scene/cast/olga-olsen"
+    },
+    "shirley": {
+     "use": "street-scene/cast/shirley-kaplan"
+    }
+   },
+   "start": {
+    "maurrant": [
+     -150,
+     1680
+    ],
+    "rose": [
+     681,
+     1680
+    ],
+    "first-policeman": [
+     762,
+     1680
+    ],
+    "second-policeman": [
+     843,
+     1680
+    ],
+    "sam": [
+     924,
+     1680
+    ],
+    "lippo": [
+     1950,
+     1680
+    ],
+    "mrs-jones": [
+     1086,
+     1680
+    ],
+    "kaplan": [
+     1167,
+     1680
+    ],
+    "mrs-fiorentino": [
+     1248,
+     1680
+    ],
+    "mrs-olsen": [
+     1329,
+     1680
+    ],
+    "shirley": [
+     1410,
+     1680
+    ]
+   },
+   "actions": [
+    {
+     "actor": "mrs-jones",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "maurrant",
+     "verb": "enter",
+     "seconds": 9.4,
+     "to": [
+      600,
+      1680
+     ]
+    },
+    {
+     "actor": "rose",
+     "verb": "walk",
+     "seconds": 4.5,
+     "to": [
+      1041,
+      1680
+     ]
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 4.9
+    },
+    {
+     "actor": "rose",
+     "verb": "say",
+     "text": "Pop! Are you hurt?",
+     "seconds": 2.8
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 2.8
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "Rose!",
+     "seconds": 2.0,
+     "to": "rose"
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "It\u2019s me daughter! For Christ sake, boys, lemme talk to me daughter! Maybe I\u2019ll never be seeing her again!",
+     "seconds": 9.0
+    },
+    {
+     "actor": "first-policeman",
+     "verb": "stand",
+     "seconds": 23.2
+    },
+    {
+     "actor": "first-policeman",
+     "verb": "say",
+     "text": "Give him a word with her.",
+     "seconds": 3.3
+    },
+    {
+     "actor": "second-policeman",
+     "verb": "stand",
+     "seconds": 26.5
+    },
+    {
+     "actor": "second-policeman",
+     "verb": "say",
+     "text": "Well, all right.",
+     "seconds": 2.7
+    },
+    {
+     "actor": "second-policeman",
+     "verb": "say",
+     "text": "But don\u2019t try to pull nothing, hear?",
+     "seconds": 4.1
+    },
+    {
+     "actor": "first-policeman",
+     "verb": "stand",
+     "seconds": 6.8
+    },
+    {
+     "actor": "first-policeman",
+     "verb": "say",
+     "text": "Keep back, youse!",
+     "seconds": 2.8
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 12.9
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "Rose! You\u2019re wearing a black dress, Rose!",
+     "seconds": 4.5,
+     "to": "rose"
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 28.4
+    },
+    {
+     "actor": "rose",
+     "verb": "say",
+     "text": "Oh, pop, why did you do it? Why did you?",
+     "seconds": 4.4
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 4.4
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "I must have been out have me head, Rose. Did she say anything?",
+     "seconds": 6.0,
+     "to": "rose"
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 6.0
+    },
+    {
+     "actor": "rose",
+     "verb": "say",
+     "text": "She never opened her eyes again.",
+     "seconds": 3.8
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 3.8
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "I\u2019d been drinking, Rose\u2014see what I mean?\u2014and all the talk that was going around, I just went clean off me nut, that\u2019s all.",
+     "seconds": 10.3
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 10.3
+    },
+    {
+     "actor": "rose",
+     "verb": "say",
+     "text": "What\u2019ll they do to you, pop?",
+     "seconds": 3.5
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 3.5
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "It\u2019s the chair for me, I guess. But I don\u2019t care\u2014let them give me the chair. I deserve it all right. But it\u2019s her, I\u2019m thinking of, Rose\u2014the way she looked at me. I oughtn\u2019t to done it, Rose.",
+     "seconds": 16.6,
+     "to": "rose"
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 16.6
+    },
+    {
+     "actor": "rose",
+     "verb": "say",
+     "text": "She was always so good and sweet.",
+     "seconds": 3.9
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 3.9
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "Don\u2019t I know it? I ain\u2019t no murderer\u2014you ought to be the one to know that, Rose. I just went out of me head, that\u2019s all it was.",
+     "seconds": 10.6,
+     "to": "rose"
+    },
+    {
+     "actor": "second-policeman",
+     "verb": "stand",
+     "seconds": 66.4
+    },
+    {
+     "actor": "second-policeman",
+     "verb": "say",
+     "text": "All right, that\u2019s all now. Come on!",
+     "seconds": 4.0
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 4.0
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "Gimme a minute, can\u2019t you? She\u2019s me daughter. Gimme a chance, can\u2019t you? What\u2019s gonna happen to you, Rose?",
+     "seconds": 9.1,
+     "to": "rose"
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 23.7
+    },
+    {
+     "actor": "rose",
+     "verb": "say",
+     "text": "I\u2019ll be all right, pop. You don\u2019t need to worry about me.",
+     "seconds": 5.6
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 5.6
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "I ain\u2019t been a very good father, have I?",
+     "seconds": 4.4
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 4.4
+    },
+    {
+     "actor": "rose",
+     "verb": "say",
+     "text": "Don\u2019t worry about that, pop.",
+     "seconds": 3.5
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 3.5
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "It ain\u2019t that I ain\u2019t meant to be. It\u2019s just the way things happened to turn out, that\u2019s all. Keep your eye on Willie, Rose. Don\u2019t let Willie grow up to be a murderer, like his pop.",
+     "seconds": 15.9,
+     "to": "rose"
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 15.9
+    },
+    {
+     "actor": "rose",
+     "verb": "say",
+     "text": "I\u2019m going to do all I can for him, pop.",
+     "seconds": 4.3
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 4.3
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "You\u2019re a good girl, Rose. You was always a good girl.",
+     "seconds": 5.3,
+     "to": "rose"
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 5.3
+    },
+    {
+     "actor": "rose",
+     "verb": "say",
+     "text": "Oh, pop!",
+     "seconds": 2.1
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "first-policeman",
+     "verb": "stand",
+     "seconds": 118.8
+    },
+    {
+     "actor": "first-policeman",
+     "verb": "say",
+     "text": "Come on, now, miss.",
+     "seconds": 2.9
+    },
+    {
+     "actor": "first-policeman",
+     "verb": "take",
+     "seconds": 2.0
+    },
+    {
+     "actor": "sam",
+     "verb": "stand",
+     "seconds": 157.8
+    },
+    {
+     "actor": "sam",
+     "verb": "take",
+     "seconds": 2.0
+    },
+    {
+     "actor": "second-policeman",
+     "verb": "stand",
+     "seconds": 56.1
+    },
+    {
+     "actor": "second-policeman",
+     "verb": "say",
+     "text": "All right. Come on, Charlie.",
+     "seconds": 3.5
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 11.5
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "second-policeman",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "first-policeman",
+     "verb": "stand",
+     "seconds": 3.5
+    },
+    {
+     "actor": "first-policeman",
+     "verb": "enter",
+     "seconds": 1.0,
+     "to": [
+      762,
+      1680
+     ]
+    },
+    {
+     "actor": "lippo",
+     "verb": "stand",
+     "seconds": 163.3
+    },
+    {
+     "actor": "lippo",
+     "verb": "enter",
+     "seconds": 11.9,
+     "to": [
+      1005,
+      1680
+     ]
+    },
+    {
+     "actor": "kaplan",
+     "verb": "stand",
+     "seconds": 175.2
+    },
+    {
+     "actor": "mrs-fiorentino",
+     "verb": "stand",
+     "seconds": 175.2
+    },
+    {
+     "actor": "mrs-olsen",
+     "verb": "stand",
+     "seconds": 175.2
+    },
+    {
+     "actor": "shirley",
+     "verb": "stand",
+     "seconds": 175.2
+    }
+   ],
+   "card": {
+    "title": "Sankey and Mrs. Maurrant both die. Maurrant flees, but the",
+    "lines": [
+     "police find him hiding nearby that afternoon."
+    ],
+    "seconds": 9.0
+   }
+  },
+  {
+   "id": "u44",
+   "title": "Rose Says Goodbye",
+   "place": "u44",
+   "camera": {
+    "x": 542.5,
+    "y": 1411.5,
+    "w": 750.3
+   },
+   "pieces": [
+    {
+     "id": "place-right",
+     "use": "street-scene/settings/warehouse-corner",
+     "x": 1316,
+     "y": 1450
+    },
+    {
+     "id": "place-left",
+     "use": "street-scene/settings/brick-tenement",
+     "x": 540,
+     "y": 1450
+    },
+    {
+     "id": "place",
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450
+    },
+    {
+     "id": "place-ash-can",
+     "use": "stock/settings/ash-can",
+     "x": 800,
+     "y": 1660
+    },
+    {
+     "id": "place-garbage-can",
+     "use": "stock/settings/garbage-can",
+     "x": 858,
+     "y": 1664
+    },
+    {
+     "id": "place-lamp-post",
+     "use": "stock/settings/lamp-post",
+     "x": 1400,
+     "y": 1655
+    }
+   ],
+   "actors": {
+    "shirley": {
+     "use": "street-scene/cast/shirley-kaplan"
+    },
+    "rose": {
+     "use": "street-scene/cast/rose-maurrant"
+    },
+    "kaplan": {
+     "use": "street-scene/cast/abraham-kaplan"
+    }
+   },
+   "start": {
+    "shirley": [
+     600,
+     1680
+    ],
+    "rose": [
+     900,
+     1680
+    ],
+    "kaplan": [
+     1200,
+     1680
+    ]
+   },
+   "actions": [
+    {
+     "actor": "shirley",
+     "verb": "say",
+     "text": "I put your things in this suit-case.",
+     "seconds": 4.1
+    },
+    {
+     "actor": "shirley",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 4.1
+    },
+    {
+     "actor": "rose",
+     "verb": "take",
+     "seconds": 2.0
+    },
+    {
+     "actor": "rose",
+     "verb": "say",
+     "text": "You\u2019ve been awfully nice to me. Don\u2019t worry about Sam, Miss Kaplan. Everything will be all right with him.",
+     "seconds": 9.1
+    },
+    {
+     "actor": "shirley",
+     "verb": "stand",
+     "seconds": 10.1
+    },
+    {
+     "actor": "shirley",
+     "verb": "say",
+     "text": "I hope so.",
+     "seconds": 2.3
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 2.3
+    },
+    {
+     "actor": "rose",
+     "verb": "say",
+     "text": "Oh, I just know it will!",
+     "seconds": 3.3
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "rose",
+     "verb": "say",
+     "text": "Good-bye, Miss Kaplan.",
+     "seconds": 3.1
+    },
+    {
+     "actor": "shirley",
+     "verb": "stand",
+     "seconds": 7.4
+    },
+    {
+     "actor": "shirley",
+     "verb": "say",
+     "text": "Good bye, Rose.",
+     "seconds": 2.6,
+     "to": "rose"
+    },
+    {
+     "actor": "shirley",
+     "verb": "say",
+     "text": "You\u2019re a sweet girl!",
+     "seconds": 3.0
+    },
+    {
+     "actor": "shirley",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 6.6
+    },
+    {
+     "actor": "rose",
+     "verb": "say",
+     "text": "I hope I\u2019ll see you, again.",
+     "seconds": 3.5
+    },
+    {
+     "actor": "shirley",
+     "verb": "stand",
+     "seconds": 3.5
+    },
+    {
+     "actor": "shirley",
+     "verb": "say",
+     "text": "I hope so, Rose.",
+     "seconds": 2.7,
+     "to": "rose"
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 2.7
+    },
+    {
+     "actor": "rose",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "kaplan",
+     "verb": "stand",
+     "seconds": 37.7
+    },
+    {
+     "actor": "kaplan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "kaplan",
+     "verb": "say",
+     "text": "Shirley, what\u2019s the matter again with Sam? He\u2019s crying on the bed.",
+     "seconds": 6.3
+    },
+    {
+     "actor": "shirley",
+     "verb": "stand",
+     "seconds": 7.3
+    },
+    {
+     "actor": "shirley",
+     "verb": "say",
+     "text": "Let him alone, papa, can\u2019t you?",
+     "seconds": 3.8
+    },
+    {
+     "actor": "shirley",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "kaplan",
+     "verb": "stand",
+     "seconds": 3.8
+    },
+    {
+     "actor": "kaplan",
+     "verb": "sit",
+     "seconds": 2.0
+    }
+   ],
+   "card": {
+    "title": "Rose decides to leave New York. Sam begs to come, but she",
+    "lines": [
+     "gently refuses him."
+    ],
+    "seconds": 7.0
+   }
+  }
+ ],
+ "notes": {
+  "bridges": [
+   {
+    "after_unit": "u10",
+    "text": "The neighbors are sure Mrs. Maurrant and Sankey are lovers. Next morning, her husband sets out for Stamford.",
+    "card_on": "u31"
+   },
+   {
+    "after_unit": "u31",
+    "text": "Sam, the young neighbor who loves Rose, sits uneasily on the stoop below the drawn shades.",
+    "card_on": "u33"
+   },
+   {
+    "after_unit": "u33",
+    "text": "Sankey and Mrs. Maurrant both die. Maurrant flees, but the police find him hiding nearby that afternoon.",
+    "card_on": "u41"
+   },
+   {
+    "after_unit": "u41",
+    "text": "Rose decides to leave New York. Sam begs to come, but she gently refuses him.",
+    "card_on": "u44"
+   }
+  ],
+  "from": "street-scene-script-scheme.json",
+  "made_by": "from_script.py (HS6, D-0123)"
+ }
+}

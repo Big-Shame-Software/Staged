@@ -1,0 +1,35 @@
+{
+ "format": "reel-pack/1",
+ "id": "street-scene",
+ "version": 2,
+ "title": "Street Scene",
+ "credit": "HouseStyle's sample production of Street Scene, from the play by Elmer Rice, which is in the public domain in the United States.",
+ "licence": null,
+ "needs": "0.1",
+ "lengths": [
+  {
+   "length": "trailer",
+   "reel": "reels/trailer.reel",
+   "seconds": 119,
+   "spoilers": false
+  },
+  {
+   "length": "summary",
+   "reel": "reels/summary.reel",
+   "seconds": 584,
+   "spoilers": true
+  },
+  {
+   "length": "abridged",
+   "reel": "reels/abridged.reel",
+   "seconds": 3336,
+   "spoilers": true
+  },
+  {
+   "length": "full",
+   "reel": "reels/full.reel",
+   "seconds": 9933,
+   "spoilers": true
+  }
+ ]
+}

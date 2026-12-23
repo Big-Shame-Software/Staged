@@ -1,0 +1,177 @@
+{
+  "format": "staging/2",
+  "title": "House reel: C7 marks",
+  "credit": "A test reel: the horns mark on a standing, a leaning, a seated and a child's head, by day and by night (FORMAT-2 §3.6, D-0058). Its lines are invented.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "street": {
+      "frame": "street",
+      "time": "day"
+    },
+    "street-night": {
+      "frame": "street",
+      "time": "night"
+    },
+    "den": {
+      "frame": "room",
+      "time": "lit",
+      "room": {
+        "wall": "plaster",
+        "floor": "boards"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "stand",
+      "place": "street",
+      "camera": {
+        "x": 300,
+        "y": 1350,
+        "w": 900
+      },
+      "actors": {
+        "emma": {
+          "use": "street-scene/cast/emma-jones"
+        },
+        "vincent": {
+          "use": "street-scene/cast/vincent-jones"
+        }
+      },
+      "start": {
+        "emma": [
+          500,
+          1775
+        ],
+        "vincent": [
+          800,
+          1775
+        ]
+      },
+      "actions": [
+        {
+          "actor": "emma",
+          "verb": "stand",
+          "seconds": 1
+        },
+        {
+          "actor": "emma",
+          "verb": "say",
+          "text": "Those people from the next street, never to be trusted.",
+          "to": "vincent",
+          "seconds": 4,
+          "mark": "horns"
+        },
+        {
+          "actor": "emma",
+          "verb": "stand",
+          "seconds": 2
+        },
+        {
+          "actor": "vincent",
+          "verb": "stand",
+          "seconds": 7
+        }
+      ]
+    },
+    {
+      "id": "lean",
+      "place": "street-night",
+      "camera": {
+        "x": 300,
+        "y": 1350,
+        "w": 900
+      },
+      "actors": {
+        "vincent": {
+          "use": "street-scene/cast/vincent-jones"
+        },
+        "willie": {
+          "use": "street-scene/cast/willie-maurrant"
+        }
+      },
+      "start": {
+        "vincent": [
+          500,
+          1775
+        ],
+        "willie": [
+          800,
+          1775
+        ]
+      },
+      "actions": [
+        {
+          "actor": "vincent",
+          "verb": "stand",
+          "pose": "threaten",
+          "seconds": 4,
+          "say": "Go back where you came from!"
+        },
+        {
+          "actor": "willie",
+          "verb": "stand",
+          "seconds": 4
+        }
+      ],
+      "marks": [
+        {
+          "mark": "devil-ears",
+          "actor": "vincent",
+          "from": 0,
+          "to": 4
+        },
+        {
+          "mark": "anti-halo",
+          "actor": "willie",
+          "from": 1,
+          "to": 3
+        }
+      ]
+    },
+    {
+      "id": "seated",
+      "place": "den",
+      "camera": {
+        "x": 150,
+        "y": 1350,
+        "w": 900
+      },
+      "pieces": [
+        {
+          "id": "chair",
+          "use": "frankenstein/interiors/chair",
+          "x": 450,
+          "y": 1760
+        }
+      ],
+      "actors": {
+        "emma": {
+          "use": "street-scene/cast/emma-jones"
+        }
+      },
+      "start": {
+        "emma": [
+          300,
+          1775
+        ]
+      },
+      "actions": [
+        {
+          "actor": "emma",
+          "verb": "sit",
+          "on": "chair",
+          "seconds": 2
+        },
+        {
+          "actor": "emma",
+          "verb": "say",
+          "text": "I only say what everyone thinks.",
+          "seconds": 3,
+          "mark": "horns"
+        }
+      ]
+    }
+  ]
+}

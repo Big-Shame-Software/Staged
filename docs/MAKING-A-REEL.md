@@ -492,6 +492,18 @@ Balloons stay inside the picture and never cover each other: a later balloon mov
 
 You should see: in the example, the opening card, Robin asking about the raft, and the caption *[A splash.]* along the bottom.
 
+### Marks and rights
+
+To call out a bigoted line where it's said, put `"mark": "horns"` on the action. Two small red horns show on the speaker's head for as long as the action lasts. They stay on the head when the speaker leans, sits or looks out of a car window, and the speaker's balloon wears horns and a red ring too. `devil-ears` and `anti-halo` mean the same. To mark someone for a stretch of a scene instead, give the scene a list:
+
+```json
+"marks": [ { "mark": "horns", "actor": "robin", "from": 2, "to": 6 } ]
+```
+
+`from` and `to` count seconds from the start of the scene, after its card. Only people with a house head can wear the mark, and `horns` is the only mark there is.
+
+If your reel adapts a work that isn't free everywhere, give it a rights notice at the top of the reel: `"rights": { "notice": "Adapted from … Check its status where you live before you share or show this reel." }`, in at most 400 characters. Staged shows it on the opening card, or on a plain card with the reel's title if there is no opening. The card stays up long enough to read it. Help ▸ Credits shows it too.
+
 ### Check it, read what it says, fix it
 
 Check the reel from the Staged folder, giving your reel's path:
@@ -901,7 +913,7 @@ A scene's `gags` is a list. Times are seconds from the start of the scene.
 
 A reel named `staging/2` whose places have a `frame` is a house reel: HouseStyle's world, with drawings from a catalogue. A `staging/2` reel with no framed place is read as before. Every field is checked: an unknown field is reported and ignored, a bad item is left out and reported, and a reel with no scene that can be drawn does not open.
 
-- **format**: `staging/2`. **title**, **credit**, **needs**: text. **places**, **scenes**: below. **opening** and **notes** are under Text on screen.
+- **format**: `staging/2`. **title**, **credit**, **needs**: text. **places**, **scenes**: below. **opening** and **notes** are under Text on screen. **rights** and the `mark` and `marks` fields are under Marks and rights.
 - **catalogue**: a folder holding `recipes/`, relative to the reel file. Without it, the folders the app has set are searched in order.
 - **a drawing** is named by `use`, as `production/source/name` (for example `turk-street/cast/tai`): lower case letters, digits and hyphens, three names. Anything else is refused. A missing drawing is reported and its item left out.
 - **licence**: a drawing may carry the licence and credit of the story it comes from. The app lists the distinct licences of every drawing the reel uses, pieces, actors and held props alike.
@@ -912,13 +924,13 @@ Places: `frame`, `time`, `env`, `room`, `rain`, `snowfall`.
 - **time**: `day`, `dawn`, `sunset`, `night`, `storm`, `dim`, `lit`; the default is `day`. A scene may give its own `time`.
 - **env**, **room**, **rain**, **snowfall**: as HouseStyle's scenes write them (the water, road and kerb of an outdoor place, the wall, floor and openings of a room, the weather).
 
-Scene fields: `id`, `title`, `place`, `time`, `camera`, `pieces`, `actors`, `start`, `actions`, `card`, `captions`, `shots`. An `id` is different within the reel.
+Scene fields: `id`, `title`, `place`, `time`, `camera`, `pieces`, `actors`, `start`, `actions`, `card`, `captions`, `shots`, `marks`. An `id` is different within the reel.
 
 - **camera**: `{ "x": 360, "y": 1360, "w": 880 }`, or `{ "fit": [ids] }` (with an optional `pad`), where an id names a piece or an actor. The picture shows exactly what the camera frames, in its own shape, as HouseStyle composes it.
 - **pieces**: things that stand still. Keys: `id`, `use`, `x`, `y`, `scale`, `flip`, `variant`, `glow`, `layer`, `on`, `sink`, `skip`, `solid`, `lean`, `head`, `far`. `x` is the drawing's left edge and `y` its ground line, in world units (a grown-up is about 115 tall). `on` names another piece's `id` and stands on its outline, `sink` units into it. `far` is read and changes nothing in the house style; HouseStyle's scenes write it for things in the distance.
 - **actors**: a name for each, and a block with `use`, `scale`, `variant`, `head`, `glow`, `layer`, `holds`, `far`, `driver`. `use` is any drawing: a person, a figure or an animal. `holds` is `{ "use": …, "hand": "near" or "far", "glow": … }` and is for people only.
 - **start**: each actor's place: `[x, y]`, or `{ "on": a piece's id, "x": … }` to stand on that piece's outline.
-- **actions**: in order for each actor, with `actor`, `verb`, `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`, `into`, `from`, `land`. `seconds` defaults to 3 and is at most 3600. `facing` is `left` or `right`.
+- **actions**: in order for each actor, with `actor`, `verb`, `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`, `into`, `from`, `land`, `mark`. `seconds` defaults to 3 and is at most 3600. `facing` is `left` or `right`.
 
 A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` or `run` walks from where the actor is to `to`, in a straight line over `seconds`, facing the way it goes; `sit`, `take` and `give` are below; every other verb stands where the actor is, in the action's `pose`. Walk at about 80 units a second, as house reels do: a walk's `seconds` is its distance divided by 80. `--check` notes a walk or an enter below half or above double that pace. An actor keeps its last pose and facing after its last action. A scene lasts as long as its busiest actor's actions added together, and at least 1 second.
 
@@ -982,6 +994,12 @@ A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` 
 - **captions**: on a scene, a list of `{ "text", "at", "seconds", "sound" }`. `at` (default 0) counts from the end of the lead; `seconds` defaults to the reading time; `sound` (default false) shows the text in square brackets and italic. Captions are a band along the bottom of the picture; two at once stack, the earlier above. A caption that runs past the scene's action time is reported and cut at the end.
 - **limits**: one text makes at most 40 balloons. A caption holds 200 characters, a card or opening title 60, a card line 80, and a card at most 3 lines; more is reported and left out. A caption that starts at or after the scene's action time is reported and left out.
 - **notes** (a reel field): any JSON value. The app keeps it and never shows it; it is never a problem. It is a different thing from the notes `--check` prints.
+
+**Marks and rights.** A mark calls out a line on the speaker's head; a reel's rights notice says where it may be shown.
+
+- **mark** on an action: `"mark": "horns"` (also read as `devil-ears` and `anti-halo`) puts two small red horns on the actor's head for the action's own `seconds` from its start. They follow the head standing, leaning, seated and in a vehicle's window, and the speaker's balloon wears the mark too: a horn at each end of its top edge and a red ring round it. Any other name is reported and ignored. The list is closed: 1.0 has only `horns`.
+- **marks** on a scene: a list of `{ "mark", "actor", "from", "to" }` on the scene's clock (after the lead); `from` defaults to 0 and `to` to the end of the scene's action time. An unknown mark, an actor who isn't in the scene, or one with no house head (an animal, a vehicle, an offstage voice) is reported and left out. Times outside the scene are reported and cut to it.
+- **rights** (a reel field): `{ "notice": text }`, at most 400 characters. The notice shows on the opening card, under its lines, or on a plain card with the reel's title when there is no opening. That card stays up for the longer of its own `seconds` and the reading time of all its text, and its letters get smaller if the notice needs the room. Help ▸ Credits shows the notice beside the reel's credit. A `rights` with no notice is reported.
 
 Person poses: `advance`, `climb`, `kneel`, `listen`, `plead`, `point`, `recoil`, `shelter`, `sit`, `threaten`. A pose is a name, or `{ "name": …, joint: degrees }`; the joints are `arm-far`, `arm-near`, `drop`, `elbow-far`, `elbow-near`, `knee-far`, `knee-near`, `lean`, `leg-far`, `leg-near`.
 

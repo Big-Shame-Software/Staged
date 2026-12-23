@@ -13,6 +13,8 @@ Written for Staged 0.1.0 on macOS 27.0.1. These limits apply to this version.
 - **How it ships:** there is no prebuilt download, so you build the app from its source. It is not signed with a developer ID and is not notarized.
 - **Your files:** Staged reads the reel files you open. It does not change them.
 - **Three bundled reels:** *The Cabin on the Cliff* is listed under **Bundled** and opens first. *The Last Roll* and *The Window* are under **Examples**.
+- **Street Scene's rights:** the play is in the public domain in the United States only. Elsewhere, including the UK and the EU, it may be under copyright until the end of 2037. Check its status where you live before you share or show it.
+- **Marked lines from off the picture:** the horns that mark a bigoted line go on the speaker's head, so a line spoken by someone off the picture can't be marked. A reel brings the speaker on screen instead, as Street Scene does.
 - **Sound:** there is none.
 - **Sitting:** no figure sits. A sit in a reel is drawn standing.
 - **Sky, houses and dogs:** the only sky object is a moon, the only thing to build is a house, and there is one dog look.

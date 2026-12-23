@@ -23,9 +23,10 @@ A warning-triangle symbol and the words "Not from Big Shame Software" under a re
 
 ## What comes with Staged
 
-Five reels come with Staged:
+Six reels come with Staged:
 
 - **Plan 9 from Outer Space**, drawn in the house style, in four lengths: **Trailer**, **Summary**, **Abridged** and **Full**. It's a public-domain film.
+- **Street Scene**, from the 1929 play by Elmer Rice, drawn in the house style, in the same four lengths. The characters speak lines from the play. When someone says something bigoted, two small red horns show on their head, and on their speech balloon, while they say it. Its opening card carries this notice, which Help ▸ Credits also shows: "Adapted from *Street Scene* (1929) by Elmer Rice, which is in the public domain in the United States. It may still be under copyright elsewhere, including the UK and the EU, until the end of 2037. Check its status where you live before you share or show this reel."
 - **House stock**, a short sampler of ordinary drawings that any reel can use: a road, a waterside and a room. It shows the length **Full**.
 - **The Cabin on the Cliff**, **The Last Roll** and **The Window**, Staged's own reels. Each shows the length **Full**.
 

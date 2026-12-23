@@ -12,6 +12,8 @@ struct HouseCard: Equatable {
     var title: String
     var lines: [String] = []
     var seconds: Double = HouseText.defaultCardSeconds
+    /// A reel's `rights` notice, under the lines (the opening card only; D-0058).
+    var notice: String? = nil
 }
 
 enum HouseText {
@@ -41,6 +43,8 @@ enum HouseText {
     /// lines at 0.8 of the width, a title of 4 lines and a line of 3 lines at their sizes, each with room to spare), and
     /// the most lines a card has.
     static let maxCaptionChars = 200, maxTitleChars = 60, maxCardLineChars = 80, maxCardLines = 3
+    /// A rights notice on the opening card wraps to at most this many lines (D-0058): 400 characters take about 8.
+    static let maxNoticeLines = 9
     /// Characters of one text that are drawn.
     static let maxDrawn = 300
 
@@ -159,8 +163,8 @@ enum HouseText {
     }
 
     /// A text wrapped to `maxWidth`: greedy by words; a word wider than the line is cut. At most `maxLines` lines.
-    static func wrap(_ text: String, width maxWidth: CGFloat, font: CTFont, maxLines: Int = maxLines) -> [String] {
-        let words = String(text.prefix(maxDrawn)).split(whereSeparator: { $0.isWhitespace }).map(String.init)
+    static func wrap(_ text: String, width maxWidth: CGFloat, font: CTFont, maxLines: Int = maxLines, drawn: Int = maxDrawn) -> [String] {
+        let words = String(text.prefix(drawn)).split(whereSeparator: { $0.isWhitespace }).map(String.init)
         var lines: [String] = []
         var cur = ""
         for w in words {
@@ -190,6 +194,8 @@ enum HouseText {
         var thought = false
         var head: CGPoint? = nil
         var side: Side? = nil
+        /// The speaker wears the horns mark (D-0058): the balloon wears them too.
+        var horns = false
     }
 
     struct CaptionSpec: Equatable {
@@ -510,7 +516,25 @@ enum HouseText {
     /// A card: the whole picture is paper, with a plum border inset 0.02 of the width; the title at 2.6 letters,
     /// centred, and the lines at 1.3 letters below it. The block is centred in the picture.
     static func cardLayout(view: CGRect, card: HouseCard) -> CardLayout {
-        let M = Metrics(view: view), L = M.letter
+        let first = cardLayout(view: view, card: card, scale: 1)
+        guard card.notice != nil else { return first.layout }
+        // a card with a rights notice (D-0058) scales its letters down in steps until the block fits inside the border
+        let room = view.height - 2 * 0.02 * view.width
+        if first.height <= room { return first.layout }
+        var last = first.layout
+        for k in noticeScales {
+            let l = cardLayout(view: view, card: card, scale: k)
+            last = l.layout
+            if l.height <= room { break }
+        }
+        return last
+    }
+
+    /// The scales a card with a notice tries, in order, when it doesn't fit at its own size.
+    static let noticeScales: [CGFloat] = [0.9, 0.8, 0.7, 0.6, 0.5, 0.45, 0.4, 0.35, 0.3]
+
+    static func cardLayout(view: CGRect, card: HouseCard, scale: CGFloat) -> (layout: CardLayout, height: CGFloat) {
+        let M = Metrics(view: view), L = M.letter * scale
         let ts = 2.6 * L, ls = 1.3 * L
         let maxW = 0.8 * view.width
         let items: [(String, CGFloat)] = wrap(card.title, width: maxW, font: font(.regular, size: ts), maxLines: 4).map { ($0, ts) }
@@ -520,6 +544,10 @@ enum HouseText {
         var lineItems: [(String, CGFloat)] = []
         for l in card.lines.prefix(maxCardLines) { for w in wrap(l, width: maxW, font: font(.regular, size: ls), maxLines: 3) { lineItems.append((w, ls)) } }
         if !lineItems.isEmpty { total += gap + CGFloat(lineItems.count) * ls * 1.25 }
+        // a reel's rights notice (D-0058): under the lines, at the letter size, up to `maxNoticeLines` lines
+        let ns = L
+        let noticeItems: [(String, CGFloat)] = card.notice.map { wrap($0, width: maxW, font: font(.regular, size: ns), maxLines: maxNoticeLines, drawn: HouseReel.maxNoticeChars).map { ($0, ns) } } ?? []
+        if !noticeItems.isEmpty { total += 1.5 * gap + CGFloat(noticeItems.count) * ns * 1.25 }
         var y = view.midY - total / 2
         var out: [PlacedCardLine] = []
         for (i, it) in items.enumerated() {
@@ -532,7 +560,13 @@ enum HouseText {
             out.append(PlacedCardLine(text: it.0, size: it.1, rect: CGRect(x: view.minX, y: y, width: view.width, height: h)))
             y += h
         }
-        return CardLayout(border: view.insetBy(dx: 0.02 * view.width, dy: 0.02 * view.width), lines: out)
+        if !noticeItems.isEmpty { y += 1.5 * gap }
+        for it in noticeItems {
+            let h = it.1 * 1.25
+            out.append(PlacedCardLine(text: it.0, size: it.1, rect: CGRect(x: view.minX, y: y, width: view.width, height: h)))
+            y += h
+        }
+        return (CardLayout(border: view.insetBy(dx: 0.02 * view.width, dy: 0.02 * view.width), lines: out), total)
     }
 
     // MARK: drawing
@@ -603,12 +637,33 @@ enum HouseText {
             }
         }
         ctx.setFillColor(paper); ctx.setStrokeColor(plum)
+        // a marked speaker's balloon (D-0058) has a red ring outside its plum outline (the owner's pick, deck
+        // balloon-border-2026-12-22): a wide red stroke that the tail and body then cover inside
+        for b in lay.balloons where b.spec.horns {
+            ctx.saveGState()
+            ctx.setStrokeColor(HouseHorns.red.cgColor); ctx.setLineWidth(3 * M.outline)
+            ctx.addPath(balloonPath(b, letter: L)); ctx.strokePath()
+            for ring in b.rings { ctx.addEllipse(in: ring); ctx.strokePath() }
+            ctx.restoreGState()
+        }
         // tails and rings first, then every body (covering any tail that runs under it), then the words
         for b in lay.balloons {
             if let t = tailTriangle(b, letter: L) {
                 ctx.move(to: t[0]); ctx.addLine(to: t[1]); ctx.addLine(to: t[2]); ctx.closePath(); ctx.drawPath(using: .fillStroke)
             }
             for ring in b.rings { ctx.addEllipse(in: ring); ctx.drawPath(using: .fillStroke) }
+        }
+        // a marked speaker's balloon wears horns on its top edge, drawn before the body so their feet are under it,
+        // and kept below the header band (D-0058)
+        if lay.balloons.contains(where: \.spec.horns) {
+            ctx.saveGState()
+            ctx.clip(to: CGRect(x: view.minX, y: view.minY + headerBand, width: view.width, height: view.height - headerBand))
+            ctx.setFillColor(HouseHorns.red.cgColor)
+            for b in lay.balloons where b.spec.horns {
+                for h in HouseHorns.balloonHorns(b.rect, letter: L) { ctx.addPath(h); ctx.drawPath(using: .fillStroke) }
+            }
+            ctx.restoreGState()
+            ctx.setFillColor(paper); ctx.setStrokeColor(plum)
         }
         for b in lay.balloons {
             ctx.addPath(balloonPath(b, letter: L, withTail: false)); ctx.drawPath(using: .fillStroke)

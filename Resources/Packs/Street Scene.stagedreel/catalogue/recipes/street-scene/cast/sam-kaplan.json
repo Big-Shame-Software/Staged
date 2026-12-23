@@ -1,0 +1,267 @@
+{
+ "format": "house-recipe/1",
+ "name": "Sam Kaplan",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#6f8f74",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 33.6,
+  "h": 111.5
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "soft-ended stick",
+   "path": "M50 0Q100 0 100 12V88Q100 100 50 100Q0 100 0 88V12Q0 0 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "square block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "coat",
+   "name": "clipped-corner block",
+   "path": "M14 0H86L100 12V94L88 100H12L0 94V12Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe",
+   "name": "low round toe",
+   "path": "M0 0H45L60 29Q100 29 100 72V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 488,
+     "y": 868.5,
+     "w": 27,
+     "h": 27,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 501.5,
+      "y": 882
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 492,
+     "y": 893.5,
+     "w": 17,
+     "h": 45,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.5,
+      "y": 916
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 507,
+     "y": 897,
+     "w": 6,
+     "h": 36,
+     "rotate": -10,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 507.5,
+      "y": 898.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 486,
+     "y": 897,
+     "w": 6,
+     "h": 37,
+     "rotate": 11,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 492,
+      "y": 898.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 504.653,
+     "y": 897.03,
+     "w": 10,
+     "h": 32,
+     "rotate": -10,
+     "colour": "body",
+     "part": "garment-arm-far",
+     "pivot": {
+      "x": 507.5,
+      "y": 898.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 484.382,
+     "y": 897.037,
+     "w": 10,
+     "h": 33,
+     "rotate": 11,
+     "colour": "body",
+     "part": "garment-arm-near",
+     "pivot": {
+      "x": 492,
+      "y": 898.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 503,
+     "y": 935,
+     "w": 6,
+     "h": 42,
+     "rotate": -4,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 937.3
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 492,
+     "y": 935,
+     "w": 6,
+     "h": 42,
+     "rotate": 4,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 496,
+      "y": 937.3
+     }
+    },
+    {
+     "piece": "block",
+     "x": 501.5,
+     "y": 935,
+     "w": 9,
+     "h": 39,
+     "rotate": -4,
+     "colour": "black",
+     "part": "garment-leg-far",
+     "pivot": {
+      "x": 505,
+      "y": 937.3
+     }
+    },
+    {
+     "piece": "block",
+     "x": 490.5,
+     "y": 935,
+     "w": 9,
+     "h": 39,
+     "rotate": 4,
+     "colour": "black",
+     "part": "garment-leg-near",
+     "pivot": {
+      "x": 496,
+      "y": 937.3
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "coat",
+     "x": 488,
+     "y": 895,
+     "w": 25,
+     "h": 51,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500.5,
+      "y": 920.5
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 503,
+     "y": 973,
+     "w": 15,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505,
+      "y": 937.3
+     }
+    },
+    {
+     "piece": "shoe",
+     "x": 489,
+     "y": 973,
+     "w": 13,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 496,
+      "y": 937.3
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin2",
+  "top": "swept"
+ }
+}

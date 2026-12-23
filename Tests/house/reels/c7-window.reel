@@ -1,0 +1,53 @@
+{
+  "format": "staging/2",
+  "title": "House reel: C7 marks in a window",
+  "credit": "A test reel from the M3 test catalogue: the horns mark on a head in a car's window (D-0058). Its line is invented.",
+  "needs": "1.0",
+  "catalogue": "../m3-catalogue",
+  "places": {
+    "street": {
+      "frame": "street",
+      "time": "day"
+    }
+  },
+  "scenes": [
+    {
+      "id": "window",
+      "place": "street",
+      "camera": {
+        "x": 300,
+        "y": 1350,
+        "w": 900
+      },
+      "actors": {
+        "car": {
+          "use": "fixture/settings/saloon-with-windows",
+          "driver": "robin"
+        },
+        "robin": {
+          "use": "stock/cast/robin-the-grown-up"
+        }
+      },
+      "start": {
+        "car": [
+          500,
+          1840
+        ]
+      },
+      "actions": [
+        {
+          "actor": "car",
+          "verb": "stop",
+          "seconds": 5
+        },
+        {
+          "actor": "robin",
+          "verb": "say",
+          "text": "Their sort shouldn't be let on this street.",
+          "seconds": 4,
+          "mark": "horns"
+        }
+      ]
+    }
+  ]
+}

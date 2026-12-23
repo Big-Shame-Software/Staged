@@ -1,0 +1,280 @@
+{
+ "format": "house-recipe/1",
+ "name": "George Jones",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#6a4a3a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 35,
+  "h": 115
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick-r31",
+   "name": "soft stick",
+   "path": "M28 0H72Q100 0 100 28V72Q100 100 72 100H28Q0 100 0 72V28Q0 0 28 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "scoop",
+   "name": "round-bottom block",
+   "path": "M0 0H100V81Q100 100 76 100H24Q0 100 0 81Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe-r31",
+   "name": "flat foot",
+   "path": "M0 12H44L59 41H76Q100 41 100 76V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 493,
+     "y": 865,
+     "w": 28,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 507,
+      "y": 879
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick-r31",
+     "x": 494,
+     "y": 890,
+     "w": 16,
+     "h": 47,
+     "rotate": 8,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 502,
+      "y": 913.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick-r31",
+     "x": 511,
+     "y": 895,
+     "w": 6,
+     "h": 37,
+     "rotate": -9,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 511,
+      "y": 896
+     }
+    },
+    {
+     "piece": "stick-r31",
+     "x": 487,
+     "y": 894,
+     "w": 6,
+     "h": 38,
+     "rotate": 13,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 494,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 502,
+     "y": 934,
+     "w": 6,
+     "h": 42,
+     "rotate": -4,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 504,
+      "y": 936
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 490,
+     "y": 934,
+     "w": 6,
+     "h": 42,
+     "rotate": 4,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 494,
+      "y": 936
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 500,
+     "y": 933,
+     "w": 10,
+     "h": 40,
+     "rotate": -4,
+     "colour": "black",
+     "part": "garment-leg-far",
+     "pivot": {
+      "x": 504,
+      "y": 936
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 488,
+     "y": 933,
+     "w": 10,
+     "h": 40,
+     "rotate": 4,
+     "colour": "black",
+     "part": "garment-leg-near",
+     "pivot": {
+      "x": 494,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "scoop",
+     "x": 489,
+     "y": 894,
+     "w": 25,
+     "h": 47,
+     "rotate": 7,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 501.5,
+      "y": 917.5
+     }
+    },
+    {
+     "piece": "stick-r31",
+     "x": 509,
+     "y": 894,
+     "w": 10,
+     "h": 31,
+     "rotate": -9,
+     "colour": "body",
+     "part": "garment-arm-far",
+     "pivot": {
+      "x": 511,
+      "y": 896
+     }
+    },
+    {
+     "piece": "stick-r31",
+     "x": 486,
+     "y": 894,
+     "w": 10,
+     "h": 32,
+     "rotate": 13,
+     "colour": "body",
+     "part": "garment-arm-near",
+     "pivot": {
+      "x": 494,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shoe-r31",
+     "x": 502,
+     "y": 972,
+     "w": 16,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 504,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe-r31",
+     "x": 486,
+     "y": 972,
+     "w": 15,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 494,
+      "y": 936
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin2",
+  "top": "short",
+  "moustache": true
+ }
+}

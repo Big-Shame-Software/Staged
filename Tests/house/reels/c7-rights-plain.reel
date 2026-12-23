@@ -1,0 +1,46 @@
+{
+  "format": "staging/2",
+  "title": "A Made-Up Street",
+  "credit": "A test reel for the rights notice (FORMAT-2 §6, D-0058). Its words are invented.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "street": {
+      "frame": "street",
+      "time": "day"
+    }
+  },
+  "scenes": [
+    {
+      "id": "one",
+      "place": "street",
+      "actors": {
+        "emma": {
+          "use": "street-scene/cast/emma-jones"
+        }
+      },
+      "start": {
+        "emma": [
+          500,
+          1775
+        ]
+      },
+      "actions": [
+        {
+          "actor": "emma",
+          "verb": "say",
+          "text": "Good evening.",
+          "seconds": 3
+        }
+      ],
+      "camera": {
+        "x": 300,
+        "y": 1350,
+        "w": 900
+      }
+    }
+  ],
+  "rights": {
+    "notice": "Adapted from an invented play of 1929, which is in the public domain in the United States. It may still be protected elsewhere until the end of 2037. Check its status where you live before you share or show this reel."
+  }
+}

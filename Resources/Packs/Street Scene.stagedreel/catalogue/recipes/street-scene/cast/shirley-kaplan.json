@@ -1,0 +1,266 @@
+{
+ "format": "house-recipe/1",
+ "name": "Shirley Kaplan",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#5b6fa8",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 38,
+  "h": 115
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoulder",
+   "name": "round-shouldered block",
+   "path": "M0 100V23Q0 0 30 0H70Q100 0 100 23V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "soft-ended stick",
+   "path": "M50 0Q100 0 100 12V88Q100 100 50 100Q0 100 0 88V12Q0 0 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "square block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare",
+   "name": "opening wedge",
+   "path": "M19 0H81L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pump",
+   "name": "little heeled shoe",
+   "path": "M0 0H29L46 38H75Q100 38 100 77V100H39L25 72V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 487,
+     "y": 865,
+     "w": 28,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 501,
+      "y": 879
+     }
+    },
+    {
+     "piece": "shoulder",
+     "x": 488,
+     "y": 891,
+     "w": 24,
+     "h": 47,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 914.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 508,
+     "y": 895,
+     "w": 9,
+     "h": 38,
+     "rotate": 0,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 512.5,
+      "y": 896
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 483,
+     "y": 895,
+     "w": 9,
+     "h": 39,
+     "rotate": 0,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 487.5,
+      "y": 896
+     }
+    },
+    {
+     "piece": "block",
+     "x": 507,
+     "y": 895,
+     "w": 11,
+     "h": 34,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-arm-far",
+     "pivot": {
+      "x": 512.5,
+      "y": 896
+     }
+    },
+    {
+     "piece": "block",
+     "x": 482,
+     "y": 895,
+     "w": 11,
+     "h": 35,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-arm-near",
+     "pivot": {
+      "x": 487.5,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 502,
+     "y": 934,
+     "w": 9,
+     "h": 42,
+     "rotate": -3,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 505.5,
+      "y": 936
+     }
+    },
+    {
+     "piece": "block",
+     "x": 489,
+     "y": 934,
+     "w": 9,
+     "h": 42,
+     "rotate": 3,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 494.5,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "flare",
+     "x": 481,
+     "y": 917,
+     "w": 38,
+     "h": 51,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 942.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 486,
+     "y": 916,
+     "w": 28,
+     "h": 5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 918.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pump",
+     "x": 503,
+     "y": 972,
+     "w": 15,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 505.5,
+      "y": 936
+     }
+    },
+    {
+     "piece": "pump",
+     "x": 488,
+     "y": 972,
+     "w": 14,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 494.5,
+      "y": 936
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin2",
+  "top": "pony"
+ }
+}

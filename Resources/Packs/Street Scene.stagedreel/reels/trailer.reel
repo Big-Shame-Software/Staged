@@ -1,0 +1,341 @@
+{
+ "format": "staging/2",
+ "title": "Street Scene (trailer)",
+ "credit": "HouseStyle's sample production of Street Scene, from the play by Elmer Rice, which is in the public domain in the United States.",
+ "rights": {
+  "notice": "Adapted from Street Scene (1929) by Elmer Rice, which is in the public domain in the United States. It may still be under copyright elsewhere, including the UK and the EU, until the end of 2037. Check its status where you live before you share or show this reel."
+ },
+ "opening": {
+  "title": "Street Scene",
+  "lines": [
+   "This 1929 play has bigoted remarks of its time.",
+   "Each is marked with red horns on the speaker."
+  ],
+  "seconds": 27.9
+ },
+ "catalogue": "../catalogue",
+ "places": {
+  "u5": {
+   "frame": "street",
+   "time": "sunset"
+  }
+ },
+ "scenes": [
+  {
+   "id": "u5",
+   "title": "Seen at the Warehouse",
+   "place": "u5",
+   "camera": {
+    "x": 542.5,
+    "y": 1367.0,
+    "w": 896.0
+   },
+   "pieces": [
+    {
+     "id": "place-right",
+     "use": "street-scene/settings/warehouse-corner",
+     "x": 1316,
+     "y": 1450
+    },
+    {
+     "id": "place-left",
+     "use": "street-scene/settings/brick-tenement",
+     "x": 540,
+     "y": 1450
+    },
+    {
+     "id": "place",
+     "use": "street-scene/settings/brownstone-front",
+     "x": 900,
+     "y": 1450
+    },
+    {
+     "id": "place-ash-can",
+     "use": "stock/settings/ash-can",
+     "x": 800,
+     "y": 1660
+    },
+    {
+     "id": "place-garbage-can",
+     "use": "stock/settings/garbage-can",
+     "x": 858,
+     "y": 1664
+    },
+    {
+     "id": "place-lamp-post",
+     "use": "stock/settings/lamp-post",
+     "x": 1400,
+     "y": 1655
+    }
+   ],
+   "actors": {
+    "mrs-jones": {
+     "use": "street-scene/cast/emma-jones"
+    },
+    "mrs-fiorentino": {
+     "use": "street-scene/cast/greta-fiorentino"
+    },
+    "jones": {
+     "use": "street-scene/cast/george-jones"
+    },
+    "maurrant": {
+     "use": "street-scene/cast/frank-maurrant"
+    },
+    "olsen": {
+     "use": "street-scene/cast/karl-olsen"
+    }
+   },
+   "start": {
+    "mrs-jones": [
+     600,
+     1680
+    ],
+    "mrs-fiorentino": [
+     780,
+     1680
+    ],
+    "jones": [
+     960,
+     1680
+    ],
+    "maurrant": [
+     1140,
+     1680
+    ],
+    "olsen": [
+     1320,
+     1680
+    ]
+   },
+   "actions": [
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "Say, what do you think! I just saw them together\u2014the two of them!",
+     "seconds": 6.2,
+     "offstage": "left"
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "What did I tell you?",
+     "seconds": 3.0
+    },
+    {
+     "actor": "mrs-fiorentino",
+     "verb": "stand",
+     "seconds": 9.2
+    },
+    {
+     "actor": "mrs-fiorentino",
+     "verb": "say",
+     "text": "Where did you see them, Miss Cushing?",
+     "seconds": 4.2
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "stand",
+     "seconds": 4.2
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "Why, right next door, in the entrance to the warehouse. They were standing right close together. And he had his hands up on her shoulders. It\u2019s awful, isn\u2019t it?",
+     "seconds": 14.4,
+     "offstage": "left"
+    },
+    {
+     "actor": "jones",
+     "verb": "stand",
+     "seconds": 28.8
+    },
+    {
+     "actor": "jones",
+     "verb": "say",
+     "text": "Looks to me like this thing is getting pretty serious.",
+     "seconds": 5.4
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "stand",
+     "seconds": 5.4
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "You didn\u2019t notice if they was kissing or anything, did you?",
+     "seconds": 5.8
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "Well, to tell you the truth, Mrs. Jones, I was so ashamed for her, that I hardly looked at all.",
+     "seconds": 8.3,
+     "offstage": "left"
+    },
+    {
+     "actor": "jones",
+     "verb": "stand",
+     "seconds": 14.1
+    },
+    {
+     "actor": "jones",
+     "verb": "say",
+     "text": "Look out! Maurrant\u2019s coming.",
+     "seconds": 3.5
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 51.8
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "stand",
+     "seconds": 4.5
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "Good evening, Mr. Maurrant.",
+     "seconds": 3.5,
+     "offstage": "left"
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 3.5
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "Evening.",
+     "seconds": 2.1
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "What\u2019s become of me wife?",
+     "seconds": 3.3
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "stand",
+     "seconds": 5.4
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "Why, she said she was going around the corner to look for Willie.",
+     "seconds": 6.2
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 6.2
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "Oh.",
+     "seconds": 2.0
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "stand",
+     "seconds": 2.0
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "They need a lot of looking after, when they\u2019re that age.",
+     "seconds": 5.5
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "Well, I think I\u2019d better get back to my mother.",
+     "seconds": 4.9,
+     "offstage": "left"
+    },
+    {
+     "actor": "jones",
+     "verb": "stand",
+     "seconds": 28.5
+    },
+    {
+     "actor": "jones",
+     "verb": "say",
+     "text": "Good night, Miss Cushing.",
+     "seconds": 3.3
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "stand",
+     "seconds": 3.3
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "Good night.",
+     "seconds": 2.3,
+     "offstage": "left"
+    },
+    {
+     "actor": "mrs-jones",
+     "verb": "say",
+     "text": "Good night, Mr. Maurrant.",
+     "seconds": 3.3,
+     "offstage": "left"
+    },
+    {
+     "actor": "maurrant",
+     "verb": "stand",
+     "seconds": 19.3
+    },
+    {
+     "actor": "maurrant",
+     "verb": "say",
+     "text": "\u2019Night.",
+     "seconds": 2.0
+    },
+    {
+     "actor": "mrs-fiorentino",
+     "verb": "stand",
+     "seconds": 77.8
+    },
+    {
+     "actor": "jones",
+     "verb": "stand",
+     "seconds": 7.6
+    },
+    {
+     "actor": "olsen",
+     "verb": "stand",
+     "seconds": 91.2
+    }
+   ]
+  }
+ ],
+ "notes": {
+  "bridges": [
+   {
+    "after_unit": "u5",
+    "text": "One hot summer night, one crowded house, and a family whose neighbors are always watching.",
+    "card_on": null
+   }
+  ],
+  "from": "street-scene-script-scheme.json",
+  "made_by": "from_script.py (HS6, D-0123)"
+ }
+}

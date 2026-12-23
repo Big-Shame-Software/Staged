@@ -15,7 +15,8 @@ one; a refused pack leaves the destination as it was. The checks:
 - the pack is a folder of plain files and folders: no symlinks, no other kinds of file;
 - MANIFEST.json (`reel-pack-manifest/1`) lists every other file, and every SHA-256 matches;
 - pack.json is `reel-pack/1` with `"licence": null`; no JSON key names a licence or copyright, no JSON object has a
-  key twice, and no file mentions a licence or rights at all (pack.json's own `"licence": null` aside);
+  key twice, and no file mentions a licence or rights at all (pack.json's own `"licence": null` aside, and the text of
+  a reel's own top-level `rights.notice`, Staged D-0058, which says where a public-domain reel may still be protected);
 - no file names a path in HouseStyle's tools (`emberley/` or `api-test/`): HouseStyle's export strips those before
   anything reaches Staged (its D-0089), and they must not enter the public repo.
 
@@ -33,8 +34,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACKS = os.path.join(ROOT, "Resources", "Packs")
-# The owner's choice (FORMAT-2 13, "only Plan 9 ships in the app"): every other pack arrives as an added pack.
-STARTER = ["Plan 9 from Outer Space"]
+# The owner's choice (FORMAT-2 13, "only Plan 9 ships in the app"), and Street Scene, 1.0's flagship reel (D-0021, chunk
+# 7): every other pack arrives as an added pack.
+STARTER = ["Plan 9 from Outer Space", "Street Scene"]
 SUFFIX = ".stagedreel"
 LICENCE_KEYS = ("licen", "copyright")
 # words that name a licence or rights anywhere in a file's bytes (lower case); pack.json's own `"licence": null` is allowed
@@ -113,6 +115,25 @@ def read_json(pack, rel, problems):
         return None
 
 
+def notice_bytes(data):
+    """The bytes of a reel's top-level `rights.notice` string as the file writes it (with its quotes), or None.
+
+    Only that one string is spared the word scan (D-0058): a `rights` anywhere else, and every other field, is scanned.
+    A notice written in an escaping this can't find is not spared, so the pack is refused rather than let through."""
+    try:
+        top = json.loads(data, object_pairs_hook=no_duplicates)
+    except ValueError:
+        return None
+    rights = top.get("rights") if isinstance(top, dict) else None
+    notice = rights.get("notice") if isinstance(rights, dict) else None
+    if not isinstance(notice, str):
+        return None
+    for form in (json.dumps(notice, ensure_ascii=False).encode("utf-8"), json.dumps(notice).encode("utf-8")):
+        if data.count(form) >= 1:
+            return form
+    return None
+
+
 def check(pack):
     """The problems with one pack; an empty list means it may be bundled."""
     if os.path.islink(pack):
@@ -160,6 +181,10 @@ def check(pack):
                 break
         if rel == "pack.json":
             low = ALLOWED_NULL.sub(b"", low)
+        elif rel.endswith(".reel"):
+            spared = notice_bytes(data)
+            if spared is not None:
+                low = data.replace(spared, b'""', 1).lower()
         for word in LICENCE_WORDS:
             if word in low:
                 problems.append(f"{rel}: mentions a licence or rights (\"{word.decode()}\"); only unlicensed packs may enter this public repo")

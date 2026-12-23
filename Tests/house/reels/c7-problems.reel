@@ -1,0 +1,111 @@
+{
+  "format": "staging/2",
+  "title": "House reel: C7 problems",
+  "credit": "A test reel for the rights notice (FORMAT-2 §6, D-0058). Its words are invented.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "street": {
+      "frame": "street",
+      "time": "day"
+    }
+  },
+  "scenes": [
+    {
+      "id": "marks",
+      "place": "street",
+      "camera": {
+        "x": 300,
+        "y": 1350,
+        "w": 900
+      },
+      "actors": {
+        "emma": {
+          "use": "street-scene/cast/emma-jones"
+        },
+        "dog": {
+          "use": "street-scene/animals/mrs-jones-s-dog"
+        }
+      },
+      "start": {
+        "emma": [
+          500,
+          1775
+        ],
+        "dog": [
+          800,
+          1775
+        ]
+      },
+      "actions": [
+        {
+          "actor": "emma",
+          "verb": "say",
+          "text": "An invented line.",
+          "seconds": 4,
+          "mark": "halo"
+        },
+        {
+          "actor": "emma",
+          "verb": "stand",
+          "seconds": 2,
+          "mark": "Devil-Ears"
+        },
+        {
+          "actor": "dog",
+          "verb": "stand",
+          "seconds": 2,
+          "mark": "horns"
+        },
+        {
+          "actor": "crowd",
+          "verb": "say",
+          "text": "An invented voice.",
+          "offstage": "left",
+          "seconds": 2,
+          "mark": "horns"
+        }
+      ],
+      "marks": [
+        {
+          "mark": "zzz",
+          "actor": "emma",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "mark": "horns",
+          "actor": "nobody",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "mark": "horns",
+          "actor": "emma",
+          "from": -2,
+          "to": 99
+        },
+        {
+          "mark": "horns",
+          "actor": "emma",
+          "from": 3,
+          "to": 2
+        },
+        {
+          "mark": "anti-halo",
+          "actor": "dog"
+        },
+        {
+          "mark": "horns",
+          "actor": "emma",
+          "from": 1,
+          "to": 2,
+          "colour": "blue"
+        }
+      ]
+    }
+  ],
+  "rights": {
+    "note": "no notice here"
+  }
+}

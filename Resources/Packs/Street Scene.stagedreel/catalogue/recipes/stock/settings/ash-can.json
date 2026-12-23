@@ -1,0 +1,232 @@
+{
+ "format": "house-recipe/1",
+ "name": "Ash can",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#9aa0a6",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 50,
+  "h": 59
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pill",
+   "name": "soft-ended band",
+   "path": "M12 0H88Q100 0 100 50Q100 100 88 100H12Q0 100 0 50Q0 0 12 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "loop",
+   "name": "open-bottom handle",
+   "path": "M0 100V38Q0 0 38 0H62Q100 0 100 38V100H73V42Q73 27 58 27H42Q27 27 27 42V100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 484,
+     "y": 927,
+     "w": 32,
+     "h": 50,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 952
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 484,
+     "y": 972,
+     "w": 32,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 976
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 481,
+     "y": 921,
+     "w": 38,
+     "h": 12,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 927
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 484,
+     "y": 923,
+     "w": 32,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 926.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pill",
+     "x": 482,
+     "y": 943,
+     "w": 36,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 945.5
+     }
+    },
+    {
+     "piece": "pill",
+     "x": 482,
+     "y": 960,
+     "w": 36,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 962.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 484,
+     "y": 947,
+     "w": 32,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 949
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 484,
+     "y": 964,
+     "w": 32,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 966
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "loop",
+     "x": 475,
+     "y": 934,
+     "w": 14,
+     "h": 8,
+     "rotate": -90,
+     "colour": "body",
+     "part": "grip",
+     "pivot": {
+      "x": 482,
+      "y": 938
+     }
+    },
+    {
+     "piece": "loop",
+     "x": 511,
+     "y": 934,
+     "w": 14,
+     "h": 8,
+     "rotate": 90,
+     "colour": "body",
+     "part": "grip",
+     "pivot": {
+      "x": 518,
+      "y": 938
+     }
+    }
+   ]
+  }
+ ]
+}

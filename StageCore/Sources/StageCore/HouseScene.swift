@@ -323,6 +323,7 @@ extension HouseScene {
             style.tint = tint
             style.head = (it["head"] as? [String: Any]) ?? [:]
             style.drawnHeadWithoutHouseHead = true
+            style.horns = it["_horns"] is HouseHornsOn                  // a reel's mark (HouseReel, D-0058); a scene file can't write one
             let t = time
             if let v = it["_vehicle"] as? HouseVehicleFrame {           // a reel's moving vehicle (HouseReel, M3)
                 style.roll = v.roll; style.facesLeft = v.facesLeft
@@ -334,6 +335,10 @@ extension HouseScene {
                                                     accent: HouseWorld.env(c.accent, time: t, glowing: false, actor: true),
                                                     line: HouseWorld.env(c.line, time: t, glowing: false, actor: true),
                                                     edge: HouseWorld.env(c.skin, time: t, glowing: false, actor: true).darker(0.55))
+                    if let h = rd.horns {
+                        out.horns = HouseHead.Colours(skin: h.skin, accent: HouseWorld.env(h.accent, time: t, glowing: false, actor: true),
+                                                      line: HouseWorld.env(h.line, time: t, glowing: false, actor: true), edge: h.edge)
+                    }
                     return out
                 }
             }

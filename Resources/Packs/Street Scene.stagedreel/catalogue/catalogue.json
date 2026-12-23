@@ -1,0 +1,529 @@
+{
+ "format": "house-catalogue/1",
+ "about": "The drawings the reels of the Street Scene pack use, and no others (reel-pack/1). Copied from HouseStyle's catalogue.",
+ "productions": [
+  {
+   "id": "stock",
+   "drawings": [
+    {
+     "name": "Lamp post",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/lamp-post.json",
+     "size": {
+      "w": 50,
+      "h": 271
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Ash can",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/ash-can.json",
+     "size": {
+      "w": 50,
+      "h": 59
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Garbage can",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/garbage-can.json",
+     "size": {
+      "w": 56,
+      "h": 55
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Pram",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/pram.json",
+     "size": {
+      "w": 99,
+      "h": 101
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    }
+   ]
+  },
+  {
+   "id": "street-scene",
+   "drawings": [
+    {
+     "name": "Rose Maurrant",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/rose-maurrant.json",
+     "size": {
+      "w": 34,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Anna Maurrant",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/anna-maurrant.json",
+     "size": {
+      "w": 45,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Frank Maurrant",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/frank-maurrant.json",
+     "size": {
+      "w": 57.2,
+      "h": 122
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Sam Kaplan",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/sam-kaplan.json",
+     "size": {
+      "w": 33.6,
+      "h": 111.5
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Willie Maurrant",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/willie-maurrant.json",
+     "size": {
+      "w": 32,
+      "h": 87.8
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Abraham Kaplan",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/abraham-kaplan.json",
+     "size": {
+      "w": 35.3,
+      "h": 109.2
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Shirley Kaplan",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/shirley-kaplan.json",
+     "size": {
+      "w": 38,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Steve Sankey",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/steve-sankey.json",
+     "size": {
+      "w": 37.5,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Harry Easter",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/harry-easter.json",
+     "size": {
+      "w": 45.0,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Emma Jones",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/emma-jones.json",
+     "size": {
+      "w": 54,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Vincent Jones",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/vincent-jones.json",
+     "size": {
+      "w": 51.0,
+      "h": 118.5
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "George Jones",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/george-jones.json",
+     "size": {
+      "w": 35,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Mae Jones",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/mae-jones.json",
+     "size": {
+      "w": 34,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Dick McGann",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/dick-mcgann.json",
+     "size": {
+      "w": 42,
+      "h": 117.3
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Filippo Fiorentino",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/filippo-fiorentino.json",
+     "size": {
+      "w": 52,
+      "h": 112.7
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Greta Fiorentino",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/greta-fiorentino.json",
+     "size": {
+      "w": 42,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Karl Olsen",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/karl-olsen.json",
+     "size": {
+      "w": 61,
+      "h": 118.5
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Olga Olsen",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/olga-olsen.json",
+     "size": {
+      "w": 36,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Daniel Buchanan",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/daniel-buchanan.json",
+     "size": {
+      "w": 41,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Laura Hildebrand",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/laura-hildebrand.json",
+     "size": {
+      "w": 39,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Charlie Hildebrand",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/charlie-hildebrand.json",
+     "size": {
+      "w": 32,
+      "h": 85.4
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Mary Hildebrand",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/mary-hildebrand.json",
+     "size": {
+      "w": 29,
+      "h": 80.5
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Police officer",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/police-officer.json",
+     "size": {
+      "w": 45,
+      "h": 117.3
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "City marshal",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/city-marshal.json",
+     "size": {
+      "w": 57,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Furniture mover",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/furniture-mover.json",
+     "size": {
+      "w": 64,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Ambulance intern",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/ambulance-intern.json",
+     "size": {
+      "w": 39,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Doctor",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/doctor.json",
+     "size": {
+      "w": 59,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Milkman",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/milkman.json",
+     "size": {
+      "w": 68,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Charity visitor",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/charity-visitor.json",
+     "size": {
+      "w": 53.5,
+      "h": 113
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Nursemaid",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/nursemaid.json",
+     "size": {
+      "w": 43,
+      "h": 112
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Passer-by man",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/passer-by-man.json",
+     "size": {
+      "w": 43,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Passer-by woman",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/street-scene/cast/passer-by-woman.json",
+     "size": {
+      "w": 52.5,
+      "h": 114
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Brownstone front",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/street-scene/settings/brownstone-front.json",
+     "size": {
+      "w": 440,
+      "h": 920
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Brick tenement",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/street-scene/settings/brick-tenement.json",
+     "size": {
+      "w": 380,
+      "h": 930
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Warehouse corner",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/street-scene/settings/warehouse-corner.json",
+     "size": {
+      "w": 332,
+      "h": 660
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    }
+   ]
+  }
+ ]
+}

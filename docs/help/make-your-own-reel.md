@@ -490,6 +490,18 @@ Balloons stay inside the picture and never cover each other: a later balloon mov
 
 You should see: in the example, the opening card, Robin asking about the raft, and the caption *[A splash.]* along the bottom.
 
+### Marks and rights
+
+To call out a bigoted line where it's said, put `"mark": "horns"` on the action. Two small red horns show on the speaker's head for as long as the action lasts. They stay on the head when the speaker leans, sits or looks out of a car window, and the speaker's balloon wears horns and a red ring too. `devil-ears` and `anti-halo` mean the same. To mark someone for a stretch of a scene instead, give the scene a list:
+
+```json
+"marks": [ { "mark": "horns", "actor": "robin", "from": 2, "to": 6 } ]
+```
+
+`from` and `to` count seconds from the start of the scene, after its card. Only people with a house head can wear the mark, and `horns` is the only mark there is.
+
+If your reel adapts a work that isn't free everywhere, give it a rights notice at the top of the reel: `"rights": { "notice": "Adapted from … Check its status where you live before you share or show this reel." }`, in at most 400 characters. Staged shows it on the opening card, or on a plain card with the reel's title if there is no opening. The card stays up long enough to read it. Help ▸ Credits shows it too.
+
 ### Check it, read what it says, fix it
 
 Check the reel from the Staged folder, giving your reel's path:

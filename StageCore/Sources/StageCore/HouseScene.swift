@@ -19,7 +19,8 @@ public struct HouseScene {
     public let room: [String: Any]
     public let rain: [String: Any]?
     public let snowfall: [String: Any]?
-    public let camera: [String: Any]?
+    /// The camera as written, or as a house reel's pan has it at the moment drawn (M5).
+    public internal(set) var camera: [String: Any]?
     public var items: [[String: Any]]
 
     public static let times: Set<String> = ["day", "dawn", "sunset", "night", "storm", "dim", "lit"]

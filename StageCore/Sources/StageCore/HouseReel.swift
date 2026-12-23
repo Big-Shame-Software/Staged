@@ -18,7 +18,7 @@ public final class HouseReel {
     public static let times = ["day", "dawn", "sunset", "night", "storm", "dim", "lit"]
     static let topKeys = ["format", "title", "credit", "needs", "catalogue", "places", "scenes", "opening", "notes"]
     static let placeKeys = ["frame", "time", "env", "room", "rain", "snowfall"]
-    static let sceneKeys = ["id", "title", "place", "time", "camera", "pieces", "actors", "start", "actions", "card", "captions"]
+    static let sceneKeys = ["id", "title", "place", "time", "camera", "pieces", "actors", "start", "actions", "card", "captions", "shots"]
     public static let pieceKeys = ["id", "use", "x", "y", "scale", "flip", "variant", "glow", "layer", "on", "sink", "skip", "solid", "lean", "head", "far"]
     public static let actorKeys = ["use", "scale", "variant", "head", "glow", "layer", "holds", "far", "driver"]
     public static let holdKeys = ["use", "hand", "glow"]
@@ -26,6 +26,12 @@ public final class HouseReel {
     public static let actionKeys = ["actor", "verb", "to", "seconds", "pose", "facing", "on", "what", "text", "offstage", "say", "caption",
                                     "into", "from"]
     public static let cameraKeys = ["x", "y", "w", "fit", "pad"]
+    /// A `shots` entry's keys (M5: only camera moves, FORMAT-2 §14.2), and a pan's.
+    public static let shotKeys = ["at", "pan", "seconds"], panKeys = ["x", "y", "w"]
+    /// World units: a grown-up's height, and the least camera width that keeps one at most 30% of the picture's height
+    /// (D-0060's rule: the picture is w × 9 / 16 tall).
+    public static let grownUp: CGFloat = 115
+    public static let leastWidth: CGFloat = grownUp / 0.30 * 16 / 9
     public static let maxScenes = 500, maxItems = 500, maxActions = 5000, maxBytes = 5_000_000
     /// Pieces and actors over the whole reel; a reel with more is refused.
     public static let maxReelItems = 20_000, maxProblems = 200
@@ -94,12 +100,17 @@ public final class HouseReel {
     /// stays put, with no pose). `verb` is as written or as resolved.
     static func waitsInside(_ verb: String, posed: Bool) -> Bool {
         if verb == "say" || verb == "think" { return true }
-        if posed || vehicleVerbs.contains(verb) || riderVerbs.contains(verb) || walks(verb) { return false }
+        if posed || vehicleVerbs.contains(verb) || riderVerbs.contains(verb) || isClimb(verb) || walks(verb) { return false }
         return !["sit", "take", "give"].contains(StagePlay.resolveVerb(verb).0)
     }
 
-    /// Whether a verb walks: what it resolves to (by StagePlay.resolveVerb) is walk, enter or run.
-    static func walks(_ verb: String) -> Bool { ["walk", "enter", "run"].contains(StagePlay.resolveVerb(verb).0) }
+    /// Whether a verb walks: what it resolves to (by StagePlay.resolveVerb) is walk, enter or run. A `climb` is its own
+    /// word in a house reel (M5), never a walk.
+    static func walks(_ verb: String) -> Bool { !isClimb(verb) && ["walk", "enter", "run"].contains(StagePlay.resolveVerb(verb).0) }
+
+    /// The climbing word (FORMAT-2 §14.1, M5, D-0056), read as written and never by typo. staging/1 keeps reading
+    /// `climb` as a walk.
+    static func isClimb(_ verb: String) -> Bool { verb.lowercased().trimmingCharacters(in: .whitespaces) == "climb" }
 
     // MARK: what a reel holds
 
@@ -128,6 +139,11 @@ public final class HouseReel {
         /// and the y eased in and out (smoothstep) rather than kept in step with x, as a vehicle pulls in or out.
         var ramp: Double = 0
         var easeY = false
+        /// A climb (M5): the moves on a ladder over this segment's time, played instead of `from` and `pose`.
+        var climb: HouseClimb.Path? = nil
+        /// The layer the actor is drawn at during this segment, when not its own: a climber on a ladder is drawn in
+        /// front of it.
+        var layer: CGFloat? = nil
     }
 
     /// Where a moving segment is at fraction `u` of its time: the share of x and of y covered.
@@ -211,8 +227,30 @@ public final class HouseReel {
         var captions: [Caption] = []
         /// Who is inside which vehicle, when (M3).
         var rides: [Ride] = []
+        /// Camera moves, in the order they start (M5).
+        var pans: [Pan] = []
         /// Seconds before the scene's own clock starts: the opening's and the card's.
         var lead: Double { (opening?.seconds ?? 0) + (card?.seconds ?? 0) }
+    }
+
+    /// A camera move on the scene's clock (FORMAT-2 §14.2, M5): from where the camera was when it starts to `to`,
+    /// eased in and out (cosine), as motion.py's pan.
+    struct Pan {
+        var at: Double, seconds: Double
+        var from: (x: CGFloat, y: CGFloat, w: CGFloat), to: (x: CGFloat, y: CGFloat, w: CGFloat)
+        /// The camera `u` (0 to 1) of the way through the move.
+        func camera(_ u: Double) -> (x: CGFloat, y: CGFloat, w: CGFloat) {
+            let e = CGFloat(0.5 - 0.5 * cos(Double.pi * min(1, max(0, u))))
+            return (from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e, from.w + (to.w - from.w) * e)
+        }
+    }
+
+    /// The camera a scene's pans have at scene time t: the latest pan that has started, part way or at its end; nil
+    /// before the first, when the scene's own camera holds.
+    static func panCamera(_ p: Plan, _ t: Double) -> (x: CGFloat, y: CGFloat, w: CGFloat)? {
+        guard let k = p.pans.lastIndex(where: { $0.at <= t }) else { return nil }
+        let m = p.pans[k]
+        return m.camera(m.seconds > 0 ? (t - m.at) / m.seconds : 1)
     }
 
     /// A balloon on the scene's clock: said by an actor (an index into the plan's actors), or by a voice off one side.
@@ -306,12 +344,13 @@ public final class HouseReel {
     public func duration(scene i: Int) -> Double { plans.indices.contains(i) ? plans[i].lead + plans[i].duration : 0 }
 
     /// Scene i at time t as HouseScene composes it (HouseStyle's own size; `draw(in:)` paints it).
-    public func houseFrame(scene i: Int, t: Double) throws -> HouseFrame {
+    /// `pans: false` holds the scene's own camera through its camera moves (the app's Shot control, set to a shot).
+    public func houseFrame(scene i: Int, t: Double, pans: Bool = true) throws -> HouseFrame {
         guard plans.indices.contains(i) else { throw HouseRecipeError.bad("scene") }
-        return try Self.render(plans[i], t: t - plans[i].lead, recipes: recipes)
+        return try Self.render(plans[i], t: t - plans[i].lead, recipes: recipes, pans: pans)
     }
 
-    static func render(_ p: Plan, t t0: Double, recipes: [String: HouseRecipe], layoutOnly: Bool = false) throws -> HouseFrame {
+    static func render(_ p: Plan, t t0: Double, recipes: [String: HouseRecipe], layoutOnly: Bool = false, pans: Bool = true) throws -> HouseFrame {
         // later: the world's background and the pieces don't change from frame to frame; their marks could be kept per scene
         let t = t0.isFinite ? max(0, t0) : 0
         var items = p.base
@@ -328,6 +367,7 @@ public final class HouseReel {
             if let h = a.holdsAt.last(where: { $0.t <= t }) {
                 items[a.index]["holds"] = h.holds                       // nil removes it
             }
+            if let k = lastSeg(a.segs, t), let l = a.segs[k].layer { items[a.index]["layer"] = Double(l) }
         }
         // vehicles (M3): wheels that have rolled, heads in the windows; riders inside are not drawn
         if !p.rides.isEmpty || p.actors.contains(where: \.isVehicle) {
@@ -345,6 +385,7 @@ public final class HouseReel {
         for h in p.hidden where t >= h.from { items[h.index]["skip"] = h.skip }
         var scene = p.template
         scene.items = items
+        if pans, let c = panCamera(p, t) { scene.camera = ["x": Double(c.x), "y": Double(c.y), "w": Double(c.w)] }
         return try scene.render({ key in
             guard let r = recipes[key] else { throw HouseRecipeError.bad("drawing \(key)") }
             return r
@@ -364,6 +405,10 @@ public final class HouseReel {
         let s = a.segs[k]
         var out: (pos: CGPoint, flip: Bool, pose: ActorPose?)
         if t >= s.t1 { out = (s.to, s.flip, s.pose) }
+        else if let c = s.climb {
+            let f = c.at((t - s.t0) / (s.t1 - s.t0))
+            out = (f.pos, s.flip, .person(f.pose))
+        }
         else if !s.walk { out = (s.from, s.flip, pose(s, t, overlay: reach ? a.overlays.first { $0.from < t && t < $0.to } : nil, reach: reach)) }
         else {
             let u = progress(s, (t - s.t0) / (s.t1 - s.t0))
@@ -425,14 +470,15 @@ public final class HouseReel {
     /// Scene i at time t as a picture for the player: `width` wide at the frame's own aspect, so it shows exactly the
     /// view HouseStyle composes (at most about 8 million pixels). Nil if the scene cannot be drawn at that time. Text is
     /// drawn over the frame: balloons and captions, or a title card instead of it (D1).
-    public func image(scene i: Int, t: Double, width: CGFloat = 1280) -> CGImage? {
+    /// `pans: false` holds the scene's own camera through its camera moves (the Shot control, set to a shot; M5).
+    public func image(scene i: Int, t: Double, width: CGFloat = 1280, pans: Bool = true) -> CGImage? {
         guard plans.indices.contains(i), width >= 1, width <= 8192 else { return nil }
         let plan = plans[i]
         let tt = t.isFinite ? t : 0
         // a card shows instead of the scene: only the frame's size is needed
         let card: HouseCard? = tt < plan.lead ? (tt < (plan.opening?.seconds ?? 0) ? plan.opening : plan.card) : nil
         let frame: HouseFrame?
-        if card != nil { frame = try? Self.render(plan, t: 0, recipes: recipes, layoutOnly: true) } else { frame = try? houseFrame(scene: i, t: t) }
+        if card != nil { frame = try? Self.render(plan, t: 0, recipes: recipes, layoutOnly: true) } else { frame = try? houseFrame(scene: i, t: t, pans: pans) }
         guard let f = frame else { return nil }
         var W = width.rounded(), H = (width * f.size.height / f.size.width).rounded()
         let cap: CGFloat = 8_000_000
@@ -520,6 +566,7 @@ extension HouseReel {
         /// Layout samples the balloon check has taken over the whole reel, and whether it has said it stopped.
         var fitSamples = 0
         var fitStopped = false
+        var climbSamples = 0, climbStopped = false, climbs = 0        // climbing looked at for missed rungs (M5)
         static let maxFitSamples = 2000
         var fallbacks: [String] = []
         var notes: [String] = []
@@ -700,6 +747,31 @@ extension HouseReel {
                 if !HouseReel.textLayout(p, at: t, view: f.viewBox).fits {
                     note("note: scene \(p.id): at \(String(format: "%g", t)) seconds the balloons cannot all stay in the picture without overlapping; the nearest place is kept")
                     return
+                }
+            }
+        }
+
+        /// A note for each climb in which a hand or foot ends more than `HouseClimb.missNote` units from where it should
+        /// be (motion.py prints the same), looked at twelve times a move, up to `HouseClimb.maxMissSamples` in a reel.
+        mutating func checkClimbs(_ actors: [Actor], scene: String) {
+            for a in actors {
+                for s in a.segs {
+                    guard let c = s.climb, !c.moves.isEmpty else { continue }
+                    var worst: CGFloat = 0, limb: HouseClimb.Limb? = nil
+                    let k = c.moves.count * 12
+                    for i in 0...k {
+                        guard climbSamples < HouseClimb.maxMissSamples else {
+                            if !climbStopped { climbStopped = true; note("note: the reel has more climbing than the check looks at; the rest is not checked for missed rungs") }
+                            break
+                        }
+                        climbSamples += 1
+                        let f = c.at(Double(i) / Double(k))
+                        if f.miss > worst { worst = f.miss; limb = f.missLimb }
+                    }
+                    if worst > HouseClimb.missNote, let l = limb {
+                        let word = l.rawValue.split(separator: "-").reversed().joined(separator: " ")
+                        note("note: scene \(scene) actor \(a.name) action \(s.n): the \(word) misses its rung by up to \(String(format: "%.1f", Double(worst))) units (more than \(Int(HouseClimb.missNote))); the rungs are far apart for \(a.name)'s size")
+                    }
                 }
             }
         }
@@ -948,7 +1020,8 @@ extension HouseReel {
                                        width: Loader.width(r, variant: variant, scale: sc),
                                        seatLike: source == "interiors" || (r.kind == "prop" && !["cast", "settings", "animals"].contains(source)),
                                        skipAll: Array(Set(((it["skip"] as? [Int]) ?? []) + Array(0..<built))).sorted(), scale: sc,
-                                       grip: Self.gripPoint(r, x: num(keptWork[i]["x"]) ?? 0, y: num(keptWork[i]["y"]) ?? 0, scale: sc, flip: (it["flip"] as? Bool) ?? false)))
+                                       grip: Self.gripPoint(r, x: num(keptWork[i]["x"]) ?? 0, y: num(keptWork[i]["y"]) ?? 0, scale: sc, flip: (it["flip"] as? Bool) ?? false),
+                                       lean: num(it["lean"]) ?? 0, skip: Set((it["skip"] as? [Int]) ?? [])))
             }
 
             // actors
@@ -1100,6 +1173,7 @@ extension HouseReel {
             if reach.capped { note("note: the reel has more than \(HouseReel.maxReachSolves) reaches to work out; the rest reach straight out") }
             for m in played.problems { problem(m) }
             for m in played.notes { note(m) }
+            checkClimbs(actors, scene: id)
 
             // text: balloons and riding captions on the scene's clock; an offstage voice has a clock of its own
             var balloons: [Balloon] = [], riding: [Caption] = []
@@ -1158,10 +1232,75 @@ extension HouseReel {
             if let c = camera { sc["camera"] = c }
             do {
                 let template = try HouseScene(json: ["format": HouseScene.format, "scene": sc])
-                return Plan(id: id, title: "", duration: duration, template: template, base: base, actors: actors, hasCamera: camera != nil,
-                            hidden: played.hidden.map { (index: infos[$0.piece].base, from: $0.t, skip: infos[$0.piece].skipAll) },
-                            card: sceneCard, balloons: balloons, captions: caps, rides: played.rides)
+                var plan = Plan(id: id, title: "", duration: duration, template: template, base: base, actors: actors, hasCamera: camera != nil,
+                                hidden: played.hidden.map { (index: infos[$0.piece].base, from: $0.t, skip: infos[$0.piece].skipAll) },
+                                card: sceneCard, balloons: balloons, captions: caps, rides: played.rides)
+                if let sv = s["shots"] { shots(sv, into: &plan, scene: sl, pieces: infos) }
+                return plan
             } catch { problem("\(sl): \(error); the scene is left out"); return nil }
+        }
+
+        // MARK: camera moves (M5)
+
+        /// A scene's `shots`, read (FORMAT-2 §14.2): each a pan from where the camera is when it starts. Each start is
+        /// worked out in order, from the scene's camera (a `fit` as it frames the scene then) or the pan before.
+        mutating func shots(_ v: Any, into p: inout Plan, scene sl: String, pieces: [PieceInfo]) {
+            guard let list = v as? [Any] else { problem("\(sl): shots must be a list; there are no shots"); return }
+            if list.count > HouseReel.maxItems { problem("\(sl): a scene has at most \(HouseReel.maxItems) shots; the rest are left out") }
+            var read: [(at: Double, seconds: Double, to: (x: CGFloat, y: CGFloat, w: CGFloat), n: Int)] = []
+            for (i, raw) in list.prefix(HouseReel.maxItems).enumerated() {
+                let label = "\(sl) shot \(i + 1)"
+                guard let d = raw as? [String: Any] else { problem("\(label): must be a block of fields; it is left out"); continue }
+                if d["shot"] != nil { problem("\(label): house reels have no cuts between shots yet; only a camera move (\"pan\") works here; it is left out"); continue }
+                for k in d.keys.sorted() where !HouseReel.shotKeys.contains(k) { problem("\(label): \"\(k)\" is not used here; it is ignored") }
+                guard let an = num(d["at"]), an >= 0, an <= CGFloat(StagePlay.maxActionSeconds) else {
+                    problem("\(label): needs an at, the scene second it starts (a number from 0 to \(Int(StagePlay.maxActionSeconds))); it is left out"); continue
+                }
+                guard let sn = num(d["seconds"]), sn > 0, sn <= CGFloat(StagePlay.maxActionSeconds) else {
+                    problem("\(label): needs seconds, how long the move takes (a number above 0, and at most \(Int(StagePlay.maxActionSeconds))); it is left out"); continue
+                }
+                guard let pv = d["pan"] as? [String: Any] else { problem("\(label): needs a pan, where the camera ends: { \"x\", \"y\", \"w\" }; it is left out"); continue }
+                for k in pv.keys.sorted() where !HouseReel.panKeys.contains(k) { problem("\(label): pan \"\(k)\" is not used; it is ignored") }
+                guard let x = num(pv["x"]), let y = num(pv["y"]), let w = num(pv["w"]) else {
+                    problem("\(label): pan needs x, y and w, numbers, as a camera; it is left out"); continue
+                }
+                guard w >= 10 else { problem("\(label): pan w must be at least 10, as a camera's (it is \(String(format: "%g", Double(w)))); it is left out"); continue }
+                guard p.hasCamera else { problem("\(label): a pan needs the scene to have a camera to start from (x, y and w, or fit); it is left out"); continue }
+                let at = Double(an), secs = Double(sn)
+                guard at < p.duration else {
+                    problem("\(label): starts after the scene's actions end (at \(String(format: "%g", at)); they last \(String(format: "%g", p.duration))); it is left out"); continue
+                }
+                if at + secs > p.duration + 1e-9 {
+                    problem("\(label): runs past the end of the scene (to \(String(format: "%g", at + secs)) seconds; the scene's actions last \(String(format: "%g", p.duration))); the scene ends before the camera gets there")
+                }
+                read.append((at, secs, (x, y, w), i + 1))
+            }
+            read = read.enumerated().sorted { ($0.element.at, $0.offset) < ($1.element.at, $1.offset) }.map(\.element)
+            let anyone = p.actors.contains { $0.recipe.isPerson } || pieces.contains { $0.recipe.isPerson }
+            let x0 = pieces.map(\.x).min(), x1 = pieces.map { $0.x + $0.width }.max()
+            for e in read {
+                // where the camera is as the move starts: the pan before, or the scene's own camera as it frames then
+                var from: (x: CGFloat, y: CGFloat, w: CGFloat)
+                if let c = HouseReel.panCamera(p, e.at) { from = c }
+                else if let f = try? HouseReel.render(p, t: e.at, recipes: recipes, layoutOnly: true) {
+                    from = (f.viewBox.minX, f.viewBox.minY + 30, f.viewBox.width)
+                } else { problem("\(sl) shot \(e.n): the camera cannot be worked out where it starts; it is left out"); continue }
+                p.pans.append(Pan(at: e.at, seconds: e.seconds, from: from, to: e.to))
+                let label = "\(sl) shot \(e.n)"
+                // D-0060's rule at every moment: w is eased from one end to the other, so the narrowest is at an end
+                let narrow = min(from.w, e.to.w)
+                if anyone && narrow < HouseReel.leastWidth - 1e-9 {
+                    note("note: \(label): the pan is \(String(format: "%g", Double((narrow * 10).rounded() / 10))) wide at its narrowest, so a grown-up takes up \(String(format: "%.1f", Double(HouseReel.grownUp / (narrow * 9 / 16) * 100)))% of the picture's height (the house rule is at most 30%: a w of at least \(Int(HouseReel.leastWidth.rounded(.up))))")
+                }
+                // where the dressing stops (D-0071): x is eased from one end to the other, so the widest view is at the ends
+                if let a = x0, let b = x1 {
+                    let v0 = min(from.x, e.to.x), v1 = max(from.x + from.w, e.to.x + e.to.w)
+                    if v0 < a - 1e-9 || v1 > b + 1e-9 {
+                        func g(_ v: CGFloat) -> String { String(format: "%g", Double((v * 10).rounded() / 10)) }
+                        note("note: \(label): the pan shows x \(g(v0)) to \(g(v1)), past where the scene's pieces stop (x \(g(a)) to \(g(b))); the ground there is bare")
+                    }
+                }
+            }
         }
 
         // MARK: an actor's actions, read
@@ -1177,7 +1316,8 @@ extension HouseReel {
                 let word = verb.lowercased().trimmingCharacters(in: .whitespaces)
                 let textVerb = word == "say" || word == "think"         // read here, so staging/1's verb table is untouched
                 let carVerb = HouseReel.vehicleVerbs.contains(word) || HouseReel.riderVerbs.contains(word)
-                let walking = !textVerb && !carVerb && HouseReel.walks(verb)
+                let climbVerb = HouseReel.isClimb(word)
+                let walking = !textVerb && !carVerb && !climbVerb && HouseReel.walks(verb)
                 var given: Double? = nil
                 if let sv = d["seconds"] {
                     guard let n = num(sv), n >= 0, n <= CGFloat(StagePlay.maxActionSeconds) else {
@@ -1191,7 +1331,7 @@ extension HouseReel {
                     guard let fs = f as? String, ["left", "right"].contains(fs) else { problem("\(label): facing must be left or right; it is left out"); continue }
                     face = fs == "left"
                 }
-                let (resolved, how) = textVerb || carVerb ? (word, "as written") : StagePlay.resolveVerb(verb)
+                let (resolved, how) = textVerb || carVerb || climbVerb ? (word, "as written") : StagePlay.resolveVerb(verb)
                 if how != "as written" { fallback("fallback: verb \(verb) -> \(resolved) (\(how); scene \(scene))") }
                 var act = Act(n: i + 1, verb: resolved, secs: secs, face: face)
                 if textVerb {
@@ -1239,16 +1379,33 @@ extension HouseReel {
                     if resolved != "board", d["into"] != nil { problem("\(label): \"into\" is for board; it is ignored") }
                     if resolved != "alight", d["from"] != nil { problem("\(label): \"from\" is for alight; it is ignored") }
                     if d["pose"] != nil { problem("\(label): \"pose\" is not used on \(resolved); it is ignored") }
+                } else if climbVerb {
+                    // the climbing word (M5, FORMAT-2 §14.1): the ladder, and the rung the hands end on
+                    climbs += 1
+                    guard climbs <= HouseClimb.maxClimbs else {
+                        problem("\(label): the reel has more than \(HouseClimb.maxClimbs) climbs; this one is left out"); continue
+                    }
+                    guard let ov = d["on"] as? String, !ov.isEmpty else {
+                        problem("\(label): a climb needs an \"on\" naming a ladder piece in the scene; it is left out"); continue
+                    }
+                    act.on = ov
+                    if let tv = d["to"] {
+                        guard let k = num(tv), k == k.rounded(), k >= 1, k <= 10_000 else {
+                            problem("\(label): a climb's \"to\" must be a rung, a whole number from 1 (the bottom rung); it is left out"); continue
+                        }
+                        act.rung = Int(k)
+                    }
+                    if d["pose"] != nil { problem("\(label): \"pose\" is not used on climb; the climb poses the climber; it is ignored") }
                 }
                 if !carVerb {
                     for k in ["into", "from"] where d[k] != nil { problem("\(label): \"\(k)\" is for \(k == "into" ? "board" : "alight"); it is ignored") }
                 }
-                if !walking, !carVerb, recipe != nil, let pv = d["pose"] {
+                if !walking, !carVerb, !climbVerb, recipe != nil, let pv = d["pose"] {
                     guard let rc = recipe, let q = pose(pv, recipe: rc, label: label) else { continue }
                     act.pose = q
                 }
                 for (key, verbName) in [("on", "sit"), ("what", "take")] {
-                    guard let v = d[key] else { continue }
+                    guard let v = d[key], !(climbVerb && key == "on") else { continue }
                     if resolved != verbName { problem("\(label): \"\(key)\" is for \(verbName); it is ignored"); continue }
                     guard let s = v as? String else { problem("\(label): \"\(key)\" must be \(key == "on" ? "\"ground\" or a piece's id" : "a piece's id"); it is ignored"); continue }
                     if key == "on" { act.on = s } else { act.what = s }
@@ -1275,7 +1432,7 @@ extension HouseReel {
                     for k in ["say", "caption"] where d[k] != nil { problem("\(label): \"\(k)\" is not used on \(resolved); it is ignored") }
                 } else {
                     for k in ["text", "offstage"] where d[k] != nil { problem("\(label): \"\(k)\" is for say and think; it is ignored") }
-                    if d["to"] is String, !walking, !carVerb, resolved != "give" {
+                    if d["to"] is String, !walking, !carVerb, !climbVerb, resolved != "give" {
                         problem("\(label): \"to\" as an actor's name is for say, think and give; it is ignored")
                     }
                     if let sv = d["say"] {
@@ -1435,6 +1592,7 @@ extension HouseReel {
         var into: String? = nil                 // a board's vehicle
         var from: String? = nil                 // an alight's vehicle
         var road: Road? = nil                   // where a drive or park goes
+        var rung: Int? = nil                    // the rung a climb's hands end on, from 1 (nil: the top)
     }
 
     /// A place's road band (M3), in world y: its back edge (the kerb side) and its front edge.
@@ -1468,6 +1626,8 @@ extension HouseReel {
         var skipAll: [Int]          // every build piece: what hides it
         var scale: CGFloat
         var grip: CGPoint?          // where its grip lies, in world units: the grip part's middle, or a fifth up from the foot
+        var lean: CGFloat = 0       // the whole drawing turned about its foot (a ladder against a wall)
+        var skip: Set<Int> = []     // build pieces left out as written (`skip`)
     }
 
     /// What one actor's actions come to before the other actors are looked at.
@@ -1677,6 +1837,24 @@ extension HouseReel {
             }
             func standsUpFirst() -> Bool { !animal && !afterWalk && !Self.standing(shown) && shown != carried(shown) }
 
+            // on a ladder (M5): which piece, the climber there, the hands' rung position (0 is the bottom), the seconds
+            // a move took in the climb that got there, where the climber stands at its foot, and the layer drawn at
+            var onLadder: (piece: Int, climber: HouseClimb.Climber, hand: Int, perMove: Double, foot: CGPoint, layer: CGFloat?)? = nil
+            /// Getting off the ladder, as part of the action's time: down to the lowest hold, a move at a time at the
+            /// pace the climber went up, then a step down to its foot; at most half of what is left, so a walk keeps the rest.
+            func getOff(_ c: inout Double, _ end: Double) {
+                guard let l = onLadder else { return }
+                let moves = HouseClimb.moves(from: l.hand, to: HouseClimb.firstHold - 1) + [.dismount]
+                let len = min(Double(moves.count) * l.perMove, max(0, end - c) / 2)
+                var sg = Seg(t0: c, t1: c + len, from: pos, to: l.foot, walk: false, dist0: walked, length: 0, flip: flip, pose: nil)
+                sg.climb = HouseClimb.Path(climber: l.climber, hand0: l.hand, moves: moves, stand: (l.foot, HousePose()))
+                sg.layer = l.layer
+                b.segs.append(sg)
+                c += len
+                pos = l.foot; shown = nil; held = nil; afterWalk = false; moved = true
+                onLadder = nil
+            }
+
             for act in acts[ai] {
                 let n = act.n
                 if excluded.contains(key(a, n)) { continue }
@@ -1685,6 +1863,9 @@ extension HouseReel {
                 if HouseReel.vehicleVerbs.contains(act.verb) {
                     b.problems.append(a.isVehicle ? "\(lbl(n)): \(a.name) (\(a.use)) does not roll (\(a.recipe.movesBy.map { "moves_by \($0)" } ?? "no moves_by and no wheels")); it is left out"
                                                   : "\(lbl(n)): only a vehicle can \(act.verb); it is left out"); continue
+                }
+                if let l = onLadder, !HouseReel.isClimb(act.verb), !HouseReel.walks(act.verb), !HouseReel.waitsInside(act.verb, posed: act.pose != nil) {
+                    b.problems.append("\(lbl(n)): \(a.name) is on \(pieces[l.piece].label); only climb, walk, say, think and waits work there; it is left out"); continue
                 }
                 if let v = inside, act.verb != "alight", !HouseReel.waitsInside(act.verb, posed: act.pose != nil) {
                     b.problems.append("\(lbl(n)): \(a.name) is inside \(actors[v].name); only alight, say, think and waits work there; it is left out"); continue
@@ -1739,10 +1920,73 @@ extension HouseReel {
                     b.insides.append((vi, rideFrom, t, n))
                     inside = nil
 
+                case "climb":
+                    if animal { b.problems.append("\(lbl(n)): an animal cannot climb; it is left out"); continue }
+                    guard let on = act.on, let pi = pieceByID[on] else {
+                        b.problems.append("\(lbl(n)): on names \(act.on ?? ""), which is not a piece in this scene; it is left out"); continue
+                    }
+                    let pc = pieces[pi]
+                    let rungs = HouseClimb.rungs(pc.recipe, variants: pc.variant.map { [$0] } ?? [], skip: pc.skip, x: pc.x, y: pc.y,
+                                                 scale: pc.scale, flip: pc.flip, lean: pc.lean)
+                    guard rungs.count >= HouseClimb.firstHold, let ladder = HouseClimb.Ladder(rungs: rungs) else {
+                        b.problems.append(rungs.isEmpty
+                            ? "\(lbl(n)): \(on) (\(pc.use)) has no rungs (crossbars wider than twice their height and than half the drawing); it is left out"
+                            : rungs.count < HouseClimb.firstHold
+                            ? "\(lbl(n)): \(on) (\(pc.use)) has \(rungs.count) rung\(rungs.count == 1 ? "" : "s"); a climb needs at least \(HouseClimb.firstHold); it is left out"
+                            : "\(lbl(n)): \(on) (\(pc.use)) has rungs, but they don't go up (the top one isn't above the bottom one); it is left out")
+                        continue
+                    }
+                    guard let limbs = HouseClimb.Limbs(a.recipe, variants: a.variants) else {
+                        b.problems.append("\(lbl(n)): \(a.name)'s drawing has no arms and legs to climb with; it is left out"); continue
+                    }
+                    var target = act.rung ?? rungs.count
+                    if target > rungs.count {
+                        b.problems.append("\(lbl(n)): to \(target) is past the top of \(on) (rung \(rungs.count)); the top is used")
+                        target = rungs.count
+                    }
+                    if target < HouseClimb.firstHold {
+                        b.notes.append("note: \(lbl(n)): to \(target) is below the lowest hold (hands on rung \(HouseClimb.firstHold), feet on rung 1); the hands stop on rung \(HouseClimb.firstHold)")
+                        target = HouseClimb.firstHold
+                    }
+                    let climber = HouseClimb.Climber(limbs: limbs, ladder: ladder, scale: a.scale)
+                    let layer: CGFloat? = a.layer <= pc.layer ? pc.layer + 0.5 : nil
+                    var c = t, moves: [HouseClimb.Move] = [], hand0: Int
+                    var stand = (pos: pos, pose: HousePose())
+                    if let l = onLadder, l.piece == pi {
+                        hand0 = l.hand; stand = (l.foot, HousePose())
+                    } else {
+                        getOff(&c, t1)                                    // off another ladder first
+                        if seated { unseat(t) }
+                        let foot = climber.foot(ground: pc.y)
+                        let d = hypot(foot.x - pos.x, foot.y - pos.y)
+                        if d > 2 {
+                            // to the ladder's foot at the house pace, in at most half of what is left
+                            standUp(&c, t1)
+                            let len = min(Double(d / HouseReel.pace), max(0, t1 - c) / 2)
+                            walkSeg(c, c + len, to: foot, face: nil, n)
+                            b.segs[b.segs.count - 1].layer = layer        // in front of the ladder already as it walks up, so it doesn't pop at the step on
+                            c += len
+                        }
+                        if case .person(let q)? = shown { stand = (pos, q) } else { stand = (pos, HousePose()) }
+                        moves = [.mount]; hand0 = HouseClimb.firstHold - 1
+                    }
+                    moves += HouseClimb.moves(from: hand0, to: target - 1)
+                    let path = HouseClimb.Path(climber: climber, hand0: hand0, moves: moves, stand: stand)
+                    let end = path.end
+                    flip = climber.flip
+                    var sg = Seg(t0: c, t1: t1, from: pos, to: end.pos, walk: false, dist0: walked, length: 0, flip: flip, pose: .person(end.pose))
+                    if !moves.isEmpty { sg.climb = path }
+                    sg.layer = layer
+                    b.segs.append(sg)
+                    let per = moves.isEmpty ? (onLadder?.perMove ?? HouseClimb.defaultMoveSeconds) : (t1 - c) / Double(moves.count)
+                    onLadder = (pi, climber, path.hand1, per, onLadder?.piece == pi ? onLadder!.foot : stand.pos, layer)
+                    pos = end.pos; shown = .person(end.pose); held = shown; afterWalk = false; moved = true
+
                 case "walk", "enter", "run":
                     guard let dest = act.to else { continue }
                     if seated { unseat(t) }
                     var c = t
+                    getOff(&c, t1)
                     standUp(&c, t1)
                     if let m = HouseReel.paceNote(lbl(n), distance: hypot(dest.x - pos.x, dest.y - pos.y), seconds: t1 - c) { b.notes.append(m) }
                     walkSeg(c, t1, to: dest, face: act.face, n)
@@ -1866,11 +2110,14 @@ extension HouseReel {
                 default:
                     // stand, and the verbs that stand and do something: a pose changes the held pose
                     let isStand = act.verb == "stand"
-                    let target = isStand ? act.pose : (act.pose ?? held)
+                    // on a ladder (M5) the climber waits where it holds, facing the ladder
+                    let target = onLadder != nil ? held : (isStand ? act.pose : (act.pose ?? held))
                     if isStand || act.pose != nil, seated { unseat(t) }
-                    if let f = act.face { flip = f } else if act.toName != nil, let f = faces[key(a, n)] { flip = f }
+                    if onLadder != nil {}
+                    else if let f = act.face { flip = f } else if act.toName != nil, let f = faces[key(a, n)] { flip = f }
                     let once = t == 0 && !moved && act.pose != nil
                     still(t, t1, at: pos, flip, from: shown, to: target, window: ease(t, t1, shown, target, at: once))
+                    if let l = onLadder { b.segs[b.segs.count - 1].layer = l.layer }
                     shown = target; held = target; afterWalk = false
                 }
                 t = t1

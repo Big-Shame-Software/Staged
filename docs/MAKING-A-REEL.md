@@ -887,7 +887,7 @@ Places: `frame`, `time`, `env`, `room`, `rain`, `snowfall`.
 - **time**: `day`, `dawn`, `sunset`, `night`, `storm`, `dim`, `lit`; the default is `day`. A scene may give its own `time`.
 - **env**, **room**, **rain**, **snowfall**: as HouseStyle's scenes write them (the water, road and kerb of an outdoor place, the wall, floor and openings of a room, the weather).
 
-Scene fields: `id`, `title`, `place`, `time`, `camera`, `pieces`, `actors`, `start`, `actions`, `card`, `captions`. An `id` is different within the reel.
+Scene fields: `id`, `title`, `place`, `time`, `camera`, `pieces`, `actors`, `start`, `actions`, `card`, `captions`, `shots`. An `id` is different within the reel.
 
 - **camera**: `{ "x": 360, "y": 1360, "w": 880 }`, or `{ "fit": [ids] }` (with an optional `pad`), where an id names a piece or an actor. The picture shows exactly what the camera frames, in its own shape, as HouseStyle composes it.
 - **pieces**: things that stand still. Keys: `id`, `use`, `x`, `y`, `scale`, `flip`, `variant`, `glow`, `layer`, `on`, `sink`, `skip`, `solid`, `lean`, `head`, `far`. `x` is the drawing's left edge and `y` its ground line, in world units (a grown-up is about 115 tall). `on` names another piece's `id` and stands on its outline, `sink` units into it. `far` is read and changes nothing in the house style; HouseStyle's scenes write it for things in the distance.
@@ -895,7 +895,7 @@ Scene fields: `id`, `title`, `place`, `time`, `camera`, `pieces`, `actors`, `sta
 - **start**: each actor's place: `[x, y]`, or `{ "on": a piece's id, "x": … }` to stand on that piece's outline.
 - **actions**: in order for each actor, with `actor`, `verb`, `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`, `into`, `from`. `seconds` defaults to 3 and is at most 3600. `facing` is `left` or `right`.
 
-A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` or `run` walks from where the actor is to `to`, in a straight line over `seconds`, facing the way it goes; `sit`, `take` and `give` are below; every other verb stands where the actor is, in the action's `pose`. An actor keeps its last pose and facing after its last action. A scene lasts as long as its busiest actor's actions added together, and at least 1 second.
+A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` or `run` walks from where the actor is to `to`, in a straight line over `seconds`, facing the way it goes; `sit`, `take` and `give` are below; every other verb stands where the actor is, in the action's `pose`. Walk at about 80 units a second, as house reels do: a walk's `seconds` is its distance divided by 80. `--check` notes a walk or an enter below half or above double that pace. An actor keeps its last pose and facing after its last action. A scene lasts as long as its busiest actor's actions added together, and at least 1 second.
 
 **Poses hold and ease.** An actor keeps its pose until another action gives it one, and a pose change eases in over 0.4 seconds (a pose at time 0 is there at once). `stand` with no pose stands upright; `use`, `eat`, `fight`, `build` and `wag` change the pose only if they give one. A walk that starts from a pose first stands up in place for 0.4 seconds, as part of its `seconds`, and stops by easing out of its stride into the next pose. The foot on the ground stays where it landed, and the other leg lifts its knee as it swings through. An arm whose hand holds a prop keeps its angle through the stand-up and the walk, swaying a little, so a torch held up stays up.
 
@@ -913,6 +913,25 @@ A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` 
 - **alight**: `from` names the vehicle they are in, and `to` is `[x, y]`. They step out at the door over the first 0.4 seconds, then walk to `to`; the vehicle must stand still then. Someone whose first action, after any `say`, `think` or wait, is an `alight` starts inside, and needs no `start`.
 - **inside**: a person in a vehicle is drawn only as a head in one of its windows, and their balloons point there. They may `say`, `think`, wait and `alight`; anything else is reported and left out. The driver takes the driver's window; others take the free window nearest the back. The door is where people stand to get in and out, just behind the vehicle's ground line, so the vehicle is drawn in front of them.
 - **the drawing's vehicle block**: a vehicle drawing may say which way it faces, name its windows and its driver's window, and give its door (FORMAT.md, `vehicle`). Without windows, people inside aren't shown and a note says so once; without a door, they get in and out at the drawing's middle.
+
+**Climbing** (FORMAT-2 §14.1). `climb` is read only as written, never by meaning or typo (a `staging/1` reel still reads it as a walk).
+
+- **climb**: `on` names a piece to climb, a ladder. Any drawing whose rungs Staged can find will do: crossbars wider than twice their height and than half the drawing, at least 3 of them. `to` is the rung the hands end on, counted from the bottom rung as 1; without it, the top. The climber walks to the ladder's foot first if not there, at the house pace, in at most half the action's `seconds`. Then they step on, both hands on rung 3 and both feet on rung 1. Then the near foot, the far foot, the near hand and the far hand each go up one rung in turn; the rest of `seconds` is shared equally between these moves (and the step on). A lower `to` than now climbs down, the same moves backwards. Hands and feet are fitted to the rungs by the figure's own joints, the hips a little off the ladder and the torso leaning with it. A climber faces the ladder: a ladder whose top leans left is climbed from its right. While on a ladder, the climber is drawn in front of it.
+- **at the top**, the climber stays on the ladder until the next action. Only `climb`, `walk` (and `enter` and `run`), `say`, `think` and waits work there; a walk first climbs down and steps off at the ladder's foot, at the pace of the climb that got there, in at most half its `seconds`. Anything else is reported and left out.
+- `--check` reports a climb whose `on` isn't a piece, a piece with no rungs (or fewer than 3), and a `to` past the top (the top is used). It notes a `to` below rung 3 (the lowest hold), and a hand or foot that misses its rung by more than 3 units.
+
+```json
+{ "actor": "strutt", "verb": "climb", "on": "ladder", "to": 6, "seconds": 4 }
+```
+
+**Camera moves** (FORMAT-2 §14.2). A scene's `shots` is a list of camera moves: `{ "at": 0, "pan": { "x": 900, "y": 1100, "w": 1400 }, "seconds": 8 }` moves the camera from where it is at second `at` to the `pan` camera over `seconds`, easing in and out. The scene needs a camera to start from (`x`, `y` and `w`, or `fit`); after the move, the camera stays where it ended. Keep both ends at least 682 wide when a grown-up is in the scene: `w` moves evenly from one end to the other, so if both ends keep the 30% rule, every moment between does. A cut between shots (`shot`) is not in house reels. The app's Shot control, set to Wide, Middle or Close, holds the scene's own camera still through its moves; Scene's own plays them.
+
+- `--check` reports a move that runs past the end of the scene's actions (it is cut there) or starts after it, a `w` below 10, a move with no `pan` or `seconds`, and a scene with no camera. It notes a move where a grown-up would be more than 30% of the picture's height, and one that shows past the scene's pieces, where the ground is bare.
+
+```json
+"camera": { "x": -400, "y": 1100, "w": 1400 },
+"shots": [ { "at": 0, "pan": { "x": 900, "y": 1100, "w": 1400 }, "seconds": 8 } ]
+```
 
 **Text on screen.** House reels show text drawn over the picture, in the paper and plum of the house style, in a bundled monospaced face (Courier Prime; italic for sound captions). Text is never drawn into a drawing. The words are `say` and `think` (verbs), `card` and `captions` (scene fields), `opening` and `notes` (reel fields), and `text`, `offstage`, `say` and `caption` (action keys). `--check` reports each mistake with the field left out or ignored.
 

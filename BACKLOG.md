@@ -254,9 +254,18 @@ Measured in M1: during a stance the lower foot never slides back but moves forwa
 Source: M1, HouseMotionTests feet test
 Closed: M2 (D-0054): the planted foot holds within 1.24 world units over a stance (HouseWalkTests).
 
-## [idea] house-climb-pan: Climbing and camera moves in house reels {area: Format, tags: house, motion, opened: 2026-12-22}
+## [x] house-climb-pan: Climbing and camera moves in house reels {area: Format, tags: house, motion, status: done, opened: 2026-12-22, closed: 2026-12-22}
 HouseStyle's accepted clips climb a ladder and pan the camera (D-0071). FORMAT-2 has no climb verb and says shots are hard cuts with no pans, so M2 didn't build them. The owner approved M2's proposal (a `climb` verb with `on` and `to`, the climber staying on the ladder at the top; a `pan` shot with `at` and `seconds`): FORMAT-2 §14, built in chunk M5.
+Closed: built in M5 (D-0056): `climb` and `shots` pans in house reels, matching motion.py frame for frame (HouseClimbTests); `--check` problems and notes.
 Source: M2 brief, deliverable 3; the PM, 2026-12-22 (owner's approval)
+
+## [idea] house-shot-control: The Shot control has no house meaning beyond holding pans {area: Player, tags: house, camera, opened: 2026-12-22}
+In a house reel, Wide, Middle and Close all draw the scene's own camera; since M5 any of them also holds the camera still through a scene's pans (D-0056), which is what "the Shot control still overrides a pan" (FORMAT-2 §14.2) could mean without a new look. Giving the three shots their own framing in house reels (for example Wide as the whole scene with no camera, Close as a tighter `fit`) is a look decision for the owner.
+Source: M5, D-0056
+
+## [idea] house-ladder-mark: A ladder is any drawing with three crossbars {area: Format, tags: house, motion, opened: 2026-12-22}
+FORMAT-2 §14.1 finds rungs as motion.py's `ladder_rungs` does: crossbars wider than twice their height and than half the drawing. Many drawings pass that: Street Scene's brick tenement has 11, the stock ash can 7, a fireplace or a rough table 3. So a `climb` on a building, a can or a table plays without a problem. A `ladder` kind or a `rung` part in house-recipe/1 (HouseStyle) would let `--check` tell a ladder from a building.
+Source: M5 (a count over every drawing in `Tests/house/catalogue`)
 
 ## [task] house-head-strip-aa: Find why large house heads miss their strips by edge pixels {area: Engine, tags: house, tests, opened: 2026-12-22}
 HouseGoldenTests allows two strips past D-0029's 0.5% by name (D-0055): Street Scene's Willie Maurrant (measured 0.81%, allowed 0.85%) and Abraham Kaplan (0.61%, allowed 0.65%). The differing pixels are anti-aliasing along the house head's outline and brows, where the head is drawn large in its panel; the heads match by eye. The next worst are Vincent Jones (0.41%) and Plan 9's Officer Kelton (0.38%). Find the sub-pixel cause in the house head's pen strokes against HouseStyle's `front_head.py`, then remove the allowances.

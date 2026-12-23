@@ -1,0 +1,226 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M5 climb and pan",
+  "credit": "A test reel from the test catalogue: HouseStyle's accepted climb and pan clips (D-0071) as reel scenes, with the climb's way up, its wait at the top and its way down.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "pavilion-staged": {
+      "frame": "open",
+      "time": "night"
+    },
+    "landscape-staged": {
+      "frame": "open",
+      "time": "day"
+    }
+  },
+  "scenes": [
+    {
+      "id": "climb",
+      "title": "Strutt goes up the ladder",
+      "place": "pavilion-staged",
+      "time": "night",
+      "camera": {
+        "x": 360,
+        "y": 1260,
+        "w": 1100
+      },
+      "pieces": [
+        {
+          "use": "frankenstein/settings/garden-trees",
+          "x": 80,
+          "y": 1690,
+          "scale": 0.85
+        },
+        {
+          "use": "frankenstein/settings/pavilion",
+          "x": 560,
+          "y": 1690,
+          "scale": 1.6,
+          "variant": "LIT"
+        },
+        {
+          "use": "frankenstein/settings/garden-trees",
+          "x": 1250,
+          "y": 1690,
+          "scale": 1.05,
+          "flip": true
+        },
+        {
+          "use": "frankenstein/settings/ladder",
+          "x": 672,
+          "y": 1700,
+          "scale": 1.4,
+          "lean": 18,
+          "id": "ladder"
+        },
+        {
+          "use": "frankenstein/settings/lantern-on-a-post",
+          "x": 1180,
+          "y": 1700,
+          "glow": true
+        }
+      ],
+      "actors": {
+        "strutt": {
+          "use": "frankenstein/cast/strutt"
+        },
+        "lisetta": {
+          "use": "frankenstein/cast/lisetta"
+        }
+      },
+      "start": {
+        "strutt": [
+          640,
+          1700
+        ],
+        "lisetta": [
+          560,
+          1790
+        ]
+      },
+      "actions": [
+        {
+          "actor": "lisetta",
+          "verb": "stand",
+          "pose": {
+            "name": "point",
+            "arm-near": 120
+          },
+          "seconds": 22
+        },
+        {
+          "actor": "strutt",
+          "verb": "climb",
+          "on": "ladder",
+          "to": 4,
+          "seconds": 3
+        },
+        {
+          "actor": "strutt",
+          "verb": "climb",
+          "on": "ladder",
+          "to": 6,
+          "seconds": 4
+        },
+        {
+          "actor": "strutt",
+          "verb": "say",
+          "text": "Up here!",
+          "seconds": 2
+        },
+        {
+          "actor": "strutt",
+          "verb": "climb",
+          "on": "ladder",
+          "to": 4,
+          "seconds": 4
+        },
+        {
+          "actor": "strutt",
+          "verb": "walk",
+          "to": [
+            430,
+            1720
+          ],
+          "seconds": 7
+        }
+      ]
+    },
+    {
+      "id": "pan",
+      "title": "A landscape, the camera moving across",
+      "place": "landscape-staged",
+      "time": "day",
+      "camera": {
+        "x": -400,
+        "y": 1100,
+        "w": 1400
+      },
+      "pieces": [
+        {
+          "use": "frankenstein/settings/hills",
+          "x": 120,
+          "y": 1478,
+          "scale": 0.5,
+          "solid": true
+        },
+        {
+          "use": "frankenstein/settings/hills",
+          "x": 560,
+          "y": 1478,
+          "scale": 0.66,
+          "flip": true,
+          "solid": true
+        },
+        {
+          "use": "frankenstein/settings/hills",
+          "x": 1100,
+          "y": 1478,
+          "scale": 0.58,
+          "solid": true
+        },
+        {
+          "use": "frankenstein/settings/etna-crags",
+          "x": 1150,
+          "y": 1452,
+          "scale": 0.42,
+          "solid": true,
+          "skip": [
+            3,
+            4,
+            5,
+            9,
+            10
+          ],
+          "far": true
+        },
+        {
+          "use": "frankenstein/settings/garden-trees",
+          "x": 230,
+          "y": 1690,
+          "scale": 0.8
+        },
+        {
+          "use": "frankenstein/settings/garden-trees",
+          "x": 1390,
+          "y": 1690,
+          "scale": 0.95
+        }
+      ],
+      "actors": {
+        "julio": {
+          "use": "frankenstein/cast/julio"
+        }
+      },
+      "start": {
+        "julio": [
+          700,
+          1780
+        ]
+      },
+      "actions": [
+        {
+          "actor": "julio",
+          "verb": "walk",
+          "to": [
+            1180,
+            1780
+          ],
+          "seconds": 8
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "pan": {
+            "x": 900,
+            "y": 1100,
+            "w": 1400
+          },
+          "seconds": 8
+        }
+      ]
+    }
+  ]
+}

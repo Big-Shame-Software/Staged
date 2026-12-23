@@ -1,0 +1,350 @@
+{
+  "format": "staging/2",
+  "title": "House reel: M5 problems",
+  "credit": "A test reel from the test catalogue: every problem and note of FORMAT-2 \u00a714 that --check reports.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "pavilion-staged": {
+      "frame": "open",
+      "time": "night"
+    },
+    "landscape-staged": {
+      "frame": "open",
+      "time": "day"
+    }
+  },
+  "scenes": [
+    {
+      "id": "climb-problems",
+      "place": "pavilion-staged",
+      "camera": {
+        "x": 360,
+        "y": 1260,
+        "w": 1100
+      },
+      "pieces": [
+        {
+          "use": "frankenstein/settings/garden-trees",
+          "x": 80,
+          "y": 1690,
+          "scale": 0.85
+        },
+        {
+          "use": "frankenstein/settings/pavilion",
+          "x": 560,
+          "y": 1690,
+          "scale": 1.6,
+          "variant": "LIT"
+        },
+        {
+          "use": "frankenstein/settings/garden-trees",
+          "x": 1250,
+          "y": 1690,
+          "scale": 1.05,
+          "flip": true
+        },
+        {
+          "use": "frankenstein/settings/ladder",
+          "x": 672,
+          "y": 1700,
+          "scale": 1.4,
+          "lean": 18,
+          "id": "ladder"
+        },
+        {
+          "use": "frankenstein/settings/lantern-on-a-post",
+          "x": 1180,
+          "y": 1700,
+          "glow": true,
+          "id": "lantern"
+        },
+        {
+          "id": "torch",
+          "use": "frankenstein/settings/torch",
+          "x": 1000,
+          "y": 1700
+        },
+        {
+          "id": "flat-ladder",
+          "use": "frankenstein/settings/ladder",
+          "x": 1150,
+          "y": 1760,
+          "scale": 1.4,
+          "lean": 90
+        }
+      ],
+      "actors": {
+        "strutt": {
+          "use": "frankenstein/cast/strutt",
+          "layer": 1
+        },
+        "goat": {
+          "use": "frankenstein/animals/orchard-goat"
+        },
+        "lisetta": {
+          "use": "frankenstein/cast/lisetta"
+        }
+      },
+      "start": {
+        "strutt": [
+          640,
+          1700
+        ],
+        "goat": [
+          900,
+          1760
+        ],
+        "lisetta": [
+          1100,
+          1780
+        ]
+      },
+      "actions": [
+        {
+          "actor": "goat",
+          "verb": "climb",
+          "on": "ladder",
+          "seconds": 2
+        },
+        {
+          "actor": "strutt",
+          "verb": "climb",
+          "on": "nowhere",
+          "seconds": 1
+        },
+        {
+          "actor": "strutt",
+          "verb": "climb",
+          "seconds": 1
+        },
+        {
+          "actor": "strutt",
+          "verb": "climb",
+          "on": "torch",
+          "seconds": 1
+        },
+        {
+          "actor": "strutt",
+          "verb": "climb",
+          "on": "lantern",
+          "seconds": 1
+        },
+        {
+          "actor": "strutt",
+          "verb": "climb",
+          "on": "ladder",
+          "to": 2.5,
+          "seconds": 1
+        },
+        {
+          "actor": "strutt",
+          "verb": "climb",
+          "on": "ladder",
+          "to": 1,
+          "seconds": 2
+        },
+        {
+          "actor": "strutt",
+          "verb": "climb",
+          "on": "ladder",
+          "to": 9,
+          "pose": "point",
+          "seconds": 3
+        },
+        {
+          "actor": "strutt",
+          "verb": "sit",
+          "seconds": 1
+        },
+        {
+          "actor": "strutt",
+          "verb": "say",
+          "text": "Still here.",
+          "seconds": 1
+        },
+        {
+          "actor": "lisetta",
+          "verb": "climb",
+          "on": "flat-ladder",
+          "seconds": 2
+        }
+      ]
+    },
+    {
+      "id": "pan-problems",
+      "place": "landscape-staged",
+      "camera": {
+        "x": 200,
+        "y": 1100,
+        "w": 1400
+      },
+      "pieces": [
+        {
+          "use": "frankenstein/settings/hills",
+          "x": 120,
+          "y": 1478,
+          "scale": 0.5,
+          "solid": true
+        },
+        {
+          "use": "frankenstein/settings/hills",
+          "x": 560,
+          "y": 1478,
+          "scale": 0.66,
+          "flip": true,
+          "solid": true
+        },
+        {
+          "use": "frankenstein/settings/hills",
+          "x": 1100,
+          "y": 1478,
+          "scale": 0.58,
+          "solid": true
+        },
+        {
+          "use": "frankenstein/settings/etna-crags",
+          "x": 1150,
+          "y": 1452,
+          "scale": 0.42,
+          "solid": true,
+          "skip": [
+            3,
+            4,
+            5,
+            9,
+            10
+          ],
+          "far": true
+        },
+        {
+          "use": "frankenstein/settings/garden-trees",
+          "x": 230,
+          "y": 1690,
+          "scale": 0.8
+        },
+        {
+          "use": "frankenstein/settings/garden-trees",
+          "x": 1390,
+          "y": 1690,
+          "scale": 0.95
+        }
+      ],
+      "actors": {
+        "julio": {
+          "use": "frankenstein/cast/julio"
+        }
+      },
+      "start": {
+        "julio": [
+          700,
+          1780
+        ]
+      },
+      "actions": [
+        {
+          "actor": "julio",
+          "verb": "stand",
+          "seconds": 6
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "pan": {
+            "x": 300,
+            "y": 1100,
+            "w": 0
+          },
+          "seconds": 2
+        },
+        {
+          "at": 0,
+          "shot": "close"
+        },
+        {
+          "at": 0,
+          "seconds": 2
+        },
+        {
+          "at": 9,
+          "pan": {
+            "x": 300,
+            "y": 1100,
+            "w": 1400
+          },
+          "seconds": 2
+        },
+        {
+          "at": 1,
+          "pan": {
+            "x": 300,
+            "y": 1300,
+            "w": 600
+          },
+          "seconds": 2,
+          "ease": "in"
+        },
+        {
+          "at": 4,
+          "pan": {
+            "x": 400,
+            "y": 1100,
+            "w": 1400
+          },
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "id": "pan-no-camera",
+      "place": "landscape-staged",
+      "pieces": [
+        {
+          "use": "frankenstein/settings/hills",
+          "x": 120,
+          "y": 1478,
+          "scale": 0.5,
+          "solid": true
+        },
+        {
+          "use": "frankenstein/settings/hills",
+          "x": 560,
+          "y": 1478,
+          "scale": 0.66,
+          "flip": true,
+          "solid": true
+        }
+      ],
+      "actors": {
+        "julio": {
+          "use": "frankenstein/cast/julio"
+        }
+      },
+      "start": {
+        "julio": [
+          700,
+          1780
+        ]
+      },
+      "actions": [
+        {
+          "actor": "julio",
+          "verb": "stand",
+          "seconds": 3
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "pan": {
+            "x": 300,
+            "y": 1100,
+            "w": 1400
+          },
+          "seconds": 2
+        }
+      ]
+    }
+  ]
+}

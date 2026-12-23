@@ -102,6 +102,7 @@ The person running this may paste more IDs from Staged's Catalogue window (**Cop
 - `actions`: what happens, in order.
 - `card`: optional, a title card before the scene.
 - `captions`: optional, text along the bottom.
+- `shots`: optional, camera moves (see Camera).
 
 ### Pieces
 
@@ -137,6 +138,7 @@ A list. Each action has an `actor` and a `verb`, and may have `to`, `seconds`, `
 - `drive` (cars only): `to` is an x, `road-left` or `road-right`. The car keeps its lane and turns its wheels. It needs a `street` place, with the car on the road (y 1700 to 1880; lanes at 1760 and 1840).
 - `park` (cars only): pulls in to the kerb (y 1720), moving to `to` if given. `stop` (cars only): stays put for `seconds`.
 - `board` (people only): `into` is a car actor's name. They walk to its door and get in. `alight`: `from` is the car's name, `to` a point `[x, y]`; they get out and walk there. The car must be standing still (a `stop`, or no action) for both. Inside, a person can only `say`, `think`, `stand` with no pose, and `alight`.
+- `climb` (people only): `on` is the `id` of a ladder piece in this scene, `to` the rung the hands end on (1 is the bottom rung; leave it out for the top). The person walks to the ladder's foot and climbs rung by rung, and stays on the ladder until a `climb` with a lower `to` or a `walk` (which climbs down first). Give it about 2 seconds for each rung it climbs. The listed drawings have no ladder, so use `climb` only with a ladder drawing the person pastes. Example: `{ "actor": "robin", "verb": "climb", "on": "ladder", "to": 6, "seconds": 8 }`.
 - `facing`: `left` or `right`.
 - `seconds`: defaults to 3. A `say` or `think` without `seconds` lasts its reading time: 1.5 seconds plus 1 second for every 14 characters, at least 2.
 - `say` on any other action: a balloon said while that action plays. `caption` on any other action: a caption shown for that action's `seconds`.
@@ -155,6 +157,7 @@ The picture is always 16:9. Give every scene a camera.
 
 - `{ "x": 260, "y": 1300, "w": 1100 }`: `x`, `y` is the top-left corner, `w` the width. The picture is `w × 9 / 16` tall, so its bottom is at `y + w × 9 / 16`. Make the bottom a little below the lowest `y` in the scene, feet and pieces alike (about 20 to 60 units), so nothing is cut off at the bottom, and keep `w` at least 680.
 - Or `{ "fit": ["sofa", "tv"] }`: the `id`s of pieces in this scene, or the names of its actors, never drawing IDs such as `stock/settings/saloon-car`. Staged frames them. An actor named in `fit` is followed as it moves. Optional `pad` (default 0.5).
+- To move the camera across a scene, add `"shots": [ { "at": 0, "pan": { "x": 900, "y": 1100, "w": 1400 }, "seconds": 8 } ]` to the scene. The camera eases from the scene's `camera` to the `pan` camera, starting at second `at`, over `seconds`. Keep `at` plus `seconds` within the scene's length, keep `w` at least 682 at both ends, and stay over the scene's pieces: past them the ground is bare.
 
 ## Words on screen
 

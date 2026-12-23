@@ -86,10 +86,11 @@ public enum StageRunner {
 
     /// The frame of a scene at scene time t, or nil if it cannot be drawn. `clock` is the reel clock (time since the reel
     /// started): the reel's sky is drawn only when it is given. `width` sets a house reel's picture width (nil: the
-    /// player's default); other reels ignore it (D-0039).
+    /// player's default); other reels ignore it (D-0039). In a house reel a shot holds the scene's own camera through
+    /// its camera moves; nil (the scene's own shot) plays them (M5, D-0056).
     public static func image(sceneIndex i: Int, t: Double, shot: StageShot? = nil, clock: Double? = nil,
                              width: CGFloat? = nil) -> CGImage? {
-        if let h = house { return width.map { h.image(scene: i, t: t, width: $0) } ?? h.image(scene: i, t: t) }
+        if let h = house { return h.image(scene: i, t: t, width: width ?? 1280, pans: shot == nil) }
         guard scenes.indices.contains(i) else { return nil }
         return StagePlay.image(scenes[i], t: t, shot: shot, clock: clock, sky: skies, reelTotal: reelTotal,
                                builtBefore: builtBefore(sceneIndex: i), animateSnow: reelIs12,

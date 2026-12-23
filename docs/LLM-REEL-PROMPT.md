@@ -68,6 +68,10 @@ Use only these IDs, spelled exactly. Sizes are width and height in house units.
 - `stock/settings/round-raft`: round raft, prop, 116 wide and 28 tall.
 - `stock/settings/crash-barrier`: crash barrier, prop, 250 wide and 50 tall.
 - `stock/settings/reeds`: reeds, prop, 43 wide and 86 tall.
+- `stock/settings/house-front`: a two-storey house front, building, 460 wide and 540 tall. Variant: `LIT` (the windows lit, for night). Put it in a `street` place at y 1450. Its doorway is empty: see the two front doors.
+- `stock/settings/front-door`: the house front's door, shut, prop, 70 wide and 140 tall. Place it at the house front's `x` plus 50, at the same `y`.
+- `stock/settings/front-door-open`: the same door, open, prop, 70 wide and 140 tall. Placed the same way. A door can't open during a scene: show it shut in one scene and open in the next.
+- `stock/settings/garden-fence`: garden fence with a gate, prop, 300 wide and 62 tall.
 - `stock/settings/landing-stage`: landing stage, building, 224 wide and 59 tall.
 - `stock/settings/rope-bridge`: rope bridge, building, 326 wide and 80 tall.
 - `stock/settings/rope-bridge-broken`: broken rope bridge, building, 335 wide and 80 tall.
@@ -88,14 +92,41 @@ Use only these IDs, spelled exactly. Sizes are width and height in house units.
 - `stock/interiors/steamer-trunk`: steamer trunk, prop, 94 wide and 52 tall.
 - `stock/interiors/rolled-mattress`: rolled mattress, prop, 96 wide and 42 tall.
 - `stock/interiors/television`: television, prop, 50 wide and 45 tall. Variant: `ON` (the screen lit).
+- `stock/interiors/armchair`: armchair, prop, 82 wide and 75 tall. A seat.
+- `stock/interiors/floor-lamp`: floor lamp, prop, 44 wide and 159 tall.
+- `stock/interiors/rug`: rug, prop, 190 wide and 12 tall. It lies flat: give it a `y` a little smaller than the people who stand on it.
+- `stock/interiors/bookcase`: bookcase, prop, 86 wide and 144 tall.
+- `stock/interiors/framed-picture`: framed picture, prop, 70 wide and 55 tall. It hangs on the wall: give it a `y` above the floor line, such as 1560.
+- `stock/interiors/kitchen-stove`: kitchen stove, prop, 60 wide and 91 tall.
+- `stock/interiors/sink-unit`: sink unit, prop, 116 wide and 130 tall.
+- `stock/interiors/fridge`: fridge, prop, 62 wide and 170 tall.
+- `stock/interiors/wall-cupboard`: wall cupboard, prop, 106 wide and 65 tall. It hangs on the wall, at about y 1520.
+- `stock/interiors/double-bed`: double bed, prop, 136 wide and 90 tall. A seat.
+- `stock/interiors/wardrobe`: wardrobe, prop, 102 wide and 180 tall.
+- `stock/interiors/bedside-table`: bedside table, prop, 42 wide and 88 tall.
+- `stock/interiors/bath`: bath, prop, 166 wide and 59 tall.
+- `stock/interiors/washbasin`: washbasin, prop, 58 wide and 88 tall.
+- `stock/interiors/toilet`: toilet, prop, 45 wide and 78 tall.
+- `stock/interiors/bathroom-mirror`: bathroom mirror, prop, 50 wide and 61 tall. It hangs on the wall, like the framed picture.
+- `stock/interiors/boiler`: boiler, prop, 60 wide and 123 tall.
+- `stock/interiors/storage-shelves`: storage shelves, prop, 116 wide and 159 tall.
+- `stock/interiors/cardboard-boxes`: cardboard boxes, prop, 90 wide and 75 tall.
+- `stock/interiors/washing-machine`: washing machine, prop, 60 wide and 86 tall.
 - `stock/interiors/crisp-packet`: crisp packet, prop, 10 wide and 14 tall.
 - `stock/interiors/crisp`: one crisp, prop, 5.9 wide and 2.6 tall.
 - `stock/interiors/tunnel-mouth`: tunnel mouth, building, 320 wide and 240 tall. It is under `interiors`, not `settings`.
 - `stock/animals/heron`: heron, animal, 60 wide and 64 tall.
+- `stock/animals/cat`: cat, animal, 51.4 wide and 37.8 tall.
 - `stock/cast/robin-the-grown-up`: Robin, a grown-up person, 35 wide and 115 tall. Variants: `DRESS`, `PANTS`, `SLEEVES`, `STRIPES`.
 - `stock/cast/kit-the-child`: Kit, a child, 29 wide and 83 tall. Variants: `SKIRT`, `CHEVRON`. (Don't use `CAP`: it shows no cap.)
+- `stock/cast/alex-the-parent`: Alex, a parent, 48 wide and 118.4 tall. No variants.
+- `stock/cast/jo-the-parent`: Jo, a parent, 35.5 wide and 115 tall. No variants.
+- `stock/cast/sam-the-older-child`: Sam, an older child, 34.5 wide and 87.8 tall. No variants.
+- `stock/cast/pip-the-little-child`: Pip, a little child, 34 wide and 80.5 tall. No variants.
+- `stock/cast/ada-the-grandparent`: Ada, a grandparent, 36.5 wide and 110.4 tall. No variants.
+- `stock/cast/len-the-grandparent`: Len, a grandparent, 53 wide and 111.6 tall. No variants.
 
-The two people, the heron, and anything you choose to move, are the actors. A story's other characters can be voices from off the picture, or a second Robin or Kit in a different variant. Keep one variant per character through the whole reel, so they look the same in every scene.
+The eight people, the heron, the cat, and anything you choose to move, are the actors. Alex and Jo, Sam and Pip, and Ada and Len are a household: two parents, two children and two grandparents. Give each of a story's characters a different person where you can. Other characters can be voices from off the picture, or a second Robin or Kit in a different variant; a second copy of a household person looks exactly like the first. Keep one variant per character through the whole reel, so they look the same in every scene.
 
 The person running this may paste more IDs from Staged's Catalogue window (**Copy ID**). Those may be used too. Never invent an ID.
 
@@ -141,9 +172,9 @@ A list. Each action has an `actor` and a `verb`, and may have `to`, `seconds`, `
 - Walk at about 80 units a second: a walk's `seconds` is its distance divided by 80 (400 units take 5 seconds). `--check` notes a walk or an enter that is less than half or more than double that pace.
 - `stand`: stays where it is. With a `pose`, it holds that pose until another action changes it.
   - A person's poses: `advance`, `climb`, `kneel`, `listen`, `plead`, `point`, `recoil`, `shelter`, `sit`, `threaten`.
-  - The heron's poses: `alert`, `fly`, `graze`, `lie`, `peck`, `run`, `sit`, `sniff`, `stand`, `walk`.
+  - An animal's poses (the heron and the cat): `alert`, `fly`, `graze`, `lie`, `peck`, `run`, `sit`, `sniff`, `stand`, `walk`.
   - Use only the poses listed for that actor. `alert` is the heron's, not a person's.
-- `sit`: a person with `on` and a seat piece's `id` (sofa, office chair, swivel stool) walks there and sits. With no `on` they sit where they are. An animal always sits where it is: give it no `on`, and to have the heron on a sofa, start it there with `{ "on": "sofa", "x": … }`.
+- `sit`: a person with `on` and a seat piece's `id` (sofa, armchair, double bed, kitchen chair, office chair, swivel stool) walks there and sits. With no `on` they sit where they are. An animal always sits where it is: give it no `on`, and to have the heron on a sofa, start it there with `{ "on": "sofa", "x": … }`.
 - `take` (people only): `what` is the `id` of a piece in this scene, not its drawing ID. The piece must be a `stock/interiors/` drawing with no variant: a small thing to carry, such as the crisp packet or the golf bag. Nothing from `stock/settings/` can be picked up, such as the raft or the shopping cart; those stay where they are as pieces. The person walks to it if needed and picks it up.
 - `give` (people only): `to` is another actor's name. They must stand within 80 units of each other, and the other must not be walking at that moment. The giver doesn't walk, so place them close first.
 - `say`: a speech balloon. Needs `text`. `think`: a thought balloon. Needs `text`. Any actor on screen may say or think, an animal too; the balloon points to its head.

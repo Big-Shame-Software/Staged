@@ -34,7 +34,7 @@ cd StageCore && swift test
 - There is no reel maker: you write a reel as a text file, by hand or with a language model, and check it with `StageRender --check`.
 - There is no list of reels to download. Reels come with the app, or you add a reel file you have.
 - It does not change your files. It reads the reel files you open, and keeps its own copy of a reel file you add.
-- House stock has two people, and no ladder or flying drawing for reels of your own.
+- House stock has eight people, but no ladder or flying drawing for reels of your own.
 - It has no sound.
 - The web page export plays the reel only: you can't edit it in the browser. Only house-style reels export, and a reel whose drawings carry a licence is refused.
 - It is not signed with a developer ID and is not notarized.

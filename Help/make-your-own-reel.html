@@ -13,7 +13,7 @@ table { border-collapse: collapse; }
 th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertical-align: top; }
 </style></head><body>
 <h1>Make your own reel</h1>
-<p>Written for Staged 1.0.0 on macOS 27.0.1.</p>
+<p>Written for the next version of Staged (unreleased) on macOS 27.0.1.</p>
 <p>A reel is a short piece made of scenes, played in order. You write a reel as a plain text file. Staged opens it and plays it, one scene at a time.</p>
 <p>You can build a reel from any source: a silent film, a comic, a book, a family story, or something you made up. This guide uses a made-up example, and the examples in the app work the same way. Open <strong>The Last Roll</strong> under <strong>Examples</strong> to see a finished reel of three scenes. Read it beside this guide.</p>
 <p>You need a text editor that keeps plain text, such as TextEdit set to plain text, or any code editor. You do not need Xcode for this part.</p>
@@ -189,7 +189,7 @@ StageCore/.build/release/StageRender --check my-first.reel
 <p>The inspector also shows the drawing's size in house units. Use it to place things: a sofa is 162 wide and 58 tall.</p>
 <p>What a reel of yours can use:</p>
 <ul>
-<li><strong>House stock</strong> (<code>stock/...</code>): people and ordinary things with no story attached. Two people, Robin and Kit, and a heron; cars, vans, a taxi and a bicycle, old and new; street things such as a lamp post, a fire hydrant and a pram; furniture for a room; and reeds, a raft, rocks and rope bridges. Use them in any reel. <a href="catalogue.html">The Catalogue</a> has a picture of each.</li>
+<li><strong>House stock</strong> (<code>stock/...</code>): people and ordinary things with no story attached. Eight people (Robin and Kit, and a household of six), a heron and a cat; cars, vans, a taxi and a bicycle, old and new; street things such as a lamp post, a fire hydrant and a pram; furniture for a living room, a kitchen, a bedroom, a bathroom and a basement; a house front with a garden fence and a front door; and reeds, a raft, rocks and rope bridges. Use them in any reel. <a href="catalogue.html">The Catalogue</a> has a picture of each.</li>
 <li><strong>Stock from reels you add</strong>: listed under <strong>From reels</strong> in the Catalogue window, also with <code>stock/</code> IDs. To use one, copy its file from the reel file's <code>catalogue/recipes/stock/</code> folder into the same place in your own <code>catalogue</code> folder.</li>
 <li><strong>Not the house productions.</strong> Their drawings (IDs that start with a production's name, such as <code>plan-9/...</code>) belong to that production. The check doesn't stop you naming one, but a reel you make shouldn't use them.</li>
 </ul>
@@ -221,7 +221,7 @@ StageCore/.build/release/StageRender --check my-first.reel
 <ul>
 <li>A larger <code>y</code> is nearer the front, and is drawn over things behind it. In the example, the heron at 1880 walks in front of the cars at 1790. At 1720 it would have looked as if it stood on a car's roof.</li>
 <li><code>flip: true</code> turns a drawing to face the other way. <code>scale</code> makes it larger or smaller.</li>
-<li><code>variant</code> picks another look the drawing has. In house stock: the television <code>ON</code>, the lamp post <code>LIT</code>, the old car <code>POLICE</code>, the old van <code>AMBULANCE</code>, and the people's clothes (below).</li>
+<li><code>variant</code> picks another look the drawing has. In house stock: the television <code>ON</code>, the lamp post <code>LIT</code>, the house front <code>LIT</code>, the old car <code>POLICE</code>, the old van <code>AMBULANCE</code>, and the people's clothes (below).</li>
 <li><code>on</code> stands a piece on another piece's outline: <code>{ "use": …, "on": "sofa", "x": 900 }</code>.</li>
 </ul>
 <h3>Actors and what they do</h3>
@@ -237,19 +237,76 @@ StageCore/.build/release/StageRender --check my-first.reel
 <li><code>start</code> is <code>[x, y]</code> for the actor's feet, or <code>{ "on": a piece's id, "x": … }</code> to stand on top of a piece, as the heron does on the sofa. With <code>on</code>, Staged finds the piece's top at that <code>x</code>, so you don't have to work out its height.</li>
 <li><code>walk</code> goes in a straight line to <code>to</code>, which is <code>[x, y]</code>, over <code>seconds</code>.</li>
 <li>Walk at about 80 units a second, as Plan 9 does: a walk's <code>seconds</code> is its distance divided by 80, so 400 units take 5 seconds. <code>--check</code> prints a note when a walk or an enter is less than half or more than double that pace.</li>
-<li><code>stand</code> stays put. With a <code>pose</code>, it holds that pose. An animal's poses are <code>alert</code>, <code>fly</code>, <code>graze</code>, <code>lie</code>, <code>peck</code>, <code>run</code>, <code>sit</code>, <code>sniff</code>, <code>stand</code> and <code>walk</code>.</li>
+<li><code>stand</code> stays put. With a <code>pose</code>, it holds that pose. House stock has two animals: the heron (<code>stock/animals/heron</code>, 60 wide and 64 tall) and a cat (<code>stock/animals/cat</code>, 51 wide and 38 tall). An animal's poses are <code>alert</code>, <code>fly</code>, <code>graze</code>, <code>lie</code>, <code>peck</code>, <code>run</code>, <code>sit</code>, <code>sniff</code>, <code>stand</code> and <code>walk</code>.</li>
 <li><code>facing</code> is <code>left</code> or <code>right</code>.</li>
 <li><code>seconds</code> is 3 if you leave it out.</li>
 </ul>
 <p>One actor's actions happen one after another. Different actors act at the same time. A scene lasts as long as its busiest actor, voices included, plus its title card if it has one (and the opening card, for the first scene). To have two actors take turns, give the one who answers a <code>stand</code> first, as long as the other's line lasts.</p>
-<h3>People: Robin and Kit</h3>
-<p>House stock has two people, made up for the house style and free to use in any reel:</p>
-<ul>
-<li><code>stock/cast/robin-the-grown-up</code>: a grown-up, 115 tall. Variants: <code>DRESS</code>, <code>PANTS</code>, <code>SLEEVES</code>, <code>STRIPES</code>.</li>
-<li><code>stock/cast/kit-the-child</code>: a child, 83 tall. Variants: <code>SKIRT</code>, <code>CHEVRON</code>.</li>
-</ul>
-<p>A variant changes their clothes, so the same person looks the same from scene to scene when you give the same <code>variant</code> each time. Each person has the plain house head. Kit's third variant, <code>CAP</code>, shows no cap yet, so leave it out.</p>
-<p>Two people is not many. Two actors may use the same drawing in one scene, told apart by their variants, and the rest of a story's people can speak from off the picture (see <strong>Words on screen</strong>).</p>
+<h3>People</h3>
+<p>House stock has eight people, made up for the house style and free to use in any reel. The size is height in house units, as the Catalogue window shows it.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Who</th>
+<th>Tall</th>
+<th>Variants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stock/cast/robin-the-grown-up</code></td>
+<td>Robin, a grown-up</td>
+<td>115</td>
+<td><code>DRESS</code>, <code>PANTS</code>, <code>SLEEVES</code>, <code>STRIPES</code></td>
+</tr>
+<tr>
+<td><code>stock/cast/kit-the-child</code></td>
+<td>Kit, a child</td>
+<td>83</td>
+<td><code>SKIRT</code>, <code>CHEVRON</code></td>
+</tr>
+<tr>
+<td><code>stock/cast/alex-the-parent</code></td>
+<td>Alex, a parent</td>
+<td>118</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>stock/cast/jo-the-parent</code></td>
+<td>Jo, a parent</td>
+<td>115</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>stock/cast/sam-the-older-child</code></td>
+<td>Sam, an older child</td>
+<td>88</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>stock/cast/pip-the-little-child</code></td>
+<td>Pip, a little child</td>
+<td>81</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>stock/cast/ada-the-grandparent</code></td>
+<td>Ada, a grandparent</td>
+<td>110</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>stock/cast/len-the-grandparent</code></td>
+<td>Len, a grandparent</td>
+<td>112</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Alex and Jo, Sam and Pip, and Ada and Len are a household: two parents, two children and two grandparents. They aren't related to Robin and Kit, and a reel can cast them however it likes.</p>
+<p>Robin's and Kit's variants change their clothes, so the same person looks the same from scene to scene when you give the same <code>variant</code> each time. Robin and Kit have the plain house head. Kit's third variant, <code>CAP</code>, shows no cap yet, so leave it out. The household's six have their own hair and clothes drawn in, and no variants.</p>
+<p>Eight people still won't cover every story. Two actors may use the same drawing in one scene: Robin and Kit can be told apart by their variants, but two Alexes look the same. The rest of a story's people can speak from off the picture (see <strong>Words on screen</strong>).</p>
 <pre><code class="language-json">&quot;actors&quot;: {
   &quot;robin&quot;: { &quot;use&quot;: &quot;stock/cast/robin-the-grown-up&quot;, &quot;variant&quot;: &quot;STRIPES&quot; },
   &quot;kit&quot;: { &quot;use&quot;: &quot;stock/cast/kit-the-child&quot;, &quot;variant&quot;: &quot;SKIRT&quot; }
@@ -264,12 +321,90 @@ StageCore/.build/release/StageRender --check my-first.reel
 <p>What a person can do, beyond walking and standing:</p>
 <ul>
 <li><strong>Poses</strong>, held while they <code>stand</code>: <code>advance</code>, <code>climb</code>, <code>kneel</code>, <code>listen</code>, <code>plead</code>, <code>point</code>, <code>recoil</code>, <code>shelter</code>, <code>sit</code> and <code>threaten</code>. A pose eases in, and stays until another action changes it.</li>
-<li><strong>sit</strong> with <code>on</code> and a seat piece's <code>id</code>, such as a sofa, an office chair or a swivel stool. The person walks to it, turns and sits, and stays seated until they next walk. With no <code>on</code>, they sit on the ground where they are.</li>
+<li><strong>sit</strong> with <code>on</code> and a seat piece's <code>id</code>, such as the sofa, the armchair, the double bed, a kitchen chair, an office chair or a swivel stool. The person walks to it, turns and sits, and stays seated until they next walk. With no <code>on</code>, they sit on the ground where they are.</li>
 <li><strong>take</strong> with <code>what</code> and a piece's <code>id</code>: the person walks to it if it is out of reach, bends, and picks it up in the near hand. Give the piece the person's <code>scale</code> if you changed it. Take small things only: a car or the shopping cart stays a piece.</li>
 <li><strong>give</strong> with <code>to</code> and another actor's name: the prop passes from the giver's hand to the other's. It works only when they stand within 80 units of each other and the other isn't walking at that moment; otherwise it stays a gesture, and <code>--check</code> says why. The giver never walks to the other, so place them close first.</li>
 <li><strong>holds</strong> on an actor puts a prop in their hand from the start: <code>"holds": { "use": "stock/interiors/crisp-packet", "hand": "near" }</code>.</li>
 </ul>
 <p><code>StageRender --check</code> prints a note, not a problem, when a walk passes through a seat or a reach falls short. Read the notes: they usually mean a person is in the wrong place.</p>
+<h3>A home</h3>
+<p>House stock has twenty pieces for the rooms of a home: a living room, a kitchen, a bedroom, a bathroom and a basement. <a href="catalogue.html">The Catalogue</a> pictures them under <strong>Rooms in a home</strong>. Put them in a <code>room</code> place.</p>
+<ul>
+<li>The armchair and the double bed are seats, as the sofa and the chairs are, so <code>sit</code> works on them.</li>
+<li>The framed picture, the bathroom mirror and the wall cupboard hang on the wall. Give them a <code>y</code> above the floor line, which is at 1660: about 1560 for a picture or a mirror, and 1520 for a wall cupboard over a kitchen counter.</li>
+<li>The rug lies flat. Give it a <code>y</code> a little smaller than the people who stand on it, so they are drawn over it.</li>
+</ul>
+<p>This living room has Len, Pip and the cat in it. Len walks over and sits in the armchair, then Pip answers:</p>
+<pre><code class="language-json">&quot;places&quot;: {
+  &quot;living-room&quot;: { &quot;frame&quot;: &quot;room&quot;, &quot;time&quot;: &quot;lit&quot;, &quot;room&quot;: { &quot;wall&quot;: &quot;paper&quot;, &quot;floor&quot;: &quot;boards&quot; } }
+},
+&quot;scenes&quot;: [
+  {
+    &quot;id&quot;: &quot;evening&quot;,
+    &quot;place&quot;: &quot;living-room&quot;,
+    &quot;camera&quot;: { &quot;x&quot;: 330, &quot;y&quot;: 1300, &quot;w&quot;: 960 },
+    &quot;pieces&quot;: [
+      { &quot;use&quot;: &quot;stock/interiors/bookcase&quot;, &quot;x&quot;: 380, &quot;y&quot;: 1665 },
+      { &quot;use&quot;: &quot;stock/interiors/framed-picture&quot;, &quot;x&quot;: 600, &quot;y&quot;: 1560 },
+      { &quot;use&quot;: &quot;stock/interiors/floor-lamp&quot;, &quot;x&quot;: 490, &quot;y&quot;: 1668 },
+      { &quot;id&quot;: &quot;sofa&quot;, &quot;use&quot;: &quot;stock/interiors/sofa&quot;, &quot;x&quot;: 600, &quot;y&quot;: 1690 },
+      { &quot;id&quot;: &quot;tv&quot;, &quot;use&quot;: &quot;stock/interiors/television&quot;, &quot;x&quot;: 1120, &quot;y&quot;: 1668, &quot;variant&quot;: &quot;ON&quot; },
+      { &quot;id&quot;: &quot;armchair&quot;, &quot;use&quot;: &quot;stock/interiors/armchair&quot;, &quot;x&quot;: 930, &quot;y&quot;: 1720 },
+      { &quot;use&quot;: &quot;stock/interiors/rug&quot;, &quot;x&quot;: 660, &quot;y&quot;: 1735 }
+    ],
+    &quot;actors&quot;: {
+      &quot;len&quot;: { &quot;use&quot;: &quot;stock/cast/len-the-grandparent&quot; },
+      &quot;pip&quot;: { &quot;use&quot;: &quot;stock/cast/pip-the-little-child&quot; },
+      &quot;cat&quot;: { &quot;use&quot;: &quot;stock/animals/cat&quot; }
+    },
+    &quot;start&quot;: { &quot;len&quot;: [1240, 1760], &quot;pip&quot;: [720, 1750], &quot;cat&quot;: [800, 1745] },
+    &quot;actions&quot;: [
+      { &quot;actor&quot;: &quot;len&quot;, &quot;verb&quot;: &quot;walk&quot;, &quot;to&quot;: [1060, 1760], &quot;seconds&quot;: 2.5 },
+      { &quot;actor&quot;: &quot;len&quot;, &quot;verb&quot;: &quot;sit&quot;, &quot;on&quot;: &quot;armchair&quot;, &quot;seconds&quot;: 3 },
+      { &quot;actor&quot;: &quot;len&quot;, &quot;verb&quot;: &quot;say&quot;, &quot;text&quot;: &quot;Is it my turn with the chair?&quot;, &quot;to&quot;: &quot;pip&quot; },
+      { &quot;actor&quot;: &quot;cat&quot;, &quot;verb&quot;: &quot;stand&quot;, &quot;pose&quot;: &quot;lie&quot;, &quot;seconds&quot;: 6 },
+      { &quot;actor&quot;: &quot;pip&quot;, &quot;verb&quot;: &quot;stand&quot;, &quot;seconds&quot;: 9 },
+      { &quot;actor&quot;: &quot;pip&quot;, &quot;verb&quot;: &quot;say&quot;, &quot;text&quot;: &quot;Ask the cat.&quot;, &quot;to&quot;: &quot;len&quot; }
+    ]
+  }
+]
+</code></pre>
+<p>You should see: <code>StageRender --check</code> prints <code>ok: 1 scene(s), no problems, 0 fallback(s)</code>. When it plays, Len sits in the armchair and asks about it, then Pip answers. The cat lies on the rug the whole time.</p>
+<h3>The house front</h3>
+<p>The house front (<code>stock/settings/house-front</code>, 460 wide and 540 tall) is a two-storey house for a <code>street</code> place. Stand it at the back of the pavement, at <code>y</code> 1450.</p>
+<p>Its doorway is empty. The door is two separate drawings, <code>stock/settings/front-door</code> (shut) and <code>stock/settings/front-door-open</code>, each 70 wide and 140 tall. To put one in the doorway, give it an <code>x</code> 50 more than the house front's <code>x</code>, and the same <code>y</code>. The garden fence (<code>stock/settings/garden-fence</code>, 300 wide and 62 tall, with a gate) stands in front, nearer the road.</p>
+<p>The door doesn't open or shut during a scene. To open it, end one scene with <code>front-door</code> and start the next with <code>front-door-open</code>. The house front's <code>LIT</code> variant lights its windows, for night:</p>
+<pre><code class="language-json">&quot;places&quot;: {
+  &quot;street-day&quot;: { &quot;frame&quot;: &quot;street&quot;, &quot;time&quot;: &quot;day&quot; },
+  &quot;street-night&quot;: { &quot;frame&quot;: &quot;street&quot;, &quot;time&quot;: &quot;night&quot; }
+},
+&quot;scenes&quot;: [
+  {
+    &quot;id&quot;: &quot;shut&quot;,
+    &quot;place&quot;: &quot;street-day&quot;,
+    &quot;camera&quot;: { &quot;x&quot;: 215, &quot;y&quot;: 885, &quot;w&quot;: 1450 },
+    &quot;pieces&quot;: [
+      { &quot;use&quot;: &quot;stock/settings/house-front&quot;, &quot;x&quot;: 700, &quot;y&quot;: 1450 },
+      { &quot;use&quot;: &quot;stock/settings/front-door&quot;, &quot;x&quot;: 750, &quot;y&quot;: 1450 },
+      { &quot;use&quot;: &quot;stock/settings/garden-fence&quot;, &quot;x&quot;: 635, &quot;y&quot;: 1600 }
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;open&quot;,
+    &quot;place&quot;: &quot;street-night&quot;,
+    &quot;camera&quot;: { &quot;x&quot;: 215, &quot;y&quot;: 885, &quot;w&quot;: 1450 },
+    &quot;pieces&quot;: [
+      { &quot;use&quot;: &quot;stock/settings/house-front&quot;, &quot;x&quot;: 700, &quot;y&quot;: 1450, &quot;variant&quot;: &quot;LIT&quot; },
+      { &quot;use&quot;: &quot;stock/settings/front-door-open&quot;, &quot;x&quot;: 750, &quot;y&quot;: 1450 },
+      { &quot;use&quot;: &quot;stock/settings/garden-fence&quot;, &quot;x&quot;: 635, &quot;y&quot;: 1600 }
+    ],
+    &quot;actors&quot;: { &quot;jo&quot;: { &quot;use&quot;: &quot;stock/cast/jo-the-parent&quot; } },
+    &quot;start&quot;: { &quot;jo&quot;: [790, 1452] },
+    &quot;actions&quot;: [ { &quot;actor&quot;: &quot;jo&quot;, &quot;verb&quot;: &quot;say&quot;, &quot;text&quot;: &quot;Is anyone out there?&quot; } ]
+  }
+]
+</code></pre>
+<p>In the second scene, Jo stands in the open doorway.</p>
 <h3>Vehicles</h3>
 <p>A car is an actor too, once you list it under <code>actors</code> instead of <code>pieces</code>. It needs a road, so put it in a <code>street</code> place, on the road between y 1700 and 1880. The far lane is at 1760 and the near lane at 1840.</p>
 <ul>

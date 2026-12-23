@@ -1,14 +1,14 @@
 ---
 title: Make your own reel
-verified_version: 1.0.0
-verified_commit: bce1cb6
+verified_version: unreleased
+verified_commit: unreleased
 macos: "27.0.1"
-status: reviewed
+status: draft
 ---
 
 # Make your own reel
 
-Written for Staged 1.0.0 on macOS 27.0.1.
+Written for the next version of Staged (unreleased) on macOS 27.0.1.
 
 A reel is a short piece made of scenes, played in order. You write a reel as a plain text file. Staged opens it and plays it, one scene at a time.
 
@@ -285,7 +285,7 @@ The inspector also shows the drawing's size in house units. Use it to place thin
 
 What a reel of yours can use:
 
-- **House stock** (`stock/...`): people and ordinary things with no story attached. Two people, Robin and Kit, and a heron; cars, vans, a taxi and a bicycle, old and new; street things such as a lamp post, a fire hydrant and a pram; furniture for a room; and reeds, a raft, rocks and rope bridges. Use them in any reel. [The Catalogue](catalogue.html) has a picture of each.
+- **House stock** (`stock/...`): people and ordinary things with no story attached. Eight people (Robin and Kit, and a household of six), a heron and a cat; cars, vans, a taxi and a bicycle, old and new; street things such as a lamp post, a fire hydrant and a pram; furniture for a living room, a kitchen, a bedroom, a bathroom and a basement; a house front with a garden fence and a front door; and reeds, a raft, rocks and rope bridges. Use them in any reel. [The Catalogue](catalogue.html) has a picture of each.
 - **Stock from reels you add**: listed under **From reels** in the Catalogue window, also with `stock/` IDs. To use one, copy its file from the reel file's `catalogue/recipes/stock/` folder into the same place in your own `catalogue` folder.
 - **Not the house productions.** Their drawings (IDs that start with a production's name, such as `plan-9/...`) belong to that production. The check doesn't stop you naming one, but a reel you make shouldn't use them.
 
@@ -329,7 +329,7 @@ A piece is a drawing that stays put. Give it a `use`, an `x` and a `y`. The `x` 
 
 - A larger `y` is nearer the front, and is drawn over things behind it. In the example, the heron at 1880 walks in front of the cars at 1790. At 1720 it would have looked as if it stood on a car's roof.
 - `flip: true` turns a drawing to face the other way. `scale` makes it larger or smaller.
-- `variant` picks another look the drawing has. In house stock: the television `ON`, the lamp post `LIT`, the old car `POLICE`, the old van `AMBULANCE`, and the people's clothes (below).
+- `variant` picks another look the drawing has. In house stock: the television `ON`, the lamp post `LIT`, the house front `LIT`, the old car `POLICE`, the old van `AMBULANCE`, and the people's clothes (below).
 - `on` stands a piece on another piece's outline: `{ "use": …, "on": "sofa", "x": 900 }`.
 
 ### Actors and what they do
@@ -348,22 +348,32 @@ An actor is a drawing that moves. Name it, give it a `use`, a `start` and some `
 - `start` is `[x, y]` for the actor's feet, or `{ "on": a piece's id, "x": … }` to stand on top of a piece, as the heron does on the sofa. With `on`, Staged finds the piece's top at that `x`, so you don't have to work out its height.
 - `walk` goes in a straight line to `to`, which is `[x, y]`, over `seconds`.
 - Walk at about 80 units a second, as Plan 9 does: a walk's `seconds` is its distance divided by 80, so 400 units take 5 seconds. `--check` prints a note when a walk or an enter is less than half or more than double that pace.
-- `stand` stays put. With a `pose`, it holds that pose. An animal's poses are `alert`, `fly`, `graze`, `lie`, `peck`, `run`, `sit`, `sniff`, `stand` and `walk`.
+- `stand` stays put. With a `pose`, it holds that pose. House stock has two animals: the heron (`stock/animals/heron`, 60 wide and 64 tall) and a cat (`stock/animals/cat`, 51 wide and 38 tall). An animal's poses are `alert`, `fly`, `graze`, `lie`, `peck`, `run`, `sit`, `sniff`, `stand` and `walk`.
 - `facing` is `left` or `right`.
 - `seconds` is 3 if you leave it out.
 
 One actor's actions happen one after another. Different actors act at the same time. A scene lasts as long as its busiest actor, voices included, plus its title card if it has one (and the opening card, for the first scene). To have two actors take turns, give the one who answers a `stand` first, as long as the other's line lasts.
 
-### People: Robin and Kit
+### People
 
-House stock has two people, made up for the house style and free to use in any reel:
+House stock has eight people, made up for the house style and free to use in any reel. The size is height in house units, as the Catalogue window shows it.
 
-- `stock/cast/robin-the-grown-up`: a grown-up, 115 tall. Variants: `DRESS`, `PANTS`, `SLEEVES`, `STRIPES`.
-- `stock/cast/kit-the-child`: a child, 83 tall. Variants: `SKIRT`, `CHEVRON`.
+| ID | Who | Tall | Variants |
+|---|---|---|---|
+| `stock/cast/robin-the-grown-up` | Robin, a grown-up | 115 | `DRESS`, `PANTS`, `SLEEVES`, `STRIPES` |
+| `stock/cast/kit-the-child` | Kit, a child | 83 | `SKIRT`, `CHEVRON` |
+| `stock/cast/alex-the-parent` | Alex, a parent | 118 | none |
+| `stock/cast/jo-the-parent` | Jo, a parent | 115 | none |
+| `stock/cast/sam-the-older-child` | Sam, an older child | 88 | none |
+| `stock/cast/pip-the-little-child` | Pip, a little child | 81 | none |
+| `stock/cast/ada-the-grandparent` | Ada, a grandparent | 110 | none |
+| `stock/cast/len-the-grandparent` | Len, a grandparent | 112 | none |
 
-A variant changes their clothes, so the same person looks the same from scene to scene when you give the same `variant` each time. Each person has the plain house head. Kit's third variant, `CAP`, shows no cap yet, so leave it out.
+Alex and Jo, Sam and Pip, and Ada and Len are a household: two parents, two children and two grandparents. They aren't related to Robin and Kit, and a reel can cast them however it likes.
 
-Two people is not many. Two actors may use the same drawing in one scene, told apart by their variants, and the rest of a story's people can speak from off the picture (see **Words on screen**).
+Robin's and Kit's variants change their clothes, so the same person looks the same from scene to scene when you give the same `variant` each time. Robin and Kit have the plain house head. Kit's third variant, `CAP`, shows no cap yet, so leave it out. The household's six have their own hair and clothes drawn in, and no variants.
+
+Eight people still won't cover every story. Two actors may use the same drawing in one scene: Robin and Kit can be told apart by their variants, but two Alexes look the same. The rest of a story's people can speak from off the picture (see **Words on screen**).
 
 ```json
 "actors": {
@@ -381,12 +391,102 @@ Two people is not many. Two actors may use the same drawing in one scene, told a
 What a person can do, beyond walking and standing:
 
 - **Poses**, held while they `stand`: `advance`, `climb`, `kneel`, `listen`, `plead`, `point`, `recoil`, `shelter`, `sit` and `threaten`. A pose eases in, and stays until another action changes it.
-- **sit** with `on` and a seat piece's `id`, such as a sofa, an office chair or a swivel stool. The person walks to it, turns and sits, and stays seated until they next walk. With no `on`, they sit on the ground where they are.
+- **sit** with `on` and a seat piece's `id`, such as the sofa, the armchair, the double bed, a kitchen chair, an office chair or a swivel stool. The person walks to it, turns and sits, and stays seated until they next walk. With no `on`, they sit on the ground where they are.
 - **take** with `what` and a piece's `id`: the person walks to it if it is out of reach, bends, and picks it up in the near hand. Give the piece the person's `scale` if you changed it. Take small things only: a car or the shopping cart stays a piece.
 - **give** with `to` and another actor's name: the prop passes from the giver's hand to the other's. It works only when they stand within 80 units of each other and the other isn't walking at that moment; otherwise it stays a gesture, and `--check` says why. The giver never walks to the other, so place them close first.
 - **holds** on an actor puts a prop in their hand from the start: `"holds": { "use": "stock/interiors/crisp-packet", "hand": "near" }`.
 
 `StageRender --check` prints a note, not a problem, when a walk passes through a seat or a reach falls short. Read the notes: they usually mean a person is in the wrong place.
+
+### A home
+
+House stock has twenty pieces for the rooms of a home: a living room, a kitchen, a bedroom, a bathroom and a basement. [The Catalogue](catalogue.html) pictures them under **Rooms in a home**. Put them in a `room` place.
+
+- The armchair and the double bed are seats, as the sofa and the chairs are, so `sit` works on them.
+- The framed picture, the bathroom mirror and the wall cupboard hang on the wall. Give them a `y` above the floor line, which is at 1660: about 1560 for a picture or a mirror, and 1520 for a wall cupboard over a kitchen counter.
+- The rug lies flat. Give it a `y` a little smaller than the people who stand on it, so they are drawn over it.
+
+This living room has Len, Pip and the cat in it. Len walks over and sits in the armchair, then Pip answers:
+
+```json
+"places": {
+  "living-room": { "frame": "room", "time": "lit", "room": { "wall": "paper", "floor": "boards" } }
+},
+"scenes": [
+  {
+    "id": "evening",
+    "place": "living-room",
+    "camera": { "x": 330, "y": 1300, "w": 960 },
+    "pieces": [
+      { "use": "stock/interiors/bookcase", "x": 380, "y": 1665 },
+      { "use": "stock/interiors/framed-picture", "x": 600, "y": 1560 },
+      { "use": "stock/interiors/floor-lamp", "x": 490, "y": 1668 },
+      { "id": "sofa", "use": "stock/interiors/sofa", "x": 600, "y": 1690 },
+      { "id": "tv", "use": "stock/interiors/television", "x": 1120, "y": 1668, "variant": "ON" },
+      { "id": "armchair", "use": "stock/interiors/armchair", "x": 930, "y": 1720 },
+      { "use": "stock/interiors/rug", "x": 660, "y": 1735 }
+    ],
+    "actors": {
+      "len": { "use": "stock/cast/len-the-grandparent" },
+      "pip": { "use": "stock/cast/pip-the-little-child" },
+      "cat": { "use": "stock/animals/cat" }
+    },
+    "start": { "len": [1240, 1760], "pip": [720, 1750], "cat": [800, 1745] },
+    "actions": [
+      { "actor": "len", "verb": "walk", "to": [1060, 1760], "seconds": 2.5 },
+      { "actor": "len", "verb": "sit", "on": "armchair", "seconds": 3 },
+      { "actor": "len", "verb": "say", "text": "Is it my turn with the chair?", "to": "pip" },
+      { "actor": "cat", "verb": "stand", "pose": "lie", "seconds": 6 },
+      { "actor": "pip", "verb": "stand", "seconds": 9 },
+      { "actor": "pip", "verb": "say", "text": "Ask the cat.", "to": "len" }
+    ]
+  }
+]
+```
+
+You should see: `StageRender --check` prints `ok: 1 scene(s), no problems, 0 fallback(s)`. When it plays, Len sits in the armchair and asks about it, then Pip answers. The cat lies on the rug the whole time.
+
+### The house front
+
+The house front (`stock/settings/house-front`, 460 wide and 540 tall) is a two-storey house for a `street` place. Stand it at the back of the pavement, at `y` 1450.
+
+Its doorway is empty. The door is two separate drawings, `stock/settings/front-door` (shut) and `stock/settings/front-door-open`, each 70 wide and 140 tall. To put one in the doorway, give it an `x` 50 more than the house front's `x`, and the same `y`. The garden fence (`stock/settings/garden-fence`, 300 wide and 62 tall, with a gate) stands in front, nearer the road.
+
+The door doesn't open or shut during a scene. To open it, end one scene with `front-door` and start the next with `front-door-open`. The house front's `LIT` variant lights its windows, for night:
+
+```json
+"places": {
+  "street-day": { "frame": "street", "time": "day" },
+  "street-night": { "frame": "street", "time": "night" }
+},
+"scenes": [
+  {
+    "id": "shut",
+    "place": "street-day",
+    "camera": { "x": 215, "y": 885, "w": 1450 },
+    "pieces": [
+      { "use": "stock/settings/house-front", "x": 700, "y": 1450 },
+      { "use": "stock/settings/front-door", "x": 750, "y": 1450 },
+      { "use": "stock/settings/garden-fence", "x": 635, "y": 1600 }
+    ]
+  },
+  {
+    "id": "open",
+    "place": "street-night",
+    "camera": { "x": 215, "y": 885, "w": 1450 },
+    "pieces": [
+      { "use": "stock/settings/house-front", "x": 700, "y": 1450, "variant": "LIT" },
+      { "use": "stock/settings/front-door-open", "x": 750, "y": 1450 },
+      { "use": "stock/settings/garden-fence", "x": 635, "y": 1600 }
+    ],
+    "actors": { "jo": { "use": "stock/cast/jo-the-parent" } },
+    "start": { "jo": [790, 1452] },
+    "actions": [ { "actor": "jo", "verb": "say", "text": "Is anyone out there?" } ]
+  }
+]
+```
+
+In the second scene, Jo stands in the open doorway.
 
 ### Vehicles
 

@@ -6,7 +6,8 @@ import Foundation
 // the reference: the same shapes in the same order, in the same colours, with the same line widths. Drawn round a
 // head centre at (0, 0) with radius 9.5, facing right (a flip of the whole person mirrors it); the eyes and brows
 // move toward the facing side. Hair and hats are the house's black; a fedora or crown may have its own colour and a
-// feather's plume is the drawing's colour.
+// feather's plume is the drawing's colour. A head may have grey hair (hats stay black) and a scar (HouseStyle D-0145,
+// D-0066 here).
 
 public enum HouseHead {
     /// The head's radius in its own units (Staged's head, Cast.swift).
@@ -17,12 +18,18 @@ public enum HouseHead {
     public static let tops = ["bald", "short", "long", "bob", "bun", "cloud", "pony", "swept", "spikes", "flattop",
                               "brim", "peak", "feather", "kerchief", "straw", "bowler", "tricorn", "fedora", "beanie",
                               "antennae", "crown"]
+    /// Grey hair for an older person (`"hair": "grey"`); hats stay the house black.
+    public static let grey = HouseRGB(r: 0xb4, g: 0xb2, b: 0xab)
+    /// A scar is the head's skin moved 70% toward this: a thin dark rose line.
+    public static let scarInk = HouseRGB(r: 0x8c, g: 0x3a, b: 0x3a)
 
     /// The colours a head is drawn in, already adjusted for the time of day where there is one.
     public struct Colours: Equatable {
-        public var skin, hair, accent, line, edge: HouseRGB
-        public init(skin: HouseRGB, hair: HouseRGB = .ink, accent: HouseRGB, line: HouseRGB = .ink, edge: HouseRGB) {
-            self.skin = skin; self.hair = hair; self.accent = accent; self.line = line; self.edge = edge
+        /// `hair` is the house black, which draws hats always and hair unless the head asks for `grey`.
+        public var skin, hair, accent, line, edge, grey: HouseRGB
+        public init(skin: HouseRGB, hair: HouseRGB = .ink, accent: HouseRGB, line: HouseRGB = .ink, edge: HouseRGB,
+                    grey: HouseRGB = HouseHead.grey) {
+            self.skin = skin; self.hair = hair; self.accent = accent; self.line = line; self.edge = edge; self.grey = grey
         }
         /// Plain colours, no time of day: the skin, the house black, and an edge at 55% of the skin.
         public static func plain(skin: HouseRGB, accent: HouseRGB) -> Colours {
@@ -52,7 +59,9 @@ public enum HouseHead {
     struct Shape { let path: CGPath; let paint: HouseMark.Paint }
 
     static func shapes(_ spec: HouseHeadSpec, colours c: Colours, gaze: CGFloat) -> [Shape] {
-        let r = r0, top = spec.top, hair = c.hair
+        let r = r0, top = spec.top
+        let hat = c.hair                                // hats, caps and scarves stay the house black (HouseStyle D-0145)
+        let hair = spec.greyHair ? c.grey : c.hair
         var out: [Shape] = []
         // front_head.py's pen: a polygon or polyline (round joins and caps), a circle, and raw path data
         func poly(_ pts: [CGPoint], _ fill: HouseRGB?, closed: Bool = true, w: CGFloat = 2.4, stroke: HouseRGB? = nil) {
@@ -127,8 +136,8 @@ public enum HouseHead {
         }
         if ["brim", "peak", "feather", "bowler", "tricorn", "fedora", "beanie"].contains(top) { dome() }
         if top == "brim" {
-            poly([P(-15, -r - 1), P(15, -r - 1), P(15, -r + 2.2), P(-15, -r + 2.2)], hair)
-            poly([P(-8, -r - 11), P(8, -r - 11), P(8, -r - 1), P(-8, -r - 1)], hair)
+            poly([P(-15, -r - 1), P(15, -r - 1), P(15, -r + 2.2), P(-15, -r + 2.2)], hat)
+            poly([P(-8, -r - 11), P(8, -r - 11), P(8, -r - 1), P(-8, -r - 1)], hat)
         }
         if top == "crown" {     // a circlet of five points on long hair, in its own colour if given
             dome()
@@ -137,50 +146,50 @@ public enum HouseHead {
                 pts += [P(x - 2, -r + 0.5), P(x, -r - h), P(x + 2, -r + 0.5)]
             }
             pts.append(P(r - 1, -r + 3))
-            poly(pts, spec.colour ?? hair)
+            poly(pts, spec.colour ?? hat)
         }
         if top == "fedora" {    // a pinched crown and a broad brim, in its own colour if given, with a black band
-            let hc = spec.colour ?? hair
+            let hc = spec.colour ?? hat
             poly([P(-7.5, -r + 1), P(-6.5, -r - 9), P(-2, -r - 7.5), P(2, -r - 9.5), P(6.5, -r - 8), P(7.5, -r + 1)], hc)
             poly([P(-r - 5, -r + 1.5), P(r + 5, -r + 1.5), P(r + 3, -r + 4), P(-r - 3, -r + 4)], hc)
-            poly([P(-7.5, -r - 1.2), P(7.5, -r - 1.2), P(7.5, -r + 1.5), P(-7.5, -r + 1.5)], hair)
+            poly([P(-7.5, -r - 1.2), P(7.5, -r - 1.2), P(7.5, -r + 1.5), P(-7.5, -r + 1.5)], hat)
         }
         if top == "beanie" {    // a knitted watch cap: a rounded crown and a turned-up band to the brows
-            poly(arc(r + 1.2, .pi, 0, cy: -6.5), hair)
-            poly([P(-r - 1.4, -8.5), P(r + 1.4, -8.5), P(r + 1.2, -5.2), P(-r - 1.2, -5.2)], hair)
+            poly(arc(r + 1.2, .pi, 0, cy: -6.5), hat)
+            poly([P(-r - 1.4, -8.5), P(r + 1.4, -8.5), P(r + 1.2, -5.2), P(-r - 1.2, -5.2)], hat)
         }
         if top == "antennae" {  // an ant's two feelers on short hair
             dome()
             for sgn: CGFloat in [-1, 1] {
-                poly([P(sgn * 3, -r + 1), P(sgn * 6, -r - 9), P(sgn * 11, -r - 14)], nil, closed: false, w: 1.6, stroke: hair)
-                circ(sgn * 11, -r - 14, 1.9, hair)
+                poly([P(sgn * 3, -r + 1), P(sgn * 6, -r - 9), P(sgn * 11, -r - 14)], nil, closed: false, w: 1.6, stroke: hat)
+                circ(sgn * 11, -r - 14, 1.9, hat)
             }
         }
         if top == "tricorn" {   // a brim turned up into three points, one to the front
-            poly([P(-r - 6, -r + 2), P(-r - 3, -r - 8), P(0, -r - 4), P(r + 3, -r - 8), P(r + 6, -r + 2), P(0, -r + 4.5)], hair)
+            poly([P(-r - 6, -r + 2), P(-r - 3, -r - 8), P(0, -r - 4), P(r + 3, -r - 8), P(r + 6, -r + 2), P(0, -r + 4.5)], hat)
         }
         if top == "bowler" {    // a low rounded crown on a narrow brim
-            poly(arc(9.5, .pi, 0, cy: -r + 1.5), hair)
-            poly([P(-r - 3, -r + 0.8), P(r + 3, -r + 0.8), P(r + 2, -r + 3.2), P(-r - 2, -r + 3.2)], hair)
+            poly(arc(9.5, .pi, 0, cy: -r + 1.5), hat)
+            poly([P(-r - 3, -r + 0.8), P(r + 3, -r + 0.8), P(r + 2, -r + 3.2), P(-r - 2, -r + 3.2)], hat)
         }
         if top == "peak" {
-            poly(arc(r + 1, .pi, 0, cy: -2.5), hair)
-            poly([P(r - 1, -4), P(r + 9, -3)], nil, closed: false, w: 3.2, stroke: hair)
+            poly(arc(r + 1, .pi, 0, cy: -2.5), hat)
+            poly([P(r - 1, -4), P(r + 9, -3)], nil, closed: false, w: 3.2, stroke: hat)
         }
         if top == "feather" {
             poly([P(-4, -r - 0.5), P(-r - 2, -r - 9), P(-r - 1, -r - 15), P(-3, -r - 6), P(1, -r)], c.accent)
-            poly(arc(r + 1, .pi, 0, cy: -2.5), hair)
+            poly(arc(r + 1, .pi, 0, cy: -2.5), hat)
         }
         if top == "kerchief" {  // a headscarf down to the brows, knotted at the back
-            poly(arc(r + 1, .pi + 0.6, -0.6, cy: -1) + [P(0.8 * r, -5.8), P(-0.8 * r, -5.8)], hair)
-            poly([P(-r, 0.5), P(-r - 5, -1.5), P(-r - 4, 4.5)], hair)
-            poly([P(-r, 2.5), P(-r - 3.5, 7.5), P(-r + 1.5, 6)], hair)
+            poly(arc(r + 1, .pi + 0.6, -0.6, cy: -1) + [P(0.8 * r, -5.8), P(-0.8 * r, -5.8)], hat)
+            poly([P(-r, 0.5), P(-r - 5, -1.5), P(-r - 4, 4.5)], hat)
+            poly([P(-r, 2.5), P(-r - 3.5, 7.5), P(-r + 1.5, 6)], hat)
         }
         if top == "straw" {     // a low round crown on a wide brim that droops at the edges
             dome()
-            poly(arc(6.5, .pi, 0, cy: -r + 0.5), hair)
+            poly(arc(6.5, .pi, 0, cy: -r + 0.5), hat)
             poly([P(-r - 9, -r + 4), P(-r, -r + 0.5), P(r, -r + 0.5), P(r + 9, -r + 4), P(r + 9, -r + 6),
-                  P(r, -r + 2.8), P(-r, -r + 2.8), P(-r - 9, -r + 6)], hair)
+                  P(r, -r + 2.8), P(-r, -r + 2.8), P(-r - 9, -r + 6)], hat)
         }
         if spec.moustache {
             poly([P(0, -0.5), P(0, 1.6)], nil, closed: false, w: 1.8)
@@ -193,7 +202,16 @@ public enum HouseHead {
             m.closeSubpath()
             raw(m, hair)
         }
+        if spec.scar {      // a short scar from under the hairline down across the temple, away from the gaze
+            poly([P(-4.4, -2.4), P(-8.4, 1.4)], nil, closed: false, w: 1.6, stroke: mix(c.skin, scarInk, 0.7))
+        }
         return out
+    }
+
+    /// front_head.py's `_mix`: each channel `round(a·(1−t) + b·t)`, rounding halves to even as Python does.
+    static func mix(_ a: HouseRGB, _ b: HouseRGB, _ t: Double) -> HouseRGB {
+        func m(_ x: Int, _ y: Int) -> Int { Int((Double(x) * (1 - t) + Double(y) * t).rounded(.toNearestOrEven)) }
+        return HouseRGB(r: m(a.r, b.r), g: m(a.g, b.g), b: m(a.b, b.b))
     }
 
     /// front_head.py's `_arc`: n+1 points on a circle of radius `r` about (0, `cy`), from angle a0 to a1 (y up).

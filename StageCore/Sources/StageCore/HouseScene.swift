@@ -334,7 +334,8 @@ extension HouseScene {
                                                     hair: HouseWorld.env(c.hair, time: t, glowing: false, actor: true),
                                                     accent: HouseWorld.env(c.accent, time: t, glowing: false, actor: true),
                                                     line: HouseWorld.env(c.line, time: t, glowing: false, actor: true),
-                                                    edge: HouseWorld.env(c.skin, time: t, glowing: false, actor: true).darker(0.55))
+                                                    edge: HouseWorld.env(c.skin, time: t, glowing: false, actor: true).darker(0.55),
+                                                    grey: HouseWorld.env(c.grey, time: t, glowing: false, actor: true))
                     if let h = rd.horns {
                         out.horns = HouseHead.Colours(skin: h.skin, accent: HouseWorld.env(h.accent, time: t, glowing: false, actor: true),
                                                       line: HouseWorld.env(h.line, time: t, glowing: false, actor: true), edge: h.edge)
@@ -347,7 +348,8 @@ extension HouseScene {
                                   hair: HouseWorld.env(.ink, time: t, glowing: false, actor: actor),
                                   accent: HouseWorld.env(p.accent, time: t, glowing: false, actor: actor),
                                   line: HouseWorld.env(.ink, time: t, glowing: false, actor: actor),
-                                  edge: HouseWorld.env(p.skin, time: t, glowing: glow, actor: actor).darker(0.55))
+                                  edge: HouseWorld.env(p.skin, time: t, glowing: glow, actor: actor).darker(0.55),
+                                  grey: HouseWorld.env(p.grey, time: t, glowing: false, actor: actor))
             }
             var hold: HouseHold? = nil, holdGlow = false
             if let h = it["holds"] as? [String: Any], let hu = h["use"] as? String {

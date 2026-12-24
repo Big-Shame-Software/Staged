@@ -525,3 +525,7 @@ Source: St-I
 ## [bug] export-card-text-colour: A web page draws a card's text in plum; the player draws it black {area: Export, tags: export, opened: 2026-12-23}
 `scripts/check-export.sh` fails on Plan 9 v10's trailer, the first trailer to open a scene on a bridge card (u6). At `u6@0` the page's card text is the frame's dark plum, where StageRender's is black; the layout and line breaks are the same. It comes to mean 1.52 (limit 1.0) and 3.777% of pixels over 32 (limit 2%); every other still is within the limits, and v9's trailer (no card) passed with worst mean 0.51. An HT1 fix in the exporter, briefed by the PM after CT1, which changes how cards are drawn.
 Source: St-I
+
+## [idea] hh2-inspector-grey-scar: The cast inspector doesn't show grey hair or the scar {area: App, tags: reel-maker, house, opened: 2026-12-23}
+HH2 (D-0066) added `hair: "grey"` and `scar: true` to the house head. The reel maker's cast inspector shows `skin`, `top`, `moustache`, `child` and `colour` (`ReelDraft.shownHeadKeys`) and keeps the two new fields as written without showing them. A checkbox for each would let the maker set them.
+Source: HH2

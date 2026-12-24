@@ -241,6 +241,48 @@
     "top": "crown",
     "colour": "#a3c9dc"
    }
+  },
+  {
+   "id": "scar-short",
+   "spec": {
+    "skin": "skin2",
+    "top": "short",
+    "scar": true
+   }
+  },
+  {
+   "id": "grey-bun",
+   "spec": {
+    "skin": "skin1",
+    "top": "bun",
+    "hair": "grey"
+   }
+  },
+  {
+   "id": "scar-moustache-peak-grey",
+   "spec": {
+    "skin": "skin2",
+    "top": "peak",
+    "moustache": true,
+    "hair": "grey",
+    "scar": true
+   }
+  },
+  {
+   "id": "grey-cloud",
+   "spec": {
+    "skin": "skin3",
+    "top": "cloud",
+    "hair": "grey"
+   }
+  },
+  {
+   "id": "grey-fedora",
+   "spec": {
+    "skin": "skin2",
+    "top": "fedora",
+    "hair": "grey"
+   }
   }
  ]
 }

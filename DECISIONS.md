@@ -1358,6 +1358,19 @@ Made by: lead (Staged Coding, chunk RM3)
 - **Review fixes:** the width a click and a start `on` a piece use is the drawing's own (the loader's), never the box drawn at the play head; an animal only walks (no seat or vehicle target); a flying drawing has no Go to target; deleting a vehicle names the people who start inside it; a leftover `start` entry's name is taken.
 **Verified:** see the RM3 hand-back. Owner deck rm3-cast-2026-12-23: the library, the cast inspector, the Go to overlay and the scene played back, all accepted.
 
+## D-0066 — The house head's grey hair and scar (HH2)
+
+Date: 2026-12-23
+Status: Implemented
+Approval: Agent-selected, not user-approved (the keys and their look are HouseStyle D-0145, which the owner accepted 4 of 4; this is Staged's port of them)
+Made by: lead (Staged Coding, chunk HH2)
+
+**Decision:** `HouseHeadSpec` reads two more optional keys from a recipe's `house_head`, its `variants` and a scene's `head`, as strictly as the others: `"hair": "grey"` (any other value, or a value that isn't text, is refused: "bad house_head hair (only "grey")") and `"scar"`, a boolean. They merge over the plain head as the other fields do. `HouseHead` draws them as `front_head.py` does (HouseStyle D-0145): `HouseHead.grey` (`#b4b2ab`) replaces the house black for the hair shapes, every dome (also under hats) and the moustache; hats, the fedora's band, the antennae and the outline stay the house black (`hat` in the port, as in `front_head.py`). The scar is one open stroke from (−4.4, −2.4) to (−8.4, 1.4) in head units, 1.6 device pixels wide with round caps, drawn last, in the head's skin (already adjusted for the time of day) mixed 70% toward `#8c3a3a` with Python's rounding (halves to even). `HouseHead.Colours` gains `grey` (default `HouseHead.grey`); in a scene it is adjusted for the time of day as a coloured piece is, never glowing and without the black-to-slate lift, as `stage_people.py` passes it. `house-head-refs.py` makes five more references (37 in all). The reference lists the `head` fields for the first time, and the language-model prompt says how to give an older person grey hair and a scar.
+**Why:** Ethan Frome's older Ethan, Mattie and Zeena (HouseStyle AD2 round 2). A line-for-line port keeps Staged's heads identical to HouseStyle's, which the golden test holds.
+**Alternatives:** Accept any `hair` text and draw only `grey` (as `front_head.py` does; Staged refuses what it doesn't draw, as for `top` and `skin`); a general hair colour (not in HouseStyle's format).
+**Consequences:** A reel made for an older Staged that has grey or scarred heads would draw them plain there. The reel maker's cast inspector doesn't show `hair` or `scar`; it keeps them as written (D-0063) (BACKLOG `hh2-inspector-grey-scar`).
+**Verified:** see the HH2 hand-back: head golden test 37 of 37, worst 0.0000, 0 differing pixels; the 32 old references regenerate byte-identical and the 5 new ones match HouseStyle's byte for byte; with grey turned off in the port, 4 of the 5 new cases fail (4183 differing pixels), so the test sees it.
+
 ## D-0067 — Tests read Staged's bundled copies, never HouseStyle's live files (St-I)
 
 Date: 2026-12-23

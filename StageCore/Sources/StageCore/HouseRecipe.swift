@@ -108,12 +108,16 @@ public struct HouseHeadSpec: Equatable {
     public var moustache: Bool
     public var child: Bool
     public var colour: HouseRGB?
+    /// `"hair": "grey"`: the hair and moustache in `HouseHead.grey`; hats stay the house black (HouseStyle D-0145, D-0066).
+    public var greyHair: Bool
+    /// `"scar": true`: a scar across the temple, away from the gaze (HouseStyle D-0145, D-0066).
+    public var scar: Bool
     public var variants: [String: HouseHeadSpec]
 
     public init(skin: String = "skin2", top: String = "short", moustache: Bool = false, child: Bool = false,
-                colour: HouseRGB? = nil, variants: [String: HouseHeadSpec] = [:]) {
+                colour: HouseRGB? = nil, greyHair: Bool = false, scar: Bool = false, variants: [String: HouseHeadSpec] = [:]) {
         self.skin = skin; self.top = top; self.moustache = moustache; self.child = child
-        self.colour = colour; self.variants = variants
+        self.colour = colour; self.greyHair = greyHair; self.scar = scar; self.variants = variants
     }
 
     /// The head to draw when `shown` variants are drawn: the first of them with a head of its own, else this one.
@@ -125,6 +129,8 @@ public struct HouseHeadSpec: Equatable {
     public func merging(json d: [String: Any]) throws -> HouseHeadSpec {
         var base: [String: Any] = ["skin": skin, "top": top, "moustache": moustache, "child": child]
         if let c = colour { base["colour"] = String(format: "#%02x%02x%02x", c.r, c.g, c.b) }
+        if greyHair { base["hair"] = "grey" }
+        if scar { base["scar"] = true }
         var out = try HouseHeadSpec(json: d, over: base, at: "head")
         out.variants = variants
         return out
@@ -142,7 +148,11 @@ public struct HouseHeadSpec: Equatable {
         guard HouseRecipeDraw.skins[skin] != nil else { throw HouseRecipeError.bad("\(k) skin") }
         top = (m["top"] as? String) ?? "short"
         guard HouseHead.tops.contains(top) else { throw HouseRecipeError.bad("\(k) top") }
-        moustache = try flag("moustache"); child = try flag("child")
+        moustache = try flag("moustache"); child = try flag("child"); scar = try flag("scar")
+        if let h = m["hair"] {
+            guard let g = h as? String, g == "grey" else { throw HouseRecipeError.bad("\(k) hair (only \"grey\")") }
+            greyHair = true
+        } else { greyHair = false }
         if let c = m["colour"] {
             guard let h = c as? String, let rgb = HouseRGB(hex: h) else { throw HouseRecipeError.bad("\(k) colour") }
             colour = rgb

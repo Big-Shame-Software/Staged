@@ -32,6 +32,11 @@ case("moustache-short", {"skin": "skin4", "top": "short", "moustache": True})
 case("moustache-bald", {"skin": "skin2", "top": "bald", "moustache": True})
 case("colour-fedora", {"skin": "skin2", "top": "fedora", "colour": "#8a6d3b"})
 case("colour-crown", {"skin": "skin1", "top": "crown", "colour": "#a3c9dc"})
+case("scar-short", {"skin": "skin2", "top": "short", "scar": True})            # grey hair and the scar (HouseStyle D-0145)
+case("grey-bun", {"skin": "skin1", "top": "bun", "hair": "grey"})
+case("scar-moustache-peak-grey", {"skin": "skin2", "top": "peak", "moustache": True, "hair": "grey", "scar": True})
+case("grey-cloud", {"skin": "skin3", "top": "cloud", "hair": "grey"})
+case("grey-fedora", {"skin": "skin2", "top": "fedora", "hair": "grey"})
 
 os.makedirs(out, exist_ok=True)
 for c in cases:

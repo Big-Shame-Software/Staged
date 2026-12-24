@@ -784,6 +784,7 @@ extension HouseReel {
                 c.seconds = max(c.seconds, HouseText.readingSeconds(([c.title] + c.lines + [n]).joined(separator: " ")))
                 plans[0].opening = c
             }
+            for p in plans { checkCards(p) }
             // licences: every drawing a kept item uses, in first-use order
             var lic: [String] = []
             for p in plans {
@@ -925,6 +926,18 @@ extension HouseReel {
                 out.append(Caption(text: caption, sound: sound, t0: at, t1: t1))
             }
             return out
+        }
+
+        /// A note for a long title (over `HouseText.shortTitleChars`) whose card is too full to fit inside its border
+        /// even with the title at its smallest size (D-0064). It is drawn at that size anyway, and may run past the border.
+        mutating func checkCards(_ p: Plan) {
+            let cards = [("opening", p.opening), ("scene \(p.id): card", p.card)]
+            guard cards.contains(where: { ($0.1?.title.count ?? 0) > HouseText.shortTitleChars }),
+                  let f = try? HouseReel.render(p, t: 0, recipes: recipes, layoutOnly: true) else { return }
+            for (what, c) in cards {
+                guard let c, c.title.count > HouseText.shortTitleChars, !HouseText.cardLayout(view: f.viewBox, card: c).fits else { continue }
+                note("note: \(what) does not fit inside its border, even with the title at the size of its lines; it may run past the border, so shorten the title or the lines")
+            }
         }
 
         /// A note when, at some moment, the balloons cannot all stay in the picture without overlapping.

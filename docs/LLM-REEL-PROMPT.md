@@ -205,7 +205,7 @@ The picture is always 16:9. Give every scene a camera.
 
 ## Words on screen
 
-- `card`: `{ "title": "…", "lines": ["…"], "seconds": 3 }`. Title at most 60 characters, at most 3 lines of at most 80. `seconds` 0.5 to 60, default 4. The scene's actions start after it.
+- `card`: `{ "title": "…", "lines": ["…"], "seconds": 3 }`. Title at most 160 characters, at most 3 lines of at most 80. A long title is drawn whole, at one size, made smaller only as far as the card needs. `seconds` 0.5 to 60, default 4. The scene's actions start after it.
 - `captions`: a list of `{ "text": "…", "at": 2, "seconds": 3, "sound": false }`. `at` counts in seconds from when the scene's actions start, which is after its card. `sound: true` is for a sound, such as "A door bangs.", shown in brackets. At most 200 characters.
 - Balloons hold 140 characters. Longer text is split into several, which is allowed but slower.
 - A caption must start before the scene's actions end, and should end before them too. Add up the busiest actor's `seconds` (the scene's length) and keep every caption's `at` plus `seconds` within it. If it runs past, make an actor's last action longer.

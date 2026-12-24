@@ -529,3 +529,11 @@ Source: St-I
 ## [idea] hh2-inspector-grey-scar: The cast inspector doesn't show grey hair or the scar {area: App, tags: reel-maker, house, opened: 2026-12-23}
 HH2 (D-0066) added `hair: "grey"` and `scar: true` to the house head. The reel maker's cast inspector shows `skin`, `top`, `moustache`, `child` and `colour` (`ReelDraft.shownHeadKeys`) and keeps the two new fields as written without showing them. A checkbox for each would let the maker set them.
 Source: HH2
+
+## [idea] ct1-wide-frame-cards: A long card title in a frame far wider than tall runs past the border {area: Engine, tags: cards, opened: 2026-12-23}
+A scene with no camera can have a frame much wider than tall (1800 by 352 in a test). There, a long title (over 60 characters) can't fit even at its smallest size, the lines' size, and runs past the border; `--check` gives a note (D-0064). House reels give every scene a camera, which is 16:9, so none of them reach this. Scaling the lines too, as a rights notice's card does, or letting the card use the player's 16:9 rather than the frame's own shape, would fit it.
+Source: CT1
+
+## [idea] ct1-short-title-overflow: A card with a short title and three long lines isn't checked for fit {area: Engine, tags: cards, opened: 2026-12-23}
+A title of 60 characters or fewer keeps its old layout and is never fitted (D-0064), so nothing changes in an older reel. At 16:9 a 60-character title with three 80-character lines fits. In a frame without a camera it can run past the border, with no note. Unchanged by CT1.
+Source: CT1

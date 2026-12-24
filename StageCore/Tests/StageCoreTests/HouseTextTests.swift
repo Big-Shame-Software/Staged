@@ -531,7 +531,7 @@ final class HouseTextTests: XCTestCase {
 
     func testTextThatWouldBeCutIsReported() throws {
         let v = try variant("long") { top in
-            top["opening"] = ["title": String(repeating: "T", count: 61), "lines": ["a", "b", "c", "d"]]
+            top["opening"] = ["title": String(repeating: "T", count: 161), "lines": ["a", "b", "c", "d"]]
             var sc = scenes(top)
             sc[0]["card"] = ["title": "Fine", "lines": [String(repeating: "x", count: 81)]]
             sc[0]["captions"] = [["text": String(repeating: "c", count: 201), "at": 0]]
@@ -540,14 +540,14 @@ final class HouseTextTests: XCTestCase {
             sc[0]["actions"] = acts
             top["scenes"] = sc
         }
-        for m in ["opening title is longer than 60 characters; the rest is left out",
+        for m in ["opening title is longer than 160 characters; the rest is left out",
                   "opening has more than 3 lines; the rest are left out",
                   "scene talk: card has a line longer than 80 characters; the rest of it is left out",
                   "scene talk caption 1: the text is longer than 200 characters; the rest is left out",
                   "scene talk actor tai action 2: the caption is longer than 200 characters; the rest is left out"] {
             XCTAssertTrue(v.problems.contains(m), "missing \(m)\nhave \(v.problems)")
         }
-        XCTAssertEqual(v.plans[0].opening?.title.count, 60)
+        XCTAssertEqual(v.plans[0].opening?.title.count, 160)
         XCTAssertEqual(v.plans[0].opening?.lines.count, 3)
         XCTAssertEqual(v.plans[0].captions.map(\.text.count).max(), 200)
         // a title and lines at those limits fit the card without being cut by the wrap

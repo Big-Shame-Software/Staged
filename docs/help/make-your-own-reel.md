@@ -632,7 +632,7 @@ A house reel can put words on screen: speech and thought balloons, title cards, 
 - **card** shows full screen before the scene, with a `title` and any `lines`, for `seconds` (4 if you leave it out). **opening** does the same once, before the first scene.
 - **captions** run along the bottom of the picture. `at` counts seconds from the start of the scene, after its card. A caption with `"sound": true` shows in square brackets, in italics.
 - **notes** at the top of the reel is for your own working notes. Staged keeps it and never shows it.
-- Limits, so text always fits: a caption holds 200 characters, a card's title 60, and a card has at most 3 lines of 80 characters. `StageRender --check` reports anything longer, and the rest is left out.
+- Limits, so text always fits: a caption holds 200 characters, a card's title 160, and a card has at most 3 lines of 80 characters. `StageRender --check` reports anything longer, and the rest is left out. A long title is drawn whole and all one size. If the card is full, the title gets smaller until it fits, and the lines stay as they are.
 
 Balloons stay inside the picture and never cover each other: a later balloon moves up, or beside. If they can't all fit, `StageRender --check` says when, and the nearest place is used.
 

@@ -40,9 +40,16 @@ enum HouseText {
     static let minBalloonScale: CGFloat = 0.6
     static let balloonScales: [CGFloat] = [0.9, 0.8, 0.7, 0.6]
     /// What a caption, a card's title and a card's lines hold at a 16:9 view (measured with the wrap: a caption of 4
-    /// lines at 0.8 of the width, a title of 4 lines and a line of 3 lines at their sizes, each with room to spare), and
-    /// the most lines a card has.
-    static let maxCaptionChars = 200, maxTitleChars = 60, maxCardLineChars = 80, maxCardLines = 3
+    /// lines at 0.8 of the width, a title fitted to the card (below), and a line of 3 lines at its size, each with room
+    /// to spare), and the most lines a card has.
+    static let maxCaptionChars = 200, maxTitleChars = 160, maxCardLineChars = 80, maxCardLines = 3
+    /// A title of at most this many characters (the limit before CT1) is laid out exactly as before: at its own size,
+    /// in at most 4 lines, and never fitted. A longer one (to `maxTitleChars`) wraps to at most `maxLongTitleLines`
+    /// and is fitted to the card (D-0064).
+    static let shortTitleChars = 60, maxLongTitleLines = 12
+    /// The sizes a long title tries, as fractions of its own size, largest first, until the card fits; the last is the
+    /// size of a card's lines (1.3 letters), so a title is never smaller than its lines.
+    static let titleScales: [CGFloat] = [1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.5]
     /// A rights notice on the opening card wraps to at most this many lines (D-0058): 400 characters take about 8.
     static let maxNoticeLines = 9
     /// Characters of one text that are drawn.
@@ -510,12 +517,22 @@ enum HouseText {
 
     // MARK: cards (pure)
 
-    struct PlacedCardLine { var text: String; var size: CGFloat; var rect: CGRect }
-    struct CardLayout { var border: CGRect; var lines: [PlacedCardLine] }
+    enum CardPart: Equatable { case title, line, notice }
+    struct PlacedCardLine { var text: String; var size: CGFloat; var rect: CGRect; var part: CardPart = .line }
+    /// `fits` is false only for a long title (over `shortTitleChars`) whose card is too full even at the smallest
+    /// title size; it is then laid out at that size anyway, centred, and may run past the border.
+    struct CardLayout { var border: CGRect; var lines: [PlacedCardLine]; var fits = true }
 
     /// A card: the whole picture is paper, with a plum border inset 0.02 of the width; the title at 2.6 letters,
     /// centred, and the lines at 1.3 letters below it. The block is centred in the picture.
+    ///
+    /// A title of at most `shortTitleChars` is laid out as it always was (D1, D-0058). A longer one (CT1, D-0064) is
+    /// fitted: its block (title, lines and any notice) must lie one letter inside the border, top and bottom. The
+    /// title's size alone steps down through `titleScales`, the same size for each of its lines, and the lines keep
+    /// theirs. A card with a rights notice that still doesn't fit then scales its lines and notice as before
+    /// (`noticeScales`), the title trying its steps again at each.
     static func cardLayout(view: CGRect, card: HouseCard) -> CardLayout {
+        guard card.title.count <= shortTitleChars else { return fittedCardLayout(view: view, card: card) }
         let first = cardLayout(view: view, card: card, scale: 1)
         guard card.notice != nil else { return first.layout }
         // a card with a rights notice (D-0058) scales its letters down in steps until the block fits inside the border
@@ -533,11 +550,36 @@ enum HouseText {
     /// The scales a card with a notice tries, in order, when it doesn't fit at its own size.
     static let noticeScales: [CGFloat] = [0.9, 0.8, 0.7, 0.6, 0.5, 0.45, 0.4, 0.35, 0.3]
 
-    static func cardLayout(view: CGRect, card: HouseCard, scale: CGFloat) -> (layout: CardLayout, height: CGFloat) {
+    /// The height a long title's card block may take: inside the border, one letter clear of it top and bottom.
+    static func cardRoom(view: CGRect) -> CGFloat {
+        view.height - 2 * 0.02 * view.width - 2 * Metrics(view: view).letter
+    }
+
+    /// A long title's card (over `shortTitleChars`), fitted as `cardLayout(view:card:)` says.
+    static func fittedCardLayout(view: CGRect, card: HouseCard) -> CardLayout {
+        let room = cardRoom(view: view)
+        let words = String(card.title.prefix(maxDrawn).filter { !$0.isWhitespace })
+        var last: CardLayout? = nil
+        for k in [1] + (card.notice == nil ? [] : noticeScales) {
+            for ts in titleScales {
+                let l = cardLayout(view: view, card: card, scale: k, titleScale: ts)
+                // a step that fits but cut words at the line cap (a narrow frame) doesn't count
+                let whole = l.layout.lines.filter { $0.part == .title }.map(\.text).joined().filter { !$0.isWhitespace } == words
+                if whole, l.height <= room + 1e-6 { return l.layout }
+                last = l.layout
+            }
+        }
+        var out = last ?? cardLayout(view: view, card: card, scale: 1).layout
+        out.fits = false
+        return out
+    }
+
+    static func cardLayout(view: CGRect, card: HouseCard, scale: CGFloat, titleScale: CGFloat = 1) -> (layout: CardLayout, height: CGFloat) {
         let M = Metrics(view: view), L = M.letter * scale
-        let ts = 2.6 * L, ls = 1.3 * L
+        let ts = 2.6 * L * titleScale, ls = 1.3 * L
         let maxW = 0.8 * view.width
-        let items: [(String, CGFloat)] = wrap(card.title, width: maxW, font: font(.regular, size: ts), maxLines: 4).map { ($0, ts) }
+        let titleLines = card.title.count <= shortTitleChars ? 4 : maxLongTitleLines
+        let items: [(String, CGFloat)] = wrap(card.title, width: maxW, font: font(.regular, size: ts), maxLines: titleLines).map { ($0, ts) }
         let gap = L
         let heights = items.map { $0.1 * 1.25 }
         var total = heights.reduce(0, +)
@@ -551,19 +593,19 @@ enum HouseText {
         var y = view.midY - total / 2
         var out: [PlacedCardLine] = []
         for (i, it) in items.enumerated() {
-            out.append(PlacedCardLine(text: it.0, size: it.1, rect: CGRect(x: view.minX, y: y, width: view.width, height: heights[i])))
+            out.append(PlacedCardLine(text: it.0, size: it.1, rect: CGRect(x: view.minX, y: y, width: view.width, height: heights[i]), part: .title))
             y += heights[i]
         }
         if !lineItems.isEmpty { y += gap }
         for it in lineItems {
             let h = it.1 * 1.25
-            out.append(PlacedCardLine(text: it.0, size: it.1, rect: CGRect(x: view.minX, y: y, width: view.width, height: h)))
+            out.append(PlacedCardLine(text: it.0, size: it.1, rect: CGRect(x: view.minX, y: y, width: view.width, height: h), part: .line))
             y += h
         }
         if !noticeItems.isEmpty { y += 1.5 * gap }
         for it in noticeItems {
             let h = it.1 * 1.25
-            out.append(PlacedCardLine(text: it.0, size: it.1, rect: CGRect(x: view.minX, y: y, width: view.width, height: h)))
+            out.append(PlacedCardLine(text: it.0, size: it.1, rect: CGRect(x: view.minX, y: y, width: view.width, height: h), part: .notice))
             y += h
         }
         return (CardLayout(border: view.insetBy(dx: 0.02 * view.width, dy: 0.02 * view.width), lines: out), total)

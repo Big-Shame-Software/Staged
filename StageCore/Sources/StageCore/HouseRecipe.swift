@@ -250,6 +250,9 @@ public struct HouseRecipe {
     public let movesBy: String?
     /// A vehicle's block (§15.1), read only on `kind: "vehicle"`; nil when it has none.
     public let vehicle: HouseVehicleSpec?
+    /// A slope's line (SL1, D-0068): `"slope": { "line": [[x, y], …] }` in canvas units along the surface, top first,
+    /// 2 to 16 points. Read on any kind; nil when the drawing has none.
+    public let slope: [CGPoint]?
 
     public var isVehicle: Bool { kind == "vehicle" }
     /// Whether the drawing can `drive`: a vehicle that rolls, or one that doesn't say how it moves but has wheels.
@@ -351,6 +354,15 @@ public struct HouseRecipe {
             guard let d = v as? [String: Any] else { throw HouseRecipeError.bad("vehicle") }
             vehicle = try HouseVehicleSpec(json: d)
         } else { vehicle = nil }
+        if let sv = o["slope"] {
+            // strictly: only `line`, 2 to 16 points of two numbers each
+            guard let d = sv as? [String: Any], d.keys.allSatisfy({ $0 == "line" }), let l = d["line"] as? [Any],
+                  l.count >= 2, l.count <= HouseCoast.maxPoints else { throw HouseRecipeError.bad("slope") }
+            slope = try l.map { e in
+                guard let a = e as? [Any], a.count == 2 else { throw HouseRecipeError.bad("slope line") }
+                return CGPoint(x: try number(a[0], "slope line"), y: try number(a[1], "slope line"))
+            }
+        } else { slope = nil }
     }
 }
 

@@ -544,6 +544,31 @@ A drawing that flies says so: `moves_by` is `fly`. No house stock drawing flies 
 
 Eros starts inside, because his first action after waiting is an `alight`. The saucer has no windows, so he isn't seen until he steps out.
 
+### Coasting downhill
+
+A vehicle can `coast` down a slope, with people sitting on it: a sled on a snowy hill. No house stock drawing is a sled in this version, and no stock hill marks its slope. Try it with drawings of your own, or with any vehicle and a line you write over a hill.
+
+- **down**: the slope. Name a piece whose drawing has a `slope` line, or write the line yourself as points `[x, y]`, top first and foot last, along the top of the hill where the runners touch it (2 to 16 points).
+- **riders**: the people on it, front first. They sit on it, facing the way it goes, and tilt with it.
+- **to**: an x on the slope where the run ends. Leave it out and the sled goes to the foot.
+- **ends**: `rest` (the default) slows the sled to a stop and leaves it there. `cut` keeps it going to `to`, and the coast must be the last thing in its scene, so the scene cuts away while the sled still moves.
+
+The sled starts where it is, put onto the line, and speeds up as it goes. Its `start` is its left edge, so for a sled 104 wide whose middle should sit on the top at x 300, start it at x 248. Walk the riders to it first; anyone far from it is put on it anyway, and `--check` notes it. They stay seated through `say`, `think` and waits, and a `walk` after the run stands them up where the sled stopped. With a line you write yourself, give the sled a `layer` above the hill's, or the hill is drawn over it.
+
+```json
+"actors": {
+  "sled": { "use": "my-reel/settings/sled", "layer": 1 },
+  "ann": { "use": "stock/cast/robin-the-grown-up" },
+  "kit": { "use": "stock/cast/kit-the-child" }
+},
+"start": { "sled": [248, 1420], "kit": [330, 1420], "ann": [260, 1420] },
+"actions": [
+  { "actor": "sled", "verb": "coast", "down": [[300, 1420], [700, 1500], [1100, 1620], [1500, 1690]], "riders": ["kit", "ann"], "seconds": 6 },
+  { "actor": "kit", "verb": "stand", "seconds": 6 },
+  { "actor": "kit", "verb": "say", "text": "Again!" }
+]
+```
+
 ### Climbing
 
 A person can **climb** a ladder: `on` names the ladder piece's `id`, and `to` is the rung the hands end on, counting the bottom rung as 1. Leave out `to` to climb to the top.
@@ -1079,7 +1104,7 @@ Scene fields: `id`, `title`, `place`, `time`, `camera`, `pieces`, `actors`, `sta
 - **actors**: a name for each, and a block with `use`, `scale`, `variant`, `head`, `glow`, `layer`, `holds`, `far`, `driver`. `use` is any drawing: a person, a figure or an animal. `holds` is `{ "use": …, "hand": "near" or "far", "glow": … }` and is for people only.
 - **head** on a piece or an actor that is a person: fields that change that person's house head for this item alone, over their drawing's own. `skin` is `skin1`, `skin2`, `skin3`, `skin4`, `skin5`; `top` is `bald`, `short`, `long`, `bob`, `bun`, `cloud`, `pony`, `swept`, `spikes`, `flattop`, `brim`, `peak`, `feather`, `kerchief`, `straw`, `bowler`, `tricorn`, `fedora`, `beanie`, `antennae`, `crown`; `moustache` and `child` are true or false; `colour` is a fedora's or a crown's own colour, `#rrggbb`; `hair` is only `"grey"`, grey hair and moustache under hats that stay black; `scar` true draws a short scar from the hairline down across the temple, on the side away from the gaze. A head with a bad field is reported and ignored.
 - **start**: each actor's place: `[x, y]`, or `{ "on": a piece's id, "x": … }` to stand on that piece's outline.
-- **actions**: in order for each actor, with `actor`, `verb`, `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`, `into`, `from`, `land`, `mark`. `seconds` defaults to 3 and is at most 3600. `facing` is `left` or `right`.
+- **actions**: in order for each actor, with `actor`, `verb`, `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`, `into`, `from`, `land`, `mark`, `down`, `riders`, `ends`. `seconds` defaults to 3 and is at most 3600. `facing` is `left` or `right`.
 
 A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` or `run` walks from where the actor is to `to`, in a straight line over `seconds`, facing the way it goes; `sit`, `take` and `give` are below; every other verb stands where the actor is, in the action's `pose`. Walk at about 80 units a second, as house reels do: a walk's `seconds` is its distance divided by 80. `--check` notes a walk or an enter below half or above double that pace. An actor keeps its last pose and facing after its last action. A scene lasts as long as its busiest actor's actions added together, and at least 1 second.
 
@@ -1129,6 +1154,19 @@ A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` 
 
 ```json
 { "actor": "saucer", "verb": "fly", "to": [700, 1640], "land": true, "seconds": 5 }
+```
+
+**Coasting** (chunk SL1). `coast` is read only as written, never by meaning or typo. A vehicle, such as a sled, coasts down a slope; any vehicle drawing that doesn't fly can.
+
+- **coast**: `down` is the slope: a piece whose drawing has a `slope` block (`"slope": { "line": [[x, y], …] }` in the drawing's own units, top first), or a line written in scene units, `[[x, y], …]`, top first, 2 to 16 points. The sled starts where it is, put on the nearest point of the line, and runs down it over `seconds`. The middle of its runners stays on the line, and it is turned to the line's slant across its length. `to` is an x on the slope where the run ends; without it, the foot. It speeds up as it goes, as a sled does.
+- **ends**: `rest` (the default) slows to a stop over the last quarter of the time, and the sled stays there. `cut` is still going at `to`: the coast must then be the last thing in its scene, so the scene cuts away while the sled moves, to a card or the next scene. No stop against anything is drawn.
+- **riders**: people in the scene, front first. From the run's start they sit on the sled (the house sit pose), facing the way it goes, spaced along its top, turned with it and drawn over it. They stay seated through `say`, `think` and waits, and after the run until a move, which stands them up where the sled stopped. A move before the run ends is reported and left out. Walk them to the sled first: one more than 40 units away is put on it anyway, with a note.
+- **in front of the hill**: with a slope piece, the sled and its riders are drawn in front of it. With a written line, give the sled a `layer` above the hill's.
+- A vehicle that coasts in a scene may also say, think and wait; anything else it does there is reported and left out. The frame is laid out at the highest point it reaches, so it keeps one size.
+- `--check` reports a coast by a person or by a flier, and a `down` that is missing, isn't a piece, is a piece with no slope, or isn't a line of points. It reports a line whose foot isn't lower than its top, and a `to` that isn't on the slope below the start. It reports riders who aren't people in the scene, are named twice, are inside a vehicle or on a ladder when the run starts, or ride two sleds at once. It reports an `ends` that isn't `rest` or `cut`, a `cut` with anything after it in its scene, a `pose` on a coast or on a rider's say, think or wait, and `down`, `riders` or `ends` on another verb. It notes a sled that starts more than 20 units off the line, and a rider who starts more than 40 units from the sled. It notes more riders than fit (about 45 units of sled each), a slope steeper than 35°, a line that turns back up or back across, and a coast of 0 seconds. A reel has at most 200 coasts.
+
+```json
+{ "actor": "sled", "verb": "coast", "down": "slope", "riders": ["ethan", "mattie"], "seconds": 6 }
 ```
 
 **Text on screen.** House reels show text drawn over the picture, in the paper and plum of the house style, in a bundled monospaced face (Courier Prime; italic for sound captions). Text is never drawn into a drawing. The words are `say` and `think` (verbs), `card` and `captions` (scene fields), `opening` and `notes` (reel fields), and `text`, `offstage`, `say` and `caption` (action keys). `--check` reports each mistake with the field left out or ignored.

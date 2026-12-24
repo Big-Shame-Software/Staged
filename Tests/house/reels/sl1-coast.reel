@@ -1,0 +1,256 @@
+{
+  "format": "staging/2",
+  "title": "House reel: SL1 coasting",
+  "credit": "A test reel from the test catalogue: two riders on the Snow Queen's little sled coast down Plan 9's cemetery hill and come to rest at the foot; then a second run that the scene cuts away from while it is still going (SL1).",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "hill": {
+      "frame": "open",
+      "time": "sunset",
+      "env": {
+        "snow": true
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "rest",
+      "place": "hill",
+      "camera": {
+        "x": 850,
+        "y": 1100,
+        "w": 1150
+      },
+      "pieces": [
+        {
+          "id": "hill",
+          "use": "plan-9/settings/cemetery-hill",
+          "x": -300,
+          "y": 1700,
+          "scale": 2.2
+        }
+      ],
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6,
+          "layer": 1
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          1066.8,
+          1353
+        ],
+        "kai": [
+          1150,
+          1353
+        ],
+        "gerda": [
+          1100,
+          1353
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              1150,
+              1353
+            ],
+            [
+              1260,
+              1353
+            ],
+            [
+              1300,
+              1371
+            ],
+            [
+              1340,
+              1405
+            ],
+            [
+              1380,
+              1424
+            ],
+            [
+              1460,
+              1456
+            ],
+            [
+              1540,
+              1500
+            ],
+            [
+              1620,
+              1539
+            ],
+            [
+              1680,
+              1595
+            ],
+            [
+              1710,
+              1660
+            ],
+            [
+              1740,
+              1696
+            ],
+            [
+              1820,
+              1700
+            ]
+          ],
+          "riders": [
+            "kai",
+            "gerda"
+          ],
+          "seconds": 5
+        },
+        {
+          "actor": "sled",
+          "verb": "stand",
+          "seconds": 4
+        },
+        {
+          "actor": "kai",
+          "verb": "stand",
+          "seconds": 5
+        },
+        {
+          "actor": "kai",
+          "verb": "say",
+          "text": "Again!"
+        },
+        {
+          "actor": "kai",
+          "verb": "walk",
+          "to": [
+            1700,
+            1700
+          ],
+          "seconds": 3.5
+        }
+      ]
+    },
+    {
+      "id": "cut",
+      "place": "hill",
+      "camera": {
+        "x": 850,
+        "y": 1100,
+        "w": 1150
+      },
+      "pieces": [
+        {
+          "id": "hill",
+          "use": "plan-9/settings/cemetery-hill",
+          "x": -300,
+          "y": 1700,
+          "scale": 2.2
+        }
+      ],
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6,
+          "layer": 1
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          1066.8,
+          1353
+        ],
+        "kai": [
+          1150,
+          1353
+        ],
+        "gerda": [
+          1100,
+          1353
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              1150,
+              1353
+            ],
+            [
+              1260,
+              1353
+            ],
+            [
+              1300,
+              1371
+            ],
+            [
+              1340,
+              1405
+            ],
+            [
+              1380,
+              1424
+            ],
+            [
+              1460,
+              1456
+            ],
+            [
+              1540,
+              1500
+            ],
+            [
+              1620,
+              1539
+            ],
+            [
+              1680,
+              1595
+            ],
+            [
+              1710,
+              1660
+            ],
+            [
+              1740,
+              1696
+            ],
+            [
+              1820,
+              1700
+            ]
+          ],
+          "riders": [
+            "kai",
+            "gerda"
+          ],
+          "to": 1600,
+          "ends": "cut",
+          "seconds": 3
+        }
+      ]
+    }
+  ]
+}

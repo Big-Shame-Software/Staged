@@ -542,6 +542,31 @@ A drawing that flies says so: `moves_by` is `fly`. No house stock drawing flies 
 
 Eros starts inside, because his first action after waiting is an `alight`. The saucer has no windows, so he isn't seen until he steps out.
 
+### Coasting downhill
+
+A vehicle can `coast` down a slope, with people sitting on it: a sled on a snowy hill. No house stock drawing is a sled in this version, and no stock hill marks its slope. Try it with drawings of your own, or with any vehicle and a line you write over a hill.
+
+- **down**: the slope. Name a piece whose drawing has a `slope` line, or write the line yourself as points `[x, y]`, top first and foot last, along the top of the hill where the runners touch it (2 to 16 points).
+- **riders**: the people on it, front first. They sit on it, facing the way it goes, and tilt with it.
+- **to**: an x on the slope where the run ends. Leave it out and the sled goes to the foot.
+- **ends**: `rest` (the default) slows the sled to a stop and leaves it there. `cut` keeps it going to `to`, and the coast must be the last thing in its scene, so the scene cuts away while the sled still moves.
+
+The sled starts where it is, put onto the line, and speeds up as it goes. Its `start` is its left edge, so for a sled 104 wide whose middle should sit on the top at x 300, start it at x 248. Walk the riders to it first; anyone far from it is put on it anyway, and `--check` notes it. They stay seated through `say`, `think` and waits, and a `walk` after the run stands them up where the sled stopped. With a line you write yourself, give the sled a `layer` above the hill's, or the hill is drawn over it.
+
+```json
+"actors": {
+  "sled": { "use": "my-reel/settings/sled", "layer": 1 },
+  "ann": { "use": "stock/cast/robin-the-grown-up" },
+  "kit": { "use": "stock/cast/kit-the-child" }
+},
+"start": { "sled": [248, 1420], "kit": [330, 1420], "ann": [260, 1420] },
+"actions": [
+  { "actor": "sled", "verb": "coast", "down": [[300, 1420], [700, 1500], [1100, 1620], [1500, 1690]], "riders": ["kit", "ann"], "seconds": 6 },
+  { "actor": "kit", "verb": "stand", "seconds": 6 },
+  { "actor": "kit", "verb": "say", "text": "Again!" }
+]
+```
+
 ### Climbing
 
 A person can **climb** a ladder: `on` names the ladder piece's `id`, and `to` is the rung the hands end on, counting the bottom rung as 1. Leave out `to` to climb to the top.

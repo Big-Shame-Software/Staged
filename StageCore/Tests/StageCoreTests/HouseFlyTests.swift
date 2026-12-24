@@ -282,7 +282,7 @@ final class HouseFlyTests: XCTestCase {
         dirs.removeAll { !fm.fileExists(atPath: $0.path) }
         var checked = 0
         for d in dirs {
-            for f in try fm.contentsOfDirectory(atPath: d.path).sorted() where f.hasSuffix(".reel") && !f.hasPrefix("m6-") {
+            for f in try fm.contentsOfDirectory(atPath: d.path).sorted() where f.hasSuffix(".reel") && !f.hasPrefix("m6-") && !f.hasPrefix("sl1-") {
                 guard let r = try? HouseReel(path: d.appendingPathComponent(f).path) else { continue }
                 for p in r.plans {
                     for a in p.actors {

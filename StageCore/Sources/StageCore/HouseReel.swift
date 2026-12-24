@@ -24,7 +24,7 @@ public final class HouseReel {
     public static let holdKeys = ["use", "hand", "glow"]
     public static let startKeys = ["on", "x"]
     public static let actionKeys = ["actor", "verb", "to", "seconds", "pose", "facing", "on", "what", "text", "offstage", "say", "caption",
-                                    "into", "from", "land", "mark"]
+                                    "into", "from", "land", "mark", "down", "riders", "ends"]
     /// A scene's `marks` entry's keys (FORMAT-2 §3.6, D-0058).
     public static let markKeys = ["mark", "actor", "from", "to"]
     /// The most characters of a `rights` notice; the opening card holds this many at a 16:9 view.
@@ -104,7 +104,7 @@ public final class HouseReel {
     /// stays put, with no pose). `verb` is as written or as resolved.
     static func waitsInside(_ verb: String, posed: Bool) -> Bool {
         if verb == "say" || verb == "think" { return true }
-        if posed || vehicleVerbs.contains(verb) || riderVerbs.contains(verb) || isClimb(verb) || isFly(verb) || walks(verb) { return false }
+        if posed || vehicleVerbs.contains(verb) || riderVerbs.contains(verb) || isClimb(verb) || isFly(verb) || HouseCoast.isCoast(verb) || walks(verb) { return false }
         return !["sit", "take", "give"].contains(StagePlay.resolveVerb(verb).0)
     }
 
@@ -157,6 +157,9 @@ public final class HouseReel {
         var layer: CGFloat? = nil
         /// A flier's segment (M6): a flight, or a wait in the air or on the ground. None for everything else.
         var flight: Flight? = nil
+        /// A run down a slope (SL1), played instead of `from`: the sled's, or a rider's on it; and the waits after it,
+        /// held at its end, slanted as the slope is there.
+        var coast: HouseCoast.Run? = nil
     }
 
     /// What a flier does in one segment (FORMAT-2 §15.2, M6): a move eases in and out (cosine) and tilts by `tilt`
@@ -496,6 +499,11 @@ public final class HouseReel {
                 if tl != 0 { items[a.index]["_tilt"] = Double(tl) }
                 if landedLook(a, t) { items[a.index]["variant"] = "LANDED" }
             }
+            // on a slope (SL1): the sled and its riders turned together about where its runners touch the line
+            if let k = lastSeg(a.segs, t), let r = a.segs[k].coast {
+                let g = r.at(t)
+                if g.angle != 0 { items[a.index]["_tilt"] = Double(g.angle); items[a.index]["_pivot"] = [Double(g.anchor.x), Double(g.anchor.y)] }
+            }
         }
         // vehicles (M3): wheels that have rolled, heads in the windows; riders inside are not drawn
         if !p.rides.isEmpty || p.actors.contains(where: \.isVehicle) {
@@ -527,6 +535,7 @@ public final class HouseReel {
         guard let k = lastSeg(a.segs, t) else { return (a.start, false, nil) }
         let s = a.segs[k]
         var out: (pos: CGPoint, flip: Bool, pose: ActorPose?)
+        if let r = s.coast { return (r.pos(t), s.flip, s.pose) }      // on a slope (SL1)
         if let f = s.flight {
             // a flier (M6): a move eased in and out, a wait in the air hovering
             if t >= s.t1 || !f.move { out = (s.to, s.flip, nil) }
@@ -655,6 +664,11 @@ public final class HouseReel {
                     if case .person(let q)? = s.pose { drop = q.drop; bob = q.bob }
                     let up = marked(p, ai, at) ? HouseHorns.lift(a.recipe, variants: a.variants) : 0
                     spec.head = CGPoint(x: s.pos.x + (s.flip ? a.hipR : a.hipL), y: s.pos.y + (a.top - up + drop + bob) * a.scale)
+                    // on a slope (SL1): the head turned with the sled, as it is drawn
+                    if let k = lastSeg(a.segs, at), let r = a.segs[k].coast, let h = spec.head {
+                        let g = r.at(at)
+                        if g.angle != 0 { spec.head = h.applying(HouseRig.turn(g.angle, about: g.anchor)) }
+                    }
                 }
                 balloons.append(spec)
             }
@@ -700,6 +714,7 @@ extension HouseReel {
         var fitSamples = 0
         var fitStopped = false
         var climbSamples = 0, climbStopped = false, climbs = 0        // climbing looked at for missed rungs (M5)
+        var coasts = 0                                                // coasts read so far (SL1)
         static let maxFitSamples = 2000
         var fallbacks: [String] = []
         var notes: [String] = []
@@ -1413,6 +1428,18 @@ extension HouseReel {
             for m in played.problems { problem(m) }
             for m in played.notes { note(m) }
             checkClimbs(actors, scene: id)
+            // coasts (SL1): the frame keeps one size through a run, each sled and rider laid out at the highest point it
+            // reaches, and a `fit` camera that names one counts the whole run
+            for k in actors.indices where actors[k].layoutY == nil && actors[k].segs.contains(where: { $0.coast != nil }) {
+                var xs: [CGFloat] = [actors[k].start.x], ys: [CGFloat] = [actors[k].start.y]
+                for sg in actors[k].segs {
+                    if let r = sg.coast {
+                        for i in 0...16 { let q = r.pos(r.t0 + (r.t1 - r.t0) * Double(i) / 16); xs.append(q.x); ys.append(q.y) }
+                    } else { xs += [sg.from.x, sg.to.x]; ys += [sg.from.y, sg.to.y] }
+                }
+                actors[k].layoutY = ys.min()
+                actors[k].fitBox = [Double(xs.min()!), Double(xs.max()!), Double(ys.max()!)]
+            }
 
             // text: balloons and riding captions on the scene's clock; an offstage voice has a clock of its own
             var balloons: [Balloon] = [], riding: [Caption] = []
@@ -1435,6 +1462,13 @@ extension HouseReel {
             }
             balloons = balloons.enumerated().sorted { ($0.element.t0, $0.offset) < ($1.element.t0, $1.offset) }.map(\.element)
             let duration = max(1, actors.map { $0.segs.last?.t1 ?? 0 }.max() ?? 0, voiceEnd)
+            // a coast that ends with cut is the last thing in its scene: the scene cuts away while it is still going (SL1)
+            for a in actors {
+                for sg in a.segs where sg.walk {
+                    guard let r = sg.coast, r.seat == nil, r.cut, r.t1 < duration - 1e-9 else { continue }
+                    problem("scene \(id) actor \(a.name) action \(sg.n): a coast that ends with cut must be the last thing in its scene, so the scene cuts away while it is still going; it ends at \(String(format: "%g", r.t1)) s and the scene goes on to \(String(format: "%g", duration)) s")
+                }
+            }
             var sceneCard: HouseCard? = nil
             if let cv = s["card"] { sceneCard = card(cv, what: "card", prefix: "\(sl): ") }
             var caps = riding
@@ -1608,7 +1642,8 @@ extension HouseReel {
                 let carVerb = HouseReel.vehicleVerbs.contains(word) || HouseReel.riderVerbs.contains(word)
                 let climbVerb = HouseReel.isClimb(word)
                 let flyVerb = HouseReel.isFly(word)
-                let walking = !textVerb && !carVerb && !climbVerb && !flyVerb && HouseReel.walks(verb)
+                let coastVerb = HouseCoast.isCoast(word)
+                let walking = !textVerb && !carVerb && !climbVerb && !flyVerb && !coastVerb && HouseReel.walks(verb)
                 var given: Double? = nil
                 if let sv = d["seconds"] {
                     guard let n = num(sv), n >= 0, n <= CGFloat(StagePlay.maxActionSeconds) else {
@@ -1622,7 +1657,7 @@ extension HouseReel {
                     guard let fs = f as? String, ["left", "right"].contains(fs) else { problem("\(label): facing must be left or right; it is left out"); continue }
                     face = fs == "left"
                 }
-                let (resolved, how) = textVerb || carVerb || climbVerb || flyVerb ? (word, "as written") : StagePlay.resolveVerb(verb)
+                let (resolved, how) = textVerb || carVerb || climbVerb || flyVerb || coastVerb ? (word, "as written") : StagePlay.resolveVerb(verb)
                 if how != "as written" { fallback("fallback: verb \(verb) -> \(resolved) (\(how); scene \(scene))") }
                 var act = Act(n: i + 1, verb: resolved, secs: secs, face: face)
                 if textVerb {
@@ -1704,12 +1739,56 @@ extension HouseReel {
                         } else { problem("\(label): land must be true or false; it is ignored") }
                     }
                     if d["pose"] != nil { problem("\(label): \"pose\" is not used on fly; it is ignored") }
+                } else if coastVerb {
+                    // the coasting word (SL1, D-0068): the slope, who rides, where it ends and how
+                    coasts += 1
+                    guard coasts <= HouseCoast.maxCoasts else {
+                        problem("\(label): the reel has more than \(HouseCoast.maxCoasts) coasts; this one is left out"); continue
+                    }
+                    guard let dv = d["down"] else {
+                        problem("\(label): a coast needs a \"down\": a piece whose drawing has a slope, or a line [[x, y], …] top first; it is left out"); continue
+                    }
+                    if let id = dv as? String, !id.isEmpty { act.down = .piece(id) }
+                    else if let arr = dv as? [Any], arr.count >= 2, arr.count <= HouseCoast.maxPoints {
+                        let pts = arr.compactMap { e -> CGPoint? in
+                            guard let q = e as? [Any], q.count == 2, let x = num(q[0]), let y = num(q[1]) else { return nil }
+                            return CGPoint(x: x, y: y)
+                        }
+                        guard pts.count == arr.count else {
+                            problem("\(label): a coast's \"down\" line must be points of [x, y]; it is left out"); continue
+                        }
+                        act.down = .line(pts)
+                    } else {
+                        problem("\(label): a coast's \"down\" must name a piece, or be a line of 2 to \(HouseCoast.maxPoints) points [x, y]; it is left out"); continue
+                    }
+                    if let rv = d["riders"] {
+                        guard let rs = rv as? [Any], rs.allSatisfy({ ($0 as? String).map { !$0.isEmpty } ?? false }) else {
+                            problem("\(label): a coast's \"riders\" must be a list of actors' names; it is left out"); continue
+                        }
+                        var seen = Set<String>()
+                        for r in rs.compactMap({ $0 as? String }) {
+                            if !seen.insert(r).inserted { problem("\(label): \(r) is named twice in riders; once is kept"); continue }
+                            act.riders.append(r)
+                        }
+                    }
+                    if let tv = d["to"] {
+                        guard let x = num(tv) else { problem("\(label): a coast's \"to\" must be an x on the slope; it is left out"); continue }
+                        act.coastTo = x
+                    }
+                    if let ev = d["ends"] {
+                        if let e = ev as? String, ["rest", "cut"].contains(e) { act.cut = e == "cut" }
+                        else { problem("\(label): ends must be rest or cut; rest is used") }
+                    }
+                    if d["pose"] != nil { problem("\(label): \"pose\" is not used on coast; it is ignored") }
+                }
+                if !coastVerb {
+                    for k in ["down", "riders", "ends"] where d[k] != nil { problem("\(label): \"\(k)\" is for coast; it is ignored") }
                 }
                 if !flyVerb, d["land"] != nil { problem("\(label): \"land\" is for fly; it is ignored") }
                 if !carVerb {
                     for k in ["into", "from"] where d[k] != nil { problem("\(label): \"\(k)\" is for \(k == "into" ? "board" : "alight"); it is ignored") }
                 }
-                if !walking, !carVerb, !climbVerb, !flyVerb, recipe != nil, let pv = d["pose"] {
+                if !walking, !carVerb, !climbVerb, !flyVerb, !coastVerb, recipe != nil, let pv = d["pose"] {
                     guard let rc = recipe, let q = pose(pv, recipe: rc, label: label) else { continue }
                     act.pose = q
                 }
@@ -1745,7 +1824,7 @@ extension HouseReel {
                     for k in ["say", "caption"] where d[k] != nil { problem("\(label): \"\(k)\" is not used on \(resolved); it is ignored") }
                 } else {
                     for k in ["text", "offstage"] where d[k] != nil { problem("\(label): \"\(k)\" is for say and think; it is ignored") }
-                    if d["to"] is String, !walking, !carVerb, !climbVerb, !flyVerb, resolved != "give" {
+                    if d["to"] is String, !walking, !carVerb, !climbVerb, !flyVerb, !coastVerb, resolved != "give" {
                         problem("\(label): \"to\" as an actor's name is for say, think and give; it is ignored")
                     }
                     if let sv = d["say"] {
@@ -1909,7 +1988,14 @@ extension HouseReel {
         var fly: FlyTo? = nil                   // where a fly goes (M6)
         var land = false                        // a fly that ends on the ground
         var mark = false                        // the horns mark for the action's length (D-0058)
+        var down: CoastDown? = nil              // a coast's slope (SL1)
+        var riders: [String] = []               // who rides a coast, front first
+        var coastTo: CGFloat? = nil             // the x a coast ends at (nil: the foot)
+        var cut = false                         // a coast still going at its end, the scene cutting away
     }
+
+    /// A coast's slope (SL1): a piece whose drawing has a `slope` block, or a line written in scene units, top first.
+    enum CoastDown: Equatable { case piece(String), line([CGPoint]) }
 
     /// Where a fly goes (M6): a point in the picture, or off one of its edges.
     enum FlyTo: Equatable { case point(CGPoint), off(String) }
@@ -2157,7 +2243,122 @@ extension HouseReel {
             return b
         }
 
+        /// A vehicle that coasts in the scene (SL1, D-0068): `coast` down a slope's line, speeding up, coming to rest
+        /// (or still going at a `cut` end), its riders seated on it; and say, think and waits, held where it is (on
+        /// the slope, slanted as the slope is there).
+        func buildCoaster(_ ai: Int) -> Built {
+            let a = actors[ai]
+            var b = Built()
+            let facesLeft = a.vehicle?.facesLeft ?? false
+            var t = 0.0, pos = a.start, flip = false
+            var last: HouseCoast.Run? = nil
+            func g(_ v: CGFloat) -> String { String(format: "%g", (Double(v) * 10).rounded() / 10) }
+            for act in acts[ai] {
+                let n = act.n
+                if excluded.contains(key(a, n)) { continue }
+                let t1 = t + act.secs
+                let lbl = label(a, n)
+                if HouseCoast.isCoast(act.verb) {
+                    guard !a.recipe.flies else {
+                        b.problems.append("\(lbl): \(a.name) (\(a.use)) flies (moves_by fly); coast is for a vehicle on the ground, such as a sled; it is left out"); continue
+                    }
+                    var line: HouseCoast.Line
+                    var layer = a.layer             // in front of the slope's piece, as a climber is of its ladder
+                    switch act.down {
+                    case .piece(let id)?:
+                        guard let pi = pieceByID[id] else {
+                            b.problems.append("\(lbl): down names \(id), which is not a piece in this scene; it is left out"); continue
+                        }
+                        guard let l = HouseCoast.line(of: pieces[pi]) else {
+                            b.problems.append("\(lbl): \(id) (\(pieces[pi].use)) has no slope in its drawing; write the line as \"down\": [[x, y], …], top first; it is left out"); continue
+                        }
+                        line = l
+                        layer = max(a.layer, pieces[pi].layer + 0.5)
+                    case .line(let pts)?:
+                        guard let l = HouseCoast.Line(pts) else { b.problems.append("\(lbl): the down line has no length; it is left out"); continue }
+                        line = l
+                    case nil: continue
+                    }
+                    guard line.foot.y > line.top.y else {
+                        b.problems.append("\(lbl): the slope doesn't go down: its last point (the foot) must be lower on the screen than its first (the top); it is left out"); continue
+                    }
+                    if act.secs == 0 {
+                        b.notes.append("note: \(lbl): a coast of 0 seconds puts \(a.name) at its end at once")
+                    }
+                    if !line.descends {
+                        b.notes.append("note: \(lbl): the slope's line goes back up or back across between its top and its foot; \(a.name) follows it as written")
+                    }
+                    if line.steepest > HouseCoast.steep {
+                        b.notes.append("note: \(lbl): the slope is \(g(line.steepest))° at its steepest, steeper than \(g(HouseCoast.steep))°")
+                    }
+                    let near = line.nearest(CGPoint(x: pos.x + a.width / 2, y: pos.y))
+                    if near.off > HouseCoast.offLine {
+                        b.notes.append("note: \(lbl): \(a.name) starts \(g(near.off)) units off the slope; it is put on it")
+                    }
+                    var s1 = line.length
+                    if let x = act.coastTo {
+                        guard let sx = line.along(x: x, from: near.s) else {
+                            let xs = line.points.map(\.x)
+                            b.problems.append("\(lbl): to \(g(x)) is not on the slope below where \(a.name) starts (the slope runs from x \(g(xs.min()!)) to \(g(xs.max()!))); it is left out"); continue
+                        }
+                        s1 = sx
+                    }
+                    let p0 = line.point(near.s), p1 = line.point(s1)
+                    guard s1 > near.s + 1e-6, p1.y > p0.y else {
+                        b.problems.append("\(lbl): from where \(a.name) starts, the run to \(act.coastTo.map { "x \(g($0))" } ?? "the foot") doesn't go downhill; it is left out"); continue
+                    }
+                    let right = p1.x >= p0.x
+                    flip = (!right) != facesLeft
+                    // the riders: people in the scene, seated along its top, front first
+                    var riders: [Int] = []
+                    for r in act.riders {
+                        guard let ri = actors.firstIndex(where: { $0.name == r }) else {
+                            b.problems.append("\(lbl): riders names \(r), who is not an actor in this scene; they are left out"); continue
+                        }
+                        guard actors[ri].recipe.isPerson, HouseCoast.thighHeight(actors[ri].recipe, variants: actors[ri].variants) != nil else {
+                            b.problems.append("\(lbl): \(r) is not a person; only people ride; they are left out"); continue
+                        }
+                        riders.append(ri)
+                    }
+                    if !riders.isEmpty, a.width / CGFloat(riders.count) < HouseCoast.riderRoom {
+                        b.notes.append("note: \(lbl): \(riders.count) riders have \(g(a.width / CGFloat(riders.count))) units of \(a.name) each; about \(g(HouseCoast.riderRoom)) fit a rider")
+                    }
+                    let offs = HouseCoast.seatOffsets(riders.count, width: a.width)
+                    let topH = HouseCoast.topHeight(a.recipe, variants: a.variants) * a.scale
+                    var run = HouseCoast.Run(line: line, s0: near.s, s1: s1, t0: t, t1: t1, cut: act.cut, width: a.width, right: right)
+                    run.layer = layer
+                    run.riders = riders
+                    run.seats = riders.enumerated().map { k, ri in
+                        let ra = actors[ri]
+                        let th = HouseCoast.thighHeight(ra.recipe, variants: ra.variants)! * ra.scale
+                        return HouseCoast.Seat(d: offs[k], hipOffset: right ? ra.hipL : ra.hipR, lift: th - topH)
+                    }
+                    var sg = Seg(t0: t, t1: t1, from: run.pos(t), to: run.pos(t1), walk: true, dist0: 0, length: s1 - near.s, flip: flip, pose: nil)
+                    sg.coast = run
+                    if layer != a.layer { sg.layer = layer }
+                    sg.n = n
+                    b.segs.append(sg)
+                    pos = run.pos(t1); last = run
+                } else {
+                    // it may speak and wait where it is; anything else would slide it or pose it
+                    guard act.pose == nil, HouseReel.waitsInside(act.verb, posed: false) else {
+                        b.problems.append("\(lbl): a vehicle that coasts in a scene can coast, say, think and wait; \(act.verb) is left out"); continue
+                    }
+                    if let f = act.face { flip = f != facesLeft }
+                    var sg = Seg(t0: t, t1: t1, from: pos, to: pos, walk: false, dist0: 0, length: 0, flip: flip, pose: nil)
+                    sg.coast = last                       // after a run: held at its end, slanted as the slope is there
+                    if let l = last?.layer, l != a.layer { sg.layer = l }
+                    sg.n = n
+                    b.segs.append(sg)
+                }
+                t = t1
+            }
+            return b
+        }
+
         func build(_ ai: Int) -> Built {
+            // a vehicle that coasts in the scene (SL1); one that doesn't acts as before
+            if actors[ai].isVehicle && acts[ai].contains(where: { HouseCoast.isCoast($0.verb) }) { return buildCoaster(ai) }
             if actors[ai].recipe.rolls { return buildVehicle(ai) }
             // a flier that flies in the scene (M6); one that doesn't acts as before, as a sleigh or a walker does
             if actors[ai].recipe.flies && acts[ai].contains(where: { HouseReel.isFly($0.verb) }) { return buildFlier(ai) }
@@ -2256,6 +2457,65 @@ extension HouseReel {
                 onLadder = nil
             }
 
+            // riding a sled (SL1): this actor's seat on each run down a slope, in time order; a run that starts before
+            // the one before it ends is reported and left out for them
+            let sitPose: ActorPose? = (try? HousePose(named: "sit")).map { .person($0) }
+            var rideQueue: [(vi: Int, run: HouseCoast.Run)] = []
+            if !animal {
+                for (vi, v) in actors.enumerated() where v.isVehicle && vi != ai {
+                    for sg in v.segs {
+                        guard sg.walk, let r = sg.coast, r.seat == nil, let k = r.riders.firstIndex(of: ai) else { continue }
+                        var rr = r
+                        rr.seat = r.seats[k]; rr.riders = []; rr.seats = []
+                        rideQueue.append((vi, rr))
+                    }
+                }
+                rideQueue.sort { $0.run.t0 < $1.run.t0 }
+                var kept: [(vi: Int, run: HouseCoast.Run)] = []
+                for q in rideQueue {
+                    if let p = kept.last, q.run.t0 < p.run.t1 - 1e-9 {
+                        b.problems.append("scene \(scene) actor \(a.name): \(a.name) rides \(actors[p.vi].name) until \(String(format: "%g", p.run.t1)) s, so they can't ride \(actors[q.vi].name) from \(String(format: "%g", q.run.t0)) s; they are left off it")
+                        continue
+                    }
+                    kept.append(q)
+                }
+                rideQueue = kept
+            }
+            var onSled: HouseCoast.Run? = nil
+            func g1(_ v: CGFloat) -> String { String(format: "%g", (Double(v) * 10).rounded() / 10) }
+            /// Getting on a run's sled: waiting where they are until it starts (on the sled before, if on one), then
+            /// seated on it until `end`. False, with a problem, when they are inside a vehicle or on a ladder then.
+            func ride(_ q: (vi: Int, run: HouseCoast.Run), from c: Double, to end: Double, _ n: Int) -> Bool {
+                let r = q.run, v = actors[q.vi]
+                if let w = inside {
+                    b.problems.append("scene \(scene) actor \(a.name): \(a.name) is inside \(actors[w].name) when \(v.name)'s coast starts (\(String(format: "%g", r.t0)) s); they are left off it"); return false
+                }
+                if let l = onLadder {
+                    b.problems.append("scene \(scene) actor \(a.name): \(a.name) is on \(pieces[l.piece].label) when \(v.name)'s coast starts (\(String(format: "%g", r.t0)) s); they are left off it"); return false
+                }
+                if c < r.t0 {
+                    var sg = Seg(t0: c, t1: r.t0, from: pos, to: pos, walk: false, dist0: walked, length: 0, flip: flip, pose: shown)
+                    if let o = onSled { sg.coast = o; sg.pose = sitPose; sg.layer = max(a.layer, o.layer + 0.25) }
+                    sg.n = n
+                    b.segs.append(sg)
+                }
+                if onSled == nil {
+                    let seatAt = r.pos(r.t0), sledY = r.at(r.t0).anchor.y
+                    let d = hypot(hip(pos, flip) - (seatAt.x + r.seat!.hipOffset), pos.y - sledY)
+                    if d > HouseCoast.riderReach {
+                        b.notes.append("note: scene \(scene) actor \(a.name): \(a.name) is \(g1(d)) units from \(v.name) when its coast starts; they are put on it (walk them there first)")
+                    }
+                }
+                if seated { unseat(r.t0) }
+                var sg = Seg(t0: max(c, r.t0), t1: max(end, r.t0), from: r.pos(r.t0), to: r.pos(end), walk: false, dist0: walked, length: 0, flip: !r.right, pose: sitPose)
+                sg.coast = r
+                sg.layer = max(a.layer, r.layer + 0.25)   // on the sled, never behind it
+                sg.n = n
+                b.segs.append(sg)
+                onSled = r; pos = r.pos(end); flip = !r.right; shown = sitPose; held = sitPose; afterWalk = false; moved = true
+                return true
+            }
+
             for act in acts[ai] {
                 let n = act.n
                 if excluded.contains(key(a, n)) { continue }
@@ -2266,6 +2526,47 @@ extension HouseReel {
                                                   : "\(lbl(n)): only a vehicle can \(act.verb); it is left out"); continue
                 }
                 if HouseReel.isFly(act.verb) { b.problems.append("\(lbl(n)): \(notFlying(a)); it is left out"); continue }
+                if HouseCoast.isCoast(act.verb) {
+                    b.problems.append("\(lbl(n)): only a vehicle (a sled) can coast; people ride it, named in its riders; it is left out"); continue
+                }
+                // on a sled (SL1): say, think and waits stay seated on it; a move once the run is over gets off first
+                let waitsOn = !animal && HouseReel.waitsInside(act.verb, posed: act.pose != nil)
+                if let r = onSled, !(rideQueue.first.map { t1 > $0.run.t0 + 1e-9 } ?? false) {
+                    if waitsOn {
+                        if act.pose != nil { b.problems.append("\(lbl(n)): a rider on a sled keeps the sit pose; \"pose\" is ignored") }
+                        var sg = Seg(t0: t, t1: t1, from: pos, to: pos, walk: false, dist0: walked, length: 0, flip: flip, pose: sitPose)
+                        sg.coast = r; sg.n = n; sg.layer = max(a.layer, r.layer + 0.25)
+                        b.segs.append(sg)
+                        t = t1; continue
+                    }
+                    guard t >= r.t1 - 1e-9 else {
+                        b.problems.append("\(lbl(n)): \(a.name) rides the sled until \(String(format: "%g", r.t1)) s; only say, think and waits work until the run ends; it is left out"); continue
+                    }
+                    // off the sled where it stopped, seated; the move stands them up first
+                    pos = r.pos(t); flip = !r.right; shown = sitPose; held = sitPose; afterWalk = false
+                    onSled = nil
+                }
+                if let q = rideQueue.first, t1 > q.run.t0 + 1e-9 {
+                    if !waitsOn {
+                        b.problems.append("\(lbl(n)): \(a.name) rides \(actors[q.vi].name) from \(String(format: "%g", q.run.t0)) s; only say, think and waits work from then until the run ends; it is left out"); continue
+                    }
+                    if act.pose != nil { b.problems.append("\(lbl(n)): a rider on a sled keeps the sit pose; \"pose\" is ignored") }
+                    // every run that starts during this action, each until the next one starts (SL1 review)
+                    var c = t, rode = false
+                    while let q = rideQueue.first, t1 > q.run.t0 + 1e-9 {
+                        rideQueue.removeFirst()
+                        let end = rideQueue.first.map { $0.run.t0 < t1 ? max($0.run.t0, q.run.t0) : t1 } ?? t1
+                        if ride(q, from: c, to: end, n) { c = end; rode = true }
+                    }
+                    if rode {
+                        if c < t1, let r = onSled {
+                            var sg = Seg(t0: c, t1: t1, from: pos, to: pos, walk: false, dist0: walked, length: 0, flip: flip, pose: sitPose)
+                            sg.coast = r; sg.n = n; sg.layer = max(a.layer, r.layer + 0.25)
+                            b.segs.append(sg)
+                        }
+                        t = t1; continue
+                    }
+                }
                 if let l = onLadder, !HouseReel.isClimb(act.verb), !HouseReel.walks(act.verb), !HouseReel.waitsInside(act.verb, posed: act.pose != nil) {
                     b.problems.append("\(lbl(n)): \(a.name) is on \(pieces[l.piece].label); only climb, walk, say, think and waits work there; it is left out"); continue
                 }
@@ -2530,6 +2831,8 @@ extension HouseReel {
                 }
                 t = t1
             }
+            // runs that start after the actor's own actions end: seated on the sled from its start to its end
+            for q in rideQueue { if ride(q, from: t, to: q.run.t1, 0) { t = q.run.t1 } }
             if let v = inside { b.insides.append((v, rideFrom, .infinity, 0)) }
             return b
         }

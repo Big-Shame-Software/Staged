@@ -537,3 +537,20 @@ Source: CT1
 ## [idea] ct1-short-title-overflow: A card with a short title and three long lines isn't checked for fit {area: Engine, tags: cards, opened: 2026-12-23}
 A title of 60 characters or fewer keeps its old layout and is never fitted (D-0064), so nothing changes in an older reel. At 16:9 a 60-character title with three 80-character lines fits. In a frame without a camera it can run past the border, with no note. Unchanged by CT1.
 Source: CT1
+
+## [x] house-coast: A sled coasting down a slope in house reels (Ethan Frome's sled run) {area: Format, tags: house, motion, vehicles, status: done, opened: 2026-12-23, closed: 2026-12-23}
+No house verb moved riders down a slope. The owner chose "a new Staged move" for Ethan Frome's u39; the PM approved SL1's proposal: `coast` with `down` (a piece's `slope` block or a written line), `riders`, `to` and `ends` (`rest` or `cut`).
+Closed: built in SL1 (D-0068): `coast` in house reels, the `slope` block read from drawings, `--check` problems and notes (HouseCoastTests). FORMAT-2's text waits for HouseStyle after the owner's yes.
+Source: SL1 brief; the PM, 2026-12-23
+
+## [idea] rm-coast-riders: The reel maker doesn't rename an actor inside a coast's riders {area: App, tags: reel-maker, house, opened: 2026-12-23}
+RM3's rename updates an actor's actions, a say's or give's `to`, `into`, `from`, `driver`, marks and the camera's `fit`, but not the names in a `coast`'s `riders` list (SL1), or a piece id in its `down`. After a rename, `--check` reports the old name. The maker keeps and lists a coast as written; it adds no coast itself. Left for the reel maker's next chunk, since RM4 owns those files now.
+Source: SL1
+
+## [idea] house-coast-legs: Riders on a sled sit as on a chair, legs hanging {area: Format, tags: house, motion, look, opened: 2026-12-23}
+`coast` seats riders in the house sit pose (D-0068), so their shins hang down past the sled's front edge and runners. A sled pose with the legs forward along the sled would be a new look for the owner; it needs no rig change, only joint values.
+Source: SL1
+
+## [bug] player-runs-past-end: The player seems to keep running after a reel ends {area: Player, tags: player, opened: 2026-12-23}
+The owner, on SL1's deck (`sl1-coast-2026-12-23`, the cut run): "seems fine but our player keeps running after the reel is done playing". `StagedApp.now(_:)` stops the clock only when it is asked for the time past the end, so what the window shows after the last frame (the Play button, the time, the picture) depends on when it next asks. Not changed in SL1 (the player's controls were out of its scope); not yet reproduced. It matters for a `coast` that ends with `cut` as the reel's last scene: the picture there must hold, not run on.
+Source: SL1 deck, the owner's note

@@ -1,0 +1,1381 @@
+{
+  "format": "staging/2",
+  "title": "House reel: SL1 coasting problems",
+  "credit": "A test reel from the test catalogue: what --check reports about coasting (SL1).",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "hill": {
+      "frame": "open",
+      "time": "day",
+      "env": {
+        "snow": true
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "person-coasts",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "kai",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "flier-coasts",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "saucer": {
+          "use": "plan-9/settings/flying-saucer",
+          "scale": 0.5
+        }
+      },
+      "start": {
+        "saucer": [
+          300,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "saucer",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "no-down",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "bad-down",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": 5,
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "bad-points",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              "a",
+              1600
+            ]
+          ],
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "not-a-piece",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": "nothing",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "no-slope",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": "hills",
+          "seconds": 3
+        }
+      ],
+      "pieces": [
+        {
+          "id": "hills",
+          "use": "frankenstein/settings/hills",
+          "x": 300,
+          "y": 1700,
+          "scale": 1.3
+        }
+      ]
+    },
+    {
+      "id": "uphill",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1600
+            ],
+            [
+              1500,
+              1500
+            ]
+          ],
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "to-off",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "seconds": 3,
+          "to": 5000
+        }
+      ]
+    },
+    {
+      "id": "to-behind",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "seconds": 3,
+          "to": 100
+        }
+      ]
+    },
+    {
+      "id": "bad-to",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "seconds": 3,
+          "to": "foot"
+        }
+      ]
+    },
+    {
+      "id": "bad-riders",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "seconds": 3,
+          "riders": "kai"
+        }
+      ]
+    },
+    {
+      "id": "riders",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "car": {
+          "use": "stock/settings/saloon-car"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "car": [
+          900,
+          1700
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "seconds": 3,
+          "riders": [
+            "kai",
+            "kai",
+            "nobody",
+            "car"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bad-ends",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "seconds": 3,
+          "ends": "crash"
+        }
+      ]
+    },
+    {
+      "id": "cut-not-last",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "seconds": 3,
+          "ends": "cut"
+        },
+        {
+          "actor": "sled",
+          "verb": "stand",
+          "seconds": 2
+        }
+      ]
+    },
+    {
+      "id": "pose-and-fields",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "seconds": 3,
+          "pose": "sit"
+        },
+        {
+          "actor": "kai",
+          "verb": "walk",
+          "to": [
+            600,
+            1500
+          ],
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "riders": [
+            "gerda"
+          ],
+          "ends": "rest",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "drive-while-coasting",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "seconds": 3
+        },
+        {
+          "actor": "sled",
+          "verb": "walk",
+          "to": [
+            900,
+            1600
+          ],
+          "seconds": 2
+        }
+      ]
+    },
+    {
+      "id": "rider-walks",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "seconds": 3,
+          "riders": [
+            "kai",
+            "gerda"
+          ]
+        },
+        {
+          "actor": "kai",
+          "verb": "stand",
+          "seconds": 1
+        },
+        {
+          "actor": "kai",
+          "verb": "walk",
+          "to": [
+            900,
+            1500
+          ],
+          "seconds": 4
+        },
+        {
+          "actor": "gerda",
+          "verb": "walk",
+          "to": [
+            900,
+            1500
+          ],
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "two-sleds",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "sled-2": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "sled-2": [
+          217,
+          1550
+        ],
+        "kai": [
+          300,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "seconds": 3,
+          "riders": [
+            "kai"
+          ]
+        },
+        {
+          "actor": "sled-2",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1550
+            ],
+            [
+              1500,
+              1650
+            ]
+          ],
+          "riders": [
+            "kai"
+          ],
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "rider-drives",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "car": {
+          "use": "stock/settings/saloon-car",
+          "driver": "kai"
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "car": [
+          900,
+          1700
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "seconds": 3,
+          "riders": [
+            "kai"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled"
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        },
+        "anna": {
+          "use": "snow-queen/cast/gerda-grown"
+        }
+      },
+      "start": {
+        "sled": [
+          700,
+          1300
+        ],
+        "kai": [
+          1100,
+          1420
+        ],
+        "gerda": [
+          200,
+          1700
+        ],
+        "anna": [
+          1180,
+          1420
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              1150,
+              1420
+            ],
+            [
+              1280,
+              1455
+            ],
+            [
+              1340,
+              1490
+            ],
+            [
+              1400,
+              1546
+            ],
+            [
+              1450,
+              1612
+            ],
+            [
+              1490,
+              1636
+            ],
+            [
+              1530,
+              1641
+            ]
+          ],
+          "seconds": 3,
+          "riders": [
+            "kai",
+            "gerda",
+            "anna"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-length",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              300,
+              1500
+            ]
+          ],
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "rider-pose",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              1500,
+              1600
+            ]
+          ],
+          "riders": [
+            "kai"
+          ],
+          "seconds": 3
+        },
+        {
+          "actor": "kai",
+          "verb": "say",
+          "text": "Hold on!",
+          "pose": "point"
+        },
+        {
+          "actor": "kai",
+          "verb": "think",
+          "text": "Faster.",
+          "pose": "listen"
+        }
+      ]
+    },
+    {
+      "id": "more-notes",
+      "place": "hill",
+      "camera": {
+        "x": 100,
+        "y": 1000,
+        "w": 1700
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6
+        },
+        "kai": {
+          "use": "snow-queen/cast/kai"
+        },
+        "gerda": {
+          "use": "snow-queen/cast/gerda"
+        }
+      },
+      "start": {
+        "sled": [
+          217,
+          1500
+        ],
+        "kai": [
+          300,
+          1500
+        ],
+        "gerda": [
+          250,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              300,
+              1500
+            ],
+            [
+              700,
+              1560
+            ],
+            [
+              650,
+              1580
+            ],
+            [
+              1500,
+              1570
+            ],
+            [
+              1600,
+              1640
+            ]
+          ],
+          "seconds": 0
+        }
+      ]
+    }
+  ]
+}

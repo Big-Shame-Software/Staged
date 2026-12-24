@@ -301,7 +301,7 @@ final class HouseClimbTests: XCTestCase {
     /// or a layer of its own, and no scene a pan. (The stills themselves are compared byte for byte in M5's hand-back.)
     func testReelsWithoutClimbOrPanTakeNoNewPath() throws {
         let fm = FileManager.default
-        var reels = try fm.contentsOfDirectory(atPath: Self.reels.path).filter { $0.hasSuffix(".reel") && !$0.hasPrefix("m5-") }
+        var reels = try fm.contentsOfDirectory(atPath: Self.reels.path).filter { $0.hasSuffix(".reel") && !$0.hasPrefix("m5-") && !$0.hasPrefix("sl1-") }
             .map { Self.reels.appendingPathComponent($0).path }
         let prods = HouseGoldenTests.house.appendingPathComponent("productions")
         reels += try fm.contentsOfDirectory(atPath: prods.path).filter { $0.hasSuffix(".reel") }.map { prods.appendingPathComponent($0).path }

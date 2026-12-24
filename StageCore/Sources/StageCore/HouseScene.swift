@@ -400,7 +400,9 @@ extension HouseScene {
             let sp = HouseRig.span(r, variants: variants)
             let ys = HouseRig.shown(r, variants: variants).map(\.add)
             let midY = ((ys.map(\.y).min() ?? r.ground) + (ys.map { $0.y + $0.h }.max() ?? r.ground)) / 2
-            let c = CGPoint(x: x + (sp.right - sp.left) / 2 * s, y: y + (midY - r.ground) * s)
+            var c = CGPoint(x: x + (sp.right - sp.left) / 2 * s, y: y + (midY - r.ground) * s)
+            // a sled on a slope and its riders (HouseReel, SL1) turn together about where the runners touch the line
+            if let pv = it["_pivot"] as? [Double], pv.count == 2 { c = CGPoint(x: pv[0], y: pv[1]) }
             let turn = CGAffineTransform(translationX: c.x, y: c.y).rotated(by: tl * .pi / 180).translatedBy(x: -c.x, y: -c.y)
             let place = place.concatenating(turn)
             marks = marks.map { m in

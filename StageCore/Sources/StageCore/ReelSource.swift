@@ -375,6 +375,19 @@ public struct ReelSource: Equatable {
     /// (`{ "use": …, "x": 900 }`) is written on one line with that neighbour's gaps and colon; anything else as
     /// `node(_:depth:)` lays it out.
     public func node(_ v: Value, depth: Int, like sibling: Node?) -> Node {
+        // an array beside one written on one line (`[500, 1840]`, RM3's starts) is written on one line with its gaps
+        if case .array(let list) = v, !list.isEmpty, case .array(let se, _)? = sibling, let first = se.first,
+           !se.contains(where: { ($0.lead + $0.tail).contains(where: \.isNewline) }) {
+            var flat = style
+            flat.unit = nil
+            let one = ReelSource(style: flat)
+            let gap = se.count > 1 ? se[1].lead : " "
+            let es = list.enumerated().map { k, x in
+                Element(lead: k == 0 ? first.lead : gap, value: one.node(x, depth: depth + 1),
+                        tail: k == list.count - 1 ? se[se.count - 1].tail : (se.count > 1 ? se[0].tail : ""))
+            }
+            return .array(es, inner: "")
+        }
         guard case .object(let pairs) = v, !pairs.isEmpty, case .object(let sm, _)? = sibling, let first = sm.first,
               !sm.contains(where: { ($0.lead + $0.colon + $0.tail).contains(where: \.isNewline) }) else { return node(v, depth: depth) }
         var flat = style
@@ -460,8 +473,13 @@ extension ReelSource {
     /// its neighbours' gaps.
     @discardableResult
     public mutating func set(_ key: String, _ value: Value, in path: [Step], after: [String] = [], before: [String] = []) -> Bool {
+        set(key, node: node(value, depth: path.count + 1), in: path, after: after, before: before)
+    }
+
+    /// `set`, with the value's text already made (RM3: laid out like a sibling, by `node(_:depth:like:)`).
+    @discardableResult
+    public mutating func set(_ key: String, node new: Node, in path: [Step], after: [String] = [], before: [String] = []) -> Bool {
         let depth = path.count
-        let new = node(value, depth: depth + 1)
         let st = style, q = quoted(key)
         return update(path) { n in
             guard case .object(var ms, let inner) = n else { return false }

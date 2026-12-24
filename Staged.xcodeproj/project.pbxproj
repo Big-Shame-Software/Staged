@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0A3B9E4DF857C7B8594E8702 /* settings.html in Resources */ = {isa = PBXBuildFile; fileRef = DCA0FA6170730974CB6A781E /* settings.html */; };
+		15FC830B2593CDE51BC467EE /* ReelMakerCast.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA4A32DC257450EEFC8252E5 /* ReelMakerCast.swift */; };
 		18FAAFB601F73971FC8A5E80 /* StageCore in Frameworks */ = {isa = PBXBuildFile; productRef = DC732B8878ECCE238EBFDF64 /* StageCore */; };
 		22EFF70ECC6A92EFA2A1AA59 /* BSSBrand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D29F32B91F3210D618BADA8 /* BSSBrand.swift */; };
 		2350F3C4BF9A84E87035FB9B /* catalogue.html in Resources */ = {isa = PBXBuildFile; fileRef = 6C175361B25AFE394BCC0648 /* catalogue.html */; };
@@ -70,6 +71,7 @@
 		E21492F4D487AFCEDE5C4CCB /* RememberedState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RememberedState.swift; sourceTree = "<group>"; };
 		E60778BDF15A2DC4F2FBB736 /* how-we-made-street-scene.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "how-we-made-street-scene.html"; sourceTree = "<group>"; };
 		E7997EB204ABEEA3ABBF73F6 /* mark.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = mark.png; sourceTree = "<group>"; };
+		EA4A32DC257450EEFC8252E5 /* ReelMakerCast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReelMakerCast.swift; sourceTree = "<group>"; };
 		EB0A45276C7057C4CC28F787 /* make-your-own-reel.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "make-your-own-reel.html"; sourceTree = "<group>"; };
 		ED82B9BC6518E8854A396145 /* Staged.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Staged.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EEEAD726DDCD308D75D6A11C /* sharing.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = sharing.html; sourceTree = "<group>"; };
@@ -158,6 +160,7 @@
 				322CE507784E843A0ADDF67F /* CatalogueWindow.swift */,
 				DA6F18BB0E24571BA93CEED2 /* LibraryWindow.swift */,
 				C029A600FE298A5F72218F95 /* ReelMaker.swift */,
+				EA4A32DC257450EEFC8252E5 /* ReelMakerCast.swift */,
 				53B9F8185A317A4491CCA80F /* ReelMakerStage.swift */,
 				E21492F4D487AFCEDE5C4CCB /* RememberedState.swift */,
 				A94382BF2E973C84EB0D20F7 /* StagedApp.swift */,
@@ -286,6 +289,7 @@
 				DB73FB95B9482CA1B4443EF4 /* CatalogueWindow.swift in Sources */,
 				6DB1157456BD73FC0A10DAA9 /* LibraryWindow.swift in Sources */,
 				5CE1E2D6B0B43B5DEE7AF024 /* ReelMaker.swift in Sources */,
+				15FC830B2593CDE51BC467EE /* ReelMakerCast.swift in Sources */,
 				36D7A3F9D3E18CBD4EFE400B /* ReelMakerStage.swift in Sources */,
 				723E7E755142A2FCD306CF93 /* RememberedState.swift in Sources */,
 				D9CA1ED4AFD6D8E54AC89752 /* StagedApp.swift in Sources */,

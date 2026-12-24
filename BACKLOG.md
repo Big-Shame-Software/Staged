@@ -470,8 +470,8 @@ Source: RM2
 Each arrow-key press is its own edit, so ten nudges take ten Undos. Keynote and Pages group a run of nudges into one; the document's undo manager could do the same.
 Source: RM2
 
-## [idea] rm2-library-actors: People and animals in the library {area: App, tags: reel-maker, opened: 2026-12-23}
-RM2's library shows settings and interiors only. RM3 adds the cast and animals as actors; until then they are written in the reel's text.
+## [x] rm2-library-actors: People and animals in the library {area: App, tags: reel-maker, opened: 2026-12-23, status: done, closed: 2026-12-23}
+RM2's library shows settings and interiors only. RM3 adds the cast and animals as actors; until then they are written in the reel's text. Done in RM3 (D-0063): the library lists people, animals and vehicles, and a drop adds an actor.
 Source: RM2, REEL-MAKER-PLAN (RM3)
 
 ## [idea] rm2-camera-reframes: A scene with no camera reframes as pieces are added {area: App, tags: reel-maker, opened: 2026-12-23}
@@ -489,3 +489,31 @@ Source: RM2 review
 ## [idea] rm2-rename-references: Renaming a piece leaves references to its old name {area: App, tags: reel-maker, opened: 2026-12-23}
 Changing a piece's Name in the Inspector doesn't change an `on`, a camera `fit` or an action that names it; the check then reports each one. The maker could offer to change them too. Found by RM2's independent review (F13).
 Source: RM2 review
+
+## [idea] rm3-window-target: A window to stand at, for the reel maker's Go to {area: Format, tags: reel-maker, format, opened: 2026-12-23}
+FORMAT-2 §4.3's `window` (`at: "no-346.w-2-1"`) needs window spots in the drawings, and house drawings have no spots: house reels have no `window` verb, and `--check` refuses a spot name. So the reel maker's Go to has no window target. A `window` verb for house reels and window boxes in house drawings (as a vehicle's `windows` block, FORMAT-2 §15.1) would make one. A format change, for the owner. The PM's word, 2026-12-23.
+Source: RM3
+
+## [idea] rm3-cast-traits: FORMAT-2 §5's cast traits for house reels {area: Format, tags: reel-maker, format, opened: 2026-12-23}
+House actors are drawings: a stock person's clothes are its variants and its face is its `head`. FORMAT-2 §5's `preset`, `topStyle`, `hat` and `carrying`, and a vehicle's `vehicle`, `age`, `body` and `livery`, aren't read by house reels, so the cast inspector shows the house fields only (D-0063). If house stock should take traits like §5's, that is a format change, for the owner.
+Source: RM3
+
+## [bug] rm3-vehicle-start-check: A vehicle's start off the road isn't reported {area: Engine, tags: check, opened: 2026-12-23}
+`--check` moves a `drive` or `park` target that is off the road onto the nearest lane, with a note, but says nothing of a vehicle whose `start` is on the sidewalk. The reel maker puts its own drops on a lane (D-0063); a hand-written reel isn't checked. A note, as for a drive, would match FORMAT-2 §4.5.
+Source: RM3
+
+## [idea] rm3-actor-moves-targets: Moving an actor leaves its walk targets where they were {area: App, tags: reel-maker, opened: 2026-12-23}
+A drag moves an actor's start only; its walks still end where they did. Moving the whole path, or offering to, might be what people expect when a scene is rearranged.
+Source: RM3
+
+## [idea] rm3-stoop-seat: The house front's doorstep as a seat {area: Stock, tags: reel-maker, stock, opened: 2026-12-23}
+`sit on` takes a seat piece, and the house front is a setting, so sitting on its step is a walk to it and a sit on the ground. A seat point on the house front (the carried `seat` point idea for house-recipe/1) would let someone sit on the step itself, at the right height.
+Source: RM3
+
+## [idea] rm3-start-layout: A start changed from [x, y] to { "on": … } is written in the default layout {area: App, tags: reel-maker, opened: 2026-12-23}
+When the inspector switches a start between its two shapes, the new value has no neighbour of the same shape to copy, so a compact hand-written reel gets a multi-line object there. Cosmetic: the reel reads the same. Found by RM3's independent review (F9).
+Source: RM3 review
+
+## [idea] rm3-colour-field: The hair colour field ignores what isn't #rrggbb without saying so {area: App, tags: reel-maker, opened: 2026-12-23}
+Text that isn't a `#rrggbb` colour is left unwritten with no beep or line. A beep, or a colour well, would say so. Found by RM3's independent review (F10).
+Source: RM3 review

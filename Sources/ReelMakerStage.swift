@@ -12,7 +12,7 @@ import StageCore
 // MARK: the library
 
 /// The drawings a scene can be built from: the Catalogue's stock (house stock first, then the stock of the reels on
-/// this Mac), settings and interiors only (the things that don't act; people and animals come later). The same data as
+/// this Mac): settings and interiors (pieces, RM2), and people, animals and vehicles (actors, RM3). The same data as
 /// Window ▸ Catalogue (CatalogueBrowser), read once, off the main thread; it reads only.
 final class MakerLibrary: ObservableObject {
     static let shared = MakerLibrary()
@@ -23,7 +23,12 @@ final class MakerLibrary: ObservableObject {
     @Published private(set) var licences: [String: String] = [:]
     private var loading = false
 
-    static let kinds = ["settings", "interiors"]
+    static let kinds = ["cast", "animals", "settings", "interiors"]
+
+    /// Whether a library drawing goes on the stage as an actor (a person, an animal, a vehicle) rather than a piece.
+    static func isActor(_ d: CatalogueDrawing) -> Bool {
+        d.source == "cast" || d.source == "animals" || d.shape == "vehicle" || d.shape == "person" || d.shape == "animal"
+    }
     /// What a drag from the library carries: this prefix, then the drawing's group and id.
     static let dragPrefix = "staged-drawing:"
 
@@ -35,10 +40,20 @@ final class MakerLibrary: ObservableObject {
         let store = CatalogueModel.storeRoot
         DispatchQueue.global(qos: .userInitiated).async {
             let b = CatalogueBrowser.load(house: house, store: store)
-            let gs = (b.groups(in: .houseStock) + b.groups(in: .fromReels)).compactMap { g -> CatalogueGroup? in
+            let found = (b.groups(in: .houseStock) + b.groups(in: .fromReels)).compactMap { g -> CatalogueGroup? in
+                // people and animals first in a group, then the rest as the Catalogue lists them
                 let ds = g.drawings.filter { Self.kinds.contains($0.source) && $0.use == .stock }
+                    .enumerated().sorted { a, b in
+                        let ra = Self.kinds.firstIndex(of: a.element.source) ?? 9, rb = Self.kinds.firstIndex(of: b.element.source) ?? 9
+                        return ra != rb ? ra < rb : a.offset < b.offset
+                    }.map(\.element)
                 return ds.isEmpty ? nil : CatalogueGroup(id: g.id, section: g.section, title: g.title, drawings: ds)
             }
+            // within each section, people and animals first, then settings and interiors (the Catalogue's order otherwise)
+            func rank(_ g: CatalogueGroup) -> Int { g.drawings.map { Self.kinds.firstIndex(of: $0.source) ?? 9 }.min() ?? 9 }
+            let gs = found.enumerated().sorted { a, b in
+                (a.element.section.rawValue, rank(a.element), a.offset) < (b.element.section.rawValue, rank(b.element), b.offset)
+            }.map(\.element)
             var lic: [String: String] = [:]
             for d in gs.flatMap(\.drawings) where lic[d.drawingID] == nil {
                 autoreleasepool { if let l = CatalogueBrowser.readRecipe(d.file)?.licence { lic[d.drawingID] = l } }
@@ -130,9 +145,13 @@ struct LibraryPanel: View {
             .contextMenu {
                 Button("Add to Stage") { model.addToStage(d) }
                     .disabled(model.mode == .play)
+                if d.shape == "vehicle" {
+                    Button("Add as a Piece That Stays Put") { model.drop(d, at: nil, asPiece: true) }
+                        .disabled(model.mode == .play)
+                }
             }
             .help(licence.map { "\(d.name). It carries a licence (\u{201C}\($0)\u{201D}), so a reel that uses it can't be exported as a web page or shared." }
-                  ?? "\(d.name): drag it onto the stage")
+                  ?? (MakerLibrary.isActor(d) ? "\(d.name): drag it onto the stage to add it to the cast" : "\(d.name): drag it onto the stage"))
     }
 }
 
@@ -219,23 +238,32 @@ extension ReelMakerModel {
         return l
     }
 
-    /// The chosen piece's box on the stage, when it is drawn.
-    var chosenBox: StageLayout.Box? { piece.flatMap { stageLayout?.box($0) } }
+    /// The chosen piece's or actor's box on the stage, when it is drawn.
+    var chosenBox: StageLayout.Box? {
+        if let n = actor { return stageLayout?.box(.actor(n)) }
+        return piece.flatMap { stageLayout?.box($0) }
+    }
 
     /// A click on the stage at `u` (fractions of the picture): the topmost piece there is chosen, or none.
     func pick(at u: CGPoint) {
         guard mode == .edit, !checking else { return }
         commitText()
-        guard let l = stageLayout else { piece = nil; return }
+        if goTo != nil, actor != nil { goTo(at: u); return }
+        guard let l = stageLayout else { piece = nil; actor = nil; syncPieceText(); return }
         let w = l.world(unit: u)
-        piece = l.hit(w, slop: l.viewBox.width / 300)      // about four pixels of a stage some 1200 wide, at any zoom
+        switch l.hit(w, slop: l.viewBox.width / 300) {      // about four pixels of a stage some 1200 wide, at any zoom
+        case .piece(let k)?: piece = k
+        case .actor(let n)?: actor = n
+        case nil: piece = nil; actor = nil
+        }
+        syncPieceText()
         stageNote = nil
     }
 
     /// A drawing dropped on the stage at `u` (fractions of the picture), or put on it with Add to Stage (`u` nil): it
     /// stands with its middle at the point and its foot on the band there (StageBands.place). With no picture yet (a
     /// scene that isn't drawn), it goes in the middle of the view, on the frame's main band.
-    func drop(_ d: CatalogueDrawing, at u: CGPoint?) {
+    func drop(_ d: CatalogueDrawing, at u: CGPoint?, asPiece: Bool = false) {
         guard mode == .edit, let draft, draft.scenes.indices.contains(selection) else { return }
         commitText()
         if let r = reel, let k = drawn(selection), playHead < r.lead(scene: k) {
@@ -256,6 +284,14 @@ extension ReelMakerModel {
         if u == nil { foot.y = StageBands.main(frame: frame) }
         foot.y = StageBands.place(frame: frame, y: foot.y)
         let at = selection
+        if !asPiece, MakerLibrary.isActor(d) {
+            let vehicle = d.shape == "vehicle" || (recipe?.isVehicle ?? false)
+            let (y, note) = vehicle ? vehicleY(foot.y, name: d.name) : (foot.y, nil)
+            guard var nd = self.draft, let n = nd.addActor(at, use: d.drawingID, x: Double(foot.x - width / 2), y: Double(y)) else { return }
+            stageNote = note
+            document?.apply(nd, "Add \(d.name)", piece: .actor(n))
+            return
+        }
         let x = Double(foot.x - width / 2), y = Double(foot.y)
         guard var nd = self.draft, let k = nd.addPiece(at, use: d.drawingID, x: x, y: y) else { return }
         stageNote = nil
@@ -267,6 +303,7 @@ extension ReelMakerModel {
     /// The chosen piece dragged by `delta` (fractions of the picture): one edit at the end of the drag. Its new foot
     /// goes on the band there; a piece standing `on` another moves only along.
     func dragChosen(by delta: CGSize) {
+        if actor != nil { dragActor(by: delta); return }
         guard mode == .edit, let k = piece, let p = chosenPiece, let l = stageLayout, let box = l.box(k) else { return }
         commitText()
         let a = l.world(unit: .zero), b = l.world(unit: CGPoint(x: delta.width, y: delta.height))
@@ -280,6 +317,7 @@ extension ReelMakerModel {
     /// The arrow keys: the chosen piece moves `dx`, `dy` house units, exactly (no band is applied); a piece standing
     /// `on` another moves only along.
     func nudge(dx: Double, dy: Double) {
+        if actor != nil { nudgeActor(dx: dx, dy: dy); return }
         guard mode == .edit, let k = piece, let p = chosenPiece, p.x != nil else { return }
         commitText()
         let y: Double? = p.on != nil || p.y == nil ? nil : p.y! + dy
@@ -289,6 +327,7 @@ extension ReelMakerModel {
 
     /// Delete: the chosen piece goes.
     func deleteChosen() {
+        if actor != nil { deleteActor(); return }
         guard mode == .edit, let k = piece else { return }
         commitText()
         guard var d = draft, d.removePiece(selection, k) else { return }
@@ -341,8 +380,8 @@ extension ReelMakerModel {
 
 struct LayoutKey: Equatable { let reel: ObjectIdentifier; let scene: Int; let t: Double }
 
-/// Which piece is chosen after an edit.
-enum PieceChoice { case keep, none, index(Int) }
+/// Which piece or actor is chosen after an edit.
+enum PieceChoice { case keep, none, index(Int), actor(String) }
 
 // MARK: the stage's overlay and gestures
 
@@ -372,6 +411,11 @@ struct StageOverlay: View {
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
             }
+            if model.goTo != nil, let l = model.stageLayout {
+                GoToOverlay(model: model, layout: l, size: size)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
             if dropTarget {
                 RoundedRectangle(cornerRadius: 2).strokeBorder(Color.accentColor, lineWidth: 3).allowsHitTesting(false)
             }
@@ -387,13 +431,13 @@ struct StageOverlay: View {
                         model.pick(at: unit(g.startLocation))
                         dragging = .zero
                     }
-                    if model.piece != nil {
+                    if (model.piece != nil || model.actor != nil) && model.goTo == nil {
                         dragging = CGSize(width: g.translation.width / size.width, height: g.translation.height / size.height)
                     }
                 }
                 .onEnded { g in
                     defer { dragging = nil }
-                    guard model.mode == .edit, model.piece != nil else { return }
+                    guard model.mode == .edit, model.piece != nil || model.actor != nil, model.goTo == nil else { return }
                     if hypot(g.translation.width, g.translation.height) >= 3 {
                         model.dragChosen(by: CGSize(width: g.translation.width / size.width, height: g.translation.height / size.height))
                     }
@@ -449,9 +493,9 @@ struct PieceInspector: View {
             } else if let p = model.chosenPiece {
                 ScrollView { form(p).padding(12) }
             } else {
-                note(model.scenePieces.isEmpty
-                     ? "This scene has no pieces yet. Drag a drawing from the library onto the stage."
-                     : "Click a piece on the stage to see its details here, or drag a drawing from the library onto the stage.")
+                note(model.scenePieces.isEmpty && model.sceneActors.isEmpty
+                     ? "This scene has nothing in it yet. Drag a drawing from the library onto the stage."
+                     : "Click a piece or a person on the stage to see its details here, or drag a drawing from the library onto the stage.")
             }
         }
         .accessibilityIdentifier("maker.inspector")

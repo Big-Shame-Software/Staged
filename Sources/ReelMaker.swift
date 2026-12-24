@@ -166,7 +166,7 @@ final class ReelMakerDocument: NSDocument {
     func apply(_ new: ReelDraft, _ name: String, select: Int? = nil, piece: PieceChoice = .keep) {
         guard let old = model.draft, new != old else { return }
         let oldSelection = model.selection
-        let oldPiece: PieceChoice = model.piece.map { .index($0) } ?? .none
+        let oldPiece: PieceChoice = model.piece.map { .index($0) } ?? model.actor.map { .actor($0) } ?? .none
         undoManager?.registerUndo(withTarget: self) { doc in doc.apply(old, name, select: oldSelection, piece: oldPiece) }   // redo, likewise
         undoManager?.setActionName(name)
         model.replace(new, select: select, piece: piece)
@@ -186,9 +186,16 @@ final class ReelMakerModel: ObservableObject {
     @Published var sceneNameText = ""
     private var sceneNameIndex = 0
     /// The chosen piece of the chosen scene (RM2), by its place in the scene's `pieces`; its name as typed.
-    @Published var piece: Int? = nil
+    @Published var piece: Int? = nil { didSet { if piece != nil, actor != nil { actor = nil } } }
     @Published var pieceIDText = ""
     private var pieceIDTarget: (scene: Int, piece: Int)? = nil
+    /// The chosen actor of the chosen scene (RM3), by name; never at the same time as a piece. Its name as typed.
+    @Published var actor: String? = nil { didSet { if actor != nil, piece != nil { piece = nil }; if actor != oldValue { goTo = nil } } }
+    @Published var actorNameText = ""
+    private var actorNameTarget: (scene: Int, name: String)? = nil
+    /// "Go to" (RM3): while on, a click on the stage gives the chosen actor somewhere to go (a new action at the end of
+    /// its list), or, with `retarget`, changes where one of its actions goes.
+    @Published var goTo: GoTo? = nil
     /// A line under the stage when a drop can't be done there.
     @Published var stageNote: String? = nil
     /// The stage's layout, kept for the reel, scene and play head it was made for.
@@ -218,6 +225,7 @@ final class ReelMakerModel: ObservableObject {
         draft = d
         selection = 0
         piece = nil
+        actor = nil
         playHead = 0
         syncText()
         recheck()
@@ -233,6 +241,8 @@ final class ReelMakerModel: ObservableObject {
     func syncPieceText() {
         pieceIDTarget = piece.map { (selection, $0) }
         pieceIDText = chosenPiece?.id ?? ""
+        actorNameTarget = actor.map { (selection, $0) }
+        actorNameText = actor ?? ""
     }
 
     /// Turns typed text into edits (two, each undoable, when both changed).
@@ -247,6 +257,11 @@ final class ReelMakerModel: ObservableObject {
             let id = pieceIDText
             editNow("Rename Piece") { $0.setPiece(s, k, "id", .string(id)) }
         }
+        if let (s, n) = actorNameTarget, draft?.actor(s, n) != nil, actorNameText != n {
+            let new = actorNameText
+            if let d = draft, !d.canRename(s, n, to: new) { NSSound.beep() }
+            else { editNow("Rename Actor", piece: s == selection ? .actor(new) : .keep) { $0.renameActor(s, n, to: new) } }
+        }
         syncText()
     }
 
@@ -256,6 +271,7 @@ final class ReelMakerModel: ObservableObject {
         commitText()
         selection = i
         piece = nil
+        actor = nil
         stageNote = nil
         playHead = 0
         syncText()
@@ -263,15 +279,21 @@ final class ReelMakerModel: ObservableObject {
 
     func replace(_ d: ReelDraft, select: Int?, piece choice: PieceChoice = .none) {
         let before = selection
+        // an action chosen for retargeting is named by its place in the list: any change to the list (an undo, a
+        // removal) lets it go, so a click never retargets another action
+        if goTo?.retarget != nil, let old = draft, old.actions(selection) != d.actions(selection) { goTo = GoTo() }
         draft = d
         if let s = select { selection = s }
         selection = min(max(0, selection), max(0, d.scenes.count - 1))
         switch choice {
-        case .keep: if selection != before { piece = nil }
-        case .none: piece = nil
+        case .keep: if selection != before { piece = nil; actor = nil }
+        case .none: piece = nil; actor = nil
         case .index(let k): piece = k
+        case .actor(let n): actor = n
         }
         if let k = piece, d.piece(selection, k) == nil { piece = nil }
+        if let n = actor, d.actor(selection, n) == nil { actor = nil }
+        if let g = goTo, let k = g.retarget, !d.actions(selection).indices.contains(k) { goTo = GoTo() }
         syncText()
         recheck()
     }
@@ -358,7 +380,7 @@ final class ReelMakerModel: ObservableObject {
     }
 
     private func modeChanged() {
-        if mode == .play { commitText() }
+        if mode == .play { commitText(); goTo = nil }
         if mode == .play { play(fromSelection: true) } else { pause(); playing = false }
         debugLog("maker: mode \(mode.rawValue)")
     }
@@ -435,7 +457,7 @@ final class ReelMakerModel: ObservableObject {
 
     /// The scene a check line is about, chosen (Edit).
     func selectProblem(_ line: String) {
-        if selectProblemPiece(line) { return }
+        if selectProblemPiece(line) || selectProblemActor(line) { return }
         guard let i = draft?.scene(forProblem: line) else { return }
         mode = .edit
         choose(i)
@@ -447,7 +469,7 @@ final class ReelMakerModel: ObservableObject {
 struct ReelMakerView: View {
     @ObservedObject var model: ReelMakerModel
     @Environment(\.displayScale) private var displayScale
-    enum Field { case title, sceneName, pieceID, stage }
+    enum Field { case title, sceneName, pieceID, actorName, stage }
     @FocusState private var focus: Field?
     @State private var drawWidth: Int? = nil
 
@@ -484,8 +506,12 @@ struct ReelMakerView: View {
                 }
                 .padding(14)
                 Divider()
-                PieceInspector(model: model, focus: $focus)
-                    .frame(width: 300)
+                Group {
+                    if model.chosenActor != nil && model.mode == .edit { CastInspector(model: model, focus: $focus) }
+                    else { PieceInspector(model: model, focus: $focus) }
+                }
+                .frame(width: 300)
+                .frame(maxHeight: .infinity, alignment: .top)
             }
             .frame(minWidth: 1200, minHeight: 720)
             .onChange(of: focus) { old, _ in if old != nil { model.commitText() } }   // leaving a field keeps its text
@@ -619,7 +645,7 @@ struct ReelMakerView: View {
         .focused($focus, equals: .stage)
         .focusEffectDisabled()
         .onKeyPress(keys: [.leftArrow, .rightArrow, .upArrow, .downArrow]) { k in
-            guard model.mode == .edit, model.piece != nil else { return .ignored }
+            guard model.mode == .edit, model.piece != nil || model.actor != nil else { return .ignored }
             let step: Double = k.modifiers.contains(.shift) ? 50 : 5
             switch k.key {
             case .leftArrow: model.nudge(dx: -step, dy: 0)
@@ -630,7 +656,11 @@ struct ReelMakerView: View {
             return .handled
         }
         .onDeleteCommand { model.deleteChosen() }
-        .onExitCommand { model.commitText(); model.piece = nil; model.syncPieceText() }
+        .onExitCommand {
+            model.commitText()
+            if model.goTo != nil { model.goTo = nil } else { model.piece = nil; model.actor = nil }
+            model.syncPieceText()
+        }
         .simultaneousGesture(TapGesture().onEnded { focus = .stage })
     }
 
@@ -662,7 +692,8 @@ struct ReelMakerView: View {
     }
 
     private var stageValue: String {
-        guard let p = model.chosenPiece else { return "No piece chosen" }
+        if let a = model.chosenActor { return "\(a.name) chosen" + (model.goTo != nil ? ", Go to is on" : "") }
+        guard let p = model.chosenPiece else { return "Nothing chosen" }
         return "\(p.id ?? p.use ?? "A piece") chosen"
     }
 
@@ -848,6 +879,9 @@ extension ReelMakerDocument {
     /// picture (fractions, 0 to 1; `-` for both is Add to Stage), through the same call a drop makes, one after
     /// another as each check finishes; `--maker-pick <u> <v>` then clicks the stage there; `--maker-save-as <path>`
     /// saves the reel there; `--maker-set-look <variant>` sets the picked piece's look; `--maker-remove <n>` first deletes the chosen scene's piece n (from 1).
+    /// RM3: `--maker-goto <u> <v>` is a Go to click for the chosen actor there (Go to turns on), `--maker-goto-on`
+    /// turns Go to on, `--maker-sit-here` adds Sit Down Here, `--maker-then-at <s>` moves the play head; all of these,
+    /// the adds and the picks run in the order given.
     private static var argumentsApplied = false
     static func applyLaunchArguments() {
         // SwiftUI may make the App more than once; the arguments make one document
@@ -866,25 +900,48 @@ extension ReelMakerDocument {
                 if let t = value("--maker-edit-time") { m.setTime(m.selection, t) }
                 if let f = value("--maker-new-place") { m.newPlace(m.selection, frame: f) }
                 if let r = value("--maker-remove"), let n = Int(r) { m.piece = n - 1; m.deleteChosen() }
-                var adds: [(String, String, String)] = []
-                for (i, x) in a.enumerated() where x == "--maker-add" && a.count > i + 3 { adds.append((a[i + 1], a[i + 2], a[i + 3])) }
-                let pick = a.firstIndex(of: "--maker-pick").flatMap { i in a.count > i + 2 ? (Double(a[i + 1]), Double(a[i + 2])) : nil }
+                // the stage's steps, in the order given (RM2's adds and pick; RM3's Go to clicks and more)
+                enum Op { case add(String, String, String), pick(Double, Double), goTo(Double, Double), goToOn, sitHere, at(Double) }
+                var ops: [Op] = []
+                for (i, x) in a.enumerated() {
+                    switch x {
+                    case "--maker-add" where a.count > i + 3: ops.append(.add(a[i + 1], a[i + 2], a[i + 3]))
+                    case "--maker-pick" where a.count > i + 2: if let u = Double(a[i + 1]), let v = Double(a[i + 2]) { ops.append(.pick(u, v)) }
+                    case "--maker-goto" where a.count > i + 2: if let u = Double(a[i + 1]), let v = Double(a[i + 2]) { ops.append(.goTo(u, v)) }
+                    case "--maker-goto-on": ops.append(.goToOn)
+                    case "--maker-sit-here": ops.append(.sitHere)
+                    case "--maker-then-at" where a.count > i + 1: if let t = Double(a[i + 1]) { ops.append(.at(t)) }
+                    default: break
+                    }
+                }
                 let saveAs = value("--maker-save-as")
                 MakerLibrary.shared.load()
-                func step(_ rest: ArraySlice<(String, String, String)>) {
+                func step(_ rest: ArraySlice<Op>) {
                     // each after the library is read and the last check has finished, so a drop lands on the drawn stage
                     guard MakerLibrary.shared.loaded, !m.checking else {
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { step(rest) }; return
                     }
-                    if let (id, u, v) = rest.first {
-                        if let dr = MakerLibrary.shared.drawing(id: id) {
-                            if let x = Double(u), let y = Double(v) { m.drop(dr, at: CGPoint(x: x, y: y)) } else { m.addToStage(dr) }
-                        } else { debugLog("maker: no drawing \(id) in the library") }
+                    if let op = rest.first {
+                        switch op {
+                        case .add(let id, let u, let v):
+                            if let dr = MakerLibrary.shared.drawing(id: id) {
+                                if let x = Double(u), let y = Double(v) { m.drop(dr, at: CGPoint(x: x, y: y)) } else { m.addToStage(dr) }
+                            } else { debugLog("maker: no drawing \(id) in the library") }
+                        case .pick(let u, let v):
+                            m.goTo = nil
+                            m.pick(at: CGPoint(x: u, y: v)); m.syncPieceText()
+                            debugLog("maker: picked \(m.actor ?? m.piece.map(String.init) ?? "nothing")")
+                        case .goToOn: m.goTo = GoTo()
+                        case .goTo(let u, let v):
+                            if m.goTo == nil { m.goTo = GoTo() }
+                            m.pick(at: CGPoint(x: u, y: v))
+                            debugLog("maker: go to \(u) \(v): \(m.chosenActions.last.map(m.describe) ?? "nothing")")
+                        case .sitHere: m.sitHere()
+                        case .at(let t): m.playHead = t
+                        }
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { step(rest.dropFirst()) }
                         return
                     }
-                    if let (u, v) = pick, let u, let v { m.pick(at: CGPoint(x: u, y: v)); m.syncPieceText()
-                        debugLog("maker: picked \(m.piece.map(String.init) ?? "nothing")") }
                     if let v = value("--maker-set-look") { m.setChosen("variant", .string(v), "Change Look") }
                     if let saveAs {
                         doc.save(to: URL(fileURLWithPath: saveAs), ofType: reelType.identifier, for: .saveAsOperation) { e in
@@ -893,7 +950,7 @@ extension ReelMakerDocument {
                     }
                     if value("--maker-mode") == "play" { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { m.mode = .play } }
                 }
-                if !adds.isEmpty || pick != nil || saveAs != nil { DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { step(adds[...]) } }
+                if !ops.isEmpty || saveAs != nil { DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { step(ops[...]) } }
                 else if value("--maker-mode") == "play" { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { m.mode = .play } }
             }
             if let open {

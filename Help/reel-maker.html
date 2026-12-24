@@ -14,8 +14,8 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 </style></head><body>
 <h1>Making a reel in Staged (first steps)</h1>
 <p>Written for the next version of Staged (unreleased) on macOS 27.0.1.</p>
-<p>The reel maker is a window for making and changing a house-style reel without writing its text by hand. This version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes the reel's title, which scenes there are and in what order, each scene's place, time of day and name, and the pieces on the stage: settings and interiors.</p>
-<p>It doesn't yet put people or animals on the stage, or set what they do. For those, edit the reel's text as <a href="make-your-own-reel.html">Make your own reel</a> describes. A later version adds them to this window.</p>
+<p>The reel maker is a window for making and changing a house-style reel without writing its text by hand. This version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes the reel's title, which scenes there are and in what order, and each scene's place, time of day and name. It puts pieces on the stage (settings and interiors), and people, animals and vehicles, with where they start and where they go.</p>
+<p>It doesn't yet set timing, captions, cards or cameras. For those, edit the reel's text as <a href="make-your-own-reel.html">Make your own reel</a> describes. A later version adds them to this window.</p>
 <h2>Start a new reel</h2>
 <ol>
 <li>
@@ -92,11 +92,11 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 <li><strong>Change the place:</strong> choose one of the reel's places from <strong>Place</strong>. <strong>New Place</strong> adds a place with a street, a room or open country, by day, and uses it for this scene.</li>
 <li><strong>Change the time of day:</strong> choose from <strong>Time</strong>. <strong>The place's</strong> uses the place's own time; any other choice is for this scene only.</li>
 </ul>
-<p>For the rest of what a scene holds, such as its people and what they do, edit the reel's text.</p>
+<p>For the rest of what a scene holds, such as timing, captions, cards and cameras, edit the reel's text.</p>
 <h2>Putting things on the stage</h2>
 <p>The window has three columns: the scene list with the <strong>Library</strong> under it on the left, the stage with the play head and the scene's fields in the middle, and the <strong>Inspector</strong> on the right.</p>
 <h3>The Library</h3>
-<p>The <strong>Library</strong> shows the drawings a scene's pieces can use: house stock first, then the stock of the reel files added to this Mac. It holds settings and interiors only. People and animals aren't in it yet. Type in the search field to filter by name.</p>
+<p>The <strong>Library</strong> lists people, animals, settings and interiors: house stock first, then the stock of the reel files added to this Mac. Vehicles are in it too. People and animals come first in each section. Type in the search field to filter by name.</p>
 <p>A drawing that carries a licence shows a © mark and "(licensed)". A reel that uses it can't be exported as a web page or shared, and Staged quotes the licence when you try.</p>
 <h3>Put a drawing on the stage</h3>
 <ul>
@@ -235,6 +235,122 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 </table>
 <p>The Inspector doesn't show the fields <code>skip</code>, <code>head</code> and <code>far</code>. It keeps them as written and lists them. Pieces already in a reel, written by hand or from a production, can be chosen and changed the same way. Everything else in the file stays as written.</p>
 <p>The <strong>Check</strong> list stays live while you place things. A problem that names a piece chooses that scene and that piece when you click it. A piece the check left out shows in the Inspector marked "Not drawn".</p>
+<h2>People and where they go</h2>
+<p>A person, an animal or a vehicle dropped on the stage joins the scene's cast as an actor. The reel gets <code>"actors": { "&lt;name&gt;": { "use": "&lt;drawing&gt;" } }</code> and <code>"start": { "&lt;name&gt;": [x, y] }</code>.</p>
+<h3>Put a person on the stage</h3>
+<p>Drag a person, an animal or a vehicle from the <strong>Library</strong> onto the stage, or double-click it, as for a piece.</p>
+<p>You should see: the actor on the stage, chosen, and the cast inspector on the right.</p>
+<ul>
+<li><code>x</code> is the drawing's left edge and <code>y</code> is its ground line, so the drawing's middle lands where you let go. A person's height follows the same band rule as pieces.</li>
+<li>The name is the stock person's first name (<code>robin</code>), or else the drawing's name (<code>old-car</code>). If the name is taken, it is numbered.</li>
+<li>A vehicle's right-click menu in the <strong>Library</strong> also offers <strong>Add as a Piece That Stays Put</strong>, for a parked car as scenery.</li>
+</ul>
+<p>A vehicle stands on the road. Dropped or dragged anywhere else on a street, it goes to the nearest lane (far lane y 1760, near lane y 1840), and a line under the stage says so.</p>
+<h3>Choose, move and delete an actor</h3>
+<ul>
+<li><strong>Choose:</strong> click it. A click chooses whatever is drawn on top, person or piece.</li>
+<li><strong>Move:</strong> drag it, or use the arrow keys (5 units, <strong>⇧</strong> 50). <strong>Escape</strong> lets go. These change only where the actor starts. Its walks still end where they did.</li>
+<li><strong>Delete:</strong> press <strong>Delete</strong>, or click <strong>Delete Actor</strong>. The actor goes, with its own actions and its place as a vehicle's driver.</li>
+</ul>
+<p>When there is something like that to lose, a dialog asks first and says what goes, for example "Delete jo? Its one action goes with it. You can undo this." Actions or marks of other actors that name it stay, and the <strong>Check</strong> list lists them.</p>
+<p>Each change can be undone with <strong>Edit ▸ Undo</strong> (<strong>⌘Z</strong>).</p>
+<h3>The cast inspector</h3>
+<p>When an actor is chosen, the <strong>Inspector</strong> shows these fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>the actor's name. Renaming changes every place the scene names it</td>
+</tr>
+<tr>
+<td><strong>Drawing</strong></td>
+<td>another drawing of the same kind</td>
+</tr>
+<tr>
+<td><strong>Look</strong></td>
+<td>clothes, or a vehicle's livery such as POLICE or AMBULANCE</td>
+</tr>
+<tr>
+<td><strong>Skin</strong>, <strong>Hair</strong>, <strong>Hair colour</strong>, <strong>Moustache</strong>, <strong>A child's head</strong></td>
+<td>a person's head: <strong>Hair</strong> is the head's <code>top</code>, and <strong>Hair colour</strong> is <code>#rrggbb</code></td>
+</tr>
+<tr>
+<td><strong>Starts</strong></td>
+<td>on the ground, on a named piece, or inside (for a driver or rider); then <strong>X</strong> and <strong>Y</strong></td>
+</tr>
+<tr>
+<td><strong>Holds</strong></td>
+<td>an interiors drawing held in the hand from the start; not for vehicles</td>
+</tr>
+<tr>
+<td><strong>Driver</strong></td>
+<td>a vehicle's driver: a person in the scene; vehicles only</td>
+</tr>
+<tr>
+<td><strong>Size</strong>, <strong>Layer</strong>, <strong>Glow at night</strong></td>
+<td>as for a piece</td>
+</tr>
+</tbody>
+</table>
+<p>The Inspector keeps fields it doesn't show as written, and lists them. House reels describe an actor this way. The traits in the format spec's cast blocks (hat, top style, carrying) aren't house-reel fields, so the maker doesn't offer them.</p>
+<h3>Say where they go</h3>
+<p>The <strong>Actions</strong> list shows the chosen actor's actions in order. Each has a button to change where it goes and one to remove it.</p>
+<ol>
+<li>Choose an actor.</li>
+<li>
+<p>Click <strong>Go to</strong>, beside <strong>Actions</strong>.</p>
+<p>You should see: the stage dim slightly. Seats are boxed ("Sit on kitchen-chair") and so are vehicles ("Board old-car"). The actor's walk and drive targets show as numbered dots. For a vehicle, its two lanes show as dashed lines.</p>
+</li>
+<li>
+<p>Click the stage. Each click adds one action at the end of the actor's list:</p>
+<table>
+<thead>
+<tr>
+<th>Where you click</th>
+<th>What is added</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A seat (an interiors drawing, such as a kitchen chair or the sofa)</td>
+<td><code>sit</code>, with <code>on</code> its id. A seat with no id gets one</td>
+</tr>
+<tr>
+<td>Another actor that is a vehicle</td>
+<td><code>board</code>, with <code>into</code> it</td>
+</tr>
+<tr>
+<td>Anywhere else on the ground</td>
+<td><code>walk</code>, with <code>to: [x, y]</code>. The walker ends with their middle on the click</td>
+</tr>
+<tr>
+<td>The road, for a vehicle</td>
+<td><code>drive</code>, with <code>to: x</code>, along its lane</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Press <strong>Escape</strong> to turn <strong>Go to</strong> off.</p>
+</li>
+</ol>
+<p>An animal only walks. A flying drawing gets no <strong>Go to</strong> target. The overlay is never in a saved, played or exported picture.</p>
+<p><strong>Sit Down Here</strong> adds a <code>sit</code> with no seat. The person sits on the ground where they are, for example on a doorstep after walking to it.</p>
+<p>To change where an action goes, use its button in the <strong>Actions</strong> list, then click. A click can't change one kind into another. A walk's target is changed by clicking the ground, and a sit's by clicking a seat.</p>
+<p>There is no window to stand at: house drawings have no window spots.</p>
+<h3>Timing</h3>
+<p>No timing is written. Each action keeps the format's default length (3 seconds) until the timeline comes in a later version. The <strong>Check</strong> list may note that a walk is fast.</p>
+<p>A check line that names an actor, or one of its actions, chooses that actor when you click it.</p>
+<h3>Example</h3>
+<p>With clicks only, make a street with a house front, a kitchen chair, Robin, Alex, Jo and the old car. Robin walks to the doorstep and sits down there. Alex sits on the chair. Jo boards the car.</p>
+<p>You should see: the reel saves, passes the check and plays.</p>
+<p>A car told to drive off at once leaves before Jo reaches it, and the check says Jo's board is left out. When things happen is set in the timeline, later.</p>
 <h2>The Check list</h2>
 <p>The <strong>Check</strong> list under the stage is the check <code>StageRender --check</code> makes, using the drawings on this Mac. It runs again after every change. On a long reel it takes a few seconds, and the stage shows <strong>Drawing…</strong> until it's done.</p>
 <ul>

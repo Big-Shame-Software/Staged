@@ -326,7 +326,7 @@ final class ReelMakerPiecesTests: XCTestCase {
             front.shapes.contains { $0.path.contains(p) }
         }), "the post and the house front share a point they both draw")
 
-        XCTAssertEqual(l.hit(overlap), 2, "the post is in front: lower on the ground")
+        XCTAssertEqual(l.hit(overlap), .piece(2), "the post is in front: lower on the ground")
         let sky = CGPoint(x: l.viewBox.minX + 1, y: l.viewBox.minY + 1)
         XCTAssertFalse([l.box(1), l.box(2)].contains { $0?.rect.contains(sky) ?? false }, "the corner of the view is empty sky")
         XCTAssertNil(l.hit(sky), "empty sky")
@@ -334,7 +334,7 @@ final class ReelMakerPiecesTests: XCTestCase {
         // a layer above the post: the house front is drawn last, so it wins
         XCTAssertTrue(d.setPiece(0, 1, "layer", .double(1)))
         let l2 = try XCTUnwrap(try HouseReel(data: d.data, reelDir: FileManager.default.temporaryDirectory).layout(scene: 0, t: 0))
-        XCTAssertEqual(l2.hit(overlap), 1, "a higher layer is drawn over the post")
+        XCTAssertEqual(l2.hit(overlap), .piece(1), "a higher layer is drawn over the post")
     }
 
     func testBoxesAreInWorldUnitsAndTheViewMapsBack() throws {
@@ -360,7 +360,7 @@ final class ReelMakerPiecesTests: XCTestCase {
         let a = try XCTUnwrap(l.box(0)), b = try XCTUnwrap(l.box(1))
         let p = try XCTUnwrap(covered(b, in: b.rect).first { p in a.shapes.contains { $0.path.contains(p) } },
                               "the two posts share a point they both draw")
-        XCTAssertEqual(l.hit(p), 1)
+        XCTAssertEqual(l.hit(p), .piece(1))
     }
 
     // MARK: 7. bands and where a drop lands
@@ -569,7 +569,7 @@ final class ReelMakerPiecesTests: XCTestCase {
         while post.shapes.contains(where: { $0.path.contains(off) }) { off.x += 0.5 }
         off.x += 1
         XCTAssertTrue(front.shapes.contains { $0.path.contains(off) }, "the house front is behind the point")
-        XCTAssertEqual(l.hit(off, slop: 3), 0, "within the slop of the pole: the pole")
-        XCTAssertEqual(l.hit(off, slop: 0), 1, "with no slop: the house front behind it")
+        XCTAssertEqual(l.hit(off, slop: 3), .piece(0), "within the slop of the pole: the pole")
+        XCTAssertEqual(l.hit(off, slop: 0), .piece(1), "with no slop: the house front behind it")
     }
 }

@@ -82,6 +82,12 @@ public enum StageBands {
     }
 }
 
+/// A thing on the stage the reel maker can choose: a piece, by its place in the scene's `pieces`, or an actor, by name.
+public enum StageThing: Hashable {
+    case piece(Int)
+    case actor(String)
+}
+
 /// Where one scene's pieces lie at one moment, in world units, and how the picture maps onto the world.
 public struct StageLayout {
     /// The part of the world the picture shows (the frame's viewBox, a pan's camera included).
@@ -90,19 +96,33 @@ public struct StageLayout {
     public let size: CGSize
     public let frame: String
 
-    /// One drawn piece.
+    /// One drawn piece or actor.
     public struct Box: Equatable {
-        /// Its place in the scene's `pieces` as written.
-        public let piece: Int
+        /// What it is: a piece, by its place in the scene's `pieces` as written, or an actor, by name (RM3).
+        public let thing: StageThing
+        /// Its place in the scene's `pieces` as written; nil for an actor.
+        public var piece: Int? { if case .piece(let k) = thing { return k }; return nil }
+        /// The actor's name; nil for a piece.
+        public var actor: String? { if case .actor(let n) = thing { return n }; return nil }
         /// The bounds of everything it draws, in world units.
         public let rect: CGRect
-        /// Its ground line, `on` resolved.
+        /// Its ground line, `on` resolved (an actor's: where it stands at that moment).
         public let ground: CGFloat
+        /// A piece that is a seat, for `sit on` (an interiors drawing, or a prop that isn't cast, a setting or an animal).
+        public var seat = false
+        /// An actor that is a vehicle, for `board into`.
+        public var vehicle = false
         let shapes: [Shape]
         struct Shape: Equatable { let path: CGPath; let stroke: CGFloat? }
+
+        init(thing: StageThing, rect: CGRect, ground: CGFloat, seat: Bool = false, vehicle: Bool = false, shapes: [Shape]) {
+            self.thing = thing; self.rect = rect; self.ground = ground; self.seat = seat; self.vehicle = vehicle; self.shapes = shapes
+        }
     }
-    /// The drawn pieces, back to front (the order they are painted in).
+    /// The drawn pieces and actors, back to front (the order they are painted in).
     public let boxes: [Box]
+    /// The scene's road, when it has one (a street's road band, or a place's env road): where a vehicle stands (RM3).
+    public var road: (y0: CGFloat, y1: CGFloat)? = nil
 
     /// The world point at `u`, a point of the picture in fractions of its width and height (0 to 1, y down).
     public func world(unit u: CGPoint) -> CGPoint {
@@ -126,21 +146,46 @@ public struct StageLayout {
 
     var scale: CGFloat { min(size.width / viewBox.width, size.height / viewBox.height) }
 
-    /// The topmost piece at world point `p`: of the pieces whose drawing covers the point (or comes within `slop` of
-    /// it), the one painted last; if none does, the topmost whose bounds, grown by `slop` world units, hold it. Nil when there is none.
-    public func hit(_ p: CGPoint, slop: CGFloat = 0) -> Int? {
-        for b in boxes.reversed() where b.rect.insetBy(dx: -slop, dy: -slop).contains(p) {
+    /// The topmost piece or actor at world point `p`: of those whose drawing covers the point (or comes within `slop`
+    /// of it), the one painted last; if none does, the topmost whose bounds, grown by `slop` world units, hold it. Nil
+    /// when there is none. `only` limits it to the boxes it accepts (the "Go to" mode's targets).
+    public func hit(_ p: CGPoint, slop: CGFloat = 0, only: ((Box) -> Bool)? = nil) -> StageThing? {
+        let list = only.map { f in boxes.filter(f) } ?? boxes
+        for b in list.reversed() where b.rect.insetBy(dx: -slop, dy: -slop).contains(p) {
             if b.shapes.contains(where: { s in
                 if let w = s.stroke { return s.path.copy(strokingWithWidth: max(w, 2 * slop), lineCap: .round, lineJoin: .round, miterLimit: 4).contains(p) }
                 // a thin filled shape (a lamp post's pole) is hit within `slop` of its edge too
                 return s.path.contains(p) || (slop > 0 && s.path.copy(strokingWithWidth: 2 * slop, lineCap: .round, lineJoin: .round, miterLimit: 4).contains(p))
-            }) { return b.piece }
+            }) { return b.thing }
         }
-        return boxes.last { $0.rect.insetBy(dx: -slop, dy: -slop).contains(p) }?.piece
+        return list.last { $0.rect.insetBy(dx: -slop, dy: -slop).contains(p) }?.thing
+    }
+
+    /// What a "Go to" click at `p` lands on for actor `actor` (RM3): a seat piece or another vehicle, the topmost one
+    /// there; nil for the ground. A vehicle goes only along the road, so for one it is always nil.
+    public func goToTarget(_ p: CGPoint, actor: String, vehicle: Bool, slop: CGFloat = 0) -> StageThing? {
+        guard !vehicle else { return nil }
+        return hit(p, slop: slop) { b in b.actor != actor && (b.seat || b.vehicle) }
     }
 
     /// The box of piece k of the scene, when it is drawn.
     public func box(_ piece: Int) -> Box? { boxes.first { $0.piece == piece } }
+
+    /// The box of a piece or an actor, when it is drawn.
+    public func box(_ t: StageThing) -> Box? { boxes.first { $0.thing == t } }
+
+    /// The lane nearest `y` on the scene's road (the far or the near lane, as a `drive` keeps to), or nil with no road.
+    public func nearestLane(_ y: CGFloat) -> CGFloat? {
+        guard let r = road else { return nil }
+        let far = r.y0 + HouseReel.farLaneInset, near = r.y1 - HouseReel.nearLaneInset
+        return abs(y - far) <= abs(y - near) ? far : near
+    }
+
+    /// The scene's two lanes, far then near; none with no road.
+    public var lanes: [CGFloat] {
+        guard let r = road else { return [] }
+        return [r.y0 + HouseReel.farLaneInset, r.y1 - HouseReel.nearLaneInset]
+    }
 }
 
 extension HouseReel {
@@ -153,18 +198,25 @@ extension HouseReel {
         guard tt >= p.lead else { return nil }
         let local = max(0, tt - p.lead)
         guard let f = try? Self.render(p, t: local, recipes: recipes, layoutOnly: true, pans: pans) else { return nil }
-        // the pieces as the frame draws them: `on` resolved, picked-up pieces hidden
-        var items = p.base
+        // the items as the frame draws them (actors where they are at `local`, riders hidden, picked-up pieces left
+        // out), with each piece's ground line `on` resolved
+        var items = Self.frameItems(p, t: local)
         for (k, y) in p.pieceGrounds.enumerated() where items.indices.contains(k) { items[k]["y"] = Double(y) }
-        for h in p.hidden where local >= h.from && items.indices.contains(h.index) { items[h.index]["skip"] = h.skip }
         let n = min(p.pieceSources.count, items.count)
+        var what: [Int: StageThing] = [:]
+        for k in 0..<n { what[k] = .piece(p.pieceSources[k]) }
+        var vehicles = Set<Int>()
+        for a in p.actors where items.indices.contains(a.index) {
+            what[a.index] = .actor(a.name)
+            if a.isVehicle { vehicles.insert(a.index) }
+        }
         let rs = recipes
         func drawing(_ key: String) throws -> HouseRecipe {
             guard let r = rs[key] else { throw HouseRecipeError.bad("drawing \(key)") }
             return r
         }
-        // HouseScene's order: layer, then ground line; equal ones in the file's order
-        let order = (0..<n).sorted { a, b in
+        // HouseScene's order: layer, then ground line; equal ones in the file's order (pieces, then actors)
+        let order = what.keys.sorted { a, b in
             let la = num(items[a]["layer"]) ?? 0, lb = num(items[b]["layer"]) ?? 0
             if la != lb { return la < lb }
             let ya = num(items[a]["y"]) ?? 0, yb = num(items[b]["y"]) ?? 0
@@ -172,7 +224,7 @@ extension HouseReel {
         }
         var boxes: [StageLayout.Box] = []
         for k in order {
-            guard let use = items[k]["use"] as? String, let r = rs[use],
+            guard let thing = what[k], let use = items[k]["use"] as? String, let r = rs[use],
                   let (marks, _) = try? p.template.item(items[k], r, drawing: drawing) else { continue }
             var shapes: [StageLayout.Box.Shape] = []
             var rect = CGRect.null
@@ -186,9 +238,13 @@ extension HouseReel {
                 shapes.append(.init(path: path, stroke: stroke))
             }
             guard !rect.isNull, !shapes.isEmpty else { continue }
-            boxes.append(StageLayout.Box(piece: p.pieceSources[k], rect: rect, ground: num(items[k]["y"]) ?? 0, shapes: shapes))
+            let seat = k < n && p.pieceSeats.indices.contains(k) && p.pieceSeats[k]
+            boxes.append(StageLayout.Box(thing: thing, rect: rect, ground: num(items[k]["y"]) ?? 0, seat: seat,
+                                         vehicle: vehicles.contains(k), shapes: shapes))
         }
-        return StageLayout(viewBox: f.viewBox, size: f.size, frame: p.template.frame, boxes: boxes)
+        var l = StageLayout(viewBox: f.viewBox, size: f.size, frame: p.template.frame, boxes: boxes)
+        l.road = p.road.map { ($0.y0, $0.y1) }
+        return l
     }
 
     /// A drawing the reel uses, as it read it (the inspector's variants).

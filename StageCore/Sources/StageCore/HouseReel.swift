@@ -295,6 +295,11 @@ public final class HouseReel {
         /// ground line with `on` resolved (RM2: the reel maker's stage finds a piece by these; nothing draws from them).
         var pieceSources: [Int] = []
         var pieceGrounds: [CGFloat] = []
+        /// Which kept pieces are seats (an interiors drawing, or a prop that isn't cast, a setting or an animal), for the
+        /// reel maker's "Go to" (RM3); nothing draws from it.
+        var pieceSeats: [Bool] = []
+        /// The scene's road (a street's road band, or a place's env road), for the reel maker's lanes (RM3).
+        var road: Road2? = nil
         /// The `horns` mark (D-0058): on which actor, from when until when, on the scene's own clock.
         var marks: [Mark] = []
         /// Seconds before the scene's own clock starts: the opening's and the card's.
@@ -454,6 +459,19 @@ public final class HouseReel {
     static func render(_ p: Plan, t t0: Double, recipes: [String: HouseRecipe], layoutOnly: Bool = false, pans: Bool = true) throws -> HouseFrame {
         // later: the world's background and the pieces don't change from frame to frame; their marks could be kept per scene
         let t = t0.isFinite ? max(0, t0) : 0
+        var scene = p.template
+        scene.items = frameItems(p, t: t)
+        if pans, let c = panCamera(p, t) { scene.camera = ["x": Double(c.x), "y": Double(c.y), "w": Double(c.w)] }
+        return try scene.render({ key in
+            guard let r = recipes[key] else { throw HouseRecipeError.bad("drawing \(key)") }
+            return r
+        }, layoutOnly: layoutOnly)
+    }
+
+    /// The scene's items at scene time t (t ≥ 0), as `render` hands them to HouseScene: each actor where it is, posed,
+    /// holding what it holds, riders hidden inside, picked-up pieces left out. The reel maker's stage (RM3) lays its
+    /// actors out from the same items.
+    static func frameItems(_ p: Plan, t: Double) -> [[String: Any]] {
         var items = p.base
         for (ai, a) in p.actors.enumerated() {
             let s = state(a, t)
@@ -494,13 +512,7 @@ public final class HouseReel {
             }
         }
         for h in p.hidden where t >= h.from { items[h.index]["skip"] = h.skip }
-        var scene = p.template
-        scene.items = items
-        if pans, let c = panCamera(p, t) { scene.camera = ["x": Double(c.x), "y": Double(c.y), "w": Double(c.w)] }
-        return try scene.render({ key in
-            guard let r = recipes[key] else { throw HouseRecipeError.bad("drawing \(key)") }
-            return r
-        }, layoutOnly: layoutOnly)
+        return items
     }
 
     /// The last segment that has started by t (the segments run in time order), by halving.
@@ -1465,6 +1477,8 @@ extension HouseReel {
                 if let sv = s["shots"] { shots(sv, into: &plan, scene: sl, pieces: infos) }
                 plan.pieceSources = keptSources
                 plan.pieceGrounds = keptWork.map { num($0["y"]) ?? 0 }
+                plan.pieceSeats = infos.map(\.seatLike)
+                plan.road = road
                 return plan
             } catch { problem("\(sl): \(error); the scene is left out"); return nil }
         }

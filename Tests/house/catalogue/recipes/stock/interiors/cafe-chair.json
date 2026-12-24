@@ -1,0 +1,213 @@
+{
+ "format": "house-recipe/1",
+ "name": "Cafe chair",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#7a5432",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 40,
+  "h": 68
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "lean-hs10",
+   "name": "leaning stick",
+   "path": "M48 0H100L52 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "curve",
+   "name": "bent upright",
+   "path": "M0 0H52C42 32 56 68 100 100H48C8 70 -2 32 0 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "arch-hs10",
+   "name": "round arch",
+   "path": "M0 100V55C0 18 21 0 50 0S100 18 100 55V100H87V55C87 26 72 15 50 15S13 26 13 55V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 483,
+     "y": 948,
+     "w": 35,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.5,
+      "y": 950.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "lean-hs10",
+     "x": 480,
+     "y": 952,
+     "w": 9,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 484.5,
+      "y": 966
+     }
+    },
+    {
+     "piece": "lean-hs10",
+     "x": 489,
+     "y": 952,
+     "w": 8,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 493,
+      "y": 966
+     }
+    },
+    {
+     "piece": "lean-hs10",
+     "x": 503,
+     "y": 952,
+     "w": 8,
+     "h": 28,
+     "rotate": 180,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 507,
+      "y": 966
+     }
+    },
+    {
+     "piece": "lean-hs10",
+     "x": 511,
+     "y": 952,
+     "w": 9,
+     "h": 28,
+     "rotate": 180,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 515.5,
+      "y": 966
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "curve",
+     "x": 480,
+     "y": 919,
+     "w": 10,
+     "h": 31,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 485,
+      "y": 934.5
+     }
+    },
+    {
+     "piece": "curve",
+     "x": 491,
+     "y": 919,
+     "w": 10,
+     "h": 31,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 496,
+      "y": 934.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "arch-hs10",
+     "x": 480,
+     "y": 912,
+     "w": 16,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 488,
+      "y": 919
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 481,
+     "y": 946,
+     "w": 39,
+     "h": 7,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.5,
+      "y": 949.5
+     }
+    }
+   ]
+  }
+ ]
+}

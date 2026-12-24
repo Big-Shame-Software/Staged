@@ -1,0 +1,280 @@
+{
+ "format": "house-recipe/1",
+ "name": "Barn",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#a8402e",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 502.8,
+  "h": 460
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "slope-hs10x",
+   "name": "flat topped slope",
+   "path": "M0 100L15.2174 0H84.7826L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "pointed roof",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ridgeedge",
+   "name": "shallow peaked bars",
+   "path": "M0 100L50 0L100 100H94.410L50 11.180L5.590 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 280,
+     "y": 700,
+     "w": 440,
+     "h": 280,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 840
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "slope-hs10x",
+     "x": 270,
+     "y": 600,
+     "w": 460,
+     "h": 100,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 650
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 340,
+     "y": 520,
+     "w": 320,
+     "h": 80,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 560
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 430,
+     "y": 800,
+     "w": 140,
+     "h": 180,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 890
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 465,
+     "y": 600,
+     "w": 70,
+     "h": 70,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 635
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 316,
+     "y": 700,
+     "w": 6,
+     "h": 280,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 319,
+      "y": 840
+     }
+    },
+    {
+     "piece": "block",
+     "x": 379,
+     "y": 700,
+     "w": 6,
+     "h": 280,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 382,
+      "y": 840
+     }
+    },
+    {
+     "piece": "block",
+     "x": 615,
+     "y": 700,
+     "w": 6,
+     "h": 280,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 618,
+      "y": 840
+     }
+    },
+    {
+     "piece": "block",
+     "x": 678,
+     "y": 700,
+     "w": 6,
+     "h": 280,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 681,
+      "y": 840
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 477,
+     "y": 586,
+     "w": 46,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 590
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ridgeedge",
+     "x": 340,
+     "y": 520,
+     "w": 320,
+     "h": 80,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 560
+     }
+    },
+    {
+     "piece": "block",
+     "x": 248.6,
+     "y": 648.3,
+     "w": 120,
+     "h": 8,
+     "rotate": -55.008,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 308.6,
+      "y": 652.3
+     }
+    },
+    {
+     "piece": "block",
+     "x": 631.4,
+     "y": 648.3,
+     "w": 120,
+     "h": 8,
+     "rotate": 55.008,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 691.4,
+      "y": 652.3
+     }
+    }
+   ]
+  }
+ ]
+}

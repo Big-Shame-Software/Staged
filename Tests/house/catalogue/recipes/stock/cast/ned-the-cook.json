@@ -1,0 +1,280 @@
+{
+ "format": "house-recipe/1",
+ "name": "Ned the cook",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#d8dde0",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 51.0,
+  "h": 115
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "chamfer",
+   "name": "cut-corner block",
+   "path": "M17 0H83L100 12V100H0V12Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cuff",
+   "name": "tapered stick",
+   "path": "M0 8L19 0H81L100 8L84 100H16Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "toe-hs10",
+   "name": "low round toe",
+   "path": "M0 0H46L85 35Q100 43 100 75V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "panel",
+   "name": "slant-sided panel",
+   "path": "M0 0H92L100 100H5Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 487,
+     "y": 865,
+     "w": 28,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 501,
+      "y": 879
+     }
+    },
+    {
+     "piece": "chamfer",
+     "x": 483,
+     "y": 891,
+     "w": 35,
+     "h": 46,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.5,
+      "y": 914
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cuff",
+     "x": 513.5,
+     "y": 894,
+     "w": 12,
+     "h": 38,
+     "rotate": -13,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 515.7,
+      "y": 896
+     }
+    },
+    {
+     "piece": "cuff",
+     "x": 474.5,
+     "y": 893.5,
+     "w": 12.5,
+     "h": 39,
+     "rotate": 13,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 484.6,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 503,
+     "y": 934,
+     "w": 11,
+     "h": 41,
+     "rotate": -4,
+     "colour": "black",
+     "part": "leg-far",
+     "pivot": {
+      "x": 507.2,
+      "y": 936
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 486,
+     "y": 934,
+     "w": 11.5,
+     "h": 41,
+     "rotate": 3,
+     "colour": "black",
+     "part": "leg-near",
+     "pivot": {
+      "x": 492.7,
+      "y": 936
+     }
+    },
+    {
+     "piece": "toe-hs10",
+     "x": 505,
+     "y": 971.5,
+     "w": 18,
+     "h": 8.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 507.2,
+      "y": 936
+     }
+    },
+    {
+     "piece": "toe-hs10",
+     "x": 484.5,
+     "y": 972,
+     "w": 17.5,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 492.7,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "panel",
+     "x": 485,
+     "y": 922,
+     "w": 35,
+     "h": 36,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 502.5,
+      "y": 940
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 494,
+     "y": 899,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 496,
+      "y": 901
+     }
+    },
+    {
+     "piece": "round",
+     "x": 506,
+     "y": 899,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 508,
+      "y": 901
+     }
+    },
+    {
+     "piece": "round",
+     "x": 494,
+     "y": 911,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 496,
+      "y": 913
+     }
+    },
+    {
+     "piece": "round",
+     "x": 506,
+     "y": 911,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 508,
+      "y": 913
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin5",
+  "top": "cloud"
+ }
+}

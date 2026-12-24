@@ -1,0 +1,104 @@
+{
+ "format": "house-recipe/1",
+ "name": "Barn doors open",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#a8402e",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 140,
+  "h": 180
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "elbow-hs10",
+   "name": "wide square corner",
+   "path": "M0 0H50V50H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "elbow-hs10",
+     "x": 446,
+     "y": 800,
+     "w": 108,
+     "h": 180,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 890
+     }
+    },
+    {
+     "piece": "block",
+     "x": 500,
+     "y": 800,
+     "w": 54,
+     "h": 90,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 527,
+      "y": 845
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 430,
+     "y": 800,
+     "w": 16,
+     "h": 180,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 438,
+      "y": 890
+     }
+    },
+    {
+     "piece": "block",
+     "x": 554,
+     "y": 800,
+     "w": 16,
+     "h": 180,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 562,
+      "y": 890
+     }
+    }
+   ]
+  }
+ ]
+}

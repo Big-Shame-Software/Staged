@@ -1,0 +1,323 @@
+{
+ "format": "house-recipe/1",
+ "name": "Hen",
+ "kind": "animal",
+ "moves_by": "walk",
+ "body_colour": "#b0602e",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 51,
+  "h": 42
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "tub",
+   "name": "deep round tub",
+   "path": "M0 0 H100 V26 C100 73 83 100 50 100 C17 100 0 73 0 26 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "point",
+   "name": "triangle",
+   "path": "M50 0 L100 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "disc",
+   "name": "round disc",
+   "path": "M50 0 A50 50 0 1 1 50 100 A50 50 0 1 1 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "wing",
+   "name": "folded petal",
+   "path": "M0 68 Q20 3 60 0 Q100 0 100 40 Q99 88 59 98 Q28 100 0 68 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "straight bar",
+   "path": "M0 0 H100 V100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "toe",
+   "name": "low rounded foot",
+   "path": "M0 100 V24 Q0 0 24 0 H47 Q84 0 100 100 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "comb",
+   "name": "three rounded humps",
+   "path": "M0 100 V43 Q0 12 17 12 Q30 12 32 36 Q33 0 52 0 Q70 0 69 35 Q78 10 91 22 Q100 31 100 55 V100 Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tub",
+     "x": 479,
+     "y": 952,
+     "w": 33,
+     "h": 21,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 495.5,
+      "y": 962.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "point",
+     "x": 472,
+     "y": 943,
+     "w": 10,
+     "h": 21,
+     "rotate": -42,
+     "colour": "body",
+     "part": "tail",
+     "pivot": {
+      "x": 482,
+      "y": 960
+     }
+    },
+    {
+     "piece": "point",
+     "x": 477,
+     "y": 941,
+     "w": 9,
+     "h": 20,
+     "rotate": -12,
+     "colour": "body",
+     "part": "tail",
+     "pivot": {
+      "x": 482,
+      "y": 960
+     }
+    },
+    {
+     "piece": "point",
+     "x": 470,
+     "y": 950,
+     "w": 10,
+     "h": 17,
+     "rotate": -67,
+     "colour": "body",
+     "part": "tail",
+     "pivot": {
+      "x": 482,
+      "y": 960
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 502,
+     "y": 942,
+     "w": 14,
+     "h": 16,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 506,
+      "y": 954
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "wing",
+     "x": 483,
+     "y": 948,
+     "w": 20,
+     "h": 10,
+     "rotate": 8,
+     "colour": "body",
+     "part": "wing-far",
+     "pivot": {
+      "x": 501,
+      "y": 953
+     }
+    },
+    {
+     "piece": "wing",
+     "x": 483,
+     "y": 956,
+     "w": 21,
+     "h": 13,
+     "rotate": -9,
+     "colour": "black",
+     "part": "wing-near",
+     "pivot": {
+      "x": 502,
+      "y": 958
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 489,
+     "y": 970,
+     "w": 2.5,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-far",
+     "pivot": {
+      "x": 490.25,
+      "y": 970
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 500,
+     "y": 969,
+     "w": 2.8,
+     "h": 10,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-near",
+     "pivot": {
+      "x": 501.4,
+      "y": 969
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 488,
+     "y": 977,
+     "w": 7,
+     "h": 3,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 490.25,
+      "y": 978
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 499,
+     "y": 976.5,
+     "w": 8,
+     "h": 3.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 501.4,
+      "y": 978
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "comb",
+     "x": 503,
+     "y": 938,
+     "w": 11,
+     "h": 7,
+     "rotate": -6,
+     "colour": "body",
+     "part": "face",
+     "pivot": {
+      "x": 506,
+      "y": 954
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 511,
+     "y": 953,
+     "w": 5,
+     "h": 7,
+     "rotate": -12,
+     "colour": "body",
+     "part": "face",
+     "pivot": {
+      "x": 506,
+      "y": 954
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "point",
+     "x": 515,
+     "y": 946.5,
+     "w": 6,
+     "h": 7,
+     "rotate": 90,
+     "colour": "black",
+     "part": "head",
+     "pivot": {
+      "x": 506,
+      "y": 954
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 509,
+     "y": 946,
+     "w": 4,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 506,
+      "y": 954
+     }
+    }
+   ]
+  }
+ ]
+}

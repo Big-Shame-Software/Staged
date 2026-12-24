@@ -1,6 +1,6 @@
 {
  "format": "house-catalogue/1",
- "built": "2026-12-23T13:22:46-07:00",
+ "built": "2026-12-23T21:34:46-07:00",
  "about": "Every drawing in use in the house style, one self-contained recipe each; see FORMAT.md. Exported for Staged; productions with their own licence are not included.",
  "productions": [
   {
@@ -2648,7 +2648,7 @@
   },
   {
    "id": "stock",
-   "scenes": 15,
+   "scenes": 21,
    "drawings": [
     {
      "name": "Robin the grown-up",
@@ -2666,6 +2666,7 @@
       "STRIPES"
      ],
      "used_in": [
+      "main-cafe",
       "people"
      ],
      "status": "approved"
@@ -2724,7 +2725,9 @@
       "home-front-day",
       "home-front-night",
       "home-kitchen",
-      "home-living"
+      "home-living",
+      "main-shop",
+      "main-street-day"
      ],
      "status": "approved"
     },
@@ -2762,7 +2765,8 @@
       "home-bedroom",
       "home-front-day",
       "home-kitchen",
-      "home-living"
+      "home-living",
+      "main-street-day"
      ],
      "status": "approved"
     },
@@ -2777,7 +2781,9 @@
      },
      "variants": [],
      "used_in": [
-      "home-grandparents"
+      "home-grandparents",
+      "main-cafe",
+      "main-church"
      ],
      "status": "approved"
     },
@@ -2792,7 +2798,57 @@
      },
      "variants": [],
      "used_in": [
-      "home-grandparents"
+      "home-grandparents",
+      "main-church",
+      "main-street-day"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Ray the shopkeeper",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/stock/cast/ray-the-shopkeeper.json",
+     "size": {
+      "w": 52,
+      "h": 109.2
+     },
+     "variants": [],
+     "used_in": [
+      "main-shop",
+      "main-street-day"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Meg the farmer",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/stock/cast/meg-the-farmer.json",
+     "size": {
+      "w": 39.5,
+      "h": 119.6
+     },
+     "variants": [],
+     "used_in": [
+      "farm-barn-open",
+      "farm-yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Ned the cook",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/stock/cast/ned-the-cook.json",
+     "size": {
+      "w": 51.0,
+      "h": 115
+     },
+     "variants": [],
+     "used_in": [
+      "main-cafe",
+      "main-street-day"
      ],
      "status": "approved"
     },
@@ -2970,6 +3026,7 @@
       "LIT"
      ],
      "used_in": [
+      "main-street-day",
       "street-furniture"
      ],
      "status": "approved"
@@ -3189,6 +3246,262 @@
      "used_in": [
       "home-front-day",
       "home-front-night"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Grocer's shop",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/grocer-s-shop.json",
+     "size": {
+      "w": 400,
+      "h": 370
+     },
+     "variants": [],
+     "used_in": [
+      "main-street-day"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Bakery",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/bakery.json",
+     "size": {
+      "w": 400,
+      "h": 415
+     },
+     "variants": [],
+     "used_in": [
+      "main-street-day"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cafe front",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/cafe-front.json",
+     "size": {
+      "w": 400,
+      "h": 370
+     },
+     "variants": [],
+     "used_in": [
+      "main-street-day"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Shop door",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/shop-door.json",
+     "size": {
+      "w": 70,
+      "h": 140
+     },
+     "variants": [],
+     "used_in": [
+      "main-street-day"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Shop door open",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/shop-door-open.json",
+     "size": {
+      "w": 70,
+      "h": 140
+     },
+     "variants": [],
+     "used_in": [
+      "main-street-day"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Church",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/church.json",
+     "size": {
+      "w": 400,
+      "h": 795
+     },
+     "variants": [],
+     "used_in": [
+      "main-church"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Church doors",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/church-doors.json",
+     "size": {
+      "w": 100,
+      "h": 180
+     },
+     "variants": [],
+     "used_in": [],
+     "status": "approved"
+    },
+    {
+     "name": "Church doors open",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/church-doors-open.json",
+     "size": {
+      "w": 100,
+      "h": 180
+     },
+     "variants": [],
+     "used_in": [
+      "main-church"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Barn",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/barn.json",
+     "size": {
+      "w": 502.8,
+      "h": 460
+     },
+     "variants": [],
+     "used_in": [
+      "farm-barn-open",
+      "farm-yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Barn doors",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/barn-doors.json",
+     "size": {
+      "w": 245.7,
+      "h": 180
+     },
+     "variants": [],
+     "used_in": [
+      "farm-yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Barn doors open",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/barn-doors-open.json",
+     "size": {
+      "w": 140,
+      "h": 180
+     },
+     "variants": [],
+     "used_in": [
+      "farm-barn-open"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Farm fence",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/farm-fence.json",
+     "size": {
+      "w": 312,
+      "h": 76
+     },
+     "variants": [],
+     "used_in": [
+      "farm-yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Crop field",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/crop-field.json",
+     "size": {
+      "w": 580,
+      "h": 52
+     },
+     "variants": [],
+     "used_in": [
+      "farm-yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Haystack",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/haystack.json",
+     "size": {
+      "w": 152,
+      "h": 124
+     },
+     "variants": [],
+     "used_in": [
+      "farm-barn-open",
+      "farm-yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Water trough",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/water-trough.json",
+     "size": {
+      "w": 134,
+      "h": 44
+     },
+     "variants": [],
+     "used_in": [
+      "farm-yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Farm cart",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/farm-cart.json",
+     "size": {
+      "w": 290,
+      "h": 128
+     },
+     "variants": [],
+     "used_in": [
+      "farm-barn-open",
+      "farm-yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Farm cart near shaft",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/farm-cart-near-shaft.json",
+     "size": {
+      "w": 125,
+      "h": 77
+     },
+     "variants": [],
+     "used_in": [
+      "farm-barn-open"
      ],
      "status": "approved"
     },
@@ -3547,7 +3860,8 @@
      "used_in": [
       "home-bedroom",
       "home-grandparents",
-      "home-living"
+      "home-living",
+      "main-cafe"
      ],
      "status": "approved"
     },
@@ -3777,6 +4091,156 @@
      "status": "approved"
     },
     {
+     "name": "Shop counter",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/shop-counter.json",
+     "size": {
+      "w": 176,
+      "h": 93
+     },
+     "variants": [],
+     "used_in": [
+      "main-shop"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cash register",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/cash-register.json",
+     "size": {
+      "w": 44,
+      "h": 34
+     },
+     "variants": [],
+     "used_in": [
+      "main-shop"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Shop shelves",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/shop-shelves.json",
+     "size": {
+      "w": 150,
+      "h": 160
+     },
+     "variants": [],
+     "used_in": [
+      "main-shop"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Produce stand",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/produce-stand.json",
+     "size": {
+      "w": 132,
+      "h": 76
+     },
+     "variants": [],
+     "used_in": [
+      "main-shop"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Flour sacks",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/flour-sacks.json",
+     "size": {
+      "w": 96,
+      "h": 62
+     },
+     "variants": [],
+     "used_in": [
+      "main-shop"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Shopping basket",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/shopping-basket.json",
+     "size": {
+      "w": 44,
+      "h": 50
+     },
+     "variants": [],
+     "used_in": [
+      "main-shop"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cafe table",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/cafe-table.json",
+     "size": {
+      "w": 66,
+      "h": 50
+     },
+     "variants": [],
+     "used_in": [
+      "main-cafe"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cafe chair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/cafe-chair.json",
+     "size": {
+      "w": 40,
+      "h": 68
+     },
+     "variants": [],
+     "used_in": [
+      "main-cafe"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cafe counter",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/cafe-counter.json",
+     "size": {
+      "w": 192,
+      "h": 98
+     },
+     "variants": [],
+     "used_in": [
+      "main-cafe"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Coffee machine",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/coffee-machine.json",
+     "size": {
+      "w": 60,
+      "h": 50
+     },
+     "variants": [],
+     "used_in": [
+      "main-cafe"
+     ],
+     "status": "approved"
+    },
+    {
      "name": "Heron",
      "kind": "animal",
      "source": "animals",
@@ -3803,6 +4267,67 @@
      "variants": [],
      "used_in": [
       "home-grandparents"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Horse",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/stock/animals/horse.json",
+     "size": {
+      "w": 209,
+      "h": 166
+     },
+     "variants": [],
+     "used_in": [
+      "farm-barn-open",
+      "farm-yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Cow",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/stock/animals/cow.json",
+     "size": {
+      "w": 201,
+      "h": 136
+     },
+     "variants": [],
+     "used_in": [
+      "farm-yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Sheep",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/stock/animals/sheep.json",
+     "size": {
+      "w": 98,
+      "h": 67
+     },
+     "variants": [],
+     "used_in": [
+      "farm-yard"
+     ],
+     "status": "approved"
+    },
+    {
+     "name": "Hen",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/stock/animals/hen.json",
+     "size": {
+      "w": 51,
+      "h": 42
+     },
+     "variants": [],
+     "used_in": [
+      "farm-yard"
      ],
      "status": "approved"
     }

@@ -12,7 +12,7 @@ The Catalogue shows every drawing that comes with Staged, so you can see what a 
 
 ## What the list on the left holds
 
-- **House stock**: eight people (Robin and Kit, and a household of six), and ordinary drawings, such as cars, a sofa, a lamp post, a heron, a cat and a house front, sorted into **Cast**, **Settings**, **Interiors** and **Animals**. You can use any of them in a reel of your own.
+- **House stock**: eleven people (Robin and Kit, a household of six, and a shopkeeper, a farmer and a cook), and ordinary drawings, such as cars, a sofa, a lamp post, a cat, a horse, a house front, shops and a barn, sorted into **Cast**, **Settings**, **Interiors** and **Animals**. You can use any of them in a reel of your own.
 - **From reels**: stock drawings that reels you add bring with them, listed under the reel they came from. You can use these in your own reels too: copy the drawing's file from the reel file's `catalogue` folder into your own copy of the catalogue, as [Make your own reel](make-your-own-reel.html) describes. Until you add a reel, this part shows **No reels added yet**. A reel's own cast and named things stay inside that reel and never appear here.
 - **The house productions**: the drawings of HouseStyle's productions, listed by production and kind. They are examples of the house style. Each belongs to its production, and a reel you make can't use them.
 
@@ -45,6 +45,24 @@ Twenty pieces for a living room, a kitchen, a bedroom, a bathroom and a basement
 A two-storey house front, with a garden fence that has a gate. Its doorway is an empty dark opening, and the door is two separate drawings, **front door** (shut) and **front door open**. To put a door in, place one of them with its `x` 50 more than the house front's `x` and the same `y`. To open the door during a reel, end one scene with **front door** and start the next with **front door open**. The `LIT` variant lights the windows, for night.
 
 ![By day, the house front with its red front door shut in the doorway; at night, the house front with its windows lit and the door open; then the front door, the front door open and the garden fence on their own.](images/stock-home-front.png)
+
+### Main Street and a farm
+
+Three more people, made up for the house style: Ray, a shopkeeper; Meg, a farmer; and Ned, a cook. Four farm animals go with them: a horse, a cow, a sheep and a hen. None of them has a variant.
+
+![Ray, Meg and Ned standing in a row, then a brown horse, a black-and-white cow, a sheep and a small brown hen.](images/stock-main-people.png)
+
+Pieces for a grocer's shop and a cafe. Things that stand on a counter, such as the cash register and the coffee machine, take `on` with the counter's `id`, and `layer: 1`. The cafe chair is a seat, so `sit` works on it.
+
+![Shop shelves, a produce stand, flour sacks, a shop counter with a cash register on it, a shopping basket, a cafe counter with a coffee machine on it, a cafe table and a cafe chair.](images/stock-main-shops.png)
+
+Three shop fronts, a grocer's shop, a bakery and a cafe front, share one door, drawn shut (**shop door**) and open (**shop door open**). Place the door with the same `y` as the front, and its `x` 30 more than the front's for the grocer's shop, 300 more for the bakery, or 15 more for the cafe front. The church's doors work the same way: **church doors** or **church doors open**, with their `x` 150 more than the church's. The sign boards over the shops are blank: house drawings carry no words.
+
+![The grocer's shop and the bakery, each with its shop door shut, and the cafe front with its door open; the church with its doors shut and with them open; then the shop door, shut and open, and the church doors, shut and open, on their own.](images/stock-main-street.png)
+
+A barn, with its doors drawn shut (**barn doors**, `x` 128.55 more than the barn's) and open (**barn doors open**, `x` 181.4 more), and a farm cart. To stand a horse between the cart's shafts, place the horse with its `x` 146 more than the cart's, then **farm cart near shaft** with its `x` 165 more and `layer: 1`, all with the same `y`. The near shaft then lies over the horse's side. The cart can be driven, but the horse and the shaft don't go with it. Someone who boards the cart is hidden until they get off. For a grazing horse or cow, give the pose with its neck and head, as house stock's reel does: `{"name": "graze", "neck": 100, "head": -45}` for the horse and `{"name": "graze", "neck": 110, "head": -55}` for the cow. A plain `graze` turns their heads over. The sheep's plain `graze` is fine.
+
+![The barn with its doors shut and with them open; the farm cart with a horse standing between its shafts, the farm cart alone and its near shaft alone; then a farm fence with a gate, a crop field, a haystack and a water trough.](images/stock-farm.png)
 
 ### Vehicles
 

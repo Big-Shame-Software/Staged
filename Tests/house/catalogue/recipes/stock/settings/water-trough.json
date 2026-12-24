@@ -1,0 +1,198 @@
+{
+ "format": "house-recipe/1",
+ "name": "Water trough",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#9aa4a8",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 134,
+  "h": 44
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "tub",
+   "name": "sloping box",
+   "path": "M0 0H100L93 100H7Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "foot",
+   "name": "square foot",
+   "path": "M0 0H57V68H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "roll",
+   "name": "round-ended stick",
+   "path": "M8 0H92Q100 0 100 50Q100 100 92 100H8Q0 100 0 50Q0 0 8 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "line-hs10",
+   "name": "straight line",
+   "path": "M0 50H100",
+   "fill": false,
+   "stroke_width": 20
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tub",
+     "x": 436,
+     "y": 941,
+     "w": 128,
+     "h": 27,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 954.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "foot",
+     "x": 448,
+     "y": 965,
+     "w": 12,
+     "h": 15,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 454,
+      "y": 972.5
+     }
+    },
+    {
+     "piece": "foot",
+     "x": 538,
+     "y": 965,
+     "w": 12,
+     "h": 15,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 544,
+      "y": 972.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "foot",
+     "x": 462,
+     "y": 966,
+     "w": 11,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 467.5,
+      "y": 973
+     }
+    },
+    {
+     "piece": "foot",
+     "x": 523,
+     "y": 965,
+     "w": 11,
+     "h": 15,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 528.5,
+      "y": 972.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "roll",
+     "x": 433,
+     "y": 936,
+     "w": 134,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 940
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "line-hs10",
+     "x": 442,
+     "y": 938,
+     "w": 116,
+     "h": 20,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 948
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "line-hs10",
+     "x": 449,
+     "y": 954,
+     "w": 102,
+     "h": 20,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 964
+     }
+    }
+   ]
+  }
+ ]
+}

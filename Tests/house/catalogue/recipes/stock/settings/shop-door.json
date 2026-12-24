@@ -1,0 +1,192 @@
+{
+ "format": "house-recipe/1",
+ "name": "Shop door",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#4e6a86",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 70,
+  "h": 140
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "soft",
+   "name": "soft corner block",
+   "path": "M12 0H88Q100 0 100 22V78Q100 100 88 100H12Q0 100 0 78V22Q0 0 12 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "tee-hs10",
+   "name": "short post with cap",
+   "path": "M0 0H100V36H70V100H30V36H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "rail",
+   "name": "round-ended rail",
+   "path": "M8 0H92A8 50 0 0 1 92 100H8A8 50 0 0 1 8 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 465,
+     "y": 840,
+     "w": 70,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 910
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 472,
+     "y": 847,
+     "w": 56,
+     "h": 87,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 890.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 472,
+     "y": 887,
+     "w": 56,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 891
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 474,
+     "y": 882,
+     "w": 13,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 480.5,
+      "y": 892
+     }
+    },
+    {
+     "piece": "soft",
+     "x": 513,
+     "y": 882,
+     "w": 13,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 519.5,
+      "y": 892
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tee-hs10",
+     "x": 476,
+     "y": 884,
+     "w": 9,
+     "h": 14,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 480.5,
+      "y": 891
+     }
+    },
+    {
+     "piece": "tee-hs10",
+     "x": 515,
+     "y": 884,
+     "w": 9,
+     "h": 14,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 519.5,
+      "y": 891
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "rail",
+     "x": 477,
+     "y": 889,
+     "w": 46,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 891
+     }
+    }
+   ]
+  }
+ ]
+}

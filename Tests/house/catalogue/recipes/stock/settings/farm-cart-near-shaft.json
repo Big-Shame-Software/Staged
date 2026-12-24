@@ -1,0 +1,49 @@
+{
+ "format": "house-recipe/1",
+ "name": "Farm cart near shaft",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#5a7aa8",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 125,
+  "h": 77
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "label": "",
+   "variant": false,
+   "add": [
+    {
+     "piece": "block",
+     "x": 520,
+     "y": 903,
+     "w": 125,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 582.5,
+      "y": 906
+     }
+    }
+   ]
+  }
+ ]
+}

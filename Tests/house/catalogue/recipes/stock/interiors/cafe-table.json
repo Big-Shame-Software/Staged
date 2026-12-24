@@ -1,0 +1,96 @@
+{
+ "format": "house-recipe/1",
+ "name": "Cafe table",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#dcd8cc",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 66,
+  "h": 50
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "tee-hs10",
+   "name": "cap and post",
+   "path": "M0 0H100V14H61V100H39V14H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "tee-hs10",
+     "x": 484,
+     "y": 936,
+     "w": 32,
+     "h": 41,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 956.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 481,
+     "y": 973,
+     "w": 38,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 976.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 467,
+     "y": 930,
+     "w": 66,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 934
+     }
+    }
+   ]
+  }
+ ]
+}

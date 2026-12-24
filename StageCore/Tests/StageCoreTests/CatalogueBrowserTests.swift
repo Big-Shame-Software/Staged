@@ -66,18 +66,19 @@ final class CatalogueBrowserTests: XCTestCase {
         let b = CatalogueBrowser.load(house: Self.house, store: nil)
         let stock = b.groups(in: .houseStock)
         XCTAssertEqual(stock.map(\.title), ["Cast", "Settings", "Interiors", "Animals"])
-        XCTAssertEqual(stock.map(\.drawings.count), [8, 26, 38, 2])
-        XCTAssertEqual(b.count(in: .houseStock), 74)
-        // the stock people (HouseStyle HS8, D-0052; HS9, D-0141): Robin, Kit and the Home household, offered for reels you make
+        XCTAssertEqual(stock.map(\.drawings.count), [11, 43, 48, 6])
+        XCTAssertEqual(b.count(in: .houseStock), 108)
+        // the stock people (HouseStyle HS8, D-0052; HS9, D-0141; HS10, D-0142): Robin, Kit, the Home household and Main Street and Farm's three, offered for reels you make
         XCTAssertEqual(Set(stock.first { $0.title == "Cast" }!.drawings.map(\.drawingID)),
                        ["stock/cast/robin-the-grown-up", "stock/cast/kit-the-child",
                         "stock/cast/alex-the-parent", "stock/cast/jo-the-parent", "stock/cast/sam-the-older-child",
-                        "stock/cast/pip-the-little-child", "stock/cast/ada-the-grandparent", "stock/cast/len-the-grandparent"])
+                        "stock/cast/pip-the-little-child", "stock/cast/ada-the-grandparent", "stock/cast/len-the-grandparent",
+                        "stock/cast/ray-the-shopkeeper", "stock/cast/meg-the-farmer", "stock/cast/ned-the-cook"])
         XCTAssertEqual(b.count(in: .fromReels), 0)
         XCTAssertTrue(b.groups(in: .fromReels).isEmpty)
         let made = b.groups(in: .productions)
         XCTAssertEqual(made.count, 8)
-        XCTAssertEqual(b.count(in: .productions), 387 - 74)
+        XCTAssertEqual(b.count(in: .productions), 421 - 108)
         XCTAssertFalse(made.contains { $0.id == "production:stock" })
         XCTAssertTrue(made.map(\.title).contains("Plan 9 from Outer Space"))
         // sections in order: house stock, from reels, the productions
@@ -106,7 +107,7 @@ final class CatalogueBrowserTests: XCTestCase {
     func testEveryDrawingHasANameASizeAndAReadableRecipe() {
         let b = CatalogueBrowser.load(house: Self.house, store: nil)
         let all = b.groups.flatMap(\.drawings)
-        XCTAssertEqual(all.count, 387)
+        XCTAssertEqual(all.count, 421)
         XCTAssertEqual(Set(all.map(\.id)).count, all.count)
         for d in all {
             XCTAssertFalse(d.name.isEmpty, d.drawingID)

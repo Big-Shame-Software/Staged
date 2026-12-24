@@ -1,0 +1,342 @@
+{
+ "format": "house-recipe/1",
+ "name": "Farm cart",
+ "kind": "vehicle",
+ "moves_by": "roll",
+ "body_colour": "#5a7aa8",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 290,
+  "h": 128
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "line-hs10",
+   "name": "straight line",
+   "path": "M0 50H100",
+   "fill": false,
+   "stroke_width": 20
+  },
+  {
+   "id": "rim-hs10",
+   "name": "wheel ring",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 7A43 43 0 1 0 50 93A43 43 0 1 0 50 7Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cross-hs10",
+   "name": "crossed sticks",
+   "path": "M46 0H54V46H100V54H54V100H46V54H0V46H46Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 358,
+     "y": 875,
+     "w": 162,
+     "h": 25,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 439,
+      "y": 887.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 355,
+     "y": 899,
+     "w": 175,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 442.5,
+      "y": 903
+     }
+    },
+    {
+     "piece": "block",
+     "x": 355,
+     "y": 871,
+     "w": 168,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 439,
+      "y": 874
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "line-hs10",
+     "x": 365,
+     "y": 876,
+     "w": 147,
+     "h": 20,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 438.5,
+      "y": 886
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 514,
+     "y": 894,
+     "w": 128,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 578,
+      "y": 897
+     }
+    },
+    {
+     "piece": "block",
+     "x": 520,
+     "y": 903,
+     "w": 125,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 582.5,
+      "y": 906
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "rim-hs10",
+     "x": 383,
+     "y": 888,
+     "w": 92,
+     "h": 92,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel-far",
+     "pivot": {
+      "x": 429,
+      "y": 934
+     }
+    },
+    {
+     "piece": "cross-hs10",
+     "x": 388,
+     "y": 893,
+     "w": 82,
+     "h": 82,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel-far",
+     "pivot": {
+      "x": 429,
+      "y": 934
+     }
+    },
+    {
+     "piece": "cross-hs10",
+     "x": 388,
+     "y": 893,
+     "w": 82,
+     "h": 82,
+     "rotate": 45,
+     "colour": "body",
+     "part": "wheel-far",
+     "pivot": {
+      "x": 429,
+      "y": 934
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "rim-hs10",
+     "x": 394,
+     "y": 888,
+     "w": 92,
+     "h": 92,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 440,
+      "y": 934
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cross-hs10",
+     "x": 399,
+     "y": 893,
+     "w": 82,
+     "h": 82,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 440,
+      "y": 934
+     }
+    },
+    {
+     "piece": "cross-hs10",
+     "x": 399,
+     "y": 893,
+     "w": 82,
+     "h": 82,
+     "rotate": 45,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 440,
+      "y": 934
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 430,
+     "y": 924,
+     "w": 20,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 440,
+      "y": 934
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 436,
+     "y": 930,
+     "w": 8,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 440,
+      "y": 934
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 480,
+     "y": 865,
+     "w": 44,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 502,
+      "y": 869
+     }
+    },
+    {
+     "piece": "block",
+     "x": 478,
+     "y": 852,
+     "w": 7,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 481.5,
+      "y": 862
+     }
+    }
+   ]
+  }
+ ],
+ "vehicle": {
+  "faces": "right",
+  "door": [
+   450,
+   980
+  ]
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "format": "house-recipe/1",
+ "name": "Shop counter",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#8a5a3a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 176,
+  "h": 93
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bevel-hs10",
+   "name": "slab with clipped ends",
+   "path": "M0 0H100V65L97 100H3L0 65Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "frame-hs10",
+   "name": "square frame",
+   "path": "M0 0H100V100H0ZM8 10V90H92V10Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 418,
+     "y": 895,
+     "w": 164,
+     "h": 79,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 934.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bevel-hs10",
+     "x": 412,
+     "y": 887,
+     "w": 176,
+     "h": 8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 891
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 420,
+     "y": 973,
+     "w": 160,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 976.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "frame-hs10",
+     "x": 425,
+     "y": 903,
+     "w": 46,
+     "h": 62,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 448,
+      "y": 934
+     }
+    },
+    {
+     "piece": "frame-hs10",
+     "x": 477,
+     "y": 903,
+     "w": 46,
+     "h": 62,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 934
+     }
+    },
+    {
+     "piece": "frame-hs10",
+     "x": 529,
+     "y": 903,
+     "w": 46,
+     "h": 62,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 552,
+      "y": 934
+     }
+    }
+   ]
+  }
+ ]
+}

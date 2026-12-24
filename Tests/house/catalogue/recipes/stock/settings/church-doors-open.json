@@ -1,0 +1,110 @@
+{
+ "format": "house-recipe/1",
+ "name": "Church doors open",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#6a4a30",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 100,
+  "h": 180
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cap-hs10",
+   "name": "half round cap",
+   "path": "M0 100A50 100 0 0 1 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 464,
+     "y": 850,
+     "w": 72,
+     "h": 130,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 915
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cap-hs10",
+     "x": 450,
+     "y": 800,
+     "w": 100,
+     "h": 50,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 825
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 450,
+     "y": 850,
+     "w": 14,
+     "h": 130,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 457,
+      "y": 915
+     }
+    },
+    {
+     "piece": "block",
+     "x": 536,
+     "y": 850,
+     "w": 14,
+     "h": 130,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 543,
+      "y": 915
+     }
+    }
+   ]
+  }
+ ]
+}

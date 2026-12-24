@@ -1,0 +1,191 @@
+{
+ "format": "house-recipe/1",
+ "name": "Barn doors",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#a8402e",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 245.7,
+  "h": 180
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "frame-hs10x",
+   "name": "square corner frame",
+   "path": "M0 0H100V100H0ZM8.219 3.333V96.667H91.781V3.333Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "brace-hs10",
+   "name": "slanting timber",
+   "path": "M0 0H10.5L100 96.1V100H89.5L0 3.9Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 430,
+     "y": 800,
+     "w": 70,
+     "h": 180,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 465,
+      "y": 890
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 500,
+     "y": 800,
+     "w": 70,
+     "h": 180,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 535,
+      "y": 890
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "frame-hs10x",
+     "x": 430,
+     "y": 800,
+     "w": 73,
+     "h": 180,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 466.5,
+      "y": 890
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "frame-hs10x",
+     "x": 497,
+     "y": 800,
+     "w": 73,
+     "h": 180,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 533.5,
+      "y": 890
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "brace-hs10",
+     "x": 436,
+     "y": 806,
+     "w": 61,
+     "h": 168,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 466.5,
+      "y": 890
+     }
+    },
+    {
+     "piece": "brace-hs10",
+     "x": 503,
+     "y": 806,
+     "w": 61,
+     "h": 168,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 533.5,
+      "y": 890
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 377.15,
+     "y": 887,
+     "w": 178.7,
+     "h": 6,
+     "rotate": -70.04,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 466.5,
+      "y": 890
+     }
+    },
+    {
+     "piece": "block",
+     "x": 444.15,
+     "y": 887,
+     "w": 178.7,
+     "h": 6,
+     "rotate": -70.04,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 533.5,
+      "y": 890
+     }
+    }
+   ]
+  }
+ ]
+}

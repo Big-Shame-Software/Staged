@@ -101,6 +101,38 @@
   "home-front-night": {
    "frame": "street",
    "time": "night"
+  },
+  "main-shop": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
+  },
+  "main-cafe": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "paper",
+    "floor": "flags"
+   }
+  },
+  "main-street-day": {
+   "frame": "street",
+   "time": "day"
+  },
+  "main-church": {
+   "frame": "street",
+   "time": "day"
+  },
+  "farm-yard": {
+   "frame": "open",
+   "time": "day"
+  },
+  "farm-barn-open": {
+   "frame": "open",
+   "time": "day"
   }
  },
  "scenes": [
@@ -1102,6 +1134,583 @@
    "actions": [
     {
      "actor": "jo-the-parent",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "main-shop",
+   "title": "House stock: the grocer's shop",
+   "place": "main-shop",
+   "time": "lit",
+   "camera": {
+    "x": 330,
+    "y": 1430,
+    "w": 740
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/shop-shelves",
+     "x": 380,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/produce-stand",
+     "x": 740,
+     "y": 1690
+    },
+    {
+     "use": "stock/interiors/flour-sacks",
+     "x": 900,
+     "y": 1700
+    },
+    {
+     "use": "stock/interiors/shop-counter",
+     "x": 520,
+     "y": 1745,
+     "id": "counter"
+    },
+    {
+     "use": "stock/interiors/cash-register",
+     "x": 540,
+     "y": 1652,
+     "layer": 1,
+     "on": "counter"
+    },
+    {
+     "use": "stock/interiors/shopping-basket",
+     "x": 870,
+     "y": 1772
+    }
+   ],
+   "actors": {
+    "ray-the-shopkeeper": {
+     "use": "stock/cast/ray-the-shopkeeper"
+    },
+    "jo-the-parent": {
+     "use": "stock/cast/jo-the-parent"
+    }
+   },
+   "start": {
+    "ray-the-shopkeeper": [
+     610,
+     1725
+    ],
+    "jo-the-parent": [
+     800,
+     1765
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ray-the-shopkeeper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jo-the-parent",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "main-cafe",
+   "title": "House stock: the cafe",
+   "place": "main-cafe",
+   "time": "lit",
+   "camera": {
+    "x": 330,
+    "y": 1389,
+    "w": 820
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/cafe-counter",
+     "x": 380,
+     "y": 1690,
+     "id": "counter"
+    },
+    {
+     "use": "stock/interiors/coffee-machine",
+     "x": 512,
+     "y": 1592,
+     "layer": 1,
+     "on": "counter"
+    },
+    {
+     "use": "stock/interiors/framed-picture",
+     "x": 800,
+     "y": 1560
+    },
+    {
+     "use": "stock/interiors/cafe-table",
+     "x": 720,
+     "y": 1745
+    },
+    {
+     "use": "stock/interiors/cafe-chair",
+     "x": 660,
+     "y": 1743
+    },
+    {
+     "use": "stock/interiors/cafe-chair",
+     "x": 800,
+     "y": 1743,
+     "flip": true
+    },
+    {
+     "use": "stock/interiors/cafe-table",
+     "x": 1000,
+     "y": 1765
+    },
+    {
+     "use": "stock/interiors/cafe-chair",
+     "x": 1075,
+     "y": 1763,
+     "flip": true
+    }
+   ],
+   "actors": {
+    "ned-the-cook": {
+     "use": "stock/cast/ned-the-cook"
+    },
+    "robin-the-grown-up": {
+     "use": "stock/cast/robin-the-grown-up"
+    },
+    "ada-the-grandparent": {
+     "use": "stock/cast/ada-the-grandparent"
+    }
+   },
+   "start": {
+    "ned-the-cook": [
+     440,
+     1675
+    ],
+    "robin-the-grown-up": [
+     672,
+     1745
+    ],
+    "ada-the-grandparent": [
+     812,
+     1745
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ned-the-cook",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "robin-the-grown-up",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "sit"
+     }
+    },
+    {
+     "actor": "ada-the-grandparent",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "sit"
+     },
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "main-street-day",
+   "title": "House stock: Main Street by day",
+   "place": "main-street-day",
+   "time": "day",
+   "camera": {
+    "x": 250,
+    "y": 1010,
+    "w": 1360
+   },
+   "pieces": [
+    {
+     "use": "stock/settings/grocer-s-shop",
+     "x": 300,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/shop-door-open",
+     "x": 330,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/bakery",
+     "x": 720,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/shop-door",
+     "x": 1020,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/cafe-front",
+     "x": 1140,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/shop-door",
+     "x": 1155,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/lamp-post",
+     "x": 1100,
+     "y": 1690
+    }
+   ],
+   "actors": {
+    "ray-the-shopkeeper": {
+     "use": "stock/cast/ray-the-shopkeeper"
+    },
+    "jo-the-parent": {
+     "use": "stock/cast/jo-the-parent"
+    },
+    "pip-the-little-child": {
+     "use": "stock/cast/pip-the-little-child"
+    },
+    "ned-the-cook": {
+     "use": "stock/cast/ned-the-cook"
+    },
+    "len-the-grandparent": {
+     "use": "stock/cast/len-the-grandparent"
+    }
+   },
+   "start": {
+    "ray-the-shopkeeper": [
+     390,
+     1585
+    ],
+    "jo-the-parent": [
+     560,
+     1560
+    ],
+    "pip-the-little-child": [
+     500,
+     1570
+    ],
+    "ned-the-cook": [
+     1230,
+     1610
+    ],
+    "len-the-grandparent": [
+     880,
+     1600
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ray-the-shopkeeper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jo-the-parent",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "pip-the-little-child",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "ned-the-cook",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "len-the-grandparent",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "main-church",
+   "title": "House stock: the church",
+   "place": "main-church",
+   "time": "day",
+   "camera": {
+    "x": 40,
+    "y": 630,
+    "w": 1740
+   },
+   "pieces": [
+    {
+     "use": "stock/settings/church",
+     "x": 700,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/church-doors-open",
+     "x": 850,
+     "y": 1450
+    }
+   ],
+   "actors": {
+    "ada-the-grandparent": {
+     "use": "stock/cast/ada-the-grandparent"
+    },
+    "len-the-grandparent": {
+     "use": "stock/cast/len-the-grandparent"
+    }
+   },
+   "start": {
+    "ada-the-grandparent": [
+     780,
+     1540
+    ],
+    "len-the-grandparent": [
+     1000,
+     1545
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ada-the-grandparent",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "len-the-grandparent",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "farm-yard",
+   "title": "House stock: the farmyard",
+   "place": "farm-yard",
+   "time": "day",
+   "camera": {
+    "x": 200,
+    "y": 1150,
+    "w": 1300
+   },
+   "pieces": [
+    {
+     "use": "stock/settings/crop-field",
+     "x": 900,
+     "y": 1450,
+     "scale": 0.6
+    },
+    {
+     "use": "stock/settings/crop-field",
+     "x": 1180,
+     "y": 1452,
+     "scale": 0.55,
+     "flip": true
+    },
+    {
+     "use": "stock/settings/barn",
+     "x": 300,
+     "y": 1660
+    },
+    {
+     "use": "stock/settings/barn-doors",
+     "x": 428.55,
+     "y": 1660
+    },
+    {
+     "use": "stock/settings/haystack",
+     "x": 1030,
+     "y": 1670
+    },
+    {
+     "use": "stock/settings/farm-fence",
+     "x": 820,
+     "y": 1700
+    },
+    {
+     "use": "stock/settings/farm-cart",
+     "x": 230,
+     "y": 1740
+    },
+    {
+     "use": "stock/animals/sheep",
+     "x": 1250,
+     "y": 1760,
+     "flip": true
+    },
+    {
+     "use": "stock/settings/water-trough",
+     "x": 730,
+     "y": 1785
+    },
+    {
+     "use": "stock/animals/hen",
+     "x": 470,
+     "y": 1810
+    }
+   ],
+   "actors": {
+    "cow": {
+     "use": "stock/animals/cow"
+    },
+    "sheep": {
+     "use": "stock/animals/sheep"
+    },
+    "horse": {
+     "use": "stock/animals/horse"
+    },
+    "meg-the-farmer": {
+     "use": "stock/cast/meg-the-farmer"
+    },
+    "hen": {
+     "use": "stock/animals/hen"
+    },
+    "hen-2": {
+     "use": "stock/animals/hen"
+    }
+   },
+   "start": {
+    "cow": [
+     930,
+     1745
+    ],
+    "sheep": [
+     1160,
+     1750
+    ],
+    "horse": [
+     640,
+     1779
+    ],
+    "meg-the-farmer": [
+     560,
+     1790
+    ],
+    "hen": [
+     520,
+     1825
+    ],
+    "hen-2": [
+     420,
+     1830
+    ]
+   },
+   "actions": [
+    {
+     "actor": "cow",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "graze",
+      "neck": 110,
+      "head": -55
+     }
+    },
+    {
+     "actor": "sheep",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "graze"
+    },
+    {
+     "actor": "horse",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "name": "graze",
+      "neck": 100,
+      "head": -45
+     }
+    },
+    {
+     "actor": "meg-the-farmer",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "hen",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "peck",
+     "facing": "left"
+    },
+    {
+     "actor": "hen-2",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "peck"
+    }
+   ]
+  },
+  {
+   "id": "farm-barn-open",
+   "title": "House stock: the barn, doors open",
+   "place": "farm-barn-open",
+   "time": "day",
+   "camera": {
+    "x": 220,
+    "y": 1150,
+    "w": 1100
+   },
+   "pieces": [
+    {
+     "use": "stock/settings/barn",
+     "x": 300,
+     "y": 1660
+    },
+    {
+     "use": "stock/settings/barn-doors-open",
+     "x": 481.4,
+     "y": 1660
+    },
+    {
+     "use": "stock/settings/haystack",
+     "x": 980,
+     "y": 1665
+    },
+    {
+     "use": "stock/settings/farm-cart",
+     "x": 640,
+     "y": 1720
+    },
+    {
+     "use": "stock/animals/horse",
+     "x": 786,
+     "y": 1721
+    },
+    {
+     "use": "stock/settings/farm-cart-near-shaft",
+     "x": 805,
+     "y": 1720,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "meg-the-farmer": {
+     "use": "stock/cast/meg-the-farmer"
+    }
+   },
+   "start": {
+    "meg-the-farmer": [
+     378,
+     1735
+    ]
+   },
+   "actions": [
+    {
+     "actor": "meg-the-farmer",
      "verb": "stand",
      "seconds": 3
     }

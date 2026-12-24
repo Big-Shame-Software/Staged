@@ -1,0 +1,296 @@
+{
+ "format": "house-recipe/1",
+ "name": "Sheep",
+ "kind": "animal",
+ "moves_by": "walk",
+ "body_colour": "#e6dcc4",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 98,
+  "h": 67
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "disc",
+   "name": "round disc",
+   "path": "M50 0 A50 50 0 1 1 50 100 A50 50 0 1 1 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "straight bar",
+   "path": "M0 0 H100 V100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cheek-hs10",
+   "name": "long rounded wedge",
+   "path": "M25 0 Q7 0 2 25 Q-4 62 13 85 Q23 100 44 94 L88 78 Q100 74 100 54 V39 Q100 24 86 21 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ear",
+   "name": "drooping ear",
+   "path": "M100 8 Q58 -5 20 18 Q-7 36 4 72 Q15 106 41 98 Q76 88 100 8 Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 457,
+     "y": 920,
+     "w": 65,
+     "h": 43,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 489.5,
+      "y": 941.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 455,
+     "y": 921,
+     "w": 30,
+     "h": 32,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 470,
+      "y": 937
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 470,
+     "y": 914,
+     "w": 32,
+     "h": 30,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 486,
+      "y": 929
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 493,
+     "y": 915,
+     "w": 31,
+     "h": 33,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 508.5,
+      "y": 931.5
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 499,
+     "y": 933,
+     "w": 29,
+     "h": 29,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 513.5,
+      "y": 947.5
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 471,
+     "y": 938,
+     "w": 33,
+     "h": 27,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 487.5,
+      "y": 951.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 464,
+     "y": 951,
+     "w": 4.5,
+     "h": 29,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-back-far",
+     "pivot": {
+      "x": 466.25,
+      "y": 951
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 475,
+     "y": 958,
+     "w": 5.5,
+     "h": 22,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-back-near",
+     "pivot": {
+      "x": 477.75,
+      "y": 958
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 501,
+     "y": 954,
+     "w": 4.5,
+     "h": 26,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-front-far",
+     "pivot": {
+      "x": 503.25,
+      "y": 954
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 513,
+     "y": 954,
+     "w": 5.5,
+     "h": 26,
+     "rotate": 0,
+     "colour": "black",
+     "part": "leg-front-near",
+     "pivot": {
+      "x": 515.75,
+      "y": 954
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 447,
+     "y": 925,
+     "w": 14,
+     "h": 12,
+     "rotate": -20,
+     "colour": "body",
+     "part": "tail",
+     "pivot": {
+      "x": 458,
+      "y": 933
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cheek-hs10",
+     "x": 516,
+     "y": 922,
+     "w": 29,
+     "h": 23,
+     "rotate": 34,
+     "colour": "black",
+     "part": "head",
+     "pivot": {
+      "x": 520,
+      "y": 932
+     }
+    },
+    {
+     "piece": "ear",
+     "x": 506,
+     "y": 920,
+     "w": 15,
+     "h": 11,
+     "rotate": 15,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 520,
+      "y": 932
+     }
+    },
+    {
+     "piece": "ear",
+     "x": 524,
+     "y": 913,
+     "w": 12,
+     "h": 12,
+     "rotate": 110,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 520,
+      "y": 932
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 530,
+     "y": 926,
+     "w": 5,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "face",
+     "pivot": {
+      "x": 520,
+      "y": 932
+     }
+    }
+   ]
+  }
+ ]
+}

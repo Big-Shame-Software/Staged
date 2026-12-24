@@ -1,0 +1,234 @@
+{
+ "format": "house-recipe/1",
+ "name": "Church doors",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#6a4a30",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 100,
+  "h": 180
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "quarter",
+   "name": "quarter round corner",
+   "path": "M0 100A100 100 0 0 1 100 0V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "strap",
+   "name": "tapered strap",
+   "path": "M0 0H76L100 50L76 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ring",
+   "name": "little iron ring",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM50 25A25 25 0 1 0 50 75A25 25 0 1 0 50 25Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 450,
+     "y": 850,
+     "w": 50,
+     "h": 130,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 475,
+      "y": 915
+     }
+    },
+    {
+     "piece": "block",
+     "x": 500,
+     "y": 850,
+     "w": 50,
+     "h": 130,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 525,
+      "y": 915
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "quarter",
+     "x": 450,
+     "y": 800,
+     "w": 50,
+     "h": 50,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 475,
+      "y": 825
+     }
+    },
+    {
+     "piece": "quarter",
+     "x": 500,
+     "y": 800,
+     "w": 50,
+     "h": 50,
+     "rotate": 90,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 525,
+      "y": 825
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 498,
+     "y": 800.05,
+     "w": 4,
+     "h": 179.95,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 890.025
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "strap",
+     "x": 450,
+     "y": 853,
+     "w": 37,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 468.5,
+      "y": 857
+     }
+    },
+    {
+     "piece": "strap",
+     "x": 513,
+     "y": 853,
+     "w": 37,
+     "h": 8,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 531.5,
+      "y": 857
+     }
+    },
+    {
+     "piece": "strap",
+     "x": 450,
+     "y": 947,
+     "w": 37,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 468.5,
+      "y": 951
+     }
+    },
+    {
+     "piece": "strap",
+     "x": 513,
+     "y": 947,
+     "w": 37,
+     "h": 8,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 531.5,
+      "y": 951
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ring",
+     "x": 478,
+     "y": 892,
+     "w": 16,
+     "h": 16,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 486,
+      "y": 900
+     }
+    },
+    {
+     "piece": "ring",
+     "x": 506,
+     "y": 892,
+     "w": 16,
+     "h": 16,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 514,
+      "y": 900
+     }
+    }
+   ]
+  }
+ ]
+}

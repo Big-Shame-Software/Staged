@@ -1,0 +1,226 @@
+{
+ "format": "house-recipe/1",
+ "name": "Coffee machine",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#b8bcc0",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 60,
+  "h": 50
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dome-hs10",
+   "name": "round-corner top",
+   "path": "M0 100V35Q0 0 20 0H80Q100 0 100 35V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cup",
+   "name": "round-bottom bowl",
+   "path": "M0 0H100V30Q100 100 65 100H35Q0 100 0 30Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 470,
+     "y": 974,
+     "w": 60,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 977
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 472,
+     "y": 949,
+     "w": 6,
+     "h": 26,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 475,
+      "y": 962
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 522,
+     "y": 949,
+     "w": 6,
+     "h": 26,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 525,
+      "y": 962
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dome-hs10",
+     "x": 470,
+     "y": 930,
+     "w": 60,
+     "h": 24,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 942
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 495,
+     "y": 936,
+     "w": 10,
+     "h": 10,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 941
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 486,
+     "y": 953,
+     "w": 5,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 488.5,
+      "y": 956.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 509,
+     "y": 953,
+     "w": 5,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 511.5,
+      "y": 956.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 477,
+     "y": 971,
+     "w": 46,
+     "h": 4,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 973
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cup",
+     "x": 481,
+     "y": 963,
+     "w": 15,
+     "h": 9,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 488.5,
+      "y": 967.5
+     }
+    },
+    {
+     "piece": "cup",
+     "x": 504,
+     "y": 962,
+     "w": 15,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 511.5,
+      "y": 967
+     }
+    }
+   ]
+  }
+ ]
+}

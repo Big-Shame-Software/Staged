@@ -108,6 +108,7 @@ final class ReelMakerDocument: NSDocument {
     override func read(from url: URL, ofType typeName: String) throws {
         readingDir = url.deletingLastPathComponent()
         try super.read(from: url, ofType: typeName)
+        if !Self.isProtected(url) { Remembered.noteMakerReel(url) }     // a removed pack's stock stays if this reel uses it (D-0070)
         if Self.isProtected(url) {
             protectedName = url.lastPathComponent
             // no file to save over: Save asks where to put a copy, and the copy can't be mistaken for the pack's
@@ -293,7 +294,7 @@ final class ReelMakerModel: ObservableObject {
         }
         if let (s, k) = pieceIDTarget, let p = draft?.piece(s, k), p.isObject, pieceIDText != (p.id ?? "") {
             let id = pieceIDText
-            editNow("Rename Piece") { $0.setPiece(s, k, "id", .string(id)) }
+            editNow("Rename Piece") { $0.renamePiece(s, k, to: id) }
         }
         if let (s, n) = actorNameTarget, draft?.actor(s, n) != nil, actorNameText != n {
             let new = actorNameText
@@ -347,6 +348,7 @@ final class ReelMakerModel: ObservableObject {
     /// After a save: a `catalogue` key is now read beside the new file.
     func saved(at url: URL) {
         let dir = url.deletingLastPathComponent()
+        Remembered.noteMakerReel(url)
         protectedNote = false
         if dir != reelDir { reelDir = dir; recheck() }
         original = draft?.data
@@ -936,7 +938,9 @@ extension ReelMakerDocument {
     /// the scene's camera, `--maker-pan <at> <seconds> <x> <y> <w>` adds a camera move (at is scene time);
     /// `--maker-item-choose <captions|marks|camera|cards> <n>`, `--maker-item-move <row> <n> <start>` (the play head's
     /// clock) and `--maker-item-resize <row> <n> <length>` choose and drag that row's item n (from 1). All run in the
-    /// order given, with the others.
+    /// order given, with the others. RM5b: `--maker-coast-riders <actor> <n> <name,name or ->` and
+    /// `--maker-coast-ends <actor> <n> <rest|cut>` change who rides and how it ends on that actor's bar n (a coast); a
+    /// coast is added with `--maker-bar-add <sled> coast <at> -` then `--maker-goto <u> <v>` on the slope piece.
     private static var argumentsApplied = false
     static func applyLaunchArguments() {
         // SwiftUI may make the App more than once; the arguments make one document

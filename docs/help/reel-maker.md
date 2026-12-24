@@ -10,9 +10,9 @@ status: draft
 
 Written for the next version of Staged (unreleased) on macOS 27.0.1.
 
-The reel maker is a window for making and changing a house-style reel without writing its text by hand. This version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes the reel's title, which scenes there are and in what order, and each scene's place, time of day and name. It puts pieces on the stage (settings and interiors), and people, animals and vehicles, with where they start and where they go. A timeline sets when each action happens and how long it lasts. It also sets the words on screen (cards, captions, horns, the credit and the rights notice) and the camera, with its moves.
+The reel maker is a window for making and changing a house-style reel without writing its text by hand. This version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes the reel's title, which scenes there are and in what order, and each scene's place, time of day and name. It puts pieces on the stage (settings and interiors), and people, animals and vehicles, with where they start and where they go. A timeline sets when each action happens and how long it lasts. It also sets the words on screen (cards, captions, horns, the credit and the rights notice) and the camera, with its moves. A sled can coast down a slope with people on it.
 
-A few things are still written in the reel's text. [Make your own reel](make-your-own-reel.html) describes it. [Limitations](limitations.html) lists them.
+A few things are still written in the reel's text, such as a camera's `fit` list, cuts between shots and marks other than horns. [Make your own reel](make-your-own-reel.html) describes the text. [Limitations](limitations.html) lists them.
 
 ## Start a new reel
 
@@ -280,7 +280,7 @@ Click **+** on a row, or right-click the row. The action goes in at the play hea
 |---|---|
 | A person | Walk To…, Sit Here, Sit On…, Wait (Stand), Say…, Think…, Take, Give To, Board, Alight…, Climb |
 | An animal | Walk To…, Sit Here, Wait (Stand) |
-| A vehicle | Drive To…, Stop (Wait), Park, Say… |
+| A vehicle | Drive To…, Stop (Wait), Park, Coast Down…, Say… |
 | A flying actor | Fly To…, Wait (Stand), Say… |
 
 Walk To…, Sit On…, Drive To…, Fly To… and Alight… wait for a click on the stage. Say… and Think… ask for the words. An action inside a wait splits the wait. After the actor's last action, a wait fills the gap.
@@ -457,6 +457,66 @@ Click or drag the time ruler, or play the reel, and the stage shows the camera a
 5. Drag the play head along the ruler, then click **Play**.
 
 You should see: the stage's view slide as you drag the play head, and the same slide when the scene plays.
+
+## Finishing
+
+This part covers a sled's coast down a slope, then saving and sharing a finished reel.
+
+### A coast down a slope
+
+A coast is a vehicle's run down a slope, with people sitting on it. The usual case is a sled on a snowy hill.
+
+1. Choose a scene with a vehicle (the sled) and a piece whose drawing has a slope. Move the play head to where the coast starts.
+2. Click **+** on the vehicle's row and choose **Coast Down… (click the slope)**.
+3. Click the piece with the slope.
+
+    You should see: a coast bar on the vehicle's row, chosen, with its fields in the **Inspector**.
+
+    If the piece you click has no slope, Staged beeps and says "Click a slope for the coast, or press Esc." Press **Escape** to stop. A slope piece with no id gets one, so the coast can name it, in the same step.
+
+4. In the **Inspector**, set the coast:
+
+    | Field | What it sets |
+    |---|---|
+    | **Slope** | the slope the coast goes down. It is read only: it shows the piece's id, or "a written line" when the reel gives a line of points |
+    | **Riders** | a switch for each person in the scene. Riders already written keep their order, front first. A rider you switch on goes behind them |
+    | **Ends** | **Rest** slows the sled to a stop. **Cut** has it still going when the scene cuts away, so the coast must be the last thing in its scene |
+    | **To** | an x on the slope where the run ends. Empty is the foot of the slope |
+
+    You should see: the stage and the bar change as you set each field. Each change is one step for **Edit ▸ Undo** (**⌘Z**).
+
+5. Drag the right end of the bar to change how long the run takes, as for any action. Without a length, the default of 3 seconds holds.
+
+Renaming a person in the **Inspector** updates the riders of every coast that names them. Renaming the slope piece updates the coast that goes down it.
+
+### What it won't do
+
+- It doesn't draw a slope. The piece's drawing must have one, such as the snowy slope in Ethan Frome's drawings. House stock has no sled and no stock hill with a slope in this version.
+- Riders sit in the house sit pose, with their legs hanging. The maker has no other.
+- Only a vehicle coasts. A person, an animal or a flying actor has no **Coast Down…**.
+- Renaming a piece doesn't yet update a sit's or a climb's `on`, a take's `what` or a start's `on`. They still name the old id, and the **Check** list reports them.
+- A written line for the slope can't be edited here, only kept. The **Slope** field says "a written line".
+
+### Example
+
+1. In a scene with a hill that has a slope, a sled, Robin and Alex, move the play head to 1 second.
+2. Click **+** on the sled's row, choose **Coast Down… (click the slope)** and click the hill.
+3. In the **Inspector**, switch on **Robin** and **Alex** under **Riders**. Set **Ends** to **Cut**.
+4. Click **Play**.
+
+You should see: the sled start down the hill with both riders on it, and the scene cut away while it is still moving. If the coast isn't the last thing in the scene, the **Check** list says so.
+
+### Saving and sharing a finished reel
+
+- **Save** (**⌘S**) writes the `.reel` file.
+- A reel with no `catalogue` field draws from this Mac's drawings, so it needs a reel file added if you share it. See [Where a new reel's drawings come from](#where-a-new-reels-drawings-come-from).
+- Removing a reel file from the **Library** keeps any house stock drawing that a saved reel uses. Staged looks at the reels the maker opened or saved (the last 100), the **Open Recent** reels, the reels opened in the player, and every open maker window.
+- Staged can't see a reel it never opened, such as one written in a text editor and never opened in Staged, or a reel moved or renamed since. A drawing only such a reel uses goes with the removed reel file.
+
+### Check before you share
+
+1. The **Check** list says **No problems.**
+2. Click **Play** and watch the whole reel through.
 
 ## The Check list
 

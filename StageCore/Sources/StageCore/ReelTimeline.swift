@@ -509,7 +509,7 @@ extension ReelDraft {
         switch kind {
         case .person, .notDrawn: return ["walk", "sit", "stand", "say", "think", "take", "give", "board", "alight", "climb"]
         case .animal: return ["walk", "sit", "stand"]
-        case .vehicle: return ["drive", "stop", "park", "say"]
+        case .vehicle: return ["drive", "stop", "park", "coast", "say"]
         case .flier: return ["fly", "stand", "say"]
         case .voice: return ["say", "think"]
         }
@@ -540,8 +540,9 @@ extension ReelDraft {
 
     public func actionFields(_ scene: Int, _ k: Int) -> ActionFields {
         let f = fields(scene, k)
-        let shown: Set<String> = ["actor", "verb", "seconds", "text", "to", "on", "into", "from", "what"]
+        var shown: Set<String> = ["actor", "verb", "seconds", "text", "to", "on", "into", "from", "what"]
         let w = (f["verb"]?.string ?? "").lowercased().trimmingCharacters(in: .whitespaces)
+        if HouseCoast.isCoast(w) { shown.formUnion(["down", "riders", "ends"]) }     // the inspector's own rows (RM5b)
         return ActionFields(seconds: f["seconds"]?.number, text: Self.textVerbs.contains(w) ? f["text"]?.string : nil,
                             kept: (f.members ?? []).map(\.key).filter { !shown.contains($0) })
     }

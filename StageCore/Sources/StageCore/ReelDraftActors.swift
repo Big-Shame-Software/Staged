@@ -343,7 +343,7 @@ extension ReelDraft {
     }
 
     /// Renames actor `name` of scene i, and every place the scene names it: its start, the actors of its actions,
-    /// a say's or a give's `to`, a board's `into`, an alight's `from`, a vehicle's `driver`, a mark's `actor` and the
+    /// a say's or a give's `to`, a board's `into`, an alight's `from`, a vehicle's `driver`, a mark's `actor`, a coast's `riders` and the
     /// camera's `fit`. False when the new name is empty or taken by another actor or a piece.
     @discardableResult
     public mutating func renameActor(_ scene: Int, _ name: String, to new: String) -> Bool {
@@ -368,6 +368,13 @@ extension ReelDraft {
             if a.from == name { source.set("from", s, in: p) }
         }
         for v in actors(scene) where v.driver == name { source.set("driver", s, in: Self.actorPath(scene, v.name)) }
+        // a coast's riders (SL1, FORMAT-2 §16): the name in the list, where it stands
+        for a in actions(scene) where HouseCoast.isCoast(a.verb ?? "") {
+            let rp = Self.actionPath(scene, a.index) + [.key("riders")]
+            for (k, e) in (source.node(at: rp)?.elements ?? []).enumerated() where e.value.string == name {
+                source.update(rp + [.index(k)]) { n in n = .scalar(q); return true }
+            }
+        }
         let mp = Self.scenePath(scene) + [.key("marks")]
         for (k, e) in (source.node(at: mp)?.elements ?? []).enumerated() where e.value["actor"]?.string == name {
             source.set("actor", s, in: mp + [.index(k)])
@@ -418,14 +425,22 @@ extension ReelDraft {
         case road(x: Double)
         case seat(Int)
         case vehicle(String)
+        /// A piece whose drawing has a slope: a `coast`, `down` its id (RM5b).
+        case slope(Int)
 
         /// The verb a new action to this target has.
         public var verb: String {
-            switch self { case .ground: return "walk"; case .road: return "drive"; case .seat: return "sit"; case .vehicle: return "board" }
+            switch self {
+            case .ground: return "walk"; case .road: return "drive"; case .seat: return "sit"; case .vehicle: return "board"
+            case .slope: return "coast"
+            }
         }
         /// The kind of target, as `kind(of:)` gives it for a verb.
         public var kind: String {
-            switch self { case .ground: return "ground"; case .road: return "lane"; case .seat: return "seat"; case .vehicle: return "vehicle" }
+            switch self {
+            case .ground: return "ground"; case .road: return "lane"; case .seat: return "seat"; case .vehicle: return "vehicle"
+            case .slope: return "slope"
+            }
         }
     }
 
@@ -436,6 +451,7 @@ extension ReelDraft {
         case "sit": return "seat"
         case "board": return "vehicle"
         case "drive", "park": return "lane"
+        case "coast": return "slope"
         case "walk", "run", "enter", "stroll", "go", "move": return "ground"
         default: return nil
         }
@@ -459,6 +475,12 @@ extension ReelDraft {
         case .vehicle(let v):
             guard !v.isEmpty, actor(scene, v) != nil else { return nil }
             return ("into", .string(v))
+        case .slope(let k):
+            guard let p = piece(scene, k), p.isObject else { return nil }
+            if let id = p.id, !id.isEmpty { return ("down", .string(id)) }
+            let id = freshPieceID(scene, for: p.use ?? "slope")
+            guard setPiece(scene, k, "id", .string(id)) else { return nil }
+            return ("down", .string(id))
         }
     }
 

@@ -328,6 +328,7 @@ extension ReelMakerModel {
         "--maker-credit": 1, "--maker-rights": 1, "--maker-caption": 2, "--maker-caption-sound": 1,
         "--maker-action-caption": 3, "--maker-action-horns": 2, "--maker-horns": 3, "--maker-camera": 3, "--maker-pan": 5,
         "--maker-item-choose": 2, "--maker-item-move": 3, "--maker-item-resize": 3,
+        "--maker-coast-riders": 3, "--maker-coast-ends": 3,                      // RM5b
     ]
 
     func row(named n: String) -> TimelineExtraRow.Kind? {
@@ -365,6 +366,18 @@ extension ReelMakerModel {
                 let k = row.bars[b].index
                 if flag == "--maker-action-caption" { setActionField(k, "caption", .string(v[2]), "Change Caption") }
                 else { setActionField(k, "mark", .string("horns"), "Add Horns") }
+            } else { ok = false }
+        case "--maker-coast-riders", "--maker-coast-ends":
+            // that actor's bar n, a coast: the names (a comma list, `-` for none), or rest|cut
+            if let n = Int(v[1]), let (row, b) = barRef(v[0], n), draft?.isCoast(selection, row.bars[b].index) == true {
+                let k = row.bars[b].index, s = selection
+                bar = k
+                if flag == "--maker-coast-riders" {
+                    let names = Set(v[2] == "-" ? [] : v[2].split(separator: ",").map(String.init))
+                    editCoast("Change Riders") { $0.setCoastRiders(s, $1, names) }
+                } else {
+                    editCoast("Change How the Coast Ends") { $0.setCoastEnds(s, $1, cut: v[2] == "cut") }
+                }
             } else { ok = false }
         case "--maker-horns": if let a = num(1), let b = num(2) { ok = addHorns(on: v[0], from: a, to: b) } else { ok = false }
         case "--maker-camera": if let x = num(0), let y = num(1), let w = num(2) { ok = setCameraNumbers(x: x, y: y, w: w) } else { ok = false }

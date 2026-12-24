@@ -66,10 +66,11 @@ final class Library: ObservableObject {
     private(set) var lengths = LengthMemory(UserDefaults.standard.dictionary(forKey: Remembered.lengthsKey) as? [String: String] ?? [:])
     private var asking = false                                   // the remove confirmation is up
 
-    /// The pack store's folder. In Debug builds `--library-root <folder>` points at another store (a test one).
+    /// The pack store's folder. In Debug builds `--store <folder>` (or `--library-root <folder>`) points at another store (a test one).
     static var storeRoot: URL? {
         #if DEBUG
         let a = CommandLine.arguments
+        if let i = a.firstIndex(of: "--store"), a.count > i + 1 { return URL(fileURLWithPath: a[i + 1], isDirectory: true) }
         if let i = a.firstIndex(of: "--library-root"), a.count > i + 1 { return URL(fileURLWithPath: a[i + 1], isDirectory: true) }
         #endif
         return PackStore.applicationSupportRoot()
@@ -263,13 +264,23 @@ final class Library: ObservableObject {
         guard item.removable, busy == nil, let id = item.packID, let root = Self.storeRoot else { return }
         debugLog("library: remove \(id)")
         busy = "Removing \(item.title)…"
+        // the reels the Mac knows of (the maker's, Open Recent, the player's) and every draft open in the maker: a stock
+        // drawing one of them uses stays when the pack goes (D-0070). The drafts are read here, on the main thread.
+        var files = Remembered.makerReels().map { URL(fileURLWithPath: $0) }
+        files += NSDocumentController.shared.recentDocumentURLs
+        files += Remembered.records().map { URL(fileURLWithPath: $0.path) }
+        // a pack's or the app's own reel open in the maker is no saved reel: its draft would keep that pack's stock
+        let drafts = NSDocumentController.shared.documents.compactMap { $0 as? ReelMakerDocument }
+            .filter { $0.protectedName == nil }.compactMap { $0.model.draft?.data }
+        let excluding = [root.appendingPathComponent("Packs", isDirectory: true), Bundle.main.bundleURL]
         DispatchQueue.global(qos: .userInitiated).async {
-            let result = Result { try PackStore(root: root, bundled: Self.bundledPacks).remove(id) }
+            let uses = SavedReelUses.collect(files: files, drafts: drafts, excluding: excluding)
+            let result = Result { try PackStore(root: root, bundled: Self.bundledPacks).remove(id, savedReelUses: uses) }
             DispatchQueue.main.async {
                 self.busy = nil
                 switch result {
                 case .success(let r):
-                    debugLog("library: removed \(id); stock kept \(r.kept.count), dropped \(r.dropped.count)")
+                    debugLog("library: removed \(id); stock kept \(r.kept.count), dropped \(r.dropped.count); read \(files.count) reel files and \(drafts.count) drafts, \(uses.count) stock ids in use")
                     self.lengths.forget(item.id)
                     Remembered.set(self.lengths.chosen, Remembered.lengthsKey)
                 case .failure(let error):
@@ -782,14 +793,17 @@ struct LibraryCommands: Commands {
 extension Library {
     /// Debug only, for the screenshots and the scripted check: `--library-show all|added|bundled`,
     /// `--library-focus <item id>`, `--library-ask-remove <item id>`, `--library-add <path>` (the same path as
-    /// File ▸ Add Reel…), `--library-remove <item id>` (removes without asking), `--library-play <item id>`.
+    /// File ▸ Add Reel…), `--library-remove <item id or pack id>` (removes without asking, and logs what stayed),
+    /// `--store <folder>` (any window: that folder is the pack store, everywhere the app asks for it), `--library-play <item id>`.
     func applyLaunchArguments() {
         let a = CommandLine.arguments
         func value(_ k: String) -> String? { a.firstIndex(of: k).flatMap { a.count > $0 + 1 ? a[$0 + 1] : nil } }
         if let s = value("--library-show"), let c = Collection(rawValue: s) { collection = c }
         if let f = value("--library-focus") { focusedID = f }
         if let p = value("--library-add") { add(URL(fileURLWithPath: p)) }
-        if let r = value("--library-remove"), let item = items.first(where: { $0.id == r }) { remove(item) }
+        if let r = value("--library-remove") {
+            if let item = items.first(where: { $0.id == r || $0.packID == r }) { remove(item) } else { debugLog("library: --library-remove \(r): no such pack on the shelf") }
+        }
         if let r = value("--library-ask-remove"), let item = items.first(where: { $0.id == r }) { askToRemove(item) }
         if let p = value("--library-play"), let item = items.first(where: { $0.id == p }) {
             // `--library-length <length>` plays that length at once, as choosing it would

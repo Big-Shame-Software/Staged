@@ -33,6 +33,7 @@ final class CatalogueModel: ObservableObject {
     static var storeRoot: URL? {
         #if DEBUG
         let a = CommandLine.arguments
+        if let i = a.firstIndex(of: "--store"), a.count > i + 1 { return URL(fileURLWithPath: a[i + 1], isDirectory: true) }
         if let i = a.firstIndex(of: "--catalogue-root"), a.count > i + 1 { return URL(fileURLWithPath: a[i + 1], isDirectory: true) }
         #endif
         return PackStore.applicationSupportRoot()

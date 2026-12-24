@@ -110,6 +110,7 @@ extension ReelMakerModel {
         case "sit": what = "a seat"
         case "drive", "park": what = "the road"
         case "alight": what = "the ground where they get out to"
+        case "coast": what = "the slope"
         default: what = "where they go"
         }
         stageNote = "Click \(what) for the \(verb) at \(String(format: "%.1f", playHead)) s. Esc stops."
@@ -129,6 +130,13 @@ extension ReelMakerModel {
                 return
             }
             target = .seat(k)
+        case "coast":
+            guard let k = l.slopePiece(w, slop: l.viewBox.width / 300) else {
+                NSSound.beep()
+                stageNote = "Click a slope for the coast, or press Esc."
+                return
+            }
+            target = .slope(k)
         case "drive", "park": target = .road(x: Double(w.x) - half)
         case "fly": target = .ground(x: Double(w.x) - half, y: Double(w.y))
         default: target = .ground(x: Double(w.x) - half, y: Double(StageBands.place(frame: sceneFrame, y: w.y)))
@@ -164,6 +172,20 @@ extension ReelMakerModel {
         guard mode == .edit, var d = draft, d.setAction(selection, k, key, v) else { return }
         document?.apply(d, name, piece: .keep)
         bar = keep
+    }
+
+    /// A change to the chosen coast bar's riders, ends or to (RM5b): one edit, undoable; the bar stays chosen.
+    func editCoast(_ name: String, _ change: (inout ReelDraft, Int) -> Bool) {
+        commitText()
+        let keep = bar
+        guard mode == .edit, let k = bar, var d = draft, change(&d, k) else { return }
+        document?.apply(d, name, piece: .keep)
+        bar = keep
+    }
+
+    /// The people of the chosen scene who can ride a coast, in the order the scene lists them.
+    var coastPeople: [String] {
+        sceneActors.filter { isPerson($0) && !isVehicle($0) && !isAnimal($0) }.map(\.name)
     }
 
     /// The chosen bar's action as written, and its bar.
@@ -583,7 +605,16 @@ struct TimelineAddMenu: View {
     var body: some View {
         Text("Add for \(row.name) at \(String(format: "%.1f", model.playHead)) s")
         Divider()
-        ForEach(ReelDraft.addVerbs(row.kind), id: \.self) { v in item(v) }
+        ForEach(verbs, id: \.self) { v in item(v) }
+    }
+
+    /// The row's verbs; a vehicle that doesn't roll (a sled, `moves_by: "still"`) has a person's row, so its coast is
+    /// added here (RM5b): any vehicle that doesn't fly can coast (FORMAT-2 §16.1).
+    private var verbs: [String] {
+        let base = ReelDraft.addVerbs(row.kind)
+        guard !base.contains("coast"), let a = model.sceneActors.first(where: { $0.name == row.name }),
+              model.isVehicle(a), !model.flies(a) else { return base }
+        return base + ["coast"]
     }
 
     @ViewBuilder private func item(_ v: String) -> some View {
@@ -624,6 +655,7 @@ struct TimelineAddMenu: View {
         case "stop": Button("Stop (Wait)") { model.addTimed(row, "stop") }
         case "park": Button("Park") { model.addTimed(row, "park") }
         case "fly": Button("Fly To… (click the stage)") { model.startTimedGoTo(row, "fly") }
+        case "coast": Button("Coast Down… (click the slope)") { model.startTimedGoTo(row, "coast") }
         default: EmptyView()
         }
     }
@@ -719,12 +751,67 @@ struct BarInspector: View {
                     .onChange(of: bar.index) { _, _ in commitWords(); syncWords(f) }      // keep what was typed for the last one
                     .onDisappear { commitWords() }
                 }
+                coastFields(bar)
                 wordsFields(row, bar)
                 if !f.kept.filter({ $0 != "caption" && $0 != "mark" }).isEmpty {
                     Text("Also written, and kept: " + f.kept.filter { $0 != "caption" && $0 != "mark" }.joined(separator: ", ")).font(.caption).foregroundStyle(.secondary)
                 }
                 Button("Delete Action") { model.deleteBar() }
                     .accessibilityIdentifier("maker.bar.delete")
+            }
+        }
+    }
+
+    /// A coast's slope (read only), riders (a switch for each person in the scene), where it ends and how (RM5b).
+    @ViewBuilder private func coastFields(_ bar: TimelineBar) -> some View {
+        let k = bar.index
+        if let d = model.draft, d.isCoast(model.selection, k) {
+            let c = d.coastFields(model.selection, k)
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text("Slope").frame(width: 80, alignment: .trailing).foregroundStyle(.secondary)
+                Text(c.down ?? "a written line").accessibilityIdentifier("maker.bar.slope")
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text("Riders").frame(width: 80, alignment: .trailing).foregroundStyle(.secondary)
+                    if model.coastPeople.isEmpty { Text("No people in the scene").foregroundStyle(.secondary) }
+                }
+                ForEach(model.coastPeople, id: \.self) { name in
+                    Toggle(name, isOn: Binding(get: { c.riders.contains(name) }, set: { on in
+                        var now = Set(c.riders)
+                        if on { now.insert(name) } else { now.remove(name) }
+                        model.editCoast(on ? "Add Rider" : "Remove Rider") { $0.setCoastRiders(model.selection, $1, now) }
+                    }))
+                    .padding(.leading, 88)
+                    .accessibilityIdentifier("maker.bar.rider.\(name)")
+                }
+            }
+            HStack(spacing: 8) {
+                Text("Ends").frame(width: 80, alignment: .trailing).foregroundStyle(.secondary)
+                Picker("Ends", selection: Binding(get: { c.cut }, set: { cut in
+                    model.editCoast(cut ? "Coast Ends With a Cut" : "Coast Ends at Rest") { $0.setCoastEnds(model.selection, $1, cut: cut) }
+                })) {
+                    Text("Rest").tag(false)
+                    Text("Cut").tag(true)
+                }
+                .labelsHidden()
+                .pickerStyle(.segmented)
+                .frame(width: 140)
+                .help("Rest slows to a stop; Cut is still going when the scene cuts away, so the coast must be the last thing in its scene")
+                .accessibilityIdentifier("maker.bar.ends")
+            }
+            HStack(spacing: 8) {
+                Text("To").frame(width: 80, alignment: .trailing).foregroundStyle(.secondary)
+                TextField("the foot", value: Binding(get: { c.to }, set: { v in
+                    guard let v else { model.editCoast("Coast to the Foot") { $0.setCoastTo(model.selection, $1, nil) }; return }
+                    guard v.isFinite else { NSSound.beep(); return }
+                    model.editCoast("Change Where the Coast Ends") { $0.setCoastTo(model.selection, $1, v) }
+                }), format: .number.precision(.fractionLength(0)))
+                    .textFieldStyle(.roundedBorder)
+                    .frame(width: 90)
+                    .multilineTextAlignment(.trailing)
+                    .help("An x on the slope where the run ends; empty is the foot")
+                    .accessibilityIdentifier("maker.bar.to")
             }
         }
     }

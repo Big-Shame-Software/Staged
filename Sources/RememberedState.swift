@@ -12,6 +12,20 @@ enum Remembered {
     static let frameKey = "staged.windowFrame"       // the window's frame, as a rect string
     static let sidebarKey = "staged.sidebarWidth"    // the sidebar's width, in points
     static let lengthsKey = "staged.lengths"         // [String: String]: shelf item id to the length chosen last (G2)
+    static let makerReelsKey = "staged.makerReels"   // [String]: paths of reels the maker opened or saved, newest first (RM5b)
+    static let makerReelsMax = 100
+
+    /// The reels the maker has used, newest first; a removed pack's stock stays if one of them uses it (D-0070).
+    static func makerReels() -> [String] { UserDefaults.standard.stringArray(forKey: makerReelsKey) ?? [] }
+
+    /// Notes a reel the maker opened or saved: first in the list, once, at most `makerReelsMax` kept.
+    static func noteMakerReel(_ url: URL) {
+        guard !muted, url.isFileURL else { return }
+        let path = url.standardizedFileURL.path
+        var list = makerReels().filter { $0 != path }
+        list.insert(path, at: 0)
+        UserDefaults.standard.set(Array(list.prefix(makerReelsMax)), forKey: makerReelsKey)
+    }
 
     /// Changes are saved only in a normal run. A self-test or an accessibility dump must not change the owner's state,
     /// and after a Debug reset nothing is saved until the app is launched again.

@@ -10,7 +10,9 @@ status: draft
 
 Written for the next version of Staged (unreleased) on macOS 27.0.1.
 
-A reel is a short piece made of scenes, played in order. You write a reel as a plain text file. Staged opens it and plays it, one scene at a time.
+A reel is a short piece made of scenes, played in order. A reel is a plain text file. Staged opens it and plays it, one scene at a time.
+
+The easiest way to start is the reel maker: choose **File ▸ New Reel**. [Making a reel in Staged](reel-maker.html) shows how. Writing the text by hand is for what the maker doesn't do, for the older `staging/1` look, or for having a language model write the reel.
 
 You can build a reel from any source: a silent film, a comic, a book, a family story, or something you made up. This guide uses a made-up example, and the examples in the app work the same way. Open **The Last Roll** under **Examples** to see a finished reel of three scenes. Read it beside this guide.
 

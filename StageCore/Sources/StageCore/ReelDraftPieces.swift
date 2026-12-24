@@ -109,6 +109,24 @@ extension ReelDraft {
         return setRaw(scene, k, key, v)
     }
 
+    /// Gives piece k of scene i the id `new`, and every coast of the scene that names the old id in `down` the new one,
+    /// as one edit (RM5b, FORMAT-2 §16). An empty id removes the id (as setPiece does) and leaves the coasts as written.
+    /// The other places that name a piece (a sit's or climb's `on`, a take's `what`, a start's `on`) are not changed.
+    @discardableResult
+    public mutating func renamePiece(_ scene: Int, _ k: Int, to new: String) -> Bool {
+        guard let p = piece(scene, k), p.isObject else { return false }
+        var d = self
+        guard d.setPiece(scene, k, "id", .string(new)) else { return false }
+        if let old = p.id, !old.isEmpty, !new.isEmpty, old != new {
+            for a in d.actions(scene) where HouseCoast.isCoast(a.verb ?? "") {
+                let path = Self.actionPath(scene, a.index)
+                if d.source.node(at: path + [.key("down")])?.string == old { d.source.set("down", .string(new), in: path) }
+            }
+        }
+        self = d
+        return true
+    }
+
     /// Writes a key of a piece, a new key placed in the format's order among the keys it has.
     @discardableResult
     mutating func setRaw(_ scene: Int, _ k: Int, _ key: String, _ v: ReelSource.Value) -> Bool {

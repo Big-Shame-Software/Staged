@@ -217,7 +217,7 @@ extension ReelMakerModel {
         let w = l.world(unit: u)
         let vehicle = isVehicle(a)
         let half = Double(width(of: a) / 2)
-        let target: ReelDraft.GoToTarget
+        var target: ReelDraft.GoToTarget
         // an animal only walks: it sits where it is and boards nothing, so a seat or a vehicle is ground to it
         switch l.goToTarget(w, actor: n, vehicle: vehicle || isAnimal(a), slop: l.viewBox.width / 300) {
         case .piece(let k)?: target = .seat(k)
@@ -227,6 +227,14 @@ extension ReelMakerModel {
         }
         if let k = goTo?.retarget {
             guard let old = d.actions(selection).first(where: { $0.index == k }), old.actor == n else { goTo = GoTo(); return }
+            if d.isCoast(selection, k) {     // a coast goes down a slope: the click picks a piece that has one (RM5b)
+                guard let p = l.slopePiece(w, slop: l.viewBox.width / 300) else {
+                    NSSound.beep()
+                    stageNote = "Click a slope for the coast, or press Esc."
+                    return
+                }
+                target = .slope(p)
+            }
             guard d.retarget(selection, k, target) else {
                 NSSound.beep()
                 let num = chosenActions.firstIndex(of: old).map { $0 + 1 } ?? 0
@@ -246,6 +254,7 @@ extension ReelMakerModel {
         case .road: name = "Drive To"
         case .seat: name = "Sit On \(d.actions(selection).last?.on ?? "Seat")"
         case .vehicle(let v): name = "Board \(v)"
+        case .slope: name = "Coast Down"
         }
         document?.apply(d, name, piece: .keep)
     }
@@ -255,6 +264,7 @@ extension ReelMakerModel {
         case "seat"?: return "seat"
         case "vehicle"?: return "vehicle"
         case "lane"?: return "point on the road"
+        case "slope"?: return "slope"
         default: return "point on the ground"
         }
     }

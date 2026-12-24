@@ -414,7 +414,8 @@ final class ReelMakerTimelineTests: XCTestCase {
 
     func testTheAddMenuOffersTheVerbsHouseReelsAcceptForEachKind() {
         XCTAssertEqual(ReelDraft.addVerbs(.animal), ["walk", "sit", "stand"])
-        XCTAssertEqual(ReelDraft.addVerbs(.vehicle), ["drive", "stop", "park", "say"])
+        XCTAssertEqual(ReelDraft.addVerbs(.vehicle), ["drive", "stop", "park", "coast", "say"])
+        XCTAssertFalse(ReelDraft.addVerbs(.flier).contains("coast"))
         XCTAssertTrue(ReelDraft.addVerbs(.person).contains("board"))
         for v in ReelDraft.addVerbs(.person) + ReelDraft.addVerbs(.vehicle) + ReelDraft.addVerbs(.flier) {
             let w = ReelDraft.resolved(v)
@@ -514,7 +515,9 @@ final class ReelMakerTimelineTests: XCTestCase {
     /// against the balloons the frame shows, and the scene's length against the player's (StageRunner), within 0.05 s.
     func testTheBarsMatchThePlayersClockForEveryBundledHouseReel() throws {
         var scenesChecked = 0, barsChecked = 0, balloonsChecked = 0, leftOut = 0
-        for url in ReelMakerTests.bundledHouseReels {
+        // and the sled's coasts (RM5b), which no bundled reel has
+        let coasts = HouseCoastTests.reels.appendingPathComponent("sl1-coast.reel")
+        for url in ReelMakerTests.bundledHouseReels + [coasts] {
             let name = url.lastPathComponent
             let d = try ReelDraft(data: try Data(contentsOf: url))
             let r = try HouseReel(path: url.path)

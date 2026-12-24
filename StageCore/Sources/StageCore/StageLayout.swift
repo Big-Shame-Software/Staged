@@ -112,11 +112,13 @@ public struct StageLayout {
         public var seat = false
         /// An actor that is a vehicle, for `board into`.
         public var vehicle = false
+        /// A piece whose drawing has a `slope` block, for a coast's `down` (RM5b).
+        public var slope = false
         let shapes: [Shape]
         struct Shape: Equatable { let path: CGPath; let stroke: CGFloat? }
 
-        init(thing: StageThing, rect: CGRect, ground: CGFloat, seat: Bool = false, vehicle: Bool = false, shapes: [Shape]) {
-            self.thing = thing; self.rect = rect; self.ground = ground; self.seat = seat; self.vehicle = vehicle; self.shapes = shapes
+        init(thing: StageThing, rect: CGRect, ground: CGFloat, seat: Bool = false, vehicle: Bool = false, slope: Bool = false, shapes: [Shape]) {
+            self.thing = thing; self.rect = rect; self.ground = ground; self.seat = seat; self.vehicle = vehicle; self.slope = slope; self.shapes = shapes
         }
     }
     /// The drawn pieces and actors, back to front (the order they are painted in).
@@ -166,6 +168,13 @@ public struct StageLayout {
     public func goToTarget(_ p: CGPoint, actor: String, vehicle: Bool, slop: CGFloat = 0) -> StageThing? {
         guard !vehicle else { return nil }
         return hit(p, slop: slop) { b in b.actor != actor && (b.seat || b.vehicle) }
+    }
+
+    /// The piece a coast's "click the slope" lands on at `p` (RM5b): the topmost piece there whose drawing has a slope
+    /// block; nil for anything else.
+    public func slopePiece(_ p: CGPoint, slop: CGFloat = 0) -> Int? {
+        if case .piece(let k)? = hit(p, slop: slop, only: { $0.slope && $0.piece != nil }) { return k }
+        return nil
     }
 
     /// The box of piece k of the scene, when it is drawn.
@@ -240,7 +249,7 @@ extension HouseReel {
             guard !rect.isNull, !shapes.isEmpty else { continue }
             let seat = k < n && p.pieceSeats.indices.contains(k) && p.pieceSeats[k]
             boxes.append(StageLayout.Box(thing: thing, rect: rect, ground: num(items[k]["y"]) ?? 0, seat: seat,
-                                         vehicle: vehicles.contains(k), shapes: shapes))
+                                         vehicle: vehicles.contains(k), slope: k < n && r.slope != nil, shapes: shapes))
         }
         var l = StageLayout(viewBox: f.viewBox, size: f.size, frame: p.template.frame, boxes: boxes)
         l.road = p.road.map { ($0.y0, $0.y1) }

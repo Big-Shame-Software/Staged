@@ -321,9 +321,10 @@ Source: M1 clips deck, question ease (owner: "the arm moves under the cloak not 
 People's poses ease over 0.4 s (D-0040); animals change at once, since `HouseAnimalPose` has no blend.
 Source: M1 design
 
-## [task] pack-saved-reel-uses: Tell the pack store which stock drawings saved reels use {area: Engine, tags: packs, opened: 2026-12-20}
+## [x] pack-saved-reel-uses: Tell the pack store which stock drawings saved reels use {area: Engine, tags: packs, status: done, closed: 2026-12-24}
 `PackStore.remove` keeps a stock drawing a saved reel uses only if its caller passes it in `savedReelUses`. The CLI passes none, as there is no reel maker yet. When the reel maker (chunk 6) saves reels, the app must collect their uses and pass them, or removing a pack could drop a drawing a saved reel needs.
 Source: P2 (D-0043)
+Closed: built in RM5b (D-0070): the Library passes the uses of the reels the maker opened or saved (last 100), Open Recent, the player's opened reels and open maker drafts; a reel Staged never opened isn't seen.
 
 ## [task] pack-needs-version: Compare a pack's `needs` with Staged's version {area: Engine, tags: packs, opened: 2026-12-20}
 `ReelPack.check` reads `needs` for its form only. The app should refuse, or mark, a pack that needs a newer Staged (G1). G1 doesn't yet: the shelf lists such a pack like any other.
@@ -544,9 +545,10 @@ No house verb moved riders down a slope. The owner chose "a new Staged move" for
 Closed: built in SL1 (D-0068): `coast` in house reels, the `slope` block read from drawings, `--check` problems and notes (HouseCoastTests). FORMAT-2's text waits for HouseStyle after the owner's yes.
 Source: SL1 brief; the PM, 2026-12-23
 
-## [idea] rm-coast-riders: The reel maker doesn't rename an actor inside a coast's riders {area: App, tags: reel-maker, house, opened: 2026-12-23}
+## [x] rm-coast-riders: The reel maker doesn't rename an actor inside a coast's riders {area: App, tags: reel-maker, house, status: done, closed: 2026-12-24}
 RM3's rename updates an actor's actions, a say's or give's `to`, `into`, `from`, `driver`, marks and the camera's `fit`, but not the names in a `coast`'s `riders` list (SL1), or a piece id in its `down`. After a rename, `--check` reports the old name. The maker keeps and lists a coast as written; it adds no coast itself. Left for the reel maker's next chunk, since RM4 owns those files now.
 Source: SL1
+Closed: built in RM5b (D-0070): a rename reaches `riders`, a piece rename reaches `down`, and a vehicle's + menu adds a coast.
 
 ## [idea] house-coast-legs: Riders on a sled sit as on a chair, legs hanging {area: Format, tags: house, motion, look, opened: 2026-12-23}
 `coast` seats riders in the house sit pose (D-0068), so their shins hang down past the sled's front edge and runners. A sled pose with the legs forward along the sled would be a new look for the owner; it needs no rig change, only joint values.
@@ -573,7 +575,7 @@ The timeline is made again for each new draft and check (kept while the text and
 Source: RM4
 
 ## [idea] rm4-pack-reopen: Opening a pack's reel in the reel maker a second time {area: App, tags: reel-maker, bug, opened: 2026-12-23}
-In RM4's runtime checks, a Debug launch with `--maker-open` on a reel inside a `.stagedreel` opened it once, but later launches with the same file didn't open a maker window (no log line, no error), while a copy of the pack under another folder name opened each time. Not looked into; may be the launch arguments meeting the window restored from the first time.
+In RM4's runtime checks, a Debug launch with `--maker-open` on a reel inside a `.stagedreel` opened it once, but later launches with the same file didn't open a maker window (no log line, no error), while a copy of the pack under another folder name opened each time. Not looked into; may be the launch arguments meeting the window restored from the first time. RM5b tried to reproduce it: eleven Debug launches opening a reel inside a copy of Plan 9's `.stagedreel` (two folder names, quit by SIGTERM, SIGKILL, AppleScript and `open -n`) each opened a maker window, so no cause was found and nothing changed. The window is never restorable for such a reel (`protectedName` is set before the window is made). Untested guesses: an earlier instance still running (a plain `open -a` then reuses it and drops the arguments), or an older build. Next time, note `pgrep -x Staged` before the launch.
 Source: RM4
 
 ## [idea] rm4-a11y-drag: Moving and resizing a bar without a mouse {area: App, tags: reel-maker, accessibility, opened: 2026-12-23}
@@ -616,3 +618,16 @@ Source: St-K
 ## [bug] export-check-ethan-frome-trailer: Ethan Frome's trailer fails the export check on every still {area: Export, tags: export, opened: 2026-12-24}
 `scripts/check-export.sh` with the pack swapped for Ethan Frome (a scratch copy): `stills: 27; worst mean 4.00 (u9@0.png), worst over32 7.308% (u9@0.png), worst over96 1.358% (u2@6.png)` / `export-stills: FAIL` on all 27. Two causes seen: the bridge cards' text is plum in the page and black in StageRender (`export-card-text-colour`); and in u2 and u9 WebKit's stills are 1 px shorter than StageRender's (1280×736 against 1280×737, 1280×752 against 753), so every still of those scenes fails on size. u14 is the same size. The app's byte-for-byte export comparison wasn't reached.
 Source: St-K
+
+## [idea] rm-piece-rename-refs: Renaming a piece leaves a sit's, climb's, take's and start's references stale {area: App, tags: reel-maker, opened: 2026-12-24}
+The reel maker's piece rename (RM2) changes only the piece's `id`; RM5b's `renamePiece` also updates coasts' `down`. A sit's or climb's `on`, a take's `what` and a start's `on` still name the old id, and `--check` reports them. Updating them is a change to RM2's behaviour, so it was left (a test locks in the sit `on` case today).
+Source: RM5b
+
+## [idea] rm-still-vehicle-row: A vehicle that doesn't roll gets a person's timeline row {area: App, tags: reel-maker, vehicles, opened: 2026-12-24}
+`ReelTimeline` gives a row the vehicle kind only when the drawing rolls, so a `moves_by: "still"` vehicle (a sled) has a person's row: its + menu offers walk, sit and the rest, and its waits are `stand`. RM5b adds **Coast Down…** to such a row in the app without changing the kind. Giving still vehicles their own row kind (coast, say, think, wait) would change RM4's wait verb for them.
+Source: RM5b
+
+## [idea] rm-stock-slope: No house stock drawing to coast on {area: Format, tags: house, reel-maker, opened: 2026-12-24}
+A new reel can't coast in the maker: no house stock drawing has a `slope`, and Ethan Frome's snowy slope and long sled are that reel's own drawings, which the maker's Library doesn't list. A stock hill with a slope and a stock sled (HouseStyle) would let anyone make a sled scene from **File ▸ New Reel**.
+Source: RM5b deck
+

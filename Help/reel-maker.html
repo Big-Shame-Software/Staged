@@ -14,8 +14,8 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 </style></head><body>
 <h1>Making a reel in Staged (first steps)</h1>
 <p>Written for the next version of Staged (unreleased) on macOS 27.0.1.</p>
-<p>The reel maker is a window for making and changing a house-style reel without writing its text by hand. This version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes the reel's title, which scenes there are and in what order, and each scene's place, time of day and name. It puts pieces on the stage (settings and interiors), and people, animals and vehicles, with where they start and where they go. A timeline sets when each action happens and how long it lasts.</p>
-<p>It doesn't yet set captions, cards or cameras. For those, edit the reel's text as <a href="make-your-own-reel.html">Make your own reel</a> describes. A later version adds them to this window.</p>
+<p>The reel maker is a window for making and changing a house-style reel without writing its text by hand. This version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes the reel's title, which scenes there are and in what order, and each scene's place, time of day and name. It puts pieces on the stage (settings and interiors), and people, animals and vehicles, with where they start and where they go. A timeline sets when each action happens and how long it lasts. It also sets the words on screen (cards, captions, horns, the credit and the rights notice) and the camera, with its moves.</p>
+<p>A few things are still written in the reel's text. <a href="make-your-own-reel.html">Make your own reel</a> describes it. <a href="limitations.html">Limitations</a> lists them.</p>
 <h2>Start a new reel</h2>
 <ol>
 <li>
@@ -92,7 +92,7 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 <li><strong>Change the place:</strong> choose one of the reel's places from <strong>Place</strong>. <strong>New Place</strong> adds a place with a street, a room or open country, by day, and uses it for this scene.</li>
 <li><strong>Change the time of day:</strong> choose from <strong>Time</strong>. <strong>The place's</strong> uses the place's own time; any other choice is for this scene only.</li>
 </ul>
-<p>For the rest of what a scene holds, such as captions, cards and cameras, edit the reel's text.</p>
+<p>Cards, captions and the camera are set in the <strong>Inspector</strong> and on the timeline. See <a href="#words-on-screen">Words on screen</a> and <a href="#the-camera">The camera</a>.</p>
 <h2>Putting things on the stage</h2>
 <p>The window has three columns: the scene list with the <strong>Library</strong> under it on the left, the stage with the play head and the scene's fields in the middle, and the <strong>Inspector</strong> on the right.</p>
 <h3>The Library</h3>
@@ -169,7 +169,7 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 </tbody>
 </table>
 <p>A band that is a line snaps the piece to it. A strip keeps the height you chose.</p>
-<p>A scene with no <code>camera</code> shows everything in it, so its picture changes shape as you add pieces. To hold the view still, give the scene a <code>camera</code> in the reel's text, as <a href="make-your-own-reel.html">Make your own reel</a> describes. Nothing is written to the reel as a band: the piece gets an <code>x</code> (its left edge) and a <code>y</code> (the line it stands on), as in a reel written by hand.</p>
+<p>A scene with no <code>camera</code> shows everything in it, so its picture changes shape as you add pieces. To hold the view still, give the scene a camera. See <a href="#the-camera">The camera</a>. Nothing is written to the reel as a band: the piece gets an <code>x</code> (its left edge) and a <code>y</code> (the line it stands on), as in a reel written by hand.</p>
 <h3>Choose, move and change a piece</h3>
 <ul>
 <li><strong>Choose:</strong> click a piece. It gets a dashed outline with corner handles. The topmost piece under the pointer is chosen. The outline is the window's own; it never appears in the reel, in the player or in an export.</li>
@@ -421,6 +421,149 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 <li>Move the play head half a second after Robin's balloon goes. Click <strong>+</strong> on Alex's row, choose <strong>Say…</strong>, and type the answer.</li>
 </ol>
 <p>You should see: Alex's bar starts half a second after Robin's say bar ends. The reel saves, passes the check and plays as timed.</p>
+<h2>Words on screen</h2>
+<p>Cards, captions and horns marks are the words and signs that aren't a balloon. Each change is one step for <strong>Edit ▸ Undo</strong> (<strong>⌘Z</strong>). Text you type is kept when you press <strong>Return</strong> or click away from the field. Text a field won't take beeps, and the field goes back to what is written.</p>
+<h3>The scene and reel inspector</h3>
+<p>With no piece or person chosen (press <strong>Escape</strong> to let go), the <strong>Inspector</strong> shows two tabs:</p>
+<ul>
+<li><strong>Scene:</strong> the chosen scene's <strong>Card</strong>, <strong>Captions</strong>, <strong>Marks</strong> and <strong>Camera</strong>. (The camera is in <a href="#the-camera">The camera</a>.)</li>
+<li><strong>Reel:</strong> the reel's <strong>Credit</strong>, <strong>Opening card</strong> and <strong>Rights notice</strong>.</li>
+</ul>
+<p>Fields that take a length of text show a count, such as "12 of 200". The count turns red when the text is too long.</p>
+<p>The timeline has four rows under the actors' rows: <strong>Cards</strong>, <strong>Captions</strong>, <strong>Marks</strong> and <strong>Camera</strong>. Each has a <strong>+</strong> menu. Click an item to choose it; the <strong>Inspector</strong> shows it and scrolls to it. An item the reel leaves out is a thin red mark with a warning sign, and the <strong>Inspector</strong> says "Not shown: the check says why."</p>
+<h3>A scene's card</h3>
+<p>A card is a full-frame title that shows before its scene.</p>
+<ol>
+<li>
+<p>Choose the scene. In the <strong>Inspector</strong>, on <strong>Scene</strong>, click <strong>Add Card</strong>. Or click <strong>+</strong> on the <strong>Cards</strong> row and choose <strong>Add Card</strong>.</p>
+<p>You should see: a <strong>Title</strong> field, filled with the scene's name (or its id, when it has no name), and a <strong>Cards</strong> row item named "Card" at the start of the scene.</p>
+</li>
+<li>
+<p>Change <strong>Title</strong>. To add a line under it, click <strong>Add Line</strong> and type in the new line. A card has up to three.</p>
+</li>
+<li>Set <strong>Seconds</strong>, or leave it empty for the default of 4 seconds. <strong>Default</strong> empties it again.</li>
+<li>Click <strong>Remove Card</strong> to take the card out.</li>
+</ol>
+<p>On the timeline, drag the right end of the card's item to change how long it shows. A card comes before its scene, so it can't be dragged to another time.</p>
+<h3>The opening card, the credit and the rights notice</h3>
+<p>The opening card shows before the first scene.</p>
+<ol>
+<li>
+<p>Click the <strong>Reel</strong> tab. Under <strong>Opening card</strong>, click <strong>Add Opening Card</strong>. (The <strong>+</strong> menu on the <strong>Cards</strong> row also has <strong>Add Opening Card</strong>, for the first scene only.)</p>
+<p>You should see: a card with the reel's title, and an "Opening" item at the start of the <strong>Cards</strong> row.</p>
+</li>
+<li>
+<p>Edit its <strong>Title</strong>, lines and <strong>Seconds</strong> as for a scene's card.</p>
+</li>
+<li>Type who made the reel in <strong>Credit</strong>.</li>
+<li>Type who owns what in <strong>Rights notice</strong>. The notice shows under the opening card's lines.</li>
+</ol>
+<p><strong>Credit</strong> and <strong>Rights notice</strong> are the reel's own. An empty field takes its text out of the reel.</p>
+<h3>Captions</h3>
+<p>A caption is a line of words in a band along the bottom of the picture.</p>
+<ol>
+<li>Move the play head to where the caption starts.</li>
+<li>Click <strong>Add Caption at Play Head…</strong> on <strong>Scene</strong>, or click <strong>+</strong> on the <strong>Captions</strong> row and choose it.</li>
+<li>
+<p>Type the words under "What does the caption say?" and click <strong>Add</strong>.</p>
+<p>You should see: a caption item on the <strong>Captions</strong> row, starting at the play head, and a <strong>Caption 1</strong> block in the <strong>Inspector</strong>.</p>
+</li>
+</ol>
+<p>A caption shows for its reading time until you set <strong>Seconds</strong>. Its fields are <strong>At</strong> (when it starts, in seconds into the scene), <strong>Seconds</strong> and a <strong>Sound: shown in square brackets</strong> switch, which draws it in italics in square brackets, as a sound in a film's captions. Click the trash button to remove it.</p>
+<p>On the timeline, drag a caption's item to change when it starts, or its right end to change how long it shows. It starts inside its scene and before the scene's actions end.</p>
+<h3>An action's own caption</h3>
+<p>An action can carry a caption that shows for as long as the action lasts.</p>
+<ol>
+<li>Click an action's bar on its row.</li>
+<li>Type in <strong>Caption</strong> in the <strong>Inspector</strong>. Empty it to take the caption out.</li>
+</ol>
+<p>You should see: a lighter item on the <strong>Captions</strong> row, the length of the bar. It moves and changes length with its action. To move it, drag the action's bar. The <strong>Inspector</strong> for the caption has <strong>Choose Action</strong> and <strong>Remove Caption</strong>.</p>
+<p>There is no <strong>Caption</strong> field for a say or a think, which show their own words, or for an offstage voice.</p>
+<h3>Horns</h3>
+<p>Horns are the in-the-moment callout for a bigoted line: two small red horns on the speaker's head. They tell the viewer that the words are the speaker's, not the film's. They follow the head in every pose.</p>
+<p>Only a person with a house head can wear them. A scene with no such person has no horns menu items; it says "No person with a head in this scene".</p>
+<ul>
+<li><strong>On a time:</strong> on <strong>Scene</strong>, under <strong>Marks</strong>, choose <strong>Add Horns at Play Head…</strong> and then a person. Or click <strong>+</strong> on the <strong>Marks</strong> row and choose <strong>Horns on</strong> a name. The mark starts at the play head and lasts 3 seconds, or until the scene's actions end. Its fields are <strong>Person</strong>, <strong>From</strong> and <strong>To</strong>; an empty <strong>To</strong> runs to the scene's end.</li>
+<li><strong>On an action:</strong> click the person's action bar and switch on <strong>Horns: a mark on the head while this lasts</strong>.</li>
+</ul>
+<p>A mark written as <code>devil-ears</code> or <code>anti-halo</code> is read as horns. It shows as "devil-ears (read as horns)" and is kept as written until you turn it off. A mark with any other word isn't a mark; the <strong>Inspector</strong> says "(not a mark)" and keeps it.</p>
+<h3>What it won't do</h3>
+<ul>
+<li>A card shows for 0.5 to 60 seconds. A title is up to 160 characters, and a card has up to 3 lines of 80 characters each. A title can't be empty.</li>
+<li>A caption is up to 200 characters and can't be empty. It starts at 0 to 3600 seconds, and lasts 0.1 to 3600 seconds.</li>
+<li>A rights notice is up to 400 characters.</li>
+<li>A card isn't dragged to another time. The line under the stage says "A card comes before its scene; drag its end to change how long it shows." A card shows for 0.5 to 60 seconds when you drag its end; any other length gets "A card shows for 0.5 to 60 seconds."</li>
+<li>A caption or mark that rides on an action can't be moved or resized by itself. The line says "It rides on its action: drag the action's bar to move it."</li>
+<li>A caption can't start before its scene, or at or after the end of its actions. A mark has to stay inside its scene. The line under the stage says so.</li>
+<li>A mark can't end at or before its start.</li>
+<li>A say or a think has no <strong>Caption</strong> field, because a caption on one isn't shown. An offstage voice has none either, and can't wear horns, because it has no head in the picture. A person with no house head, an animal or a vehicle has no <strong>Horns</strong> switch.</li>
+<li>Horns are the only mark the maker adds.</li>
+<li>An item the reel leaves out can't be moved or resized, because it takes no time.</li>
+<li>A drag is refused with a beep while the <strong>Check</strong> list is catching up.</li>
+</ul>
+<h3>Example</h3>
+<ol>
+<li>In a scene with Robin and no card, press <strong>Escape</strong> so nothing is chosen. Move the play head to 2 seconds.</li>
+<li>Click <strong>+</strong> on the <strong>Captions</strong> row and choose <strong>Add Caption at Play Head…</strong>. Type "A door shuts." and click <strong>Add</strong>.</li>
+<li>On the <strong>Captions</strong> row, drag the right end of the new item to 5 seconds. On the <strong>Scene</strong> tab, switch on <strong>Sound: shown in square brackets</strong>.</li>
+<li>
+<p>On <strong>Scene</strong>, click <strong>Add Card</strong>. Change <strong>Title</strong> to "Morning". Click <strong>Add Line</strong> and type "A June street".</p>
+<p>You should see: the card's 4 seconds at the start of the timeline, and the caption's item moved along with the rest of the scene, from 6 to 9 seconds. The ruler counts from the start of the card; the caption's <strong>At</strong> is still 2, the seconds into the scene.</p>
+</li>
+<li>
+<p>Click the <strong>Reel</strong> tab. Type "Made at home" in <strong>Credit</strong> and click away.</p>
+</li>
+<li>Click <strong>Play</strong>.</li>
+</ol>
+<p>You should see: a card reading "Morning" and "A June street", then the scene, with "[A door shuts.]" along the bottom from 2 to 5 seconds into the scene. <strong>Edit ▸ Undo</strong> takes each step back in turn.</p>
+<h2>The camera</h2>
+<p>A scene's camera sets what part of the set the picture shows. A scene with no camera shows everything in it. A camera move changes the camera during the scene.</p>
+<h3>The camera</h3>
+<p>On <strong>Scene</strong>, under <strong>Camera</strong>, a line shows the camera at the play head as "Now:" and three numbers: x, y and width, in the reel's units.</p>
+<ul>
+<li><strong>No camera:</strong> the <strong>Inspector</strong> says "No camera: the scene is framed as drawn." Click <strong>Add Camera</strong>. A camera's picture is always 16:9, and a scene with no camera is framed to fit what is in it, so the picture's shape can change. The new camera holds everything the scene showed at its start, with the ground where it was; what is added is sky above, or a little at each side.</li>
+<li><strong>A camera of numbers:</strong> fields <strong>X</strong>, <strong>Y</strong> and <strong>W</strong> change it. <strong>W</strong>, the width, is at least 10. The numbers are kept as whole units.</li>
+<li><strong>A camera that fits</strong> (<code>fit</code>, a list of names): the <strong>Inspector</strong> shows "Fits:" and the names, with <strong>Use Numbers</strong>. It asks "Use numbers for the camera?" and says "This replaces the camera's fit with its view at the start of the scene." Click <strong>Use Numbers</strong> to go on or <strong>Cancel</strong> to keep the fit. The <strong>X</strong>, <strong>Y</strong> and <strong>W</strong> fields aren't offered for a fit camera.</li>
+</ul>
+<h3>Camera moves</h3>
+<p>A camera move eases the camera from where it is to a new view.</p>
+<ol>
+<li>Move the play head to where the move starts.</li>
+<li>
+<p>Click <strong>Add Camera Move at Play Head</strong> on <strong>Scene</strong>, or click <strong>+</strong> on the <strong>Camera</strong> row and choose it.</p>
+<p>You should see: a "pan" item on the <strong>Camera</strong> row, and a <strong>Move 1</strong> block in the <strong>Inspector</strong>. The move starts at the play head, lasts up to 4 seconds, and ends with the camera moved right by half its width.</p>
+</li>
+<li>
+<p>Change <strong>At</strong>, <strong>Seconds</strong>, <strong>To X</strong>, <strong>To Y</strong> and <strong>To W</strong> in the block to set where it ends. <strong>To W</strong> is at least 10. <strong>Seconds</strong> is 0.1 to 3600.</p>
+</li>
+</ol>
+<p>Click the trash button to remove a move.</p>
+<h3>On the timeline</h3>
+<p>The <strong>Camera</strong> row shows each move as a bar from its start to its end. Drag the bar to change when it starts, or its right end to change how long it takes. The play head and other bars' ends pull the drag in.</p>
+<h3>The stage follows the play head</h3>
+<p>Click or drag the time ruler, or play the reel, and the stage shows the camera at that moment, part way through a move, and the "Now:" line follows. The stage is drawn the way the player draws it.</p>
+<h3>What it won't do</h3>
+<ul>
+<li>A camera move needs a camera. When the scene has none, <strong>Add Camera Move at Play Head</strong> adds one in the same step, as <strong>Add Camera</strong> does. <strong>Edit ▸ Undo</strong> takes both back.</li>
+<li>House reels have no cuts between shots, only moves. A <code>shots</code> entry that is a cut stays in the reel's text, and the <strong>Inspector</strong> says "A cut, which house reels don't play; kept." It can be removed, but not edited.</li>
+<li>A camera move can't start before its scene, or at or after the end of its actions. It lasts 0.1 to 3600 seconds. The line under the stage says so.</li>
+<li><strong>Use Numbers</strong> replaces a fit camera: its <code>fit</code> list becomes the numbers of its view at the start of the scene. <strong>Edit ▸ Undo</strong> brings it back.</li>
+<li>There is no room for a move when the play head is at the end of the scene: the line says "There's no room for a camera move at the play head: move it earlier in the scene."</li>
+</ul>
+<h3>Example</h3>
+<ol>
+<li>Choose a scene with no camera and no card. Move the play head to 1 second.</li>
+<li>
+<p>On <strong>Scene</strong>, under <strong>Camera</strong>, click <strong>Add Camera Move at Play Head</strong>.</p>
+<p>You should see: a camera, "Now:" numbers, and a "pan" item on the <strong>Camera</strong> row from 1 second.</p>
+</li>
+<li>
+<p>In the <strong>Move 1</strong> block, set <strong>To X</strong> to a larger number than the camera's <strong>X</strong>.</p>
+</li>
+<li>Drag the pan item's right end to 5 seconds.</li>
+<li>Drag the play head along the ruler, then click <strong>Play</strong>.</li>
+</ol>
+<p>You should see: the stage's view slide as you drag the play head, and the same slide when the scene plays.</p>
 <h2>The Check list</h2>
 <p>The <strong>Check</strong> list under the stage is the check <code>StageRender --check</code> makes, using the drawings on this Mac. It runs again after every change. On a long reel it takes a few seconds, and the stage shows <strong>Drawing…</strong> until it's done.</p>
 <ul>

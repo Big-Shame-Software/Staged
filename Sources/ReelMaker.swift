@@ -186,13 +186,34 @@ final class ReelMakerModel: ObservableObject {
     @Published var sceneNameText = ""
     private var sceneNameIndex = 0
     /// The chosen piece of the chosen scene (RM2), by its place in the scene's `pieces`; its name as typed.
-    @Published var piece: Int? = nil { didSet { if piece != nil, actor != nil { actor = nil } } }
+    @Published var piece: Int? = nil { didSet { if piece != nil, actor != nil { actor = nil }; if piece != nil, word != nil { word = nil } } }
     @Published var pieceIDText = ""
     private var pieceIDTarget: (scene: Int, piece: Int)? = nil
     /// The chosen actor of the chosen scene (RM3), by name; never at the same time as a piece. Its name as typed.
-    @Published var actor: String? = nil { didSet { if actor != nil, piece != nil { piece = nil }; if actor != oldValue { goTo = nil; bar = nil } } }
+    @Published var actor: String? = nil { didSet { if actor != nil, piece != nil { piece = nil }; if actor != nil, word != nil { word = nil }; if actor != oldValue { goTo = nil; bar = nil } } }
     /// The chosen bar of the timeline (RM4): an action of the chosen actor, by its place in the scene's `actions`.
-    @Published var bar: Int? = nil
+    @Published var bar: Int? = nil { didSet { if bar != nil, word != nil { word = nil } } }
+    /// The chosen item of the timeline's words and camera rows (RM5a): never at the same time as a piece, an actor or a
+    /// bar. Choosing one of those lets it go.
+    @Published var word: TimelineItem.What? = nil {
+        didSet {
+            guard word != nil else { return }
+            if piece != nil { piece = nil }
+            if actor != nil { actor = nil }
+            if bar != nil { bar = nil }
+        }
+    }
+    /// Which tab the inspector shows when nothing else is chosen: the scene's words and camera, or the reel's.
+    enum InspectorTab: String { case scene, reel }
+    @Published var inspectorTab: InspectorTab = .scene
+    /// A caption from the timeline's add menu, waiting for its words: the scene time it will start at.
+    @Published var captionPrompt: Double? = nil
+    /// The camera's "Use Numbers" asks first.
+    @Published var confirmNumbers = false
+    /// The inspector's typed fields that hold text of their own (RM5a): each turns its text into an edit when the
+    /// model commits text (before a save, a close, another scene or any other edit).
+    var pendingCommits: [String: (token: UUID, run: () -> Void)] = [:]
+    private var committingFields = false
     /// The timeline's zoom, in points a second; nil fits the scene to the panel's width.
     @Published var timelineZoom: Double? = nil
     /// A say or think from the timeline's add menu, waiting for its words.
@@ -237,6 +258,7 @@ final class ReelMakerModel: ObservableObject {
         selection = 0
         piece = nil
         actor = nil
+        word = nil
         playHead = 0
         syncText()
         recheck()
@@ -258,6 +280,11 @@ final class ReelMakerModel: ObservableObject {
 
     /// Turns typed text into edits (two, each undoable, when both changed).
     func commitText() {
+        if !committingFields {
+            committingFields = true
+            for c in Array(pendingCommits.values) { c.run() }
+            committingFields = false
+        }
         guard let d = draft else { return }
         let title = titleText, name = sceneNameText, at = sceneNameIndex
         if title != d.title { editNow("Change Reel Title") { $0.setTitle(title) } }
@@ -283,6 +310,7 @@ final class ReelMakerModel: ObservableObject {
         selection = i
         piece = nil
         actor = nil
+        word = nil
         stageNote = nil
         playHead = 0
         syncText()
@@ -305,6 +333,7 @@ final class ReelMakerModel: ObservableObject {
         case .index(let k): piece = k
         case .actor(let n): actor = n
         }
+        if selection != before || (word != nil && !wordStillThere(old, before, d)) { word = nil }
         if let k = piece, d.piece(selection, k) == nil { piece = nil }
         if let n = actor, d.actor(selection, n) == nil { actor = nil }
         // a chosen bar is named by its place in the list: any change to the list lets it go (an edit from the timeline
@@ -475,6 +504,7 @@ final class ReelMakerModel: ObservableObject {
     /// The scene a check line is about, chosen (Edit).
     func selectProblem(_ line: String) {
         if selectProblemPiece(line) || selectProblemActor(line) { return }
+        if selectWordProblem(line) { return }
         guard let i = draft?.scene(forProblem: line) else { return }
         mode = .edit
         choose(i)
@@ -897,6 +927,16 @@ extension ReelMakerDocument {
     /// bar n (from 1) to start at <start> seconds, `--maker-bar-resize <actor> <n> <seconds>` drags its end,
     /// `--maker-bar-choose <actor> <n>` chooses it, `--maker-zoom <points a second>` zooms the timeline, and `--maker-bar-add <actor> <verb> <at> <words or ->` adds one
     /// at that time from the add menu (`-`: one that needs a click, which Go to then waits for), in the same order.
+    /// RM5a: `--maker-inspector <scene|reel>` shows that tab; `--maker-card <title> <seconds or ->` and
+    /// `--maker-card-line <text>` make or change the chosen scene's card, `--maker-opening <title> <seconds or ->` and
+    /// `--maker-opening-line <text>` the opening card, `--maker-credit <text>` and `--maker-rights <text>` the reel's;
+    /// `--maker-caption <at> <text>` adds a caption at that scene time, `--maker-caption-sound <n>` (from 1) turns its
+    /// sound on; `--maker-action-caption <actor> <n> <text>` and `--maker-action-horns <actor> <n>` write that bar's
+    /// own caption and horns, `--maker-horns <actor> <from> <to>` adds a horns mark; `--maker-camera <x> <y> <w>` writes
+    /// the scene's camera, `--maker-pan <at> <seconds> <x> <y> <w>` adds a camera move (at is scene time);
+    /// `--maker-item-choose <captions|marks|camera|cards> <n>`, `--maker-item-move <row> <n> <start>` (the play head's
+    /// clock) and `--maker-item-resize <row> <n> <length>` choose and drag that row's item n (from 1). All run in the
+    /// order given, with the others.
     private static var argumentsApplied = false
     static func applyLaunchArguments() {
         // SwiftUI may make the App more than once; the arguments make one document
@@ -918,7 +958,8 @@ extension ReelMakerDocument {
                 if let r = value("--maker-remove"), let n = Int(r) { m.piece = n - 1; m.deleteChosen() }
                 // the stage's steps, in the order given (RM2's adds and pick; RM3's Go to clicks and more)
                 enum Op { case add(String, String, String), pick(Double, Double), goTo(Double, Double), goToOn, sitHere, at(Double),
-                         barMove(String, Int, Double), barResize(String, Int, Double), barChoose(String, Int), barAdd(String, String, Double, String) }
+                         barMove(String, Int, Double), barResize(String, Int, Double), barChoose(String, Int), barAdd(String, String, Double, String),
+                         word(String, [String]) }
                 var ops: [Op] = []
                 for (i, x) in a.enumerated() {
                     switch x {
@@ -935,7 +976,8 @@ extension ReelMakerDocument {
                     case "--maker-bar-choose" where a.count > i + 2: if let n = Int(a[i + 2]) { ops.append(.barChoose(a[i + 1], n)) }
                     case "--maker-bar-add" where a.count > i + 4:
                         if let t = Double(a[i + 3]) { ops.append(.barAdd(a[i + 1], a[i + 2], t, a[i + 4])) }
-                    default: break
+                    default:
+                        if let n = ReelMakerModel.wordArgumentArity[x], a.count > i + n { ops.append(.word(x, Array(a[(i + 1)...(i + n)]))) }
                     }
                 }
                 let saveAs = value("--maker-save-as")
@@ -969,6 +1011,7 @@ extension ReelMakerDocument {
                             if let (row, b) = m.barRef(who, n) { m.resizeBar(row, b, to: t) } else { debugLog("maker: no bar \(who) \(n)") }
                             debugLog("maker: bar resize \(who) \(n) to \(t): \(m.stageNote ?? "done")")
                         case .barChoose(let who, let n): if let (row, b) = m.barRef(who, n) { m.chooseBar(row, b) }
+                        case .word(let flag, let args): m.runWordArgument(flag, args)
                         case .barAdd(let who, let verb, let t, let text):
                             if let row = m.sceneTimeline.row(who) {
                                 m.playHead = t

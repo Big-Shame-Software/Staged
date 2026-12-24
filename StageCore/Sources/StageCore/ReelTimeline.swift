@@ -47,11 +47,54 @@ public struct TimelineRow: Equatable {
     public let bars: [TimelineBar]
 }
 
+/// One thing the scene's words and camera put on the timeline (RM5a, D-0069): the opening or a scene's card, a caption,
+/// a mark or a camera move, whether it is written on its own or rides on an action.
+public struct TimelineItem: Equatable {
+    public enum What: Equatable {
+        case opening, card
+        /// A scene's `captions` entry, by its place in that list.
+        case caption(Int)
+        /// A caption riding on an action: the action's place in the scene's `actions`.
+        case actionCaption(Int)
+        case mark(Int)
+        case actionMark(Int)
+        case pan(Int)
+    }
+    public let what: What
+    /// When it starts and ends, on the play head's clock (the opening and the scene's card come first), as bars do.
+    public let t0: Double, t1: Double
+    /// False when the loader leaves it out: it takes no time and is drawn as a mark at its place.
+    public let kept: Bool
+    /// Whether its length is written (a card's or a caption's `seconds`, a mark's `to`, a camera move's `seconds`).
+    public let written: Bool
+    /// What it is in a few words ("Opening", "Card", a caption's text, "horns on vincent", "pan to 900, 1100, 1400").
+    public let label: String
+    public var length: Double { t1 - t0 }
+    /// Whether dragging it changes when it starts (a caption, a mark, a camera move; a card comes before its scene, and
+    /// what rides on an action goes with the action).
+    public var movable: Bool {
+        switch what { case .caption, .mark, .pan: return true; default: return false }
+    }
+    /// Whether dragging its end changes how long it lasts.
+    public var resizable: Bool {
+        switch what { case .opening, .card, .caption, .mark, .pan: return true; default: return false }
+    }
+}
+
+/// One of the four rows under the actors': cards, captions, marks, the camera.
+public struct TimelineExtraRow: Equatable {
+    public enum Kind: String { case cards, captions, marks, camera }
+    public let kind: Kind
+    public let items: [TimelineItem]
+}
+
 /// A scene's timeline: its rows, the time before its own clock starts, and its length on the play head's clock.
 public struct SceneTimeline: Equatable {
     public let lead: Double
     public let length: Double
     public let rows: [TimelineRow]
+    /// Always four rows when the timeline is made by `ReelDraft.timeline`: cards, captions, marks, camera.
+    public var extras: [TimelineExtraRow] = []
     public static let empty = SceneTimeline(lead: 0, length: 1, rows: [])
     public func row(_ name: String) -> TimelineRow? { rows.first { $0.name == name } }
     /// The bar for action k of the scene's `actions`, and its row.
@@ -145,7 +188,9 @@ extension ReelDraft {
             if !bars.isEmpty { rows.append(TimelineRow(name: name, kind: .voice, bars: bars)) }
         }
         let length = reel.map { _ in max(1, reel!.duration(scene: k)) } ?? 1
-        return SceneTimeline(lead: lead, length: drawn == nil ? 1 : length, rows: rows)
+        var tl = SceneTimeline(lead: lead, length: drawn == nil ? 1 : length, rows: rows)
+        tl.extras = extraRows(scene, reel: reel, drawn: drawn, base: tl)
+        return tl
     }
 
     /// An offstage voice's say or think: how long it lasts, as the loader reads it (nil: left out).
@@ -499,5 +544,250 @@ extension ReelDraft {
         let w = (f["verb"]?.string ?? "").lowercased().trimmingCharacters(in: .whitespaces)
         return ActionFields(seconds: f["seconds"]?.number, text: Self.textVerbs.contains(w) ? f["text"]?.string : nil,
                             kept: (f.members ?? []).map(\.key).filter { !shown.contains($0) })
+    }
+}
+
+// MARK: words and camera (RM5a, D-0069)
+
+extension HouseReel {
+    /// The camera as drawn at scene time `t` (the scene's own clock, after the lead): the latest camera move that has
+    /// started, part way along its ease or at its end; before the first, the scene's camera as it frames the scene
+    /// then, worked out as `shots` works out where a move starts (a layout of the scene without its moves: the view's
+    /// left, its top below the header band, its width). x, y and w, as a camera is written. Nil for a scene that isn't
+    /// drawn.
+    public func camera(scene i: Int, t: Double) -> (x: Double, y: Double, w: Double)? {
+        guard plans.indices.contains(i), t.isFinite else { return nil }
+        let s = max(0, t)
+        if let c = Self.panCamera(plans[i], s) { return (Double(c.x), Double(c.y), Double(c.w)) }
+        guard let f = try? Self.render(plans[i], t: s, recipes: recipes, layoutOnly: true, pans: false) else { return nil }
+        return (Double(f.viewBox.minX), Double(f.viewBox.minY + 30), Double(f.viewBox.width))
+    }
+}
+
+extension HouseReel {
+    /// The camera to write into a scene that has none, so that writing it changes nothing but the frame's shape: the
+    /// smallest 16:9 view that holds the whole of the view drawn at the scene's start, with its bottom on the old bottom
+    /// (the ground stays where it is and any extra shows as more sky). A written camera `{x, y, w}` views
+    /// `(x, y - 30, w, w * 9 / 16 + 30)`: the 30 units above `y` are the header band, so the drawn part is `y` to
+    /// `y + w * 9 / 16`. Whole units: x and y round down and w up, so the view never shrinks. Nil for a scene that has a
+    /// camera (or isn't drawn).
+    public func framingCamera(scene i: Int) -> (x: Double, y: Double, w: Double)? {
+        guard plans.indices.contains(i), !plans[i].hasCamera,
+              let f = try? Self.render(plans[i], t: 0, recipes: recipes, layoutOnly: true, pans: false) else { return nil }
+        let x = Double(f.viewBox.minX), w = Double(f.viewBox.width)
+        let top = Double(f.viewBox.minY) + 30, bottom = Double(f.viewBox.maxY)
+        let hc = bottom - top
+        guard w > 0, hc > 0 else { return nil }
+        // whole units, so the view never shrinks on any side: the left edge rounds down and the right edge up (w is then
+        // the difference, rounded up), y is worked out from that w and rounds so the bottom is at or below the old one
+        // (by under a unit), and a view too short for that is widened a unit at a time
+        let wide = max(w, hc * 16 / 9)
+        let left = x - (wide - w) / 2
+        let rx = (left - 1e-9).rounded(.down)
+        var rw = ((left + wide) - 1e-9).rounded(.up) - rx
+        var ry = (bottom - rw * 9 / 16 - 1e-9).rounded(.up)
+        while ry > top + 1e-9, rw < wide + 8 { rw += 1; ry = (bottom - rw * 9 / 16 - 1e-9).rounded(.up) }
+        return (rx, ry, rw)
+    }
+}
+
+extension ReelDraft {
+    /// The four rows under the actors': what the scene's words and camera put on its clock. Their times are the
+    /// player's own, read from the plan the frame is drawn from (each entry the loader kept carries the place in the text
+    /// it came from); an entry the loader leaves out is a mark at its written time, kept false.
+    func extraRows(_ scene: Int, reel: HouseReel?, drawn: Int?, base tl: SceneTimeline) -> [TimelineExtraRow] {
+        let k = drawn ?? -1
+        let plan: HouseReel.Plan? = (reel?.plans.indices.contains(k) ?? false) ? reel!.plans[k] : nil
+        let lead = plan == nil ? 0 : tl.lead
+        let end = plan?.duration ?? 0
+        let all = actions(scene)
+        func at(_ t: Double?) -> Double { plan == nil ? 0 : lead + min(max(0, t ?? 0), end) }
+        func barStart(_ a: Int) -> Double {
+            guard plan != nil, let (row, b) = tl.bar(index: a) else { return plan == nil ? 0 : lead }
+            return row.bars[b].t0
+        }
+        func actionIndex(_ ai: Int, _ n: Int) -> Int? {
+            guard let p = plan, p.actors.indices.contains(ai) else { return nil }
+            let own = all.filter { $0.actor == p.actors[ai].name }
+            return own.indices.contains(n - 1) ? own[n - 1].index : nil
+        }
+        func g(_ x: Double?) -> String { x.map { ReelSource.number(($0 * 10).rounded() / 10) } ?? "?" }
+        func ordered(_ items: [TimelineItem]) -> [TimelineItem] {
+            items.enumerated().sorted { ($0.element.t0, $0.offset) < ($1.element.t0, $1.offset) }.map(\.element)
+        }
+
+        // cards: the reel's opening (on the first drawn scene), then the scene's card
+        var cards: [TimelineItem] = []
+        if let p = plan, k == 0, let o = p.opening {
+            cards.append(TimelineItem(what: .opening, t0: 0, t1: o.seconds, kept: true, written: source.root["opening"]?["seconds"] != nil, label: "Opening"))
+        } else if source.root["opening"] != nil, reel?.plans.first?.opening == nil, plan != nil ? k == 0 : (scene == 0 && !(reel.map { !$0.plans.isEmpty } ?? false)) {
+            cards.append(TimelineItem(what: .opening, t0: 0, t1: 0, kept: false, written: source.root["opening"]?["seconds"] != nil, label: "Opening"))
+        }
+        if let cn = source.node(at: Self.cardPath(scene)) {
+            if let p = plan, let c = p.card {
+                let t0 = p.opening?.seconds ?? 0
+                cards.append(TimelineItem(what: .card, t0: t0, t1: t0 + c.seconds, kept: true, written: cn["seconds"] != nil, label: "Card"))
+            } else {
+                cards.append(TimelineItem(what: .card, t0: lead, t1: lead, kept: false, written: cn["seconds"] != nil, label: "Card"))
+            }
+        }
+
+        // captions: the scene's own and the ones riding on actions
+        var caps: [TimelineItem] = [], capSeen = Set<Int>(), ridingSeen = Set<Int>()
+        let written = captions(scene)
+        for c in plan?.captions ?? [] {
+            if let r = c.rider, let a = actionIndex(r.actor, r.n) {
+                caps.append(TimelineItem(what: .actionCaption(a), t0: lead + c.t0, t1: lead + c.t1, kept: true,
+                                         written: fields(scene, a)["seconds"] != nil, label: c.text))
+                ridingSeen.insert(a)
+            } else if c.rider == nil, let i = c.source, written.indices.contains(i) {
+                caps.append(TimelineItem(what: .caption(i), t0: lead + c.t0, t1: lead + c.t1, kept: true, written: written[i].seconds != nil, label: c.text))
+                capSeen.insert(i)
+            }
+        }
+        for c in written where !capSeen.contains(c.index) {
+            let t = at(c.at)
+            caps.append(TimelineItem(what: .caption(c.index), t0: t, t1: t, kept: false, written: c.seconds != nil, label: c.text ?? "Caption"))
+        }
+        for a in all where !ridingSeen.contains(a.index) && fields(scene, a.index)["caption"] != nil {
+            let t = barStart(a.index)
+            caps.append(TimelineItem(what: .actionCaption(a.index), t0: t, t1: t, kept: false, written: fields(scene, a.index)["seconds"] != nil,
+                                     label: fields(scene, a.index)["caption"]?.string ?? "Caption"))
+        }
+
+        // marks
+        var marks: [TimelineItem] = [], markSeen = Set<Int>(), markRiding = Set<Int>()
+        let entries = self.marks(scene)
+        for m in plan?.marks ?? [] {
+            let who = plan.map { $0.actors.indices.contains(m.actor) ? $0.actors[m.actor].name : "?" } ?? "?"
+            if let r = m.rider, let a = actionIndex(r.actor, r.n) {
+                marks.append(TimelineItem(what: .actionMark(a), t0: lead + m.t0, t1: lead + m.t1, kept: true, written: fields(scene, a)["seconds"] != nil, label: "horns on \(who)"))
+                markRiding.insert(a)
+            } else if m.rider == nil, let i = m.source, entries.indices.contains(i) {
+                marks.append(TimelineItem(what: .mark(i), t0: lead + m.t0, t1: lead + m.t1, kept: true, written: entries[i].to != nil, label: "horns on \(who)"))
+                markSeen.insert(i)
+            }
+        }
+        for m in entries where !markSeen.contains(m.index) {
+            let t = at(m.from)
+            marks.append(TimelineItem(what: .mark(m.index), t0: t, t1: t, kept: false, written: m.to != nil, label: "horns on \(m.actor ?? "?")"))
+        }
+        for a in all where !markRiding.contains(a.index) && fields(scene, a.index)["mark"] != nil {
+            let t = barStart(a.index)
+            marks.append(TimelineItem(what: .actionMark(a.index), t0: t, t1: t, kept: false, written: fields(scene, a.index)["seconds"] != nil,
+                                      label: "horns on \(a.actor ?? "?")"))
+        }
+
+        // camera moves
+        var pans: [TimelineItem] = [], panSeen = Set<Int>()
+        let shots = self.shots(scene)
+        for p in plan?.pans ?? [] where shots.indices.contains(p.source) {
+            let label = "pan to \(g(Double(p.to.x))), \(g(Double(p.to.y))), \(g(Double(p.to.w)))"
+            pans.append(TimelineItem(what: .pan(p.source), t0: lead + p.at, t1: lead + p.at + p.seconds, kept: true, written: shots[p.source].seconds != nil, label: label))
+            panSeen.insert(p.source)
+        }
+        for s in shots where !panSeen.contains(s.index) {
+            let t = at(s.at)
+            let label = s.isPan ? "pan to \(g(s.panX)), \(g(s.panY)), \(g(s.panW))" : "camera move"
+            pans.append(TimelineItem(what: .pan(s.index), t0: t, t1: t, kept: false, written: s.seconds != nil, label: label))
+        }
+
+        return [TimelineExtraRow(kind: .cards, items: cards), TimelineExtraRow(kind: .captions, items: ordered(caps)),
+                TimelineExtraRow(kind: .marks, items: ordered(marks)), TimelineExtraRow(kind: .camera, items: ordered(pans))]
+    }
+}
+
+// MARK: the edits of the words and camera rows
+
+extension ReelDraft {
+    static let riderLine = "It rides on its action: drag the action's bar to move it."
+    static let cardMoveLine = "A card comes before its scene; drag its end to change how long it shows."
+    static let cardLengthLine = "A card shows for 0.5 to 60 seconds."
+
+    func noun(_ w: TimelineItem.What) -> String {
+        switch w {
+        case .opening: return "opening card"
+        case .card: return "card"
+        case .caption, .actionCaption: return "caption"
+        case .mark, .actionMark: return "mark"
+        case .pan: return "camera move"
+        }
+    }
+
+    /// Drags item `item` of scene i to start at `start` (the play head's clock), snapped to a tenth. A caption or a
+    /// camera move writes its `at`; a mark shifts its `from` and `to` together, keeping its length. Refused: a card (it
+    /// comes before its scene), what rides on an action (drag the action), anything the loader leaves out, a start
+    /// before the scene or at or after the end of its actions.
+    public mutating func moveItem(_ scene: Int, _ item: TimelineItem, to start: Double, timeline tl: SceneTimeline) -> TimelineEdit {
+        guard hasScene(scene), start.isFinite else { return .unchanged }
+        switch item.what {
+        case .opening, .card: return .refused(Self.cardMoveLine)
+        case .actionCaption, .actionMark: return .refused(Self.riderLine)
+        default: break
+        }
+        guard item.kept else { return .refused("This \(noun(item.what)) is left out of the scene (the check says why), so it can't be moved.") }
+        let t = Self.snap(start - tl.lead), sceneEnd = tl.length - tl.lead
+        var d = self
+        switch item.what {
+        case .caption(let i):
+            guard t >= -1e-9 else { return .refused("A caption can't start before its scene does.") }
+            guard t < sceneEnd - 1e-9 else { return .refused("A caption must start before the scene's actions end.") }
+            guard d.setCaptionAt(scene, i, max(0, t)) else { return .unchanged }
+        case .pan(let i):
+            guard t >= -1e-9 else { return .refused("A camera move can't start before its scene does.") }
+            guard t < sceneEnd - 1e-9 else { return .refused("A camera move must start before the scene's actions end.") }
+            guard d.setShotAt(scene, i, max(0, t)) else { return .unchanged }
+        case .mark(let i):
+            let len = Self.snap(item.length)
+            guard len >= Self.timeStep - 1e-9 else { return .refused("A mark under a tenth of a second long can't be moved; drag its end to make it longer first.") }
+            guard t >= -1e-9, t + len <= sceneEnd + 1e-9 else { return .refused("A mark must stay inside its scene.") }
+            // both ends are written, so the length is kept; the end first when moving later, so the start stays before it
+            let later = t >= item.t0 - tl.lead
+            var changed = false
+            for end in later ? [true, false] : [false, true] {
+                changed = (end ? d.setMarkTo(scene, i, t + len) : d.setMarkFrom(scene, i, max(0, t))) || changed
+            }
+            // both ends must have taken: never keep half a move
+            guard let m = d.marks(scene).first(where: { $0.index == i }), let f = m.from, let e = m.to,
+                  abs(f - max(0, t)) < 1e-6, abs(e - (t + len)) < 1e-6 else { return .refused("The mark couldn't be moved there.") }
+            guard changed else { return .unchanged }
+        default: return .unchanged
+        }
+        self = d
+        return .done
+    }
+
+    /// Drags the end of item `item` of scene i so that it lasts `length` seconds, snapped to a tenth. A card writes
+    /// its `seconds` (0.5 to 60, else refused); a caption or a camera move its `seconds` (at least 0.1); a mark its
+    /// `to`. Refused: what rides on an action (drag the action), anything the loader leaves out, a mark that would end
+    /// after its scene.
+    public mutating func resizeItem(_ scene: Int, _ item: TimelineItem, to length: Double, timeline tl: SceneTimeline) -> TimelineEdit {
+        guard hasScene(scene), length.isFinite else { return .unchanged }
+        switch item.what {
+        case .actionCaption, .actionMark: return .refused(Self.riderLine)
+        default: break
+        }
+        guard item.kept else { return .refused("This \(noun(item.what)) is left out of the scene (the check says why), so it has no length to change.") }
+        let s = max(Self.timeStep, Self.snap(length))
+        var d = self
+        switch item.what {
+        case .opening, .card:
+            let secs = Self.snap(length)
+            guard secs >= HouseText.cardSeconds.lowerBound - 1e-9, secs <= HouseText.cardSeconds.upperBound + 1e-9 else { return .refused(Self.cardLengthLine) }
+            guard d.setCardSeconds(item.what == .opening ? nil : scene, secs) else { return .unchanged }
+        case .caption(let i):
+            guard s <= Self.maxTime else { return .refused("A caption can show for at most \(Int(Self.maxTime)) seconds.") }
+            guard d.setCaptionSeconds(scene, i, s) else { return .unchanged }
+        case .pan(let i):
+            guard s <= Self.maxTime else { return .refused("A camera move can take at most \(Int(Self.maxTime)) seconds.") }
+            guard d.setShotSeconds(scene, i, s) else { return .unchanged }
+        case .mark(let i):
+            let from = Self.snap(item.t0 - tl.lead)
+            guard from + s <= tl.length - tl.lead + 1e-9 else { return .refused("A mark must stay inside its scene.") }
+            guard d.setMarkTo(scene, i, from + s) else { return .unchanged }
+        default: return .unchanged
+        }
+        self = d
+        return .done
     }
 }

@@ -560,8 +560,8 @@ Source: SL1 deck, the owner's note
 Closed by the owner, 2026-12-23: no `after` waits in house reels ("i feel like not allowing wait times keeps things moving"). The timeline's gaps are waits (`stand`, a vehicle's `stop`), and a wait before a seated actor's next action is refused (D-0065).
 Source: RM4
 
-## [idea] rm4-timeline-text: Captions, cards and camera moves on the timeline {area: App, tags: reel-maker, opened: 2026-12-23}
-The timeline shows actors' actions only. A scene's `captions` (with `at`), its `shots` (camera pans with `at` and `seconds`) and the card's length would sit well as rows of their own. RM5 edits them in the inspector first.
+## [x] rm4-timeline-text: Captions, cards and camera moves on the timeline {area: App, tags: reel-maker, status: done, opened: 2026-12-23, closed: 2026-12-24}
+Done in RM5a (D-0069): the timeline has rows for Cards, Captions, Marks and Camera under the actors, read from the player's plan, dragged and resized as bars are.
 Source: RM4
 
 ## [idea] rm4-voice-add: Adding a line for an offstage voice {area: App, tags: reel-maker, opened: 2026-12-23}
@@ -595,3 +595,11 @@ Source: St-H; HouseStyle BACKLOG `hs10-sign-text`; board SG1
 ## [bug] export-check-street-scene-trailer: Street Scene's trailer fails the export check at u5 {area: Export, tags: export, opened: 2026-12-24}
 `scripts/check-export.sh` checks only Plan 9. Run on Street Scene's trailer (a copy of the script with the pack swapped), it fails: `stills: 9; worst mean 4.42 (u5@0.png), worst over32 6.133%, worst over96 1.718%` / `export-stills: FAIL: u5@0.png, u5@1.png, u5@3.png`. The trailer is byte-identical in v2 and v3, and v2 gives the same numbers, so St-J didn't cause it. Not looked into: the stills weren't kept. Letting the script take a pack, and finding what differs at u5, are the next steps.
 Source: St-J
+
+## [idea] rm5-camera-frame: Framing a camera or a camera move on the stage {area: App, tags: reel-maker, opened: 2026-12-24}
+A scene's camera and where a camera move ends are set by numbers in the inspector, with the camera at the play head shown beside them. A frame drawn on the stage that can be dragged and resized would be quicker. A camera's `fit` list and `pad` aren't edited; **Use Numbers** replaces a fit.
+Source: RM5a
+
+## [idea] rm5-text-limits-shared: One home for the card and caption limits {area: App, tags: reel-maker, opened: 2026-12-24}
+The app's inspector repeats HouseText's limits (160-character titles, three lines of 80, 200-character captions, 0.5 to 60 s cards), because HouseText is internal to StageCore. Making them public in StageCore would keep the two from drifting apart.
+Source: RM5a

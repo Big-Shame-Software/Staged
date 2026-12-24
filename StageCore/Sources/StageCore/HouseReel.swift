@@ -314,6 +314,9 @@ public final class HouseReel {
     struct Pan {
         var at: Double, seconds: Double
         var from: (x: CGFloat, y: CGFloat, w: CGFloat), to: (x: CGFloat, y: CGFloat, w: CGFloat)
+        /// Its place in the scene's `shots` as written (RM5a: the reel maker's timeline finds the entry by it; nothing
+        /// draws from it).
+        var source: Int = -1
         /// The camera `u` (0 to 1) of the way through the move.
         func camera(_ u: Double) -> (x: CGFloat, y: CGFloat, w: CGFloat) {
             let e = CGFloat(0.5 - 0.5 * cos(Double.pi * min(1, max(0, u))))
@@ -334,6 +337,20 @@ public final class HouseReel {
     struct Mark: Equatable {
         var actor: Int
         var t0: Double, t1: Double
+        /// Where it was written (RM5a: the reel maker's timeline finds the entry by these; nothing draws from them):
+        /// its place in the scene's `marks`, or the action it rides on.
+        var source: Int? = nil
+        var rider: Rider? = nil
+
+        /// Equal when they mark the same actor for the same time: where an entry was written is not part of what it is.
+        static func == (a: Mark, b: Mark) -> Bool { a.actor == b.actor && a.t0 == b.t0 && a.t1 == b.t1 }
+    }
+
+    /// The action a riding caption or mark belongs to: its actor's place in the plan's actors, and the action's number
+    /// in that actor's own list (RM5a; nothing draws from it).
+    struct Rider: Equatable {
+        var actor: Int
+        var n: Int
     }
 
     /// Whether actor `ai` wears the mark at scene time t.
@@ -351,6 +368,10 @@ public final class HouseReel {
         var text: String
         var sound: Bool
         var t0: Double, t1: Double
+        /// Where it was written (RM5a: the reel maker's timeline finds the entry by these; nothing draws from them):
+        /// its place in the scene's `captions`, or the action it rides on.
+        var source: Int? = nil
+        var rider: Rider? = nil
     }
 
     public let title: String
@@ -847,7 +868,7 @@ extension HouseReel {
                     t0 = max(0, t0); t1 = min(end, t1)
                 }
                 guard t1 > t0 else { problem("\(label): to must be after from, inside the scene; it is left out"); continue }
-                out.append(Mark(actor: ai, t0: t0, t1: t1))
+                out.append(Mark(actor: ai, t0: t0, t1: t1, source: i))
             }
             return out
         }
@@ -938,7 +959,7 @@ extension HouseReel {
                     problem("\(label): runs past the end of the scene (to \(String(format: "%g", t1)) seconds; the scene's actions last \(String(format: "%g", end))); it is cut at the end")
                     t1 = end
                 }
-                out.append(Caption(text: caption, sound: sound, t0: at, t1: t1))
+                out.append(Caption(text: caption, sound: sound, t0: at, t1: t1, source: i))
             }
             return out
         }
@@ -1447,7 +1468,7 @@ extension HouseReel {
                 for act in list where (!act.balloon.isEmpty || act.caption != nil) && !sim.excluded.contains(sim.key(actors[ai], act.n)) {
                     guard let t0 = actors[ai].segs.first(where: { $0.n == act.n })?.t0 else { continue }
                     for p in act.balloon { balloons.append(Balloon(actor: ai, side: act.offstage, thought: act.think, text: p.text, t0: t0 + p.from, t1: t0 + p.to)) }
-                    if let c = act.caption { riding.append(Caption(text: c, sound: false, t0: t0, t1: t0 + act.secs)) }
+                    if let c = act.caption { riding.append(Caption(text: c, sound: false, t0: t0, t1: t0 + act.secs, rider: Rider(actor: ai, n: act.n))) }
                 }
             }
             var voiceEnd = 0.0
@@ -1482,7 +1503,7 @@ extension HouseReel {
                 for act in list where act.mark && !sim.excluded.contains(sim.key(actors[ai], act.n)) {
                     if headless(ai) { problem("scene \(id) actor \(actors[ai].name) action \(act.n): \(actors[ai].name) has no house head for the mark; it is ignored"); continue }
                     guard let t0 = actors[ai].segs.first(where: { $0.n == act.n })?.t0 else { continue }
-                    marks.append(Mark(actor: ai, t0: t0, t1: t0 + act.secs))
+                    marks.append(Mark(actor: ai, t0: t0, t1: t0 + act.secs, rider: Rider(actor: ai, n: act.n)))
                 }
             }
             if let mv = s["marks"] { marks += sceneMarks(mv, scene: id, actors: actors, end: duration, headless: headless) }
@@ -1609,7 +1630,7 @@ extension HouseReel {
                 else if let f = try? HouseReel.render(p, t: e.at, recipes: recipes, layoutOnly: true) {
                     from = (f.viewBox.minX, f.viewBox.minY + 30, f.viewBox.width)
                 } else { problem("\(sl) shot \(e.n): the camera cannot be worked out where it starts; it is left out"); continue }
-                p.pans.append(Pan(at: e.at, seconds: e.seconds, from: from, to: e.to))
+                p.pans.append(Pan(at: e.at, seconds: e.seconds, from: from, to: e.to, source: e.n - 1))
                 let label = "\(sl) shot \(e.n)"
                 // D-0060's rule at every moment: w is eased from one end to the other, so the narrowest is at an end
                 let narrow = min(from.w, e.to.w)

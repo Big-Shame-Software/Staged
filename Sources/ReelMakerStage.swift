@@ -328,6 +328,7 @@ extension ReelMakerModel {
 
     /// Delete: the chosen piece goes.
     func deleteChosen() {
+        if word != nil { deleteWord(); return }        // a chosen item of the words and camera rows
         if bar != nil { deleteBar(); return }          // a chosen bar of the timeline goes, not its actor
         if actor != nil { deleteActor(); return }
         guard mode == .edit, let k = piece else { return }
@@ -495,7 +496,7 @@ struct PieceInspector: View {
             } else if let p = model.chosenPiece {
                 ScrollView { form(p).padding(12) }
             } else {
-                note(model.scenePieces.isEmpty && model.sceneActors.isEmpty
+                WordsInspector(model: model, note: model.scenePieces.isEmpty && model.sceneActors.isEmpty
                      ? "This scene has nothing in it yet. Drag a drawing from the library onto the stage."
                      : "Click a piece or a person on the stage to see its details here, or drag a drawing from the library onto the stage.")
             }

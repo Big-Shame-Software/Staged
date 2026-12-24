@@ -185,13 +185,15 @@ struct TimelinePanel: View {
     @ObservedObject var model: ReelMakerModel
     /// The scene's length on the play head's clock, as the player times it (0: not drawn).
     let length: Double
-    static let labelWidth: CGFloat = 160, rowHeight: CGFloat = 28, rulerHeight: CGFloat = 22
+    static let labelWidth: CGFloat = 160, rowHeight: CGFloat = 28, rulerHeight: CGFloat = 22, dividerHeight: CGFloat = 6
 
     var body: some View {
         let tl = model.sceneTimeline
         let bad = model.problemActions
         let total = max(1, length, tl.length)
-        let height = min(260, max(120, Self.rulerHeight + CGFloat(max(1, tl.rows.count)) * Self.rowHeight + 22))
+        // the actors' rows, a divider and the four rows of words and camera; the panel scrolls when they don't fit
+        let shown = max(1, tl.rows.count) + tl.extras.count
+        let height = min(300, max(120, Self.rulerHeight + CGFloat(shown) * Self.rowHeight + Self.dividerHeight + 22))
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 10) {
                 Text("Timeline").font(.headline)
@@ -219,6 +221,10 @@ struct TimelinePanel: View {
                             if tl.rows.isEmpty {
                                 Text("No actors yet.").font(.callout).foregroundStyle(.secondary).frame(height: Self.rowHeight)
                             }
+                            if !tl.extras.isEmpty {
+                                Divider().frame(height: Self.dividerHeight)
+                                ForEach(tl.extras, id: \.kind) { r in TimelineExtraLabel(model: model, row: r) }
+                            }
                         }
                         .frame(width: Self.labelWidth, alignment: .leading)
                         ScrollView(.horizontal) {
@@ -228,10 +234,18 @@ struct TimelinePanel: View {
                                     ForEach(Array(tl.rows.enumerated()), id: \.element.name) { i, row in
                                         TimelineTrack(model: model, row: row, timeline: tl, bad: bad, pps: pps, total: total, shade: i % 2 == 1)
                                     }
+                                    if tl.rows.isEmpty && !tl.extras.isEmpty { Color.clear.frame(height: Self.rowHeight) }
+                                    if !tl.extras.isEmpty {
+                                        Divider().frame(height: Self.dividerHeight)
+                                        ForEach(Array(tl.extras.enumerated()), id: \.element.kind) { i, r in
+                                            TimelineExtraTrack(model: model, row: r, timeline: tl, pps: pps, total: total, shade: i % 2 == 1)
+                                        }
+                                    }
                                 }
                                 Rectangle()
                                     .fill(Color.red)
-                                    .frame(width: 1.5, height: Self.rulerHeight + CGFloat(tl.rows.count) * Self.rowHeight)
+                                    .frame(width: 1.5, height: Self.rulerHeight + CGFloat(max(1, tl.rows.count) + tl.extras.count) * Self.rowHeight
+                                           + (tl.extras.isEmpty ? 0 : Self.dividerHeight))
                                     .offset(x: CGFloat(model.playHead * pps) - 0.75)
                                     .allowsHitTesting(false)
                             }
@@ -241,6 +255,7 @@ struct TimelinePanel: View {
                         .scrollPosition($scroll)
                         // choosing a bar (in the inspector's list, from the check) or zooming brings it, or the play head, into view
                         .onChange(of: model.bar) { _, b in if b != nil { reveal(pps: pps, width: avail) } }
+                        .onChange(of: model.word) { _, w in if w != nil { reveal(pps: pps, width: avail) } }
                         .onChange(of: model.timelineZoom) { _, _ in reveal(pps: pps, width: avail) }
                         .onAppear { reveal(pps: pps, width: avail) }
                     }
@@ -250,7 +265,8 @@ struct TimelinePanel: View {
         }
         .focusable()
         .focusEffectDisabled()
-        .onDeleteCommand { model.deleteBar() }
+        .onDeleteCommand { if model.word != nil { model.deleteWord() } else { model.deleteBar() } }
+        .captionSheet(model)
         .sheet(item: Binding(get: { model.textPrompt.map(PromptItem.init) }, set: { if $0 == nil { model.textPrompt = nil } })) { item in
             TextPromptSheet(model: model, add: item.add)
         }
@@ -260,7 +276,7 @@ struct TimelinePanel: View {
     @State private var scroll = ScrollPosition(edge: .leading)
 
     private func reveal(pps: Double, width: CGFloat) {
-        let t = model.chosenBar?.bar.t0 ?? model.playHead
+        let t = model.chosenBar?.bar.t0 ?? model.word.flatMap { model.extraItem($0)?.t0 } ?? model.playHead
         let x = CGFloat(t * pps)
         DispatchQueue.main.async { withAnimation { scroll.scrollTo(x: max(0, x - width * 0.15)) } }
     }
@@ -703,12 +719,43 @@ struct BarInspector: View {
                     .onChange(of: bar.index) { _, _ in commitWords(); syncWords(f) }      // keep what was typed for the last one
                     .onDisappear { commitWords() }
                 }
-                if !f.kept.isEmpty {
-                    Text("Also written, and kept: " + f.kept.joined(separator: ", ")).font(.caption).foregroundStyle(.secondary)
+                wordsFields(row, bar)
+                if !f.kept.filter({ $0 != "caption" && $0 != "mark" }).isEmpty {
+                    Text("Also written, and kept: " + f.kept.filter { $0 != "caption" && $0 != "mark" }.joined(separator: ", ")).font(.caption).foregroundStyle(.secondary)
                 }
                 Button("Delete Action") { model.deleteBar() }
                     .accessibilityIdentifier("maker.bar.delete")
             }
+        }
+    }
+
+    /// The action's own caption (not for a say or a think, which the engine reads no caption on, nor an offstage voice)
+    /// and horns (for a person with a house head). A mark written as one of the format's other names shows as on and
+    /// stays as written until turned off.
+    @ViewBuilder private func wordsFields(_ row: TimelineRow, _ bar: TimelineBar) -> some View {
+        let k = bar.index, s = model.selection
+        let verb = bar.verb.lowercased().trimmingCharacters(in: .whitespaces)
+        let words: (caption: String?, mark: String?) = model.draft?.actionWords(s, k) ?? (nil, nil)
+        if row.kind != .voice && verb != "say" && verb != "think" {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text("Caption").frame(width: 80, alignment: .trailing).foregroundStyle(.secondary)
+                WordField(model: model, id: "action.caption.\(s).\(k)", current: { model.draft?.actionWords(s, k).caption ?? "" },
+                          prompt: "None", limit: WordLimits.caption) { t in
+                    let v = t.trimmingCharacters(in: .whitespacesAndNewlines)
+                    guard v.count <= WordLimits.caption else { return false }
+                    model.setActionField(k, "caption", v.isEmpty ? nil : .string(v), v.isEmpty ? "Remove Caption" : "Change Caption")
+                    return true
+                }
+            }
+            .help("A caption that shows for as long as this action lasts; empty takes it out")
+        }
+        if row.kind == .person, let a = model.draft?.actor(s, row.name), model.recipe(of: a)?.houseHead != nil {
+            let on = words.mark.map { ["horns", "devil-ears", "anti-halo"].contains($0) } ?? false
+            Toggle("Horns: a mark on the head while this lasts", isOn: Binding(get: { on }, set: { v in
+                if v == on { return }
+                model.setActionField(k, "mark", v ? .string("horns") : nil, v ? "Add Horns" : "Remove Horns")
+            }))
+            .accessibilityIdentifier("maker.bar.horns")
         }
     }
 

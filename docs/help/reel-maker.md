@@ -10,9 +10,9 @@ status: draft
 
 Written for the next version of Staged (unreleased) on macOS 27.0.1.
 
-The reel maker is a window for making and changing a house-style reel without writing its text by hand. This version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes the reel's title, which scenes there are and in what order, and each scene's place, time of day and name. It puts pieces on the stage (settings and interiors), and people, animals and vehicles, with where they start and where they go. A timeline sets when each action happens and how long it lasts.
+The reel maker is a window for making and changing a house-style reel without writing its text by hand. This version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes the reel's title, which scenes there are and in what order, and each scene's place, time of day and name. It puts pieces on the stage (settings and interiors), and people, animals and vehicles, with where they start and where they go. A timeline sets when each action happens and how long it lasts. It also sets the words on screen (cards, captions, horns, the credit and the rights notice) and the camera, with its moves.
 
-It doesn't yet set captions, cards or cameras. For those, edit the reel's text as [Make your own reel](make-your-own-reel.html) describes. A later version adds them to this window.
+A few things are still written in the reel's text. [Make your own reel](make-your-own-reel.html) describes it. [Limitations](limitations.html) lists them.
 
 ## Start a new reel
 
@@ -75,7 +75,7 @@ Each change can be undone with **Edit ▸ Undo** (**⌘Z**).
 - **Change the place:** choose one of the reel's places from **Place**. **New Place** adds a place with a street, a room or open country, by day, and uses it for this scene.
 - **Change the time of day:** choose from **Time**. **The place's** uses the place's own time; any other choice is for this scene only.
 
-For the rest of what a scene holds, such as captions, cards and cameras, edit the reel's text.
+Cards, captions and the camera are set in the **Inspector** and on the timeline. See [Words on screen](#words-on-screen) and [The camera](#the-camera).
 
 ## Putting things on the stage
 
@@ -115,7 +115,7 @@ The stage reads the height of the point you let go at, and the band under it set
 
 A band that is a line snaps the piece to it. A strip keeps the height you chose.
 
-A scene with no `camera` shows everything in it, so its picture changes shape as you add pieces. To hold the view still, give the scene a `camera` in the reel's text, as [Make your own reel](make-your-own-reel.html) describes. Nothing is written to the reel as a band: the piece gets an `x` (its left edge) and a `y` (the line it stands on), as in a reel written by hand.
+A scene with no `camera` shows everything in it, so its picture changes shape as you add pieces. To hold the view still, give the scene a camera. See [The camera](#the-camera). Nothing is written to the reel as a band: the piece gets an `x` (its left edge) and a `y` (the line it stands on), as in a reel written by hand.
 
 ### Choose, move and change a piece
 
@@ -296,6 +296,167 @@ Click a bar. The **Inspector** shows its time, **Seconds** (empty means the defa
 3. Move the play head half a second after Robin's balloon goes. Click **+** on Alex's row, choose **Say…**, and type the answer.
 
 You should see: Alex's bar starts half a second after Robin's say bar ends. The reel saves, passes the check and plays as timed.
+
+## Words on screen
+
+Cards, captions and horns marks are the words and signs that aren't a balloon. Each change is one step for **Edit ▸ Undo** (**⌘Z**). Text you type is kept when you press **Return** or click away from the field. Text a field won't take beeps, and the field goes back to what is written.
+
+### The scene and reel inspector
+
+With no piece or person chosen (press **Escape** to let go), the **Inspector** shows two tabs:
+
+- **Scene:** the chosen scene's **Card**, **Captions**, **Marks** and **Camera**. (The camera is in [The camera](#the-camera).)
+- **Reel:** the reel's **Credit**, **Opening card** and **Rights notice**.
+
+Fields that take a length of text show a count, such as "12 of 200". The count turns red when the text is too long.
+
+The timeline has four rows under the actors' rows: **Cards**, **Captions**, **Marks** and **Camera**. Each has a **+** menu. Click an item to choose it; the **Inspector** shows it and scrolls to it. An item the reel leaves out is a thin red mark with a warning sign, and the **Inspector** says "Not shown: the check says why."
+
+### A scene's card
+
+A card is a full-frame title that shows before its scene.
+
+1. Choose the scene. In the **Inspector**, on **Scene**, click **Add Card**. Or click **+** on the **Cards** row and choose **Add Card**.
+
+    You should see: a **Title** field, filled with the scene's name (or its id, when it has no name), and a **Cards** row item named "Card" at the start of the scene.
+
+2. Change **Title**. To add a line under it, click **Add Line** and type in the new line. A card has up to three.
+3. Set **Seconds**, or leave it empty for the default of 4 seconds. **Default** empties it again.
+4. Click **Remove Card** to take the card out.
+
+On the timeline, drag the right end of the card's item to change how long it shows. A card comes before its scene, so it can't be dragged to another time.
+
+### The opening card, the credit and the rights notice
+
+The opening card shows before the first scene.
+
+1. Click the **Reel** tab. Under **Opening card**, click **Add Opening Card**. (The **+** menu on the **Cards** row also has **Add Opening Card**, for the first scene only.)
+
+    You should see: a card with the reel's title, and an "Opening" item at the start of the **Cards** row.
+
+2. Edit its **Title**, lines and **Seconds** as for a scene's card.
+3. Type who made the reel in **Credit**.
+4. Type who owns what in **Rights notice**. The notice shows under the opening card's lines.
+
+**Credit** and **Rights notice** are the reel's own. An empty field takes its text out of the reel.
+
+### Captions
+
+A caption is a line of words in a band along the bottom of the picture.
+
+1. Move the play head to where the caption starts.
+2. Click **Add Caption at Play Head…** on **Scene**, or click **+** on the **Captions** row and choose it.
+3. Type the words under "What does the caption say?" and click **Add**.
+
+    You should see: a caption item on the **Captions** row, starting at the play head, and a **Caption 1** block in the **Inspector**.
+
+A caption shows for its reading time until you set **Seconds**. Its fields are **At** (when it starts, in seconds into the scene), **Seconds** and a **Sound: shown in square brackets** switch, which draws it in italics in square brackets, as a sound in a film's captions. Click the trash button to remove it.
+
+On the timeline, drag a caption's item to change when it starts, or its right end to change how long it shows. It starts inside its scene and before the scene's actions end.
+
+### An action's own caption
+
+An action can carry a caption that shows for as long as the action lasts.
+
+1. Click an action's bar on its row.
+2. Type in **Caption** in the **Inspector**. Empty it to take the caption out.
+
+You should see: a lighter item on the **Captions** row, the length of the bar. It moves and changes length with its action. To move it, drag the action's bar. The **Inspector** for the caption has **Choose Action** and **Remove Caption**.
+
+There is no **Caption** field for a say or a think, which show their own words, or for an offstage voice.
+
+### Horns
+
+Horns are the in-the-moment callout for a bigoted line: two small red horns on the speaker's head. They tell the viewer that the words are the speaker's, not the film's. They follow the head in every pose.
+
+Only a person with a house head can wear them. A scene with no such person has no horns menu items; it says "No person with a head in this scene".
+
+- **On a time:** on **Scene**, under **Marks**, choose **Add Horns at Play Head…** and then a person. Or click **+** on the **Marks** row and choose **Horns on** a name. The mark starts at the play head and lasts 3 seconds, or until the scene's actions end. Its fields are **Person**, **From** and **To**; an empty **To** runs to the scene's end.
+- **On an action:** click the person's action bar and switch on **Horns: a mark on the head while this lasts**.
+
+A mark written as `devil-ears` or `anti-halo` is read as horns. It shows as "devil-ears (read as horns)" and is kept as written until you turn it off. A mark with any other word isn't a mark; the **Inspector** says "(not a mark)" and keeps it.
+
+### What it won't do
+
+- A card shows for 0.5 to 60 seconds. A title is up to 160 characters, and a card has up to 3 lines of 80 characters each. A title can't be empty.
+- A caption is up to 200 characters and can't be empty. It starts at 0 to 3600 seconds, and lasts 0.1 to 3600 seconds.
+- A rights notice is up to 400 characters.
+- A card isn't dragged to another time. The line under the stage says "A card comes before its scene; drag its end to change how long it shows." A card shows for 0.5 to 60 seconds when you drag its end; any other length gets "A card shows for 0.5 to 60 seconds."
+- A caption or mark that rides on an action can't be moved or resized by itself. The line says "It rides on its action: drag the action's bar to move it."
+- A caption can't start before its scene, or at or after the end of its actions. A mark has to stay inside its scene. The line under the stage says so.
+- A mark can't end at or before its start.
+- A say or a think has no **Caption** field, because a caption on one isn't shown. An offstage voice has none either, and can't wear horns, because it has no head in the picture. A person with no house head, an animal or a vehicle has no **Horns** switch.
+- Horns are the only mark the maker adds.
+- An item the reel leaves out can't be moved or resized, because it takes no time.
+- A drag is refused with a beep while the **Check** list is catching up.
+
+### Example
+
+1. In a scene with Robin and no card, press **Escape** so nothing is chosen. Move the play head to 2 seconds.
+2. Click **+** on the **Captions** row and choose **Add Caption at Play Head…**. Type "A door shuts." and click **Add**.
+3. On the **Captions** row, drag the right end of the new item to 5 seconds. On the **Scene** tab, switch on **Sound: shown in square brackets**.
+4. On **Scene**, click **Add Card**. Change **Title** to "Morning". Click **Add Line** and type "A June street".
+
+    You should see: the card's 4 seconds at the start of the timeline, and the caption's item moved along with the rest of the scene, from 6 to 9 seconds. The ruler counts from the start of the card; the caption's **At** is still 2, the seconds into the scene.
+
+5. Click the **Reel** tab. Type "Made at home" in **Credit** and click away.
+6. Click **Play**.
+
+You should see: a card reading "Morning" and "A June street", then the scene, with "[A door shuts.]" along the bottom from 2 to 5 seconds into the scene. **Edit ▸ Undo** takes each step back in turn.
+
+## The camera
+
+A scene's camera sets what part of the set the picture shows. A scene with no camera shows everything in it. A camera move changes the camera during the scene.
+
+### The camera
+
+On **Scene**, under **Camera**, a line shows the camera at the play head as "Now:" and three numbers: x, y and width, in the reel's units.
+
+- **No camera:** the **Inspector** says "No camera: the scene is framed as drawn." Click **Add Camera**. A camera's picture is always 16:9, and a scene with no camera is framed to fit what is in it, so the picture's shape can change. The new camera holds everything the scene showed at its start, with the ground where it was; what is added is sky above, or a little at each side.
+- **A camera of numbers:** fields **X**, **Y** and **W** change it. **W**, the width, is at least 10. The numbers are kept as whole units.
+- **A camera that fits** (`fit`, a list of names): the **Inspector** shows "Fits:" and the names, with **Use Numbers**. It asks "Use numbers for the camera?" and says "This replaces the camera's fit with its view at the start of the scene." Click **Use Numbers** to go on or **Cancel** to keep the fit. The **X**, **Y** and **W** fields aren't offered for a fit camera.
+
+### Camera moves
+
+A camera move eases the camera from where it is to a new view.
+
+1. Move the play head to where the move starts.
+2. Click **Add Camera Move at Play Head** on **Scene**, or click **+** on the **Camera** row and choose it.
+
+    You should see: a "pan" item on the **Camera** row, and a **Move 1** block in the **Inspector**. The move starts at the play head, lasts up to 4 seconds, and ends with the camera moved right by half its width.
+
+3. Change **At**, **Seconds**, **To X**, **To Y** and **To W** in the block to set where it ends. **To W** is at least 10. **Seconds** is 0.1 to 3600.
+
+Click the trash button to remove a move.
+
+### On the timeline
+
+The **Camera** row shows each move as a bar from its start to its end. Drag the bar to change when it starts, or its right end to change how long it takes. The play head and other bars' ends pull the drag in.
+
+### The stage follows the play head
+
+Click or drag the time ruler, or play the reel, and the stage shows the camera at that moment, part way through a move, and the "Now:" line follows. The stage is drawn the way the player draws it.
+
+### What it won't do
+
+- A camera move needs a camera. When the scene has none, **Add Camera Move at Play Head** adds one in the same step, as **Add Camera** does. **Edit ▸ Undo** takes both back.
+- House reels have no cuts between shots, only moves. A `shots` entry that is a cut stays in the reel's text, and the **Inspector** says "A cut, which house reels don't play; kept." It can be removed, but not edited.
+- A camera move can't start before its scene, or at or after the end of its actions. It lasts 0.1 to 3600 seconds. The line under the stage says so.
+- **Use Numbers** replaces a fit camera: its `fit` list becomes the numbers of its view at the start of the scene. **Edit ▸ Undo** brings it back.
+- There is no room for a move when the play head is at the end of the scene: the line says "There's no room for a camera move at the play head: move it earlier in the scene."
+
+### Example
+
+1. Choose a scene with no camera and no card. Move the play head to 1 second.
+2. On **Scene**, under **Camera**, click **Add Camera Move at Play Head**.
+
+    You should see: a camera, "Now:" numbers, and a "pan" item on the **Camera** row from 1 second.
+
+3. In the **Move 1** block, set **To X** to a larger number than the camera's **X**.
+4. Drag the pan item's right end to 5 seconds.
+5. Drag the play head along the ruler, then click **Play**.
+
+You should see: the stage's view slide as you drag the play head, and the same slide when the scene plays.
 
 ## The Check list
 

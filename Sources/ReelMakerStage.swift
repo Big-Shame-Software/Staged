@@ -249,6 +249,7 @@ extension ReelMakerModel {
         guard mode == .edit, !checking else { return }
         commitText()
         if goTo != nil, actor != nil { goTo(at: u); return }
+        bar = nil
         guard let l = stageLayout else { piece = nil; actor = nil; syncPieceText(); return }
         let w = l.world(unit: u)
         switch l.hit(w, slop: l.viewBox.width / 300) {      // about four pixels of a stage some 1200 wide, at any zoom
@@ -327,6 +328,7 @@ extension ReelMakerModel {
 
     /// Delete: the chosen piece goes.
     func deleteChosen() {
+        if bar != nil { deleteBar(); return }          // a chosen bar of the timeline goes, not its actor
         if actor != nil { deleteActor(); return }
         guard mode == .edit, let k = piece else { return }
         commitText()

@@ -190,7 +190,17 @@ final class ReelMakerModel: ObservableObject {
     @Published var pieceIDText = ""
     private var pieceIDTarget: (scene: Int, piece: Int)? = nil
     /// The chosen actor of the chosen scene (RM3), by name; never at the same time as a piece. Its name as typed.
-    @Published var actor: String? = nil { didSet { if actor != nil, piece != nil { piece = nil }; if actor != oldValue { goTo = nil } } }
+    @Published var actor: String? = nil { didSet { if actor != nil, piece != nil { piece = nil }; if actor != oldValue { goTo = nil; bar = nil } } }
+    /// The chosen bar of the timeline (RM4): an action of the chosen actor, by its place in the scene's `actions`.
+    @Published var bar: Int? = nil
+    /// The timeline's zoom, in points a second; nil fits the scene to the panel's width.
+    @Published var timelineZoom: Double? = nil
+    /// A say or think from the timeline's add menu, waiting for its words.
+    @Published var textPrompt: TimedAdd? = nil
+    /// The chosen scene's timeline, kept for the draft and the check it was made from.
+    var timelineCache: (scene: Int, reel: ObjectIdentifier, revision: Int, timeline: SceneTimeline)? = nil
+    /// Counts the drafts this window has held (each load, edit, undo and redo), so a timeline is made once for each.
+    private(set) var draftRevision = 0
     @Published var actorNameText = ""
     private var actorNameTarget: (scene: Int, name: String)? = nil
     /// "Go to" (RM3): while on, a click on the stage gives the chosen actor somewhere to go (a new action at the end of
@@ -223,6 +233,7 @@ final class ReelMakerModel: ObservableObject {
         self.reelDir = reelDir
         self.original = original
         draft = d
+        draftRevision += 1
         selection = 0
         piece = nil
         actor = nil
@@ -278,11 +289,14 @@ final class ReelMakerModel: ObservableObject {
     }
 
     func replace(_ d: ReelDraft, select: Int?, piece choice: PieceChoice = .none) {
-        let before = selection
+        let before = selection, old = draft
         // an action chosen for retargeting is named by its place in the list: any change to the list (an undo, a
         // removal) lets it go, so a click never retargets another action
-        if goTo?.retarget != nil, let old = draft, old.actions(selection) != d.actions(selection) { goTo = GoTo() }
+        // an action waiting for a click holds the row as it was: any change to the text lets it go
+        if goTo?.insert != nil, old != d { goTo = nil }
+        if goTo?.retarget != nil, let old, old.actions(selection) != d.actions(selection) { goTo = GoTo() }
         draft = d
+        draftRevision += 1
         if let s = select { selection = s }
         selection = min(max(0, selection), max(0, d.scenes.count - 1))
         switch choice {
@@ -293,6 +307,9 @@ final class ReelMakerModel: ObservableObject {
         }
         if let k = piece, d.piece(selection, k) == nil { piece = nil }
         if let n = actor, d.actor(selection, n) == nil { actor = nil }
+        // a chosen bar is named by its place in the list: any change to the list lets it go (an edit from the timeline
+        // chooses its bar again after this)
+        if bar != nil, selection != before || old?.actions(selection) != d.actions(selection) { bar = nil }
         if let g = goTo, let k = g.retarget, !d.actions(selection).indices.contains(k) { goTo = GoTo() }
         syncText()
         recheck()
@@ -508,6 +525,10 @@ struct ReelMakerView: View {
                 Divider()
                 Group {
                     if model.chosenActor != nil && model.mode == .edit { CastInspector(model: model, focus: $focus) }
+                    else if model.bar != nil && model.mode == .edit {
+                        // an offstage voice's line: no actor to show, only the line
+                        ScrollView { BarInspector(model: model).padding(14) }
+                    }
                     else { PieceInspector(model: model, focus: $focus) }
                 }
                 .frame(width: 300)
@@ -712,16 +733,7 @@ struct ReelMakerView: View {
         let s = d.scenes.indices.contains(i) ? d.scenes[i] : nil
         let length = model.sceneLength(i)
         return VStack(spacing: 8) {
-            HStack(spacing: 12) {
-                Slider(value: $model.playHead, in: 0...max(1, length))
-                    .disabled(length == 0)
-                    .accessibilityLabel("Play head")
-                    .accessibilityValue(String(format: "%.1f of %.0f seconds", model.playHead, length))
-                    .accessibilityIdentifier("maker.playhead")
-                Text(String(format: "%.1f / %.0f s", model.playHead, length))
-                    .monospacedDigit()
-                    .frame(width: 90, alignment: .trailing)
-            }
+            TimelinePanel(model: model, length: length)
             if let s {
                 HStack(spacing: 12) {
                     TextField("Scene name", text: $model.sceneNameText)
@@ -881,7 +893,10 @@ extension ReelMakerDocument {
     /// saves the reel there; `--maker-set-look <variant>` sets the picked piece's look; `--maker-remove <n>` first deletes the chosen scene's piece n (from 1).
     /// RM3: `--maker-goto <u> <v>` is a Go to click for the chosen actor there (Go to turns on), `--maker-goto-on`
     /// turns Go to on, `--maker-sit-here` adds Sit Down Here, `--maker-then-at <s>` moves the play head; all of these,
-    /// the adds and the picks run in the order given.
+    /// the adds and the picks run in the order given. RM4: `--maker-bar-move <actor> <n> <start>` drags that actor's
+    /// bar n (from 1) to start at <start> seconds, `--maker-bar-resize <actor> <n> <seconds>` drags its end,
+    /// `--maker-bar-choose <actor> <n>` chooses it, `--maker-zoom <points a second>` zooms the timeline, and `--maker-bar-add <actor> <verb> <at> <words or ->` adds one
+    /// at that time from the add menu (`-`: one that needs a click, which Go to then waits for), in the same order.
     private static var argumentsApplied = false
     static func applyLaunchArguments() {
         // SwiftUI may make the App more than once; the arguments make one document
@@ -897,11 +912,13 @@ extension ReelMakerDocument {
                 let m = doc.model
                 if let s = value("--maker-select"), let n = Int(s) { m.choose(n - 1) }
                 if let s = value("--maker-at"), let t = Double(s) { m.playHead = t }
+                if let s = value("--maker-zoom"), let z = Double(s) { m.timelineZoom = z }
                 if let t = value("--maker-edit-time") { m.setTime(m.selection, t) }
                 if let f = value("--maker-new-place") { m.newPlace(m.selection, frame: f) }
                 if let r = value("--maker-remove"), let n = Int(r) { m.piece = n - 1; m.deleteChosen() }
                 // the stage's steps, in the order given (RM2's adds and pick; RM3's Go to clicks and more)
-                enum Op { case add(String, String, String), pick(Double, Double), goTo(Double, Double), goToOn, sitHere, at(Double) }
+                enum Op { case add(String, String, String), pick(Double, Double), goTo(Double, Double), goToOn, sitHere, at(Double),
+                         barMove(String, Int, Double), barResize(String, Int, Double), barChoose(String, Int), barAdd(String, String, Double, String) }
                 var ops: [Op] = []
                 for (i, x) in a.enumerated() {
                     switch x {
@@ -911,6 +928,13 @@ extension ReelMakerDocument {
                     case "--maker-goto-on": ops.append(.goToOn)
                     case "--maker-sit-here": ops.append(.sitHere)
                     case "--maker-then-at" where a.count > i + 1: if let t = Double(a[i + 1]) { ops.append(.at(t)) }
+                    case "--maker-bar-move" where a.count > i + 3:
+                        if let n = Int(a[i + 2]), let t = Double(a[i + 3]) { ops.append(.barMove(a[i + 1], n, t)) }
+                    case "--maker-bar-resize" where a.count > i + 3:
+                        if let n = Int(a[i + 2]), let t = Double(a[i + 3]) { ops.append(.barResize(a[i + 1], n, t)) }
+                    case "--maker-bar-choose" where a.count > i + 2: if let n = Int(a[i + 2]) { ops.append(.barChoose(a[i + 1], n)) }
+                    case "--maker-bar-add" where a.count > i + 4:
+                        if let t = Double(a[i + 3]) { ops.append(.barAdd(a[i + 1], a[i + 2], t, a[i + 4])) }
                     default: break
                     }
                 }
@@ -938,6 +962,19 @@ extension ReelMakerDocument {
                             debugLog("maker: go to \(u) \(v): \(m.chosenActions.last.map(m.describe) ?? "nothing")")
                         case .sitHere: m.sitHere()
                         case .at(let t): m.playHead = t
+                        case .barMove(let who, let n, let t):
+                            if let (row, b) = m.barRef(who, n) { m.moveBar(row, b, to: t) } else { debugLog("maker: no bar \(who) \(n)") }
+                            debugLog("maker: bar move \(who) \(n) to \(t): \(m.stageNote ?? "done")")
+                        case .barResize(let who, let n, let t):
+                            if let (row, b) = m.barRef(who, n) { m.resizeBar(row, b, to: t) } else { debugLog("maker: no bar \(who) \(n)") }
+                            debugLog("maker: bar resize \(who) \(n) to \(t): \(m.stageNote ?? "done")")
+                        case .barChoose(let who, let n): if let (row, b) = m.barRef(who, n) { m.chooseBar(row, b) }
+                        case .barAdd(let who, let verb, let t, let text):
+                            if let row = m.sceneTimeline.row(who) {
+                                m.playHead = t
+                                if text == "-" { m.startTimedGoTo(row, verb) }
+                                else { m.addTimed(row, verb, verb == "say" || verb == "think" ? [("text", .string(text))] : []) }
+                            }
                         }
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { step(rest.dropFirst()) }
                         return

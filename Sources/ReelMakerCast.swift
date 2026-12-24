@@ -15,6 +15,15 @@ import StageCore
 /// `actions`) goes instead of adding one.
 struct GoTo: Equatable {
     var retarget: Int? = nil
+    /// From the timeline's add menu (RM4): the click makes this action, at this time, instead of one at the end.
+    var insert: TimedAdd? = nil
+}
+
+/// An action the timeline's add menu puts in at the play head (RM4): its verb, the time, and the actor's row.
+struct TimedAdd: Equatable {
+    var verb: String
+    var at: Double
+    var row: TimelineRow
 }
 
 extension ReelMakerModel {
@@ -199,9 +208,10 @@ extension ReelMakerModel {
     /// the click changes that action's target instead, when it is the same kind.
     func goTo(at u: CGPoint) {
         guard mode == .edit, let n = actor, let a = chosenActor, let l = stageLayout, var d = draft else { return }
+        if let add = goTo?.insert { timedGoTo(at: u, add, layout: l); return }
         if flies(a) {
             NSSound.beep()
-            stageNote = "\(n) flies: Go to has no place for it yet. A fly needs its seconds, which come with the timeline."
+            stageNote = "\(n) flies: add a Fly To from its row in the timeline, then click where it goes."
             return
         }
         let w = l.world(unit: u)
@@ -586,9 +596,15 @@ struct CastInspector: View {
         }
         ForEach(Array(list.enumerated()), id: \.offset) { i, act in
             HStack(spacing: 6) {
-                Text("\(i + 1). \(model.describe(act))")
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .foregroundStyle(model.goTo?.retarget == act.index ? Color.orange : Color.primary)
+                Button { if let row = model.sceneTimeline.row(a.name) { model.chooseBar(row, i) } } label: {
+                    Text("\(i + 1). \(model.describe(act))")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .foregroundStyle(model.goTo?.retarget == act.index ? Color.orange : Color.primary)
+                        .fontWeight(model.bar == act.index ? .semibold : .regular)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .help("Choose this action's bar in the timeline")
                 if act.verb.flatMap(ReelDraft.targetKind(ofVerb:)) != nil {
                     Button { model.goTo = GoTo(retarget: act.index) } label: { Image(systemName: "scope") }
                         .buttonStyle(.borderless)
@@ -607,7 +623,8 @@ struct CastInspector: View {
                 .help("Add a sit on the ground where they are by then")
                 .accessibilityIdentifier("maker.actor.sitHere")
         }
-        Text("Timing (when and for how long) comes with the timeline.").font(.caption).foregroundStyle(.secondary)
+        Text("Drag the bars in the timeline to set when each action happens and how long it lasts.").font(.caption).foregroundStyle(.secondary)
+        BarInspector(model: model)
     }
 
     /// The library's drawings of the same kind as `use` (people, animals or vehicles).

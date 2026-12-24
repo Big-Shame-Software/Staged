@@ -10,9 +10,9 @@ status: draft
 
 Written for the next version of Staged (unreleased) on macOS 27.0.1.
 
-The reel maker is a window for making and changing a house-style reel without writing its text by hand. This version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes the reel's title, which scenes there are and in what order, and each scene's place, time of day and name. It puts pieces on the stage (settings and interiors), and people, animals and vehicles, with where they start and where they go.
+The reel maker is a window for making and changing a house-style reel without writing its text by hand. This version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes the reel's title, which scenes there are and in what order, and each scene's place, time of day and name. It puts pieces on the stage (settings and interiors), and people, animals and vehicles, with where they start and where they go. A timeline sets when each action happens and how long it lasts.
 
-It doesn't yet set timing, captions, cards or cameras. For those, edit the reel's text as [Make your own reel](make-your-own-reel.html) describes. A later version adds them to this window.
+It doesn't yet set captions, cards or cameras. For those, edit the reel's text as [Make your own reel](make-your-own-reel.html) describes. A later version adds them to this window.
 
 ## Start a new reel
 
@@ -52,7 +52,7 @@ A reel inside a reel file (`.stagedreel`) or inside Staged itself opens, but it 
 ## Look at a scene
 
 - Click a scene in the list to show it on the stage.
-- Drag the slider under the stage to see the scene at any moment.
+- Click or drag the time ruler on the **Timeline** to see the scene at any moment.
 
 ## Play the reel
 
@@ -75,7 +75,7 @@ Each change can be undone with **Edit ▸ Undo** (**⌘Z**).
 - **Change the place:** choose one of the reel's places from **Place**. **New Place** adds a place with a street, a room or open country, by day, and uses it for this scene.
 - **Change the time of day:** choose from **Time**. **The place's** uses the place's own time; any other choice is for this scene only.
 
-For the rest of what a scene holds, such as timing, captions, cards and cameras, edit the reel's text.
+For the rest of what a scene holds, such as captions, cards and cameras, edit the reel's text.
 
 ## Putting things on the stage
 
@@ -219,7 +219,7 @@ There is no window to stand at: house drawings have no window spots.
 
 ### Timing
 
-No timing is written. Each action keeps the format's default length (3 seconds) until the timeline comes in a later version. The **Check** list may note that a walk is fast.
+Timing is set on the timeline. See [Timing a scene](#timing-a-scene).
 
 A check line that names an actor, or one of its actions, chooses that actor when you click it.
 
@@ -229,7 +229,73 @@ With clicks only, make a street with a house front, a kitchen chair, Robin, Alex
 
 You should see: the reel saves, passes the check and plays.
 
-A car told to drive off at once leaves before Jo reaches it, and the check says Jo's board is left out. When things happen is set in the timeline, later.
+A car told to drive off at once leaves before Jo reaches it, and the check says Jo's board is left out. When things happen is set on the timeline. See [Timing a scene](#timing-a-scene).
+
+## Timing a scene
+
+The **Timeline** under the stage shows when each action happens.
+
+### What the timeline shows
+
+- A row for each actor, in the scene's order, then a row for any offstage voice.
+- A bar for each action. A say or think bar shows its words.
+- A grey **Card** band on the ruler, for the scene's title card and the reel's opening.
+
+Each actor's actions run one after another, so each bar starts where that actor's previous bar ends. The bar's end tells you how its length was set:
+
+- A solid end: the reel gives the seconds.
+- A dashed end: the default length, 3 seconds, or the reading time for a say or think.
+- A hatched bar marked "wait": a pause.
+- A thin red mark: an action the reel leaves out.
+- A red outline and a warning sign: an action the **Check** list names.
+
+### Move the play head
+
+Click or drag the time ruler, or click an empty part of a row. The stage shows that moment. The **−** and **+** buttons zoom, and **Fit** fits the scene to the width.
+
+### Change how long an action lasts
+
+Drag the right end of its bar. The reel gets the action's `seconds`, to a tenth of a second, and at least a tenth. A wait right after the action gives or takes the time, so later actions keep their times.
+
+### Change when an action starts
+
+Drag the bar. The reel gets the wait before it, changed or put in: a `stand` with `seconds`, or a vehicle's `stop`. A wait after the bar gives the time back. Bars snap to the play head and to the ends of other actors' bars, which helps you time one line after another.
+
+### What it won't do
+
+Staged beeps and says why in a line under the stage when you try to:
+
+- start an action before the one before it ends;
+- move a wait. Drag its end, or delete it;
+- put a wait before a seated person's next action. A stand would stand them up, so the line says "Robin is seated; a wait would stand them up. Lengthen the sit, or add a Stand first." Lengthen the sit instead;
+- move an offstage voice's line. A voice isn't in the scene, so it can't wait; drag the end of the line before it instead;
+- make a wait longer than an hour (3600 seconds);
+- drag while the **Check** list is catching up.
+
+### Add an action
+
+Click **+** on a row, or right-click the row. The action goes in at the play head. An offstage voice row has no **+**.
+
+| Actor | Gets |
+|---|---|
+| A person | Walk To…, Sit Here, Sit On…, Wait (Stand), Say…, Think…, Take, Give To, Board, Alight…, Climb |
+| An animal | Walk To…, Sit Here, Wait (Stand) |
+| A vehicle | Drive To…, Stop (Wait), Park, Say… |
+| A flying actor | Fly To…, Wait (Stand), Say… |
+
+Walk To…, Sit On…, Drive To…, Fly To… and Alight… wait for a click on the stage. Say… and Think… ask for the words. An action inside a wait splits the wait. After the actor's last action, a wait fills the gap.
+
+### Choose and delete an action
+
+Click a bar. The **Inspector** shows its time, **Seconds** (empty means the default; **Default** empties it), **Words** for a say or think, and **Delete Action**. Delete, with a bar chosen, removes that action, not the person. Every change can be undone with **Edit ▸ Undo** (**⌘Z**).
+
+### Example
+
+1. In a scene with Robin and Alex, give Robin a walk. Drag the end of its bar to 6.5 seconds.
+2. Move the play head to the end of Robin's walk. Click **+** on Robin's row and choose **Say…**. Type "Morning, Alex." and click **Add**.
+3. Move the play head half a second after Robin's balloon goes. Click **+** on Alex's row, choose **Say…**, and type the answer.
+
+You should see: Alex's bar starts half a second after Robin's say bar ends. The reel saves, passes the check and plays as timed.
 
 ## The Check list
 

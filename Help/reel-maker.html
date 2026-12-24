@@ -14,8 +14,8 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 </style></head><body>
 <h1>Making a reel in Staged (first steps)</h1>
 <p>Written for the next version of Staged (unreleased) on macOS 27.0.1.</p>
-<p>The reel maker is a window for making and changing a house-style reel without writing its text by hand. This version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes the reel's title, which scenes there are and in what order, and each scene's place, time of day and name. It puts pieces on the stage (settings and interiors), and people, animals and vehicles, with where they start and where they go.</p>
-<p>It doesn't yet set timing, captions, cards or cameras. For those, edit the reel's text as <a href="make-your-own-reel.html">Make your own reel</a> describes. A later version adds them to this window.</p>
+<p>The reel maker is a window for making and changing a house-style reel without writing its text by hand. This version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes the reel's title, which scenes there are and in what order, and each scene's place, time of day and name. It puts pieces on the stage (settings and interiors), and people, animals and vehicles, with where they start and where they go. A timeline sets when each action happens and how long it lasts.</p>
+<p>It doesn't yet set captions, cards or cameras. For those, edit the reel's text as <a href="make-your-own-reel.html">Make your own reel</a> describes. A later version adds them to this window.</p>
 <h2>Start a new reel</h2>
 <ol>
 <li>
@@ -68,7 +68,7 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 <h2>Look at a scene</h2>
 <ul>
 <li>Click a scene in the list to show it on the stage.</li>
-<li>Drag the slider under the stage to see the scene at any moment.</li>
+<li>Click or drag the time ruler on the <strong>Timeline</strong> to see the scene at any moment.</li>
 </ul>
 <h2>Play the reel</h2>
 <ol>
@@ -92,7 +92,7 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 <li><strong>Change the place:</strong> choose one of the reel's places from <strong>Place</strong>. <strong>New Place</strong> adds a place with a street, a room or open country, by day, and uses it for this scene.</li>
 <li><strong>Change the time of day:</strong> choose from <strong>Time</strong>. <strong>The place's</strong> uses the place's own time; any other choice is for this scene only.</li>
 </ul>
-<p>For the rest of what a scene holds, such as timing, captions, cards and cameras, edit the reel's text.</p>
+<p>For the rest of what a scene holds, such as captions, cards and cameras, edit the reel's text.</p>
 <h2>Putting things on the stage</h2>
 <p>The window has three columns: the scene list with the <strong>Library</strong> under it on the left, the stage with the play head and the scene's fields in the middle, and the <strong>Inspector</strong> on the right.</p>
 <h3>The Library</h3>
@@ -345,12 +345,82 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 <p>To change where an action goes, use its button in the <strong>Actions</strong> list, then click. A click can't change one kind into another. A walk's target is changed by clicking the ground, and a sit's by clicking a seat.</p>
 <p>There is no window to stand at: house drawings have no window spots.</p>
 <h3>Timing</h3>
-<p>No timing is written. Each action keeps the format's default length (3 seconds) until the timeline comes in a later version. The <strong>Check</strong> list may note that a walk is fast.</p>
+<p>Timing is set on the timeline. See <a href="#timing-a-scene">Timing a scene</a>.</p>
 <p>A check line that names an actor, or one of its actions, chooses that actor when you click it.</p>
 <h3>Example</h3>
 <p>With clicks only, make a street with a house front, a kitchen chair, Robin, Alex, Jo and the old car. Robin walks to the doorstep and sits down there. Alex sits on the chair. Jo boards the car.</p>
 <p>You should see: the reel saves, passes the check and plays.</p>
-<p>A car told to drive off at once leaves before Jo reaches it, and the check says Jo's board is left out. When things happen is set in the timeline, later.</p>
+<p>A car told to drive off at once leaves before Jo reaches it, and the check says Jo's board is left out. When things happen is set on the timeline. See <a href="#timing-a-scene">Timing a scene</a>.</p>
+<h2>Timing a scene</h2>
+<p>The <strong>Timeline</strong> under the stage shows when each action happens.</p>
+<h3>What the timeline shows</h3>
+<ul>
+<li>A row for each actor, in the scene's order, then a row for any offstage voice.</li>
+<li>A bar for each action. A say or think bar shows its words.</li>
+<li>A grey <strong>Card</strong> band on the ruler, for the scene's title card and the reel's opening.</li>
+</ul>
+<p>Each actor's actions run one after another, so each bar starts where that actor's previous bar ends. The bar's end tells you how its length was set:</p>
+<ul>
+<li>A solid end: the reel gives the seconds.</li>
+<li>A dashed end: the default length, 3 seconds, or the reading time for a say or think.</li>
+<li>A hatched bar marked "wait": a pause.</li>
+<li>A thin red mark: an action the reel leaves out.</li>
+<li>A red outline and a warning sign: an action the <strong>Check</strong> list names.</li>
+</ul>
+<h3>Move the play head</h3>
+<p>Click or drag the time ruler, or click an empty part of a row. The stage shows that moment. The <strong>−</strong> and <strong>+</strong> buttons zoom, and <strong>Fit</strong> fits the scene to the width.</p>
+<h3>Change how long an action lasts</h3>
+<p>Drag the right end of its bar. The reel gets the action's <code>seconds</code>, to a tenth of a second, and at least a tenth. A wait right after the action gives or takes the time, so later actions keep their times.</p>
+<h3>Change when an action starts</h3>
+<p>Drag the bar. The reel gets the wait before it, changed or put in: a <code>stand</code> with <code>seconds</code>, or a vehicle's <code>stop</code>. A wait after the bar gives the time back. Bars snap to the play head and to the ends of other actors' bars, which helps you time one line after another.</p>
+<h3>What it won't do</h3>
+<p>Staged beeps and says why in a line under the stage when you try to:</p>
+<ul>
+<li>start an action before the one before it ends;</li>
+<li>move a wait. Drag its end, or delete it;</li>
+<li>put a wait before a seated person's next action. A stand would stand them up, so the line says "Robin is seated; a wait would stand them up. Lengthen the sit, or add a Stand first." Lengthen the sit instead;</li>
+<li>move an offstage voice's line. A voice isn't in the scene, so it can't wait; drag the end of the line before it instead;</li>
+<li>make a wait longer than an hour (3600 seconds);</li>
+<li>drag while the <strong>Check</strong> list is catching up.</li>
+</ul>
+<h3>Add an action</h3>
+<p>Click <strong>+</strong> on a row, or right-click the row. The action goes in at the play head. An offstage voice row has no <strong>+</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Actor</th>
+<th>Gets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A person</td>
+<td>Walk To…, Sit Here, Sit On…, Wait (Stand), Say…, Think…, Take, Give To, Board, Alight…, Climb</td>
+</tr>
+<tr>
+<td>An animal</td>
+<td>Walk To…, Sit Here, Wait (Stand)</td>
+</tr>
+<tr>
+<td>A vehicle</td>
+<td>Drive To…, Stop (Wait), Park, Say…</td>
+</tr>
+<tr>
+<td>A flying actor</td>
+<td>Fly To…, Wait (Stand), Say…</td>
+</tr>
+</tbody>
+</table>
+<p>Walk To…, Sit On…, Drive To…, Fly To… and Alight… wait for a click on the stage. Say… and Think… ask for the words. An action inside a wait splits the wait. After the actor's last action, a wait fills the gap.</p>
+<h3>Choose and delete an action</h3>
+<p>Click a bar. The <strong>Inspector</strong> shows its time, <strong>Seconds</strong> (empty means the default; <strong>Default</strong> empties it), <strong>Words</strong> for a say or think, and <strong>Delete Action</strong>. Delete, with a bar chosen, removes that action, not the person. Every change can be undone with <strong>Edit ▸ Undo</strong> (<strong>⌘Z</strong>).</p>
+<h3>Example</h3>
+<ol>
+<li>In a scene with Robin and Alex, give Robin a walk. Drag the end of its bar to 6.5 seconds.</li>
+<li>Move the play head to the end of Robin's walk. Click <strong>+</strong> on Robin's row and choose <strong>Say…</strong>. Type "Morning, Alex." and click <strong>Add</strong>.</li>
+<li>Move the play head half a second after Robin's balloon goes. Click <strong>+</strong> on Alex's row, choose <strong>Say…</strong>, and type the answer.</li>
+</ol>
+<p>You should see: Alex's bar starts half a second after Robin's say bar ends. The reel saves, passes the check and plays as timed.</p>
 <h2>The Check list</h2>
 <p>The <strong>Check</strong> list under the stage is the check <code>StageRender --check</code> makes, using the drawings on this Mac. It runs again after every change. On a long reel it takes a few seconds, and the stage shows <strong>Drawing…</strong> until it's done.</p>
 <ul>

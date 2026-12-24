@@ -554,3 +554,27 @@ Source: SL1
 ## [bug] player-runs-past-end: The player seems to keep running after a reel ends {area: Player, tags: player, opened: 2026-12-23}
 The owner, on SL1's deck (`sl1-coast-2026-12-23`, the cut run): "seems fine but our player keeps running after the reel is done playing". `StagedApp.now(_:)` stops the clock only when it is asked for the time past the end, so what the window shows after the last frame (the Play button, the time, the picture) depends on when it next asks. Not changed in SL1 (the player's controls were out of its scope); not yet reproduced. It matters for a `coast` that ends with `cut` as the reel's last scene: the picture there must hold, not run on.
 Source: SL1 deck, the owner's note
+
+## [x] rm4-after-waits: FORMAT-2 §3.1's `after` in house reels {area: Format, tags: reel-maker, format, status: done, closed: 2026-12-23}
+Closed by the owner, 2026-12-23: no `after` waits in house reels ("i feel like not allowing wait times keeps things moving"). The timeline's gaps are waits (`stand`, a vehicle's `stop`), and a wait before a seated actor's next action is refused (D-0065).
+Source: RM4
+
+## [idea] rm4-timeline-text: Captions, cards and camera moves on the timeline {area: App, tags: reel-maker, opened: 2026-12-23}
+The timeline shows actors' actions only. A scene's `captions` (with `at`), its `shots` (camera pans with `at` and `seconds`) and the card's length would sit well as rows of their own. RM5 edits them in the inspector first.
+Source: RM4
+
+## [idea] rm4-voice-add: Adding a line for an offstage voice {area: App, tags: reel-maker, opened: 2026-12-23}
+Offstage voices get a row of their own, and their bars can be dragged, but the row has no + menu: a new voice is a name that isn't an actor, which the maker has no field for yet.
+Source: RM4
+
+## [idea] rm4-timeline-cost: The timeline's cost on long scenes {area: App, tags: reel-maker, performance, opened: 2026-12-23}
+The timeline is made again for each new draft and check (kept while the text and the check are the same). Street Scene's longest scenes (about 150 actions) draw without a pause on this Mac; a scene with thousands of actions hasn't been tried. With `rm2-layout-cost`.
+Source: RM4
+
+## [idea] rm4-pack-reopen: Opening a pack's reel in the reel maker a second time {area: App, tags: reel-maker, bug, opened: 2026-12-23}
+In RM4's runtime checks, a Debug launch with `--maker-open` on a reel inside a `.stagedreel` opened it once, but later launches with the same file didn't open a maker window (no log line, no error), while a copy of the pack under another folder name opened each time. Not looked into; may be the launch arguments meeting the window restored from the first time.
+Source: RM4
+
+## [idea] rm4-a11y-drag: Moving and resizing a bar without a mouse {area: App, tags: reel-maker, accessibility, opened: 2026-12-23}
+A bar can be chosen with VoiceOver and its length typed in the inspector's **Seconds**, but there is no keyboard or accessibility action to move a bar (change the wait before it). An "Earlier" / "Later" action on a chosen bar, a tenth or a second at a time, would close it. From RM4's review.
+Source: RM4

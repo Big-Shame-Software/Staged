@@ -29,9 +29,10 @@ enum Remembered {
 
     /// Changes are saved only in a normal run. A self-test or an accessibility dump must not change the owner's state,
     /// and after a Debug reset nothing is saved until the app is launched again.
+    /// (`--end-probe` is a Debug launch argument, HT2; a Release build has no reason to be given it.)
     static var muted: Bool = {
         let a = CommandLine.arguments
-        return a.contains("--selftest") || a.contains("--ax-dump")
+        return a.contains("--selftest") || a.contains("--ax-dump") || a.contains("--end-probe")
     }()
 
     /// One opened file, as stored.

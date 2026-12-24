@@ -32,6 +32,10 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 - Docs: the reference in Help ▸ Make your own reel (and `docs/MAKING-A-REEL.md`) lists the fields of a person's `head`, and the language-model prompt says how to give an older person grey hair and a scar.
 - Docs: Help ▸ Make your own reel (and `docs/MAKING-A-REEL.md`) lists all eight stock people with their sizes and variants, and the cat. Two new sections show a living room with Len, Pip and the cat, and how to put the house front in a street with its door shut or open. Limitations, the README and the language-model prompt now say house stock has eight people, and the prompt lists the new drawings.
 
+### Fixed
+- The player stops at the end of a reel. It holds the last frame, the time reads the reel's length and the button says Play, even when the window isn't being drawn. Before, it could go on saying it was playing after the reel was done. Play at the end starts the reel again from the beginning, as before (D-0071).
+- A reel saved as a web page draws its words black, as the player does. They were dark plum on the page.
+
 ### Known issues
 - In the reel maker, a camera's `fit` list and `pad`, and cuts between shots, are still written in the reel's text. House reels have no way to pause someone who is sitting, so the timeline won't put a wait before a seated person's next action; lengthen the sit instead. `StageRender --check` on the command line doesn't find house stock for a reel with no `catalogue` field.
 - Only house-style reels export: The Cabin on the Cliff, The Last Roll and The Window use the older format, and the menu item is greyed for them. A reel whose drawings carry a licence can't be exported or shared, and Staged quotes the licence.

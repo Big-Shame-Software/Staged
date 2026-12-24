@@ -5,7 +5,7 @@ html,body{margin:0;background:var(--back);color:CanvasText;font:14px/1.4 'Courie
 #player{max-width:1280px;margin:0 auto;padding:12px}
 #frame{background:#f4efe1;line-height:0}
 #stage{display:block;width:100%;height:auto;aspect-ratio:1280/776;background:#f4efe1}
-#stage text{font-family:'Courier Prime',ui-monospace,monospace;fill:#2a1633;stroke:none;white-space:pre;font-kerning:none;font-variant-ligatures:none}
+#stage text{font-family:'Courier Prime',ui-monospace,monospace;fill:#000;stroke:none;white-space:pre;font-kerning:none;font-variant-ligatures:none}
 #stage .tx{stroke-linejoin:round;stroke-linecap:round}
 #stage .tpaper{fill:#f6ecd6;stroke:none}
 #stage .tline{fill:none;stroke:#2a1633}

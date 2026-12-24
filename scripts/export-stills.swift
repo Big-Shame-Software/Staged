@@ -2,7 +2,8 @@
 //   usage: swift scripts/export-stills.swift <page.html> <StageRender --samples N output dir> <out dir> [length index] [N]
 // For every scene of the length it seeks the page's player to StageRender's sample times (--samples N: 0 and evenly
 // through the scene to just before its end), takes WebKit's picture of the frame at StageRender's size, writes it as
-// <scene>@<k>.png in <out dir>, and compares it with StageRender's still of the same name. Per still it prints the mean
+// <scene>@<k>.png in <out dir>, and compares it with StageRender's still of the same name, top-left aligned over the
+// pixels both have (never stretched; more than a pixel apart in size fails). Per still it prints the mean
 // difference (0-255, all channels) and the share of pixels whose largest channel difference is over 32 and over 96,
 // and at the end the worst of each. It exits 1 if any still is over the tolerance the PM accepted for HT1 (mean at most
 // 1.0, at most 2% of pixels over 32 and at most 0.1% over 96), or if a still is missing. Nothing is sent anywhere: the
@@ -19,12 +20,15 @@ let lengthIndex = args.count > 4 ? Int(args[4]) ?? 0 : 0
 let samples = args.count > 5 ? Int(args[5]) ?? 9 : 9
 try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
 
+/// The picture's pixels at its own size, top-left at (0, 0), in a w x h buffer: never stretched. (HT2: a frame whose
+/// height isn't a whole number of pixels comes back from WebKit one row shorter; stretching it to the reference's
+/// height slid every row and failed Street Scene's and Ethan Frome's cards.)
 func rgba(_ img: CGImage, _ w: Int, _ h: Int) -> [UInt8] {
     var buf = [UInt8](repeating: 0, count: w * h * 4)
     let ctx = CGContext(data: &buf, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
                         space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
     ctx.interpolationQuality = .none
-    ctx.draw(img, in: CGRect(x: 0, y: 0, width: w, height: h))
+    ctx.draw(img, in: CGRect(x: 0, y: h - img.height, width: img.width, height: img.height))
     return buf
 }
 func loadPNG(_ url: URL) -> CGImage? {
@@ -86,9 +90,13 @@ final class Runner: NSObject, WKNavigationDelegate {
                 cfg.snapshotWidth = NSNumber(value: Double(ref.width) / Double(scale))
                 let img = try await web.takeSnapshot(configuration: cfg)
                 guard let cg = img.cgImage(forProposedRect: nil, context: nil, hints: nil) else { print("no snapshot \(name)"); failed.append(name); continue }
-                let w = ref.width, h = ref.height
+                // compared where both pictures have pixels, top-left aligned; more than a pixel apart is a failure
+                if abs(cg.width - ref.width) > 1 || abs(cg.height - ref.height) > 1 {
+                    print("\(name) WebKit gave \(cg.width)x\(cg.height), reference \(ref.width)x\(ref.height)"); failed.append(name); continue
+                }
+                let w = min(ref.width, cg.width), h = min(ref.height, cg.height)
                 let a = rgba(ref, w, h), b = rgba(cg, w, h)
-                if cg.width != w || cg.height != h { print("note: \(name) WebKit gave \(cg.width)x\(cg.height), reference \(w)x\(h); compared at the reference's size") }
+                if cg.width != ref.width || cg.height != ref.height { print("note: \(name) WebKit gave \(cg.width)x\(cg.height), reference \(ref.width)x\(ref.height); compared over \(w)x\(h), top-left aligned") }
                 var sum = 0, o32 = 0, o96 = 0
                 for p in 0..<(w * h) {
                     var m = 0

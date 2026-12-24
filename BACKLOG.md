@@ -523,9 +523,10 @@ Source: RM3 review
 `HouseMotionTests.testPlan9Skeleton` reads `HouseStyle/productions/plan-9/script-draft-ocr-0.2/skeleton.reel` beside the repository and skips when it isn't there. HS11 left that draft unchanged, so it passes, but a change to it would break Staged's gate, as the Plan 9 pack did before D-0067. Bundling a copy under `Tests/` (or skipping on a difference, as the pack's live check does) would end that.
 Source: St-I
 
-## [bug] export-card-text-colour: A web page draws a card's text in plum; the player draws it black {area: Export, tags: export, opened: 2026-12-23}
+## [x] export-card-text-colour: A web page draws a card's text in plum; the player draws it black {area: Export, tags: export, status: done, opened: 2026-12-23, closed: 2026-12-24}
 `scripts/check-export.sh` fails on Plan 9 v10's trailer, the first trailer to open a scene on a bridge card (u6). At `u6@0` the page's card text is the frame's dark plum, where StageRender's is black; the layout and line breaks are the same. It comes to mean 1.52 (limit 1.0) and 3.777% of pixels over 32 (limit 2%); every other still is within the limits, and v9's trailer (no card) passed with worst mean 0.51. An HT1 fix in the exporter, briefed by the PM after CT1, which changes how cards are drawn.
 St-J: Plan 9 v11's trailer, whose u6 card is now one whole title (HS12), still fails, and by more: worst mean 1.99, 4.948% over 32, at `u6@0`.
+Closed (HT2, D-0071): the page's stylesheet gave every word in the frame `fill:#2a1633` (`Export/player.css`, `#stage text`). The player draws words with CoreText, which uses the line's own colour, black; `HouseText.drawLine` sets a plum fill on the context, but CoreText doesn't use it. The page now draws them `#000`. Plan 9 v11's trailer: worst mean 0.03, 0.013% over 32. Card, caption and balloon words all change on the page; the player and stills are unchanged.
 Source: St-I, St-J
 
 ## [idea] hh2-inspector-grey-scar: The cast inspector doesn't show grey hair or the scar {area: App, tags: reel-maker, house, opened: 2026-12-23}
@@ -554,8 +555,9 @@ Closed: built in RM5b (D-0070): a rename reaches `riders`, a piece rename reache
 `coast` seats riders in the house sit pose (D-0068), so their shins hang down past the sled's front edge and runners. A sled pose with the legs forward along the sled would be a new look for the owner; it needs no rig change, only joint values.
 Source: SL1
 
-## [bug] player-runs-past-end: The player seems to keep running after a reel ends {area: Player, tags: player, opened: 2026-12-23}
+## [x] player-runs-past-end: The player seems to keep running after a reel ends {area: Player, tags: player, status: done, opened: 2026-12-23, closed: 2026-12-24}
 The owner, on SL1's deck (`sl1-coast-2026-12-23`, the cut run): "seems fine but our player keeps running after the reel is done playing". `StagedApp.now(_:)` stops the clock only when it is asked for the time past the end, so what the window shows after the last frame (the Play button, the time, the picture) depends on when it next asks. Not changed in SL1 (the player's controls were out of its scope); not yet reproduced. It matters for a `coast` that ends with `cut` as the reel's last scene: the picture there must hold, not run on.
+Closed (HT2, D-0071): reproduced in the Debug app with `--reel sl1-coast.reel --reel-at 10.5 --reel-play --end-probe`. With nothing drawing a frame, the player still said `playing=true` 5 s after the 13.5 s reel ended, and the clock never stopped. The player's clock is now `PlayClock` (StageCore), and asking it the time changes nothing. A `PlayEndTimer` stops it when the end is due, whether or not anything asks: it holds the last frame, the time reads the reel's length, and the button says Play. Play at the end starts from 0, as before. The same probe after the fix: `clock reached the end at 13.50 s; stopped`, about 3 s after Play.
 Source: SL1 deck, the owner's note
 
 ## [x] rm4-after-waits: FORMAT-2 §3.1's `after` in house reels {area: Format, tags: reel-maker, format, status: done, closed: 2026-12-23}
@@ -594,8 +596,9 @@ Source: St-H (STH-BRIEF step 2), HouseStyle D-0142
 The grocer's shop, bakery and cafe front have blank sign boards: house drawings carry no text (FORMAT-2 §3.3). The owner wants shop names; board chunk SG1 (a reel gives a sign board its words, lettered into the board's box) does this. The boxes are in HouseStyle's `HOUSE-STYLE-FOR-STAGED.md` (HS10). Close this when SG1 lands.
 Source: St-H; HouseStyle BACKLOG `hs10-sign-text`; board SG1
 
-## [bug] export-check-street-scene-trailer: Street Scene's trailer fails the export check at u5 {area: Export, tags: export, opened: 2026-12-24}
+## [x] export-check-street-scene-trailer: Street Scene's trailer fails the export check at u5 {area: Export, tags: export, status: done, opened: 2026-12-24, closed: 2026-12-24}
 `scripts/check-export.sh` checks only Plan 9. Run on Street Scene's trailer (a copy of the script with the pack swapped), it fails: `stills: 9; worst mean 4.42 (u5@0.png), worst over32 6.133%, worst over96 1.718%` / `export-stills: FAIL: u5@0.png, u5@1.png, u5@3.png`. The trailer is byte-identical in v2 and v3, and v2 gives the same numbers, so St-J didn't cause it. Not looked into: the stills weren't kept. Letting the script take a pack, and finding what differs at u5, are the next steps.
+Closed (HT2): u5 is the opening card (title, content note, rights notice), so the plum text (`export-card-text-colour`) failed it. And `export-stills.swift` stretched WebKit's picture to StageRender's height: Street Scene's frame comes back 1280×762 against 1280×763, so every row slid by up to a pixel, with the worst damage at the bottom border. The check now compares the two top-left aligned over the pixels both have (more than a pixel apart still fails). No tolerance changed. `check-export.sh "Street Scene"`: worst mean 0.06, 0.046% over 32. `check-export.sh` now takes a pack, a length and `--keep`, and `--all` is in the gate.
 Source: St-J
 
 ## [idea] rm5-camera-frame: Framing a camera or a camera move on the stage {area: App, tags: reel-maker, opened: 2026-12-24}
@@ -615,8 +618,9 @@ Source: board St-K; HouseStyle AD3, HS13 (D-0152)
 `docs/screenshots/library.png` and its alt text show the shelf before Ethan Frome: House stock, Plan 9, Street Scene and Staged's three reels. Retake it from the app with Ethan Frome's cover, and update the alt text.
 Source: St-K
 
-## [bug] export-check-ethan-frome-trailer: Ethan Frome's trailer fails the export check on every still {area: Export, tags: export, opened: 2026-12-24}
+## [x] export-check-ethan-frome-trailer: Ethan Frome's trailer fails the export check on every still {area: Export, tags: export, status: done, opened: 2026-12-24, closed: 2026-12-24}
 `scripts/check-export.sh` with the pack swapped for Ethan Frome (a scratch copy): `stills: 27; worst mean 4.00 (u9@0.png), worst over32 7.308% (u9@0.png), worst over96 1.358% (u2@6.png)` / `export-stills: FAIL` on all 27. Two causes seen: the bridge cards' text is plum in the page and black in StageRender (`export-card-text-colour`); and in u2 and u9 WebKit's stills are 1 px shorter than StageRender's (1280×736 against 1280×737, 1280×752 against 753), so every still of those scenes fails on size. u14 is the same size. The app's byte-for-byte export comparison wasn't reached.
+Closed (HT2): the same two causes, both fixed: the page's plum words, and the check stretching WebKit's one-pixel-shorter stills. Ethan Frome's trailer: 27 stills, worst mean 0.04, 0.035% over 32; the app's export is byte-identical to StageRender's.
 Source: St-K
 
 ## [idea] rm-piece-rename-refs: Renaming a piece leaves a sit's, climb's, take's and start's references stale {area: App, tags: reel-maker, opened: 2026-12-24}
@@ -630,4 +634,8 @@ Source: RM5b
 ## [idea] rm-stock-slope: No house stock drawing to coast on {area: Format, tags: house, reel-maker, opened: 2026-12-24}
 A new reel can't coast in the maker: no house stock drawing has a `slope`, and Ethan Frome's snowy slope and long sled are that reel's own drawings, which the maker's Library doesn't list. A stock hill with a slope and a stock sled (HouseStyle) would let anyone make a sled scene from **File ▸ New Reel**.
 Source: RM5b deck
+
+## [question] house-words-plum-or-black: House words are drawn black, though the code and D-0024 say plum {area: Look, tags: house, export, opened: 2026-12-24}
+Found in HT2. `HouseText.drawLine` sets the context's fill to plum (`#2a1633`, D-0024's ink) before `CTLineDraw`, but CoreText draws a line in its own colour, and the line has none, so cards, captions and balloons have always been drawn black in the player and the stills. HT2 made the web page match (black). Making them plum everywhere would change every still with words (parity) and HouseStyle's own drawing would need checking too; it's a look for the owner to choose, not a fix. Until then, `HouseText.drawLine`'s plum fill does nothing.
+Source: HT2
 

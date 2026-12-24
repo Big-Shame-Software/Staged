@@ -66,6 +66,7 @@ struct StagedApp: App {
         #if DEBUG
         if CommandLine.arguments.contains("--ax-dump") { AXDump.start() }
         else if CommandLine.arguments.contains("--selftest") { SelfTest.start() }
+        else if CommandLine.arguments.contains("--end-probe") { EndProbe.start() }
         CatalogueWindow.launchIfAsked()
         WebExport.applyLaunchArguments()
         ReelMakerDocument.applyLaunchArguments()
@@ -333,7 +334,8 @@ struct ReelCommands: Commands {
 }
 
 final class Player: ObservableObject {
-    @Published var playing = true
+    /// Whether the clock runs. It follows `clock` (HT2) and is set only by `sync()`.
+    @Published private(set) var playing = false
     @Published var speed: Double = 1
     @Published var shot: StageShot? = nil          // nil: each scene's own shot
     @Published private(set) var names: [String] = []
@@ -352,8 +354,10 @@ final class Player: ObservableObject {
     @Published var onShelf = true {
         didSet { if onShelf && !oldValue && playing { togglePlay("library") } }   // back on the shelf: the reel pauses
     }
-    private var base: Double = 0
-    private var startDate: Date? = Date()
+    /// The reel clock (HT2, D-0071). Asking it the time changes nothing; `sync()` stops it at the reel's end.
+    private var clock = PlayClock(total: 0)
+    /// The stop at the reel's end, due when the clock reaches it, whether or not a frame is being drawn.
+    private lazy var endTimer = PlayEndTimer { [weak self] in self?.stopIfAtEnd() }
 
     /// The bundled house reels (Contents/Resources/productions), sorted by title. Not in the reel list or on the shelf
     /// since P3 (D-0048); Help ▸ Credits still credits them, as the Catalogue window shows their drawings.
@@ -422,8 +426,8 @@ final class Player: ObservableObject {
             } else {
                 error = "The bundled staging file is missing."
             }
-            playing = true
-            startDate = Date()
+            clock.play(at: Date())
+            sync()
         }
         refreshRecents()
         saveOpenedRecords()
@@ -436,6 +440,8 @@ final class Player: ObservableObject {
            let e = list.last(where: { $0.section == .test }), open(e, "reel-at", persist: false) {
             seek(to: s, "reel-at")
             onShelf = false
+            // `--reel-play` then presses Play, as a person would (HT2's end-of-reel check)
+            if args.contains("--reel-play") { togglePlay("reel-play") }
         }
         #endif
     }
@@ -443,9 +449,7 @@ final class Player: ObservableObject {
     /// The saved time, shot and speed, applied after a reel is opened. The film starts paused.
     private func restorePosition() {
         let t = UserDefaults.standard.double(forKey: Remembered.timeKey)
-        base = min(max(0, t), timeline.total)
-        startDate = nil
-        playing = false
+        clock = PlayClock(total: timeline.total, at: t, speed: speed)
         switch UserDefaults.standard.string(forKey: Remembered.shotKey) {
         case "wide": shot = .wide
         case "middle": shot = .middle
@@ -456,7 +460,9 @@ final class Player: ObservableObject {
             let s = UserDefaults.standard.double(forKey: Remembered.speedKey)
             if [0.5, 1, 2, 4].contains(s) { speed = s }
         }
-        debugLog("start: restored \(fmt(base)), paused, shot \(shot.map { "\($0)" } ?? "scene's own"), speed \(speed)x")
+        clock.setSpeed(speed, at: Date())
+        sync()
+        debugLog("start: restored \(fmt(clock.base)), paused, shot \(shot.map { "\($0)" } ?? "scene's own"), speed \(speed)x")
     }
 
     /// Saves the open file list (bookmarks, so a moved file still resolves). Missing entries keep their old bookmark.
@@ -471,7 +477,7 @@ final class Player: ObservableObject {
     /// Saves where the owner is: the reel, the time, the shot and (for the setting) the speed.
     func persistPosition() {
         if let key = current?.savedKey { Remembered.set(key, Remembered.lastReelKey) }
-        Remembered.set(playing ? now(Date()) : base, Remembered.timeKey)
+        Remembered.set(clock.time(at: Date()), Remembered.timeKey)
         Remembered.set(shot.map { "\($0)" }, Remembered.shotKey)
         Remembered.set(speed, Remembered.speedKey)
     }
@@ -514,9 +520,8 @@ final class Player: ObservableObject {
         guard let length = length ?? item.choices.first else { return false }
         let path = length.reel.standardizedFileURL.path
         if let c = current, c.path == path, !c.missing, error == nil, timeline.count > 0 {
-            if base >= timeline.total { base = 0 }
-            if !playing { togglePlay("library") }
-            debugLog("library: resume \"\(c.title)\" at \(fmt(base))")
+            if !playing { togglePlay("library") }          // at the end, Play starts again from 0
+            debugLog("library: resume \"\(c.title)\" at \(fmt(clock.time(at: Date())))")
             return true
         }
         let entry = entries.first { $0.path == path && !$0.missing && $0.section != .test && $0.section != .opened }
@@ -613,11 +618,10 @@ final class Player: ObservableObject {
         let fresh = ReelEntry(path: e.path, section: e.section, recordID: e.recordID, bookmark: e.bookmark, heading: e.heading)
         if let i = entries.firstIndex(where: { $0.id == e.id }) { entries[i] = fresh }
         current = fresh
-        base = 0
-        startDate = nil
-        playing = false
         shot = nil
         if !keep { speed = 1 }
+        clock = PlayClock(total: timeline.total, at: 0, speed: speed)   // paused at the start
+        sync()
         debugLog("\(source): open \"\(e.title)\" with \(ids.count) scenes, \(fmt(timeline.total)); speed \(speed)x (keep speed \(keep))")
         if persist { persistPosition() }                     // at launch the saved position is read first, then restored
         return true
@@ -631,56 +635,56 @@ final class Player: ObservableObject {
         debugLog("\(source): \(name) could not be opened: \(problem)")
     }
 
-    /// The position on the film at a date: the clock at the chosen speed, stopped at the end.
+    /// The position on the film at a date: the clock at the chosen speed, never past the end. Asking changes nothing
+    /// (it is asked while SwiftUI draws); a clock found at the end is stopped just after, as `sync()`'s stop would.
     func now(_ date: Date) -> Double {
-        guard playing, let s = startDate else { return base }
-        let t = timeline.advance(from: base, by: date.timeIntervalSince(s), speed: speed)
-        if t >= timeline.total {
-            base = timeline.total
-            startDate = nil
-            playing = false
-            debugLog("clock reached the end at \(fmt(timeline.total)); stopped")
-            return timeline.total
-        }
-        return t
+        if clock.reachedEnd(at: date) { DispatchQueue.main.async { [weak self] in self?.stopIfAtEnd() } }
+        return clock.time(at: date)
     }
 
-    /// Freezes the clock at the current position (before a speed change or a seek).
-    private func freeze() {
-        base = now(Date())
-        startDate = playing ? Date() : nil
+    /// Publishes whether the clock runs, and sets the stop at the reel's end (HT2): due when the clock reaches the
+    /// end, so the player stops there, holds the last frame and shows Play, whether or not anything asks for the time.
+    private func sync() {
+        if playing != clock.playing { playing = clock.playing }
+        endTimer.set(clock)
+    }
+
+    /// The stop at the end: if the clock is there, it stops at the reel's length; if it isn't yet, the stop is set again.
+    private func stopIfAtEnd() {
+        guard clock.playing else { return }
+        guard clock.reachedEnd(at: Date()) else { sync(); return }
+        clock.stopAtEnd()
+        sync()
+        debugLog("clock reached the end at \(fmt(timeline.total)); stopped")
     }
 
     func togglePlay(_ source: String = "button") {
         if playing {
-            freeze()
-            startDate = nil
-            playing = false
-            debugLog("\(source): pause at \(fmt(base))")
+            clock.pause(at: Date())
+            debugLog("\(source): pause at \(fmt(clock.base))")
         } else {
-            if base >= timeline.total {
-                base = 0                                    // deliberate: play at the end starts the film again
-                debugLog("\(source): play at the end; restart from 0")
+            if clock.play(at: Date()) {
+                debugLog("\(source): play at the end; restart from 0")   // deliberate: play at the end starts the film again
             }
-            startDate = Date()
-            playing = true
-            debugLog("\(source): play from \(fmt(base)) at \(speed)x")
+            debugLog("\(source): play from \(fmt(clock.base)) at \(speed)x")
         }
+        sync()
         persistPosition()
     }
 
     func setSpeed(_ s: Double, _ source: String = "button") {
-        let before = now(Date())
-        freeze()
+        let before = clock.time(at: Date())
+        clock.setSpeed(s, at: Date())
         speed = s
+        sync()
         debugLog("\(source): speed \(s)x at \(fmt(before))")
         persistPosition()
     }
 
     func seek(to t: Double, _ source: String = "scrub") {
-        base = min(max(0, t), timeline.total)
-        if playing { startDate = Date() }
-        debugLog("\(source): seek to \(fmt(base))")
+        clock.seek(to: t, at: Date())
+        sync()
+        debugLog("\(source): seek to \(fmt(clock.base))")
         persistPosition()
     }
 
@@ -1124,6 +1128,45 @@ enum AXDump {
     }
 }
 
+/// Debug only: `Staged --reel <file> --reel-at S --reel-play --end-probe [--log <path>]` (HT2) watches the player run
+/// past the reel's end without asking the clock for a time itself: every half second for 8 seconds it logs whether the
+/// player is playing, and the Play button's and the time's words as the window shows them (read through
+/// accessibility), then exits.
+enum EndProbe {
+    static func start() {
+        var k = 0
+        func tick() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                var play = "-", time = "-"
+                func find(_ el: Any, _ depth: Int) {
+                    guard depth < 60, let a = el as? NSAccessibilityProtocol else { return }
+                    if a.accessibilityIdentifier() == "transport.play" { play = a.accessibilityLabel() ?? "-" }
+                    if a.accessibilityIdentifier() == "transport.scrub" { time = a.accessibilityValue().map { "\($0)" } ?? "-" }
+                    var kids = a.accessibilityChildren() ?? []
+                    if kids.isEmpty { kids = a.accessibilityChildrenInNavigationOrder() ?? [] }
+                    for c in kids { find(c, depth + 1) }
+                }
+                for w in NSApp.windows { if let root = w.contentView { find(root, 1) } }
+                debugLog("probe \(String(format: "%.1f", Double(k + 1) / 2)) s: playing=\(player.playing) button=\(play) time=\(time) total=\(String(format: "%.2f", player.timeline.total))")
+                k += 1
+                if k < 16 { tick() } else { shot(); debugLog("probe done"); exit(0) }
+            }
+        }
+        tick()
+    }
+
+    /// `--window-shot <png>`: the player's window as it draws itself, saved at the end of the probe.
+    static func shot() {
+        let a = CommandLine.arguments
+        guard let i = a.firstIndex(of: "--window-shot"), a.count > i + 1,
+              let view = (player.window ?? NSApp.windows.first { $0.isVisible && $0.contentView != nil })?.contentView,
+              let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
+        view.cacheDisplay(in: view.bounds, to: rep)
+        try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: a[i + 1]))
+        debugLog("probe: window shot \(Int(rep.pixelsWide))x\(Int(rep.pixelsHigh))")
+    }
+}
+
 /// Debug only: `Staged --selftest [--log <path>]` runs each control's player action in turn, prints the state after each,
 /// then runs the pause-at-end-then-Space case five times, and exits. It sends no key events and presses no buttons; the GUI
 /// checks do that from outside, through accessibility.
@@ -1186,7 +1229,7 @@ enum SelfTest {
         for k in 1...5 {
             steps.append(("end case \(k): seek to the end", {
                 player.seek(to: player.timeline.total, "selftest")
-                _ = player.now(Date())                      // the clock reaches the end and stops, as on screen
+                _ = player.now(Date())                      // the clock is at the end; its stop comes on the next turn of the main queue, before the state is read
             }))
             steps.append(("end case \(k): space after the end", { player.togglePlay("selftest") }))
         }

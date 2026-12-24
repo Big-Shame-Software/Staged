@@ -1,0 +1,69 @@
+{
+ "format": "house-recipe/1",
+ "name": "Grave knoll",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#f2f4f7",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 400,
+  "h": 80
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "dome",
+   "name": "smooth low dome",
+   "path": "M0 100C10 43 27 0 50 0C73 0 90 43 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dome",
+     "x": 300,
+     "y": 900,
+     "w": 346,
+     "h": 80,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 473,
+      "y": 940
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dome",
+     "x": 508,
+     "y": 934,
+     "w": 192,
+     "h": 46,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 604,
+      "y": 957
+     }
+    }
+   ]
+  }
+ ]
+}

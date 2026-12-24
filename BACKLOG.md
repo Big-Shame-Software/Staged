@@ -603,3 +603,16 @@ Source: RM5a
 ## [idea] rm5-text-limits-shared: One home for the card and caption limits {area: App, tags: reel-maker, opened: 2026-12-24}
 The app's inspector repeats HouseText's limits (160-character titles, three lines of 80, 200-character captions, 0.5 to 60 s cards), because HouseText is internal to StageCore. Making them public in StageCore would keep the two from drifting apart.
 Source: RM5a
+
+## [x] stk-bundle-ethan-frome: Ethan Frome ships with Staged {area: Release, tags: packs, house, status: done, opened: 2026-12-24, closed: 2026-12-24}
+The owner chose to bundle Ethan Frome free (2026-12-24). St-K re-copied HouseStyle's export with it into `Tests/house/`, added it to `bundle-packs.py`'s `STARTER` and bundled `Ethan Frome.stagedreel` v1 (89 files) byte for byte. Its opening card carries the content warning; no reel has a rights notice.
+Closed: `bundle-packs.py --verify` ok for 3 packs; `diff -rq` against HouseStyle's pack empty; `StarterSetTests.testEthanFromeIsBundledUnlicensedWithItsContentWarning` passes.
+Source: board St-K; HouseStyle AD3, HS13 (D-0152)
+
+## [task] stk-library-screenshot: The README's library screenshot shows six covers {area: Docs, tags: docs, screenshots, opened: 2026-12-24}
+`docs/screenshots/library.png` and its alt text show the shelf before Ethan Frome: House stock, Plan 9, Street Scene and Staged's three reels. Retake it from the app with Ethan Frome's cover, and update the alt text.
+Source: St-K
+
+## [bug] export-check-ethan-frome-trailer: Ethan Frome's trailer fails the export check on every still {area: Export, tags: export, opened: 2026-12-24}
+`scripts/check-export.sh` with the pack swapped for Ethan Frome (a scratch copy): `stills: 27; worst mean 4.00 (u9@0.png), worst over32 7.308% (u9@0.png), worst over96 1.358% (u2@6.png)` / `export-stills: FAIL` on all 27. Two causes seen: the bridge cards' text is plum in the page and black in StageRender (`export-card-text-colour`); and in u2 and u9 WebKit's stills are 1 px shorter than StageRender's (1280×736 against 1280×737, 1280×752 against 753), so every still of those scenes fails on size. u14 is the same size. The app's byte-for-byte export comparison wasn't reached.
+Source: St-K

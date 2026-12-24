@@ -77,8 +77,8 @@ final class CatalogueBrowserTests: XCTestCase {
         XCTAssertEqual(b.count(in: .fromReels), 0)
         XCTAssertTrue(b.groups(in: .fromReels).isEmpty)
         let made = b.groups(in: .productions)
-        XCTAssertEqual(made.count, 8)
-        XCTAssertEqual(b.count(in: .productions), 421 - 108)
+        XCTAssertEqual(made.count, 9)
+        XCTAssertEqual(b.count(in: .productions), 491 - 108)
         XCTAssertFalse(made.contains { $0.id == "production:stock" })
         XCTAssertTrue(made.map(\.title).contains("Plan 9 from Outer Space"))
         // sections in order: house stock, from reels, the productions
@@ -107,7 +107,7 @@ final class CatalogueBrowserTests: XCTestCase {
     func testEveryDrawingHasANameASizeAndAReadableRecipe() {
         let b = CatalogueBrowser.load(house: Self.house, store: nil)
         let all = b.groups.flatMap(\.drawings)
-        XCTAssertEqual(all.count, 421)
+        XCTAssertEqual(all.count, 491)
         XCTAssertEqual(Set(all.map(\.id)).count, all.count)
         for d in all {
             XCTAssertFalse(d.name.isEmpty, d.drawingID)

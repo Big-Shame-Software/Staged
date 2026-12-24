@@ -1,0 +1,1801 @@
+{
+ "format": "staging/2",
+ "title": "Ethan Frome",
+ "credit": "Ethan Frome by Edith Wharton (1911). Text from Project Gutenberg (ebook #4517), checked against the 1911 Scribner first printing.",
+ "catalogue": "../catalogue",
+ "places": {
+  "farm-day": {
+   "frame": "open",
+   "time": "day",
+   "env": {
+    "snow": true
+   }
+  },
+  "farm-night": {
+   "frame": "open",
+   "time": "night",
+   "env": {
+    "snow": true
+   },
+   "snowfall": {
+    "density": 0.4
+   }
+  },
+  "kitchen-night": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
+  },
+  "kitchen-three": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
+  },
+  "frame-kitchen": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
+  },
+  "frame-gate": {
+   "frame": "open",
+   "time": "day",
+   "env": {
+    "snow": true
+   }
+  },
+  "frame-sleigh": {
+   "frame": "open",
+   "time": "day",
+   "env": {
+    "snow": true
+   }
+  },
+  "street-night": {
+   "frame": "street",
+   "time": "night",
+   "env": {
+    "snow": true
+   }
+  },
+  "street-dusk": {
+   "frame": "street",
+   "time": "sunset",
+   "env": {
+    "snow": true
+   }
+  },
+  "spruces-night": {
+   "frame": "street",
+   "time": "night",
+   "env": {
+    "snow": true
+   }
+  },
+  "hale-office": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
+  },
+  "parlour": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "paper",
+    "floor": "carpet"
+   }
+  },
+  "store": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
+  },
+  "bedroom": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
+  },
+  "mattie-room": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "paper",
+    "floor": "boards"
+   }
+  },
+  "study": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
+  },
+  "sled-top": {
+   "frame": "open",
+   "time": "night",
+   "env": {
+    "snow": true
+   }
+  },
+  "slope-dusk": {
+   "frame": "open",
+   "time": "sunset",
+   "env": {
+    "snow": true
+   }
+  },
+  "pond": {
+   "frame": "open",
+   "time": "sunset",
+   "env": {
+    "snow": true
+   }
+  },
+  "wood-lot": {
+   "frame": "open",
+   "time": "dawn",
+   "env": {
+    "snow": true
+   },
+   "rain": {
+    "angle": 25,
+    "density": 0.25
+   },
+   "snowfall": {
+    "density": 0.6
+   }
+  },
+  "dance-window": {
+   "frame": "open",
+   "time": "night",
+   "env": {
+    "snow": true
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "farm-day",
+   "title": "Ethan Frome: the farmhouse in snow, a winter day",
+   "place": "farm-day",
+   "time": "day",
+   "camera": {
+    "x": 380,
+    "y": 1000,
+    "w": 1320
+   },
+   "pieces": [
+    {
+     "use": "ethan-frome/settings/bare-larch",
+     "x": 480,
+     "y": 1605,
+     "scale": 0.9
+    },
+    {
+     "use": "ethan-frome/settings/farmhouse",
+     "x": 700,
+     "y": 1600
+    },
+    {
+     "use": "ethan-frome/settings/farmhouse-door",
+     "x": 835,
+     "y": 1600
+    },
+    {
+     "use": "ethan-frome/settings/roof-snow",
+     "x": 695,
+     "y": 1278,
+     "layer": 1
+    },
+    {
+     "use": "ethan-frome/settings/bare-larch",
+     "x": 1220,
+     "y": 1620
+    },
+    {
+     "use": "ethan-frome/settings/bare-larch",
+     "x": 1300,
+     "y": 1590,
+     "scale": 0.75,
+     "flip": true
+    },
+    {
+     "use": "stock/settings/farm-fence",
+     "x": 560,
+     "y": 1690
+    }
+   ]
+  },
+  {
+   "id": "farm-night",
+   "title": "Ethan Frome: the farmhouse at night",
+   "place": "farm-night",
+   "time": "night",
+   "camera": {
+    "x": 380,
+    "y": 1000,
+    "w": 1320
+   },
+   "pieces": [
+    {
+     "use": "ethan-frome/settings/bare-larch",
+     "x": 480,
+     "y": 1605,
+     "scale": 0.9
+    },
+    {
+     "use": "ethan-frome/settings/farmhouse",
+     "x": 700,
+     "y": 1600,
+     "variant": "LIT"
+    },
+    {
+     "use": "ethan-frome/settings/farmhouse-door",
+     "x": 835,
+     "y": 1600
+    },
+    {
+     "use": "ethan-frome/settings/roof-snow",
+     "x": 695,
+     "y": 1278,
+     "layer": 1
+    },
+    {
+     "use": "ethan-frome/settings/bare-larch",
+     "x": 1220,
+     "y": 1620
+    },
+    {
+     "use": "ethan-frome/settings/bare-larch",
+     "x": 1300,
+     "y": 1590,
+     "scale": 0.75,
+     "flip": true
+    },
+    {
+     "use": "stock/settings/farm-fence",
+     "x": 560,
+     "y": 1690
+    }
+   ]
+  },
+  {
+   "id": "kitchen-night",
+   "title": "Ethan Frome: the kitchen at night",
+   "place": "kitchen-night",
+   "time": "dim",
+   "camera": {
+    "x": 330,
+    "y": 1300,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "ethan-frome/interiors/kitchen-window",
+     "x": 610,
+     "y": 1595
+    },
+    {
+     "use": "ethan-frome/interiors/geraniums",
+     "x": 630,
+     "y": 1584,
+     "layer": 1,
+     "scale": 0.75
+    },
+    {
+     "use": "ethan-frome/interiors/kitchen-dresser",
+     "x": 380,
+     "y": 1665
+    },
+    {
+     "use": "ethan-frome/interiors/wood-stove",
+     "x": 830,
+     "y": 1670,
+     "variant": "LIT"
+    },
+    {
+     "use": "stock/interiors/rocking-chair",
+     "x": 1000,
+     "y": 1745,
+     "flip": true
+    },
+    {
+     "use": "stock/interiors/kitchen-table",
+     "x": 560,
+     "y": 1745,
+     "id": "table"
+    },
+    {
+     "use": "stock/interiors/kitchen-chair",
+     "x": 520,
+     "y": 1750
+    },
+    {
+     "use": "stock/interiors/kitchen-chair",
+     "x": 700,
+     "y": 1750,
+     "flip": true
+    },
+    {
+     "use": "ethan-frome/interiors/oil-lamp",
+     "x": 625,
+     "y": 1745,
+     "on": "table",
+     "variant": "LIT",
+     "glow": true
+    },
+    {
+     "use": "stock/animals/cat",
+     "x": 890,
+     "y": 1770
+    }
+   ]
+  },
+  {
+   "id": "kitchen-three",
+   "title": "Ethan Frome: the kitchen, the three of them",
+   "place": "kitchen-three",
+   "time": "dim",
+   "camera": {
+    "x": 330,
+    "y": 1300,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "ethan-frome/interiors/kitchen-window",
+     "x": 610,
+     "y": 1595
+    },
+    {
+     "use": "ethan-frome/interiors/geraniums",
+     "x": 630,
+     "y": 1584,
+     "layer": 1,
+     "scale": 0.75
+    },
+    {
+     "use": "ethan-frome/interiors/kitchen-dresser",
+     "x": 380,
+     "y": 1665
+    },
+    {
+     "use": "ethan-frome/interiors/wood-stove",
+     "x": 830,
+     "y": 1670,
+     "variant": "LIT"
+    },
+    {
+     "use": "stock/interiors/rocking-chair",
+     "x": 1000,
+     "y": 1745,
+     "flip": true
+    },
+    {
+     "use": "stock/interiors/kitchen-table",
+     "x": 560,
+     "y": 1745,
+     "id": "table"
+    },
+    {
+     "use": "stock/interiors/kitchen-chair",
+     "x": 520,
+     "y": 1750
+    },
+    {
+     "use": "stock/interiors/kitchen-chair",
+     "x": 700,
+     "y": 1750,
+     "flip": true
+    },
+    {
+     "use": "ethan-frome/interiors/oil-lamp",
+     "x": 625,
+     "y": 1745,
+     "on": "table",
+     "variant": "LIT",
+     "glow": true
+    },
+    {
+     "use": "stock/animals/cat",
+     "x": 890,
+     "y": 1770
+    }
+   ],
+   "actors": {
+    "zeena": {
+     "use": "ethan-frome/cast/zeena"
+    },
+    "mattie": {
+     "use": "ethan-frome/cast/mattie"
+    },
+    "ethan": {
+     "use": "ethan-frome/cast/ethan"
+    }
+   },
+   "start": {
+    "zeena": [
+     1015,
+     1745
+    ],
+    "mattie": [
+     760,
+     1715
+    ],
+    "ethan": [
+     470,
+     1765
+    ]
+   },
+   "actions": [
+    {
+     "actor": "zeena",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit",
+     "facing": "left"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "frame-kitchen",
+   "title": "Ethan Frome: the kitchen, years later",
+   "place": "frame-kitchen",
+   "time": "dim",
+   "camera": {
+    "x": 330,
+    "y": 1300,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "ethan-frome/interiors/kitchen-window",
+     "x": 610,
+     "y": 1595
+    },
+    {
+     "use": "ethan-frome/interiors/wood-stove",
+     "x": 830,
+     "y": 1670,
+     "variant": "LIT"
+    },
+    {
+     "use": "ethan-frome/interiors/wood-box",
+     "x": 1130,
+     "y": 1700
+    },
+    {
+     "id": "table",
+     "use": "stock/interiors/kitchen-table",
+     "x": 520,
+     "y": 1745
+    },
+    {
+     "use": "stock/interiors/kitchen-chair",
+     "x": 480,
+     "y": 1750
+    },
+    {
+     "use": "ethan-frome/interiors/oil-lamp",
+     "x": 585,
+     "y": 1745,
+     "on": "table",
+     "variant": "LIT",
+     "glow": true
+    },
+    {
+     "use": "ethan-frome/interiors/old-arm-chair",
+     "x": 980,
+     "y": 1760,
+     "flip": true
+    }
+   ],
+   "actors": {
+    "mattie-older": {
+     "use": "ethan-frome/cast/mattie-older"
+    },
+    "zeena-older": {
+     "use": "ethan-frome/cast/zeena-older"
+    },
+    "ethan-older": {
+     "use": "ethan-frome/cast/ethan-older"
+    }
+   },
+   "start": {
+    "mattie-older": [
+     990,
+     1760
+    ],
+    "zeena-older": [
+     760,
+     1735
+    ],
+    "ethan-older": [
+     420,
+     1770
+    ]
+   },
+   "actions": [
+    {
+     "actor": "mattie-older",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit",
+     "facing": "left"
+    },
+    {
+     "actor": "zeena-older",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "ethan-older",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "lean": 12
+     }
+    }
+   ]
+  },
+  {
+   "id": "frame-gate",
+   "title": "Ethan Frome: at the gate",
+   "place": "frame-gate",
+   "time": "day",
+   "camera": {
+    "x": 380,
+    "y": 1100,
+    "w": 1260
+   },
+   "pieces": [
+    {
+     "use": "ethan-frome/settings/bare-larch",
+     "x": 780,
+     "y": 1508,
+     "scale": 0.7
+    },
+    {
+     "use": "ethan-frome/settings/farmhouse",
+     "x": 980,
+     "y": 1500,
+     "scale": 0.7
+    },
+    {
+     "use": "ethan-frome/settings/farmhouse-door",
+     "x": 1074.5,
+     "y": 1500,
+     "scale": 0.7
+    },
+    {
+     "use": "ethan-frome/settings/roof-snow",
+     "x": 976.5,
+     "y": 1274.6,
+     "scale": 0.7,
+     "layer": 1
+    },
+    {
+     "id": "knoll",
+     "use": "ethan-frome/settings/grave-knoll",
+     "x": 1340,
+     "y": 1585,
+     "scale": 0.8
+    },
+    {
+     "use": "ethan-frome/settings/headstones",
+     "x": 1423,
+     "y": 1530,
+     "scale": 0.8
+    },
+    {
+     "use": "ethan-frome/settings/bare-larch",
+     "x": 1560,
+     "y": 1590,
+     "scale": 0.8,
+     "flip": true
+    },
+    {
+     "use": "stock/settings/farm-fence",
+     "x": 330,
+     "y": 1700
+    },
+    {
+     "use": "ethan-frome/settings/broken-gate",
+     "x": 640,
+     "y": 1702
+    },
+    {
+     "use": "stock/settings/farm-fence",
+     "x": 850,
+     "y": 1700,
+     "flip": true
+    }
+   ],
+   "actors": {
+    "the-narrator": {
+     "use": "ethan-frome/cast/the-narrator"
+    },
+    "ethan-older": {
+     "use": "ethan-frome/cast/ethan-older"
+    }
+   },
+   "start": {
+    "the-narrator": [
+     700,
+     1760
+    ],
+    "ethan-older": [
+     880,
+     1765
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-narrator",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "ethan-older",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": {
+      "lean": 12
+     },
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "frame-sleigh",
+   "title": "Ethan Frome: the sleigh on the road",
+   "place": "frame-sleigh",
+   "time": "day",
+   "camera": {
+    "x": 330,
+    "y": 1330,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "ethan-frome/settings/bare-larch",
+     "x": 300,
+     "y": 1600,
+     "scale": 0.8
+    },
+    {
+     "use": "ethan-frome/settings/bare-larch",
+     "x": 1250,
+     "y": 1610,
+     "scale": 0.7,
+     "flip": true
+    },
+    {
+     "use": "stock/settings/farm-fence",
+     "x": 1150,
+     "y": 1640,
+     "scale": 0.8
+    },
+    {
+     "id": "sleigh",
+     "use": "ethan-frome/settings/farm-sleigh",
+     "x": 520,
+     "y": 1750
+    },
+    {
+     "use": "ethan-frome/animals/sorrel",
+     "x": 691,
+     "y": 1751
+    },
+    {
+     "use": "ethan-frome/settings/farm-sleigh-near-shaft",
+     "x": 669,
+     "y": 1750,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "the-narrator": {
+     "use": "ethan-frome/cast/the-narrator"
+    },
+    "ethan-older": {
+     "use": "ethan-frome/cast/ethan-older"
+    }
+   },
+   "start": {
+    "the-narrator": [
+     560,
+     1706
+    ],
+    "ethan-older": [
+     600,
+     1706
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-narrator",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    },
+    {
+     "actor": "ethan-older",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    }
+   ]
+  },
+  {
+   "id": "street-night",
+   "title": "Ethan Frome: the village street at night",
+   "place": "street-night",
+   "time": "night",
+   "camera": {
+    "x": 40,
+    "y": 620,
+    "w": 2200
+   },
+   "pieces": [
+    {
+     "use": "ethan-frome/settings/bank",
+     "x": 100,
+     "y": 1450,
+     "variant": "LIT"
+    },
+    {
+     "use": "ethan-frome/settings/bank-roof-snow",
+     "x": 95,
+     "y": 1122,
+     "layer": 1
+    },
+    {
+     "use": "ethan-frome/settings/brick-store",
+     "x": 430,
+     "y": 1450,
+     "variant": "LIT"
+    },
+    {
+     "use": "ethan-frome/settings/brick-store-roof-snow",
+     "x": 425,
+     "y": 1092,
+     "layer": 1
+    },
+    {
+     "use": "stock/settings/church",
+     "x": 870,
+     "y": 1450
+    },
+    {
+     "use": "ethan-frome/settings/church-roof-snow",
+     "x": 845.215,
+     "y": 1090,
+     "layer": 1
+    },
+    {
+     "use": "stock/settings/grocer-s-shop",
+     "x": 1310,
+     "y": 1450
+    },
+    {
+     "use": "ethan-frome/settings/shop-roof-snow",
+     "x": 1305,
+     "y": 1082,
+     "layer": 1
+    },
+    {
+     "use": "ethan-frome/settings/white-house",
+     "x": 1750,
+     "y": 1450,
+     "variant": "LIT"
+    },
+    {
+     "use": "ethan-frome/settings/white-house-roof-snow",
+     "x": 1720.9,
+     "y": 1190,
+     "layer": 1
+    },
+    {
+     "use": "ethan-frome/settings/elm",
+     "x": 1985,
+     "y": 1470,
+     "scale": 0.75
+    },
+    {
+     "use": "ethan-frome/settings/cutter",
+     "x": 640,
+     "y": 1795,
+     "variant": "LIT"
+    },
+    {
+     "use": "stock/animals/horse",
+     "x": 790,
+     "y": 1796
+    },
+    {
+     "use": "ethan-frome/settings/cutter-near-shaft",
+     "x": 766,
+     "y": 1795,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "denis": {
+     "use": "ethan-frome/cast/denis"
+    },
+    "village-man": {
+     "use": "ethan-frome/cast/village-man"
+    },
+    "village-woman": {
+     "use": "ethan-frome/cast/village-woman"
+    }
+   },
+   "start": {
+    "denis": [
+     660,
+     1757
+    ],
+    "village-man": [
+     1480,
+     1560
+    ],
+    "village-woman": [
+     1430,
+     1555
+    ]
+   },
+   "actions": [
+    {
+     "actor": "denis",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    },
+    {
+     "actor": "village-man",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "village-woman",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "street-dusk",
+   "title": "Ethan Frome: the village street at dusk",
+   "place": "street-dusk",
+   "time": "sunset",
+   "camera": {
+    "x": 40,
+    "y": 620,
+    "w": 2200
+   },
+   "pieces": [
+    {
+     "use": "ethan-frome/settings/bank",
+     "x": 100,
+     "y": 1450
+    },
+    {
+     "use": "ethan-frome/settings/bank-roof-snow",
+     "x": 95,
+     "y": 1122,
+     "layer": 1
+    },
+    {
+     "use": "ethan-frome/settings/brick-store",
+     "x": 430,
+     "y": 1450
+    },
+    {
+     "use": "ethan-frome/settings/brick-store-roof-snow",
+     "x": 425,
+     "y": 1092,
+     "layer": 1
+    },
+    {
+     "use": "stock/settings/church",
+     "x": 870,
+     "y": 1450
+    },
+    {
+     "use": "ethan-frome/settings/church-roof-snow",
+     "x": 845.215,
+     "y": 1090,
+     "layer": 1
+    },
+    {
+     "use": "stock/settings/grocer-s-shop",
+     "x": 1310,
+     "y": 1450
+    },
+    {
+     "use": "ethan-frome/settings/shop-roof-snow",
+     "x": 1305,
+     "y": 1082,
+     "layer": 1
+    },
+    {
+     "use": "ethan-frome/settings/white-house",
+     "x": 1750,
+     "y": 1450
+    },
+    {
+     "use": "ethan-frome/settings/white-house-roof-snow",
+     "x": 1720.9,
+     "y": 1190,
+     "layer": 1
+    },
+    {
+     "use": "ethan-frome/settings/elm",
+     "x": 1985,
+     "y": 1470,
+     "scale": 0.75
+    }
+   ],
+   "actors": {
+    "village-man": {
+     "use": "ethan-frome/cast/village-man"
+    },
+    "village-woman": {
+     "use": "ethan-frome/cast/village-woman"
+    },
+    "the-widow-storekeeper": {
+     "use": "ethan-frome/cast/the-widow-storekeeper"
+    }
+   },
+   "start": {
+    "village-man": [
+     700,
+     1560
+    ],
+    "village-woman": [
+     1150,
+     1555
+    ],
+    "the-widow-storekeeper": [
+     1480,
+     1550
+    ]
+   },
+   "actions": [
+    {
+     "actor": "village-man",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "village-woman",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "the-widow-storekeeper",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "spruces-night",
+   "title": "Ethan Frome: by the spruces, at night",
+   "place": "spruces-night",
+   "time": "night",
+   "camera": {
+    "x": 280,
+    "y": 960,
+    "w": 1260
+   },
+   "pieces": [
+    {
+     "use": "ethan-frome/settings/big-white-house",
+     "x": 520,
+     "y": 1450,
+     "variant": "LIT"
+    },
+    {
+     "use": "ethan-frome/settings/big-white-house-roof-snow",
+     "x": 515,
+     "y": 1128,
+     "layer": 1
+    },
+    {
+     "use": "ethan-frome/settings/norway-spruce",
+     "x": 390,
+     "y": 1570
+    },
+    {
+     "use": "ethan-frome/settings/norway-spruce",
+     "x": 990,
+     "y": 1580,
+     "scale": 0.92,
+     "flip": true
+    },
+    {
+     "use": "stock/settings/garden-fence",
+     "x": 580,
+     "y": 1640
+    }
+   ],
+   "actors": {
+    "ned-young": {
+     "use": "ethan-frome/cast/ned-young"
+    },
+    "ruth-young": {
+     "use": "ethan-frome/cast/ruth-young"
+    }
+   },
+   "start": {
+    "ned-young": [
+     700,
+     1665
+    ],
+    "ruth-young": [
+     745,
+     1662
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ned-young",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "ruth-young",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "hale-office",
+   "title": "Ethan Frome: the builder's office",
+   "place": "hale-office",
+   "time": "lit",
+   "camera": {
+    "x": 330,
+    "y": 1300,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "ethan-frome/interiors/wood-stove",
+     "x": 360,
+     "y": 1670
+    },
+    {
+     "use": "ethan-frome/interiors/battered-desk",
+     "x": 700,
+     "y": 1700
+    },
+    {
+     "use": "stock/interiors/kitchen-chair",
+     "x": 820,
+     "y": 1745,
+     "flip": true
+    }
+   ],
+   "actors": {
+    "the-builder": {
+     "use": "ethan-frome/cast/the-builder"
+    },
+    "ethan": {
+     "use": "ethan-frome/cast/ethan"
+    }
+   },
+   "start": {
+    "the-builder": [
+     830,
+     1745
+    ],
+    "ethan": [
+     560,
+     1760
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-builder",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit",
+     "facing": "left"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "parlour",
+   "title": "Ethan Frome: the best parlour",
+   "place": "parlour",
+   "time": "dim",
+   "camera": {
+    "x": 330,
+    "y": 1300,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/framed-picture",
+     "x": 640,
+     "y": 1560
+    },
+    {
+     "use": "ethan-frome/interiors/horsehair-sofa",
+     "x": 560,
+     "y": 1700
+    },
+    {
+     "id": "chest",
+     "use": "stock/interiors/chest-of-drawers",
+     "x": 380,
+     "y": 1690
+    },
+    {
+     "use": "ethan-frome/interiors/parlour-lamp",
+     "x": 405,
+     "y": 1690,
+     "on": "chest",
+     "variant": "LIT",
+     "glow": true
+    },
+    {
+     "use": "ethan-frome/interiors/high-backed-chair",
+     "x": 930,
+     "y": 1750,
+     "flip": true
+    }
+   ],
+   "actors": {
+    "mrs-ned-hale": {
+     "use": "ethan-frome/cast/mrs-ned-hale"
+    },
+    "the-narrator": {
+     "use": "ethan-frome/cast/the-narrator"
+    }
+   },
+   "start": {
+    "mrs-ned-hale": [
+     640,
+     1700
+    ],
+    "the-narrator": [
+     945,
+     1750
+    ]
+   },
+   "actions": [
+    {
+     "actor": "mrs-ned-hale",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    },
+    {
+     "actor": "the-narrator",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "store",
+   "title": "Ethan Frome: the store inside",
+   "place": "store",
+   "time": "lit",
+   "camera": {
+    "x": 330,
+    "y": 1300,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/shop-shelves",
+     "x": 400,
+     "y": 1665
+    },
+    {
+     "use": "stock/interiors/shop-shelves",
+     "x": 560,
+     "y": 1665,
+     "flip": true
+    },
+    {
+     "use": "stock/interiors/flour-sacks",
+     "x": 980,
+     "y": 1700
+    },
+    {
+     "use": "stock/interiors/shop-counter",
+     "x": 520,
+     "y": 1740
+    }
+   ],
+   "actors": {
+    "denis": {
+     "use": "ethan-frome/cast/denis"
+    },
+    "ethan": {
+     "use": "ethan-frome/cast/ethan"
+    }
+   },
+   "start": {
+    "denis": [
+     600,
+     1700
+    ],
+    "ethan": [
+     850,
+     1770
+    ]
+   },
+   "actions": [
+    {
+     "actor": "denis",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "bedroom",
+   "title": "Ethan Frome: the Frome bedroom",
+   "place": "bedroom",
+   "time": "dim",
+   "camera": {
+    "x": 330,
+    "y": 1300,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/iron-bedstead",
+     "x": 420,
+     "y": 1720
+    },
+    {
+     "id": "ws",
+     "use": "ethan-frome/interiors/washstand",
+     "x": 760,
+     "y": 1680
+    },
+    {
+     "use": "ethan-frome/interiors/candlestick",
+     "x": 790,
+     "y": 1680,
+     "on": "ws",
+     "variant": "LIT",
+     "glow": true
+    },
+    {
+     "use": "stock/interiors/chest-of-drawers",
+     "x": 950,
+     "y": 1670
+    }
+   ]
+  },
+  {
+   "id": "mattie-room",
+   "title": "Ethan Frome: Mattie's room",
+   "place": "mattie-room",
+   "time": "dim",
+   "camera": {
+    "x": 330,
+    "y": 1300,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/iron-bedstead",
+     "x": 400,
+     "y": 1720
+    },
+    {
+     "use": "stock/interiors/steamer-trunk",
+     "x": 720,
+     "y": 1740
+    },
+    {
+     "id": "ws",
+     "use": "ethan-frome/interiors/washstand",
+     "x": 930,
+     "y": 1680
+    },
+    {
+     "use": "ethan-frome/interiors/candlestick",
+     "x": 960,
+     "y": 1680,
+     "on": "ws",
+     "variant": "LIT",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "id": "study",
+   "title": "Ethan Frome: Ethan's study",
+   "place": "study",
+   "time": "dim",
+   "camera": {
+    "x": 330,
+    "y": 1300,
+    "w": 960
+   },
+   "pieces": [
+    {
+     "use": "stock/interiors/framed-picture",
+     "x": 560,
+     "y": 1560
+    },
+    {
+     "use": "ethan-frome/interiors/box-sofa",
+     "x": 470,
+     "y": 1700
+    },
+    {
+     "id": "tb",
+     "use": "stock/interiors/kitchen-table",
+     "x": 800,
+     "y": 1745
+    },
+    {
+     "use": "ethan-frome/interiors/oil-lamp",
+     "x": 850,
+     "y": 1745,
+     "on": "tb",
+     "variant": "LIT",
+     "glow": true
+    }
+   ],
+   "actors": {
+    "ethan": {
+     "use": "ethan-frome/cast/ethan"
+    }
+   },
+   "start": {
+    "ethan": [
+     700,
+     1760
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "sled-top",
+   "title": "Ethan Frome: the sled at the top of the slope, at night",
+   "place": "sled-top",
+   "time": "night",
+   "camera": {
+    "x": 108,
+    "y": 700,
+    "w": 1800
+   },
+   "pieces": [
+    {
+     "id": "slope",
+     "use": "ethan-frome/settings/snowy-slope",
+     "x": 100,
+     "y": 1700,
+     "scale": 2.0
+    },
+    {
+     "use": "ethan-frome/settings/elm",
+     "x": 1240,
+     "y": 1474,
+     "scale": 0.8
+    },
+    {
+     "id": "sled",
+     "use": "ethan-frome/settings/long-sled",
+     "x": 130,
+     "y": 1055
+    }
+   ],
+   "actors": {
+    "ethan": {
+     "use": "ethan-frome/cast/ethan"
+    },
+    "mattie": {
+     "use": "ethan-frome/cast/mattie"
+    }
+   },
+   "start": {
+    "ethan": [
+     160,
+     1057
+    ],
+    "mattie": [
+     235,
+     1057
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    }
+   ]
+  },
+  {
+   "id": "slope-dusk",
+   "title": "Ethan Frome: the coasting slope at dusk",
+   "place": "slope-dusk",
+   "time": "sunset",
+   "camera": {
+    "x": 760,
+    "y": 930,
+    "w": 1760
+   },
+   "pieces": [
+    {
+     "id": "slope",
+     "use": "ethan-frome/settings/snowy-slope",
+     "x": 100,
+     "y": 1700,
+     "scale": 2.0
+    },
+    {
+     "use": "ethan-frome/settings/elm",
+     "x": 1240,
+     "y": 1474,
+     "scale": 0.8
+    },
+    {
+     "use": "ethan-frome/settings/small-sled",
+     "x": 1840,
+     "y": 1744
+    },
+    {
+     "use": "ethan-frome/settings/small-sled",
+     "x": 2130,
+     "y": 1766
+    },
+    {
+     "use": "ethan-frome/settings/small-sled",
+     "x": 1890,
+     "y": 1796,
+     "flip": true
+    }
+   ],
+   "actors": {
+    "sledding-boy-tall": {
+     "use": "ethan-frome/cast/sledding-boy-tall"
+    },
+    "sledding-boy-stout": {
+     "use": "ethan-frome/cast/sledding-boy-stout"
+    },
+    "sledding-boy-small": {
+     "use": "ethan-frome/cast/sledding-boy-small"
+    }
+   },
+   "start": {
+    "sledding-boy-tall": [
+     1780,
+     1740
+    ],
+    "sledding-boy-stout": [
+     2080,
+     1760
+    ],
+    "sledding-boy-small": [
+     1960,
+     1790
+    ]
+   },
+   "actions": [
+    {
+     "actor": "sledding-boy-tall",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "sledding-boy-stout",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "sledding-boy-small",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "pond",
+   "title": "Ethan Frome: the frozen pond at sunset",
+   "place": "pond",
+   "time": "sunset",
+   "camera": {
+    "x": 300,
+    "y": 1110,
+    "w": 1260
+   },
+   "pieces": [
+    {
+     "use": "ethan-frome/settings/white-pine",
+     "x": 360,
+     "y": 1600
+    },
+    {
+     "use": "ethan-frome/settings/white-pine",
+     "x": 1180,
+     "y": 1590,
+     "scale": 0.85,
+     "flip": true
+    },
+    {
+     "use": "ethan-frome/settings/norway-spruce",
+     "x": 980,
+     "y": 1580,
+     "scale": 0.8
+    },
+    {
+     "use": "ethan-frome/settings/frozen-pond-oval",
+     "x": 330,
+     "y": 1660
+    },
+    {
+     "use": "ethan-frome/settings/frozen-pond-oval-cracks",
+     "x": 470,
+     "y": 1660,
+     "layer": 1
+    },
+    {
+     "use": "ethan-frome/settings/fallen-log",
+     "x": 650,
+     "y": 1710
+    }
+   ],
+   "actors": {
+    "ethan": {
+     "use": "ethan-frome/cast/ethan"
+    },
+    "mattie": {
+     "use": "ethan-frome/cast/mattie"
+    }
+   },
+   "start": {
+    "ethan": [
+     700,
+     1712
+    ],
+    "mattie": [
+     770,
+     1712
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 3,
+     "pose": "sit",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "id": "wood-lot",
+   "title": "Ethan Frome: the wood-lot at a red sunrise, in sleet",
+   "place": "wood-lot",
+   "time": "dawn",
+   "camera": {
+    "x": 300,
+    "y": 1110,
+    "w": 1260
+   },
+   "pieces": [
+    {
+     "use": "ethan-frome/settings/norway-spruce",
+     "x": 360,
+     "y": 1600
+    },
+    {
+     "use": "ethan-frome/settings/white-pine",
+     "x": 560,
+     "y": 1590,
+     "scale": 0.9
+    },
+    {
+     "use": "ethan-frome/settings/norway-spruce",
+     "x": 1140,
+     "y": 1600,
+     "scale": 0.9,
+     "flip": true
+    },
+    {
+     "use": "ethan-frome/settings/woodpile",
+     "x": 820,
+     "y": 1660
+    }
+   ],
+   "actors": {
+    "ethan": {
+     "use": "ethan-frome/cast/ethan"
+    }
+   },
+   "start": {
+    "ethan": [
+     720,
+     1675
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "dance-window",
+   "title": "Ethan Frome: the lit church basement at night",
+   "place": "dance-window",
+   "time": "night",
+   "camera": {
+    "x": 640,
+    "y": 1000,
+    "w": 1160
+   },
+   "pieces": [
+    {
+     "use": "stock/settings/church",
+     "x": 870,
+     "y": 1450
+    },
+    {
+     "use": "ethan-frome/settings/church-roof-snow",
+     "x": 845.215,
+     "y": 1090,
+     "layer": 1
+    },
+    {
+     "use": "ethan-frome/settings/basement-windows",
+     "x": 880,
+     "y": 1450,
+     "variant": "LIT"
+    },
+    {
+     "use": "ethan-frome/settings/snow-bank",
+     "x": 845,
+     "y": 1478,
+     "scale": 1.4,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "ruth-young": {
+     "use": "ethan-frome/cast/ruth-young",
+     "scale": 0.5
+    },
+    "denis": {
+     "use": "ethan-frome/cast/denis",
+     "scale": 0.5
+    },
+    "mattie": {
+     "use": "ethan-frome/cast/mattie",
+     "scale": 0.5
+    },
+    "ethan": {
+     "use": "ethan-frome/cast/ethan"
+    }
+   },
+   "start": {
+    "ruth-young": [
+     908,
+     1462
+    ],
+    "denis": [
+     1040,
+     1462
+    ],
+    "mattie": [
+     1170,
+     1462
+    ],
+    "ethan": [
+     1500,
+     1590
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ruth-young",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "denis",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    }
+   ]
+  }
+ ]
+}

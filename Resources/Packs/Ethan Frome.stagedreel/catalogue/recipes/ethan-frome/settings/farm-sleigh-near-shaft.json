@@ -1,0 +1,49 @@
+{
+ "format": "house-recipe/1",
+ "name": "Farm sleigh near shaft",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#8a4b3a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 178,
+  "h": 30
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "shaft",
+   "name": "tapered pole",
+   "path": "M0 0L98 18Q100 20 100 50Q100 80 98 82L0 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shaft",
+     "x": 538,
+     "y": 950,
+     "w": 178,
+     "h": 7,
+     "rotate": 5,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 627,
+      "y": 953.5
+     }
+    }
+   ]
+  }
+ ]
+}

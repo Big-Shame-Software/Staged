@@ -1,0 +1,157 @@
+{
+ "format": "house-recipe/1",
+ "name": "White pine",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#33503f",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 250,
+  "h": 440
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "trunk-r4",
+   "name": "tapered upright",
+   "path": "M40 0H60L78 84L100 100H0L22 84Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bough-r4",
+   "name": "spreading bough",
+   "path": "M0 76L15 48L30 43L46 5L58 0L73 41L87 47L100 82L77 76L68 100L43 86L24 97L18 79Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "crown",
+   "name": "pointed tuft",
+   "path": "M0 90L24 52L18 48L50 0L76 43L69 46L100 91L64 83L53 100L32 82Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "trunk-r4",
+     "x": 484,
+     "y": 540,
+     "w": 32,
+     "h": 440,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 760
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bough-r4",
+     "x": 375,
+     "y": 768,
+     "w": 250,
+     "h": 86,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 811
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bough-r4",
+     "x": 404,
+     "y": 700,
+     "w": 219,
+     "h": 81,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 513.5,
+      "y": 740.5
+     }
+    },
+    {
+     "piece": "bough-r4",
+     "x": 388,
+     "y": 645,
+     "w": 201,
+     "h": 74,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 488.5,
+      "y": 682
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bough-r4",
+     "x": 441,
+     "y": 591,
+     "w": 143,
+     "h": 69,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 512.5,
+      "y": 625.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "crown",
+     "x": 457,
+     "y": 540,
+     "w": 86,
+     "h": 75,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 577.5
+     }
+    }
+   ]
+  }
+ ]
+}

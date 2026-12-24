@@ -1,0 +1,110 @@
+{
+ "format": "house-recipe/1",
+ "name": "Bakery roof snow",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#f2f4f7",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 346,
+  "h": 63
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "shelf",
+   "name": "flat snow bank",
+   "path": "M1.8 100Q0 100 0 65Q0 0 3 0H97Q100 0 100 65Q100 100 98.2 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar-r3b",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shelf",
+     "x": 327,
+     "y": 964,
+     "w": 346,
+     "h": 16,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 972
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar-r3b",
+     "x": 379,
+     "y": 931,
+     "w": 8,
+     "h": 35,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 383,
+      "y": 948.5
+     }
+    },
+    {
+     "piece": "bar-r3b",
+     "x": 613,
+     "y": 931,
+     "w": 8,
+     "h": 35,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 617,
+      "y": 948.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shelf",
+     "x": 377,
+     "y": 917,
+     "w": 246,
+     "h": 16,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 925
+     }
+    }
+   ]
+  }
+ ]
+}

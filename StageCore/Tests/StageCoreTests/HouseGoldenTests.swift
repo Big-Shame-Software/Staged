@@ -55,7 +55,7 @@ final class HouseGoldenTests: XCTestCase {
                 results.append(try compare(recipe, reference: ref, key: key, out: out))
             }
         }
-        XCTAssertEqual(results.count, 421)
+        XCTAssertEqual(results.count, 491)
         let failed = results.filter { $0.share > (Self.allowances[$0.path]?.share ?? Self.tolerance) }
         for name in Self.allowances.keys.sorted() where !results.contains(where: { $0.path == name }) {
             XCTFail("the allowance for \(name) names no strip in the bundle; remove it")

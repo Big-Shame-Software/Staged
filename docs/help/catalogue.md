@@ -90,7 +90,7 @@ The tunnel mouth's ID starts `stock/interiors/`, not `stock/settings/`.
 
 ## The reels that come with Staged
 
-*Plan 9 from Outer Space* and *Street Scene* each bring drawings of their own: their people, buildings and named things, such as Plan 9's flying saucer and Street Scene's brownstone. They show in the Catalogue window under **The house productions**, as examples of the house style. They belong to those reels, so a reel you make can't use them.
+*Plan 9 from Outer Space*, *Street Scene* and *Ethan Frome* each bring drawings of their own: their people, buildings and named things, such as Plan 9's flying saucer, Street Scene's brownstone and Ethan Frome's farmhouse. *Ethan Frome* has 21 people (Ethan, Mattie and Zeena young and older among them), a sorrel horse, 14 pieces for a farm kitchen, a parlour and a study, and 37 settings of a snowed-in village: houses and stores with snow on their roofs, spruces, an elm, a frozen pond, a snowy slope, two sleds, a cutter and a farm sleigh. They show in the Catalogue window under **The house productions**, as examples of the house style. They belong to those reels, so a reel you make can't use them.
 
 ## Look at one drawing
 

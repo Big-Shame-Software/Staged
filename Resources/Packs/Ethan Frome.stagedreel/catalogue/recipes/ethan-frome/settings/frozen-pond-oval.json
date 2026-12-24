@@ -1,0 +1,118 @@
+{
+ "format": "house-recipe/1",
+ "name": "Frozen pond, oval",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#c8d6dc",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 900,
+  "h": 125
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "egg",
+   "name": "uneven oval",
+   "path": "M0 53C0 23 23 0 54 0C79 0 100 24 100 51C100 83 75 100 44 100C19 100 0 79 0 53Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pebble",
+   "name": "smooth pebble",
+   "path": "M0 57C0 28 20 3 50 0C78 0 100 24 100 56C100 84 79 100 47 100C17 100 0 83 0 57Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "egg",
+     "x": 50,
+     "y": 855,
+     "w": 900,
+     "h": 125,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.0,
+      "y": 917.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "pebble",
+     "x": 145,
+     "y": 948,
+     "w": 24,
+     "h": 17,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 157,
+      "y": 956.5
+     }
+    },
+    {
+     "piece": "pebble",
+     "x": 185,
+     "y": 959,
+     "w": 16,
+     "h": 12,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 193,
+      "y": 965
+     }
+    },
+    {
+     "piece": "pebble",
+     "x": 594,
+     "y": 965,
+     "w": 22,
+     "h": 15,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 605,
+      "y": 972.5
+     }
+    },
+    {
+     "piece": "pebble",
+     "x": 793,
+     "y": 949,
+     "w": 29,
+     "h": 20,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 807.5,
+      "y": 959
+     }
+    }
+   ]
+  }
+ ]
+}

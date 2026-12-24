@@ -4,14 +4,14 @@
 
 Filed under: Graphics, Generative and Fractal
 
-Staged plays reels, one scene at a time: drawn productions with people who walk, sit, drive, climb and talk in speech balloons. A reel can be built from any source: a silent film, a comic, a book, a play, or something you made up. Version 1.0, "City Street", comes with two reels in the house style: *Plan 9 from Outer Space*, and Elmer Rice's 1929 play *Street Scene*. It is source only: there is no prebuilt download, so build it yourself before you invest any time. It needs macOS 27.0 or later and Xcode 27.2 (the version it was built and tested with; earlier Xcode 27 releases may work but weren't tried).
+Staged plays reels, one scene at a time: drawn productions with people who walk, sit, drive, climb and talk in speech balloons. A reel can be built from any source: a silent film, a comic, a book, a play, or something you made up. Version 1.0, "City Street", comes with two reels in the house style: *Plan 9 from Outer Space*, and Elmer Rice's 1929 play *Street Scene*. The source since then adds a third, Edith Wharton's 1911 novel *Ethan Frome*; its opening card warns that the story includes a suicide attempt. It is source only: there is no prebuilt download, so build it yourself before you invest any time. It needs macOS 27.0 or later and Xcode 27.2 (the version it was built and tested with; earlier Xcode 27 releases may work but weren't tried).
 
 *Street Scene* is in the public domain in the United States, and may still be under copyright elsewhere, including the UK and the EU, until the end of 2037. Check its status where you live before you share or show it.
 
 ## What it does
 
 - Opens on a library of reels, each with a cover, and plays the one you choose. A reel can come in up to four lengths (trailer, summary, abridged and full), and says which ones give the ending away.
-- Comes with *Plan 9 from Outer Space* and *Street Scene*, each in four lengths, a **House stock** sampler, and Staged's own three reels in their older look.
+- Comes with *Plan 9 from Outer Space*, *Street Scene* and *Ethan Frome* (content warning: a suicide attempt), each in four lengths, a **House stock** sampler, and Staged's own three reels in their older look.
 - Plays house reels with motion: people walk, sit, take and give things, and climb ladders; cars drive, park and pick people up; a saucer flies and lands; the camera pans. Lines show in speech and thought balloons, with title cards and captions.
 - Marks a bigoted line with red horns on the speaker, and shows a reel's rights notice on its opening card.
 - Shows every drawing that comes with it in **Window ▸ Catalogue**, with the ID to use in a reel of your own.
@@ -91,6 +91,7 @@ Giving money is optional and unlocks nothing. If you'd like to anyway, the Bitco
 - *Street Scene* is adapted from the 1929 play by Elmer Rice (Samuel French, New York, 1929), which is in the public domain in the United States. Its notice: "Adapted from *Street Scene* (1929) by Elmer Rice, which is in the public domain in the United States. It may still be under copyright elsewhere, including the UK and the EU, until the end of 2037. Check its status where you live before you share or show this reel." How the reel was made, with every cut, respelling and marked line, is in Help ▸ How we made Street Scene.
 - The play's text comes from English Wikisource's transcription, "Street Scene (1929)", proofread and validated by Wikisource's volunteers. Wikisource's site text is under CC BY-SA 4.0.
 - *Plan 9 from Outer Space* is drawn in the house style from the public-domain film, with drawings of its own.
+- *Ethan Frome* is adapted from Edith Wharton's 1911 novel, which is in the public domain. Its text comes from Project Gutenberg (ebook #4517), checked against the 1911 Scribner first printing. It has drawings of its own.
 - The lettering in balloons, cards and captions is Courier Prime, which comes with the app under the SIL Open Font License 1.1 (`StageCore/Sources/StageCore/Fonts/OFL.txt`).
 - The drawings are in Big Shame Software's house style, made for these reels.
 - The bundled reel, *The Cabin on the Cliff*, is after Charles Chaplin's *The Gold Rush* (1925). It uses its own drawings and characters, and no frames, music or likenesses from the film.

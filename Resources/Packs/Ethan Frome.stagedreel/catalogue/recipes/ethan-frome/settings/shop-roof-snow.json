@@ -1,0 +1,49 @@
+{
+ "format": "house-recipe/1",
+ "name": "Shop roof snow",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#f2f4f7",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 410,
+  "h": 18
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "drift-r3b",
+   "name": "soft snow bank",
+   "path": "M2 100Q0 100 0 62Q0 22 3 16Q23 0 50 0Q77 0 97 16Q100 22 100 62Q100 100 98 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "drift-r3b",
+     "x": 295,
+     "y": 962,
+     "w": 410,
+     "h": 18,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 971
+     }
+    }
+   ]
+  }
+ ]
+}

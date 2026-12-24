@@ -8,7 +8,7 @@ status: reviewed
 
 # Staged Help
 
-Staged plays reels, one scene at a time. A reel can be built from any source: a silent film, a comic, a book, a play, or something you made up. Two come with Staged in the house style: *Plan 9 from Outer Space* and Elmer Rice's play *Street Scene*, each in four lengths. Staged's own first reel, *The Cabin on the Cliff*, is an original based on Chaplin's *The Gold Rush* (1925). It has our own names and title, and it uses no frames from the film.
+Staged plays reels, one scene at a time. A reel can be built from any source: a silent film, a comic, a book, a play, or something you made up. Three come with Staged in the house style: *Plan 9 from Outer Space*, Elmer Rice's play *Street Scene*, and Edith Wharton's novel *Ethan Frome*, each in four lengths. *Ethan Frome* opens with a content warning: the story includes a suicide attempt. Staged's own first reel, *The Cabin on the Cliff*, is an original based on Chaplin's *The Gold Rush* (1925). It has our own names and title, and it uses no frames from the film.
 
 Choose a page:
 

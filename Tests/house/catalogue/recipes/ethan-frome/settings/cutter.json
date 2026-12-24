@@ -1,0 +1,427 @@
+{
+ "format": "house-recipe/1",
+ "name": "Cutter",
+ "kind": "vehicle",
+ "moves_by": "roll",
+ "body_colour": "#2f5a44",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 300,
+  "h": 78
+ },
+ "variants": [
+  "LIT"
+ ],
+ "pieces": [
+  {
+   "id": "shoe-r3b",
+   "name": "long curling shoe",
+   "path": "M0 90H78C91 90 97 68 97 37C97 17 95 9 91 11L90 2C96 -2 100 6 100 37C100 76 93 100 78 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shaft-r3b",
+   "name": "tapered stick",
+   "path": "M0 0L98 15Q100 15 100 50Q100 85 98 85L0 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "brace-r3b",
+   "name": "slanting post",
+   "path": "M0 0H56L100 100H44Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bowl",
+   "name": "shallow scoop",
+   "path": "M0 0Q24 20 52 20Q81 20 100 0L96 43Q91 100 73 100H24Q7 100 3 51Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "fin",
+   "name": "curled upright",
+   "path": "M0 100Q49 78 54 31Q56 0 78 0Q100 0 100 22Q97 66 69 88Q48 100 0 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "foot",
+   "name": "wide-footed support",
+   "path": "M24 0H76L100 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "back",
+   "name": "round-topped post",
+   "path": "M0 100V24Q0 0 50 0Q100 0 100 24V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pad",
+   "name": "soft cushion",
+   "path": "M14 0H86Q100 0 100 50Q100 100 86 100H14Q0 100 0 50Q0 0 14 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "elbow",
+   "name": "short bent arm",
+   "path": "M0 0H32V68H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "lamp",
+   "name": "square lamp case",
+   "path": "M12 0H88L100 12V88L88 100H12L0 88V12Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar-r3b",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shoe-r3b",
+     "x": 410,
+     "y": 925,
+     "w": 170,
+     "h": 45,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 495,
+      "y": 947.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shaft-r3b",
+     "x": 541,
+     "y": 921,
+     "w": 169,
+     "h": 6,
+     "rotate": -4,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 625.5,
+      "y": 924
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "brace-r3b",
+     "x": 443,
+     "y": 945,
+     "w": 17,
+     "h": 23,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 451.5,
+      "y": 956.5
+     }
+    },
+    {
+     "piece": "brace-r3b",
+     "x": 513,
+     "y": 943,
+     "w": 16,
+     "h": 25,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 521,
+      "y": 955.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bowl",
+     "x": 421,
+     "y": 925,
+     "w": 132,
+     "h": 31,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 487,
+      "y": 940.5
+     }
+    },
+    {
+     "piece": "fin",
+     "x": 512,
+     "y": 902,
+     "w": 48,
+     "h": 54,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 536,
+      "y": 929
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "foot",
+     "x": 436,
+     "y": 920,
+     "w": 42,
+     "h": 15,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 457,
+      "y": 927.5
+     }
+    },
+    {
+     "piece": "back",
+     "x": 427,
+     "y": 907,
+     "w": 12,
+     "h": 27,
+     "rotate": -16,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 433,
+      "y": 920.5
+     }
+    },
+    {
+     "piece": "pad",
+     "x": 430,
+     "y": 916,
+     "w": 54,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 457,
+      "y": 921
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "brace-r3b",
+     "x": 451,
+     "y": 951,
+     "w": 18,
+     "h": 27,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 460,
+      "y": 964.5
+     }
+    },
+    {
+     "piece": "brace-r3b",
+     "x": 521,
+     "y": 949,
+     "w": 18,
+     "h": 29,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 530,
+      "y": 963.5
+     }
+    },
+    {
+     "piece": "shoe-r3b",
+     "x": 420,
+     "y": 935,
+     "w": 170,
+     "h": 45,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 505,
+      "y": 957.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shaft-r3b",
+     "x": 536,
+     "y": 933,
+     "w": 174,
+     "h": 6,
+     "rotate": -4,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 623,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "elbow",
+     "x": 529,
+     "y": 909,
+     "w": 17,
+     "h": 13,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 537.5,
+      "y": 915.5
+     }
+    },
+    {
+     "piece": "elbow",
+     "x": 552,
+     "y": 912,
+     "w": 18,
+     "h": 13,
+     "rotate": 180,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 561,
+      "y": 918.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "lamp",
+     "x": 522,
+     "y": 902,
+     "w": 15,
+     "h": 15,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 529.5,
+      "y": 909.5
+     }
+    },
+    {
+     "piece": "lamp",
+     "x": 561,
+     "y": 904,
+     "w": 16,
+     "h": 16,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 569,
+      "y": 912
+     }
+    }
+   ]
+  },
+  {
+   "variant": true,
+   "label": "LIT",
+   "add": [
+    {
+     "piece": "bar-r3b",
+     "x": 525,
+     "y": 905,
+     "w": 9,
+     "h": 9,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 529.5,
+      "y": 909.5
+     }
+    },
+    {
+     "piece": "bar-r3b",
+     "x": 564,
+     "y": 907,
+     "w": 10,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 569,
+      "y": 912
+     }
+    }
+   ]
+  }
+ ]
+}

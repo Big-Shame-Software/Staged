@@ -1,0 +1,49 @@
+{
+ "format": "house-recipe/1",
+ "name": "Snow bank",
+ "kind": "prop",
+ "moves_by": "still",
+ "body_colour": "#f2f4f7",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 440,
+  "h": 34
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "drift-r4",
+   "name": "low rippled mound",
+   "path": "M0 100Q0 31 13 24C25 17 31 0 43 0C55 0 60 29 72 26C86 22 98 21 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "drift-r4",
+     "x": 280,
+     "y": 946,
+     "w": 440,
+     "h": 34,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 963
+     }
+    }
+   ]
+  }
+ ]
+}

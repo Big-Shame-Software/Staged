@@ -1,0 +1,191 @@
+{
+ "format": "house-recipe/1",
+ "name": "Small sled",
+ "kind": "vehicle",
+ "moves_by": "still",
+ "body_colour": "#a33a30",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 70,
+  "h": 20
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block-r4",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "slat",
+   "name": "clipped plank",
+   "path": "M0 0H87L100 30V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ski",
+   "name": "upturned strip",
+   "path": "M0 72H75Q93 72 93 17V0H100V17Q100 100 75 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block-r4",
+     "x": 465,
+     "y": 964,
+     "w": 63,
+     "h": 4,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 496.5,
+      "y": 966
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "slat",
+     "x": 465,
+     "y": 960,
+     "w": 18,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 474,
+      "y": 962.5
+     }
+    },
+    {
+     "piece": "slat",
+     "x": 485,
+     "y": 960,
+     "w": 19,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 494.5,
+      "y": 962.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "slat",
+     "x": 506,
+     "y": 960,
+     "w": 22,
+     "h": 5,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 517,
+      "y": 962.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block-r4",
+     "x": 474,
+     "y": 968,
+     "w": 4,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 476,
+      "y": 972.5
+     }
+    },
+    {
+     "piece": "block-r4",
+     "x": 512,
+     "y": 968,
+     "w": 4,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 514,
+      "y": 972.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ski",
+     "x": 465,
+     "y": 961,
+     "w": 65,
+     "h": 13,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 497.5,
+      "y": 967.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ski",
+     "x": 465,
+     "y": 964,
+     "w": 70,
+     "h": 16,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 972
+     }
+    }
+   ]
+  }
+ ]
+}

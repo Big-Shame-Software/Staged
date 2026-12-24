@@ -1,0 +1,261 @@
+{
+ "format": "house-recipe/1",
+ "name": "Mattie, older",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#8a7f72",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 41,
+  "h": 105.8
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "moon",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick-r2",
+   "name": "round-ended stick",
+   "path": "M50 0Q100 0 100 16V84Q100 100 50 100Q0 100 0 84V16Q0 0 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block-r2",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe-r2",
+   "name": "low rounded shoe",
+   "path": "M0 9H46L63 36L88 44Q100 49 100 74V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "wrap",
+   "name": "soft hanging wedge",
+   "path": "M24 0H76Q95 22 93 54L100 96Q45 100 0 95L8 54Q5 20 24 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shawl",
+   "name": "folded shoulder wedge",
+   "path": "M0 22L27 0H72L100 20L77 65L54 100L31 70Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "moon",
+     "x": 490.1,
+     "y": 874.2,
+     "w": 25.8,
+     "h": 25.8,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 503,
+      "y": 887.1
+     }
+    },
+    {
+     "piece": "stick-r2",
+     "x": 494,
+     "y": 897,
+     "w": 14,
+     "h": 44,
+     "rotate": 4,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 501,
+      "y": 919
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block-r2",
+     "x": 502,
+     "y": 938,
+     "w": 5,
+     "h": 37,
+     "rotate": -3,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 503.5,
+      "y": 939.5
+     }
+    },
+    {
+     "piece": "block-r2",
+     "x": 493,
+     "y": 938,
+     "w": 5,
+     "h": 37,
+     "rotate": 3,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 496.5,
+      "y": 939.5
+     }
+    },
+    {
+     "piece": "shoe-r2",
+     "x": 502,
+     "y": 974,
+     "w": 12,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 503.5,
+      "y": 939.5
+     }
+    },
+    {
+     "piece": "shoe-r2",
+     "x": 490,
+     "y": 974,
+     "w": 12,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 496.5,
+      "y": 939.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "wrap",
+     "x": 482,
+     "y": 899,
+     "w": 35,
+     "h": 83,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 499.5,
+      "y": 940.5
+     }
+    },
+    {
+     "piece": "stick-r2",
+     "x": 513,
+     "y": 902,
+     "w": 6,
+     "h": 33,
+     "rotate": -10,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 513.5,
+      "y": 903
+     }
+    },
+    {
+     "piece": "stick-r2",
+     "x": 482,
+     "y": 901,
+     "w": 6,
+     "h": 34,
+     "rotate": 9,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 487.5,
+      "y": 903
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick-r2",
+     "x": 511,
+     "y": 901,
+     "w": 10,
+     "h": 31,
+     "rotate": -10,
+     "colour": "body",
+     "part": "garment-arm-far",
+     "pivot": {
+      "x": 513.5,
+      "y": 903
+     }
+    },
+    {
+     "piece": "stick-r2",
+     "x": 480,
+     "y": 900,
+     "w": 10,
+     "h": 32,
+     "rotate": 9,
+     "colour": "body",
+     "part": "garment-arm-near",
+     "pivot": {
+      "x": 487.5,
+      "y": 903
+     }
+    },
+    {
+     "piece": "shawl",
+     "x": 480,
+     "y": 900,
+     "w": 41,
+     "h": 25,
+     "rotate": 3,
+     "colour": "black",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500.5,
+      "y": 912.5
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin3",
+  "top": "cloud",
+  "hair": "grey"
+ }
+}

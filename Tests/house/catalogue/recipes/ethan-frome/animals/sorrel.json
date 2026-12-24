@@ -1,0 +1,398 @@
+{
+ "format": "house-recipe/1",
+ "name": "Sorrel",
+ "kind": "animal",
+ "moves_by": "walk",
+ "body_colour": "#a5552d",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 206,
+  "h": 160
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "roundend",
+   "name": "round-ended bar",
+   "path": "M0 0 H76 Q100 0 100 50 Q100 100 76 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "corner",
+   "name": "clipped block",
+   "path": "M0 25 L31 0 L83 10 L100 70 L74 100 H19 L0 78 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "flare",
+   "name": "flared strip",
+   "path": "M26 0 H76 L100 90 Q51 100 0 90 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick",
+   "name": "straight bar",
+   "path": "M0 0 H100 V100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "taper",
+   "name": "narrowing bar",
+   "path": "M0 0 H100 L80 100 H20 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "toe",
+   "name": "sloping toe",
+   "path": "M12 0 H65 L100 100 H0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "brush",
+   "name": "hanging brush",
+   "path": "M72 0 H100 Q65 24 69 44 Q79 82 24 100 L0 88 Q36 67 33 41 Q28 14 72 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "comb",
+   "name": "three short points",
+   "path": "M28 0 H100 V100 L0 100 L27 70 L0 65 L29 36 L3 30 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cheek",
+   "name": "rounded shield",
+   "path": "M12 9 Q48 0 78 7 Q100 11 100 40 L89 78 Q70 100 37 100 Q0 94 0 54 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "snout",
+   "name": "blunt wedge",
+   "path": "M0 0 L83 13 Q100 16 100 44 V70 Q100 92 80 93 L0 100 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "ear",
+   "name": "pointed petal",
+   "path": "M49 0 Q100 46 87 83 Q75 100 46 100 Q12 95 9 73 Q5 44 49 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0 A50 50 0 1 1 50 100 A50 50 0 1 1 50 0 Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "roundend",
+     "x": 432,
+     "y": 876,
+     "w": 101,
+     "h": 41,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 482.5,
+      "y": 896.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "corner",
+     "x": 410,
+     "y": 871,
+     "w": 47,
+     "h": 44,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 433.5,
+      "y": 893
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "flare",
+     "x": 507,
+     "y": 831,
+     "w": 39,
+     "h": 74,
+     "rotate": 27,
+     "colour": "body",
+     "part": "neck",
+     "pivot": {
+      "x": 513,
+      "y": 895
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "stick",
+     "x": 416,
+     "y": 904,
+     "w": 8,
+     "h": 71,
+     "rotate": 0,
+     "colour": "body",
+     "part": "leg-back-far",
+     "pivot": {
+      "x": 420,
+      "y": 904
+     }
+    },
+    {
+     "piece": "stick",
+     "x": 496,
+     "y": 906,
+     "w": 8,
+     "h": 69,
+     "rotate": 0,
+     "colour": "body",
+     "part": "leg-front-far",
+     "pivot": {
+      "x": 500,
+      "y": 906
+     }
+    },
+    {
+     "piece": "taper",
+     "x": 434,
+     "y": 899,
+     "w": 14,
+     "h": 76,
+     "rotate": 0,
+     "colour": "body",
+     "part": "leg-back-near",
+     "pivot": {
+      "x": 441,
+      "y": 899
+     }
+    },
+    {
+     "piece": "taper",
+     "x": 515,
+     "y": 902,
+     "w": 13,
+     "h": 73,
+     "rotate": 0,
+     "colour": "body",
+     "part": "leg-front-near",
+     "pivot": {
+      "x": 521.5,
+      "y": 902
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "toe",
+     "x": 414,
+     "y": 971,
+     "w": 14,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-back-far",
+     "pivot": {
+      "x": 420,
+      "y": 974
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 434,
+     "y": 969,
+     "w": 17,
+     "h": 11,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-back-near",
+     "pivot": {
+      "x": 441,
+      "y": 974
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 494,
+     "y": 972,
+     "w": 14,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-front-far",
+     "pivot": {
+      "x": 500,
+      "y": 974
+     }
+    },
+    {
+     "piece": "toe",
+     "x": 515,
+     "y": 970,
+     "w": 17,
+     "h": 10,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-front-near",
+     "pivot": {
+      "x": 521.5,
+      "y": 974
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "brush",
+     "x": 381,
+     "y": 878,
+     "w": 36,
+     "h": 72,
+     "rotate": 0,
+     "colour": "black",
+     "part": "tail",
+     "pivot": {
+      "x": 413,
+      "y": 881
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "comb",
+     "x": 510,
+     "y": 828,
+     "w": 13,
+     "h": 57,
+     "rotate": 34,
+     "colour": "black",
+     "part": "neck",
+     "pivot": {
+      "x": 513,
+      "y": 895
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "cheek",
+     "x": 529,
+     "y": 825,
+     "w": 31,
+     "h": 32,
+     "rotate": 9,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 541,
+      "y": 842
+     }
+    },
+    {
+     "piece": "snout",
+     "x": 544,
+     "y": 840,
+     "w": 43,
+     "h": 21,
+     "rotate": 39,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 541,
+      "y": 842
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "ear",
+     "x": 534,
+     "y": 820,
+     "w": 11,
+     "h": 16,
+     "rotate": -24,
+     "colour": "body",
+     "part": "face",
+     "pivot": {
+      "x": 541,
+      "y": 842
+     }
+    },
+    {
+     "piece": "disc",
+     "x": 550,
+     "y": 835,
+     "w": 5.5,
+     "h": 5.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "face",
+     "pivot": {
+      "x": 541,
+      "y": 842
+     }
+    }
+   ]
+  }
+ ]
+}

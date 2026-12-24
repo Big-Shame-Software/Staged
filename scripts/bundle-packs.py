@@ -36,7 +36,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PACKS = os.path.join(ROOT, "Resources", "Packs")
 # The owner's choice (FORMAT-2 13, "only Plan 9 ships in the app"), and Street Scene, 1.0's flagship reel (D-0021, chunk
 # 7): every other pack arrives as an added pack.
-STARTER = ["Plan 9 from Outer Space", "Street Scene"]
+STARTER = ["Plan 9 from Outer Space", "Street Scene", "Ethan Frome"]
 SUFFIX = ".stagedreel"
 LICENCE_KEYS = ("licen", "copyright")
 # words that name a licence or rights anywhere in a file's bytes (lower case); pack.json's own `"licence": null` is allowed

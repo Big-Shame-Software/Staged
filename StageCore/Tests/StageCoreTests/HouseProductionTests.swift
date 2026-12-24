@@ -10,7 +10,7 @@ import ImageIO
 /// side-by-sides and frames-report.tsv.
 final class HouseProductionTests: XCTestCase {
     static let dir = HouseGoldenTests.house.appendingPathComponent("productions")
-    static let productions = ["bremen", "frankenstein", "snow-queen", "treasure-island", "turk-street", "war-of-the-worlds", "plan-9", "stock", "street-scene"]
+    static let productions = ["bremen", "frankenstein", "snow-queen", "treasure-island", "turk-street", "war-of-the-worlds", "plan-9", "stock", "street-scene", "ethan-frome"]
 
     func testEveryProductionReelPlays() throws {
         var scenes = 0
@@ -25,7 +25,7 @@ final class HouseProductionTests: XCTestCase {
             }
             scenes += ids.count
         }
-        XCTAssertEqual(scenes, 105)
+        XCTAssertEqual(scenes, 126)
     }
 
     func testEveryFrameAgainstHouseStyle() throws {

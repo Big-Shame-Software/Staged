@@ -116,6 +116,24 @@ in canvas units: a box is `[x, y, w, h]` with its top-left corner first (y count
 HouseStyle keeps each production's blocks in `productions/<production>/vehicles.json`, by drawing name, beside the
 runs; `catalogue.py` copies them in. Boxes and the door must lie inside the canvas.
 
+**The slope block** (any `kind`; optional; FORMAT-2 §16.2, D-0149). A hill a sled coasts down (Staged's `coast`
+verb, FORMAT-2 §16) carries its surface as a line:
+
+```
+"slope": { "line": [[40, 720], [420, 790], [760, 900], [980, 975]] }
+```
+
+- `line` (needed): the slope's surface, as points `[x, y]` in canvas units (the drawing's own: y counts down, as
+  `ground` does), **top first, foot last**, 2 to 16 points, each two finite numbers.
+- No other key may be in the block; `catalogue.py` refuses one, as Staged does.
+- The line runs along the top of the snow where a sled's runners touch it. The foot (the last point) must be lower
+  in the picture (a larger y) than the top (the first).
+- Staged places the line with the piece: its left edge at the piece's `x`, its `ground` line at the piece's `y`,
+  scaled by `scale`, and flipped across the drawing's own span when the piece is flipped. A piece's `lean` and
+  `rotate` don't turn it.
+HouseStyle keeps each production's blocks in `productions/<production>/slopes.json`, by drawing name, beside the
+runs; `catalogue.py` copies them in. Ethan Frome's slope has one; the elm beside it is a separate drawing.
+
 ## Checking
 
 `the house style's validate.py` checks every recipe against this file, and `catalogue.py` fails if one breaks it

@@ -2,7 +2,7 @@ import XCTest
 import CryptoKit
 @testable import StageCore
 
-/// The starter set (P3, D-0048; chunk 7b, D-0058): Plan 9's and Street Scene's packs, bundled in Resources/Packs and
+/// The starter set (P3, D-0048; chunk 7b, D-0058; St-K): Plan 9's, Street Scene's and Ethan Frome's packs, bundled in Resources/Packs and
 /// read in place; the shelf showing them with Staged 1.0's three reels and no house reels; and scripts/bundle-packs.py, which refuses licensed packs and manifest
 /// mismatches. Changed copies and stores are made under the temporary folder; the bundled pack is never written.
 final class StarterSetTests: XCTestCase {
@@ -14,8 +14,9 @@ final class StarterSetTests: XCTestCase {
     static let productions = repo.appendingPathComponent("Tests/house/productions")
     static let script = repo.appendingPathComponent("scripts/bundle-packs.py")
     static let streetScene = resources.appendingPathComponent("Packs/Street Scene.stagedreel")
-    static let starterTitles = ["Plan 9 from Outer Space", "Street Scene", "The Cabin on the Cliff", "The Last Roll", "The Window"]
-    static let starterPacks = ["Plan 9 from Outer Space.stagedreel", "Street Scene.stagedreel"]
+    static let ethanFrome = resources.appendingPathComponent("Packs/Ethan Frome.stagedreel")
+    static let starterTitles = ["Ethan Frome", "Plan 9 from Outer Space", "Street Scene", "The Cabin on the Cliff", "The Last Roll", "The Window"]
+    static let starterPacks = ["Ethan Frome.stagedreel", "Plan 9 from Outer Space.stagedreel", "Street Scene.stagedreel"]
 
     var temps: [URL] = []
     override func tearDown() {
@@ -103,7 +104,7 @@ final class StarterSetTests: XCTestCase {
         let top = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: Self.bundled.appendingPathComponent("pack.json"))) as? [String: Any])
         XCTAssertTrue(top["licence"] is NSNull, "the bundled pack must say \"licence\": null")
         XCTAssertEqual(report.drawings.count, 25)
-        // Plan 9 and Street Scene ship in the app: Resources/Packs holds exactly these two packs
+        // Ethan Frome, Plan 9 and Street Scene ship in the app: Resources/Packs holds exactly these three packs
         let names = try FileManager.default.contentsOfDirectory(atPath: Self.bundled.deletingLastPathComponent().path)
             .filter { !$0.hasPrefix(".") }.sorted()
         XCTAssertEqual(names, Self.starterPacks)
@@ -136,6 +137,42 @@ final class StarterSetTests: XCTestCase {
         let house = Self.repo.appendingPathComponent("Tests/house/catalogue/recipes")
         for d in report.drawings where d.share == .stock {
             XCTAssertEqual(try Data(contentsOf: Self.streetScene.appendingPathComponent("catalogue/recipes/\(d.id).json")),
+                           try Data(contentsOf: house.appendingPathComponent("\(d.id).json")), d.id)
+        }
+    }
+
+    /// Ethan Frome (St-K; HouseStyle AD3 and HS13): unlicensed, four lengths, no rights notice on any reel, and an
+    /// opening card that carries its content warning; its stock the app's own house stock byte for byte.
+    func testEthanFromeIsBundledUnlicensedWithItsContentWarning() throws {
+        let report = ReelPack.check(Self.ethanFrome)
+        XCTAssertTrue(report.ok, report.problems.joined(separator: "; "))
+        let info = try XCTUnwrap(report.info)
+        XCTAssertEqual(info.id, "ethan-frome")
+        XCTAssertEqual(info.version, 1)
+        XCTAssertNil(info.licence)
+        XCTAssertEqual(info.lengths.map(\.length), ["trailer", "summary", "abridged", "full"])
+        XCTAssertEqual(info.lengths.map(\.spoilers), [false, true, true, true])
+        XCTAssertEqual(report.drawings.count, 81)
+        let top = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: Self.ethanFrome.appendingPathComponent("pack.json"))) as? [String: Any])
+        XCTAssertTrue(top["licence"] is NSNull, "the bundled pack must say \"licence\": null")
+        for l in info.lengths {
+            let url = Self.ethanFrome.appendingPathComponent(l.reel)
+            let r = try HouseReel(path: url.path)
+            XCTAssertEqual(r.problems, [], l.length)
+            XCTAssertNil(r.rightsNotice, l.length)
+            let json = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+            XCTAssertNil(json["rights"], "\(l.length) has no rights block")
+            XCTAssertNil(r.plans[0].opening?.notice, l.length)
+            XCTAssertEqual(r.plans[0].opening?.title, "Ethan Frome", l.length)
+            XCTAssertEqual(r.plans[0].opening?.lines, ["Content warning: this story includes a suicide attempt.", "It comes from Edith Wharton's original 1911 novel."], l.length)
+        }
+        XCTAssertNil(ReelCredits.entry(pack: Self.ethanFrome)?.notice)
+        // the trailer, with its opening card timed as Staged times it, stays within a trailer's 120 s
+        let trailer = try HouseReel(path: Self.ethanFrome.appendingPathComponent("reels/trailer.reel").path)
+        XCTAssertLessThanOrEqual((0..<trailer.sceneCount).map { trailer.duration(scene: $0) }.reduce(0, +), 120)
+        let house = Self.repo.appendingPathComponent("Tests/house/catalogue/recipes")
+        for d in report.drawings where d.share == .stock {
+            XCTAssertEqual(try Data(contentsOf: Self.ethanFrome.appendingPathComponent("catalogue/recipes/\(d.id).json")),
                            try Data(contentsOf: house.appendingPathComponent("\(d.id).json")), d.id)
         }
     }
@@ -194,7 +231,7 @@ final class StarterSetTests: XCTestCase {
         XCTAssertEqual(reels.map(\.lastPathComponent), ["the-cabin-on-the-cliff.reel", "the-last-roll.reel", "the-window.reel", "stock.reel"])
         XCTAssertEqual(packs.map(\.lastPathComponent), Self.starterPacks)
         let shelf = ReelShelf.load(bundledReels: reels, bundledPacks: packs, storeRoot: nil)
-        XCTAssertEqual(shelf.map(\.title), ["House stock"] + Self.starterTitles)
+        XCTAssertEqual(shelf.map(\.title), ["Ethan Frome", "House stock"] + Self.starterTitles.dropFirst())
         XCTAssertEqual(shelf.filter { $0.reel.path.contains("/productions/") }.map(\.reel.lastPathComponent), ["stock.reel"])
         XCTAssertTrue(shelf.allSatisfy { $0.kind == .bundled && !$0.removable && !$0.outside })
     }
@@ -209,7 +246,7 @@ final class StarterSetTests: XCTestCase {
         XCTAssertFalse(shelf.contains { $0.reel.path.contains("/productions/") }, "no house reel is on the shelf")
         XCTAssertTrue(shelf.allSatisfy { $0.kind == .bundled && !$0.removable && !$0.outside })
 
-        let plan9 = try XCTUnwrap(shelf.first)
+        let plan9 = try XCTUnwrap(shelf.first { $0.id == "pack:plan-9" })
         XCTAssertEqual(plan9.id, "pack:plan-9")
         XCTAssertEqual(plan9.lengths, ["Trailer", "Summary", "Abridged", "Full"])
         XCTAssertTrue(plan9.offersChoice)
@@ -222,6 +259,16 @@ final class StarterSetTests: XCTestCase {
         XCTAssertEqual(plan9.cover?.lastPathComponent, "cover.png")
         // every length opens as a house reel from inside the pack
         for c in plan9.choices { XCTAssertTrue(HouseReel.peekIsHouseReel(c.reel.path), c.length) }
+
+        // Ethan Frome (St-K) is on the shelf with its four lengths, read in place
+        let ethan = try XCTUnwrap(shelf.first { $0.id == "pack:ethan-frome" })
+        XCTAssertEqual(ethan.title, "Ethan Frome")
+        XCTAssertEqual(ethan.lengths, ["Trailer", "Summary", "Abridged", "Full"])
+        XCTAssertEqual(ethan.choices.map(\.spoilers), [false, true, true, true])
+        XCTAssertEqual(ethan.choices.map(\.seconds), [108, 505, 3308, 4119])
+        XCTAssertEqual(ethan.version, 1)
+        XCTAssertTrue(try XCTUnwrap(ethan.packFolder).standardizedFileURL.path.hasPrefix(r.standardizedFileURL.path + "/Packs/"))
+        for c in ethan.choices { XCTAssertTrue(HouseReel.peekIsHouseReel(c.reel.path), c.length) }
     }
 
     func testAShowcaseKeepsTheStockReelOnTheShelf() throws {
@@ -448,6 +495,6 @@ final class StarterSetTests: XCTestCase {
     func testTheRepositorysBundledPacksVerify() throws {
         let r = try runScript(["--verify"])
         XCTAssertEqual(r.status, 0, r.output)
-        XCTAssertTrue(r.output.contains("verify: 2 pack(s), 0 refused"), r.output)
+        XCTAssertTrue(r.output.contains("verify: 3 pack(s), 0 refused"), r.output)
     }
 }

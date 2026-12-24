@@ -1,0 +1,384 @@
+{
+ "format": "house-recipe/1",
+ "name": "Church",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#c8c2b4",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 400,
+  "h": 795
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "shoulders",
+   "name": "block with two shoulders",
+   "path": "M0 0H100V22.222H94V100H6V22.222H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "peak",
+   "name": "pointed roof",
+   "path": "M0 100L50 0L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "gableedge",
+   "name": "two sloping bars",
+   "path": "M0 100L50 0L100 100H96.667L50 6.667L3.333 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "arch-hs10",
+   "name": "round headed block",
+   "path": "M0 100V27.778A50 27.778 0 0 1 100 27.778V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "cap-hs10",
+   "name": "half round cap",
+   "path": "M0 100A50 100 0 0 1 100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "disc",
+   "name": "round dot",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "sill-hs10",
+   "name": "flat ledge",
+   "path": "M0 0H100V60L94 100H6L0 60Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "shoulders",
+     "x": 300,
+     "y": 620,
+     "w": 400,
+     "h": 360,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 800
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 300,
+     "y": 700,
+     "w": 25,
+     "h": 280,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 312.5,
+      "y": 840
+     }
+    },
+    {
+     "piece": "block",
+     "x": 675,
+     "y": 700,
+     "w": 25,
+     "h": 280,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 687.5,
+      "y": 840
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "peak",
+     "x": 300,
+     "y": 470,
+     "w": 400,
+     "h": 150,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 545
+     }
+    },
+    {
+     "piece": "gableedge",
+     "x": 300,
+     "y": 470,
+     "w": 400,
+     "h": 150,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 545
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 455,
+     "y": 350,
+     "w": 90,
+     "h": 270,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 485
+     }
+    },
+    {
+     "piece": "peak",
+     "x": 455,
+     "y": 185,
+     "w": 90,
+     "h": 165,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 267.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "arch-hs10",
+     "x": 478,
+     "y": 369,
+     "w": 44,
+     "h": 79.2,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 408.6
+     }
+    },
+    {
+     "piece": "arch-hs10",
+     "x": 450,
+     "y": 800,
+     "w": 100,
+     "h": 180,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 890
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 350,
+     "y": 745,
+     "w": 50,
+     "h": 155,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 375,
+      "y": 822.5
+     }
+    },
+    {
+     "piece": "cap-hs10",
+     "x": 350,
+     "y": 720,
+     "w": 50,
+     "h": 25,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 375,
+      "y": 732.5
+     }
+    },
+    {
+     "piece": "block",
+     "x": 600,
+     "y": 745,
+     "w": 50,
+     "h": 155,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 625,
+      "y": 822.5
+     }
+    },
+    {
+     "piece": "cap-hs10",
+     "x": 600,
+     "y": 720,
+     "w": 50,
+     "h": 25,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 625,
+      "y": 732.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "disc",
+     "x": 460,
+     "y": 660,
+     "w": 80,
+     "h": 80,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 497,
+     "y": 660,
+     "w": 6,
+     "h": 80,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 700
+     }
+    },
+    {
+     "piece": "block",
+     "x": 460,
+     "y": 697,
+     "w": 80,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 700
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "sill-hs10",
+     "x": 341,
+     "y": 904,
+     "w": 68,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 375,
+      "y": 907
+     }
+    },
+    {
+     "piece": "sill-hs10",
+     "x": 591,
+     "y": 904,
+     "w": 68,
+     "h": 6,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 625,
+      "y": 907
+     }
+    }
+   ]
+  }
+ ]
+}

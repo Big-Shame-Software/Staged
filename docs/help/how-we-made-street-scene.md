@@ -8,7 +8,7 @@ status: reviewed
 
 # How we made Street Scene
 
-*Street Scene* is one of the two reels that come with Staged. It is Elmer Rice's 1929 play, told in the house style with the play's own lines in speech balloons. This page says where the text came from, what we cut, what we respelled, which lines carry the red horns, and how the reel was made.
+*Street Scene* is one of the three house-style reels that come with Staged. It is Elmer Rice's 1929 play, told in the house style with the play's own lines in speech balloons. This page says where the text came from, what we cut, what we respelled, which lines carry the red horns, and how the reel was made.
 
 ## The source and the notice
 

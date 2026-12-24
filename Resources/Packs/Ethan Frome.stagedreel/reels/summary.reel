@@ -1,0 +1,1803 @@
+{
+ "format": "staging/2",
+ "title": "Ethan Frome (summary)",
+ "credit": "Ethan Frome by Edith Wharton (1911). Text from Project Gutenberg (ebook #4517), checked against the 1911 Scribner first printing.",
+ "opening": {
+  "title": "Ethan Frome",
+  "lines": [
+   "Content warning: this story includes a suicide attempt.",
+   "It comes from Edith Wharton's original 1911 novel."
+  ],
+  "seconds": 10.0
+ },
+ "catalogue": "../catalogue",
+ "places": {
+  "u8": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
+  },
+  "u9": {
+   "frame": "open",
+   "time": "night",
+   "env": {
+    "snow": true
+   }
+  },
+  "u15": {
+   "frame": "room",
+   "time": "day",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
+  },
+  "u27": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
+  },
+  "u38": {
+   "frame": "street",
+   "time": "night",
+   "env": {
+    "snow": true
+   }
+  },
+  "u39": {
+   "frame": "street",
+   "time": "night",
+   "env": {
+    "snow": true
+   }
+  },
+  "u40": {
+   "frame": "street",
+   "time": "night",
+   "env": {
+    "snow": true
+   }
+  },
+  "u41": {
+   "frame": "room",
+   "time": "dim",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "u8",
+   "title": "Across the Threshold",
+   "place": "u8",
+   "camera": {
+    "x": 281.8,
+    "y": 1508.5,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place-window",
+     "use": "ethan-frome/interiors/kitchen-window",
+     "x": 610,
+     "y": 1595
+    },
+    {
+     "id": "place-stove",
+     "use": "ethan-frome/interiors/wood-stove",
+     "x": 830,
+     "y": 1670,
+     "variant": "LIT"
+    },
+    {
+     "id": "place",
+     "use": "ethan-frome/interiors/wood-box",
+     "x": 1130,
+     "y": 1700
+    },
+    {
+     "id": "place-table",
+     "use": "stock/interiors/kitchen-table",
+     "x": 520,
+     "y": 1745
+    },
+    {
+     "id": "place-chair",
+     "use": "stock/interiors/kitchen-chair",
+     "x": 480,
+     "y": 1750
+    },
+    {
+     "id": "place-lamp",
+     "use": "ethan-frome/interiors/oil-lamp",
+     "x": 585,
+     "y": 1745,
+     "on": "place-table",
+     "variant": "LIT",
+     "glow": true
+    },
+    {
+     "id": "place-armchair",
+     "use": "ethan-frome/interiors/old-arm-chair",
+     "x": 980,
+     "y": 1760,
+     "flip": true
+    }
+   ],
+   "actors": {
+    "the-narrator": {
+     "use": "ethan-frome/cast/the-narrator"
+    },
+    "ethan": {
+     "use": "ethan-frome/cast/ethan-older"
+    }
+   },
+   "start": {
+    "the-narrator": [
+     420,
+     1760
+    ],
+    "ethan": [
+     710,
+     1760
+    ]
+   },
+   "actions": [
+    {
+     "actor": "the-narrator",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "take",
+     "seconds": 2.0
+    },
+    {
+     "actor": "the-narrator",
+     "verb": "walk",
+     "seconds": 4.5,
+     "to": [
+      780,
+      1760
+     ]
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "use",
+     "seconds": 2.5
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Come in,",
+     "seconds": 2.1,
+     "to": "the-narrator"
+    },
+    {
+     "actor": "the-narrator",
+     "verb": "stand",
+     "seconds": 16.2
+    }
+   ],
+   "captions": [
+    {
+     "text": "the droning voice",
+     "at": 9.6,
+     "seconds": 2.8,
+     "sound": true
+    },
+    {
+     "text": "It was that night that I found the clue to Ethan Frome, and began to put together this vision of his story.",
+     "at": 12.4,
+     "seconds": 9.2
+    }
+   ]
+  },
+  {
+   "id": "u9",
+   "title": "Watching the Dance",
+   "place": "u9",
+   "camera": {
+    "x": 640,
+    "y": 1000,
+    "w": 1160
+   },
+   "pieces": [
+    {
+     "id": "place-church",
+     "use": "stock/settings/church",
+     "x": 870,
+     "y": 1450
+    },
+    {
+     "id": "place-church-snow",
+     "use": "ethan-frome/settings/church-roof-snow",
+     "x": 845.215,
+     "y": 1090,
+     "layer": 1
+    },
+    {
+     "id": "place",
+     "use": "ethan-frome/settings/basement-windows",
+     "x": 880,
+     "y": 1450,
+     "variant": "LIT"
+    },
+    {
+     "id": "place-bank",
+     "use": "ethan-frome/settings/snow-bank",
+     "x": 845,
+     "y": 1478,
+     "scale": 1.4,
+     "layer": 1
+    }
+   ],
+   "actors": {
+    "ethan": {
+     "use": "ethan-frome/cast/ethan"
+    },
+    "mattie": {
+     "use": "ethan-frome/cast/mattie",
+     "scale": 0.5
+    },
+    "denis-eady": {
+     "use": "ethan-frome/cast/denis",
+     "scale": 0.5
+    },
+    "ruth-young": {
+     "use": "ethan-frome/cast/ruth-young",
+     "scale": 0.5
+    }
+   },
+   "start": {
+    "ethan": [
+     1500,
+     1590
+    ],
+    "mattie": [
+     1170,
+     1462
+    ],
+    "denis-eady": [
+     1040,
+     1462
+    ],
+    "ruth-young": [
+     908,
+     1462
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "think",
+     "text": "It\u2019s like being in an exhausted receiver,",
+     "seconds": 4.5
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "denis-eady",
+     "verb": "stand",
+     "seconds": 5.5
+    },
+    {
+     "actor": "denis-eady",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "denis-eady",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 6.5
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 2.8
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "You must be Ethan!",
+     "seconds": 2.8,
+     "to": "ethan"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 6.6
+    },
+    {
+     "actor": "ethan",
+     "verb": "think",
+     "text": "She don\u2019t look much on housework, but she ain\u2019t a fretter, anyhow.",
+     "seconds": 6.3
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "That\u2019s Orion down yonder; the big fellow to the right is Aldebaran, and the bunch of little ones\u2014like bees swarming\u2014they\u2019re the Pleiades ...",
+     "seconds": 11.5,
+     "to": "mattie"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 17.8
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "It looks just as if it was painted!",
+     "seconds": 4.0,
+     "to": "ethan"
+    },
+    {
+     "actor": "ruth-young",
+     "verb": "stand",
+     "seconds": 35.9
+    }
+   ],
+   "captions": [
+    {
+     "text": "clapped his hands",
+     "at": 7.5,
+     "seconds": 2.8,
+     "sound": true
+    }
+   ]
+  },
+  {
+   "id": "u15",
+   "title": "Zeena Leaves Overnight",
+   "place": "u15",
+   "camera": {
+    "x": -57.5,
+    "y": 1314.5,
+    "w": 1032.0
+   },
+   "pieces": [
+    {
+     "id": "place-window",
+     "use": "ethan-frome/interiors/kitchen-window",
+     "x": 610,
+     "y": 1595
+    },
+    {
+     "id": "place-geraniums",
+     "use": "ethan-frome/interiors/geraniums",
+     "x": 630,
+     "y": 1584,
+     "layer": 1,
+     "scale": 0.75
+    },
+    {
+     "id": "place",
+     "use": "ethan-frome/interiors/kitchen-dresser",
+     "x": 380,
+     "y": 1665
+    },
+    {
+     "id": "place-stove",
+     "use": "ethan-frome/interiors/wood-stove",
+     "x": 830,
+     "y": 1670,
+     "variant": "LIT"
+    },
+    {
+     "id": "place-rocker",
+     "use": "stock/interiors/rocking-chair",
+     "x": 1000,
+     "y": 1745,
+     "flip": true
+    },
+    {
+     "id": "place-table",
+     "use": "stock/interiors/kitchen-table",
+     "x": 560,
+     "y": 1745
+    },
+    {
+     "id": "place-chair",
+     "use": "stock/interiors/kitchen-chair",
+     "x": 520,
+     "y": 1750
+    },
+    {
+     "id": "place-chair-2",
+     "use": "stock/interiors/kitchen-chair",
+     "x": 700,
+     "y": 1750,
+     "flip": true
+    },
+    {
+     "id": "place-lamp",
+     "use": "ethan-frome/interiors/oil-lamp",
+     "x": 625,
+     "y": 1745,
+     "on": "place-table"
+    },
+    {
+     "id": "place-cat",
+     "use": "stock/animals/cat",
+     "x": 890,
+     "y": 1770
+    }
+   ],
+   "actors": {
+    "ethan": {
+     "use": "ethan-frome/cast/ethan"
+    },
+    "zeena": {
+     "use": "ethan-frome/cast/zeena"
+    },
+    "mattie": {
+     "use": "ethan-frome/cast/mattie"
+    },
+    "jotham-powell": {
+     "use": "ethan-frome/cast/jotham-powell"
+    }
+   },
+   "start": {
+    "ethan": [
+     -150,
+     1755
+    ],
+    "zeena": [
+     580,
+     1755
+    ],
+    "mattie": [
+     720,
+     1755
+    ],
+    "jotham-powell": [
+     -150,
+     1755
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ethan",
+     "verb": "enter",
+     "seconds": 7.4,
+     "to": [
+      440,
+      1755
+     ]
+    },
+    {
+     "actor": "jotham-powell",
+     "verb": "enter",
+     "seconds": 12.7,
+     "to": [
+      860,
+      1755
+     ]
+    },
+    {
+     "actor": "mattie",
+     "verb": "take",
+     "seconds": 2.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 4.3
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Why, where are you going, Zeena?",
+     "seconds": 3.8,
+     "to": "zeena"
+    },
+    {
+     "actor": "zeena",
+     "verb": "stand",
+     "seconds": 16.5
+    },
+    {
+     "actor": "zeena",
+     "verb": "say",
+     "text": "I\u2019ve got my shooting pains so bad that I\u2019m going over to Bettsbridge to spend the night with Aunt Martha Pierce and see that new doctor,",
+     "seconds": 11.3,
+     "to": "ethan"
+    },
+    {
+     "actor": "zeena",
+     "verb": "say",
+     "text": "If you\u2019re too busy with the hauling I presume you can let Jotham Powell drive me over with the sorrel in time to ketch the train at the Flats.",
+     "seconds": 13.2,
+     "to": "ethan"
+    },
+    {
+     "actor": "zeena",
+     "verb": "say",
+     "text": "If I\u2019d supposed you\u2019d \u2019a\u2019 made any objection to Jotham Powell\u2019s driving me over\u2014",
+     "seconds": 7.3,
+     "to": "ethan"
+    },
+    {
+     "actor": "zeena",
+     "verb": "say",
+     "text": "All I know is,",
+     "seconds": 2.5,
+     "to": "ethan"
+    },
+    {
+     "actor": "zeena",
+     "verb": "say",
+     "text": "I can\u2019t go on the way I am much longer. The pains are clear away down to my ankles now, or I\u2019d \u2019a\u2019 walked in to Starkfield on my own feet, sooner\u2019n put you out, and asked Michael Eady to let me ride over on his wagon to the Flats, when he sends to meet the train that brings his groceries. I\u2019d \u2019a\u2019 had two hours to wait in the station, but I\u2019d sooner \u2019a\u2019 done it, even with this cold, than to have you say\u2014",
+     "seconds": 34.8,
+     "to": "ethan"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 69.1
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Of course Jotham\u2019ll drive you over,",
+     "seconds": 4.0,
+     "to": "zeena"
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "I\u2019d take you over myself, only I\u2019ve got to collect the cash for the lumber.",
+     "seconds": 6.9,
+     "to": "zeena"
+    },
+    {
+     "actor": "zeena",
+     "verb": "stand",
+     "seconds": 10.9
+    },
+    {
+     "actor": "zeena",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "zeena",
+     "verb": "use",
+     "seconds": 2.5
+    },
+    {
+     "actor": "zeena",
+     "verb": "say",
+     "text": "It ain\u2019t done me a speck of good, but I guess I might as well use it up,",
+     "seconds": 6.7
+    },
+    {
+     "actor": "zeena",
+     "verb": "say",
+     "text": "If you can get the taste out it\u2019ll do for pickles.",
+     "seconds": 5.1,
+     "to": "mattie"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 15.3
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 109.8
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "So long, Matt,",
+     "seconds": 2.5,
+     "to": "mattie"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 2.5
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "So long, Ethan",
+     "seconds": 2.5,
+     "to": "ethan"
+    }
+   ],
+   "card": {
+    "title": "Ethan and Mattie grow closer on the walk home, while Zeena's remarks leave him uneasy.",
+    "seconds": 7.7
+   }
+  },
+  {
+   "id": "u27",
+   "title": "No Way West",
+   "place": "u27",
+   "camera": {
+    "x": 508.4,
+    "y": 1506.2,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place-picture",
+     "use": "stock/interiors/framed-picture",
+     "x": 560,
+     "y": 1560
+    },
+    {
+     "id": "place",
+     "use": "ethan-frome/interiors/box-sofa",
+     "x": 470,
+     "y": 1700
+    },
+    {
+     "id": "place-table",
+     "use": "stock/interiors/kitchen-table",
+     "x": 800,
+     "y": 1745
+    },
+    {
+     "id": "place-lamp",
+     "use": "ethan-frome/interiors/oil-lamp",
+     "x": 850,
+     "y": 1745,
+     "on": "place-table",
+     "variant": "LIT",
+     "glow": true
+    }
+   ],
+   "actors": {
+    "ethan": {
+     "use": "ethan-frome/cast/ethan"
+    }
+   },
+   "start": {
+    "ethan": [
+     650,
+     1760
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "walk",
+     "seconds": 4.5,
+     "to": [
+      1010,
+      1760
+     ]
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    }
+   ],
+   "card": {
+    "title": "After one quiet evening together, Zeena returns and orders Mattie out. Ethan kisses Mattie and tells her the news.",
+    "seconds": 9.7
+   }
+  },
+  {
+   "id": "u38",
+   "title": "A Pact to Die",
+   "place": "u38",
+   "camera": {
+    "x": 494.3,
+    "y": 1412.7,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "ethan-frome/settings/big-white-house",
+     "x": 520,
+     "y": 1450,
+     "variant": "LIT"
+    },
+    {
+     "id": "place-snow",
+     "use": "ethan-frome/settings/big-white-house-roof-snow",
+     "x": 515,
+     "y": 1128,
+     "layer": 1
+    },
+    {
+     "id": "place-spruce",
+     "use": "ethan-frome/settings/norway-spruce",
+     "x": 390,
+     "y": 1570
+    },
+    {
+     "id": "place-spruce-2",
+     "use": "ethan-frome/settings/norway-spruce",
+     "x": 990,
+     "y": 1580,
+     "scale": 0.92,
+     "flip": true
+    },
+    {
+     "id": "place-fence",
+     "use": "stock/settings/garden-fence",
+     "x": 580,
+     "y": 1640
+    },
+    {
+     "id": "sled",
+     "use": "ethan-frome/settings/long-sled",
+     "x": 820,
+     "y": 1668
+    }
+   ],
+   "actors": {
+    "ethan": {
+     "use": "ethan-frome/cast/ethan"
+    },
+    "mattie": {
+     "use": "ethan-frome/cast/mattie"
+    }
+   },
+   "start": {
+    "ethan": [
+     650,
+     1665
+    ],
+    "mattie": [
+     775,
+     1665
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "I guess this sled must be Ned Hale\u2019s. Anyhow I\u2019ll leave it where I found it.",
+     "seconds": 7.0,
+     "to": "mattie"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 8.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "Is this where Ned and Ruth kissed each other?",
+     "seconds": 4.8,
+     "to": "ethan"
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "Good-bye\u2014good-bye,",
+     "seconds": 2.8,
+     "to": "ethan"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 8.6
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Oh, Matt, I can\u2019t let you go!",
+     "seconds": 3.6,
+     "to": "mattie"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 3.6
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 2.8
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "Oh, I can\u2019t go either!",
+     "seconds": 3.1,
+     "to": "ethan"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 6.9
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Matt! What\u2019ll we do? What\u2019ll we do?",
+     "seconds": 4.0,
+     "to": "mattie"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 4.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "Oh, Ethan, it\u2019s time!",
+     "seconds": 3.0,
+     "to": "ethan"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 3.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Time for what? You don\u2019t suppose I\u2019m going to leave you now?",
+     "seconds": 5.8,
+     "to": "mattie"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 5.8
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "If I missed my train where\u2019d I go?",
+     "seconds": 4.0,
+     "to": "ethan"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 4.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Where are you going if you catch it?",
+     "seconds": 4.1,
+     "to": "mattie"
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "What\u2019s the good of either of us going anywheres without the other one now?",
+     "seconds": 6.8,
+     "to": "mattie"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 10.9
+    },
+    {
+     "actor": "mattie",
+     "verb": "take",
+     "seconds": 2.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "Ethan! Ethan! I want you to take me down again!",
+     "seconds": 4.9,
+     "to": "ethan"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 6.9
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Down where?",
+     "seconds": 2.3,
+     "to": "mattie"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 2.3
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "The coast. Right off,",
+     "seconds": 3.0,
+     "to": "ethan"
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "So \u2019t we\u2019ll never come up any more.",
+     "seconds": 4.0,
+     "to": "ethan"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 7.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Matt! What on earth do you mean?",
+     "seconds": 3.8,
+     "to": "mattie"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 3.8
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "Right into the big elm. You said you could. So \u2019t we\u2019d never have to leave each other any more.",
+     "seconds": 8.3,
+     "to": "ethan"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 8.3
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Why, what are you talking of? You\u2019re crazy!",
+     "seconds": 4.6,
+     "to": "mattie"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 4.6
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "I\u2019m not crazy; but I will be if I leave you.",
+     "seconds": 4.7,
+     "to": "ethan"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 4.7
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Oh, Matt, Matt\u2014",
+     "seconds": 2.6,
+     "to": "mattie"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 2.6
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "Ethan, where\u2019ll I go if I leave you? I don\u2019t know how to get along alone. You said so yourself just now. Nobody but you was ever good to me. And there\u2019ll be that strange girl in the house... and she\u2019ll sleep in my bed, where I used to lay nights and listen to hear you come up the stairs....",
+     "seconds": 25.2,
+     "to": "ethan"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 25.2
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "think",
+     "text": "Perhaps it\u2019ll feel like this ...",
+     "seconds": 3.8
+    },
+    {
+     "actor": "ethan",
+     "verb": "think",
+     "text": "After this I sha\u2019n\u2019t feel anything....",
+     "seconds": 4.3
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 3.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "think",
+     "text": "He\u2019s wondering why he doesn\u2019t get his supper....",
+     "seconds": 5.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 17.1
+    },
+    {
+     "actor": "mattie",
+     "verb": "use",
+     "seconds": 2.5
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "Come!",
+     "seconds": 2.0,
+     "to": "ethan"
+    }
+   ],
+   "captions": [
+    {
+     "text": "heard her sobbing",
+     "at": 21.2,
+     "seconds": 2.8,
+     "sound": true
+    },
+    {
+     "text": "the old sorrel whinny",
+     "at": 130.3,
+     "seconds": 3.0,
+     "sound": true
+    }
+   ],
+   "card": {
+    "title": "Ethan insists on driving Mattie to her train. They admit their love, then stop to go sledding.",
+    "seconds": 8.3
+   }
+  },
+  {
+   "id": "u39",
+   "title": "Into the Elm",
+   "place": "u39",
+   "camera": {
+    "x": 108,
+    "y": 700,
+    "w": 1800
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "ethan-frome/settings/snowy-slope",
+     "x": 100,
+     "y": 1700,
+     "scale": 2.0
+    },
+    {
+     "id": "place-elm",
+     "use": "ethan-frome/settings/elm",
+     "x": 1240,
+     "y": 1474,
+     "scale": 0.8
+    }
+   ],
+   "actors": {
+    "ethan": {
+     "use": "ethan-frome/cast/ethan"
+    },
+    "mattie": {
+     "use": "ethan-frome/cast/mattie"
+    },
+    "sled": {
+     "use": "ethan-frome/settings/long-sled"
+    }
+   },
+   "start": {
+    "ethan": [
+     235,
+     1057
+    ],
+    "mattie": [
+     160,
+     1057
+    ],
+    "sled": [
+     130,
+     1055
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Get up,",
+     "seconds": 2.0,
+     "to": "mattie"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 2.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "No, no, no!",
+     "seconds": 2.3,
+     "to": "ethan"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 2.3
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Get up!",
+     "seconds": 2.0,
+     "to": "mattie"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 2.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "Why?",
+     "seconds": 2.0,
+     "to": "ethan"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 2.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "I want to sit in front.",
+     "seconds": 3.2,
+     "to": "mattie"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 3.2
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "No, no! How can you steer in front?",
+     "seconds": 4.0,
+     "to": "ethan"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 4.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "I don\u2019t have to. We\u2019ll follow the track.",
+     "seconds": 4.4,
+     "to": "mattie"
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Get up! Get up!",
+     "seconds": 2.6,
+     "to": "mattie"
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 7.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "Why do you want to sit in front?",
+     "seconds": 3.8,
+     "to": "ethan"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 3.8
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Because I\u2014because I want to feel you holding me,",
+     "seconds": 5.0,
+     "to": "mattie"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 6.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "sit",
+     "seconds": 2.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 2.9
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "We can fetch it; I know we can fetch it\u2014",
+     "seconds": 4.4
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "think",
+     "text": "I know we can fetch it",
+     "seconds": 3.1
+    },
+    {
+     "actor": "ethan",
+     "verb": "think",
+     "text": "It\u2019s waiting for us: it seems to know.",
+     "seconds": 4.3
+    },
+    {
+     "actor": "sled",
+     "verb": "stand",
+     "seconds": 51.0
+    },
+    {
+     "actor": "sled",
+     "verb": "coast",
+     "down": "place",
+     "riders": [
+      "ethan",
+      "mattie"
+     ],
+     "to": 760,
+     "ends": "cut",
+     "seconds": 4
+    }
+   ],
+   "captions": [
+    {
+     "text": "the sorrel\u2019s whinny",
+     "at": 35.3,
+     "seconds": 2.9,
+     "sound": true
+    }
+   ]
+  },
+  {
+   "id": "u40",
+   "title": "Alive in the Snow",
+   "place": "u40",
+   "camera": {
+    "x": 1800,
+    "y": 1440,
+    "w": 720
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "ethan-frome/settings/snowy-slope",
+     "x": 100,
+     "y": 1700,
+     "scale": 2.0
+    },
+    {
+     "id": "place-elm",
+     "use": "ethan-frome/settings/elm",
+     "x": 1240,
+     "y": 1474,
+     "scale": 0.8
+    }
+   ],
+   "actors": {
+    "ethan": {
+     "use": "ethan-frome/cast/ethan"
+    },
+    "mattie": {
+     "use": "ethan-frome/cast/mattie"
+    }
+   },
+   "start": {
+    "ethan": [
+     2110,
+     1735
+    ],
+    "mattie": [
+     2190,
+     1740
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "use",
+     "seconds": 2.5
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "use",
+     "seconds": 2.5
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "Oh, Matt, I thought we\u2019d fetched it,",
+     "seconds": 4.1,
+     "offstage": "right"
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 3.2
+    },
+    {
+     "actor": "ethan",
+     "verb": "think",
+     "text": "I ought to be getting him his feed....",
+     "seconds": 4.3,
+     "offstage": "right"
+    }
+   ],
+   "captions": [
+    {
+     "text": "heard the sorrel whinny",
+     "at": 11.6,
+     "seconds": 3.2,
+     "sound": true
+    }
+   ]
+  },
+  {
+   "id": "u41",
+   "title": "Years Later, Three Together",
+   "place": "u41",
+   "camera": {
+    "x": -57.5,
+    "y": 1206.5,
+    "w": 1224.0
+   },
+   "pieces": [
+    {
+     "id": "place-window",
+     "use": "ethan-frome/interiors/kitchen-window",
+     "x": 610,
+     "y": 1595
+    },
+    {
+     "id": "place-stove",
+     "use": "ethan-frome/interiors/wood-stove",
+     "x": 830,
+     "y": 1670,
+     "variant": "LIT"
+    },
+    {
+     "id": "place",
+     "use": "ethan-frome/interiors/wood-box",
+     "x": 1130,
+     "y": 1700
+    },
+    {
+     "id": "place-table",
+     "use": "stock/interiors/kitchen-table",
+     "x": 520,
+     "y": 1745
+    },
+    {
+     "id": "place-chair",
+     "use": "stock/interiors/kitchen-chair",
+     "x": 480,
+     "y": 1750
+    },
+    {
+     "id": "place-lamp",
+     "use": "ethan-frome/interiors/oil-lamp",
+     "x": 585,
+     "y": 1745,
+     "on": "place-table",
+     "variant": "LIT",
+     "glow": true
+    },
+    {
+     "id": "place-armchair",
+     "use": "ethan-frome/interiors/old-arm-chair",
+     "x": 980,
+     "y": 1760,
+     "flip": true
+    }
+   ],
+   "actors": {
+    "the-narrator": {
+     "use": "ethan-frome/cast/the-narrator"
+    },
+    "ethan": {
+     "use": "ethan-frome/cast/ethan-older"
+    },
+    "zeena": {
+     "use": "ethan-frome/cast/zeena-older"
+    },
+    "mattie": {
+     "use": "ethan-frome/cast/mattie-older"
+    }
+   },
+   "start": {
+    "the-narrator": [
+     -150,
+     1760
+    ],
+    "ethan": [
+     565,
+     1760
+    ],
+    "zeena": [
+     710,
+     1760
+    ],
+    "mattie": [
+     855,
+     1760
+    ]
+   },
+   "actions": [
+    {
+     "actor": "mattie",
+     "verb": "sit",
+     "on": "place-armchair",
+     "seconds": 2.0
+    },
+    {
+     "actor": "the-narrator",
+     "verb": "enter",
+     "seconds": 7.2,
+     "to": [
+      420,
+      1760
+     ]
+    },
+    {
+     "actor": "zeena",
+     "verb": "stand",
+     "seconds": 12.7
+    },
+    {
+     "actor": "zeena",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 10.7
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 20.3
+    },
+    {
+     "actor": "ethan",
+     "verb": "walk",
+     "seconds": 4.5,
+     "to": [
+      925,
+      1760
+     ]
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "My, it\u2019s cold here! The fire must be \u2019most out,",
+     "seconds": 4.9
+    },
+    {
+     "actor": "zeena",
+     "verb": "stand",
+     "seconds": 16.0
+    },
+    {
+     "actor": "zeena",
+     "verb": "walk",
+     "seconds": 4.5,
+     "to": [
+      1070,
+      1760
+     ]
+    },
+    {
+     "actor": "mattie",
+     "verb": "stand",
+     "seconds": 20.5
+    },
+    {
+     "actor": "mattie",
+     "verb": "say",
+     "text": "It\u2019s on\u2019y just been made up this very minute. Zeena fell asleep and slept ever so long, and I thought I\u2019d be frozen stiff before I could wake her up and get her to \u2019tend to it.",
+     "seconds": 15.5,
+     "to": "ethan"
+    },
+    {
+     "actor": "zeena",
+     "verb": "stand",
+     "seconds": 21.8
+    },
+    {
+     "actor": "zeena",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 26.3
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "This is my wife, Mis\u2019 Frome.",
+     "seconds": 3.5,
+     "to": "the-narrator"
+    },
+    {
+     "actor": "ethan",
+     "verb": "say",
+     "text": "And this is Miss Mattie Silver....",
+     "seconds": 4.0,
+     "to": "the-narrator"
+    }
+   ],
+   "captions": [
+    {
+     "text": "THE QUERULOUS DRONE ceased as I entered Frome\u2019s kitchen",
+     "at": 7.2,
+     "seconds": 5.5
+    },
+    {
+     "text": "Even for that part of the country the kitchen was a poor-looking place.",
+     "at": 13.7,
+     "seconds": 6.6
+    },
+    {
+     "text": "I knew then that it was she who had been speaking when we entered.",
+     "at": 49.7,
+     "seconds": 6.3
+    }
+   ]
+  }
+ ],
+ "notes": {
+  "bridges": [
+   {
+    "after_unit": "u9",
+    "text": "Ethan and Mattie grow closer on the walk home, while Zeena's remarks leave him uneasy.",
+    "card_on": "u15"
+   },
+   {
+    "after_unit": "u15",
+    "text": "After one quiet evening together, Zeena returns and orders Mattie out. Ethan kisses Mattie and tells her the news.",
+    "card_on": "u27"
+   },
+   {
+    "after_unit": "u27",
+    "text": "Ethan insists on driving Mattie to her train. They admit their love, then stop to go sledding.",
+    "card_on": "u38"
+   }
+  ],
+  "from": "ethan-frome-script-scheme.json",
+  "made_by": "from_script.py (HS6, D-0123)"
+ }
+}

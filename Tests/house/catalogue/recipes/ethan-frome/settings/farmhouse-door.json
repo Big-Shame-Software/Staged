@@ -1,0 +1,246 @@
+{
+ "format": "house-recipe/1",
+ "name": "Farmhouse door",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#8f8574",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 70,
+  "h": 140
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "batten",
+   "name": "clipped end bar",
+   "path": "M0 0H96L100 50L96 100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "catch",
+   "name": "bent latch",
+   "path": "M0 0H100V40H33V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round stud",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 465,
+     "y": 840,
+     "w": 11,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 470.5,
+      "y": 910
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 476,
+     "y": 840,
+     "w": 10,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 481,
+      "y": 910
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 486,
+     "y": 840,
+     "w": 9,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 490.5,
+      "y": 910
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 495,
+     "y": 840,
+     "w": 11,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500.5,
+      "y": 910
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 506,
+     "y": 840,
+     "w": 10,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 511,
+      "y": 910
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 516,
+     "y": 840,
+     "w": 9,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 520.5,
+      "y": 910
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 525,
+     "y": 840,
+     "w": 10,
+     "h": 140,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 530,
+      "y": 910
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "batten",
+     "x": 468,
+     "y": 861,
+     "w": 64,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 864.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "batten",
+     "x": 468,
+     "y": 950,
+     "w": 64,
+     "h": 7,
+     "rotate": 180,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 953.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "catch",
+     "x": 515,
+     "y": 904,
+     "w": 16,
+     "h": 11,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 523,
+      "y": 909.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "dot",
+     "x": 505,
+     "y": 903,
+     "w": 7,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 508.5,
+      "y": 906.5
+     }
+    }
+   ]
+  }
+ ]
+}

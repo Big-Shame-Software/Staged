@@ -1,0 +1,1091 @@
+{
+ "format": "house-catalogue/1",
+ "about": "The drawings the reels of the Ethan Frome pack use, and no others (reel-pack/1). Copied from HouseStyle's catalogue.",
+ "productions": [
+  {
+   "id": "ethan-frome",
+   "drawings": [
+    {
+     "name": "Ethan",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/ethan.json",
+     "size": {
+      "w": 38.2,
+      "h": 124.2
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Zeena",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/zeena.json",
+     "size": {
+      "w": 35,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Mattie",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/mattie.json",
+     "size": {
+      "w": 50,
+      "h": 109.2
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Ethan, older",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/ethan-older.json",
+     "size": {
+      "w": 45.0,
+      "h": 119.6
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Mattie, older",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/mattie-older.json",
+     "size": {
+      "w": 41,
+      "h": 105.8
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Zeena, older",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/zeena-older.json",
+     "size": {
+      "w": 39,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "The narrator",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/the-narrator.json",
+     "size": {
+      "w": 45,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Harmon Gow",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/harmon-gow.json",
+     "size": {
+      "w": 43,
+      "h": 110.4
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Mrs. Ned Hale",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/mrs-ned-hale.json",
+     "size": {
+      "w": 50,
+      "h": 112.7
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Jotham Powell",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/jotham-powell.json",
+     "size": {
+      "w": 57.0,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "The builder",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/the-builder.json",
+     "size": {
+      "w": 51.5,
+      "h": 118.5
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "The builder's wife",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/the-builder-s-wife.json",
+     "size": {
+      "w": 60,
+      "h": 106.9
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Denis",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/denis.json",
+     "size": {
+      "w": 40,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "The widow storekeeper",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/the-widow-storekeeper.json",
+     "size": {
+      "w": 47,
+      "h": 108.1
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Ruth, young",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/ruth-young.json",
+     "size": {
+      "w": 51,
+      "h": 110.4
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Ned, young",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/ned-young.json",
+     "size": {
+      "w": 48,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Village man",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/village-man.json",
+     "size": {
+      "w": 46,
+      "h": 115
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Sledding boy, small",
+     "kind": "person",
+     "source": "cast",
+     "recipe": "recipes/ethan-frome/cast/sledding-boy-small.json",
+     "size": {
+      "w": 37.1,
+      "h": 82.5
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Farmhouse",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/farmhouse.json",
+     "size": {
+      "w": 470,
+      "h": 500
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Farmhouse door",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/farmhouse-door.json",
+     "size": {
+      "w": 70,
+      "h": 140
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Roof snow",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/roof-snow.json",
+     "size": {
+      "w": 480,
+      "h": 138
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Bare larch",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/bare-larch.json",
+     "size": {
+      "w": 124,
+      "h": 324
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Broken gate",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/broken-gate.json",
+     "size": {
+      "w": 214,
+      "h": 125
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Grave knoll",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/grave-knoll.json",
+     "size": {
+      "w": 400,
+      "h": 80
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Headstones",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/headstones.json",
+     "size": {
+      "w": 193,
+      "h": 55
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Farm sleigh",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/farm-sleigh.json",
+     "size": {
+      "w": 328,
+      "h": 76
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Farm sleigh near shaft",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/farm-sleigh-near-shaft.json",
+     "size": {
+      "w": 178,
+      "h": 30
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Brick store",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/brick-store.json",
+     "size": {
+      "w": 400,
+      "h": 360
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Brick store roof snow",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/brick-store-roof-snow.json",
+     "size": {
+      "w": 410,
+      "h": 18
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Bank",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/bank.json",
+     "size": {
+      "w": 300,
+      "h": 330
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Bank roof snow",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/bank-roof-snow.json",
+     "size": {
+      "w": 310,
+      "h": 18
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "White house",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/white-house.json",
+     "size": {
+      "w": 300,
+      "h": 400
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "White house roof snow",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/white-house-roof-snow.json",
+     "size": {
+      "w": 358.2,
+      "h": 148
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Big white house",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/big-white-house.json",
+     "size": {
+      "w": 480,
+      "h": 470
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Big white house roof snow",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/big-white-house-roof-snow.json",
+     "size": {
+      "w": 490,
+      "h": 130
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Elm",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/elm.json",
+     "size": {
+      "w": 326,
+      "h": 447
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Norway spruce",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/norway-spruce.json",
+     "size": {
+      "w": 164,
+      "h": 401
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Shop roof snow",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/shop-roof-snow.json",
+     "size": {
+      "w": 410,
+      "h": 18
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Church roof snow",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/church-roof-snow.json",
+     "size": {
+      "w": 449.6,
+      "h": 156
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Cutter",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/cutter.json",
+     "size": {
+      "w": 300,
+      "h": 78
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Cutter near shaft",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/cutter-near-shaft.json",
+     "size": {
+      "w": 174,
+      "h": 47
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Snowy slope",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/snowy-slope.json",
+     "size": {
+      "w": 980,
+      "h": 330
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Long sled",
+     "kind": "vehicle",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/long-sled.json",
+     "size": {
+      "w": 200,
+      "h": 34
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "White pine",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/white-pine.json",
+     "size": {
+      "w": 250,
+      "h": 440
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Fallen log",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/fallen-log.json",
+     "size": {
+      "w": 220,
+      "h": 34
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Woodpile",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/woodpile.json",
+     "size": {
+      "w": 200,
+      "h": 100
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Basement windows",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/basement-windows.json",
+     "size": {
+      "w": 380,
+      "h": 60
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Snow bank",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/snow-bank.json",
+     "size": {
+      "w": 440,
+      "h": 34
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Frozen pond, oval",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/frozen-pond-oval.json",
+     "size": {
+      "w": 900,
+      "h": 125
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Frozen pond, oval cracks",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/ethan-frome/settings/frozen-pond-oval-cracks.json",
+     "size": {
+      "w": 593,
+      "h": 108
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Wood stove",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/ethan-frome/interiors/wood-stove.json",
+     "size": {
+      "w": 123,
+      "h": 300
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Kitchen dresser",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/ethan-frome/interiors/kitchen-dresser.json",
+     "size": {
+      "w": 118,
+      "h": 156
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Oil lamp",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/ethan-frome/interiors/oil-lamp.json",
+     "size": {
+      "w": 24,
+      "h": 38
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Geraniums",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/ethan-frome/interiors/geraniums.json",
+     "size": {
+      "w": 98,
+      "h": 48
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Kitchen window",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/ethan-frome/interiors/kitchen-window.json",
+     "size": {
+      "w": 110,
+      "h": 110
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Old arm-chair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/ethan-frome/interiors/old-arm-chair.json",
+     "size": {
+      "w": 67,
+      "h": 101
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Wood box",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/ethan-frome/interiors/wood-box.json",
+     "size": {
+      "w": 88,
+      "h": 51
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Horsehair sofa",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/ethan-frome/interiors/horsehair-sofa.json",
+     "size": {
+      "w": 172,
+      "h": 82
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "High-backed chair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/ethan-frome/interiors/high-backed-chair.json",
+     "size": {
+      "w": 59,
+      "h": 106
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Parlour lamp",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/ethan-frome/interiors/parlour-lamp.json",
+     "size": {
+      "w": 34,
+      "h": 76
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Battered desk",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/ethan-frome/interiors/battered-desk.json",
+     "size": {
+      "w": 126,
+      "h": 99
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Washstand",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/ethan-frome/interiors/washstand.json",
+     "size": {
+      "w": 67,
+      "h": 87
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Candlestick",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/ethan-frome/interiors/candlestick.json",
+     "size": {
+      "w": 27,
+      "h": 21
+     },
+     "variants": [
+      "LIT"
+     ],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Box sofa",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/ethan-frome/interiors/box-sofa.json",
+     "size": {
+      "w": 170,
+      "h": 50
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Sorrel",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/ethan-frome/animals/sorrel.json",
+     "size": {
+      "w": 206,
+      "h": 160
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    }
+   ]
+  },
+  {
+   "id": "stock",
+   "drawings": [
+    {
+     "name": "Garden fence",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/garden-fence.json",
+     "size": {
+      "w": 300,
+      "h": 62
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Grocer's shop",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/grocer-s-shop.json",
+     "size": {
+      "w": 400,
+      "h": 370
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Church",
+     "kind": "building",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/church.json",
+     "size": {
+      "w": 400,
+      "h": 795
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Farm fence",
+     "kind": "prop",
+     "source": "settings",
+     "recipe": "recipes/stock/settings/farm-fence.json",
+     "size": {
+      "w": 312,
+      "h": 76
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Kitchen chair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/kitchen-chair.json",
+     "size": {
+      "w": 40,
+      "h": 64
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Rocking chair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/rocking-chair.json",
+     "size": {
+      "w": 60,
+      "h": 89
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Kitchen table",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/kitchen-table.json",
+     "size": {
+      "w": 120,
+      "h": 50
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Chest of drawers",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/chest-of-drawers.json",
+     "size": {
+      "w": 86,
+      "h": 100
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Iron bedstead",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/iron-bedstead.json",
+     "size": {
+      "w": 136,
+      "h": 90
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Steamer trunk",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/steamer-trunk.json",
+     "size": {
+      "w": 94,
+      "h": 52
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Framed picture",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/framed-picture.json",
+     "size": {
+      "w": 70,
+      "h": 55
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Shop counter",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/shop-counter.json",
+     "size": {
+      "w": 176,
+      "h": 93
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Shop shelves",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/shop-shelves.json",
+     "size": {
+      "w": 150,
+      "h": 160
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Flour sacks",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/flour-sacks.json",
+     "size": {
+      "w": 96,
+      "h": 62
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Cat",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/stock/animals/cat.json",
+     "size": {
+      "w": 51.4,
+      "h": 37.8
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    },
+    {
+     "name": "Horse",
+     "kind": "animal",
+     "source": "animals",
+     "recipe": "recipes/stock/animals/horse.json",
+     "size": {
+      "w": 209,
+      "h": 166
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
+    }
+   ]
+  }
+ ]
+}

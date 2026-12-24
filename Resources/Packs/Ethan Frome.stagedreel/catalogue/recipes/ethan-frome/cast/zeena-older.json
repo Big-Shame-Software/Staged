@@ -1,0 +1,246 @@
+{
+ "format": "house-recipe/1",
+ "name": "Zeena, older",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#a39a7e",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 39,
+  "h": 115
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "moon",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "block-r2",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoe-r2",
+   "name": "low rounded shoe",
+   "path": "M0 9H46L63 36L88 44Q100 49 100 74V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "drop",
+   "name": "straight hanging fold",
+   "path": "M12 0H88L94 30L100 100H0L6 30Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "stick-r2",
+   "name": "round-ended stick",
+   "path": "M50 0Q100 0 100 16V84Q100 100 50 100Q0 100 0 84V16Q0 0 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "moon",
+     "x": 492,
+     "y": 865,
+     "w": 28,
+     "h": 28,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 506,
+      "y": 879
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block-r2",
+     "x": 495,
+     "y": 890,
+     "w": 13,
+     "h": 47,
+     "rotate": 6,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 501.5,
+      "y": 913.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block-r2",
+     "x": 502,
+     "y": 934,
+     "w": 5,
+     "h": 41,
+     "rotate": -3,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 503.5,
+      "y": 936
+     }
+    },
+    {
+     "piece": "block-r2",
+     "x": 492,
+     "y": 934,
+     "w": 5,
+     "h": 41,
+     "rotate": 3,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 495.5,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe-r2",
+     "x": 502,
+     "y": 973,
+     "w": 13,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 503.5,
+      "y": 936
+     }
+    },
+    {
+     "piece": "shoe-r2",
+     "x": 490,
+     "y": 973,
+     "w": 12,
+     "h": 7,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 495.5,
+      "y": 936
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "drop",
+     "x": 485,
+     "y": 893,
+     "w": 30,
+     "h": 87,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500,
+      "y": 936.5
+     }
+    },
+    {
+     "piece": "stick-r2",
+     "x": 512.5,
+     "y": 895,
+     "w": 6,
+     "h": 39,
+     "rotate": -8,
+     "colour": "body",
+     "part": "arm-far",
+     "pivot": {
+      "x": 513,
+      "y": 896
+     }
+    },
+    {
+     "piece": "stick-r2",
+     "x": 482.5,
+     "y": 895,
+     "w": 6,
+     "h": 40,
+     "rotate": 8,
+     "colour": "body",
+     "part": "arm-near",
+     "pivot": {
+      "x": 488,
+      "y": 896
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block-r2",
+     "x": 511,
+     "y": 895,
+     "w": 9,
+     "h": 35,
+     "rotate": -8,
+     "colour": "body",
+     "part": "garment-arm-far",
+     "pivot": {
+      "x": 513,
+      "y": 896
+     }
+    },
+    {
+     "piece": "block-r2",
+     "x": 481,
+     "y": 895,
+     "w": 9,
+     "h": 36,
+     "rotate": 8,
+     "colour": "body",
+     "part": "garment-arm-near",
+     "pivot": {
+      "x": 488,
+      "y": 896
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin1",
+  "top": "bun",
+  "hair": "grey"
+ }
+}

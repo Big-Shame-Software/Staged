@@ -15,7 +15,7 @@ final class ReelLengthsTests: XCTestCase {
     static let houseStock = packs.appendingPathComponent("house-stock.stagedreel")
     static let productions = repo.appendingPathComponent("Tests/house/productions")
 
-    /// Plan 9 as Staged bundles it (St-I: HouseStyle's pack version 10, copied byte for byte).
+    /// Plan 9 as Staged bundles it (St-J: HouseStyle's pack version 11, copied byte for byte).
     static let bundledPlan9 = repo.appendingPathComponent("Resources/Packs/Plan 9 from Outer Space.stagedreel")
 
     /// HouseStyle's live Plan 9 pack, looked for in a `HouseStyle/export/packs/` beside this repository or any folder
@@ -193,12 +193,12 @@ final class ReelLengthsTests: XCTestCase {
         XCTAssertEqual(ReelPack.check(copy).problems, [])
         let plan9 = try XCTUnwrap(ReelShelf.added(storeRoot: try storeRoot([copy])).first)
         XCTAssertEqual(plan9.title, "Plan 9 from Outer Space")
-        XCTAssertEqual(plan9.version, 10)
+        XCTAssertEqual(plan9.version, 11)
         XCTAssertEqual(plan9.choices.map(\.word), ["Trailer", "Summary", "Abridged", "Full"])
         XCTAssertEqual(plan9.choices.map(\.time), ["1 min 18 s", "9 min 6 s", "40 min 7 s", "1 h 7 min 58 s"])
         XCTAssertEqual(plan9.choices.map(\.endingNote), [nil, "Shows the ending", "Shows the ending", "Shows the ending"])
         XCTAssertEqual(ReelShelf.defaultChoice(plan9, remembered: nil)?.length, "trailer")
-        // the summary is its own reel and opens as one (8 scenes in version 10's cut)
+        // the summary is its own reel and opens as one (8 scenes in version 11's cut)
         let summary = plan9.choices[1].reel
         XCTAssertTrue(summary.path.hasSuffix("Packs/plan-9/reels/summary.reel"))
         XCTAssertNoThrow(try HouseReel(path: summary.path))

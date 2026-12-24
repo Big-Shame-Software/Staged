@@ -524,7 +524,8 @@ Source: St-I
 
 ## [bug] export-card-text-colour: A web page draws a card's text in plum; the player draws it black {area: Export, tags: export, opened: 2026-12-23}
 `scripts/check-export.sh` fails on Plan 9 v10's trailer, the first trailer to open a scene on a bridge card (u6). At `u6@0` the page's card text is the frame's dark plum, where StageRender's is black; the layout and line breaks are the same. It comes to mean 1.52 (limit 1.0) and 3.777% of pixels over 32 (limit 2%); every other still is within the limits, and v9's trailer (no card) passed with worst mean 0.51. An HT1 fix in the exporter, briefed by the PM after CT1, which changes how cards are drawn.
-Source: St-I
+St-J: Plan 9 v11's trailer, whose u6 card is now one whole title (HS12), still fails, and by more: worst mean 1.99, 4.948% over 32, at `u6@0`.
+Source: St-I, St-J
 
 ## [idea] hh2-inspector-grey-scar: The cast inspector doesn't show grey hair or the scar {area: App, tags: reel-maker, house, opened: 2026-12-23}
 HH2 (D-0066) added `hair: "grey"` and `scar: true` to the house head. The reel maker's cast inspector shows `skin`, `top`, `moustache`, `child` and `colour` (`ReelDraft.shownHeadKeys`) and keeps the two new fields as written without showing them. A checkbox for each would let the maker set them.
@@ -590,3 +591,7 @@ Source: St-H (STH-BRIEF step 2), HouseStyle D-0142
 ## [task] sth-sign-words: The HS10 shop fronts' sign boards are blank {area: Format, tags: house, format, opened: 2026-12-23}
 The grocer's shop, bakery and cafe front have blank sign boards: house drawings carry no text (FORMAT-2 §3.3). The owner wants shop names; board chunk SG1 (a reel gives a sign board its words, lettered into the board's box) does this. The boxes are in HouseStyle's `HOUSE-STYLE-FOR-STAGED.md` (HS10). Close this when SG1 lands.
 Source: St-H; HouseStyle BACKLOG `hs10-sign-text`; board SG1
+
+## [bug] export-check-street-scene-trailer: Street Scene's trailer fails the export check at u5 {area: Export, tags: export, opened: 2026-12-24}
+`scripts/check-export.sh` checks only Plan 9. Run on Street Scene's trailer (a copy of the script with the pack swapped), it fails: `stills: 9; worst mean 4.42 (u5@0.png), worst over32 6.133%, worst over96 1.718%` / `export-stills: FAIL: u5@0.png, u5@1.png, u5@3.png`. The trailer is byte-identical in v2 and v3, and v2 gives the same numbers, so St-J didn't cause it. Not looked into: the stills weren't kept. Letting the script take a pack, and finding what differs at u5, are the next steps.
+Source: St-J

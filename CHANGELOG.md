@@ -23,6 +23,7 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 
 ### Changed
 - Plan 9 now speaks the film's own lines. *Plan 9 from Outer Space* (version 10) takes its dialogue from the film itself, in place of a script read by OCR, and its lengths are recut: the trailer runs 1 min 18 s, the summary 9 min 6 s in 8 scenes, the abridged version 40 min 7 s and the full reel 1 h 7 min 58 s.
+- Bridge cards in Plan 9 and Street Scene are one size. Each card between scenes in *Plan 9 from Outer Space* (version 11) and *Street Scene* (version 3) is now one title, drawn whole at one size, where a long one was a short title over smaller lines. The words, timings and lengths are the same.
 - Docs: the reference in Help ▸ Make your own reel (and `docs/MAKING-A-REEL.md`) lists the fields of a person's `head`, and the language-model prompt says how to give an older person grey hair and a scar.
 - Docs: Help ▸ Make your own reel (and `docs/MAKING-A-REEL.md`) lists all eight stock people with their sizes and variants, and the cat. Two new sections show a living room with Len, Pip and the cat, and how to put the house front in a street with its door shut or open. Limitations, the README and the language-model prompt now say house stock has eight people, and the prompt lists the new drawings.
 

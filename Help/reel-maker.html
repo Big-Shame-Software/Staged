@@ -14,8 +14,8 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 </style></head><body>
 <h1>Making a reel in Staged (first steps)</h1>
 <p>Written for the next version of Staged (unreleased) on macOS 27.0.1.</p>
-<p>The reel maker is a window for making and changing a house-style reel without writing its text by hand. This first version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes whole scenes only: the reel's title, which scenes there are and in what order, and each scene's place, time of day and name.</p>
-<p>It doesn't yet put people or things on the stage, move them, or set what they do. For those, edit the reel's text as <a href="make-your-own-reel.html">Make your own reel</a> describes. A later version adds them to this window.</p>
+<p>The reel maker is a window for making and changing a house-style reel without writing its text by hand. This version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes the reel's title, which scenes there are and in what order, each scene's place, time of day and name, and the pieces on the stage: settings and interiors.</p>
+<p>It doesn't yet put people or animals on the stage, or set what they do. For those, edit the reel's text as <a href="make-your-own-reel.html">Make your own reel</a> describes. A later version adds them to this window.</p>
 <h2>Start a new reel</h2>
 <ol>
 <li>
@@ -92,7 +92,149 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 <li><strong>Change the place:</strong> choose one of the reel's places from <strong>Place</strong>. <strong>New Place</strong> adds a place with a street, a room or open country, by day, and uses it for this scene.</li>
 <li><strong>Change the time of day:</strong> choose from <strong>Time</strong>. <strong>The place's</strong> uses the place's own time; any other choice is for this scene only.</li>
 </ul>
-<p>These are the choices the reel format has. For the rest of what a scene holds, edit the reel's text.</p>
+<p>For the rest of what a scene holds, such as its people and what they do, edit the reel's text.</p>
+<h2>Putting things on the stage</h2>
+<p>The window has three columns: the scene list with the <strong>Library</strong> under it on the left, the stage with the play head and the scene's fields in the middle, and the <strong>Inspector</strong> on the right.</p>
+<h3>The Library</h3>
+<p>The <strong>Library</strong> shows the drawings a scene's pieces can use: house stock first, then the stock of the reel files added to this Mac. It holds settings and interiors only. People and animals aren't in it yet. Type in the search field to filter by name.</p>
+<p>A drawing that carries a licence shows a © mark and "(licensed)". A reel that uses it can't be exported as a web page or shared, and Staged quotes the licence when you try.</p>
+<h3>Put a drawing on the stage</h3>
+<ul>
+<li>Drag it from the <strong>Library</strong> onto the stage. The point where you let go is where its feet go: its middle at that point, its feet on the line there.</li>
+<li>Or double-click it, or choose <strong>Add to Stage</strong> from its right-click menu. It goes in the middle of the view, on the scene's main ground: a street's sidewalk, a room's floor, open country's ground.</li>
+</ul>
+<p>You should see: the drawing on the stage, with a dashed outline and corner handles, chosen.</p>
+<p>If the scene's title card is showing, a drop is refused and a line under the stage says so. Move the play head past the card and try again.</p>
+<h3>Where a drop lands</h3>
+<p>The stage reads the height of the point you let go at, and the band under it settles the height:</p>
+<table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Band</th>
+<th>Where it stands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A street</td>
+<td>back line</td>
+<td>the line where building fronts stand (1450)</td>
+</tr>
+<tr>
+<td></td>
+<td>sidewalk</td>
+<td>wherever on it you let go</td>
+</tr>
+<tr>
+<td></td>
+<td>kerb</td>
+<td>the kerb line (1690), for lamps and hydrants</td>
+</tr>
+<tr>
+<td></td>
+<td>road</td>
+<td>wherever on it you let go</td>
+</tr>
+<tr>
+<td>A room</td>
+<td>on the wall</td>
+<td>wherever you let go, up to a height of 1300</td>
+</tr>
+<tr>
+<td></td>
+<td>against the wall</td>
+<td>the floor line (1660)</td>
+</tr>
+<tr>
+<td></td>
+<td>floor</td>
+<td>wherever on it you let go</td>
+</tr>
+<tr>
+<td>Open country</td>
+<td>horizon</td>
+<td>the horizon line (1450)</td>
+</tr>
+<tr>
+<td></td>
+<td>ground</td>
+<td>wherever on it you let go</td>
+</tr>
+<tr>
+<td></td>
+<td>near</td>
+<td>wherever on it you let go</td>
+</tr>
+</tbody>
+</table>
+<p>A band that is a line snaps the piece to it. A strip keeps the height you chose.</p>
+<p>A scene with no <code>camera</code> shows everything in it, so its picture changes shape as you add pieces. To hold the view still, give the scene a <code>camera</code> in the reel's text, as <a href="make-your-own-reel.html">Make your own reel</a> describes. Nothing is written to the reel as a band: the piece gets an <code>x</code> (its left edge) and a <code>y</code> (the line it stands on), as in a reel written by hand.</p>
+<h3>Choose, move and change a piece</h3>
+<ul>
+<li><strong>Choose:</strong> click a piece. It gets a dashed outline with corner handles. The topmost piece under the pointer is chosen. The outline is the window's own; it never appears in the reel, in the player or in an export.</li>
+<li><strong>Move:</strong> drag the chosen piece. It lands by the same band rule. The arrow keys move it 5 units, and <strong>⇧</strong> with an arrow moves it 50, exactly.</li>
+<li><strong>Remove:</strong> press <strong>Delete</strong>, or click <strong>Delete Piece</strong> in the Inspector.</li>
+<li><strong>Let go:</strong> press <strong>Escape</strong>.</li>
+</ul>
+<p>Each change can be undone with <strong>Edit ▸ Undo</strong> (<strong>⌘Z</strong>): one for each drag, nudge or field.</p>
+<p>The <strong>Inspector</strong> shows the chosen piece's drawing and its catalogue id, and these fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>the piece's <code>id</code>, which actors and the camera use</td>
+</tr>
+<tr>
+<td><strong>Look</strong></td>
+<td>its <code>variant</code>: the drawing's own variants, such as a lamp post's <code>LIT</code> or a television's <code>ON</code></td>
+</tr>
+<tr>
+<td><strong>X</strong>, <strong>Y</strong></td>
+<td>where it is</td>
+</tr>
+<tr>
+<td><strong>Band</strong></td>
+<td>a menu that moves it to a band</td>
+</tr>
+<tr>
+<td><strong>Stands on</strong></td>
+<td><code>on</code>: the ground, or a named piece before it; then <strong>Sink</strong>, how far it sinks into that piece</td>
+</tr>
+<tr>
+<td><strong>Layer</strong></td>
+<td>what is drawn over what: higher over lower</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td><code>scale</code>; 1 is its own size</td>
+</tr>
+<tr>
+<td><strong>Lean</strong></td>
+<td>its tilt, in degrees</td>
+</tr>
+<tr>
+<td><strong>Flip</strong></td>
+<td>face the other way</td>
+</tr>
+<tr>
+<td><strong>Glow at night</strong></td>
+<td>whether it glows at night</td>
+</tr>
+<tr>
+<td><strong>Solid</strong></td>
+<td>walkers go around it</td>
+</tr>
+</tbody>
+</table>
+<p>The Inspector doesn't show the fields <code>skip</code>, <code>head</code> and <code>far</code>. It keeps them as written and lists them. Pieces already in a reel, written by hand or from a production, can be chosen and changed the same way. Everything else in the file stays as written.</p>
+<p>The <strong>Check</strong> list stays live while you place things. A problem that names a piece chooses that scene and that piece when you click it. A piece the check left out shows in the Inspector marked "Not drawn".</p>
 <h2>The Check list</h2>
 <p>The <strong>Check</strong> list under the stage is the check <code>StageRender --check</code> makes, using the drawings on this Mac. It runs again after every change. On a long reel it takes a few seconds, and the stage shows <strong>Drawing…</strong> until it's done.</p>
 <ul>

@@ -52,6 +52,10 @@ public struct CatalogueGroup: Identifiable, Hashable {
     public let section: Section
     public let title: String
     public let drawings: [CatalogueDrawing]
+
+    public init(id: String, section: Section, title: String, drawings: [CatalogueDrawing]) {
+        self.id = id; self.section = section; self.title = title; self.drawings = drawings
+    }
 }
 
 public struct CatalogueBrowser {

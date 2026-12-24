@@ -7,7 +7,7 @@ import Foundation
 // still plays in the player. Nothing here draws: the window draws a draft's text through HouseReel, as the player does.
 
 public struct ReelDraft: Equatable {
-    public private(set) var source: ReelSource
+    public internal(set) var source: ReelSource
 
     /// Why a file can't be edited in the reel maker, in a line for the person.
     public struct NotEditable: Error, Equatable {

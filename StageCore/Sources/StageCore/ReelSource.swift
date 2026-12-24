@@ -287,6 +287,9 @@ public struct ReelSource: Equatable {
     public indirect enum Value: Equatable {
         case string(String)
         case int(Int)
+        /// A number with a fraction (RM2: a scale, a lean), written in its shortest form; a whole number is written
+        /// as an int.
+        case double(Double)
         case bool(Bool)
         case object([(String, Value)])
         case array([Value])
@@ -295,6 +298,7 @@ public struct ReelSource: Equatable {
             switch (a, b) {
             case (.string(let x), .string(let y)): return x == y
             case (.int(let x), .int(let y)): return x == y
+            case (.double(let x), .double(let y)): return x == y
             case (.bool(let x), .bool(let y)): return x == y
             case (.array(let x), .array(let y)): return x == y
             case (.object(let x), .object(let y)): return x.count == y.count && zip(x, y).allSatisfy { $0.0 == $1.0 && $0.1 == $1.1 }
@@ -334,6 +338,14 @@ public struct ReelSource: Equatable {
         return out + "\""
     }
 
+    /// A finite number as JSON text: a whole number as an int ("900"), any other in Swift's shortest round-trip form
+    /// ("0.55"). Not finite: 0 (a reel never holds one; the maker never writes one).
+    public static func number(_ d: Double) -> String {
+        guard d.isFinite else { return "0" }
+        if d == d.rounded(), abs(d) < 1e15 { return String(Int(d)) }
+        return "\(d)"
+    }
+
     /// The indent of a level, in this file's style ("" for a one-line file).
     func indent(_ depth: Int) -> String { String(repeating: style.unit ?? "", count: max(0, depth)) }
 
@@ -342,6 +354,7 @@ public struct ReelSource: Equatable {
         switch v {
         case .string(let s): return .scalar(quoted(s))
         case .int(let n): return .scalar(String(n))
+        case .double(let d): return .scalar(Self.number(d))
         case .bool(let b): return .scalar(b ? "true" : "false")
         case .object(let pairs):
             let ms = pairs.enumerated().map { k, p in
@@ -356,6 +369,24 @@ public struct ReelSource: Equatable {
             }
             return .array(es, inner: "")
         }
+    }
+
+    /// A new value laid out like a neighbour (RM2): an object next to one written on one line
+    /// (`{ "use": …, "x": 900 }`) is written on one line with that neighbour's gaps and colon; anything else as
+    /// `node(_:depth:)` lays it out.
+    public func node(_ v: Value, depth: Int, like sibling: Node?) -> Node {
+        guard case .object(let pairs) = v, !pairs.isEmpty, case .object(let sm, _)? = sibling, let first = sm.first,
+              !sm.contains(where: { ($0.lead + $0.colon + $0.tail).contains(where: \.isNewline) }) else { return node(v, depth: depth) }
+        var flat = style
+        flat.unit = nil
+        flat.colon = first.colon
+        flat.gap = sm.count > 1 ? sm[1].lead : " "
+        let one = ReelSource(style: flat)
+        let ms = pairs.enumerated().map { k, p in
+            Member(lead: k == 0 ? first.lead : flat.gap, keyText: quoted(p.0), key: p.0, colon: first.colon,
+                   value: one.node(p.1, depth: depth + 1), tail: k == pairs.count - 1 ? sm[sm.count - 1].tail : (sm.count > 1 ? sm[0].tail : ""))
+        }
+        return .object(ms, inner: "")
     }
 
     /// The gap before an item at `depth` that has no neighbour to copy.
@@ -425,9 +456,10 @@ extension ReelSource {
     }
 
     /// Sets a key of the object at `path` (depth: that object's depth). An existing key keeps its place and gaps; a
-    /// new one goes after the key `after` names (or last), with its neighbours' gaps.
+    /// new one goes after the last key `after` names, or else before the first key `before` names, or else last, with
+    /// its neighbours' gaps.
     @discardableResult
-    public mutating func set(_ key: String, _ value: Value, in path: [Step], after: [String] = []) -> Bool {
+    public mutating func set(_ key: String, _ value: Value, in path: [Step], after: [String] = [], before: [String] = []) -> Bool {
         let depth = path.count
         let new = node(value, depth: depth + 1)
         let st = style, q = quoted(key)
@@ -436,7 +468,8 @@ extension ReelSource {
             if let i = ms.lastIndex(where: { $0.key == key }) {
                 ms[i].value = new
             } else {
-                let at = after.compactMap { a in ms.lastIndex { $0.key == a } }.max().map { $0 + 1 } ?? ms.count
+                let at = after.compactMap { a in ms.lastIndex { $0.key == a } }.max().map { $0 + 1 }
+                    ?? before.compactMap { b in ms.firstIndex { $0.key == b } }.min() ?? ms.count
                 var m = Member(lead: "", keyText: q, key: key, colon: ms.first?.colon ?? st.colon, value: new, tail: "")
                 Self.insertSlot(&ms, &m, at: at, depth: depth, style: st, inner: inner)
             }

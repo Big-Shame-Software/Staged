@@ -291,6 +291,10 @@ public final class HouseReel {
         var rides: [Ride] = []
         /// Camera moves, in the order they start (M5).
         var pans: [Pan] = []
+        /// The kept pieces (the first items of `base`): each one's place in the scene's `pieces` as written, and its
+        /// ground line with `on` resolved (RM2: the reel maker's stage finds a piece by these; nothing draws from them).
+        var pieceSources: [Int] = []
+        var pieceGrounds: [CGFloat] = []
         /// The `horns` mark (D-0058): on which actor, from when until when, on the scene's own clock.
         var marks: [Mark] = []
         /// Seconds before the scene's own clock starts: the opening's and the card's.
@@ -1143,6 +1147,7 @@ extension HouseReel {
 
             // pieces
             var pieces: [(item: [String: Any], recipe: HouseRecipe)] = []
+            var sources: [Int] = []                  // each piece's place in the scene's `pieces` as written (RM2)
             var ids = Set<String>()
             if let raw = s["pieces"] {
                 if let list = raw as? [[String: Any]] {
@@ -1155,6 +1160,7 @@ extension HouseReel {
                         }
                         c.item["layer"] = c.item["layer"] ?? 0
                         pieces.append(c)
+                        sources.append(i)
                     }
                 } else { problem("\(sl): pieces must be a list") }
             }
@@ -1162,6 +1168,7 @@ extension HouseReel {
             var work = pieces.map(\.item)
             var kept: [(item: [String: Any], recipe: HouseRecipe)] = []
             var keptWork: [[String: Any]] = []       // each kept piece with its y as the loader resolved it
+            var keptSources: [Int] = []
             var scratch: HouseScene? = nil
             if !work.isEmpty {
                 scratch = try? HouseScene(json: ["format": HouseScene.format, "scene": ["id": id, "items": work]])
@@ -1179,7 +1186,7 @@ extension HouseReel {
                         } else { problem("\(label): nothing of \(on) to stand on at that x; it is left out"); ok = false }
                     } else { problem("\(label): on names \(on), which is not a piece that comes before it with a place; it is left out"); ok = false }
                 }
-                if ok { kept.append(pieces[i]); keptWork.append(work[i]) } else { work[i].removeValue(forKey: "y"); work[i]["on"] = nil; work[i]["x"] = nil }
+                if ok { kept.append(pieces[i]); keptWork.append(work[i]); keptSources.append(sources[i]) } else { work[i].removeValue(forKey: "y"); work[i]["on"] = nil; work[i]["x"] = nil }
             }
             // scene dictionary items: the kept pieces as written (`on` stays, HouseScene resolves it the same way)
             var base = kept.map(\.item)
@@ -1456,6 +1463,8 @@ extension HouseReel {
                                 hidden: played.hidden.map { (index: infos[$0.piece].base, from: $0.t, skip: infos[$0.piece].skipAll) },
                                 card: sceneCard, balloons: balloons, captions: caps, rides: played.rides, marks: marks)
                 if let sv = s["shots"] { shots(sv, into: &plan, scene: sl, pieces: infos) }
+                plan.pieceSources = keptSources
+                plan.pieceGrounds = keptWork.map { num($0["y"]) ?? 0 }
                 return plan
             } catch { problem("\(sl): \(error); the scene is left out"); return nil }
         }

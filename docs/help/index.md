@@ -17,7 +17,7 @@ Choose a page:
 - [Your own reels](your-reels.html): open a reel file, and what a message about a file means.
 - [The Catalogue](catalogue.html): every drawing that comes with Staged, and which ones a reel of yours can use.
 - [Make your own reel](make-your-own-reel.html): write a reel of your own, from any source, in the house style or the older look; have a language model write one; check it; and make a reel file to share.
-- [Making a reel in Staged (first steps)](reel-maker.html): the reel maker's first version: start or open a reel, play it, change its scenes, and save it.
+- [Making a reel in Staged (first steps)](reel-maker.html): the reel maker: start or open a reel, play it, change its scenes, put pieces on the stage, and save it.
 - [How we made Street Scene](how-we-made-street-scene.html): where the play's text came from, what was cut and respelled, and which lines carry the red horns.
 - [Sharing a reel as a web page](sharing.html): save a reel as one file that plays in a browser, offline, and what's in it.
 - [Settings](settings.html): the one setting, and what Staged remembers.

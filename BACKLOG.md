@@ -461,3 +461,31 @@ St-G added the Home stock (six people, a cat, twenty room pieces, the house fron
 Source: St-G (the brief named only the Catalogue page)
 Closed: DOC3 updated the guide (eight people, the cat, "A home" and "The house front" sections, both examples pass `StageRender --check` and draw), Limitations, the README and `LLM-REEL-PROMPT.md`; `MAKING-A-REEL.md` and Help regenerated. `StageRender --reference` lists no house stock, so it needed no change.
 
+
+## [idea] rm2-drag-picture: Show the drawing itself moving while it is dragged on the stage {area: App, tags: reel-maker, opened: 2026-12-23}
+While a piece is dragged, only its selection outline follows the pointer; the drawing jumps to its new place when the drag ends and the check has run (a fraction of a second; about half a second on the longest reel). Moving a picture of the piece with the outline would read better.
+Source: RM2
+
+## [idea] rm2-nudge-undo: Group arrow-key nudges into one undo {area: App, tags: reel-maker, opened: 2026-12-23}
+Each arrow-key press is its own edit, so ten nudges take ten Undos. Keynote and Pages group a run of nudges into one; the document's undo manager could do the same.
+Source: RM2
+
+## [idea] rm2-library-actors: People and animals in the library {area: App, tags: reel-maker, opened: 2026-12-23}
+RM2's library shows settings and interiors only. RM3 adds the cast and animals as actors; until then they are written in the reel's text.
+Source: RM2, REEL-MAKER-PLAN (RM3)
+
+## [idea] rm2-camera-reframes: A scene with no camera reframes as pieces are added {area: App, tags: reel-maker, opened: 2026-12-23}
+A scene with no `camera` frames everything in it (HouseScene), so each piece dropped on the stage can change the picture's shape and scale. A new reel's room is a thin strip until things fill it. Cameras come in the reel maker with RM5 (`shots`); until then Help says to give the scene a camera in its text. A new scene could start with a camera for its frame.
+Source: RM2
+
+## [idea] rm2-layout-cost: The stage's layout is worked out on the main thread {area: App, tags: reel-maker, perf, opened: 2026-12-23}
+`HouseReel.layout` makes every piece's marks to find the outline and to hit-test. It runs on the main thread once per scene, play head and check; with a piece chosen, scrubbing the play head works it out again at each step. Fine on the house reels tried, but a scene of hundreds of pieces would feel it. Bounds alone for the outline, or the work off the main thread, would fix it. Found by RM2's independent review (F6).
+Source: RM2 review
+
+## [bug] rm2-problem-piece-number: A check line's piece number counts after left-out pieces {area: Engine, tags: reel-maker, check, opened: 2026-12-23}
+`HouseReel`'s `on` problems name an unnamed piece by its number among the kept pieces, while other piece problems use its number in the file. After an earlier piece is left out, clicking such an `on` problem in the reel maker can choose the wrong piece; a repeated id chooses the first. Numbering every piece line by the file (a change to the check's words) would make them agree. Found by RM2's independent review (F9).
+Source: RM2 review
+
+## [idea] rm2-rename-references: Renaming a piece leaves references to its old name {area: App, tags: reel-maker, opened: 2026-12-23}
+Changing a piece's Name in the Inspector doesn't change an `on`, a camera `fit` or an action that names it; the check then reports each one. The maker could offer to change them too. Found by RM2's independent review (F13).
+Source: RM2 review

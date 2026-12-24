@@ -1357,3 +1357,20 @@ Made by: lead (Staged Coding, chunk RM3)
 **Consequences:** A hand-written vehicle start off the road isn't reported. A Go to click's walk ends where the click was, but when it happens is set by the other actions' default lengths until RM4. Moving an actor moves its start; its walk targets stay where they were.
 - **Review fixes:** the width a click and a start `on` a piece use is the drawing's own (the loader's), never the box drawn at the play head; an animal only walks (no seat or vehicle target); a flying drawing has no Go to target; deleting a vehicle names the people who start inside it; a leftover `start` entry's name is taken.
 **Verified:** see the RM3 hand-back. Owner deck rm3-cast-2026-12-23: the library, the cast inspector, the Go to overlay and the scene played back, all accepted.
+
+## D-0067 — Tests read Staged's bundled copies, never HouseStyle's live files (St-I)
+
+Date: 2026-12-23
+Status: Implemented
+Approval: Agent-selected, not user-approved (the St-I brief from the PM asked for it; the details are the lead's)
+Made by: lead (Staged Coding, chunk St-I)
+
+**Decision:**
+- A test that checks a real HouseStyle pack or reel reads the copy Staged bundles (`Resources/Packs/`, `Tests/house/`), with that copy's own numbers. `ReelLengthsTests.testRealPlan9OffersAllFourLengths` now reads `Resources/Packs/Plan 9 from Outer Space.stagedreel` (version 10) and always runs.
+- When HouseStyle's live pack is beside the repository, `testHouseStylesLivePlan9MatchesTheBundledCopy` compares the two by file names and SHA-256s only. If they differ, it skips with a message naming both versions and saying to re-copy. It never fails, and it never checks or changes the live pack.
+- Plan 9's bundled pack is HouseStyle's version 10, copied byte for byte (the film's own dialogue in place of the OCR'd script, HouseStyle D-0143).
+
+**Why:** HouseStyle rewriting its own pack (HS11) broke every Staged gate, on `main` too, because the test read HouseStyle's live folder with the old version's numbers hard-coded. A gate should only change when Staged's tree changes.
+**Alternatives:** keep reading the live pack and update the numbers each time (the next HouseStyle change breaks the gate again); fail on a difference (the same problem); drop the live comparison (a stale copy would go unnoticed outside `chain.py`).
+**Consequences:** A new HouseStyle pack reaches Staged only by a re-copy, and the skip message is the reminder. `HouseMotionTests.testPlan9Skeleton` still reads HouseStyle's live `script-draft-ocr-0.2/skeleton.reel` (skipped when it isn't there); HS11 didn't change that draft, so it passes and is left as it is (BACKLOG `test-plan9-skeleton-live`).
+**Verified:** see the St-I hand-back.

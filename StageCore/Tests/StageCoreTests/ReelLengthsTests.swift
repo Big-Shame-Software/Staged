@@ -3,9 +3,10 @@ import XCTest
 
 /// Choosing a length (G2): each reel's lengths in pack order with the first as the default, running times in plain
 /// words, the "Shows the ending" note only on lengths marked `spoilers: true` and never on a trailer, one-length reels
-/// with no choice, and the remembered choice. P2's fixtures are in Tests/packs/. HouseStyle's real four-length Plan 9
-/// pack is used read only when it is next to this repository (it is not part of Staged until P3): it is copied into a
-/// temporary store and never changed.
+/// with no choice, and the remembered choice. P2's fixtures are in Tests/packs/. The real four-length Plan 9 is the
+/// copy bundled in Resources/Packs/ (D-0067: tests read bundled copies, never HouseStyle's live files); it is copied
+/// into a temporary store and never changed. HouseStyle's live pack, when it is beside this repository, is only
+/// compared with the bundled copy, and a difference skips rather than fails.
 final class ReelLengthsTests: XCTestCase {
     static let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -14,9 +15,12 @@ final class ReelLengthsTests: XCTestCase {
     static let houseStock = packs.appendingPathComponent("house-stock.stagedreel")
     static let productions = repo.appendingPathComponent("Tests/house/productions")
 
-    /// HouseStyle's Plan 9 pack, looked for in a `HouseStyle/export/packs/` beside this repository or any folder above
-    /// it (a worktree sits deeper than the main checkout). Nil when it isn't there.
-    static let realPlan9: URL? = {
+    /// Plan 9 as Staged bundles it (St-I: HouseStyle's pack version 10, copied byte for byte).
+    static let bundledPlan9 = repo.appendingPathComponent("Resources/Packs/Plan 9 from Outer Space.stagedreel")
+
+    /// HouseStyle's live Plan 9 pack, looked for in a `HouseStyle/export/packs/` beside this repository or any folder
+    /// above it (a worktree sits deeper than the main checkout). Nil when it isn't there. Only compared, never checked.
+    static let livePlan9: URL? = {
         var dir = repo
         for _ in 0..<6 {
             dir = dir.deletingLastPathComponent()
@@ -178,29 +182,41 @@ final class ReelLengthsTests: XCTestCase {
         XCTAssertNil(ReelShelf.find(key: "pack:gone", in: [four]))
     }
 
-    // MARK: HouseStyle's real Plan 9 pack (read only)
+    // MARK: the real Plan 9 pack, as bundled (read only)
 
     func testRealPlan9OffersAllFourLengths() throws {
-        try XCTSkipIf(Self.realPlan9 == nil, "HouseStyle's Plan 9 pack is not beside this repository")
-        let source = Self.realPlan9!
+        let source = Self.bundledPlan9
         let before = try listing(source)
-        // a copy in a temporary folder, installed into a temporary store: the source is only read
+        // a copy in a temporary folder, installed into a temporary store: the bundled pack is only read
         let copy = try tempFolder().appendingPathComponent("Plan 9 from Outer Space.stagedreel")
         try FileManager.default.copyItem(at: source, to: copy)
         XCTAssertEqual(ReelPack.check(copy).problems, [])
         let plan9 = try XCTUnwrap(ReelShelf.added(storeRoot: try storeRoot([copy])).first)
         XCTAssertEqual(plan9.title, "Plan 9 from Outer Space")
+        XCTAssertEqual(plan9.version, 10)
         XCTAssertEqual(plan9.choices.map(\.word), ["Trailer", "Summary", "Abridged", "Full"])
-        XCTAssertEqual(plan9.choices.map(\.time), ["1 min 35 s", "29 min 45 s", "38 min 4 s", "54 min 10 s"])
+        XCTAssertEqual(plan9.choices.map(\.time), ["1 min 18 s", "9 min 6 s", "40 min 7 s", "1 h 7 min 58 s"])
         XCTAssertEqual(plan9.choices.map(\.endingNote), [nil, "Shows the ending", "Shows the ending", "Shows the ending"])
         XCTAssertEqual(ReelShelf.defaultChoice(plan9, remembered: nil)?.length, "trailer")
-        // the summary is its own reel and opens as one (20 scenes in HouseStyle's cut)
+        // the summary is its own reel and opens as one (8 scenes in version 10's cut)
         let summary = plan9.choices[1].reel
         XCTAssertTrue(summary.path.hasSuffix("Packs/plan-9/reels/summary.reel"))
         XCTAssertNoThrow(try HouseReel(path: summary.path))
         let top = try XCTUnwrap(try JSONSerialization.jsonObject(with: Data(contentsOf: summary)) as? [String: Any])
-        XCTAssertEqual((top["scenes"] as? [Any])?.count, 20)
-        XCTAssertEqual(try listing(source), before, "HouseStyle's pack must not change")
+        XCTAssertEqual((top["scenes"] as? [Any])?.count, 8)
+        XCTAssertEqual(try listing(source), before, "the bundled pack must not change")
+    }
+
+    /// HouseStyle's live pack against the bundled copy: equal, or a skip naming both versions (a new HouseStyle pack
+    /// waits for a re-copy; it never fails Staged's gate).
+    func testHouseStylesLivePlan9MatchesTheBundledCopy() throws {
+        guard let live = Self.livePlan9 else { throw XCTSkip("HouseStyle's Plan 9 pack is not beside this repository") }
+        // file names and SHA-256s only: the live pack is read, never checked or changed
+        if try listing(live) != listing(Self.bundledPlan9) {
+            let version = { (u: URL) in ReelPack.check(u).info.map { "version \($0.version)" } ?? "an unreadable version" }
+            throw XCTSkip("HouseStyle's live Plan 9 pack (\(version(live))) differs from the bundled copy "
+                          + "(\(version(Self.bundledPlan9))); re-copy it to bring Staged up to date")
+        }
     }
 
     func listing(_ root: URL) throws -> [String] {

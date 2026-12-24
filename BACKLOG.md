@@ -517,3 +517,11 @@ Source: RM3 review
 ## [idea] rm3-colour-field: The hair colour field ignores what isn't #rrggbb without saying so {area: App, tags: reel-maker, opened: 2026-12-23}
 Text that isn't a `#rrggbb` colour is left unwritten with no beep or line. A beep, or a colour well, would say so. Found by RM3's independent review (F10).
 Source: RM3 review
+
+## [task] test-plan9-skeleton-live: Plan 9's skeleton test still reads HouseStyle's live draft {area: Tests, tags: tests, opened: 2026-12-23}
+`HouseMotionTests.testPlan9Skeleton` reads `HouseStyle/productions/plan-9/script-draft-ocr-0.2/skeleton.reel` beside the repository and skips when it isn't there. HS11 left that draft unchanged, so it passes, but a change to it would break Staged's gate, as the Plan 9 pack did before D-0067. Bundling a copy under `Tests/` (or skipping on a difference, as the pack's live check does) would end that.
+Source: St-I
+
+## [bug] export-card-text-colour: A web page draws a card's text in plum; the player draws it black {area: Export, tags: export, opened: 2026-12-23}
+`scripts/check-export.sh` fails on Plan 9 v10's trailer, the first trailer to open a scene on a bridge card (u6). At `u6@0` the page's card text is the frame's dark plum, where StageRender's is black; the layout and line breaks are the same. It comes to mean 1.52 (limit 1.0) and 3.777% of pixels over 32 (limit 2%); every other still is within the limits, and v9's trailer (no card) passed with worst mean 0.51. An HT1 fix in the exporter, briefed by the PM after CT1, which changes how cards are drawn.
+Source: St-I

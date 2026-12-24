@@ -17,6 +17,7 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 - House stock for a home: six more people (Alex and Jo, Sam, Pip, Ada and Len), a cat, twenty pieces for a living room, kitchen, bedroom, bathroom and basement, and a house front with a garden fence. The house front's door is two drawings, shut and open, placed in its doorway. The Catalogue window lists them, and Help ▸ The Catalogue pictures them. House stock's reel gains eight scenes of them.
 
 ### Changed
+- Plan 9 now speaks the film's own lines. *Plan 9 from Outer Space* (version 10) takes its dialogue from the film itself, in place of a script read by OCR, and its lengths are recut: the trailer runs 1 min 18 s, the summary 9 min 6 s in 8 scenes, the abridged version 40 min 7 s and the full reel 1 h 7 min 58 s.
 - Docs: Help ▸ Make your own reel (and `docs/MAKING-A-REEL.md`) lists all eight stock people with their sizes and variants, and the cat. Two new sections show a living room with Len, Pip and the cat, and how to put the house front in a street with its door shut or open. Limitations, the README and the language-model prompt now say house stock has eight people, and the prompt lists the new drawings.
 
 ### Known issues

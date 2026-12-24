@@ -4,10 +4,6 @@
  "credit": "Skeleton drafted from a Shooting Script export (B4), cut to its abridged (HS2)",
  "catalogue": "../catalogue",
  "places": {
-  "u1": {
-   "frame": "room",
-   "time": "day"
-  },
   "u2": {
    "frame": "open",
    "time": "day"
@@ -24,6 +20,10 @@
    "frame": "open",
    "time": "day"
   },
+  "u8": {
+   "frame": "open",
+   "time": "day"
+  },
   "u9": {
    "frame": "open",
    "time": "sunset"
@@ -32,7 +32,15 @@
    "frame": "open",
    "time": "night"
   },
+  "u13": {
+   "frame": "open",
+   "time": "night"
+  },
   "u14": {
+   "frame": "open",
+   "time": "night"
+  },
+  "u15": {
    "frame": "open",
    "time": "night"
   },
@@ -40,9 +48,17 @@
    "frame": "open",
    "time": "night"
   },
+  "u18": {
+   "frame": "open",
+   "time": "night"
+  },
   "u23": {
    "frame": "room",
    "time": "dim"
+  },
+  "u26": {
+   "frame": "open",
+   "time": "night"
   },
   "u27": {
    "frame": "room",
@@ -60,13 +76,9 @@
    "frame": "room",
    "time": "day"
   },
-  "u35": {
-   "frame": "room",
-   "time": "dim"
-  },
-  "u37": {
+  "u39": {
    "frame": "open",
-   "time": "day"
+   "time": "night"
   },
   "u40": {
    "frame": "open",
@@ -103,71 +115,9 @@
   "u52": {
    "frame": "open",
    "time": "night"
-  },
-  "u53": {
-   "frame": "room",
-   "time": "day"
   }
  },
  "scenes": [
-  {
-   "id": "u1",
-   "title": "Criswell's Opening Address",
-   "place": "u1",
-   "camera": {
-    "x": -19.2,
-    "y": 1511.7,
-    "w": 681.5
-   },
-   "pieces": [
-    {
-     "id": "place",
-     "use": "plan-9/interiors/narrator-s-desk",
-     "x": 100,
-     "y": 1780
-    }
-   ],
-   "actors": {
-    "criswell": {
-     "use": "plan-9/cast/the-narrator"
-    }
-   },
-   "start": {
-    "criswell": [
-     300,
-     1780
-    ]
-   },
-   "actions": [
-    {
-     "actor": "criswell",
-     "verb": "sit",
-     "seconds": 2.0
-    },
-    {
-     "actor": "criswell",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "criswell",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "criswell",
-     "verb": "say",
-     "text": "Greetings, my friends. We are all interested in the future - for that is where you and I are going to spend the rest of our lives...",
-     "seconds": 11.0
-    },
-    {
-     "actor": "criswell",
-     "verb": "say",
-     "text": "And remember, my friends, future events,- such as these, will affect you in the future! . You are interested in the unknown...the mysterious,..the unexplainable...that is why you are here! And now \u2014 for the first time \u2014 we are bringing to you the PULL STORY of what happened on that fateful day. We are giving you all the evidence based only on the secret testimony of the miserable souls who survived this terrifying ordeal, The incidents...the places...my friends, we cannot keep this a secret any longer. Let us punish the guilty; let us reward the innocent. My friends, can your heart stand the shocking",
-     "seconds": 52.0
-    }
-   ]
-  },
   {
    "id": "u2",
    "title": "The Wife's Funeral",
@@ -205,18 +155,6 @@
    },
    "actions": [
     {
-     "actor": "criswell",
-     "verb": "say",
-     "text": "ALL of us on this earth know that there is a time to live \u2014 and a time to dies.",
-     "seconds": 7.2,
-     "offstage": "right"
-    },
-    {
-     "actor": "old-man",
-     "verb": "stand",
-     "seconds": 7.2
-    },
-    {
      "actor": "old-man",
      "verb": "take",
      "seconds": 2.0
@@ -229,25 +167,14 @@
     {
      "actor": "criswell",
      "verb": "say",
-     "text": "Yet Death is always a shock to those left behind...",
-     "seconds": 5.2
-    },
-    {
-     "actor": "criswell",
-     "verb": "say",
-     "text": "is even more of a shock when Death comes suddenly without warning...Just at sundown, a small group gathered in silent prayer around the newly-opened grave of the beloved wife of an elderly man. Sundown of the day -- yet also the sundown of the old man's heart.",
-     "seconds": 21.5
-    },
-    {
-     "actor": "criswell",
-     "verb": "say",
-     "text": "For the \"shadows of grief\" clouded his very weakness",
-     "seconds": 5.3
+     "text": "All of us on this earth, know that there is a time to live, and that there is a time to die, yet death is always a shock to those left behind. It is even more of a shock, when death, the proud brother, comes suddenly without warning. Just at sundown, a small group, gathered in silent prayer around the newly-opened grave of the beloved wife of an elderly man. Sundown of the day, yet also the sundown of the old man's heart, for the shadows of grief clouded his very reason. The funeral over, the saddened group left the graveside. It was when the gravediggers started their task that strange things began to take place.",
+     "seconds": 53.0,
+     "offstage": "right"
     },
     {
      "actor": "old-man",
      "verb": "stand",
-     "seconds": 32.0
+     "seconds": 53.0
     },
     {
      "actor": "old-man",
@@ -262,23 +189,6 @@
      "actor": "criswell",
      "verb": "stand",
      "seconds": 4.5
-    },
-    {
-     "actor": "criswell",
-     "verb": "say",
-     "text": "The funeral over, the saddened group left the grave site.",
-     "seconds": 5.6
-    },
-    {
-     "actor": "criswell",
-     "verb": "say",
-     "text": "It was when the gravediggers started their task that strange things began to take place... As",
-     "seconds": 8.2
-    },
-    {
-     "actor": "criswell",
-     "verb": "stand",
-     "seconds": 0.0
     }
    ]
   },
@@ -337,29 +247,118 @@
    "actions": [
     {
      "actor": "jeff",
-     "verb": "stand",
-     "seconds": 2.8
+     "verb": "say",
+     "text": "Burbank Tower to American Flight 812, over. Burbank Tower to American Flight 812, over.",
+     "seconds": 7.8,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Holy mackerel.",
+     "seconds": 2.5,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Burbank Tower to American Flight 812, are you in trouble?",
+     "seconds": 5.6,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Trouble?",
+     "seconds": 2.1,
+     "offstage": "right"
     },
     {
      "actor": "jeff",
      "verb": "stand",
      "seconds": 1.0
-    }
-   ],
-   "captions": [
+    },
     {
-     "text": "sound of whirring",
-     "at": 0,
-     "seconds": 2.8,
-     "sound": true
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Take a look for yourself.",
+     "seconds": 3.3,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "What in the world...",
+     "seconds": 3.0,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "That's nothing from this world.",
+     "seconds": 3.8,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Burbank Tower to American Flight 812, are you in trouble? Are you in trouble?",
+     "seconds": 7.0,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Mayday, mayday. Stand by, Burbank Tower.",
+     "seconds": 4.4,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Do you suppose the passengers saw it?",
+     "seconds": 4.2
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "I doubt it. Most of them are asleep. But it was quite a jolt, Jeff. I'll check.",
+     "seconds": 7.2,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Good. We'll get them ready for landing. Keep it quiet until we get instructions.",
+     "seconds": 7.3
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Right.",
+     "seconds": 2.0,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Okay Danny.",
+     "seconds": 2.3
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "American Flight 812 reporting to Burbank Tower, over.",
+     "seconds": 5.3,
+     "offstage": "right"
     }
    ],
    "card": {
-    "title": "High above the valley, pilots Jeff and Danny are bringing in",
+    "title": "Overhead, pilots Jeff and Danny near the end of a quiet",
     "lines": [
-     "a routine night flight."
+     "flight, while the gravediggers hear strange noises."
     ],
-    "seconds": 7.5
+    "seconds": 9.2
    }
   },
   {
@@ -409,6 +408,23 @@
      "seconds": 1.0
     },
     {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 2.0
+    },
+    {
+     "actor": "criswell",
+     "verb": "say",
+     "text": "The grief of his wife's death became greater and greater agony. The home they had so long shared together, became a tomb. A sweet memory of her joyous living. The sky to which she had once looked, was now only a covering for her dead body. The ever-beautiful flowers she had planted with her own hand, became nothing more than the lost roses of her cheeks. Confused by his great loss, the old man left that home, never to return again.",
+     "seconds": 36.9,
+     "offstage": "right"
+    },
+    {
+     "actor": "old-man",
+     "verb": "stand",
+     "seconds": 36.9
+    },
+    {
      "actor": "old-man",
      "verb": "walk",
      "seconds": 4.5,
@@ -449,18 +465,71 @@
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 16.0
+     "seconds": 14.0
+    }
+   ]
+  },
+  {
+   "id": "u8",
+   "title": "The Old Man's Death",
+   "place": "u8",
+   "camera": {
+    "x": 242.5,
+    "y": 1384.2,
+    "w": 908.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "stock/settings/crash-barrier",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "old-man": {
+     "use": "plan-9/cast/the-ghoul-man"
+    }
+   },
+   "start": {
+    "old-man": [
+     300,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "old-man",
+     "verb": "walk",
+     "seconds": 4.5,
+     "to": [
+      660,
+      1780
+     ]
     },
     {
-     "actor": "criswell",
-     "verb": "say",
-     "text": "The grief of his wife's death became greater\u201d end greater agony. The home they had so long",
-     "seconds": 8.0
-    },
-    {
-     "actor": "criswell",
+     "actor": "old-man",
      "verb": "stand",
-     "seconds": 0.0
+     "seconds": 1.0
+    },
+    {
+     "actor": "old-man",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "old-man",
+     "verb": "walk",
+     "seconds": 4.5,
+     "to": [
+      1020,
+      1780
+     ]
+    },
+    {
+     "actor": "old-man",
+     "verb": "stand",
+     "seconds": 1.0
     }
    ]
   },
@@ -508,6 +577,18 @@
    },
    "actions": [
     {
+     "actor": "criswell",
+     "verb": "say",
+     "text": "At the funeral of the old man, unknown to his mourners, his dead wife was watching.",
+     "seconds": 7.5,
+     "offstage": "right"
+    },
+    {
+     "actor": "man",
+     "verb": "stand",
+     "seconds": 7.5
+    },
+    {
      "actor": "man",
      "verb": "stand",
      "seconds": 1.0
@@ -515,35 +596,57 @@
     {
      "actor": "girl",
      "verb": "stand",
-     "seconds": 1.0
+     "seconds": 8.5
     },
     {
      "actor": "girl",
      "verb": "say",
-     "text": "First his wife -- then he...",
-     "seconds": 3.5
+     "text": "First his wife, then he.",
+     "seconds": 3.3
     },
     {
      "actor": "man",
      "verb": "stand",
-     "seconds": 3.5
+     "seconds": 3.3
     },
     {
      "actor": "man",
      "verb": "say",
-     "text": "Tragic...",
-     "seconds": 2.2
-    },
-    {
-     "actor": "man",
-     "verb": "say",
-     "text": "Something to do with family tradition --- A superstition of some sort....",
-     "seconds": 6.8
+     "text": "Tragic.",
+     "seconds": 2.0
     },
     {
      "actor": "girl",
      "verb": "stand",
-     "seconds": 9.0
+     "seconds": 2.0
+    },
+    {
+     "actor": "girl",
+     "verb": "say",
+     "text": "Tell me something. Why was his wife buried in the ground, and he sealed in a crypt?",
+     "seconds": 7.5
+    },
+    {
+     "actor": "man",
+     "verb": "stand",
+     "seconds": 7.5
+    },
+    {
+     "actor": "man",
+     "verb": "say",
+     "text": "Something to do with family tradition. A superstition of some sort.",
+     "seconds": 6.3
+    },
+    {
+     "actor": "girl",
+     "verb": "stand",
+     "seconds": 6.3
+    },
+    {
+     "actor": "girl",
+     "verb": "say",
+     "text": "Oh.",
+     "seconds": 2.0
     },
     {
      "actor": "girl",
@@ -553,7 +656,23 @@
     {
      "actor": "man",
      "verb": "stand",
+     "seconds": 2.0
+    },
+    {
+     "actor": "man",
+     "verb": "stand",
      "seconds": 1.0
+    },
+    {
+     "actor": "man",
+     "verb": "say",
+     "text": "Well, it's getting' dark. We'd best be on our way.",
+     "seconds": 5.1
+    },
+    {
+     "actor": "girl",
+     "verb": "stand",
+     "seconds": 5.1
     },
     {
      "actor": "girl",
@@ -579,23 +698,44 @@
      "seconds": 1.0
     },
     {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 33.7
+    },
+    {
+     "actor": "criswell",
+     "verb": "say",
+     "text": "Then, as two of his mourners left his final resting place.",
+     "seconds": 5.7,
+     "offstage": "right"
+    },
+    {
+     "actor": "man",
+     "verb": "stand",
+     "seconds": 6.7
+    },
+    {
      "actor": "man",
      "verb": "stand",
      "seconds": 1.0
     },
     {
+     "actor": "girl",
+     "verb": "stand",
+     "seconds": 6.7
+    },
+    {
+     "actor": "girl",
+     "verb": "say",
+     "text": "Aaaaaaaaaaaaaaaaaah! Look!!",
+     "seconds": 3.5
+    },
+    {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 20.0
+     "seconds": 4.5
     }
-   ],
-   "card": {
-    "title": "The old man dies in traffic and is laid to rest in a vault",
-    "lines": [
-     "near his wife."
-    ],
-    "seconds": 6.8
-   }
+   ]
   },
   {
    "id": "u11",
@@ -669,13 +809,26 @@
    "actions": [
     {
      "actor": "inspector-clay",
+     "verb": "say",
+     "text": "Minutes later, the police, lead by Inspector Daniel Clay, arrived at the scene.",
+     "seconds": 7.2,
+     "offstage": "right"
+    },
+    {
+     "actor": "inspector-clay",
      "verb": "stand",
      "seconds": 1.0
     },
     {
+     "actor": "inspector-clay",
+     "verb": "say",
+     "text": "Who found him?",
+     "seconds": 2.5
+    },
+    {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 1.0
+     "seconds": 10.7
     },
     {
      "actor": "larry",
@@ -691,41 +844,13 @@
     {
      "actor": "inspector-clay",
      "verb": "say",
-     "text": "Then?",
-     "seconds": 2.0
+     "text": "Medical, uh, examiner been 'round yet?",
+     "seconds": 4.3
     },
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 2.0
-    },
-    {
-     "actor": "larry",
-     "verb": "say",
-     "text": "Yeah!",
-     "seconds": 2.0
-    },
-    {
-     "actor": "inspector-clay",
-     "verb": "stand",
-     "seconds": 2.0
-    },
-    {
-     "actor": "inspector-clay",
-     "verb": "say",
-     "text": "Medical Examiner been here yet?",
-     "seconds": 3.8
-    },
-    {
-     "actor": "larry",
-     "verb": "stand",
-     "seconds": 3.8
-    },
-    {
-     "actor": "larry",
-     "verb": "say",
-     "text": "dust left --- The morgue wagon oughta! be along most any time.",
-     "seconds": 6.0
+     "seconds": 4.3
     },
     {
      "actor": "larry",
@@ -735,12 +860,18 @@
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 6.0
+     "seconds": 1.0
+    },
+    {
+     "actor": "larry",
+     "verb": "say",
+     "text": "Just left. The morgue wagon oughta be along most any time.",
+     "seconds": 5.7
     },
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 1.0
+     "seconds": 5.7
     },
     {
      "actor": "inspector-clay",
@@ -749,21 +880,96 @@
      "seconds": 3.3
     },
     {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 3.3
+     "seconds": 4.3
     },
     {
      "actor": "larry",
      "verb": "say",
-     "text": "Yeah -- Much as we could -- They're pretty scared...",
-     "seconds": 5.3
+     "text": "Yeah, much as we could. They're pretty scared.",
+     "seconds": 4.8
     },
     {
-     "actor": "inspector-clay",
+     "actor": "harper",
      "verb": "stand",
-     "seconds": 5.3
+     "seconds": 33.6
     },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 33.6
+    },
+    {
+     "actor": "man",
+     "verb": "stand",
+     "seconds": 33.6
+    },
+    {
+     "actor": "girl",
+     "verb": "stand",
+     "seconds": 33.6
+    }
+   ],
+   "card": {
+    "title": "The police are called and hurry out to the cemetery.",
+    "seconds": 5.3
+   }
+  },
+  {
+   "id": "u13",
+   "title": "Clay Goes Looking Alone",
+   "place": "u13",
+   "camera": {
+    "x": 242.5,
+    "y": 1149.1,
+    "w": 1326.0
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 100,
+     "y": 1780
+    },
+    {
+     "id": "car",
+     "use": "plan-9/settings/police-sedan",
+     "x": 1200,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "inspector-clay": {
+     "use": "plan-9/cast/inspector-clay"
+    },
+    "harper": {
+     "use": "plan-9/cast/lieutenant-harper"
+    },
+    "larry": {
+     "use": "plan-9/cast/officer-larry"
+    }
+   },
+   "start": {
+    "inspector-clay": [
+     300,
+     1780
+    ],
+    "harper": [
+     600,
+     1780
+    ],
+    "larry": [
+     900,
+     1780
+    ]
+   },
+   "actions": [
     {
      "actor": "inspector-clay",
      "verb": "stand",
@@ -772,24 +978,161 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 28.2
+     "seconds": 1.0
     },
     {
-     "actor": "kelton",
-     "verb": "stand",
-     "seconds": 28.2
+     "actor": "inspector-clay",
+     "verb": "say",
+     "text": "Finding a mess like this oughta make anyone frightened. Have one of the boys take the guy and the girl back to town. You take charge.",
+     "seconds": 11.0
     },
     {
-     "actor": "man",
+     "actor": "harper",
      "verb": "stand",
-     "seconds": 28.2
+     "seconds": 11.0
     },
     {
-     "actor": "girl",
+     "actor": "harper",
+     "verb": "say",
+     "text": "Okay Inspector. What're you gonna do?",
+     "seconds": 4.2
+    },
+    {
+     "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 28.2
+     "seconds": 4.2
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "say",
+     "text": "Look around a little.",
+     "seconds": 3.0
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3.0
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Once you get beyond those lights you won't be able to see your hand in front of your face.",
+     "seconds": 8.0
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 8.0
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "say",
+     "text": "I will get one of the flashlights from the patrol car.",
+     "seconds": 5.4
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "use",
+     "seconds": 2.5
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 8.9
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "You be careful Clay.",
+     "seconds": 3.0
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3.0
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "use",
+     "seconds": 2.5
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "say",
+     "text": "I'm a big boy now, Johnny.",
+     "seconds": 3.4
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 7.9
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Looks like a bobcat tore through them.",
+     "seconds": 4.3
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 52.3
+    },
+    {
+     "actor": "larry",
+     "verb": "say",
+     "text": "Say Lieutenant, d'you get that funny odour?",
+     "seconds": 4.6
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 4.6
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "How could I miss it? Oh, that'll be the morgue wagon now.",
+     "seconds": 5.6
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 6.6
     }
-   ]
+   ],
+   "card": {
+    "title": "Jeff drives past the cemetery, notices the police and",
+    "lines": [
+     "continues home."
+    ],
+    "seconds": 6.5
+   }
   },
   {
    "id": "u14",
@@ -834,6 +1177,17 @@
    },
    "actions": [
     {
+     "actor": "paula",
+     "verb": "say",
+     "text": "That's the fifth siren in the last hour.",
+     "seconds": 4.4
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 4.4
+    },
+    {
      "actor": "jeff",
      "verb": "stand",
      "seconds": 1.0
@@ -844,26 +1198,26 @@
      "seconds": 1.0
     },
     {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Oh, something's happened down at the cemetery. A lot of police cars and lights. I stopped but I didn't see anything. Oh well, whatever it is, the morning paper will carry the whole story.",
+     "seconds": 16.3
+    },
+    {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 4.8
+     "seconds": 16.3
     },
     {
      "actor": "paula",
      "verb": "say",
-     "text": "That's the fifth siren in the last hour...",
-     "seconds": 4.5
+     "text": "You seem to still be up there somewhere.",
+     "seconds": 4.4
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 9.3
-    },
-    {
-     "actor": "jeff",
-     "verb": "say",
-     "text": "Something's happening at the cemetery. I stopped; didn't see anything but a lot of police cars and lights. Well, whatever it is, the morning papers will have the story.",
-     "seconds": 15.0
+     "seconds": 4.4
     },
     {
      "actor": "jeff",
@@ -871,43 +1225,37 @@
      "seconds": 1.0
     },
     {
-     "actor": "paula",
-     "verb": "stand",
-     "seconds": 16.0
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Maybe I am.",
+     "seconds": 2.3
     },
     {
      "actor": "paula",
-     "verb": "say",
-     "text": "You seem to be still ----",
+     "verb": "stand",
      "seconds": 3.3
     },
     {
      "actor": "paula",
      "verb": "say",
-     "text": "Up there somewhere.",
-     "seconds": 2.9
-    },
-    {
-     "actor": "paula",
-     "verb": "say",
-     "text": "I don't think I've ever quite seen you in this mood before?",
-     "seconds": 5.8
+     "text": "I don't think I've ever seen you in this mood before.",
+     "seconds": 5.3
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 12.0
+     "seconds": 5.3
     },
     {
      "actor": "jeff",
      "verb": "say",
-     "text": "Guess that's because I've never been in this kind of a mood before.",
-     "seconds": 6.3
+     "text": "I guess it's because I've never been in this mood before.",
+     "seconds": 5.6
     },
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 6.3
+     "seconds": 5.6
     },
     {
      "actor": "paula",
@@ -923,7 +1271,7 @@
     {
      "actor": "jeff",
      "verb": "say",
-     "text": "Yes",
+     "text": "Yeah.",
      "seconds": 2.0
     },
     {
@@ -939,90 +1287,69 @@
      "to": "jeff"
     },
     {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 3.0
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "I saw a flying saucer.",
+     "seconds": 3.1
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 3.1
+    },
+    {
      "actor": "paula",
      "verb": "say",
-     "text": "Saucer - You mean the kind from up there?",
+     "text": "A saucer? You mean the kind from up there?",
      "seconds": 4.5
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 7.5
+     "seconds": 4.5
     },
     {
      "actor": "jeff",
      "verb": "say",
-     "text": "Or its counterpart -- It was shaped like a huge cigar Danny and Edith saw it too... When it passed, the whole compartment lighted up with & blinding glare and a wind hit us that almost sent us off our course...",
-     "seconds": 18.0
+     "text": "Yeah, or its counterpart. I was shaped like a huge cigar. Dan saw it too. When it passed over, the whole compartment lighted up with a blinding glare. Then there was a tremendous wind that practically knocked us off our course.",
+     "seconds": 20.6
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 18.0
+     "seconds": 22.6
     },
     {
      "actor": "paula",
      "verb": "say",
-     "text": "Did you report it?",
-     "seconds": 2.8
+     "text": "Well did you report it?",
+     "seconds": 3.2
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 2.8
-    },
-    {
-     "actor": "jeff",
-     "verb": "say",
-     "text": "I radioed in immediately and was told to keep quiet until we landed. We'd no more than sat her down when the Army brass grabbed us; They swore us to secrecy about the whole thing.",
-     "seconds": 15.8
-    },
-    {
-     "actor": "paula",
-     "verb": "stand",
-     "seconds": 15.8
-    },
-    {
-     "actor": "paula",
-     "verb": "say",
-     "text": "It's very confusing.",
-     "seconds": 3.0
-    },
-    {
-     "actor": "jeff",
-     "verb": "stand",
-     "seconds": 3.0
-    },
-    {
-     "actor": "jeff",
-     "verb": "stand",
-     "seconds": 1.0
+     "seconds": 3.2
     },
     {
      "actor": "jeff",
      "verb": "say",
-     "text": "Damn! There must be something more you can do about it.",
-     "seconds": 5.5
-    },
-    {
-     "actor": "jeff",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "jeff",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "paula",
-     "verb": "stand",
-     "seconds": 7.5
-    },
-    {
-     "actor": "paula",
-     "verb": "stand",
-     "seconds": 1.0
+     "text": "Yeah, radioed in immediately and they said well keep it quiet until you land. Then as soon as we landed, big army brass grabbed us and made us swear to secrecy about the whole thing. Oh, it burns me up. These things have been seen for years. They're here, it's a fact. And the public oughta know about it.",
+     "seconds": 26.2
     },
     {
      "actor": "jeff",
@@ -1032,24 +1359,109 @@
     {
      "actor": "paula",
      "verb": "stand",
+     "seconds": 26.2
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
      "seconds": 1.0
+    },
+    {
+     "actor": "paula",
+     "verb": "say",
+     "text": "There must be something more you can do about it.",
+     "seconds": 5.0
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 5.0
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Oh no there isn't. Oh, but what's the point of making a fuss. Last night I saw a flying object that couldn't possibly have been from this planet. But I can't say a word. I'm muzzled by army brass! I can't even admit I saw the thing!",
+     "seconds": 21.0
+    }
+   ]
+  },
+  {
+   "id": "u15",
+   "title": "The Saucer Blasts Police",
+   "place": "u15",
+   "camera": {
+    "x": 219.3,
+    "y": 1511.7,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 100,
+     "y": 1780
     }
    ],
-   "captions": [
-    {
-     "text": "interrupted by the distant sound of the siren",
-     "at": 1.0,
-     "seconds": 4.8,
-     "sound": true
+   "actors": {
+    "harper": {
+     "use": "plan-9/cast/lieutenant-harper"
+    },
+    "inspector-clay": {
+     "use": "plan-9/cast/inspector-clay"
     }
-   ],
-   "card": {
-    "title": "Clay goes to search the cemetery alone. Close by, Jeff is at",
-    "lines": [
-     "home with his wife, Paula."
+   },
+   "start": {
+    "harper": [
+     300,
+     1780
     ],
-    "seconds": 7.8
-   }
+    "inspector-clay": [
+     750,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 1.0
+    }
+   ]
   },
   {
    "id": "u16",
@@ -1109,6 +1521,17 @@
    },
    "actions": [
     {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Sounds like Clay's in trouble.",
+     "seconds": 3.7
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3.7
+    },
+    {
      "actor": "inspector-clay",
      "verb": "stand",
      "seconds": 1.0
@@ -1116,7 +1539,7 @@
     {
      "actor": "dracula-character",
      "verb": "stand",
-     "seconds": 1.0
+     "seconds": 3.7
     },
     {
      "actor": "dracula-character",
@@ -1127,6 +1550,27 @@
      "actor": "dracula-character",
      "verb": "stand",
      "seconds": 1.0
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 6.7
+    },
+    {
+     "actor": "larry",
+     "verb": "say",
+     "text": "Bet that apparition we saw had something to do with it.",
+     "seconds": 5.5
+    },
+    {
+     "actor": "vampire-girl",
+     "verb": "stand",
+     "seconds": 12.2
     },
     {
      "actor": "vampire-girl",
@@ -1136,40 +1580,23 @@
     {
      "actor": "inspector-clay",
      "verb": "stand",
+     "seconds": 7.5
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
      "seconds": 1.0
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 6.4
+     "seconds": 9.5
     },
     {
      "actor": "harper",
      "verb": "say",
-     "text": "Clay's in trouble....",
+     "text": "Come on. Is he dead?",
      "seconds": 3.0
-    },
-    {
-     "actor": "larry",
-     "verb": "stand",
-     "seconds": 9.4
-    },
-    {
-     "actor": "larry",
-     "verb": "say",
-     "text": "Bet that crazy apparition we saw has something to do with it.",
-     "seconds": 5.9
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 5.9
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "Come on..,.",
-     "seconds": 2.3
     },
     {
      "actor": "harper",
@@ -1183,7 +1610,7 @@
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 2.3
+     "seconds": 4.0
     },
     {
      "actor": "larry",
@@ -1194,21 +1621,208 @@
       1780
      ]
     }
-   ],
-   "captions": [
+   ]
+  },
+  {
+   "id": "u18",
+   "title": "Harper Inherits the Case",
+   "place": "u18",
+   "camera": {
+    "x": -57.5,
+    "y": 1295.4,
+    "w": 1066.0
+   },
+   "pieces": [
     {
-     "text": "scream from Inspector Clay",
-     "at": 3.0,
-     "seconds": 3.4,
-     "sound": true
+     "id": "place",
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "harper": {
+     "use": "plan-9/cast/lieutenant-harper"
+    },
+    "larry": {
+     "use": "plan-9/cast/officer-larry"
+    },
+    "kelton": {
+     "use": "plan-9/cast/officer-kelton"
+    }
+   },
+   "start": {
+    "harper": [
+     300,
+     1780
+    ],
+    "larry": [
+     600,
+     1780
+    ],
+    "kelton": [
+     900,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "larry",
+     "verb": "say",
+     "text": "Yeah. He's messed up as bad as those two back there. S'pose that saucer or whatever it was had something to do with this?",
+     "seconds": 10.2
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 10.2
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Your guess is as good as mine, Larry. But one thing's sure. Inspector Clay is dead...murdered...and somebody's responsible!",
+     "seconds": 10.3,
+     "to": "larry"
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 10.3
+    },
+    {
+     "actor": "larry",
+     "verb": "say",
+     "text": "You're in charge now, Lieutenant.",
+     "seconds": 3.9
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3.9
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Yeah, guess I am. Kelton.",
+     "seconds": 3.3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 30.7
+    },
+    {
+     "actor": "kelton",
+     "verb": "say",
+     "text": "Yes Sir?",
+     "seconds": 2.1
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 2.1
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Get back up to the car and get on the radio. Tell the coroner he's gotta make another trip out here.",
+     "seconds": 8.7
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 8.7
+    },
+    {
+     "actor": "kelton",
+     "verb": "say",
+     "text": "Well how 'bout the lab boys?",
+     "seconds": 3.5
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3.5
+    },
+    {
+     "actor": "harper",
+     "verb": "walk",
+     "seconds": 5.7,
+     "to": [
+      -150,
+      1780
+     ]
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 18.6
+    },
+    {
+     "actor": "larry",
+     "verb": "walk",
+     "seconds": 9.4,
+     "to": [
+      -150,
+      1780
+     ]
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3.7
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Well who do you think we left back at the car, boy scouts? Come on, Larry.",
+     "seconds": 6.8,
+     "offstage": "left"
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 15.2
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 1.0
     }
    ],
    "card": {
-    "title": "The same blast knocks down the police and leaves Clay alone",
-    "lines": [
-     "among the graves."
-    ],
-    "seconds": 7.0
+    "title": "Close by, Jeff and Paula hear the gunfire too.",
+    "seconds": 4.8
    }
   },
   {
@@ -1255,21 +1869,45 @@
    },
    "actions": [
     {
-     "actor": "the-ruler",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
      "actor": "eros",
      "verb": "say",
      "text": "Your space commander has returned from Earth.",
      "seconds": 4.8,
      "offstage": "right"
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "stand",
+     "seconds": 4.8
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "say",
+     "text": "Send him in.",
+     "seconds": 2.4
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "say",
+     "text": "You have your report?",
+     "seconds": 3.0
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 6.4
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "We had to pull in here to Space Station 7 for regeneration. We're returning to the planet Earth immediately thereafter.",
+     "seconds": 10.0,
+     "offstage": "left"
     },
     {
      "actor": "eros",
@@ -1283,7 +1921,7 @@
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 5.8
+     "seconds": 21.2
     },
     {
      "actor": "tanna",
@@ -1295,6 +1933,39 @@
      ]
     },
     {
+     "actor": "the-ruler",
+     "verb": "stand",
+     "seconds": 19.4
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "say",
+     "text": "What progress has been made?",
+     "seconds": 3.5
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 7.2
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "We contacted government officials. They refuse over existence.",
+     "seconds": 6.0
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "stand",
+     "seconds": 6.0
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "say",
+     "text": "What plan will you follow now?",
+     "seconds": 3.7
+    },
+    {
      "actor": "eros",
      "verb": "stand",
      "seconds": 3.7
@@ -1302,47 +1973,13 @@
     {
      "actor": "eros",
      "verb": "say",
-     "text": "We had to pull in here to Space Station 7 for regeneration. We're returning to the planet Zarth immediately thereafter.",
-     "seconds": 10.0
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "We contacted government officials... They refuse to accept our existence... . Space 28",
-     "seconds": 7.7
+     "text": "Plan 9. It's been absolutely impossible to work through these Earth creatures. Their soul is too controlled.",
+     "seconds": 9.3
     },
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 31.9
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "say",
-     "text": "What plan vill you follow now?",
-     "seconds": 3.7
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 3.7
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "Plan nine -- It has been impossible to work through these \u201cEarth creatures -- Their soul is too controlled.",
-     "seconds": 9.2
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "stand",
-     "seconds": 9.2
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "say",
-     "text": "Plan nine ----",
-     "seconds": 2.5
+     "seconds": 9.3
     },
     {
      "actor": "the-ruler",
@@ -1352,30 +1989,68 @@
     {
      "actor": "the-ruler",
      "verb": "say",
-     "text": "us .",
-     "seconds": 2.0
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "say",
-     "text": "It is too bad it must be handled this way but it must... Those whom we take from the grave vill lead the way for our other operations...",
-     "seconds": 11.3
+     "text": "Plan 9...ah yes. Plan 9 deals with the resurrection of the dead. Long-distance electrodes shot into the pinion pituitary glands of recent dead. Have you attempted any of this plan as yet?",
+     "seconds": 16.3
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 16.8
+     "seconds": 17.3
     },
     {
      "actor": "eros",
      "verb": "say",
-     "text": "Yes, Excellency,",
-     "seconds": 2.7
+     "text": "Yes Excellency.",
+     "seconds": 2.6
     },
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 2.7
+     "seconds": 2.6
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "say",
+     "text": "How successful has it been?",
+     "seconds": 3.5
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3.5
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "We have risen two so far. We shall be just as successful on more.",
+     "seconds": 6.2
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "stand",
+     "seconds": 6.2
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "say",
+     "text": "The living...they have no suspicion of your movements?",
+     "seconds": 5.4
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 5.4
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "We had to dispose of one policeman. However, none of those risen have been seen. At least, not by anyone who still remains alive.",
+     "seconds": 10.8
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "stand",
+     "seconds": 10.8
     },
     {
      "actor": "the-ruler",
@@ -1385,8 +2060,8 @@
     {
      "actor": "the-ruler",
      "verb": "say",
-     "text": "Continue on... Report again in two Earth days.....",
-     "seconds": 5.1
+     "text": "It's too bad it must be handled this way. However it must. Those who take from the grave will lead the way for our other operations.",
+     "seconds": 11.0
     },
     {
      "actor": "the-ruler",
@@ -1398,42 +2073,71 @@
      ]
     },
     {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 25.2
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "Yes, Excellency.",
+     "seconds": 2.7
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "stand",
+     "seconds": 2.7
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "say",
+     "text": "Continue on. Report to me in two Earth days.",
+     "seconds": 4.7,
+     "offstage": "left"
+    },
+    {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 69.4
+     "seconds": 100.9
     },
     {
      "actor": "tanna",
      "verb": "say",
-     "text": "I feared his Excellency. wouldn't take our report this well,",
+     "text": "I feared His Excellency wouldn't take our report this well.",
      "seconds": 5.8
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 25.1
+     "seconds": 10.5
     },
     {
      "actor": "eros",
      "verb": "say",
-     "text": "Had he been dealing with our own people it would have been a different reaction entirely.",
-     "seconds": 7.9
+     "text": "Well had he been dealing with our own people his reaction would have been completely different. He understands the difficulties of the Earth race.",
+     "seconds": 13.4
     },
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 7.9
+     "seconds": 13.4
     },
     {
      "actor": "tanna",
      "verb": "say",
-     "text": "What do you think the next obstacle the Earth people put in our way?",
-     "seconds": 6.4
+     "text": "What do you think will be the next obstacle the Earth people will put in our way?",
+     "seconds": 7.3
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 6.4
+     "seconds": 7.3
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "Well, as long as they can think we'll have our problems. But those whom we're using cannot think. They are the dead. Brought to a simulated life by our electrode guns. You know, it's an interesting think when you consider...the Earth people, who can think, are so frightened by those who cannot: the dead. Well our ship should be regenerated. We better get started.",
+     "seconds": 31.9
     },
     {
      "actor": "eros",
@@ -1443,21 +2147,94 @@
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 1.0
+     "seconds": 31.9
     },
     {
-     "actor": "eros",
-     "verb": "say",
-     "text": "9 Our ships should be regenerated, We must get started.... ' They start out..",
-     "seconds": 7.0
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 1.0
     }
    ],
    "card": {
-    "title": "Harper takes over the case. Saucers appear over major",
+    "title": "Clay is buried. Saucers are seen over Hollywood and",
     "lines": [
-     "cities, and the Army secretly fires on them."
+     "Washington, and Army guns force them to retreat."
     ],
-    "seconds": 8.5
+    "seconds": 8.7
+   }
+  },
+  {
+   "id": "u26",
+   "title": "The Dead Husband Walks",
+   "place": "u26",
+   "camera": {
+    "x": 175.8,
+    "y": 1511.7,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place",
+     "use": "plan-9/settings/cemetery-hill",
+     "x": 100,
+     "y": 1780
+    }
+   ],
+   "actors": {
+    "dracula-character": {
+     "use": "plan-9/cast/the-ghoul-man"
+    }
+   },
+   "start": {
+    "dracula-character": [
+     300,
+     1780
+    ]
+   },
+   "actions": [
+    {
+     "actor": "dracula-character",
+     "verb": "say",
+     "text": "Residents near the cemetery paid little attention to the blast of thunder and the flash of lightning. But from the blast, arose the moving figure of the dead old man.",
+     "seconds": 14.8,
+     "offstage": "right"
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "walk",
+     "seconds": 4.5,
+     "to": [
+      660,
+      1780
+     ]
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 1.0
+    }
+   ],
+   "card": {
+    "title": "Jeff leaves on another flight, worried about Paula, who has",
+    "lines": [
+     "insisted on staying at home."
+    ],
+    "seconds": 7.8
    }
   },
   {
@@ -1505,6 +2282,27 @@
     },
     {
      "actor": "paula",
+     "verb": "say",
+     "text": "Hello? Who? Mac? Well, hi Mac! Sure I'm all right. I just fell asleep. Tell Jeff I'm all right. Okay Mac. Thanks for calling. Goodnight.",
+     "seconds": 11.3
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "dracula-character",
+     "verb": "stand",
+     "seconds": 12.3
+    },
+    {
+     "actor": "dracula-character",
      "verb": "stand",
      "seconds": 1.0
     },
@@ -1517,38 +2315,8 @@
      "actor": "dracula-character",
      "verb": "stand",
      "seconds": 1.0
-    },
-    {
-     "actor": "paula",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "dracula-character",
-     "verb": "stand",
-     "seconds": 5.5
-    },
-    {
-     "actor": "dracula-character",
-     "verb": "stand",
-     "seconds": 1.0
     }
-   ],
-   "captions": [
-    {
-     "text": "Paula screams",
-     "at": 5.0,
-     "seconds": 2.5,
-     "sound": true
-    }
-   ],
-   "card": {
-    "title": "Jeff leaves on another flight while Paula stays home. In the",
-    "lines": [
-     "cemetery, the old man leaves his tomb."
-    ],
-    "seconds": 8.6
-   }
+   ]
   },
   {
    "id": "u28",
@@ -1631,14 +2399,14 @@
     {
      "actor": "paula",
      "verb": "say",
-     "text": "Mrs. Trent",
-     "seconds": 2.3,
+     "text": "Mrs. Trent! Mrs. Trent! What's wrong?",
+     "seconds": 4.2,
      "offstage": "right"
     },
     {
      "actor": "vampire-girl",
      "verb": "stand",
-     "seconds": 15.8
+     "seconds": 12.7
     },
     {
      "actor": "vampire-girl",
@@ -1657,7 +2425,7 @@
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 11.8
+     "seconds": 8.7
     },
     {
      "actor": "inspector-clay",
@@ -1676,15 +2444,7 @@
     {
      "actor": "dracula-character",
      "verb": "stand",
-     "seconds": 29.8
-    }
-   ],
-   "captions": [
-    {
-     "text": "The old Farmer looks up as the sound of crashing",
-     "at": 10.8,
-     "seconds": 5.0,
-     "sound": true
+     "seconds": 26.7
     }
    ]
   },
@@ -1759,124 +2519,20 @@
      ]
     },
     {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "larry",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "kelton",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "It's been broken into all rights",
-     "seconds": 3.8
-    },
-    {
-     "actor": "larry",
-     "verb": "stand",
-     "seconds": 3.8
-    },
-    {
-     "actor": "larry",
-     "verb": "say",
-     "text": "Strange -- If someone had broken into the grave, the dirt should be piled up here somewhere -- it looks like it's fallen into the grave,",
-     "seconds": 11.3
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 11.3
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "Larry -\u2014 I think you'll be out of that uniform before you know it,",
-     "seconds": 6.3
-    },
-    {
-     "actor": "larry",
-     "verb": "stand",
-     "seconds": 6.3
-    },
-    {
-     "actor": "larry",
-     "verb": "say",
-     "text": "Do we have the right to look down there, Lieutenant?",
-     "seconds": 5.3
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 5.3
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "Technically --- No",
-     "seconds": 2.8
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "This, looks familiar though --- But we can't investigate any further without the permission of the next of kin...",
-     "seconds": 9.6
-    },
-    {
-     "actor": "kelton",
-     "verb": "stand",
-     "seconds": 39.1
-    },
-    {
      "actor": "kelton",
      "verb": "say",
-     "text": "Let's go get it.",
-     "seconds": 2.7
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 2.7
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "How?",
-     "seconds": 2.0
-    },
-    {
-     "actor": "larry",
-     "verb": "stand",
-     "seconds": 17.1
-    },
-    {
-     "actor": "larry",
-     "verb": "say",
-     "text": "I see what you mean 1!!",
-     "seconds": 3.2
-    },
-    {
-     "actor": "larry",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 4.2
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "That's about the size of it.",
+     "text": "Look, here it is Lieutenant.",
      "seconds": 3.5
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3.5
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "larry",
@@ -1885,141 +2541,225 @@
     },
     {
      "actor": "larry",
-     "verb": "say",
-     "text": "What now?",
-     "seconds": 2.2
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 11.9
-    },
-    {
-     "actor": "kelton",
-     "verb": "say",
-     "text": "How?",
-     "seconds": 2.0
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 4.2
+     "seconds": 1.0
     },
     {
      "actor": "harper",
      "verb": "say",
-     "text": "By going Gown there and finding out.",
-     "seconds": 4.1
-    },
-    {
-     "actor": "kelton",
-     "verb": "stand",
-     "seconds": 4.1
-    },
-    {
-     "actor": "kelton",
-     "verb": "say",
-     "text": "But?",
-     "seconds": 2.0
-    },
-    {
-     "actor": "kelton",
-     "verb": "say",
-     "text": "You sure you mean that, Lieutenant?",
+     "text": "Ah it's been broken into all right.",
      "seconds": 4.0
     },
     {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 6.0
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "If I didn't mean it, I wouldn't have said it.",
-     "seconds": 4.8
-    },
-    {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 16.9
+     "seconds": 4.0
     },
     {
      "actor": "larry",
      "verb": "say",
-     "text": "Hop to it",
-     "seconds": 2.2
+     "text": "Strange. If someone had broken in, the dirt should be piled up here somewhere. It looks like it's fallen in into the grave.",
+     "seconds": 10.3
     },
     {
-     "actor": "kelton",
+     "actor": "harper",
      "verb": "stand",
-     "seconds": 7.0
+     "seconds": 10.3
     },
     {
-     "actor": "kelton",
+     "actor": "harper",
      "verb": "say",
-     "text": "Why do I always get hooked with these spook details -- Monsters - saucers - boats -",
-     "seconds": 7.5
+     "text": "Larry you'll be out of that uniform before you know it.",
+     "seconds": 5.5
     },
     {
-     "actor": "kelton",
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 5.5
+    },
+    {
+     "actor": "larry",
+     "verb": "say",
+     "text": "Do we have the right to look down there Lieutenant?",
+     "seconds": 5.2
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 5.2
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Ah, technically no.",
+     "seconds": 2.9
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 2.9
+    },
+    {
+     "actor": "larry",
+     "verb": "say",
+     "text": "No?",
+     "seconds": 2.0
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 2.0
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Well, this spot looks familiar, though. We shouldn't investigate any further without the permission of next of kin.",
+     "seconds": 9.8
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 9.8
+    },
+    {
+     "actor": "larry",
      "verb": "stand",
      "seconds": 1.0
     },
     {
      "actor": "kelton",
-     "verb": "say",
-     "text": "All right, sir...",
-     "seconds": 2.8
-    },
-    {
-     "actor": "kelton",
      "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "kelton",
-     "verb": "stand",
-     "seconds": 1.0
+     "seconds": 40.7
     },
     {
      "actor": "kelton",
      "verb": "say",
-     "text": "Gasket's here -- but nobody's in it...",
+     "text": "Let's go get it!",
+     "seconds": 2.7
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 3.7
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "How?",
+     "seconds": 2.0
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 4.7
+    },
+    {
+     "actor": "larry",
+     "verb": "say",
+     "text": "I see what you mean, the gravestone's down there.",
+     "seconds": 5.0
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 5.0
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Well, let's go down and find out who's grave it is.",
+     "seconds": 5.2
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 12.2
+    },
+    {
+     "actor": "kelton",
+     "verb": "say",
+     "text": "How?",
+     "seconds": 2.0
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 2.0
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "By going down and finding out!",
+     "seconds": 3.7
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 3.7
+    },
+    {
+     "actor": "kelton",
+     "verb": "say",
+     "text": "Are you sure you mean that Lieutenant?",
      "seconds": 4.3
     },
     {
-     "actor": "harper",
+     "actor": "kelton",
      "verb": "stand",
-     "seconds": 19.8
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "Gan you read the name on the : headstone?",
-     "seconds": 4.5
+     "seconds": 1.0
     },
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 4.5
+     "seconds": 1.0
     },
     {
      "actor": "kelton",
-     "verb": "say",
-     "text": "Too dark -- Get me a flashlight.",
-     "seconds": 3.8
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 3.8
+     "seconds": 7.3
     },
     {
      "actor": "harper",
      "verb": "say",
-     "text": "How about a match?",
-     "seconds": 2.8
+     "text": "If I didn't mean it I wouldn't have said it.",
+     "seconds": 4.7
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 22.9
+    },
+    {
+     "actor": "larry",
+     "verb": "say",
+     "text": "Scared?",
+     "seconds": 2.0
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 6.7
+    },
+    {
+     "actor": "kelton",
+     "verb": "say",
+     "text": "Well, why do I always get hooked up with these spook details? Monsters, graves, bodies,...oooh all right. Casket's here, but nobody's in it.",
+     "seconds": 11.5
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 13.5
     },
     {
      "actor": "harper",
@@ -2027,9 +2767,15 @@
      "seconds": 2.0
     },
     {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Can you read the name on the casket?",
+     "seconds": 4.1
+    },
+    {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 2.8
+     "seconds": 6.1
     },
     {
      "actor": "kelton",
@@ -2039,16 +2785,38 @@
     {
      "actor": "kelton",
      "verb": "say",
-     "text": "It's Inspector Clay's grave -- . but he ain't in it.....",
-     "seconds": 5.5
+     "text": "It's too dark. Give me a flashlight.",
+     "seconds": 4.1
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 7.1
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "How 'bout a match?",
+     "seconds": 2.8
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 2.8
+    },
+    {
+     "actor": "kelton",
+     "verb": "say",
+     "text": "We sure could try it. Let me have them! It's Inspector Clay's grave! Be he ain't in it!",
+     "seconds": 7.8
     }
    ],
    "card": {
-    "title": "The visitors collect their walking dead. Harper's men search",
+    "title": "The aliens collect their walking dead and leave. Searching",
     "lines": [
-     "the cemetery and come upon a broken grave."
+     "the cemetery, the police come across a broken grave."
     ],
-    "seconds": 8.9
+    "seconds": 9.5
    }
   },
   {
@@ -2061,7 +2829,7 @@
     "w": 913.0
    },
    "actors": {
-    "colonel-rance": {
+    "colonel-edwards": {
      "use": "plan-9/cast/colonel-edwards"
     },
     "eros": {
@@ -2069,7 +2837,7 @@
     }
    },
    "start": {
-    "colonel-rance": [
+    "colonel-edwards": [
      -150,
      1780
     ],
@@ -2080,19 +2848,21 @@
    },
    "actions": [
     {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 4.3
-    },
-    {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Come in, Colonel.",
-     "seconds": 2.8,
+     "text": "But meanwhile, in the Pentagon, in Washington DC...",
+     "seconds": 5.2,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "Try G2... ...come in! Yes of course, I'll keep in touch. Come in, Colonel Edwards. Close the door. At ease, Colonel.",
+     "seconds": 9.8,
+     "offstage": "right"
+    },
+    {
+     "actor": "colonel-edwards",
      "verb": "enter",
      "seconds": 5.7,
      "to": [
@@ -2101,289 +2871,268 @@
      ]
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Come in and close the door, Colonel,",
-     "seconds": 4.1,
+     "text": "Thank you, Sir.",
+     "seconds": 2.6
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "Sit down. I understand, Colonel, you've been on tap for many of our saucer attacks.",
+     "seconds": 7.5,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "At ease, Colonel Rene... Sit down,",
-     "seconds": 4.0,
-     "offstage": "right"
-    },
-    {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "sit",
      "seconds": 2.0
     },
     {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "I'm in charge of operations in the field, sir.",
-     "seconds": 4.8
+     "text": "I'm in charge of field operations, Sir.",
+     "seconds": 4.3
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
      "text": "You believe there are such things as flying saucers, Colonel?",
      "seconds": 5.9,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "There's something up there, sir.",
-     "seconds": 3.8
+     "text": "Yessir.",
+     "seconds": 2.0
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "colonel-edwards",
      "verb": "say",
      "text": "You've seen them?",
      "seconds": 2.8,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Yes, sir.",
-     "seconds": 2.2
+     "text": "Yessir.",
+     "seconds": 2.0
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "You realize there is a Government directive stating there is no such thing as a flying saucer?",
-     "seconds": 8.3,
+     "text": "You realize there's a government directive stating that there is no such thing as a flying saucer?",
+     "seconds": 8.5,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Err Err -- Yes, sis.",
-     "seconds": 3.0
+     "text": "Yessir.",
+     "seconds": 2.0
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "General Roberts -- How can I hope to hold my command if I \u201cdidn\u2019t believe in what I saw and shot at?",
-     "seconds": 8.7
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "like you, Colonel.",
-     "seconds": 2.8,
+     "text": "Do you stand by your statement that you've seen flying saucers?",
+     "seconds": 6.0,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Thank you, sir,",
-     "seconds": 2.6
+     "text": "Well, uh, yessir.",
+     "seconds": 2.8
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "There are flying saucers.",
+     "text": "This could mean a court marshall. Admitting this against direct orders.",
+     "seconds": 6.6,
+     "offstage": "right"
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "General Roberts, may I speak freely?",
+     "seconds": 4.1
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "You may.",
+     "seconds": 2.1,
+     "offstage": "right"
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "How could I hope to hold down my command if I didn't believe in what I saw and shot at?",
+     "seconds": 7.8
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "I, uh, like you Colonel.",
      "seconds": 3.3,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "There are, sir?",
+     "text": "Thank you, Sir.",
      "seconds": 2.6
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "There's no doubt we have them in our skies -- and have had for some time,",
-     "seconds": 6.8,
+     "text": "There are flying saucers. There's no doubt they are in our skies. They've been there for some time.",
+     "seconds": 8.6,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Yes, sir -- But -- What do we do about them?",
-     "seconds": 4.7
+     "text": "What're we going to do about them?",
+     "seconds": 4.0
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "But they are there?",
-     "seconds": 2.9
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Thought you ware \u2018convinced 91 mat?.",
-     "seconds": 4.1,
+     "text": "Who knows?",
+     "seconds": 2.3,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "I an, sir.",
-     "seconds": 2.3
+     "text": "Then, uh, they really are there?",
+     "seconds": 3.8
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "I thought you were convinced of that!",
+     "seconds": 4.2,
+     "offstage": "right"
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "I am.",
+     "seconds": 2.0
+    },
+    {
+     "actor": "colonel-edwards",
      "verb": "say",
      "text": "We've had contact with them.",
      "seconds": 3.5,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Contact --- How?",
-     "seconds": 2.7
+     "text": "Contact? How?",
+     "seconds": 2.5
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Radio...",
-     "seconds": 2.1,
+     "text": "Radio.",
+     "seconds": 2.0,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "They speak our language.",
+     "text": "They speak our language?",
      "seconds": 3.3
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Not quite -- For some time, messages have come in from their space ships. There was a time it came through - radio as a jumbled bunch of noise...",
+     "text": "Well not quite. We received messages from their space ships. For a while it came in as just a lot of jumbled noise.",
+     "seconds": 9.8,
+     "offstage": "right"
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "And now, Sir?",
+     "seconds": 2.5
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "Well since they first uh tried contact with us by radio, we've developed a language computer. A machine that breaks down any language to our own.",
      "seconds": 13.3,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "And now, sir?",
-     "seconds": 2.5
+     "text": "General, uh, what's this all got to do with me?",
+     "seconds": 4.9
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Since they first tried radio contact, we have developed the language computer A \u201cmachine that breaks down any language to our own.",
-     "seconds": 10.8,
+     "text": "Well you've been in charge of saucer field activity for a long while. I think it's about time you heard these recordings. Do you mind?",
+     "seconds": 11.1,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "What has this to do with me, sin?",
-     "seconds": 3.9
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "\u2018Space",
-     "seconds": 2.0
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "2 You've been in charge of \"saucer\" field activity for some time -- I think . it's time you should hear these recordings... You don't mind?",
-     "seconds": 11.5,
-     "offstage": "right"
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Mind... ?",
-     "seconds": 2.2
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Sir... I am anxious...",
-     "seconds": 3.1
+     "text": "Mind? Huh, I'm anxious!",
+     "seconds": 3.2
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 159.8
+     "seconds": 177.6
     },
     {
      "actor": "eros",
      "verb": "say",
-     "text": "This is Eros, a space soldier from a planet of.your galaxy....",
-     "seconds": 6.0,
+     "text": "This is Eros, a space soldier from a planet of your galaxy. I fully realize our language differences, however I also know you finally have perfected the dictorobitary, or as you on Earth put it, the language computer. So you can now understand that which I speak. Since the beginning of your time, we have been far beyond your planet. It has taken you centuries to even grasp what we developed eons of your years ago. Do you still believe it impossible we exist? You didn't actually think you were the only inhabited planet in the universe? How can any race be so stupid? Permit me to set your mind at ease. We do not want to conquer your planet. Only save it. We could have destroyed it long ago, if that had been our aim. Our principal purpose is friendly. I admit, we have had to take certain means which you might refer to as criminal, but that is because of your big guns which have destroyed some of our representatives. If you persist in denying us our landings, then we must only accept that you do not want us on friendly terms. We then have no alternative but to destroy you before you destroy us. With your ancient, juvenile minds, you have developed explosives too fast for your minds to conceive what you were doing. You are on the verge of destroying the entire universe. We are part of that universe. This is our last -",
+     "seconds": 112.5,
      "offstage": "right"
     },
     {
-     "actor": "eros",
-     "verb": "say",
-     "text": "Since the beginning of your time, we have been far beyond your planet. It has taken you centuries to even grasp what we developed eons of your years ago. Space 56",
-     "seconds": 14.5,
-     "offstage": "right"
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "Do you still believe it impossible we exist? -- You didn't actually think you were the only inhabited planet in the Universe? -- Bow can any race be so stupid? Permit me to set your. mind at ease, We do not want to conquer your planet... Only save it.",
-     "seconds": 20.9,
-     "offstage": "right"
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "We could have destroyed : it long ago if that had been our aim -- Our principal purpose is friendly -- I admit we have had to take certain means which you might. refer to as criminal -- but that is because of your big guns which have destroyed some of our representatives 1f you persist in denying us our landings, then we must only accept that you do not want us on friendly terms -- We then....",
-     "seconds": 34.1,
-     "offstage": "right"
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "! - (continuing) . '. have no alternative . but to destroy you before you destroy us... With your ancient, juvenile minds you have developed explosives too fast for your minds to conceive what you are doing... You are on the verge of destroying the entire Universe... we are a part of that Universe... This . is our last....",
-     "seconds": 27.5,
-     "offstage": "right"
-    },
-    {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "stand",
-     "seconds": 106.4
+     "seconds": 112.5
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "That's the end of that one - Storms in outer space often interfere with transmitting.",
-     "seconds": 7.6,
+     "text": "That's the end of that one. Atmospheric conditions in outer space often interfere with transmitting.",
+     "seconds": 8.7,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "an even dozen -- this is the last -- We received it over a month ago.",
-     "seconds": 6.5,
+     "text": "How many of these recordings do you have General?",
+     "seconds": 5.0
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "An even dozen up to now. This was the last one. We received it over a month ago.",
+     "seconds": 7.3,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Think they mean business?",
-     "seconds": 3.3
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "We can't take any chances... Come.over here....",
-     "seconds": 4.9,
-     "offstage": "right"
-    },
-    {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "walk",
      "seconds": 4.9,
      "to": [
@@ -2392,875 +3141,160 @@
      ]
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Ever been to Hollywood?",
-     "seconds": 3.2,
+     "text": "Do you think they mean business?",
+     "seconds": 3.8
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "We can't afford to take any chances. Come over here. You ever been to Hollywood?",
+     "seconds": 7.3,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Once or twice - Years ago.",
-     "seconds": 3.4
+     "text": "Oh a couple of times. A few years ago.",
+     "seconds": 4.3
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "You'll be there tomorrow morning...",
-     "seconds": 4.0,
+     "text": "You're going to be there in the morning. Just a few minutes from Hollywood, in the town of San Fernando, reports have come in of saucers flying so low the exhaust knocked people to the ground. There have even been stated claims of saucer landings. Major Carlson will replace you while you're out there. You're the best man for the job of attempting to contact them. Find them, Colonel. See what in hell it is they want!",
+     "seconds": 35.8,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Yes, sir....",
-     "seconds": 2.4
+     "text": "All right, Sir.",
+     "seconds": 2.6
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "These are confidential reports, Colonel. Read them over carefully on the plane, turn them over to intelligence when you get to Los Angeles. They'll have further orders for disposition.",
+     "seconds": 16.1,
+     "offstage": "right"
+    },
+    {
+     "actor": "colonel-edwards",
      "verb": "give",
      "seconds": 2.0
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "These are confidential Reports... Study them carefully on the plane... Turn them over to Intelligence when you arrive at Los Angeles They'll have further orders for disposition,",
-     "seconds": 15.6,
+     "text": "Yessir.",
+     "seconds": 2.0
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "Colonel Edwards?",
+     "seconds": 2.7,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Yes, sir,",
-     "seconds": 2.2
+     "text": "Yessir?",
+     "seconds": 2.0
     },
     {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "onus Space 59",
-     "seconds": 2.5
-    },
-    {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "stand",
      "seconds": 1.0
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Yea, sip...",
-     "seconds": 2.3
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Good luck...",
-     "seconds": 2.4,
+     "text": "Good luck.",
+     "seconds": 2.3,
      "offstage": "right"
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Thank you, sir.",
+     "text": "Thank you, Sir.",
      "seconds": 2.6
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 70.8
-    }
-   ],
-   "captions": [
-    {
-     "text": "He looks up as a door is heard to open",
-     "at": 0,
-     "seconds": 4.3,
-     "sound": true
-    },
-    {
-     "text": "the voice of EROS is heard",
-     "at": 156.4,
-     "seconds": 3.4,
-     "sound": true
+     "seconds": 110.4
     }
    ]
   },
   {
-   "id": "u35",
-   "title": "The Ruler Cuts Support",
-   "place": "u35",
+   "id": "u39",
+   "title": "The Ghoul Is Dispatched",
+   "place": "u39",
    "camera": {
-    "x": -57.5,
-    "y": 817.8,
-    "w": 1915.0
+    "x": 242.5,
+    "y": 1009.1,
+    "w": 1575.0
    },
    "pieces": [
     {
      "id": "place",
-     "use": "plan-9/interiors/ruler-s-seat",
-     "x": 100,
-     "y": 1780
-    }
-   ],
-   "actors": {
-    "eros": {
-     "use": "plan-9/cast/eros"
-    },
-    "tanna": {
-     "use": "plan-9/cast/tanna"
-    },
-    "the-ruler": {
-     "use": "plan-9/cast/the-ruler"
-    },
-    "inspector-clay": {
-     "use": "plan-9/cast/inspector-clay"
-    }
-   },
-   "start": {
-    "eros": [
-     -150,
-     1780
-    ],
-    "tanna": [
-     -150,
-     1780
-    ],
-    "the-ruler": [
-     -150,
-     1780
-    ],
-    "inspector-clay": [
-     1950,
-     1780
-    ]
-   },
-   "actions": [
-    {
-     "actor": "eros",
-     "verb": "enter",
-     "seconds": 5.7,
-     "to": [
-      300,
-      1780
-     ]
-    },
-    {
-     "actor": "tanna",
-     "verb": "enter",
-     "seconds": 8.5,
-     "to": [
-      525,
-      1780
-     ]
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "enter",
-     "seconds": 11.3,
-     "to": [
-      750,
-      1780
-     ]
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 5.6
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "We are ready to report, Excellency,",
-     "seconds": 4.0
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "stand",
-     "seconds": 4.0
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "say",
-     "text": "You are many days late.",
-     "seconds": 3.2
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 3.2
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "It was unavoidable,",
-     "seconds": 2.9
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "stand",
-     "seconds": 2.9
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "say",
-     "text": "Oh...",
-     "seconds": 2.0
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 2.0
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "We tried to report via televisor, but atmospheric conditions did not permit transmission.",
-     "seconds": 7.9
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "stand",
-     "seconds": 7.9
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "say",
-     "text": "You should have transmitted as soon as conditions permitted,",
-     "seconds": 5.8
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 5.8
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "I thought time was of .essence, Suspicion has fallen on our movements. Our ships have been viewed near the point of operations....",
-     "seconds": 10.8
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "stand",
-     "seconds": 10.8
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "say",
-     "text": "And what has this added time gained, Eros?",
-     "seconds": 4.5,
-     "to": "eros"
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 4.5
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "We have successfully risen three of the dead ones...",
-     "seconds": 5.3
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "stand",
-     "seconds": 5.3
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "say",
-     "text": "Permit me to see one...",
-     "seconds": 3.2
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 3.2
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "Bring in the big one... Use . your small electrode gun....",
-     "seconds": 5.7
-    },
-    {
-     "actor": "tanna",
-     "verb": "stand",
-     "seconds": 58.1
-    },
-    {
-     "actor": "tanna",
-     "verb": "walk",
-     "seconds": 8.5,
-     "to": [
-      -150,
-      1780
-     ]
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 8.5
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "But --- That will leave only my ship?",
-     "seconds": 4.2
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "stand",
-     "seconds": 18.4
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "say",
-     "text": "Not everything -- You do not have the live Earth people -- You reported your ship was viewed at the scene of your present operations?",
-     "seconds": 11.0
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 11.0
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "That to correct.",
-     "seconds": 2.7
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "stand",
-     "seconds": 2.7
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "say",
-     "text": "They have been viewed many times before -- But not at 7 the scene of operations I We must do something about that...",
-     "seconds": 9.8
-    },
-    {
-     "actor": "inspector-clay",
-     "verb": "stand",
-     "seconds": 107.0
-    },
-    {
-     "actor": "inspector-clay",
-     "verb": "enter",
-     "seconds": 12.2,
-     "to": [
-      975,
-      1780
-     ]
-    },
-    {
-     "actor": "tanna",
-     "verb": "stand",
-     "seconds": 31.9
-    },
-    {
-     "actor": "tanna",
-     "verb": "enter",
-     "seconds": 8.5,
-     "to": [
-      525,
-      1780
-     ]
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 26.2
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "He is close enough - Turn off your electrode gun. Tanna presses at the gun -- nothing happens.",
-     "seconds": 8.3
-    },
-    {
-     "actor": "tanna",
-     "verb": "stand",
-     "seconds": 12.0
-    },
-    {
-     "actor": "tanna",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "Stop him -- Tanna -- Stop him, you fool..... Tanna frantically works at the gun... Clay moves Close to Eros... Eros is trapped between the chair and the control board.....",
-     "seconds": 15.2
-    },
-    {
-     "actor": "inspector-clay",
-     "verb": "stand",
-     "seconds": 28.8
-    },
-    {
-     "actor": "inspector-clay",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "tanna",
-     "verb": "stand",
-     "seconds": 19.5
-    },
-    {
-     "actor": "tanna",
-     "verb": "use",
-     "seconds": 2.5
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 6.8
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "That was too close,",
-     "seconds": 2.9
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "stand",
-     "seconds": 50.6
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "say",
-     "text": "Bring the giant to the center, where I may get a better look.",
-     "seconds": 5.9
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "say",
-     "text": "Yes -- He is a fine specimen - Are they all this powerful on - planet Earth?",
-     "seconds": 7.0
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 12.9
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "This one is an exception, sir.",
-     "seconds": 3.7
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "stand",
-     "seconds": 3.7
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "say",
-     "text": "What are the other two. like?",
-     "seconds": 3.6
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 3.6
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "One is a girl thing -- the ether an old man thing.",
-     "seconds": 5.1
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "stand",
-     "seconds": 5.1
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "say",
-     "text": "An old ons you sag?",
-     "seconds": 2.9
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 2.9
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "Yes, Excellency.",
-     "seconds": 2.7
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "stand",
-     "seconds": 2.7
-    },
-    {
-     "actor": "the-ruler",
-     "verb": "say",
-     "text": "This gives me a plan... You may put this one away...",
-     "seconds": 5.3
-    },
-    {
-     "actor": "tanna",
-     "verb": "stand",
-     "seconds": 39.1
-    },
-    {
-     "actor": "tanna",
-     "verb": "say",
-     "text": "Whatever made it jam seems to have been cleared by the fall,",
-     "seconds": 5.8
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 11.1
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "Take him back to the ship. Tanna points the gun at Clay the whir comes, Clay moves forward toward her. She twirls him around until at his back. Clay moves forward, with Tanna behind him.",
-     "seconds": 16.3
-    },
-    {
-     "actor": "inspector-clay",
-     "verb": "stand",
-     "seconds": 62.7
-    },
-    {
-     "actor": "inspector-clay",
-     "verb": "walk",
-     "seconds": 12.2,
-     "to": [
-      1950,
-      1780
-     ]
-    },
-    {
-     "actor": "tanna",
-     "verb": "stand",
-     "seconds": 16.3
-    },
-    {
-     "actor": "tanna",
-     "verb": "walk",
-     "seconds": 8.5,
-     "to": [
-      -150,
-      1780
-     ]
-    }
-   ],
-   "captions": [
-    {
-     "text": "There is a whirring sound behind Eros",
-     "at": 102.8,
-     "seconds": 4.2,
-     "sound": true
-    },
-    {
-     "text": "Screams as his hands claw at the board",
-     "at": 143.7,
-     "seconds": 4.3,
-     "sound": true
-    }
-   ]
-  },
-  {
-   "id": "u37",
-   "title": "The Colonel's Visit",
-   "place": "u37",
-   "camera": {
-    "x": -57.5,
-    "y": 980.4,
-    "w": 1626.0
-   },
-   "pieces": [
-    {
-     "id": "place",
-     "use": "plan-9/settings/ranch-house",
+     "use": "plan-9/settings/cemetery-hill",
      "x": 100,
      "y": 1780
     },
     {
-     "id": "car",
-     "use": "plan-9/settings/police-sedan",
+     "id": "ship",
+     "use": "plan-9/settings/flying-saucer",
      "x": 1200,
      "y": 1780
     }
    ],
    "actors": {
-    "harper": {
-     "use": "plan-9/cast/lieutenant-harper"
-    },
-    "colonel-rance": {
-     "use": "plan-9/cast/colonel-edwards"
-    },
-    "kelton": {
-     "use": "plan-9/cast/officer-kelton"
-    },
-    "jeff": {
-     "use": "plan-9/cast/jeff-trent"
-    },
-    "paula": {
-     "use": "plan-9/cast/paula-trent"
+    "dracula-character": {
+     "use": "plan-9/cast/the-ghoul-man"
     }
    },
    "start": {
-    "harper": [
+    "dracula-character": [
      300,
-     1780
-    ],
-    "colonel-rance": [
-     480,
-     1780
-    ],
-    "kelton": [
-     660,
-     1780
-    ],
-    "jeff": [
-     840,
-     1780
-    ],
-    "paula": [
-     1020,
      1780
     ]
    },
    "actions": [
     {
-     "actor": "paula",
-     "verb": "sit",
-     "seconds": 2.0
-    },
-    {
-     "actor": "harper",
-     "verb": "walk",
-     "seconds": 5.7,
-     "to": [
-      -150,
-      1780
-     ]
-    },
-    {
-     "actor": "kelton",
-     "verb": "walk",
-     "seconds": 10.2,
-     "to": [
-      -150,
-      1780
-     ]
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "walk",
-     "seconds": 7.9,
-     "to": [
-      -150,
-      1780
-     ]
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "enter",
-     "seconds": 7.9,
-     "to": [
-      480,
-      1780
-     ]
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      840,
-      1780
-     ]
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 2.2
-    },
-    {
-     "actor": "harper",
-     "verb": "enter",
-     "seconds": 5.7,
-     "to": [
-      300,
-      1780
-     ]
-    },
-    {
-     "actor": "harper",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      660,
-      1780
-     ]
-    },
-    {
-     "actor": "jeff",
+     "actor": "dracula-character",
      "verb": "stand",
      "seconds": 1.0
     },
     {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 2.2
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "Mr. and Mrs. Trent -- This is Colonel Rance -- from Washington, -D.C.",
-     "seconds": 6.5
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 6.5
-    },
-    {
-     "actor": "colonel-rance",
+     "actor": "dracula-character",
      "verb": "stand",
      "seconds": 1.0
     },
     {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Good to know you both...",
-     "seconds": 3.3
-    },
-    {
-     "actor": "jeff",
-     "verb": "stand",
-     "seconds": 30.1
-    },
-    {
-     "actor": "jeff",
-     "verb": "say",
-     "text": "Hello....",
-     "seconds": 2.2
-    },
-    {
-     "actor": "paula",
-     "verb": "stand",
-     "seconds": 31.3
-    },
-    {
-     "actor": "paula",
-     "verb": "say",
-     "text": "Good afternoon, Colonel...",
-     "seconds": 3.4,
-     "to": "colonel-rance"
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 9.9
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "The Colonel has some questions he'd like to ask.",
-     "seconds": 5.0
-    },
-    {
-     "actor": "jeff",
-     "verb": "stand",
-     "seconds": 8.4
-    },
-    {
-     "actor": "jeff",
-     "verb": "say",
-     "text": "Questions of us... What about, Colonel?",
-     "seconds": 4.3,
-     "to": "colonel-rance"
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 14.9
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "May I sit down... ?",
-     "seconds": 2.9
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 7.2
-    },
-    {
-     "actor": "harper",
+     "actor": "dracula-character",
      "verb": "stand",
      "seconds": 1.0
     },
     {
-     "actor": "colonel-rance",
+     "actor": "dracula-character",
      "verb": "stand",
      "seconds": 1.0
     },
     {
-     "actor": "jeff",
-     "verb": "stand",
-     "seconds": 2.9
-    },
-    {
-     "actor": "jeff",
-     "verb": "sit",
-     "seconds": 2.0
-    },
-    {
-     "actor": "paula",
-     "verb": "stand",
-     "seconds": 12.2
-    },
-    {
-     "actor": "paula",
-     "verb": "sit",
-     "seconds": 2.0
-    },
-    {
-     "actor": "colonel-rance",
+     "actor": "dracula-character",
      "verb": "stand",
      "seconds": 1.0
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "My questions will deal with your strange experiences of the other night -- and of , your saucer sighting....",
-     "seconds": 9.3
     }
    ],
    "card": {
-    "title": "Colonel Rance reaches San Fernando and goes with Harper to",
+    "title": "Eros is told to prove his plan or lose it. Harper brings the",
     "lines": [
-     "the home of Jeff and Paula."
+     "Colonel to question Jeff and Paula."
     ],
-    "seconds": 7.7
+    "seconds": 8.4
    }
   },
   {
@@ -3290,7 +3324,7 @@
     "harper": {
      "use": "plan-9/cast/lieutenant-harper"
     },
-    "colonel-rance": {
+    "colonel-edwards": {
      "use": "plan-9/cast/colonel-edwards"
     },
     "jeff": {
@@ -3311,7 +3345,7 @@
      300,
      1780
     ],
-    "colonel-rance": [
+    "colonel-edwards": [
      450,
      1780
     ],
@@ -3334,73 +3368,40 @@
    },
    "actions": [
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
      "text": "This is the most fantastic story I've ever heard.",
      "seconds": 5.0
     },
     {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 5.0
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
      "actor": "jeff",
      "verb": "stand",
      "seconds": 5.0
     },
     {
      "actor": "jeff",
-     "verb": "say",
-     "text": "It's all true,",
-     "seconds": 2.5
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 2.5
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "That's the fantastic part.",
-     "seconds": 3.4
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 10.9
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "We we found a lot of suspicious things out in the cemetery -- then again nothing to base a fact of suspicion on... Say, do you hear anything? They all listen.",
-     "seconds": 14.3
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 14.3
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "jeff",
-     "verb": "stand",
-     "seconds": 17.7
-    },
-    {
-     "actor": "jeff",
      "verb": "stand",
      "seconds": 1.0
     },
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 25.2
+     "seconds": 5.0
     },
     {
      "actor": "paula",
@@ -3409,95 +3410,105 @@
     },
     {
      "actor": "jeff",
+     "verb": "say",
+     "text": "And every word of it's true, too.",
+     "seconds": 3.9
+    },
+    {
+     "actor": "jeff",
      "verb": "stand",
      "seconds": 1.0
     },
     {
-     "actor": "jeff",
-     "verb": "say",
-     "text": "There is something....",
-     "seconds": 3.1
-    },
-    {
-     "actor": "harper",
+     "actor": "colonel-edwards",
      "verb": "stand",
-     "seconds": 4.1
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "See anything out there, Kelton?",
-     "seconds": 3.8,
-     "offstage": "right"
-    },
-    {
-     "actor": "kelton",
-     "verb": "stand",
-     "seconds": 34.1
-    },
-    {
-     "actor": "kelton",
-     "verb": "say",
-     "text": "It's too dark, Lieutenant....",
-     "seconds": 3.6
-    },
-    {
-     "actor": "kelton",
-     "verb": "say",
-     "text": "But something's started \u201cstinking awful bad....",
      "seconds": 4.9
     },
     {
-     "actor": "kelton",
-     "verb": "stand",
-     "seconds": 12.2
-    },
-    {
-     "actor": "kelton",
-     "verb": "stand",
-     "seconds": 1.0
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "That's the fantastic part of it.",
+     "seconds": 3.8
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 20.7
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 28.6
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 1.0
+     "seconds": 8.7
     },
     {
      "actor": "harper",
      "verb": "say",
-     "text": "Let's go..... They run off,",
+     "text": "We found a lot of suspicious things out in that cemetery. Then again, didn't find anything to base a fact or suspicion on. Hey, do you hear anything. You see anything out there Kelton?",
+     "seconds": 16.1
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 30.8
+    },
+    {
+     "actor": "kelton",
+     "verb": "say",
+     "text": "Too dark, Lieutenant. But something's started stinking awful bad.",
+     "seconds": 6.2
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 6.2
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 22.3
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 27.1
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "There's something out there.",
      "seconds": 3.5
     },
     {
-     "actor": "paula",
+     "actor": "colonel-edwards",
      "verb": "stand",
-     "seconds": 33.1
+     "seconds": 3.5
     },
     {
-     "actor": "paula",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "It's -- the one -- the other night.",
-     "seconds": 4.0
+     "text": "What do you make of that?",
+     "seconds": 3.3
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 4.0
+     "seconds": 6.8
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "You got me! It didn't look that way a minute ago. Oh, in the excitement I forgot all about Kelton. Oh, he'll be all right in a few minutes.",
+     "seconds": 11.5
     },
     {
      "actor": "harper",
@@ -3505,19 +3516,19 @@
      "seconds": 1.0
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "stand",
-     "seconds": 7.5
+     "seconds": 11.5
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "stand",
      "seconds": 1.0
     },
     {
      "actor": "dracula-character",
      "verb": "stand",
-     "seconds": 63.3
+     "seconds": 56.3
     },
     {
      "actor": "dracula-character",
@@ -3530,53 +3541,20 @@
      "seconds": 1.0
     },
     {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "What do you make of that...?",
-     "seconds": 3.5
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 3.5
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "You got me... He didn't look this way a minute ago.",
-     "seconds": 5.2
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "In the excitement, I forgot all about Kelton ---- They run off, Harper in the lead,",
-     "seconds": 7.5
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 26.7
+     "seconds": 20.3
     },
     {
      "actor": "kelton",
      "verb": "say",
-     "text": "Did you see that thing? -- Did you get it?",
-     "seconds": 4.5
+     "text": "Did you see that thing? Did you get it?",
+     "seconds": 4.3
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 4.5
+     "seconds": 4.3
     },
     {
      "actor": "harper",
@@ -3592,48 +3570,26 @@
     {
      "actor": "kelton",
      "verb": "say",
-     "text": "What was it? I fired every bullet I had -- We didn't. fall.",
-     "seconds": 5.8
+     "text": "What was it? It didn't fall...I fired every bullet I had.",
+     "seconds": 5.6
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 5.8
+     "seconds": 5.6
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "harper",
      "verb": "say",
-     "text": "So did -- Whatever it was -- unless that bag of bones over there can - to-assemble itself and grow more skin it's out of the running now. Kelton sneaks a look around the front wheels toward the off scene object...",
-     "seconds": 18.2
+     "text": "So did I. I don't know what it was or what happened, but unless that bag of bones can reassemble itself, it's out of the running now.",
+     "seconds": 11.0
     }
-   ],
-   "captions": [
-    {
-     "text": "sound of the footsteps",
-     "at": 42.6,
-     "seconds": 3.1,
-     "sound": true
-    },
-    {
-     "text": "Harper's eyes search Kelton's scream jerks",
-     "at": 45.7,
-     "seconds": 4.5,
-     "sound": true
-    },
-    {
-     "text": "Paula screams the others jump to their feet",
-     "at": 50.2,
-     "seconds": 4.6,
-     "sound": true
-    }
-   ],
-   "card": {
-    "title": "As the couple describe what they saw, a saucer lands and",
-    "lines": [
-     "sends the old man out."
-    ],
-    "seconds": 7.2
-   }
+   ]
   },
   {
    "id": "u43",
@@ -3691,57 +3647,51 @@
     {
      "actor": "eros",
      "verb": "say",
-     "text": "They will discover our ship",
-     "seconds": 3.5
+     "text": "They'll discover our ship soon.",
+     "seconds": 3.8
     },
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 3.5
+     "seconds": 3.8
     },
     {
      "actor": "tanna",
      "verb": "say",
-     "text": "You are going to let them find us? 2",
-     "seconds": 4.1
+     "text": "You going to let them find us?",
+     "seconds": 3.7
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 4.1
+     "seconds": 3.7
     },
     {
      "actor": "eros",
      "verb": "say",
-     "text": "is the only way, These are the same men who have been so close -- so often -- They must be halted before they can inform others about us,",
-     "seconds": 11.3
-    },
-    {
-     "actor": "tanna",
-     "verb": "stand",
-     "seconds": 11.3
-    },
-    {
-     "actor": "tanna",
-     "verb": "say",
-     "text": "There were others in the Car.",
-     "seconds": 3.6
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 3.6
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "They will be taken too... See -- Already they are leaving the grave -- heading this way... Let us hook to those left at the vehicle, . Harper, the Colonel and Jeff, on the Television Screen, are seen so leave the grave and are heading toward camera ; Eros turns a dial on the control board, The picture on the television",
-     "seconds": 27.3
+     "text": "It's the only way. These are the same men who have been so close so often. They must be halted before they can inform others about us.",
+     "seconds": 11.1
     },
     {
      "actor": "eros",
      "verb": "stand",
      "seconds": 1.0
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 12.1
+    },
+    {
+     "actor": "tanna",
+     "verb": "say",
+     "text": "But there were others in the car!",
+     "seconds": 3.9
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3.9
     },
     {
      "actor": "eros",
@@ -3751,13 +3701,13 @@
     {
      "actor": "eros",
      "verb": "say",
-     "text": "Send the big one for the girl and the other policeman,",
-     "seconds": 5.4
+     "text": "They'll be taken too. Send the big one to get the girl and the policeman. I'll turn on the dictorobitary so we may converse with them.",
+     "seconds": 11.1
     },
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 34.7
+     "seconds": 12.1
     },
     {
      "actor": "tanna",
@@ -3767,7 +3717,7 @@
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 63.5
+     "seconds": 36.6
     },
     {
      "actor": "inspector-clay",
@@ -3777,34 +3727,26 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 5.3
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
      "seconds": 1.0
     },
     {
      "actor": "eros",
      "verb": "say",
-     "text": "A moment or two more, then we will turn on the force field to light up the ship.",
-     "seconds": 7.3
-    }
-   ],
-   "captions": [
+     "text": "A moment or two more, and you will be the first live Earth people ever to enter a celestial ship.",
+     "seconds": 8.5
+    },
     {
-     "text": "is the whirring sound of the electrode",
-     "at": 59.2,
-     "seconds": 4.3,
-     "sound": true
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 1.0
     }
    ],
    "card": {
-    "title": "The group drives to the cemetery. Paula waits with Officer",
+    "title": "The group drives to the cemetery. Paula waits with Kelton",
     "lines": [
-     "Kelton while the others search."
+     "while the men examine Clay's broken grave."
     ],
-    "seconds": 8.0
+    "seconds": 8.7
    }
   },
   {
@@ -3855,6 +3797,17 @@
      "seconds": 1.0
     },
     {
+     "actor": "kelton",
+     "verb": "say",
+     "text": "Ahh...ahhhhhhhh!",
+     "seconds": 2.7
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3.7
+    },
+    {
      "actor": "inspector-clay",
      "verb": "stand",
      "seconds": 1.0
@@ -3872,6 +3825,23 @@
      "actor": "kelton",
      "verb": "stand",
      "seconds": 1.0
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 4.5
+    },
+    {
+     "actor": "kelton",
+     "verb": "say",
+     "text": "Aaaaaaaaaaaaaaaaaaaahhhhhhhhh!",
+     "seconds": 3.7,
+     "offstage": "right"
+    },
+    {
+     "actor": "inspector-clay",
+     "verb": "stand",
+     "seconds": 3.7
     },
     {
      "actor": "inspector-clay",
@@ -3926,7 +3896,7 @@
     "harper": {
      "use": "plan-9/cast/lieutenant-harper"
     },
-    "colonel-rance": {
+    "colonel-edwards": {
      "use": "plan-9/cast/colonel-edwards"
     },
     "jeff": {
@@ -3946,7 +3916,7 @@
      660,
      1780
     ],
-    "colonel-rance": [
+    "colonel-edwards": [
      840,
      1780
     ],
@@ -3967,15 +3937,31 @@
      "seconds": 1.0
     },
     {
-     "actor": "eros",
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "harper",
      "verb": "say",
-     "text": "They are just outside. Let them investigate a moment before we put down the ramp.",
-     "seconds": 7.3
+     "text": "Wow...boy, how could anything that big hide for so long a time?",
+     "seconds": 6.0
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 7.0
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "Never heard metal sound like that before. What do you see?",
+     "seconds": 5.7
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 8.3
+     "seconds": 12.7
     },
     {
      "actor": "jeff",
@@ -3985,7 +3971,7 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 8.3
+     "seconds": 5.7
     },
     {
      "actor": "harper",
@@ -3993,52 +3979,36 @@
      "seconds": 1.0
     },
     {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 8.3
-    },
-    {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "stand",
      "seconds": 1.0
     },
     {
-     "actor": "jeff",
-     "verb": "say",
-     "text": "Wow...,",
-     "seconds": 2.0
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 2.0
-    },
-    {
      "actor": "harper",
      "verb": "say",
-     "text": "How can anything that big hide for so long a time?",
-     "seconds": 5.1
+     "text": "Only my reflection. Must be some kind of one-way glass.",
+     "seconds": 5.5
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "stand",
-     "seconds": 7.1
+     "seconds": 5.5
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "stand",
      "seconds": 1.0
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "Never heard of a metal sound like that before. Harper, gun in hand ready, moves to the front of the ship, near the front windows... The Colones\u2019 looks to him,",
-     "seconds": 14.3
+     "text": "How do you get into this thing?",
+     "seconds": 3.8
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 15.3
+     "seconds": 4.8
     },
     {
      "actor": "harper",
@@ -4050,48 +4020,26 @@
      ]
     },
     {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 4.5
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Can you see anything?",
-     "seconds": 3.0
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 3.0
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "Only my reflection... Must be some kind of one-way glass...",
-     "seconds": 5.8
-    },
-    {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 33.7
+     "seconds": 14.8
     },
     {
      "actor": "jeff",
      "verb": "say",
-     "text": "I'm not sure I want to find one,",
+     "text": "I'm not sure I want to find out.",
      "seconds": 3.8
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 40.5
+     "seconds": 31.3
     },
     {
      "actor": "eros",
      "verb": "say",
-     "text": "We can let them in now.",
-     "seconds": 3.2
+     "text": "They're just outside. You can open the outer hatch now.",
+     "seconds": 5.5
     },
     {
      "actor": "eros",
@@ -4099,176 +4047,99 @@
      "seconds": 1.0
     },
     {
-     "actor": "colonel-rance",
+     "actor": "harper",
      "verb": "stand",
-     "seconds": 12.8
+     "seconds": 10.3
     },
     {
-     "actor": "colonel-rance",
+     "actor": "harper",
+     "verb": "say",
+     "text": "Look out!",
+     "seconds": 2.2
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 17.0
+    },
+    {
+     "actor": "colonel-edwards",
      "verb": "stand",
      "seconds": 1.0
     },
     {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 8.0
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "Look out.....",
-     "seconds": 2.5
-    },
-    {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 6.7
+     "seconds": 9.7
     },
     {
      "actor": "jeff",
      "verb": "say",
-     "text": "Are we going in that thing?",
-     "seconds": 3.5
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 6.0
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "That's what I'm here for,",
+     "text": "You goin' in that thing?",
      "seconds": 3.3
     },
     {
-     "actor": "jeff",
+     "actor": "colonel-edwards",
      "verb": "stand",
      "seconds": 3.3
     },
     {
-     "actor": "jeff",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "The way these ships seem to speed around --- We might just get in there and off it",
-     "seconds": 7.4
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 7.4
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "That's the chance I've got to take,",
-     "seconds": 4.0
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 18.2
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "Well I'm game I took a chance in those early airplanes -- might just as well take a look inside one of these things....",
-     "seconds": 10.0
-    },
-    {
-     "actor": "jeff",
-     "verb": "stand",
-     "seconds": 14.0
-    },
-    {
-     "actor": "jeff",
-     "verb": "say",
-     "text": "If something should go wrong? What would happen to Paula?",
-     "seconds": 5.6
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 15.6
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "i'm married too, Mr. Trent... Maybe if you had heard the recordings I did... Maybe then you'd see better what we're faced with... Not only your wife, or my wife... But a whole world of Wives...",
-     "seconds": 16.8
-    },
-    {
-     "actor": "jeff",
-     "verb": "stand",
-     "seconds": 16.8
-    },
-    {
-     "actor": "jeff",
-     "verb": "say",
-     "text": "I was being a little selfish... Well -- Shall we do it...?",
-     "seconds": 5.7
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 5.7
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Keep your gun handy.",
-     "seconds": 3.0
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 31.1
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "Guns haven't been of much help before.",
-     "seconds": 4.3
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 4.3
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Keep it ready anyway.",
-     "seconds": 3.0
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 3.0
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "Try to get it away from me.",
+     "text": "That's what we're here for.",
      "seconds": 3.5
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 13.8
+     "seconds": 3.5
     },
     {
      "actor": "jeff",
      "verb": "say",
-     "text": "1 promise you one thing... If a little green man pops out at me, I'm shooting first and asking questions later.... - The three men enter the space ship. The ramp starts up behind them as soon as the last, Jeff, is off the steps.",
-     "seconds": 19.3
+     "text": "I don't know, the way these things speed around we might just get in there and pft! Off it goes.",
+     "seconds": 8.4
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "stand",
-     "seconds": 22.8
+     "seconds": 8.4
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "That's a chance we take.",
+     "seconds": 3.3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 19.5
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Well, I took a chance on those earlier airplanes. Might just as well see what the inside of one of these looks like. Got your guns ready?",
+     "seconds": 11.3
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 14.6
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "I tell you one thing, if a little green man jumps out at me I'm shooting first and asking questions later.",
+     "seconds": 9.1
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 20.4
+    },
+    {
+     "actor": "colonel-edwards",
      "verb": "enter",
      "seconds": 1.0,
      "to": [
@@ -4279,7 +4150,7 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 19.3
+     "seconds": 9.1
     },
     {
      "actor": "harper",
@@ -4299,7 +4170,14 @@
       1780
      ]
     }
-   ]
+   ],
+   "card": {
+    "title": "Unaware of the attack, the men spot a glow beyond the knoll",
+    "lines": [
+     "and walk toward it."
+    ],
+    "seconds": 7.2
+   }
   },
   {
    "id": "u47",
@@ -4328,7 +4206,7 @@
     "harper": {
      "use": "plan-9/cast/lieutenant-harper"
     },
-    "colonel-rance": {
+    "colonel-edwards": {
      "use": "plan-9/cast/colonel-edwards"
     },
     "jeff": {
@@ -4348,7 +4226,7 @@
      -150,
      1780
     ],
-    "colonel-rance": [
+    "colonel-edwards": [
      -150,
      1780
     ],
@@ -4359,31 +4237,20 @@
    },
    "actions": [
     {
-     "actor": "eros",
-     "verb": "say",
-     "text": "They are in the vacuum chamber now. It will take them only a moment to become used to our pressure....",
-     "seconds": 8.8
-    },
-    {
-     "actor": "tanna",
-     "verb": "stand",
-     "seconds": 8.8
-    },
-    {
      "actor": "tanna",
      "verb": "say",
-     "text": "Will we have to kill them?",
-     "seconds": 3.4
+     "text": "They're in the outer chamber now. Eros, do we have to kill them?",
+     "seconds": 6.1
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3.4
+     "seconds": 6.1
     },
     {
      "actor": "eros",
      "verb": "say",
-     "text": "Yes....",
+     "text": "Yes.",
      "seconds": 2.0
     },
     {
@@ -4394,47 +4261,31 @@
     {
      "actor": "tanna",
      "verb": "say",
-     "text": "It seems such a waste....",
-     "seconds": 3.3
+     "text": "It seems such a waste.",
+     "seconds": 3.1
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3.3
+     "seconds": 3.1
     },
     {
      "actor": "eros",
      "verb": "say",
-     "text": "Would it be better to kill a few or, with their meddling, permit them to destroy the whole Universe?",
-     "seconds": 8.7
+     "text": "Well wouldn't it be better to kill a few now than, with their meddling, permit them to destroy the entire universe?",
+     "seconds": 9.8
     },
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 8.7
+     "seconds": 9.8
     },
     {
      "actor": "tanna",
      "verb": "say",
-     "text": "You are always right, Eros.",
-     "seconds": 3.5,
+     "text": "You're always right, Eros.",
+     "seconds": 3.4,
      "to": "eros"
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 3.5
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "Of course -- But those are the words of the Ruler -- Not of my origin... Now we can let them in...",
-     "seconds": 8.5
-    },
-    {
-     "actor": "tanna",
-     "verb": "stand",
-     "seconds": 8.5
     },
     {
      "actor": "tanna",
@@ -4442,12 +4293,23 @@
      "seconds": 2.5
     },
     {
-     "actor": "colonel-rance",
+     "actor": "eros",
      "verb": "stand",
-     "seconds": 38.2
+     "seconds": 5.9
     },
     {
-     "actor": "colonel-rance",
+     "actor": "eros",
+     "verb": "say",
+     "text": "Of course. But those are not my words, those are the words of the Ruler.",
+     "seconds": 6.7
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 33.6
+    },
+    {
+     "actor": "colonel-edwards",
      "verb": "enter",
      "seconds": 12.4,
      "to": [
@@ -4458,7 +4320,7 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 38.2
+     "seconds": 33.6
     },
     {
      "actor": "harper",
@@ -4472,7 +4334,7 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 38.2
+     "seconds": 33.6
     },
     {
      "actor": "jeff",
@@ -4491,57 +4353,73 @@
     {
      "actor": "harper",
      "verb": "say",
-     "text": "You two just stay where you're at.",
-     "seconds": 4.0
+     "text": "Now you two stay right where you're at.",
+     "seconds": 4.3
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 16.4
+     "seconds": 16.7
     },
     {
      "actor": "eros",
      "verb": "say",
-     "text": "We will do as you command -- for the moment.",
-     "seconds": 4.7
+     "text": "We will do as you command. For the moment.",
+     "seconds": 4.5
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 4.7
+     "seconds": 4.5
     },
     {
      "actor": "harper",
      "verb": "say",
-     "text": "No \"for the moment\" about it... You just do as I tell you. The three men move forward, dii .",
-     "seconds": 8.1
+     "text": "No for the moment about it. You just do as I tell you.",
+     "seconds": 5.4
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 8.1
+     "seconds": 5.4
     },
     {
      "actor": "eros",
      "verb": "say",
-     "text": "You do not need guns.",
-     "seconds": 3.0
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "They would be of no use to you, now,",
-     "seconds": 4.1
+     "text": "You do not need guns. They would be of no use to you now.",
+     "seconds": 5.6
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 7.1
+     "seconds": 5.6
     },
     {
      "actor": "harper",
      "verb": "say",
-     "text": "They've been mighty useful on flesh and blood before -- and you look like you've got a lot of both.",
+     "text": "They've been mighty useful before on flesh and blood, and you two look like you've got a lot of both.",
+     "seconds": 8.8
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 8.8
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "True, they would be effective upon us. If you were to have the opportunity to use them...",
+     "seconds": 7.9
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 37.2
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Mister, if you don't get away from that control board I'll show you just how effective they can be.",
      "seconds": 8.6
     },
     {
@@ -4552,35 +4430,13 @@
     {
      "actor": "eros",
      "verb": "say",
-     "text": "True -- they would be . effective upon us If I you would have the ; DO opportunity to use them.",
-     "seconds": 8.3
-    },
-    {
-     "actor": "jeff",
-     "verb": "stand",
-     "seconds": 41.5
-    },
-    {
-     "actor": "jeff",
-     "verb": "say",
-     "text": "Mister -- If you don't move away from that control board, you'll find out just how effective they can be....",
-     "seconds": 9.3
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 9.3
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "Shall we talk now -- or wait -- Your friends will be here shortly.....",
-     "seconds": 6.5
+     "text": "Shall we talk now, or wait?`Your friends will be here shortly.",
+     "seconds": 6.0
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 24.1
+     "seconds": 22.5
     },
     {
      "actor": "harper",
@@ -4602,40 +4458,13 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 12.7
+     "seconds": 12.2
     },
     {
      "actor": "jeff",
      "verb": "say",
-     "text": "If you've done anything to Paula...",
-     "seconds": 4.0
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 7.7
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "Take it easy, Mr. Trent.",
-     "seconds": 3.3
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 7.3
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "I assure you, no harm has come to her... Would you like to see? . Eros reaches for a dial on the switchboard...",
-     "seconds": 9.5
-    },
-    {
-     "actor": "jeff",
-     "verb": "stand",
-     "seconds": 12.8
+     "text": "If you've done anything to Paula...!",
+     "seconds": 4.1
     },
     {
      "actor": "jeff",
@@ -4643,10 +4472,240 @@
      "seconds": 1.0
     },
     {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 62.4
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "Take it easy Mr. Trent.",
+     "seconds": 3.2
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 8.3
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "Oh I assure you, no harm has come to her. Would you like to see?",
+     "seconds": 6.1
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 10.3
+    },
+    {
      "actor": "jeff",
      "verb": "say",
-     "text": "Try that again and I won't aim at the board.",
-     "seconds": 4.7
+     "text": "Next time you try that I won't aim at the board.",
+     "seconds": 5.0
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 5.0
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "You're a headstrong young man. I was only going to turn on the televisor so you could see her movements.",
+     "seconds": 9.0
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 33.1
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Go ahead, my friend, but move very carefully.",
+     "seconds": 4.8
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 4.8
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "She's only fainted.",
+     "seconds": 2.9
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 16.7
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "You fiend!",
+     "seconds": 2.3
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 2.3
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "I? A fiend? I am a soldier of our planet! I? A fiend? We did not come here as enemies. We came only with friendly intentions. To talk. To ask your aid.",
+     "seconds": 13.8
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 44.9
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "Our aid?",
+     "seconds": 2.1
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 2.1
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "Yes. Your aid for the whole universe. But your governments of Earth refused even to accept our existence. Even though you've seen us, heard our messages, you still refused to accept us.",
+     "seconds": 16.2
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 16.2
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "Why is it so important that you want to contact the governments of our Earth?",
+     "seconds": 7.0
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 7.0
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "Because of death. Because all you of Earth are idiots!",
+     "seconds": 5.4
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 44.5
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Now you just hold on, Buster.",
+     "seconds": 3.6
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3.6
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "No you hold on. First was your firecracker, a harmless explosive. Then your handgrenade. They began to kill your own people a few at a time. Then the bomb, then a larger bomb. Many people are killed at one time. Then your scientists stumbled upon the atom bomb. Split the atom. Then the hydrogen bomb, where you actually explode the air itself. Now you brings the destruction of the entire universe, served by our sun. The only explosion left is the solaronite.",
+     "seconds": 38.8
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 47.8
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "Why there's no such thing.",
+     "seconds": 3.4
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3.4
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "Perhaps to you. But we've known it for centuries. Your scientists will stumble upon it as they have all the others. But the juvenile minds you possess will not comprehend its strength, until it's too late.",
+     "seconds": 17.6
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 17.6
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "You're way above our heads.",
+     "seconds": 3.5
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3.5
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "The solaronite is a way to explode the actual particles of sunlight.",
+     "seconds": 6.4
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 6.4
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "Why that's impossible.",
+     "seconds": 3.1
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 3.1
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "Even now, your scientists are working on a way to harness the sun's rays. The rays of sunlight are minute particles. Is it so far from your imagination they cannot do as I have suggested?",
+     "seconds": 16.3
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 16.3
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "Why a particle of sunlight can't even be seen or measured.",
+     "seconds": 5.7
     },
     {
      "actor": "eros",
@@ -4656,183 +4715,13 @@
     {
      "actor": "eros",
      "verb": "say",
-     "text": "You are a headstrong young Mane... I was only going to show you her movements on the televisor.",
-     "seconds": 8.3
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 23.5
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "Go ahead -- but move carefully, friend,",
-     "seconds": 4.3
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 4.3
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 98.9
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Our aid... 7?",
-     "seconds": 2.5
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Why was it so important to contact the different governments of Barth?",
-     "seconds": 6.5
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 9.0
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "..They began to kill your\u2019 own people a few at a time... Then the bomb... Then a larger bomb --- many people are killed at one time....",
-     "seconds": 11.2,
-     "offstage": "right"
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "Then your scientists developed the atom bomb -- Split the atoms -- then the hydrogen bomb where you actually explode the air itself... Now you can.... Space 89",
-     "seconds": 14.3,
-     "offstage": "right"
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "destroy whole cities of people in one big explosion...",
-     "seconds": 5.4,
-     "offstage": "right"
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "The only explosion eft",
-     "seconds": 3.1
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 34.0
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "There- is no such thing.",
-     "seconds": 3.3
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 3.3
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "Perhaps to you but we have known of it for centuries... Your scientists will stumble upon it as they did all the others -- and the juvenile 3 minis you possess will not comprehend its strength until it is too late...",
-     "seconds": 19.8
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 19.8
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "You're way above our heads,",
-     "seconds": 3.5
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Space",
-     "seconds": 2.0
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 5.5
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "The Solaronite is a way to ' explode the actual particles of sunlight.",
-     "seconds": 6.5
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 6.5
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Impossible,",
-     "seconds": 2.3
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 2.3
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "Even now, your scientists are working on a way to harness the sun's rays",
-     "seconds": 6.7
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 6.7
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Why -- Why A particle of . sunlight can't even be seen -- measured...",
-     "seconds": 6.5
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 6.5
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "Can you see -- measure a : an atom? 3 (pause) Yet: -- you can explode one... A ray of sunlight is made up of many atoms...",
-     "seconds": 10.3
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "Stronger -- You see -- You see -a Your stupid minds --- Stupid --- Stupids...",
-     "seconds": 7.0
+     "text": "Can you see or measure an atom? Yet you can explode one. A ray of sunlight is made up many atoms.",
+     "seconds": 8.5
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 124.5
+     "seconds": 103.3
     },
     {
      "actor": "jeff",
@@ -4842,88 +4731,112 @@
     {
      "actor": "jeff",
      "verb": "say",
-     "text": "That's all I'm takin! from you...",
-     "seconds": 3.9
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 118.8
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "Get back here, you fool...",
-     "seconds": 3.4
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 27.6
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Calm down, Jeff... Let him finish...",
-     "seconds": 4.1,
-     "to": "jeff"
+     "text": "So what if we do developed this solaronite bomb? We'd be even a stronger nation than now.",
+     "seconds": 7.9
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 14.4
+     "seconds": 10.9
     },
     {
      "actor": "eros",
      "verb": "say",
-     "text": "It is because.of men like you that all must be destroyed. Headstrong, violent, no use of the mind God gave you,...",
-     "seconds": 9.7
+     "text": "Stronger. You see? You see? Your stupid minds...stupid! Stupid!!",
+     "seconds": 6.1
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 17.2
+     "seconds": 6.1
     },
     {
      "actor": "jeff",
      "verb": "say",
-     "text": "You talk of God... ?",
-     "seconds": 3.0
+     "text": "That's all I'm taking from you!",
+     "seconds": 3.8
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 177.4
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Get back here you jerk! Let him finish.",
+     "seconds": 4.3
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 3.0
+     "seconds": 8.1
     },
     {
      "actor": "eros",
      "verb": "say",
-     "text": "You also think it inconceivable we might think of God...",
-     "seconds": 5.5
+     "text": "It's because of men like you that all must be destroyed. Headstrong, violent! No use of the mind God gave you.",
+     "seconds": 9.4
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 13.7
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "You talk of God?",
+     "seconds": 2.7
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 2.7
     },
     {
      "actor": "eros",
      "verb": "say",
-     "text": "i'll explain it simply....",
-     "seconds": 3.4
+     "text": "You also think it impossible that we, too, might think of God? You, who wear the uniform of your country. You see, I wear the uniform of my country. Yes, we've had to use drastic means to get to you, but you left us no alternative. When you have the solaronite, you have nothing. Nor, does the universe.",
+     "seconds": 26.0
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 71.7
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "You speak of solaronite, but just what is it?",
+     "seconds": 4.8
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 4.8
     },
     {
      "actor": "eros",
      "verb": "say",
-     "text": "fake a can of gasoline... Say this can of gasoline is the sun... Spread a thin line of it.to a ball representing the Earth... The gasoline represents the sunlight -- : the sun particles Here we",
-     "seconds": 16.8
+     "text": "Take a can of your gasoline. Say this can of gasoline is the sun. Now you spread a thin a line of it to a ball, representing the Earth. Now, the gasoline represents the sunlight, the sun particles. Here we saturate the ball with the gasoline, the sunlight. Then we put a flame to the ball. The flame will speedily travel around the Earth, back along the line of gasoline to can, or the sun itself. It will explode this source, and spread to every place that gasoline, or sunlight, touches. Explode the sunlight here, Gentlemen, and you explode the universe. Explode the sunlight here, and a chain reaction will occur, direct to the sun itself. And to all the planets that sunlight touches. To every planet in the universe. This why you must be stopped. This is why any means must be used to stop you. In a friendly manner, or as it seems, you want it.",
+     "seconds": 72.3
     },
     {
-     "actor": "eros",
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 115.2
+    },
+    {
+     "actor": "harper",
      "verb": "say",
-     "text": "I . (continuing) 3 his is why you must be Stopped,...... This is why any means must used to stop you.... In a friendly manner -- or as it seems you want it...",
-     "seconds": 14.3,
-     "offstage": "right"
+     "text": "He's mad.",
+     "seconds": 2.2
     },
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 286.8
+     "seconds": 409.7
     },
     {
      "actor": "tanna",
@@ -4937,18 +4850,24 @@
     {
      "actor": "tanna",
      "verb": "say",
-     "text": "Is it mad that you destroy other people to save yourselves...? You have done this... Is it mad that one country destroys another to save themselves...? You have also done this... How, then, is 1t mad that one planet must destroy another who threatens them....",
-     "seconds": 22.9
+     "text": "Mad? Is it mad that you destroy other people to save yourselves? You have done this. Is it mad that one country must destroy another to save themselves? You have also done this. How then is it mad that one planet must destroy another that threatens the very existence-",
+     "seconds": 23.5
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 27.4
+     "seconds": 30.2
     },
     {
      "actor": "eros",
      "verb": "stand",
      "seconds": 1.0
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "That's enough!! In my land, women are for advancing the race, not for fighting man's battles. Life is not so expansive on my planet. We don't cling to it like you do. Our entire aim is for the development of our planet.",
+     "seconds": 18.6
     }
    ]
   },
@@ -4979,7 +4898,7 @@
     "harper": {
      "use": "plan-9/cast/lieutenant-harper"
     },
-    "colonel-rance": {
+    "colonel-edwards": {
      "use": "plan-9/cast/colonel-edwards"
     },
     "jeff": {
@@ -4999,7 +4918,7 @@
      660,
      1780
     ],
-    "colonel-rance": [
+    "colonel-edwards": [
      840,
      1780
     ],
@@ -5015,6 +4934,22 @@
      "seconds": 2.0
     },
     {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 2.0
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "Then one day it could all be gone, in one big puff of smoke and ball of fire. All that out there, the stars, the planets, all just an empty void.",
+     "seconds": 13.3
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 15.3
+    },
+    {
      "actor": "harper",
      "verb": "stand",
      "seconds": 1.0
@@ -5022,81 +4957,81 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "Then one day it could all be gone. In one big puff of smoke and ball of fire -- All that out there, the stars, the planets, all just an empty void....",
-     "seconds": 13.7
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 14.7
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "You two better come along with use",
-     "seconds": 4.0
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 4.0
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "harper",
-     "verb": "say",
-     "text": "To the police station... Eros suddenly bursts out with laughter. When he stops, he faces Harper directly.",
-     "seconds": 9.0
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 9.0
-    },
-    {
-     "actor": "eros",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "It seems you believe you have the upper hand -- Look out of that window. \u2018The three look to each other for a long moment, then Jeff moves to look out of the window.",
-     "seconds": 14.7
+     "seconds": 15.3
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 44.4
+     "seconds": 1.0
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 15.3
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "You two had better come along with us.",
+     "seconds": 4.3
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 4.3
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "Come with you? Where?",
+     "seconds": 3.0
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 4.0
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "The police station.",
+     "seconds": 2.9
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 2.9
+    },
+    {
+     "actor": "eros",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "eros",
+     "verb": "say",
+     "text": "Aaaaahahahahahahahahaha! So it seems you think you have the upper hand. Look out there.",
+     "seconds": 7.8
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 20.0
     },
     {
      "actor": "jeff",
@@ -5108,6 +5043,23 @@
      ]
     },
     {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 13.3
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Jeff.",
+     "seconds": 2.0,
+     "to": "jeff"
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 2.0
+    },
+    {
      "actor": "jeff",
      "verb": "stand",
      "seconds": 1.0
@@ -5115,21 +5067,21 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 5.5
+     "seconds": 7.5
     },
     {
      "actor": "eros",
      "verb": "say",
-     "text": "She is unharmed -- But he would Kill in seconds if I so choose. The electrode current which controls him has been turned off.",
-     "seconds": 10.5
+     "text": "She is unharmed, but he would kill in seconds if I so choose.",
+     "seconds": 5.9
     }
    ],
    "card": {
-    "title": "Outside, Officer Larry finds Kelton hurt, and the two set",
+    "title": "Officer Larry finds Kelton injured and learns that Clay has",
     "lines": [
-     "off to find the others."
+     "carried Paula away."
     ],
-    "seconds": 7.3
+    "seconds": 7.2
    }
   },
   {
@@ -5203,8 +5155,8 @@
     {
      "actor": "larry",
      "verb": "say",
-     "text": "Holy cow... Both are looking off scene, eyes wide.",
-     "seconds": 5.1
+     "text": "Holy cow! Look there. It's Clay all right, there's no mistaking that.",
+     "seconds": 6.5
     },
     {
      "actor": "larry",
@@ -5212,9 +5164,20 @@
      "seconds": 1.0
     },
     {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 7.5
+    },
+    {
+     "actor": "kelton",
+     "verb": "say",
+     "text": "And he's got Mrs. Trent!",
+     "seconds": 3.3
+    },
+    {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 9.6
+     "seconds": 15.3
     },
     {
      "actor": "inspector-clay",
@@ -5223,41 +5186,24 @@
     },
     {
      "actor": "larry",
-     "verb": "say",
-     "text": "It's Clay alright -- There's . no mistaking that...",
-     "seconds": 5.2
-    },
-    {
-     "actor": "kelton",
      "verb": "stand",
-     "seconds": 11.3
-    },
-    {
-     "actor": "kelton",
-     "verb": "say",
-     "text": "Hets got Mrs, Trent,",
-     "seconds": 3.0
-    },
-    {
-     "actor": "larry",
-     "verb": "stand",
-     "seconds": 3.0
+     "seconds": 4.3
     },
     {
      "actor": "larry",
      "verb": "say",
-     "text": "Get your gun ready...",
-     "seconds": 3.0
+     "text": "Get your gun ready.",
+     "seconds": 2.9
     },
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 3.0
+     "seconds": 3.9
     },
     {
      "actor": "kelton",
      "verb": "say",
-     "text": "From all I've seen tonight, guns won't be any good. Clay is dead -- We buried him -- How are we going to kill someone who is already dead... Dead -- Yet there he stands -- The other one, earlier, I erupted a full clip into...",
+     "text": "From all I've seen tonight guns won't do any good. Clay is dead, and we buried him. How are we going to kill somebody that's already dead? Dead! And yet there he stands! That other one earlier I emptied a full clip into him .",
      "seconds": 19.0
     },
     {
@@ -5268,24 +5214,8 @@
     {
      "actor": "larry",
      "verb": "say",
-     "text": "I'm seeing! it - that's the only reason I'm listening to you... Look I've got an idea... Hurt him or now we've got to try something. I'm going to sneak up behind him, - whop him over the head -- It ought to make him move come after me -- Even when Clay was alive he couldn't run fast enough to catch -- So when he does -- you grab mrs., Trent and run like lightning in the opposite direction,",
-     "seconds": 32.4
-    },
-    {
-     "actor": "kelton",
-     "verb": "stand",
-     "seconds": 32.4
-    },
-    {
-     "actor": "kelton",
-     "verb": "say",
-     "text": "Think- it'll work?",
-     "seconds": 2.8
-    },
-    {
-     "actor": "larry",
-     "verb": "stand",
-     "seconds": 2.8
+     "text": "I'm seeing it, that's the only reason I'm listening to you. Look, I've got an idea. Hurt him or not, we've got to try something. I'm going to sneak up behind him and whop him over the head. That oughta make him move. Follow me. Even when Clay was alive he couldn't run fast enough to catch me, so when he does, you grab Mrs. Trent and run like lightning in the opposite direction.",
+     "seconds": 33.0
     },
     {
      "actor": "larry",
@@ -5300,12 +5230,23 @@
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 2.0
+     "seconds": 35.0
     },
     {
      "actor": "kelton",
      "verb": "stand",
      "seconds": 1.0
+    },
+    {
+     "actor": "kelton",
+     "verb": "say",
+     "text": "Oh, you think it will work?",
+     "seconds": 3.5
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 3.5
     },
     {
      "actor": "larry",
@@ -5315,7 +5256,7 @@
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 65.4
+     "seconds": 61.4
     },
     {
      "actor": "inspector-clay",
@@ -5335,13 +5276,24 @@
     {
      "actor": "larry",
      "verb": "say",
-     "text": "Thought you said nothing would put him down? \u2014",
-     "seconds": 4.8
+     "text": "Know anything else to try?",
+     "seconds": 3.4
     },
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 86.3
+     "seconds": 83.6
+    },
+    {
+     "actor": "paula",
+     "verb": "say",
+     "text": "Oh, I'll be all right. Take care of the others.",
+     "seconds": 4.9
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 0.0
     }
    ]
   },
@@ -5375,7 +5327,7 @@
     "harper": {
      "use": "plan-9/cast/lieutenant-harper"
     },
-    "colonel-rance": {
+    "colonel-edwards": {
      "use": "plan-9/cast/colonel-edwards"
     },
     "larry": {
@@ -5402,7 +5354,7 @@
      684,
      1780
     ],
-    "colonel-rance": [
+    "colonel-edwards": [
      812,
      1780
     ],
@@ -5419,63 +5371,46 @@
     {
      "actor": "eros",
      "verb": "say",
-     "text": "Your men have felled the big one,",
-     "seconds": 3.9
-    },
-    {
-     "actor": "eros",
-     "verb": "say",
-     "text": "This could only happen because the electrode gun is off. He will walk again when I turn it on.",
-     "seconds": 8.3
+     "text": "Your men have felled the big one. This could only happen because the electrode ray is off. He'll walk again when I turn it on.",
+     "seconds": 10.5
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 12.2
+     "seconds": 10.5
     },
     {
      "actor": "harper",
      "verb": "say",
-     "text": "Hold it right there.",
+     "text": "Hold it, right there.",
      "seconds": 3.0
     },
     {
-     "actor": "kelton",
-     "verb": "stand",
-     "seconds": 15.2
-    },
-    {
-     "actor": "kelton",
-     "verb": "say",
-     "text": "Let's get out of here -- I don't like being this close .to him.",
-     "seconds": 6.0
-    },
-    {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 21.2
+     "seconds": 13.5
     },
     {
      "actor": "larry",
      "verb": "say",
-     "text": "Suppose the Lieutenant and the others are in there?",
-     "seconds": 5.2
-    },
-    {
-     "actor": "kelton",
-     "verb": "stand",
-     "seconds": 5.2
-    },
-    {
-     "actor": "kelton",
-     "verb": "say",
-     "text": "Supposing there are Martians, or something in there...?",
+     "text": "Suppose the Lieutenant and the others are in that thing!",
      "seconds": 5.5
     },
     {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 19.0
+    },
+    {
+     "actor": "kelton",
+     "verb": "say",
+     "text": "Well suppose there are martians or something in there!",
+     "seconds": 5.4
+    },
+    {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 5.5
+     "seconds": 5.4
     },
     {
      "actor": "larry",
@@ -5485,17 +5420,28 @@
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 31.9
+     "seconds": 24.4
     },
     {
      "actor": "jeff",
      "verb": "stand",
      "seconds": 1.0
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 11.9
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Come on, let's go.",
+     "seconds": 2.8
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 24.1
+     "seconds": 17.7
     },
     {
      "actor": "eros",
@@ -5503,9 +5449,20 @@
      "seconds": 1.0
     },
     {
-     "actor": "jeff",
+     "actor": "larry",
      "verb": "stand",
+     "seconds": 3.8
+    },
+    {
+     "actor": "larry",
+     "verb": "say",
+     "text": "Open up in there, open up!",
      "seconds": 3.4
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 7.2
     },
     {
      "actor": "jeff",
@@ -5513,36 +5470,52 @@
      "seconds": 2.5
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "stand",
-     "seconds": 38.8
+     "seconds": 35.1
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "say",
-     "text": "The ship's on fire - Get that door open.",
-     "seconds": 4.4
+     "text": "Get that door open.",
+     "seconds": 2.9
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 28.0
+     "seconds": 9.8
     },
     {
      "actor": "harper",
      "verb": "say",
-     "text": "I don't know one switch from another,",
-     "seconds": 4.2
+     "text": "Colonel I wouldn't know one switch from another.",
+     "seconds": 5.0
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "stand",
-     "seconds": 4.2
+     "seconds": 5.0
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "stand",
      "seconds": 1.0
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 44.0
+    },
+    {
+     "actor": "tanna",
+     "verb": "say",
+     "text": "Hold on Eros, I'll have the ship in the air in a minute!",
+     "seconds": 5.5
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 6.5
     },
     {
      "actor": "harper",
@@ -5552,17 +5525,36 @@
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 47.4
+     "seconds": 1.0
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 6.5
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "Get out of here, Jeff! The ship's on fire!",
+     "seconds": 4.5,
+     "to": "jeff"
     },
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 1.0
+     "seconds": 4.5
+    },
+    {
+     "actor": "tanna",
+     "verb": "say",
+     "text": "Eros! Eros everything's on fire! Hurry, wake up Eros! Eros, Eros, wake up, wake up! Eros! Eros wake up, Eros! God wake up!",
+     "seconds": 10.3,
+     "to": "eros"
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 14.3
+     "seconds": 30.2
     },
     {
      "actor": "jeff",
@@ -5572,21 +5564,7 @@
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 22.2
-    }
-   ],
-   "captions": [
-    {
-     "text": "sound of Larry's hammering",
-     "at": 32.9,
-     "seconds": 3.4,
-     "sound": true
-    },
-    {
-     "text": "is a whirring sound as if motors are started",
-     "at": 48.4,
-     "seconds": 4.7,
-     "sound": true
+     "seconds": 41.9
     }
    ]
   },
@@ -5623,7 +5601,7 @@
     "harper": {
      "use": "plan-9/cast/lieutenant-harper"
     },
-    "colonel-rance": {
+    "colonel-edwards": {
      "use": "plan-9/cast/colonel-edwards"
     },
     "larry": {
@@ -5646,7 +5624,7 @@
      600,
      1780
     ],
-    "colonel-rance": [
+    "colonel-edwards": [
      750,
      1780
     ],
@@ -5666,7 +5644,7 @@
      "seconds": 1.0
     },
     {
-     "actor": "colonel-rance",
+     "actor": "colonel-edwards",
      "verb": "stand",
      "seconds": 1.0
     },
@@ -5674,80 +5652,17 @@
      "actor": "jeff",
      "verb": "stand",
      "seconds": 1.0
-    },
-    {
-     "actor": "jeff",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "say",
-     "text": "Perhaps -- That one there til be others -- sooner or later...",
-     "seconds": 5.9
-    },
-    {
-     "actor": "larry",
-     "verb": "stand",
-     "seconds": 7.9
-    },
-    {
-     "actor": "larry",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "larry",
-     "verb": "say",
-     "text": "Look. They do so.",
-     "seconds": 2.8
-    },
-    {
-     "actor": "paula",
-     "verb": "stand",
-     "seconds": 11.7
-    },
-    {
-     "actor": "paula",
-     "verb": "say",
-     "text": "Have you caught the woman -- the woman thing yet?",
-     "seconds": 5.0
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 15.7
     },
     {
      "actor": "harper",
      "verb": "say",
-     "text": "That's. right - There is another ghoul running loose.,",
-     "seconds": 5.4
-    },
-    {
-     "actor": "harper",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 14.2
-    },
-    {
-     "actor": "colonel-rance",
-     "verb": "stand",
-     "seconds": 1.0
+     "text": "Oh, I wonder if that's the last we'll see of them?",
+     "seconds": 5.1
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 20.1
+     "seconds": 5.1
     },
     {
      "actor": "jeff",
@@ -5755,86 +5670,126 @@
      "seconds": 1.0
     },
     {
-     "actor": "paula",
+     "actor": "colonel-edwards",
      "verb": "stand",
-     "seconds": 5.4
+     "seconds": 6.1
     },
     {
-     "actor": "paula",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "larry",
-     "verb": "stand",
-     "seconds": 10.4
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "Perhaps, but sooner or later there'll be other.",
+     "seconds": 4.9
     },
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 1.0
+     "seconds": 12.0
     },
     {
-     "actor": "kelton",
-     "verb": "stand",
-     "seconds": 22.1
-    },
-    {
-     "actor": "kelton",
-     "verb": "stand",
-     "seconds": 1.0
-    }
-   ]
-  },
-  {
-   "id": "u53",
-   "title": "Criswell's Closing Warning",
-   "place": "u53",
-   "camera": {
-    "x": -19.2,
-    "y": 1511.7,
-    "w": 681.5
-   },
-   "pieces": [
-    {
-     "id": "place",
-     "use": "plan-9/interiors/narrator-s-desk",
-     "x": 100,
-     "y": 1780
-    }
-   ],
-   "actors": {
-    "criswell": {
-     "use": "plan-9/cast/the-narrator"
-    }
-   },
-   "start": {
-    "criswell": [
-     300,
-     1780
-    ]
-   },
-   "actions": [
-    {
-     "actor": "criswell",
-     "verb": "sit",
+     "actor": "larry",
+     "verb": "say",
+     "text": "Look!",
      "seconds": 2.0
     },
     {
-     "actor": "criswell",
+     "actor": "larry",
      "verb": "stand",
      "seconds": 1.0
     },
     {
-     "actor": "criswell",
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 15.0
+    },
+    {
+     "actor": "paula",
      "verb": "say",
-     "text": "My friends...you have seen this incident, based on sworn testimony... Can YOU prove it didn't happen? Perhaps--on your way home--someone will pass you in the dark--and you will never know it--for they will be from Outer Space! Many scientists believe that another world is watching us this moment. We once laughed at the horseless carriage...the airplane...the telephone...the electric light... the vitamin...and even (with a chuckle)...television- And now...Some of us laugh at outer space!",
-     "seconds": 42.3
+     "text": "Have they caught that woman, that thing yet?",
+     "seconds": 4.7
     },
     {
-     "actor": "criswell",
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 13.6
+    },
+    {
+     "actor": "harper",
+     "verb": "say",
+     "text": "Hey that's right, there's another ghoul running loose.",
+     "seconds": 5.4
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 13.1
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "say",
+     "text": "And it's my guess that she'll look like him. With the ship and the ray gun gone, they have no control. We got to hand it to them though, they're far ahead from us.",
+     "seconds": 14.6
+    },
+    {
+     "actor": "harper",
+     "verb": "stand",
+     "seconds": 14.6
+    },
+    {
+     "actor": "harper",
      "verb": "stand",
      "seconds": 1.0
+    },
+    {
+     "actor": "colonel-edwards",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 32.6
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 20.0
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 24.7
+    },
+    {
+     "actor": "larry",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 39.7
+    },
+    {
+     "actor": "kelton",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Fire! Eros! Aaaaaaaaah!",
+     "seconds": 3.2,
+     "offstage": "right"
     }
    ]
   }
@@ -5843,61 +5798,61 @@
   "bridges": [
    {
     "after_unit": "u3",
-    "text": "High above the valley, pilots Jeff and Danny are bringing in a routine night flight.",
+    "text": "Overhead, pilots Jeff and Danny near the end of a quiet flight, while the gravediggers hear strange noises.",
     "card_on": "u6"
    },
    {
-    "after_unit": "u7",
-    "text": "The old man dies in traffic and is laid to rest in a vault near his wife.",
-    "card_on": "u9"
+    "after_unit": "u9",
+    "text": "The police are called and hurry out to the cemetery.",
+    "card_on": "u11"
    },
    {
     "after_unit": "u11",
-    "text": "Clay goes to search the cemetery alone. Close by, Jeff is at home with his wife, Paula.",
-    "card_on": "u14"
-   },
-   {
-    "after_unit": "u14",
-    "text": "The same blast knocks down the police and leaves Clay alone among the graves.",
-    "card_on": "u16"
+    "text": "Jeff drives past the cemetery, notices the police and continues home.",
+    "card_on": "u13"
    },
    {
     "after_unit": "u16",
-    "text": "Harper takes over the case. Saucers appear over major cities, and the Army secretly fires on them.",
+    "text": "Close by, Jeff and Paula hear the gunfire too.",
+    "card_on": "u18"
+   },
+   {
+    "after_unit": "u18",
+    "text": "Clay is buried. Saucers are seen over Hollywood and Washington, and Army guns force them to retreat.",
     "card_on": "u23"
    },
    {
     "after_unit": "u23",
-    "text": "Jeff leaves on another flight while Paula stays home. In the cemetery, the old man leaves his tomb.",
-    "card_on": "u27"
+    "text": "Jeff leaves on another flight, worried about Paula, who has insisted on staying at home.",
+    "card_on": "u26"
    },
    {
     "after_unit": "u28",
-    "text": "The visitors collect their walking dead. Harper's men search the cemetery and come upon a broken grave.",
+    "text": "The aliens collect their walking dead and leave. Searching the cemetery, the police come across a broken grave.",
     "card_on": "u33"
    },
    {
-    "after_unit": "u35",
-    "text": "Colonel Rance reaches San Fernando and goes with Harper to the home of Jeff and Paula.",
-    "card_on": "u37"
-   },
-   {
-    "after_unit": "u37",
-    "text": "As the couple describe what they saw, a saucer lands and sends the old man out.",
-    "card_on": "u40"
+    "after_unit": "u34",
+    "text": "Eros is told to prove his plan or lose it. Harper brings the Colonel to question Jeff and Paula.",
+    "card_on": "u39"
    },
    {
     "after_unit": "u40",
-    "text": "The group drives to the cemetery. Paula waits with Officer Kelton while the others search.",
+    "text": "The group drives to the cemetery. Paula waits with Kelton while the men examine Clay's broken grave.",
     "card_on": "u43"
    },
    {
+    "after_unit": "u44",
+    "text": "Unaware of the attack, the men spot a glow beyond the knoll and walk toward it.",
+    "card_on": "u46"
+   },
+   {
     "after_unit": "u47",
-    "text": "Outside, Officer Larry finds Kelton hurt, and the two set off to find the others.",
+    "text": "Officer Larry finds Kelton injured and learns that Clay has carried Paula away.",
     "card_on": "u49"
    }
   ],
-  "from": "script-scheme-ocr-cuts-0.1.json",
+  "from": "script-scheme-film-dialogue-0.4.json",
   "made_by": "from_script.py (HS6, D-0123)"
  }
 }

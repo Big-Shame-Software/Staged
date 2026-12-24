@@ -4,25 +4,9 @@
  "credit": "Skeleton drafted from a Shooting Script export (B4), cut to its trailer (HS2)",
  "catalogue": "../catalogue",
  "places": {
-  "u1": {
-   "frame": "room",
-   "time": "day"
-  },
-  "u2": {
-   "frame": "open",
-   "time": "day"
-  },
   "u3": {
    "frame": "open",
    "time": "sunset"
-  },
-  "u4": {
-   "frame": "room",
-   "time": "dim"
-  },
-  "u5": {
-   "frame": "open",
-   "time": "day"
   },
   "u6": {
    "frame": "room",
@@ -30,172 +14,6 @@
   }
  },
  "scenes": [
-  {
-   "id": "u1",
-   "title": "Criswell's Opening Address",
-   "place": "u1",
-   "camera": {
-    "x": -19.2,
-    "y": 1511.7,
-    "w": 681.5
-   },
-   "pieces": [
-    {
-     "id": "place",
-     "use": "plan-9/interiors/narrator-s-desk",
-     "x": 100,
-     "y": 1780
-    }
-   ],
-   "actors": {
-    "criswell": {
-     "use": "plan-9/cast/the-narrator"
-    }
-   },
-   "start": {
-    "criswell": [
-     300,
-     1780
-    ]
-   },
-   "actions": [
-    {
-     "actor": "criswell",
-     "verb": "sit",
-     "seconds": 2.0
-    },
-    {
-     "actor": "criswell",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "criswell",
-     "verb": "stand",
-     "seconds": 1.0
-    },
-    {
-     "actor": "criswell",
-     "verb": "say",
-     "text": "Greetings, my friends. We are all interested in the future - for that is where you and I are going to spend the rest of our lives...",
-     "seconds": 11.0
-    }
-   ]
-  },
-  {
-   "id": "u2",
-   "title": "The Wife's Funeral",
-   "place": "u2",
-   "camera": {
-    "x": 205.8,
-    "y": 1511.7,
-    "w": 681.5
-   },
-   "pieces": [
-    {
-     "id": "place",
-     "use": "plan-9/settings/cemetery-hill",
-     "x": 100,
-     "y": 1780
-    }
-   ],
-   "actors": {
-    "old-man": {
-     "use": "plan-9/cast/the-ghoul-man"
-    },
-    "criswell": {
-     "use": "plan-9/cast/the-narrator"
-    }
-   },
-   "start": {
-    "old-man": [
-     300,
-     1780
-    ],
-    "criswell": [
-     750,
-     1780
-    ]
-   },
-   "actions": [
-    {
-     "actor": "criswell",
-     "verb": "say",
-     "text": "ALL of us on this earth know that there is a time to live \u2014 and a time to dies.",
-     "seconds": 7.2,
-     "offstage": "right"
-    },
-    {
-     "actor": "old-man",
-     "verb": "stand",
-     "seconds": 7.2
-    },
-    {
-     "actor": "old-man",
-     "verb": "take",
-     "seconds": 2.0
-    },
-    {
-     "actor": "criswell",
-     "verb": "stand",
-     "seconds": 2.0
-    },
-    {
-     "actor": "criswell",
-     "verb": "say",
-     "text": "Yet Death is always a shock to those left behind...",
-     "seconds": 5.2
-    },
-    {
-     "actor": "criswell",
-     "verb": "say",
-     "text": "is even more of a shock when Death comes suddenly without warning...Just at sundown, a small group gathered in silent prayer around the newly-opened grave of the beloved wife of an elderly man. Sundown of the day -- yet also the sundown of the old man's heart.",
-     "seconds": 21.5
-    },
-    {
-     "actor": "criswell",
-     "verb": "say",
-     "text": "For the \"shadows of grief\" clouded his very weakness",
-     "seconds": 5.3
-    },
-    {
-     "actor": "old-man",
-     "verb": "stand",
-     "seconds": 32.0
-    },
-    {
-     "actor": "old-man",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      660,
-      1780
-     ]
-    },
-    {
-     "actor": "criswell",
-     "verb": "stand",
-     "seconds": 4.5
-    },
-    {
-     "actor": "criswell",
-     "verb": "say",
-     "text": "The funeral over, the saddened group left the grave site.",
-     "seconds": 5.6
-    },
-    {
-     "actor": "criswell",
-     "verb": "say",
-     "text": "It was when the gravediggers started their task that strange things began to take place... As",
-     "seconds": 8.2
-    },
-    {
-     "actor": "criswell",
-     "verb": "stand",
-     "seconds": 0.0
-    }
-   ]
-  },
   {
    "id": "u3",
    "title": "The Saucer Lands",
@@ -217,98 +35,6 @@
      "use": "plan-9/settings/flying-saucer",
      "x": 1200,
      "y": 1780
-    }
-   ]
-  },
-  {
-   "id": "u4",
-   "title": "A Routine Flight",
-   "place": "u4",
-   "camera": {
-    "x": -14.2,
-    "y": 1511.7,
-    "w": 681.5
-   },
-   "pieces": [
-    {
-     "id": "place",
-     "use": "plan-9/interiors/instrument-panel",
-     "x": 100,
-     "y": 1780
-    }
-   ],
-   "actors": {
-    "jeff": {
-     "use": "plan-9/cast/jeff-trent"
-    }
-   },
-   "start": {
-    "jeff": [
-     300,
-     1780
-    ]
-   },
-   "actions": [
-    {
-     "actor": "jeff",
-     "verb": "sit",
-     "seconds": 2.0
-    }
-   ]
-  },
-  {
-   "id": "u5",
-   "title": "Gravediggers Hear Noises",
-   "place": "u5",
-   "camera": {
-    "x": 217.8,
-    "y": 1511.7,
-    "w": 681.5
-   },
-   "pieces": [
-    {
-     "id": "place",
-     "use": "plan-9/settings/cemetery-hill",
-     "x": 100,
-     "y": 1780
-    }
-   ],
-   "actions": [
-    {
-     "actor": "old-man",
-     "verb": "say",
-     "text": "You hear anything?",
-     "seconds": 2.8,
-     "offstage": "right"
-    },
-    {
-     "actor": "old-man",
-     "verb": "say",
-     "text": "Yeah --- Spooky like...",
-     "seconds": 3.2,
-     "offstage": "right"
-    },
-    {
-     "actor": "old-man",
-     "verb": "say",
-     "text": "Reckon maybe we're gettin! old....",
-     "seconds": 4.0,
-     "offstage": "right"
-    },
-    {
-     "actor": "old-man",
-     "verb": "say",
-     "text": "Whatever it was -- it's gone now...",
-     "seconds": 4.0,
-     "offstage": "right"
-    }
-   ],
-   "captions": [
-    {
-     "text": "as the sound of breaking brush is heard",
-     "at": 0,
-     "seconds": 4.3,
-     "sound": true
     }
    ]
   },
@@ -343,28 +69,130 @@
    "actions": [
     {
      "actor": "jeff",
-     "verb": "stand",
-     "seconds": 2.8
+     "verb": "say",
+     "text": "Burbank Tower to American Flight 812, over. Burbank Tower to American Flight 812, over.",
+     "seconds": 7.8,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Holy mackerel.",
+     "seconds": 2.5,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Burbank Tower to American Flight 812, are you in trouble?",
+     "seconds": 5.6,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Trouble?",
+     "seconds": 2.1,
+     "offstage": "right"
     },
     {
      "actor": "jeff",
      "verb": "stand",
      "seconds": 1.0
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Take a look for yourself.",
+     "seconds": 3.3,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "What in the world...",
+     "seconds": 3.0,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "That's nothing from this world.",
+     "seconds": 3.8,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Burbank Tower to American Flight 812, are you in trouble? Are you in trouble?",
+     "seconds": 7.0,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Mayday, mayday. Stand by, Burbank Tower.",
+     "seconds": 4.4,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Do you suppose the passengers saw it?",
+     "seconds": 4.2
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "I doubt it. Most of them are asleep. But it was quite a jolt, Jeff. I'll check.",
+     "seconds": 7.2,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Good. We'll get them ready for landing. Keep it quiet until we get instructions.",
+     "seconds": 7.3
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Right.",
+     "seconds": 2.0,
+     "offstage": "right"
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "Okay Danny.",
+     "seconds": 2.3
+    },
+    {
+     "actor": "jeff",
+     "verb": "say",
+     "text": "American Flight 812 reporting to Burbank Tower, over.",
+     "seconds": 5.3,
+     "offstage": "right"
     }
    ],
-   "captions": [
-    {
-     "text": "sound of whirring",
-     "at": 0,
-     "seconds": 2.8,
-     "sound": true
-    }
-   ]
+   "card": {
+    "title": "That same night, pilot Jeff and co-pilot Danny are flying a",
+    "lines": [
+     "routine trip over the valley."
+    ],
+    "seconds": 7.9
+   }
   }
  ],
  "notes": {
-  "bridges": [],
-  "from": "script-scheme-ocr-cuts-0.1.json",
+  "bridges": [
+   {
+    "after_unit": "u3",
+    "text": "That same night, pilot Jeff and co-pilot Danny are flying a routine trip over the valley.",
+    "card_on": "u6"
+   }
+  ],
+  "from": "script-scheme-film-dialogue-0.4.json",
   "made_by": "from_script.py (HS6, D-0123)"
  }
 }

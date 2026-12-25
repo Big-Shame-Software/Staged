@@ -21,6 +21,7 @@ Choose a page:
 - [How we made Street Scene](how-we-made-street-scene.html): where the play's text came from, what was cut and respelled, and which lines carry the red horns.
 - [Getting more reels](get-more-reels.html): download reels from Big Shame Software's list, what each button means, and what Staged sends.
 - [Sharing a reel as a web page](sharing.html): save a reel as one file that plays in a browser, offline, and what's in it.
+- [Export a video](export-video.html): save one length of a reel as an `.mp4` video, 1080p or 720p, with no sound yet.
 - [Settings](settings.html): the one setting, and what Staged remembers.
 - [Limitations](limitations.html): what the app does not do yet.
 

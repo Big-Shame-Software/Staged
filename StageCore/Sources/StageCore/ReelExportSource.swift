@@ -92,9 +92,14 @@ extension ReelExport {
     /// on a drawing the reel uses refuses the export, quoting it. A reel's `rights` notice is never a refusal: it is
     /// always carried.
     public static func licenceRefusal(_ licences: [String], sharing: Bool = false) -> Refused? {
+        licenceRefusal(licences, what: sharing ? "be shared" : "be exported as a web page")
+    }
+
+    /// The same refusal for another kind of export, `what` saying what the reel can't do ("be exported as a video",
+    /// VX1a). One rule for every export, so a licence that refuses one refuses them all.
+    public static func licenceRefusal(_ licences: [String], what: String) -> Refused? {
         let found = licences.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
         guard let first = found.first else { return nil }
-        let what = sharing ? "be shared" : "be exported as a web page"
         return Refused(message: "This reel can't \(what): its drawings carry a licence, \u{201C}\(first)\u{201D}, and Staged can't tell whether that allows sharing.")
     }
 

@@ -1,0 +1,400 @@
+import AVFoundation
+import CoreGraphics
+import CoreVideo
+import XCTest
+@testable import StageCore
+
+/// Export Video (VX1a, D-0077). The files are read back with AVFoundation, not with the exporter's code: their tracks,
+/// frame count, length and size, and decoded frames against StageRender's stills.
+final class VideoExportTests: XCTestCase {
+    static let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+        .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+    static let plan9 = root.appendingPathComponent("Resources/Packs/Plan 9 from Outer Space.stagedreel")
+    static let houseReels = root.appendingPathComponent("Tests/house/reels")
+    static let coast = houseReels.appendingPathComponent("sl1-coast.reel")
+
+    var temps: [URL] = []
+    override func tearDown() {
+        for t in temps { try? FileManager.default.removeItem(at: t) }
+        temps = []
+        super.tearDown()
+    }
+
+    func temp(_ name: String) -> URL {
+        let d = FileManager.default.temporaryDirectory.appendingPathComponent("videoexport-\(UUID().uuidString)", isDirectory: true)
+        try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+        temps.append(d)
+        return d.appendingPathComponent(name)
+    }
+
+    func options(_ size: VideoExport.Size = .hd720, from: Double = 0, limit: Double? = nil, workers: Int = 3) -> VideoExport.Options {
+        var o = VideoExport.Options()
+        o.size = size; o.from = from; o.limit = limit; o.workers = workers
+        return o
+    }
+
+    func left(_ out: URL) throws -> [String] { try FileManager.default.contentsOfDirectory(atPath: out.deletingLastPathComponent().path) }
+
+    // MARK: the picture's place
+
+    /// The house frame fits the height at its own shape, as HouseReel.image rounds it, with black bars at the sides.
+    func testTheFrameFitsTheHeight() {
+        let house = CGSize(width: 1280, height: 776)
+        XCTAssertTrue(VideoExport.fit(frame: house, width: 1920, height: 1080) == (1781, 1080))
+        XCTAssertTrue(VideoExport.fit(frame: house, width: 1280, height: 720) == (1188, 720))
+        // a frame wider than the video fits the width instead: never cropped, never stretched
+        XCTAssertTrue(VideoExport.fit(frame: CGSize(width: 3000, height: 1000), width: 1920, height: 1080) == (1920, 640))
+        // the picture HouseReel draws at the fitted width is exactly the fitted height
+        for (w, h) in [(1781, 1080), (1188, 720)] {
+            XCTAssertEqual(Int((CGFloat(w) * house.height / house.width).rounded()), h)
+        }
+    }
+
+    func testFrameCount() {
+        XCTAssertEqual(VideoExport.frameCount(seconds: 2, fps: 30), 60)
+        XCTAssertEqual(VideoExport.frameCount(seconds: 77.7, fps: 30), 2331)
+        XCTAssertEqual(VideoExport.frameCount(seconds: 13.51, fps: 30), 406)
+        XCTAssertEqual(VideoExport.frameCount(seconds: 0, fps: 30), 0)
+    }
+
+    // MARK: the file
+
+    /// A reel's whole length: every frame that starts inside it, at 30 fps, one H.264 track at the size asked, no sound,
+    /// the index at the front of the file.
+    func testFrameCountAndLengthOfAWholeReel() async throws {
+        let reel = try HouseReel(path: Self.coast.path)
+        let total = (0..<reel.sceneCount).reduce(0.0) { $0 + max(1, reel.duration(scene: $1)) }
+        let out = temp("coast.mp4")
+        let s = try VideoExport.write(try VideoExport.source(Self.coast), to: out, options: options())
+        let n = VideoExport.frameCount(seconds: total, fps: 30)
+        XCTAssertEqual(s.frames, n)
+        XCTAssertEqual(s.seconds, Double(n) / 30, accuracy: 1e-9)
+        XCTAssertEqual(try left(out), ["coast.mp4"], "only the finished file, no part left")
+        let f = try await Self.read(out)
+        XCTAssertEqual(f.frames, n, "frames in the file")
+        XCTAssertEqual(f.duration, Double(n) / 30, accuracy: 0.001)
+        XCTAssertEqual(f.size, CGSize(width: 1280, height: 720))
+        XCTAssertEqual(f.fps, 30, accuracy: 0.01)
+        XCTAssertEqual(f.codec, "avc1")
+        XCTAssertEqual(f.audioTracks, 0, "silent: no audio track at all")
+        XCTAssertTrue(try Self.indexAtFront(out), "the moov box before the media data")
+    }
+
+    /// One length of a pack, cut with `limit`: the frames asked for, at 1080p.
+    func testALengthOfAPackAt1080p() async throws {
+        let src = try VideoExport.source(Self.plan9, length: "full")
+        XCTAssertEqual(src.lengths.map(\.name), ["full"])
+        let out = temp("full.mp4")
+        let s = try VideoExport.write(src, to: out, options: options(.hd1080, limit: 2))
+        XCTAssertEqual(s.frames, 60)
+        let f = try await Self.read(out)
+        XCTAssertEqual(f.frames, 60)
+        XCTAssertEqual(f.duration, 2, accuracy: 0.001)
+        XCTAssertEqual(f.size, CGSize(width: 1920, height: 1080))
+    }
+
+    /// A pack with no length named starts on its trailer; a length it doesn't have is refused.
+    func testAPacksDefaultLength() throws {
+        XCTAssertEqual(try VideoExport.source(Self.plan9).lengths.map(\.name), ["trailer"])
+        XCTAssertEqual(VideoExport.defaultLength(["full", "trailer"], watching: "full"), "full")
+        XCTAssertEqual(VideoExport.defaultLength(["full", "abridged"], watching: nil), "full")
+        XCTAssertEqual(VideoExport.defaultLength(["full", "trailer"], watching: "missing"), "trailer")
+        XCTAssertThrowsError(try VideoExport.source(Self.plan9, length: "director's cut")) { e in
+            XCTAssertNotNil(e as? ReelExport.Refused)
+        }
+    }
+
+    /// A decoded frame against StageRender's still of the same moment (StageRunner.image at the fitted width): the
+    /// picture within H.264's tolerance, the bars black. Tolerance: a mean difference of at most 4 levels in 255 over the
+    /// picture's channels (measured 2.5 to 2.7), and at most 1% of samples off by more than 24 (H.264 at 8 Mb/s softens edges and lettering).
+    func testADecodedFrameMatchesTheStill() async throws {
+        let trailer = Self.plan9.appendingPathComponent("reels/trailer.reel")
+        _ = try StageRunner.open(trailer.path)
+        let tl = StageRunner.timeline()
+        // two moments: an I-frame (the first) and a frame between key frames, in a scene with words
+        let start = tl.start(of: min(1, tl.count - 1)) + 1.0
+        let out = temp("frame.mp4")
+        _ = try VideoExport.write(try VideoExport.source(trailer), to: out, options: options(.hd1080, from: start, limit: 1))
+        let frameSize = try XCTUnwrap(try HouseReel(path: trailer.path).frameSize(scene: tl.index(at: start)))
+        let fit = VideoExport.fit(frame: frameSize, width: 1920, height: 1080)
+        XCTAssertTrue(fit == (1781, 1080))
+        for k in [0, 17] {
+            let c = start + Double(k) / 30
+            _ = try StageRunner.open(trailer.path)
+            let still = try XCTUnwrap(StageRunner.image(sceneIndex: tl.index(at: c), t: tl.localTime(at: c), width: CGFloat(fit.width)))
+            XCTAssertEqual(still.width, fit.width); XCTAssertEqual(still.height, fit.height)
+            let frame = try await Self.decode(out, frame: k)
+            XCTAssertEqual(frame.width, 1920); XCTAssertEqual(frame.height, 1080)
+            let a = Self.rgba(frame), b = Self.rgba(still)
+            let x0 = (1920 - fit.width) / 2
+            var sum = 0.0, far = 0, count = 0
+            for y in 0..<1080 {
+                for x in 0..<fit.width {
+                    let p = (y * 1920 + x + x0) * 4, q = (y * fit.width + x) * 4
+                    for ch in 0..<3 {
+                        let d = abs(Int(a[p + ch]) - Int(b[q + ch]))
+                        sum += Double(d); count += 1
+                        if d > 24 { far += 1 }
+                    }
+                }
+            }
+            let mean = sum / Double(count), farShare = Double(far) / Double(count)
+            print("decoded frame \(k): mean difference \(String(format: "%.2f", mean)), \(String(format: "%.3f", farShare * 100))% over 24, bars at most \(barMaxProbe(a, x0: x0, w: fit.width))")
+            XCTAssertLessThanOrEqual(mean, 4, "frame \(k): mean difference \(mean)")
+            XCTAssertLessThanOrEqual(farShare, 0.01, "frame \(k): \(farShare * 100)% of samples off by more than 24")
+            // the bars: every pixel left and right of the picture is black, within 8 levels (H.264 rings a little at
+            // the picture's edge; measured at most 5)
+            var barMax = 0
+            for y in stride(from: 0, to: 1080, by: 3) {
+                for x in Array(0..<(x0 - 2)) + Array((x0 + fit.width + 2)..<1920) {
+                    let p = (y * 1920 + x) * 4
+                    barMax = max(barMax, Int(a[p]), Int(a[p + 1]), Int(a[p + 2]))
+                }
+            }
+            XCTAssertLessThanOrEqual(barMax, 8, "frame \(k): the side bars are black")
+        }
+    }
+
+    func barMaxProbe(_ a: [UInt8], x0: Int, w: Int) -> Int {
+        var m = 0
+        for y in 0..<1080 { for x in Array(0..<(x0 - 2)) + Array((x0 + w + 2)..<1920) { let p = (y * 1920 + x) * 4; m = max(m, Int(a[p]), Int(a[p + 1]), Int(a[p + 2])) } }
+        return m
+    }
+
+    // MARK: the run
+
+    /// 1 worker and 3 draw the same pictures, frame for frame, on a reel that moves in every frame (SL1's coast).
+    func testWorkersDrawTheSamePictures() throws {
+        var o = options()
+        o.hashes = true
+        o.fps = 15          // every other frame: the same test in half the time
+        o.workers = 1
+        let one = try VideoExport.write(try VideoExport.source(Self.coast), to: temp("w1.mp4"), options: o)
+        o.workers = 3
+        let three = try VideoExport.write(try VideoExport.source(Self.coast), to: temp("w3.mp4"), options: o)
+        XCTAssertEqual(one.hashes.count, one.frames)
+        XCTAssertEqual(one.hashes, three.hashes)
+        XCTAssertGreaterThan(Set(one.hashes).count, 150, "a moving reel: many different pictures")
+    }
+
+    /// Cancel leaves no file, at the start or part way.
+    func testCancelLeavesNothing() throws {
+        let src = try VideoExport.source(Self.plan9, length: "trailer")
+        let out = temp("cancelled.mp4")
+        XCTAssertThrowsError(try VideoExport.write(src, to: out, options: options(), cancelled: { true })) { e in
+            XCTAssertTrue(e is CancellationError)
+        }
+        XCTAssertEqual(try left(out), [])
+        var seen = 0.0
+        let lock = NSLock()
+        XCTAssertThrowsError(try VideoExport.write(src, to: out, options: options(), progress: { f in
+            lock.lock(); seen = f; lock.unlock()
+        }, cancelled: { lock.lock(); defer { lock.unlock() }; return seen > 0.05 })) { e in
+            XCTAssertTrue(e is CancellationError)
+        }
+        XCTAssertGreaterThan(seen, 0.05, "it had started")
+        XCTAssertLessThan(seen, 1, "it stopped before the end")
+        XCTAssertEqual(try left(out), [], "not even the part written")
+    }
+
+    /// The licence refusal (HT1's rule): a licensed pack, a licensed pack's reel file, and a drawing with a licence are
+    /// refused, quoting the licence and saying "video"; nothing is written. An older staging/1 reel is refused too.
+    func testALicenceRefusesTheVideo() throws {
+        let copy = temp("Licensed.stagedreel")
+        try FileManager.default.copyItem(at: Self.plan9, to: copy)
+        let pj = copy.appendingPathComponent("pack.json")
+        var top = try JSONSerialization.jsonObject(with: Data(contentsOf: pj)) as! [String: Any]
+        top["licence"] = "Drawn for a story; all rights reserved."
+        try JSONSerialization.data(withJSONObject: top).write(to: pj)
+        for url in [copy, copy.appendingPathComponent("reels/trailer.reel")] {
+            XCTAssertThrowsError(try VideoExport.source(url)) { e in
+                let m = (e as? ReelExport.Refused)?.message ?? ""
+                XCTAssertTrue(m.contains("all rights reserved"), m)
+                XCTAssertTrue(m.contains("can't be exported as a video"), m)
+            }
+        }
+        let out = temp("drawing.mp4")
+        XCTAssertThrowsError(try VideoExport.write(try VideoExport.source(Self.houseReels.appendingPathComponent("licence.reel")), to: out)) { e in
+            XCTAssertTrue((e as? ReelExport.Refused)?.message.contains("exported as a video") ?? false)
+        }
+        XCTAssertEqual(try left(out), [])
+        let older = Self.root.appendingPathComponent("Resources/the-window.reel")
+        XCTAssertEqual(VideoExport.notExportable(older), VideoExport.olderReel)
+        XCTAssertThrowsError(try VideoExport.source(older)) { e in
+            XCTAssertEqual((e as? ReelExport.Refused)?.message, "This older kind of reel can't be saved as a video yet.")
+        }
+        // the web page's own words are unchanged
+        XCTAssertTrue(ReelExport.licenceRefusal(["x"])?.message.contains("be exported as a web page") ?? false)
+        XCTAssertTrue(ReelExport.licenceRefusal(["x"], sharing: true)?.message.contains("be shared") ?? false)
+    }
+
+    /// The watchdog: a writer that never asks for frames fails the run after the watchdog's time, cleanly, leaving no
+    /// file; a writer that refuses a frame part way fails it at once.
+    func testTheWatchdogFiresOnAStuckWriter() throws {
+        let reel = try HouseReel(path: Self.coast.path)
+        var o = options(limit: 2)
+        o.watchdogSeconds = 1
+        let out = temp("stuck.mp4")
+        let stuck = FakeSink(takes: 0)
+        let t0 = Date()
+        XCTAssertThrowsError(try VideoExport.write(reel, to: out, options: o, sink: { url in stuck.touch(url); return stuck },
+                                                   progress: nil, cancelled: nil)) { e in
+            XCTAssertTrue((e as? StageError)?.message.contains("stopped taking frames for 1 s") ?? false, "\(e)")
+        }
+        let took = Date().timeIntervalSince(t0)
+        XCTAssertGreaterThanOrEqual(took, 1)
+        XCTAssertLessThan(took, 10)
+        XCTAssertTrue(stuck.cancelled, "the writer was cancelled")
+        XCTAssertEqual(try left(out), [], "the part removed")
+
+        // ready, then it takes 10 frames and stops asking: the watchdog again
+        let stalls = FakeSink(takes: 10)
+        XCTAssertThrowsError(try VideoExport.write(reel, to: out, options: o, sink: { url in stalls.touch(url); return stalls },
+                                                   progress: nil, cancelled: nil)) { e in
+            XCTAssertTrue((e as? StageError)?.message.contains("frame 10 of 60") ?? false, "\(e)")
+        }
+        XCTAssertEqual(try left(out), [])
+
+        // a refused frame fails at once, not after the watchdog
+        let refuses = FakeSink(takes: 5, refuseAfter: true)
+        let t1 = Date()
+        XCTAssertThrowsError(try VideoExport.write(reel, to: out, options: options(limit: 2), sink: { url in refuses.touch(url); return refuses },
+                                                   progress: nil, cancelled: nil)) { e in
+            XCTAssertTrue((e as? StageError)?.message.contains("couldn't be written") ?? false, "\(e)")
+        }
+        XCTAssertLessThan(Date().timeIntervalSince(t1), 10)
+        XCTAssertEqual(try left(out), [])
+    }
+
+    /// Finishing has its own watchdog, which waits while the file grows and still hears Cancel. A writer that never
+    /// finishes fails the run after the watchdog's time; Cancel while it finishes stops at once. Both leave nothing.
+    func testFinishingHasAWatchdogAndHearsCancel() throws {
+        let reel = try HouseReel(path: Self.coast.path)
+        var o = options(limit: 2)
+        o.watchdogSeconds = 1
+        let out = temp("finish.mp4")
+        let never = FakeSink(takes: 61)        // takes all 60 frames, then never finishes
+        let t0 = Date()
+        XCTAssertThrowsError(try VideoExport.write(reel, to: out, options: o, sink: { url in never.touch(url); return never },
+                                                   progress: nil, cancelled: nil)) { e in
+            XCTAssertTrue((e as? StageError)?.message.contains("didn't finish the file") ?? false, "\(e)")
+        }
+        XCTAssertTrue(never.finishing)
+        XCTAssertLessThan(Date().timeIntervalSince(t0), 10)
+        XCTAssertEqual(try left(out), [])
+
+        let cancelMe = FakeSink(takes: 61)
+        o.watchdogSeconds = 60
+        let t1 = Date()
+        XCTAssertThrowsError(try VideoExport.write(reel, to: out, options: o, sink: { url in cancelMe.touch(url); return cancelMe },
+                                                   progress: nil, cancelled: { cancelMe.finishing })) { e in
+            XCTAssertTrue(e is CancellationError, "\(e)")
+        }
+        XCTAssertLessThan(Date().timeIntervalSince(t1), 5, "Cancel is heard while finishing, not after the watchdog")
+        XCTAssertEqual(try left(out), [])
+    }
+
+    /// Saving over an existing file replaces it with the video (one swap, so a failure would keep the old file).
+    func testAnExistingFileIsReplaced() async throws {
+        let out = temp("again.mp4")
+        try Data("an older file".utf8).write(to: out)
+        let s = try VideoExport.write(try VideoExport.source(Self.coast), to: out, options: options(limit: 1))
+        XCTAssertEqual(try left(out), ["again.mp4"])
+        let f = try await Self.read(out)
+        XCTAssertEqual(f.frames, 30)
+        XCTAssertEqual(s.bytes, (try FileManager.default.attributesOfItem(atPath: out.path)[.size] as? Int) ?? -1)
+    }
+
+    /// A stand-in writer: it takes `takes` frames, then is never ready again (or refuses the next frame). It never
+    /// finishes the file.
+    final class FakeSink: VideoSink, @unchecked Sendable {
+        let takes: Int, refuseAfter: Bool
+        private let lock = NSLock()
+        private var count = 0, wasCancelled = false, wasFinishing = false
+        init(takes: Int, refuseAfter: Bool = false) { self.takes = takes; self.refuseAfter = refuseAfter }
+        var finishing: Bool { lock.lock(); defer { lock.unlock() }; return wasFinishing }
+        /// Leaves a part file where the writer would, so the test sees it removed.
+        func touch(_ url: URL) { FileManager.default.createFile(atPath: url.path, contents: Data([0])) }
+        var cancelled: Bool { lock.lock(); defer { lock.unlock() }; return wasCancelled }
+        func start(on queue: DispatchQueue, more: @escaping @Sendable () -> Void) throws {
+            if takes > 0 || refuseAfter { queue.async(execute: more) }
+        }
+        var isReadyForMoreMediaData: Bool { lock.lock(); defer { lock.unlock() }; return count < takes || refuseAfter }
+        func append(_ pb: CVPixelBuffer, frame: Int) -> Bool {
+            lock.lock(); defer { lock.unlock() }
+            if count >= takes { return false }
+            count += 1
+            return true
+        }
+        func markAsFinished() {}
+        var failure: String? { nil }
+        func finish(frames: Int, done: @escaping @Sendable () -> Void) { lock.lock(); wasFinishing = true; lock.unlock() }
+        var finishFailure: String? { "never finished" }
+        func cancel() { lock.lock(); wasCancelled = true; lock.unlock() }
+    }
+
+    // MARK: reading the file back (AVFoundation only)
+
+    struct FileFacts { var frames = 0, duration = 0.0, size = CGSize.zero, fps: Float = 0, codec = "", audioTracks = 0 }
+
+    static func read(_ url: URL) async throws -> FileFacts {
+        let asset = AVURLAsset(url: url)
+        var f = FileFacts()
+        f.duration = try await asset.load(.duration).seconds
+        let video = try await asset.loadTracks(withMediaType: .video)
+        f.audioTracks = try await asset.loadTracks(withMediaType: .audio).count
+        let track = try XCTUnwrap(video.first)
+        XCTAssertEqual(video.count, 1)
+        f.size = try await track.load(.naturalSize)
+        f.fps = try await track.load(.nominalFrameRate)
+        if let d = try await track.load(.formatDescriptions).first {
+            let c = CMFormatDescriptionGetMediaSubType(d)
+            f.codec = String(bytes: [24, 16, 8, 0].map { UInt8((c >> $0) & 0xff) }, encoding: .ascii) ?? ""
+        }
+        let reader = try AVAssetReader(asset: asset)
+        let output = AVAssetReaderTrackOutput(track: track, outputSettings: nil)
+        reader.add(output)
+        XCTAssertTrue(reader.startReading())
+        while let s = output.copyNextSampleBuffer() { f.frames += CMSampleBufferGetNumSamples(s) }
+        XCTAssertEqual(reader.status, .completed, "decodes to the end")
+        return f
+    }
+
+    /// True when the file's `moov` box comes before its `mdat` (fast start).
+    static func indexAtFront(_ url: URL) throws -> Bool {
+        let d = try Data(contentsOf: url)
+        var at = 0
+        while at + 8 <= d.count {
+            let size = d[at..<(at + 4)].reduce(0) { $0 << 8 | Int($1) }
+            let kind = String(bytes: d[(at + 4)..<(at + 8)], encoding: .ascii) ?? ""
+            if kind == "moov" { return true }
+            if kind == "mdat" { return false }
+            guard size >= 8 else { return false }
+            at += size
+        }
+        return false
+    }
+
+    /// Frame k of the file, decoded exactly (no time tolerance).
+    static func decode(_ url: URL, frame k: Int) async throws -> CGImage {
+        let g = AVAssetImageGenerator(asset: AVURLAsset(url: url))
+        g.requestedTimeToleranceBefore = .zero
+        g.requestedTimeToleranceAfter = .zero
+        g.appliesPreferredTrackTransform = true
+        let t = CMTime(value: CMTimeValue(k), timescale: 30)
+        let (image, actual) = try await g.image(at: t)
+        XCTAssertEqual(actual.value * 30 / Int64(actual.timescale), Int64(k), "the frame asked for")
+        return image
+    }
+
+    /// A picture's pixels as sRGB RGBA bytes, top row first.
+    static func rgba(_ img: CGImage) -> [UInt8] {
+        var px = [UInt8](repeating: 0, count: img.width * img.height * 4)
+        px.withUnsafeMutableBytes { p in
+            let ctx = CGContext(data: p.baseAddress, width: img.width, height: img.height, bitsPerComponent: 8, bytesPerRow: img.width * 4,
+                                space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            ctx.draw(img, in: CGRect(x: 0, y: 0, width: img.width, height: img.height))
+        }
+        return px
+    }
+}

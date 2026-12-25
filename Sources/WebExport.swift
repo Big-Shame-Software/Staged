@@ -269,11 +269,12 @@ struct ExportView: View {
     }
 }
 
-/// File ▸ Export as Web Page… (⇧⌘E).
+/// File ▸ Export as Web Page… (⇧⌘E), Export Video… and Share Reel File….
 struct ExportCommands: Commands {
     @ObservedObject var player: Player
     @ObservedObject var library: Library
     @ObservedObject var export: WebExport
+    @ObservedObject var video: VideoExporter
 
     var body: some Commands {
         CommandGroup(after: .saveItem) {
@@ -285,6 +286,13 @@ struct ExportCommands: Commands {
             .keyboardShortcut("e", modifiers: [.command, .shift])
             .disabled(export.busy || why != nil)
             .help(why ?? "Save the reel as one web page that plays in a browser, offline.")
+            // File ▸ Export Video… (VX1a, D-0077): one length as a silent .mp4
+            let whyVideo = VideoExporter.whyNot(current?.url)
+            Button("Export Video…") {
+                if let s = current { video.begin(s.url, title: s.title) }
+            }
+            .disabled(video.busy || whyVideo != nil)
+            .help(whyVideo ?? "Save one length of the reel as a video with no sound, 1080p or 720p.")
             Button("Share Reel File…") {
                 if let s = current { export.share(s.url, title: s.title) }
             }

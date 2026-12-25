@@ -73,6 +73,7 @@ struct StagedApp: App {
         GetMoreReelsWindow.launchIfAsked()
         ReadingTestWindow.launchIfAsked()
         WebExport.applyLaunchArguments()
+        VideoExporter.applyLaunchArguments()
         ReelMakerDocument.applyLaunchArguments()
         #endif
     }
@@ -105,7 +106,7 @@ struct StagedApp: App {
         }
         .commands { FeedbackCommands(app: "Staged") }
         .commands { PlaybackCommands(player: player) }
-        .commands { ExportCommands(player: player, library: library, export: webExport) }
+        .commands { ExportCommands(player: player, library: library, export: webExport, video: videoExport) }
         Settings {
             SettingsView()
         }

@@ -665,6 +665,13 @@ public final class HouseReel {
         return ctx.makeImage()
     }
 
+    /// The size HouseStyle composes scene i at (its frame's own shape, which `image` keeps), or nil. Draws nothing: the
+    /// video export (VX1a) reads it to fit the frame to the video's height.
+    public func frameSize(scene i: Int) -> CGSize? {
+        guard plans.indices.contains(i), let f = try? Self.render(plans[i], t: 0, recipes: recipes, layoutOnly: true) else { return nil }
+        return f.size
+    }
+
     /// The balloons and captions showing at scene time `at` (after the lead), laid out in `view`.
     static func textLayout(_ p: Plan, at: Double, view: CGRect) -> HouseText.Layout {
         var balloons: [HouseText.BalloonSpec] = []

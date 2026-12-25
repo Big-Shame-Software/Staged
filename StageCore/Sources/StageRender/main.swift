@@ -127,6 +127,46 @@ if args.count >= 2 && args[1] == "--export-html" {
     } catch let r as ReelExport.Refused { print("refused: \(r.message)"); exit(1)
     } catch { fail2("export failed: \((error as? StageError)?.message ?? "\(error)")") }
 }
+// --export-video <reel or pack> [--length L] [--height 720|1080] [--workers N] [-o file]: one length as a silent .mp4
+// (VX1a). A pack gives the length named, else its trailer, else its first. For tests and clips: --from S and --limit S
+// (seconds of the reel), --fps N, --watchdog S, --hashes <file> (each frame's picture hash, one a line).
+if args.count >= 2 && args[1] == "--export-video" {
+    var a = Array(args.dropFirst(2))
+    func take(_ flag: String) -> String? {
+        guard let k = a.firstIndex(of: flag), a.count > k + 1 else { return nil }
+        let v = a[k + 1]; a.removeSubrange(k...(k + 1)); return v
+    }
+    let usage = "usage: StageRender --export-video <reel or pack> [--length L] [--height 720|1080] [--workers N] [-o file] [--from S] [--limit S] [--fps N] [--watchdog S] [--hashes file]"
+    let length = take("--length"), out = take("-o"), hashes = take("--hashes")
+    var opts = VideoExport.Options()
+    if let h = take("--height") { guard let v = Int(h), let s = VideoExport.Size(rawValue: v) else { fail2("--height is 720 or 1080") }; opts.size = s }
+    if let w = take("--workers") { guard let v = Int(w), (1...16).contains(v) else { fail2("--workers needs a whole number from 1 to 16") }; opts.workers = v }
+    if let f = take("--fps") { guard let v = Int(f), (1...60).contains(v) else { fail2("--fps needs a whole number from 1 to 60") }; opts.fps = v }
+    if let s = take("--from") { guard let v = Double(s), v.isFinite, v >= 0 else { fail2("--from needs seconds, 0 or more") }; opts.from = v }
+    if let s = take("--limit") { guard let v = Double(s), v.isFinite, v > 0 else { fail2("--limit needs seconds, more than 0") }; opts.limit = v }
+    if let s = take("--watchdog") { guard let v = Double(s), v.isFinite, v >= 1 else { fail2("--watchdog needs seconds, 1 or more") }; opts.watchdogSeconds = v }
+    opts.hashes = hashes != nil
+    guard a.count == 1 else { fail2(usage) }
+    let source: ReelExport.Source
+    do { source = try VideoExport.source(URL(fileURLWithPath: a[0]), length: length) }
+    catch let r as ReelExport.Refused { print("refused: \(r.message)"); exit(1) }
+    catch { fail2("export failed: \((error as? StageError)?.message ?? "\(error)")") }
+    let name = (source.title.isEmpty ? "Reel" : source.title).components(separatedBy: CharacterSet(charactersIn: "/:\\")).joined(separator: " ")
+    let o = out ?? "\(name) \(source.lengths[0].name) \(opts.size.rawValue)p.mp4"
+    do {
+        let start = Date()
+        let s = try VideoExport.write(source, to: URL(fileURLWithPath: o), options: opts)
+        if let hp = hashes {
+            let lines = s.hashes.enumerated().map { String(format: "%06d %016llx", $0.offset, $0.element) }
+            try (lines.joined(separator: "\n") + "\n").write(toFile: hp, atomically: true, encoding: .utf8)
+        }
+        print(String(format: "wrote %@: %d bytes; %dx%d H.264 at %d fps, %d frames, %.1f s, no sound; %@; %d worker(s); %.1f s to make",
+                     o, s.bytes, s.width, s.height, s.fps, s.frames, s.seconds, source.lengths[0].name, opts.workers, Date().timeIntervalSince(start)))
+        exit(0)
+    } catch let r as ReelExport.Refused { print("refused: \(r.message)"); exit(1)
+    } catch is CancellationError { fail2("export cancelled")
+    } catch { fail2("export failed: \((error as? StageError)?.message ?? "\(error)")") }
+}
 // --cast-sheet <dir>: the cast trait study images, drawn by StageCore (cast plan, Phase 2)
 if args.count == 3 && args[1] == "--cast-sheet" {
     try FileManager.default.createDirectory(atPath: args[2], withIntermediateDirectories: true)

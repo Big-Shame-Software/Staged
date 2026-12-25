@@ -15,6 +15,7 @@
 		2607F814399A709DC7BF0A09 /* the-last-roll.reel in Resources */ = {isa = PBXBuildFile; fileRef = 425FA9920C0A962706C0D338 /* the-last-roll.reel */; };
 		26BEA35A7817D0691707A33F /* catalogue in Resources */ = {isa = PBXBuildFile; fileRef = 3D626514A9E793FBB724B731 /* catalogue */; };
 		2C8B9B68EB27F99C49496597 /* ReelMakerTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E16ACDEA7E6E6BA1BDA8798 /* ReelMakerTimeline.swift */; };
+		310769E7B726375781FD266F /* get-more-reels.html in Resources */ = {isa = PBXBuildFile; fileRef = 4A936F884A3582380421D3E6 /* get-more-reels.html */; };
 		368C89C9361F63A1268A6BBE /* how-we-made-street-scene.html in Resources */ = {isa = PBXBuildFile; fileRef = E60778BDF15A2DC4F2FBB736 /* how-we-made-street-scene.html */; };
 		36D7A3F9D3E18CBD4EFE400B /* ReelMakerStage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53B9F8185A317A4491CCA80F /* ReelMakerStage.swift */; };
 		43DC002CC4CDF6CD7E359BE7 /* library.html in Resources */ = {isa = PBXBuildFile; fileRef = B82F72888DED228FDC5FE96F /* library.html */; };
@@ -27,10 +28,12 @@
 		6DB1157456BD73FC0A10DAA9 /* LibraryWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA6F18BB0E24571BA93CEED2 /* LibraryWindow.swift */; };
 		723E7E755142A2FCD306CF93 /* RememberedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E21492F4D487AFCEDE5C4CCB /* RememberedState.swift */; };
 		7C71B93F33290E366EB567C4 /* street-scene-respellings.html in Resources */ = {isa = PBXBuildFile; fileRef = CE9DA960C2E1262201102525 /* street-scene-respellings.html */; };
+		8B52C50A93EFAE9C3067886C /* export-video.html in Resources */ = {isa = PBXBuildFile; fileRef = 8F33F76CFAE6D297F59C7030 /* export-video.html */; };
 		8F38E4ECBE44857416E64CB7 /* AboutAndHelp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2A5DCC6B40BCA01984D3A2C /* AboutAndHelp.swift */; };
 		9455D7F4DE6BDA370FA0CE40 /* WebExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = C71887561100EA4436068E2F /* WebExport.swift */; };
 		9EEAD384B963B4575322B4A5 /* your-reels.html in Resources */ = {isa = PBXBuildFile; fileRef = CE0CD9E62E60B773C7249684 /* your-reels.html */; };
 		B2FC97385F887D027853006E /* productions in Resources */ = {isa = PBXBuildFile; fileRef = 9FAC1DDF864C02D3592437A0 /* productions */; };
+		BB33CD3C0AC36EAC17A7161C /* VideoExportWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72DF3250D0D60747E5036AD1 /* VideoExportWindow.swift */; };
 		BBC1B9C94AC7174C2AC4252C /* GetMoreReels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69EE4D88FFFDB3ADD317A806 /* GetMoreReels.swift */; };
 		C73AA57E42487FF77C2ACD5D /* sharing.html in Resources */ = {isa = PBXBuildFile; fileRef = EEEAD726DDCD308D75D6A11C /* sharing.html */; };
 		C8C45DAE87F799DE92320A4A /* reel-maker.html in Resources */ = {isa = PBXBuildFile; fileRef = D9465439ECAF3FB8016C615A /* reel-maker.html */; };
@@ -51,15 +54,18 @@
 		3D626514A9E793FBB724B731 /* catalogue */ = {isa = PBXFileReference; lastKnownFileType = folder; name = catalogue; path = Tests/house/catalogue; sourceTree = SOURCE_ROOT; };
 		40DBAB5C1BF2B663EE399F0E /* Staged.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = Staged.icon; sourceTree = "<group>"; };
 		425FA9920C0A962706C0D338 /* the-last-roll.reel */ = {isa = PBXFileReference; path = "the-last-roll.reel"; sourceTree = "<group>"; };
+		4A936F884A3582380421D3E6 /* get-more-reels.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "get-more-reels.html"; sourceTree = "<group>"; };
 		4E16ACDEA7E6E6BA1BDA8798 /* ReelMakerTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReelMakerTimeline.swift; sourceTree = "<group>"; };
 		53B9F8185A317A4491CCA80F /* ReelMakerStage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReelMakerStage.swift; sourceTree = "<group>"; };
 		6642AF392E51D97D892B7760 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
 		69EE4D88FFFDB3ADD317A806 /* GetMoreReels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetMoreReels.swift; sourceTree = "<group>"; };
 		6C175361B25AFE394BCC0648 /* catalogue.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = catalogue.html; sourceTree = "<group>"; };
 		6FBBFC4E1C8EEB8616862357 /* the-cabin-on-the-cliff.reel */ = {isa = PBXFileReference; path = "the-cabin-on-the-cliff.reel"; sourceTree = "<group>"; };
+		72DF3250D0D60747E5036AD1 /* VideoExportWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoExportWindow.swift; sourceTree = "<group>"; };
 		756A7F9B482522BFDB8AB3D3 /* limitations.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = limitations.html; sourceTree = "<group>"; };
 		8666ADD68FE8B13BC5BC4249 /* the-window.reel */ = {isa = PBXFileReference; path = "the-window.reel"; sourceTree = "<group>"; };
 		8B7FC87E23B64427D8B801F9 /* quick-start.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "quick-start.html"; sourceTree = "<group>"; };
+		8F33F76CFAE6D297F59C7030 /* export-video.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "export-video.html"; sourceTree = "<group>"; };
 		936A72F09748BDAF0F2B8854 /* ReelMakerWords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReelMakerWords.swift; sourceTree = "<group>"; };
 		9AD07A8A373E0DC926F67978 /* StageCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = StageCore; path = StageCore; sourceTree = SOURCE_ROOT; };
 		9FAC1DDF864C02D3592437A0 /* productions */ = {isa = PBXFileReference; lastKnownFileType = folder; name = productions; path = Tests/house/productions; sourceTree = SOURCE_ROOT; };
@@ -117,6 +123,8 @@
 			isa = PBXGroup;
 			children = (
 				6C175361B25AFE394BCC0648 /* catalogue.html */,
+				8F33F76CFAE6D297F59C7030 /* export-video.html */,
+				4A936F884A3582380421D3E6 /* get-more-reels.html */,
 				E60778BDF15A2DC4F2FBB736 /* how-we-made-street-scene.html */,
 				6642AF392E51D97D892B7760 /* index.html */,
 				B82F72888DED228FDC5FE96F /* library.html */,
@@ -173,6 +181,7 @@
 				936A72F09748BDAF0F2B8854 /* ReelMakerWords.swift */,
 				E21492F4D487AFCEDE5C4CCB /* RememberedState.swift */,
 				A94382BF2E973C84EB0D20F7 /* StagedApp.swift */,
+				72DF3250D0D60747E5036AD1 /* VideoExportWindow.swift */,
 				C71887561100EA4436068E2F /* WebExport.swift */,
 			);
 			path = Sources;
@@ -267,6 +276,8 @@
 				4837CE00824F926223055BB9 /* Staged.icon in Resources */,
 				26BEA35A7817D0691707A33F /* catalogue in Resources */,
 				2350F3C4BF9A84E87035FB9B /* catalogue.html in Resources */,
+				8B52C50A93EFAE9C3067886C /* export-video.html in Resources */,
+				310769E7B726375781FD266F /* get-more-reels.html in Resources */,
 				368C89C9361F63A1268A6BBE /* how-we-made-street-scene.html in Resources */,
 				E2763AD5AA4D46B805B91527 /* index.html in Resources */,
 				43DC002CC4CDF6CD7E359BE7 /* library.html in Resources */,
@@ -305,6 +316,7 @@
 				FFC5E8F16CFCB0D1C001ABF1 /* ReelMakerWords.swift in Sources */,
 				723E7E755142A2FCD306CF93 /* RememberedState.swift in Sources */,
 				D9CA1ED4AFD6D8E54AC89752 /* StagedApp.swift in Sources */,
+				BB33CD3C0AC36EAC17A7161C /* VideoExportWindow.swift in Sources */,
 				9455D7F4DE6BDA370FA0CE40 /* WebExport.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

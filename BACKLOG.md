@@ -697,3 +697,31 @@ Source: RT1
 HouseStyle's HS15 (its D-0157) makes a walk stop 100 short of anyone standing where it would end, and a walker with less than 50 left stands instead. It rebuilt Plan 9 as version 12, Street Scene as version 4 and Ethan Frome as version 3. St-L bundled all three byte for byte; only `MANIFEST.json`, `pack.json` (the version and the lengths' seconds) and the changed reels differ. The bundled-pack tests follow the new versions, seconds and choice times.
 Closed: `bundle-packs.py --verify` ok for 3 packs; `diff -rq` against HouseStyle's packs empty; `StageRender --check` ok on each. Stills at `--samples 10`, old against new: every changed scene is one of HS15's (Plan 9 16, Street Scene 14, Ethan Frome 8).
 Source: board St-L; HouseStyle HS15 (`hs15-staged-bundle-walks`, D-0157)
+
+## [task] vx1b-soundscape: Export Video has no sound yet {area: Export, tags: export, video, opened: 2026-12-25}
+VX1a (D-0077) writes video with no audio track. VX1b adds the soundscape made in code that VX1's trial built and the owner accepted (deck `vx1-video-trial-2026-12-25`, question 2): the air bed, wind, rain, thunder, snow hush, traffic, birds, crickets and lamp hum, seeded per scene. It still needs levelling to a target per scene and family (Street Scene's traffic about 10 dB down), tests for determinism, NaN and clipping and the crossfade's equal power, and perhaps a place sound hint (a format change, with a D-number and a line in HANDOVER). The writer takes an audio input on its own pull queue beside the video's (the rule VX1's deadlocks taught). The trial's code is in the PM's shared notes, `vx1/vx1-trial.diff`.
+Source: board VX1b; VX1 hand-back
+
+## [idea] video-draw-once: Export Video draws every frame, even when nothing moves {area: Export, tags: export, video, performance, opened: 2026-12-25}
+In talking scenes most frames are the same picture (VX1's trial: 18 different pictures in Plan 9's 2,331-frame trailer). Drawing each distinct moment once (knowing when nothing moves, from the scene's tracks or the web export's keyframes) could cut a long export's time several times over. The encoder still gets every frame. Needs a test that the frames stay identical.
+Source: VX1a (D-0077); VX1 hand-back, optional
+
+## [idea] video-hevc: Export Video makes only H.264 {area: Export, tags: export, video, opened: 2026-12-25}
+HEVC (H.265) would make smaller files at the same quality, and YouTube takes it. H.264 was chosen because every player and site plays it. Only if someone asks.
+Source: VX1a (D-0077); VX1 hand-back, optional
+
+## [task] video-writer-receivers: Export Video uses AVAssetWriter calls macOS 27 marks deprecated {area: Export, tags: export, video, opened: 2026-12-25}
+`requestMediaDataWhenReady`, `isReadyForMoreMediaData`, `startWriting`, `add` and `AVAssetWriterInputPixelBufferAdaptor` build with deprecation warnings on the macOS 27 SDK, which offers input receivers with an async `append` instead. They still work, and the brief settled on the pull queue. When they move, the rules stay: one task per input (never one loop over two inputs), the 60 s watchdog, a batch of frames at most. VX1b's audio input should use whichever the video uses.
+Source: VX1a (D-0077), the Debug build's warnings
+
+## [idea] video-older-reels: Export Video refuses staging/1 reels {area: Export, tags: export, video, opened: 2026-12-25}
+The Cabin on the Cliff, The Last Roll and The Window draw through the static StageRunner, whose staging/1 road has unsynchronised caches (`Printshop.cache`, `wallCache`, `groundCache`, `Recipe.cache`), so the menu is greyed for them, as for the web page (`ht1-staging1`). A video of one would draw with one worker on its own copy of the scenes, or after those caches are made safe.
+Source: VX1a (D-0077); VX1 hand-back
+
+## [task] export-window-close: The web page's export window keeps exporting after its close box {area: App, tags: export, opened: 2026-12-25}
+`WebExport.showWindow` sets no window delegate, so closing the Export as Web Page window while it runs leaves the export going with no window, and the menu stays greyed until it ends. The comment on `close()` says the close box cancels. Export Video's window does (D-0077, `CloseWatcher`); the web page's could use the same.
+Source: VX1a independent review
+
+## [task] making-a-reel-reference-stale: `build-help.py` rewrites the reference part of MAKING-A-REEL.md {area: Docs, tags: docs, opened: 2026-12-25}
+At `7312279`, running `scripts/build-help.py` changes `docs/MAKING-A-REEL.md` (+59/−14) and `Help/make-your-own-reel.html`: the generated reference (`StageRender --reference`) gained `rights`, `marks`, `sign`, `head` and the coast keys since it was last regenerated. VX1a left both files as they were, to stay in scope. Regenerating them, and a check that they are current, would keep the guide in step.
+Source: VX1a, running build-help.py

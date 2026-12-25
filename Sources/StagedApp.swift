@@ -68,6 +68,7 @@ struct StagedApp: App {
         else if CommandLine.arguments.contains("--selftest") { SelfTest.start() }
         else if CommandLine.arguments.contains("--end-probe") { EndProbe.start() }
         CatalogueWindow.launchIfAsked()
+        GetMoreReelsWindow.launchIfAsked()
         WebExport.applyLaunchArguments()
         ReelMakerDocument.applyLaunchArguments()
         #endif

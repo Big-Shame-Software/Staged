@@ -643,3 +643,29 @@ Source: HT2
 ## [task] sign-follow-ups: Small things left by SG1's words on signs {area: Format, tags: house, format, reel-maker, opened: 2026-12-24}
 From SG1's review (D-0072): a piece's `sign` that isn't words (`"sign": 7`) can be replaced from the reel maker's inspector but not cleared; the sign's glyph outlines are rebuilt every frame (a cache by words and size would be cheap); words on a drawing of `kind: "animal"` pass `--check` silently and aren't drawn (a note would be kinder); a vehicle that drives is an actor, so it can't carry a sign (FORMAT-2 §17.2 allows pieces only).
 Source: SG1 independent review; board SG1
+
+## [task] packs-publish: Publish the download list and move Ethan Frome out of the bundle {area: Release, tags: packs, release, opened: 2026-12-24}
+P4 built the list, the window and the script, and published nothing (owner: "leave publishing out"). Each step below needs the owner's yes in that session, in this order, so nobody loses Ethan Frome:
+1. Make the files: `python3 scripts/make-pack-list.py "Ethan Frome" --out <scratch>`. That gives `ethan-frome-<version>.stagedreel.zip` and `packs.json`, with the official URL `https://github.com/Big-Shame-Software/Staged/releases/download/packs/<file>`. Unzip a copy with `ditto -x -k` and run `StageRender --check` on it: it must say `ok`.
+2. Run the identity check (`bss-check.sh`) on the two files: no home paths and no names.
+3. Make the release, as a pre-release so it never becomes the app's Latest: `gh release create packs --repo Big-Shame-Software/Staged --prerelease --title "Reel packs" --notes-file <notes> <scratch>/packs.json <scratch>/ethan-frome-<version>.stagedreel.zip`. Write the notes in Mr. Barker's voice and run them through barker-check. The tag `packs` points at `main`'s commit; it isn't a version tag.
+4. Check it from outside: `curl -L` the list and the file; the file's `shasum -a 256` and size match the list. A Release build's **File ▸ Get More Reels…**, on a scratch store with `--hide-bundled ethan-frome` (Debug only, so use a Debug build with no `--pack-list` and the official URL) downloads it and installs it.
+5. Then, in a later chunk, take Ethan Frome out of the bundle: drop it from `STARTER` in `scripts/bundle-packs.py`, run the script and `check-bundled.sh`, and update the tests that count bundled packs (`StarterSetTests`). Also update `check-export.sh` and the gate's export step (they draw every bundled pack's trailer), the parity notes, Help ("What comes with Staged"), the README and the CHANGELOG. Its row then reads **Download**, or **Installed** for anyone who downloaded it. Saved reels that use its stock keep it while the pack is installed (D-0070).
+6. Later changes to the list: `gh release upload packs --clobber` with the new `packs.json` and file. Raise the pack's `version` on every change. Never replace a file under the same version.
+Source: P4 (D-0073)
+
+## [idea] pack-list-sources: Lists from other sources, added by URL {area: App, tags: packs, opened: 2026-12-24}
+FORMAT-2 §13.6 allows other list sources ("theoretically there could be another list source"). P4 left them out, so the app knows only the official list. When they come:
+- a source is added by an https URL and can be removed;
+- its list, and every pack from it, shows as "not from Big Shame Software";
+- the same checks apply: size, SHA-256, the archive, and the pack store's;
+- nothing is fetched until the window opens.
+A source's own signature (§13.6's old fingerprint idea) was dropped with the official signature.
+Source: P4 (D-0073)
+
+## [task] pack-download-follow-ups: Small things P4's download list leaves {area: App, tags: packs, opened: 2026-12-24}
+- The list shows no covers, because fetching more than the list wasn't wanted.
+- The unpack watchdog samples every 0.1 s, so a zip that lies about its sizes can write a little past 200 MB before ditto is killed. It is never installed.
+- `needs` is compared with Staged's version in the window only (`pack-needs-version` is still open for files added by hand).
+- The real https path to GitHub (and its redirect to githubusercontent.com) is untested until the publish chunk.
+Source: P4

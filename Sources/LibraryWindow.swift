@@ -81,7 +81,12 @@ final class Library: ObservableObject {
     /// window and Credits, not on the shelf.
     static var starter: (reels: [URL], packs: [URL]) {
         guard let resources = Bundle.main.resourceURL else { return ([], []) }
-        return ReelShelf.starter(resources: resources)     // with ReelShelf.showcase: House stock (owner, P3)
+        let s = ReelShelf.starter(resources: resources)     // with ReelShelf.showcase: House stock (owner, P3)
+        #if DEBUG
+        return (s.reels, GetMoreReelsWindow.hiddenBundled(s.packs))   // `--hide-bundled <id>` (P4's deck)
+        #else
+        return s
+        #endif
     }
     static var bundledReels: [URL] { starter.reels }
     static var bundledPacks: [URL] { starter.packs }
@@ -773,6 +778,8 @@ struct LibraryCommands: Commands {
             Button("Add Reel…") { library.showAddPanel() }
                 .keyboardShortcut("a", modifiers: [.command, .shift])
                 .disabled(library.busy != nil)
+            // the download list (P4, D-0073): nothing is fetched until this window opens
+            Button("Get More Reels…") { GetMoreReelsWindow.show() }
             Button("Remove from Library…") { if let i = focusedAdded { library.askToRemove(i) } }
                 .disabled(!player.onShelf || focusedAdded == nil)
         }

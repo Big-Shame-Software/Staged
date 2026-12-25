@@ -19,6 +19,7 @@ Choose a page:
 - [Make your own reel](make-your-own-reel.html): write a reel of your own, from any source, in the house style or the older look; have a language model write one; check it; and make a reel file to share.
 - [Making a reel in Staged (first steps)](reel-maker.html): the reel maker: start or open a reel, play it, change its scenes, put pieces on the stage, and save it.
 - [How we made Street Scene](how-we-made-street-scene.html): where the play's text came from, what was cut and respelled, and which lines carry the red horns.
+- [Getting more reels](get-more-reels.html): download reels from Big Shame Software's list, what each button means, and what Staged sends.
 - [Sharing a reel as a web page](sharing.html): save a reel as one file that plays in a browser, offline, and what's in it.
 - [Settings](settings.html): the one setting, and what Staged remembers.
 - [Limitations](limitations.html): what the app does not do yet.

@@ -1222,6 +1222,8 @@ Made by: lead (Staged Coding, chunk M6, Opus), following FORMAT-2 §15.2
 - Two more tests after the independent review: a `fit` camera on the saucer keeps one frame size through a landing and an off-left, with the landing in the picture; an off-right after a pan ends past the panned view.
 - Break and undo: with the tilt reversed, the hover off and the airborne check off, 8 assertions failed; restored, all pass.
 - Deck `sg1-signs-2026-12-24` (Debug player window shots): **accept** on all four questions, no notes.
+- The owner's deck `p4-downloads-2026-12-24` (the window, a download through to installed, the checksum refusal): all three accepted, no notes.
+- `scripts/gate.sh` on the final tree: `624 passed, 0 failed`; parity 744 of 744; `BUILD SUCCEEDED`; `check-export: PASS`; `gate: PASS`. The Debug app on the final engine: no request in 8 s without the window; Ethan Frome v2 installed; the tampered copy refused, store empty, no temp folder.
 - An independent review (Sonnet, read-only): no critical or high finding. Acted on: a `fit` camera followed the flier (the frame changed size, and a landing could leave it), off-left and off-right ignored pans, and the `fly` verb's change for non-fliers is now recorded. Left as known: the four items under Consequences.
 - House stills at `--samples 10`, `5eb6912`'s release StageRender against this tree's, on the house productions, every test reel in `Tests/house/reels/` other than M6's and the Plan 9 pack's four lengths: 34 reels, 2640 of 2640 identical.
 - Deck `m6-fly-2026-12-22`: across and off the top **accepted**, landing **accepted**, hovering **accepted**, no notes.
@@ -1565,3 +1567,71 @@ Made by: lead (Staged Coding, chunk SG1), from the proposal the PM approved
 - `scripts/gate.sh` on the final tree: `573 passed, 0 failed`; parity 744 of 744; `BUILD SUCCEEDED`; the app's export and StageRender's byte-identical on all three packs; `check-export: PASS`; `gate: PASS`.
 - House stills at `--samples 10`, `d26150b`'s release StageRender against this tree's, on the 9 house productions, every test reel in `Tests/house/reels/` and the three bundled packs' four lengths: 52 reels, 4750 of 4750 identical.
 - An independent review (Sonnet, read-only): no critical or high finding, no way found for an existing reel to change. Its medium finding (the docs promised stock boards that aren't bundled yet) fixed; a combining mark named by code point and a quoting round trip tested; the rest left as above.
+
+## D-0073 — The download list: where it lives, the download's form and its checks, no signature
+Date: 2026-12-24
+Status: Implemented
+Approval: User-approved (works, 2026-12-24); the PM approved the proposal, and the owner chose no signature on 2026-12-23
+Made by: lead (Staged Coding, P4); the engine by implementation-specialist (Sonnet)
+
+**Decision:**
+- **The list:** a `packs.json`, format `pack-list/1`, at a fixed address. It is the `packs.json` asset of a pre-release tagged `packs` in Staged's own repository: `https://github.com/Big-Shame-Software/Staged/releases/download/packs/packs.json` (`PackList.officialURL`). Its assets are replaced in place.
+  - Each entry has `id`, `version`, `title`, `size`, `sha256` and `url` (https at github.com or `*.githubusercontent.com`, standard port; Debug local lists may use any https host, file: or local http), and optionally `needs`, `credit`, `lengths` (`length`, `seconds`) and a one-line `note`.
+  - The file is at most 1 MB and 500 entries. A malformed entry refuses the whole list, and unknown keys are ignored.
+  - The list isn't signed (owner, 2026-12-23: "i'm not worried about the security being ironclad"). It is trusted over HTTPS.
+- **The download:** one zip of the `<Title>.stagedreel` folder (one top folder), made by `scripts/make-pack-list.py`. The same pack always gives the same bytes: sorted entries, fixed times and unix modes. It is unpacked only by `/usr/bin/ditto -x -k --norsrc --noextattr --noacl --noqtn`, with an empty environment. The checks run in this order:
+  1. the bytes are capped at the entry's `size` while streaming;
+  2. the exact size;
+  3. the SHA-256;
+  4. `PackArchive.inspect` reads the end record, every central header and every local header. It refuses absolute paths, `..`, `.` and empty parts, backslashes, control characters, `__MACOSX`, links and other non-file kinds, encryption, zip64, multi-disk, methods other than store and deflate, local and central names that differ, duplicates (case-insensitive, canonical Unicode), more than one top folder, overlapping entries, more than one end record, a directory that doesn't end at the end record, entries not starting at 0, local sizes differing from central ones, an entry expanding more than 250 times, and more than 5,000 entries or 200 MB declared;
+  5. ditto unpacks into an empty temporary folder, measured every 0.1 s and killed past 200 MB or 5,000 entries, after 120 s, or when the task is cancelled;
+  6. `PackArchive.checkUnpacked` walks the unpacked tree with `lstat` (the PM's rule: ditto reads the local headers, so the central directory alone isn't trusted). It requires one `.stagedreel` folder, plain files and folders only, and stays within the caps;
+  7. the pack's `id` and `version` equal the entry's;
+  8. `PackStore.install` runs all of §13.5 again.
+
+  A refusal installs nothing. The temporary folder is removed on every path.
+- **The network:** `URLSessionTransport` uses an ephemeral session with no cookies and no cache, a 30 s timeout and `User-Agent: Staged`. It accepts only status 200 and gives up on a download after 30 minutes. Redirects are followed only to https at github.com or a host ending `.githubusercontent.com`, on port 443. A URL with a user or password is refused.
+- **The window:** **File ▸ Get More Reels…**. The model is made the first time the window is shown, and the list is fetched each time the window opens. Nothing is fetched at launch or in the background, and closing the window cancels the fetch and every download.
+  - Each row shows the title, the credit, the size and the lengths with their minutes.
+  - Its action is **Download**, **Update to Version N**, **Installed**, **Comes with Staged** or **Needs Staged N**.
+  - A download shows a progress bar with **Cancel**, then **Checking…**. A failure shows one plain line and **Try Again**.
+- **Debug only:** `--pack-list <url or path>` points at a local list (file:, or http on localhost) and allows local entry URLs. `--hide-bundled <id>` leaves a bundled pack out of the starter set. `--get-more-reels` and `--get-more-download <id>` are for the owner's deck.
+- **Other sources:** left for later (BACKLOG `pack-list-sources`).
+
+**Why:** P4 (`P4-BRIEF.md`), on the owner's "lets use ethan frome as the first thing you can download separately" and "leave publishing out".
+- A release in Staged's own repository needs no new hosting.
+- A pre-release tagged `packs` never becomes the app's Latest and never takes the `vX.Y.Z` form.
+- A zip unpacked by ditto adds no dependency.
+- Checking the archive both before and after unpacking means neither ditto nor the zip's own directory has to be trusted.
+
+**Alternatives:**
+- A signed list (§13.6 as first written), dropped by the owner.
+- A separate repository for packs: more to keep up.
+- A tar or Apple Archive file: no better than zip here, and zip is what people can open.
+- Unpacking with our own inflater: more code to get wrong.
+- Using `ditto -c -k` to make the zip: its output isn't reproducible, so the script uses Python's `zipfile`. The proposal had said ditto.
+
+**Consequences:**
+- Staged now has network code. Help says when it runs and what it sends.
+- Until the publish chunk (BACKLOG `packs-publish`) makes the release, a Release build's window says there's no list ("there's no list there yet").
+- Ethan Frome stays bundled, so a real list will show it as **Comes with Staged**.
+- A zip that lies about its sizes can write about 0.1 s of ditto's output past 200 MB before the watchdog kills it; it is never installed (BACKLOG `pack-download-follow-ups`).
+
+**Verified:**
+- `PackListTests` and `PackDownloadTests` (51 tests, after the review) cover:
+  - the list parsed and every refusal;
+  - offers;
+  - the redirect rule;
+  - hostile zips (`..`, absolute, backslash, a link, local and central names differing, two tops, encryption, duplicates by case, caps, a truncated file) and an unpacked tree with a link;
+  - a stub download that installs, then reports already installed;
+  - checksum, size and over-size refusals, and the wrong pack, with the store unchanged and no temp folder left;
+  - `file:` URLs and their cap;
+  - the real `URLSessionTransport` through a `URLProtocol` stub: refused and followed redirects, 404, over-cap bodies and Content-Length, cancel mid-stream, and non-GitHub hosts refused in Release;
+  - the ditto watchdog (a 400 MB sparse file against a 50 MB cap), its timeout and cancellation; a double end record; updates that need a newer Staged;
+  - the model making no fetch and no store before `windowOpened()`, exactly one after, and a close that cancels a download.
+- The Debug app, a scratch store and a slow local server (stopped afterwards):
+  - a launch without the window made no request in 8 s;
+  - the window fetched the list once, and Ethan Frome v2 downloaded, installed and played (its trailer, from the store);
+  - a copy with one byte flipped was refused with "The download didn't match the list (checksum). Nothing was installed.", and the store stayed empty.
+- An independent review (Sonnet, read-only): no critical or high finding. Two medium findings (writes past the size limit during unpack, the network code untested) and seven low ones were all fixed and tested.
+- `scripts/make-pack-list.py` run twice gave byte-identical zips. The zip unpacked by ditto is identical (`diff -r`) to HouseStyle's export.

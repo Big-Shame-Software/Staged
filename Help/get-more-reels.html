@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Getting more reels</title><style>
+:root { color-scheme: light dark; --plum: #2A0B1E; --cream: #FFF4DE; --dust: #8A7560; }
+body { font: 15px/1.5 -apple-system, system-ui, sans-serif; margin: 0; padding: 28px 36px; background: Canvas; color: CanvasText; }
+h1 { font-size: 26px; margin: 0 0 12px; }
+h2 { font-size: 18px; margin-top: 24px; }
+a { color: LinkText; }
+code { font-family: ui-monospace, SFMono-Regular, monospace; }
+pre { padding: 10px 12px; overflow-x: auto; border: 1px solid GrayText; border-radius: 6px; font-size: 13px; }
+.stamp { color: GrayText; font-size: 13px; }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertical-align: top; }
+</style></head><body>
+<h1>Getting more reels</h1>
+<p>Written for the next version of Staged (unreleased) on macOS 27.0.1.</p>
+<p>Staged can download reels that don't come with the app from a list that Big Shame Software keeps on GitHub. Staged doesn't fetch the list on its own. It asks for it only when you open the window below, and only while that window is open.</p>
+<p>The list isn't on GitHub yet, so for now the window says there's no list. When it's up, its first reel will be <em>Ethan Frome</em>, which also comes with Staged, so its row will say <strong>Comes with Staged</strong>.</p>
+<h2>Download a reel</h2>
+<ol>
+<li>
+<p>Choose <strong>File ▸ Get More Reels…</strong>.</p>
+<p>You should see: a window, <strong>Get More Reels</strong>, that says <strong>Fetching the list from GitHub…</strong>, then one row for each reel on the list. A row gives the reel's title and credit, the download's size, and its lengths with their running times.</p>
+</li>
+<li>
+<p>Click <strong>Download</strong> on a reel's row.</p>
+<p>You should see: a progress bar and <strong>Cancel</strong> on that row, then <strong>Checking…</strong> while Staged checks the file, then <strong>Installed</strong>. The reel is now on your shelf under <strong>Added</strong>, the same as a reel file added with <strong>File ▸ Add Reel…</strong>.</p>
+</li>
+<li>
+<p>Close the window when you're done. Closing it stops any download that's still running.</p>
+</li>
+</ol>
+<h2>What the button on a row means</h2>
+<ul>
+<li><strong>Download:</strong> the reel isn't in your library.</li>
+<li><strong>Update to Version N:</strong> you have an older version. The new one replaces it, as adding a newer reel file does.</li>
+<li><strong>Installed:</strong> you have this version, or a newer one.</li>
+<li><strong>Comes with Staged:</strong> the app already has this version, or a newer one.</li>
+<li><strong>Needs Staged N:</strong> the reel needs a newer Staged than yours.</li>
+</ul>
+<h2>When a download fails</h2>
+<p>The row says what went wrong, with <strong>Try Again</strong>. Nothing is installed from a download that fails a check, and your library stays as it was.</p>
+<ul>
+<li><strong>The download didn't match the list.</strong> Its size or its checksum differs from what the list says. The file may have been damaged on the way, or changed since the list was made. Try again later.</li>
+<li><strong>The reel file is unsafe or damaged.</strong> Staged looks inside the download before and after unpacking it. It refuses a file that holds links, that would write outside its own folder, or that is too big (over 200 MB or 5,000 files).</li>
+<li><strong>Staged didn't add the reel.</strong> The reel file failed the same checks as a reel file you add yourself (<strong>File ▸ Add Reel…</strong>). The row lists the reasons.</li>
+<li><strong>Staged couldn't get the list.</strong> The Mac is offline, or GitHub didn't answer. Click <strong>Try Again</strong>, or <strong>Refresh</strong> in the toolbar.</li>
+</ul>
+<h2>What Staged sends</h2>
+<ul>
+<li>Nothing at launch, and nothing in the background.</li>
+<li>When the window opens, one request for the list, to GitHub.</li>
+<li>When you click <strong>Download</strong>, one request for that file.</li>
+<li>No cookies, no account, and nothing about you or what you watch. GitHub sees the requests, as with any download.</li>
+<li>Everything goes over HTTPS.</li>
+</ul>
+<p>The list isn't signed. Staged trusts GitHub's HTTPS for the list, then checks each download against the list's size and checksum, and against the reel file checks.</p>
+</body></html>

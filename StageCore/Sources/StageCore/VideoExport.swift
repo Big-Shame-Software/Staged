@@ -5,12 +5,16 @@ import CoreVideo
 import Foundation
 
 // Export Video (VX1a, D-0077): one length of a house reel as an .mp4 for YouTube or any player. H.264 High at 30 fps,
-// 1920×1080 or 1280×720, silent (no audio track; the soundscape is VX1b's). The frame fits the video's height with plain
+// 1920×1080 or 1280×720. With sound (VX1b, D-0078, the default), an AAC-LC track at 48 kHz stereo, 160 kb/s, carries the
+// soundscape made in code (Soundscape); without it there is no audio track at all, and the file is as VX1a wrote it.
+// The frame fits the video's height with plain
 // black bars at the sides; nothing is cropped or stretched. The words are drawn into the picture, as the player draws
 // them, at Standard reading speed (D-0074): the reel as written.
 //
 // The writer (from VX1's trial): the video input pulls frames on its own queue (`requestMediaDataWhenReady`), never a
-// loop polling it, and a watchdog fails the run when nothing has been taken for 60 s. Frames are drawn a batch at a time
+// loop polling it, and a watchdog fails the run when nothing has been taken for 60 s. The sound has its own input and
+// its own pull queue (never one loop polling both: VX1's first writer deadlocked that way), made in order a tenth of a
+// second at a time; the watchdog covers both inputs. Frames are drawn a batch at a time
 // (4 per worker) into a pixel-buffer pool, so only a batch is ever held (swift-mac-memory-this-mac). The file is written
 // in a temporary folder on the same disk and moved into place when finished; Cancel, a failure or the watchdog removes it.
 //
@@ -41,6 +45,8 @@ public enum VideoExport {
         public var limit: Double? = nil
         /// Keep a 64-bit hash of every frame's picture, before encoding (the 1-worker against 3-worker test).
         public var hashes = false
+        /// The soundscape (VX1b): on by default. Off writes no audio track, exactly as VX1a did.
+        public var sound = true
         public init() {}
     }
 
@@ -51,6 +57,10 @@ public enum VideoExport {
         public var bytes = 0
         /// Each frame's picture hash, when `Options.hashes` is set.
         public var hashes: [UInt64] = []
+        /// The sound: whether there is any, its length in seconds, and each scene's levels as made.
+        public var sound = false
+        public var soundSeconds = 0.0
+        public var soundReport: [Soundscape.SceneReport] = []
     }
 
     /// The word for what a refused reel can't do (the same licence rule as the web page, HT1).
@@ -112,7 +122,8 @@ public enum VideoExport {
         let reel = try HouseReel(path: length.path)
         let licences = reel.licences + (try ReelExport.enclosingLicences(URL(fileURLWithPath: length.path)))
         if let r = ReelExport.licenceRefusal(licences, what: refusalWhat) { throw r }
-        return try write(reel, to: url, options: options, sink: { try AssetSink(url: $0, size: options.size, fps: options.fps) },
+        return try write(reel, to: url, options: options,
+                         sink: { try AssetSink(url: $0, size: options.size, fps: options.fps, sound: options.sound) },
                          progress: progress, cancelled: cancelled)
     }
 
@@ -142,6 +153,10 @@ public enum VideoExport {
 
         let sink = try makeSink(temp)
         guard let pool = makePool(width: W, height: H) else { throw StageError("the video's frames couldn't be made") }
+        // the sound: exactly as long as the video (its frames over the frame rate), from the same place on the reel
+        let sound = o.sound ? Soundscape(reel: reel, from: from, seconds: Double(n) / Double(fps)) : nil
+        if sound != nil && !sink.hasSound { throw StageError("the video writer can't take sound") }
+        sound?.prepare()   // the first scene's sound levelled before either pull starts, so it isn't counted as a stall
         let frameAt: (Int) -> (scene: Int, t: Double) = { k in
             let c = from + Double(k) / Double(fps)
             return (tl.index(at: c), tl.localTime(at: c))
@@ -152,27 +167,45 @@ public enum VideoExport {
             draw(reel, scene: at.scene, t: at.t, fit: fits[at.scene], into: pb, width: W, height: H)
         }
         let queue = DispatchQueue(label: "staged.video.frames")
+        let soundQueue = DispatchQueue(label: "staged.video.sound")
+        let soundPump = sound.flatMap { s in SoundPump(sink: sink, sound: s, done: pump.done) }
+        if sound != nil && soundPump == nil { throw StageError("the video's sound couldn't be made") }
         try sink.start(on: queue) { pump.more() }
+        if let sp = soundPump { sink.startSound(on: soundQueue) { sp.more() } }
 
-        /// Stops the run: the pump stops, the writer is cancelled, and the queue is let finish what it is doing.
+        /// Stops the run: the pumps stop, the writer is cancelled, and the queues are let finish what they are doing.
         func abort(_ e: Error) -> Error {
             pump.stop()
+            soundPump?.stop()
             sink.cancel()
             let drained = DispatchSemaphore(value: 0)
             queue.async { drained.signal() }
             _ = drained.wait(timeout: .now() + 10)
+            if soundPump != nil {
+                let soundDrained = DispatchSemaphore(value: 0)
+                soundQueue.async { soundDrained.signal() }
+                _ = soundDrained.wait(timeout: .now() + 10)
+            }
             return e
         }
-        // the watchdog: the calling thread waits here, reporting progress and polling Cancel
-        while pump.done.wait(timeout: .now() + 0.2) == .timedOut {
-            progress?(Double(pump.appended) / Double(n))
+        /// True when every input has had all it takes (or a pump has ended on a failure).
+        func over() -> Bool { pump.ended && (soundPump?.ended ?? true) }
+        // the watchdog: the calling thread waits here, reporting progress and polling Cancel. It fires when no input
+        // still owed anything has taken any for the watchdog's time.
+        while !over() {
+            if pump.done.wait(timeout: .now() + 0.2) == .success { continue }
+            let soundDone = soundPump.map { Double($0.appended) / Double(max(1, $0.total)) } ?? 1
+            progress?(min(Double(pump.appended) / Double(n), soundDone))
             if cancelled?() == true { throw abort(CancellationError()) }
-            if let f = sink.failure ?? pump.failure { throw abort(StageError("the video couldn't be written: \(f)")) }
-            if pump.idleSeconds > o.watchdogSeconds {
-                throw abort(StageError("the video writer stopped taking frames for \(Int(o.watchdogSeconds)) s (frame \(pump.appended) of \(n))"))
+            if let f = sink.failure ?? pump.failure ?? soundPump?.failure { throw abort(StageError("the video couldn't be written: \(f)")) }
+            var idle = pump.ended ? Double.infinity : pump.idleSeconds
+            if let sp = soundPump, !sp.ended { idle = min(idle, sp.idleSeconds) }
+            if idle > o.watchdogSeconds {
+                let heard = soundPump.map { String(format: "; sound %.1f of %.1f s", Double($0.appended) / Soundscape.rate, Double($0.total) / Soundscape.rate) } ?? ""
+                throw abort(StageError("the video writer stopped taking frames for \(Int(o.watchdogSeconds)) s (frame \(pump.appended) of \(n)\(heard))"))
             }
         }
-        if let f = pump.failure ?? sink.failure { throw abort(StageError("the video couldn't be written: \(f)")) }
+        if let f = pump.failure ?? soundPump?.failure ?? sink.failure { throw abort(StageError("the video couldn't be written: \(f)")) }
         if cancelled?() == true { throw abort(CancellationError()) }
         // finishing: the encoder empties and the index moves to the front, which rewrites the file. Its own watchdog
         // waits while the scratch files still grow (a long reel on a slow disk takes a while); Cancel still works.
@@ -196,6 +229,11 @@ public enum VideoExport {
         s.width = W; s.height = H; s.fps = fps; s.frames = n; s.seconds = Double(n) / Double(fps)
         s.bytes = (try? FileManager.default.attributesOfItem(atPath: url.path)[.size] as? Int) ?? 0
         s.hashes = pump.frameHashes
+        if let sp = soundPump {
+            s.sound = true
+            s.soundSeconds = Double(sp.appended) / Soundscape.rate
+            s.soundReport = sp.report()
+        }
         return s
     }
 
@@ -274,6 +312,21 @@ protocol VideoSink: AnyObject {
     /// After `done`: why the file wasn't finished, or nil when it was.
     var finishFailure: String? { get }
     func cancel()
+    /// The sound's input (VX1b), when the writer has one: it pulls on its own queue, as the video's does.
+    var hasSound: Bool { get }
+    func startSound(on queue: DispatchQueue, more: @escaping @Sendable () -> Void)
+    var isReadyForMoreSound: Bool { get }
+    /// Appends a buffer of sound; false when the writer refused it.
+    func appendSound(_ buffer: CMSampleBuffer) -> Bool
+    func markSoundFinished()
+}
+
+extension VideoSink {
+    var hasSound: Bool { false }
+    func startSound(on queue: DispatchQueue, more: @escaping @Sendable () -> Void) {}
+    var isReadyForMoreSound: Bool { false }
+    func appendSound(_ buffer: CMSampleBuffer) -> Bool { false }
+    func markSoundFinished() {}
 }
 
 final class AssetSink: VideoSink {
@@ -281,8 +334,10 @@ final class AssetSink: VideoSink {
     let input: AVAssetWriterInput
     let adaptor: AVAssetWriterInputPixelBufferAdaptor
     let fps: Int
+    /// The sound's input, when the export has sound: added after the video's, so a silent file is as VX1a wrote it.
+    let soundInput: AVAssetWriterInput?
 
-    init(url: URL, size: VideoExport.Size, fps: Int) throws {
+    init(url: URL, size: VideoExport.Size, fps: Int, sound: Bool = false) throws {
         self.fps = fps
         do { writer = try AVAssetWriter(outputURL: url, fileType: .mp4) } catch { throw StageError("the video file can't be written there") }
         input = AVAssetWriterInput(mediaType: .video, outputSettings: [
@@ -303,6 +358,19 @@ final class AssetSink: VideoSink {
         adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: nil)
         guard writer.canAdd(input) else { throw StageError("the video writer won't take H.264") }
         writer.add(input)
+        if sound {
+            // AAC-LC, 48 kHz stereo, 160 kb/s (VX1's plan)
+            let a = AVAssetWriterInput(mediaType: .audio, outputSettings: [
+                AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: Soundscape.rate, AVNumberOfChannelsKey: 2,
+                AVEncoderBitRateKey: 160_000,
+            ])
+            a.expectsMediaDataInRealTime = false
+            guard writer.canAdd(a) else { throw StageError("the video writer won't take AAC sound") }
+            writer.add(a)
+            soundInput = a
+        } else {
+            soundInput = nil
+        }
         writer.shouldOptimizeForNetworkUse = true   // the index at the front of the file
         writer.directoryForTemporaryFiles = url.deletingLastPathComponent()   // its scratch file stays in the export's own folder
     }
@@ -334,6 +402,12 @@ final class AssetSink: VideoSink {
     var finishFailure: String? { writer.status == .completed ? nil : (failure ?? "unknown") }
 
     func cancel() { if writer.status == .writing { writer.cancelWriting() } }
+
+    var hasSound: Bool { soundInput != nil }
+    func startSound(on queue: DispatchQueue, more: @escaping @Sendable () -> Void) { soundInput?.requestMediaDataWhenReady(on: queue, using: more) }
+    var isReadyForMoreSound: Bool { soundInput?.isReadyForMoreMediaData ?? false }
+    func appendSound(_ buffer: CMSampleBuffer) -> Bool { soundInput?.append(buffer) ?? false }
+    func markSoundFinished() { soundInput?.markAsFinished() }
 }
 
 /// The video input's pull: called on the input's own queue whenever it can take frames, it hands over frames until
@@ -352,7 +426,7 @@ final class Pump: @unchecked Sendable {
     private var over = false
     // behind the lock
     private let lock = NSLock()
-    private var taken = 0, lastTaken = Date(), stopped = false, failed: String? = nil, hashes: [UInt64] = []
+    private var taken = 0, lastTaken = Date(), stopped = false, failed: String? = nil, hashes: [UInt64] = [], isEnded = false
 
     init(sink: VideoSink, frames: Int, batch: Int, workers: Int, pool: CVPixelBufferPool, hashes: Bool,
          draw: @escaping (Int, CVPixelBuffer) -> Void) {
@@ -365,6 +439,8 @@ final class Pump: @unchecked Sendable {
     var idleSeconds: Double { lock.lock(); defer { lock.unlock() }; return Date().timeIntervalSince(lastTaken) }
     var failure: String? { lock.lock(); defer { lock.unlock() }; return failed }
     var frameHashes: [UInt64] { lock.lock(); defer { lock.unlock() }; return hashes }
+    /// True once the last frame is in, or the pull has failed.
+    var ended: Bool { lock.lock(); defer { lock.unlock() }; return isEnded }
     func stop() { lock.lock(); stopped = true; lock.unlock() }
     private var isStopped: Bool { lock.lock(); defer { lock.unlock() }; return stopped }
 
@@ -372,7 +448,8 @@ final class Pump: @unchecked Sendable {
         guard !over else { return }
         over = true
         pending = []
-        if let f = failure { lock.lock(); failed = f; lock.unlock() } else { sink?.markAsFinished() }
+        if failure == nil { sink?.markAsFinished() }
+        lock.lock(); failed = failure; isEnded = true; lock.unlock()
         done.signal()
     }
 
@@ -421,5 +498,86 @@ final class Pump: @unchecked Sendable {
         pending = (0..<n).map { (first + $0, bufs[$0]) }
         next += n
         return true
+    }
+}
+
+/// The sound input's pull (VX1b): called on its own queue whenever the input can take sound, it makes the soundscape a
+/// tenth of a second at a time, in order, and hands it over until the input is full. The soundscape is touched only on
+/// that queue until the pull has ended; what the waiting thread reads is behind a lock.
+final class SoundPump: @unchecked Sendable {
+    weak var sink: VideoSink?
+    let sound: Soundscape
+    /// Samples a buffer: 4,800 (0.1 s).
+    let chunk = 4800
+    let format: CMAudioFormatDescription
+    /// The video pump's: either pump leaves it when it ends, to wake the waiting thread.
+    let done: DispatchSemaphore
+    let total: Int
+    // on the queue only
+    private var over = false
+    // behind the lock
+    private let lock = NSLock()
+    private var taken = 0, lastTaken = Date(), stopped = false, failed: String? = nil, isEnded = false
+
+    init?(sink: VideoSink, sound: Soundscape, done: DispatchSemaphore) {
+        self.sink = sink; self.sound = sound; self.done = done; total = sound.sampleCount
+        // 32-bit float, stereo interleaved, at 48 kHz
+        var asbd = AudioStreamBasicDescription(mSampleRate: Soundscape.rate, mFormatID: kAudioFormatLinearPCM,
+                                               mFormatFlags: kAudioFormatFlagIsFloat | kAudioFormatFlagIsPacked,
+                                               mBytesPerPacket: 8, mFramesPerPacket: 1, mBytesPerFrame: 8, mChannelsPerFrame: 2,
+                                               mBitsPerChannel: 32, mReserved: 0)
+        var f: CMAudioFormatDescription?
+        guard CMAudioFormatDescriptionCreate(allocator: nil, asbd: &asbd, layoutSize: 0, layout: nil, magicCookieSize: 0, magicCookie: nil,
+                                             extensions: nil, formatDescriptionOut: &f) == noErr, let f else { return nil }
+        format = f
+    }
+
+    var appended: Int { lock.lock(); defer { lock.unlock() }; return taken }
+    var idleSeconds: Double { lock.lock(); defer { lock.unlock() }; return Date().timeIntervalSince(lastTaken) }
+    var failure: String? { lock.lock(); defer { lock.unlock() }; return failed }
+    var ended: Bool { lock.lock(); defer { lock.unlock() }; return isEnded }
+    func stop() { lock.lock(); stopped = true; lock.unlock() }
+    private var isStopped: Bool { lock.lock(); defer { lock.unlock() }; return stopped }
+
+    /// Each scene's levels as made: read once the pull has ended.
+    func report() -> [Soundscape.SceneReport] { sound.report() }
+
+    private func end(_ failure: String?) {
+        guard !over else { return }
+        over = true
+        if failure == nil { sink?.markSoundFinished() }
+        lock.lock(); failed = failure; isEnded = true; lock.unlock()
+        done.signal()
+    }
+
+    /// The input's pull (on its queue).
+    func more() {
+        while !over, let sink, sink.isReadyForMoreSound {
+            if isStopped { over = true; return }
+            if sound.position >= sound.sampleCount { end(nil); return }
+            let at = sound.position
+            guard let b = buffer(sound.next(chunk), at: at) else { end("no sound buffer"); return }
+            guard sink.appendSound(b) else { end(sink.failure ?? "the sound at \(at) wasn't taken"); return }
+            lock.lock(); taken = sound.position; lastTaken = Date(); lock.unlock()
+        }
+    }
+
+    /// Interleaved stereo samples as a sample buffer starting at sample `at` of the video.
+    func buffer(_ samples: [Float], at: Int) -> CMSampleBuffer? {
+        let frames = samples.count / 2, bytes = samples.count * 4
+        guard frames > 0 else { return nil }
+        var block: CMBlockBuffer?
+        guard CMBlockBufferCreateWithMemoryBlock(allocator: nil, memoryBlock: nil, blockLength: bytes, blockAllocator: nil,
+                                                 customBlockSource: nil, offsetToData: 0, dataLength: bytes,
+                                                 flags: kCMBlockBufferAssureMemoryNowFlag, blockBufferOut: &block) == noErr,
+              let block else { return nil }
+        let copied = samples.withUnsafeBytes { CMBlockBufferReplaceDataBytes(with: $0.baseAddress!, blockBuffer: block, offsetIntoDestination: 0, dataLength: bytes) }
+        guard copied == noErr else { return nil }
+        var sb: CMSampleBuffer?
+        guard CMAudioSampleBufferCreateReadyWithPacketDescriptions(allocator: nil, dataBuffer: block, formatDescription: format,
+                                                                   sampleCount: frames,
+                                                                   presentationTimeStamp: CMTime(value: CMTimeValue(at), timescale: CMTimeScale(Soundscape.rate)),
+                                                                   packetDescriptions: nil, sampleBufferOut: &sb) == noErr else { return nil }
+        return sb
     }
 }

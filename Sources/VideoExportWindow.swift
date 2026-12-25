@@ -3,9 +3,10 @@ import AppKit
 import UniformTypeIdentifiers
 import StageCore
 
-// File ▸ Export Video… (VX1a, D-0077): one length of a house reel saved as a silent .mp4 on this Mac, 1080p or 720p at
-// 30 fps, for YouTube or any player. Staged uploads nothing. The export runs off the main thread in a small window with
-// its progress and Cancel, as the web page's does (HT1), so the app stays usable; the file appears only when finished.
+// File ▸ Export Video… (VX1a, D-0077): one length of a house reel saved as an .mp4 on this Mac, 1080p or 720p at
+// 30 fps, for YouTube or any player, with its background sound unless the Sound box is off (VX1b, D-0078). Staged
+// uploads nothing. The export runs off the main thread in a small window with its progress and Cancel, as the web
+// page's does (HT1), so the app stays usable; the file appears only when finished.
 
 let videoExport = VideoExporter()
 
@@ -13,7 +14,7 @@ final class VideoExporter: ObservableObject {
     enum State: Equatable {
         case idle
         case running(title: String, fraction: Double)
-        case done(file: URL, bytes: Int, seconds: Double)
+        case done(file: URL, bytes: Int, seconds: Double, sound: Bool)
     }
 
     @Published private(set) var state: State = .idle
@@ -64,7 +65,7 @@ final class VideoExporter: ObservableObject {
         panel.nameFieldStringValue = Self.fileName(shownTitle, length: first.lengths[0].name)
         panel.canCreateDirectories = true
         panel.isExtensionHidden = false
-        panel.message = "Saves one length of the reel as a video with no sound, on this Mac. Nothing is uploaded."
+        panel.message = "Saves one length of the reel as a video, on this Mac. Nothing is uploaded."
 
         var rows: [NSView] = []
         var lengthPopup: NSPopUpButton? = nil
@@ -84,6 +85,12 @@ final class VideoExporter: ObservableObject {
         sizePopup.setAccessibilityIdentifier("video.size")
         sizePopup.setAccessibilityLabel("Size")
         rows += [NSTextField(labelWithString: "Size:"), sizePopup]
+        // the background sound made from noise and tones (VX1b): on unless turned off
+        let soundBox = NSButton(checkboxWithTitle: "Sound", target: nil, action: nil)
+        soundBox.state = .on
+        soundBox.setAccessibilityIdentifier("video.sound")
+        soundBox.toolTip = "A background sound made on this Mac from noise and tones, to suit each scene's place. Off saves a silent video."
+        rows.append(soundBox)
         let row = NSStackView(views: rows)
         row.edgeInsets = NSEdgeInsets(top: 10, left: 20, bottom: 10, right: 20)
         panel.accessoryView = row
@@ -99,6 +106,7 @@ final class VideoExporter: ObservableObject {
             guard r == .OK, let dest = panel.url, let self else { return }
             var options = VideoExport.Options()
             options.size = sizes.indices.contains(sizePopup.indexOfSelectedItem) ? sizes[sizePopup.indexOfSelectedItem] : .hd1080
+            options.sound = soundBox.state == .on
             let length = lengthPopup?.titleOfSelectedItem ?? first.lengths[0].name
             do {
                 let s = names.count > 1 ? try VideoExport.source(url, length: length) : first
@@ -120,7 +128,7 @@ final class VideoExporter: ObservableObject {
         let label = source.lengths.count == 1 && source.lengths[0].name != "reel" ? "\(source.title) (\(source.lengths[0].name))" : source.title
         state = .running(title: label, fraction: 0)
         showWindow()
-        debugLog("video: \(source.lengths.map(\.name).joined(separator: ", ")) at \(options.size.rawValue)p to \(dest.lastPathComponent)")
+        debugLog("video: \(source.lengths.map(\.name).joined(separator: ", ")) at \(options.size.rawValue)p, \(options.sound ? "with sound" : "no sound"), to \(dest.lastPathComponent)")
         let flag = cancelFlag
         DispatchQueue.global(qos: .userInitiated).async {
             let result = Result {
@@ -137,7 +145,7 @@ final class VideoExporter: ObservableObject {
                 switch result {
                 case .success(let s):
                     debugLog("video: wrote \(s.bytes) bytes, \(s.frames) frames")
-                    self.state = .done(file: dest, bytes: s.bytes, seconds: s.seconds)
+                    self.state = .done(file: dest, bytes: s.bytes, seconds: s.seconds, sound: s.sound)
                 case .failure(let e):
                     self.state = .idle
                     self.window?.close()
@@ -239,9 +247,9 @@ struct VideoExportView: View {
                         .keyboardShortcut(.cancelAction)
                         .accessibilityIdentifier("video.cancel")
                 }
-            case .done(let file, let bytes, let seconds):
+            case .done(let file, let bytes, let seconds, let sound):
                 Text("Saved “\(file.lastPathComponent)”").font(.headline)
-                Text("\(Self.minutes(seconds)) of video with no sound, \(ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file)), on this Mac. Nothing has been sent anywhere.")
+                Text("\(Self.minutes(seconds)) of video \(sound ? "with its background sound" : "with no sound"), \(ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file)), on this Mac. Nothing has been sent anywhere.")
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 HStack {
                     Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([file]) }
@@ -270,7 +278,8 @@ struct VideoExportView: View {
 #if DEBUG
 extension VideoExporter {
     /// Debug only, for the scripted check and the deck: `--export-video <reel or pack> --export-video-to <file>
-    /// [--export-video-length L] [--export-video-height 720|1080] [--export-video-from S] [--export-video-limit S]` runs the same export as the
+    /// [--export-video-length L] [--export-video-height 720|1080] [--export-video-from S] [--export-video-limit S]
+    /// [--export-video-no-sound]` runs the same export as the
     /// menu, without the save panel, and quits with 0 when the file is written (`--export-stay` keeps the window open).
     /// `--export-video-shot <png>` saves the window while it runs (a third of the way) and when done (`-done.png`).
     /// `--export-video-close-at F` presses the window's close box at fraction F (it should cancel and leave no file).
@@ -292,6 +301,7 @@ extension VideoExporter {
         if let h = value("--export-video-height").flatMap(Int.init), let s = VideoExport.Size(rawValue: h) { o.size = s }
         o.limit = value("--export-video-limit").flatMap(Double.init)
         o.from = value("--export-video-from").flatMap(Double.init) ?? 0
+        o.sound = !a.contains("--export-video-no-sound")
         let length = value("--export-video-length")
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
             do {

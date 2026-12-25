@@ -127,18 +127,22 @@ if args.count >= 2 && args[1] == "--export-html" {
     } catch let r as ReelExport.Refused { print("refused: \(r.message)"); exit(1)
     } catch { fail2("export failed: \((error as? StageError)?.message ?? "\(error)")") }
 }
-// --export-video <reel or pack> [--length L] [--height 720|1080] [--workers N] [-o file]: one length as a silent .mp4
-// (VX1a). A pack gives the length named, else its trailer, else its first. For tests and clips: --from S and --limit S
-// (seconds of the reel), --fps N, --watchdog S, --hashes <file> (each frame's picture hash, one a line).
+// --export-video <reel or pack> [--length L] [--height 720|1080] [--workers N] [--no-sound] [-o file]: one length as an
+// .mp4 (VX1a), with the soundscape (VX1b) unless --no-sound, which writes it silent, as VX1a did. A pack gives the length
+// named, else its trailer, else its first. For tests and clips: --from S and --limit S (seconds of the reel), --fps N,
+// --watchdog S, --hashes <file> (each frame's picture hash, one a line), --sound-report (each scene's sound levels).
 if args.count >= 2 && args[1] == "--export-video" {
     var a = Array(args.dropFirst(2))
     func take(_ flag: String) -> String? {
         guard let k = a.firstIndex(of: flag), a.count > k + 1 else { return nil }
         let v = a[k + 1]; a.removeSubrange(k...(k + 1)); return v
     }
-    let usage = "usage: StageRender --export-video <reel or pack> [--length L] [--height 720|1080] [--workers N] [-o file] [--from S] [--limit S] [--fps N] [--watchdog S] [--hashes file]"
+    let usage = "usage: StageRender --export-video <reel or pack> [--length L] [--height 720|1080] [--workers N] [--no-sound] [-o file] [--from S] [--limit S] [--fps N] [--watchdog S] [--hashes file] [--sound-report]"
     let length = take("--length"), out = take("-o"), hashes = take("--hashes")
     var opts = VideoExport.Options()
+    if let k = a.firstIndex(of: "--no-sound") { a.remove(at: k); opts.sound = false }
+    var soundReport = false
+    if let k = a.firstIndex(of: "--sound-report") { a.remove(at: k); soundReport = true }
     if let h = take("--height") { guard let v = Int(h), let s = VideoExport.Size(rawValue: v) else { fail2("--height is 720 or 1080") }; opts.size = s }
     if let w = take("--workers") { guard let v = Int(w), (1...16).contains(v) else { fail2("--workers needs a whole number from 1 to 16") }; opts.workers = v }
     if let f = take("--fps") { guard let v = Int(f), (1...60).contains(v) else { fail2("--fps needs a whole number from 1 to 60") }; opts.fps = v }
@@ -160,12 +164,68 @@ if args.count >= 2 && args[1] == "--export-video" {
             let lines = s.hashes.enumerated().map { String(format: "%06d %016llx", $0.offset, $0.element) }
             try (lines.joined(separator: "\n") + "\n").write(toFile: hp, atomically: true, encoding: .utf8)
         }
-        print(String(format: "wrote %@: %d bytes; %dx%d H.264 at %d fps, %d frames, %.1f s, no sound; %@; %d worker(s); %.1f s to make",
-                     o, s.bytes, s.width, s.height, s.fps, s.frames, s.seconds, source.lengths[0].name, opts.workers, Date().timeIntervalSince(start)))
+        let heard = s.sound ? String(format: "AAC 48 kHz stereo, %.3f s", s.soundSeconds) : "no sound"
+        print(String(format: "wrote %@: %d bytes; %dx%d H.264 at %d fps, %d frames, %.1f s, %@; %@; %d worker(s); %.1f s to make",
+                     o, s.bytes, s.width, s.height, s.fps, s.frames, s.seconds, heard, source.lengths[0].name, opts.workers, Date().timeIntervalSince(start)))
+        if soundReport {
+            for r in s.soundReport {
+                let steady = r.steadyRMS.map { String(format: "%.1f over %.0f s", $0, r.steadySeconds) } ?? "none"
+                print(String(format: "sound %@ (%@, %@%@%@, %.1f s): %@; target %.1f; RMS %.1f, steady %@, peak %.1f dBFS; seed %016llx",
+                             r.id, r.place.frame, r.place.time, r.place.rain ? ", rain" : "", r.place.snow ? ", snow" : "", r.seconds,
+                             r.families.map(\.rawValue).joined(separator: ", "), r.target, r.rms, steady, r.peak, r.seed))
+            }
+        }
         exit(0)
     } catch let r as ReelExport.Refused { print("refused: \(r.message)"); exit(1)
     } catch is CancellationError { fail2("export cancelled")
     } catch { fail2("export failed: \((error as? StageError)?.message ?? "\(error)")") }
+}
+// --sound-vx1: each family's level in each kind of place with VX1's fixed gains (dBFS RMS: the mean, lowest and highest
+// over 32 seeds of 60 s), which Soundscape's level table holds (VX1b, D-0078).
+if args.count == 2 && args[1] == "--sound-vx1" {
+    var kinds: [Soundscape.Place] = []
+    for frame in HouseReel.frames { for time in HouseReel.times { for (rain, snow) in [(false, false), (true, false), (false, true)] {
+        kinds.append(Soundscape.Place(frame: frame, time: time, rain: rain, snow: snow))
+    } } }
+    for p in kinds {
+        for lv in Soundscape.levels(for: p) {
+            let v = (0..<32).compactMap { Soundscape.vx1Level(lv.family, place: p, seed: Soundscape.seed(title: "vx1b", scene: "s\($0)")) }
+            let mean = 10 * log10f(v.reduce(0) { $0 + powf(10, $1 / 10) } / Float(v.count))
+            print(String(format: "%@ %@%@%@ %@: mean %.1f, low %.1f, high %.1f", p.frame, p.time, p.rain ? " rain" : "", p.snow ? " snow" : "",
+                         lv.family.rawValue, mean, v.min() ?? 0, v.max() ?? 0))
+        }
+    }
+    exit(0)
+}
+// --sound-levels <reel or pack> [--length L] [--vx1]: the soundscape of one length, made without the video, scene by scene:
+// its families, target, the gains used, and the RMS (whole and steady middle) and peak after the limit. --vx1 makes it with
+// VX1's fixed gains instead, to compare (VX1b).
+if args.count >= 3 && args[1] == "--sound-levels" {
+    var a = Array(args.dropFirst(2))
+    var length: String? = nil
+    if let k = a.firstIndex(of: "--length"), a.count > k + 1 { length = a[k + 1]; a.removeSubrange(k...(k + 1)) }
+    let vx1 = a.contains("--vx1"); a.removeAll { $0 == "--vx1" }
+    guard a.count == 1 else { fail2("usage: StageRender --sound-levels <reel or pack> [--length L] [--vx1]") }
+    do {
+        let source = try VideoExport.source(URL(fileURLWithPath: a[0]), length: length)
+        let reel = try HouseReel(path: source.lengths[0].path)
+        let total = StageTimeline(durations: (0..<reel.sceneCount).map { max(1, reel.duration(scene: $0)) }).total
+        let s = Soundscape(reel: reel, seconds: total, levelled: !vx1)
+        let start = Date()
+        while s.position < s.sampleCount { _ = s.next(4800) }
+        var sumSq = 0.0, n = 0.0
+        for r in s.report() {
+            let steady = r.steadyRMS.map { String(format: "%.1f over %.0f s", $0, r.steadySeconds) } ?? "none"
+            print(String(format: "sound %@ (%@, %@%@%@, %.1f s): %@; target %.1f; RMS %.1f, steady %@, peak %.1f dBFS; seed %016llx",
+                         r.id, r.place.frame, r.place.time, r.place.rain ? ", rain" : "", r.place.snow ? ", snow" : "", r.seconds,
+                         r.families.map(\.rawValue).joined(separator: ", "), r.target, r.rms, steady, r.peak, r.seed))
+            sumSq += pow(10, Double(r.rms) / 10) * r.seconds; n += r.seconds
+        }
+        print(String(format: "sound: %@, %@, %.1f s, RMS %.1f dBFS%@; made in %.1f s", source.title, source.lengths[0].name, total,
+                     10 * log10(max(1e-12, sumSq / max(1, n))), vx1 ? " (VX1's fixed gains)" : "", Date().timeIntervalSince(start)))
+        exit(0)
+    } catch let r as ReelExport.Refused { print("refused: \(r.message)"); exit(1)
+    } catch { fail2("failed: \((error as? StageError)?.message ?? "\(error)")") }
 }
 // --cast-sheet <dir>: the cast trait study images, drawn by StageCore (cast plan, Phase 2)
 if args.count == 3 && args[1] == "--cast-sheet" {

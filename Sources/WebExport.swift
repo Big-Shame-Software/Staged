@@ -286,13 +286,13 @@ struct ExportCommands: Commands {
             .keyboardShortcut("e", modifiers: [.command, .shift])
             .disabled(export.busy || why != nil)
             .help(why ?? "Save the reel as one web page that plays in a browser, offline.")
-            // File ▸ Export Video… (VX1a, D-0077): one length as a silent .mp4
+            // File ▸ Export Video… (VX1a, D-0077): one length as an .mp4, with the soundscape unless turned off (VX1b, D-0078)
             let whyVideo = VideoExporter.whyNot(current?.url)
             Button("Export Video…") {
                 if let s = current { video.begin(s.url, title: s.title) }
             }
             .disabled(video.busy || whyVideo != nil)
-            .help(whyVideo ?? "Save one length of the reel as a video with no sound, 1080p or 720p.")
+            .help(whyVideo ?? "Save one length of the reel as a video, 1080p or 720p, with a background sound made from noise and tones.")
             Button("Share Reel File…") {
                 if let s = current { export.share(s.url, title: s.title) }
             }

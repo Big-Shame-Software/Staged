@@ -698,9 +698,22 @@ HouseStyle's HS15 (its D-0157) makes a walk stop 100 short of anyone standing wh
 Closed: `bundle-packs.py --verify` ok for 3 packs; `diff -rq` against HouseStyle's packs empty; `StageRender --check` ok on each. Stills at `--samples 10`, old against new: every changed scene is one of HS15's (Plan 9 16, Street Scene 14, Ethan Frome 8).
 Source: board St-L; HouseStyle HS15 (`hs15-staged-bundle-walks`, D-0157)
 
-## [task] vx1b-soundscape: Export Video has no sound yet {area: Export, tags: export, video, opened: 2026-12-25}
+## [task] vx1b-soundscape: Export Video has no sound yet {area: Export, tags: export, video, status: done, opened: 2026-12-25, closed: 2026-12-25}
+Closed: VX1b (D-0078) adds the soundscape, levelled per scene and family, on by default, with a Sound checkbox and `StageRender --no-sound`. The place sound hint was left out (no format change): `place-sound-hint`.
 VX1a (D-0077) writes video with no audio track. VX1b adds the soundscape made in code that VX1's trial built and the owner accepted (deck `vx1-video-trial-2026-12-25`, question 2): the air bed, wind, rain, thunder, snow hush, traffic, birds, crickets and lamp hum, seeded per scene. It still needs levelling to a target per scene and family (Street Scene's traffic about 10 dB down), tests for determinism, NaN and clipping and the crossfade's equal power, and perhaps a place sound hint (a format change, with a D-number and a line in HANDOVER). The writer takes an audio input on its own pull queue beside the video's (the rule VX1's deadlocks taught). The trial's code is in the PM's shared notes, `vx1/vx1-trial.diff`.
 Source: board VX1b; VX1 hand-back
+
+## [idea] place-sound-hint: The soundscape can't tell a cockpit from a room, or winter from summer {area: Export, tags: export, video, sound, format, opened: 2026-12-25}
+The soundscape (D-0078) knows only a place's frame (open, street, room), its time, and its rain and snowfall. So, in the bundled packs:
+- **Plan 9:** the airliner cockpit (u4, u6, u25, instrument panel) and the saucer's rooms (u23, u35 the Ruler's seat; u31, u43, u47, u49, u51 the control desk) get a plain room tone, with no engine or machine hum. The three "street" scenes at the cemetery (u12, u41, u48) get passing cars.
+- **Ethan Frome** (a snowbound village around 1900, with snow drawn on the ground but no snowfall in most places): its open places get birds by day (u14, u29, u35) and crickets at night (u9, u11), in deep winter. Every street place gets motor traffic, with an engine tone: the village (u1, u2, u4, u18), the sleigh road (u5, u7, u16, u31, u36), the farm and its graves (u6, u12, u19) and the sledding slope (u37 to u40). Only u7 and u22 have snowfall, and get the snow hush.
+- **Street Scene** (one New York street, 1920s): nothing clearly wrong; the cars suit it.
+A hint would be an optional `sound` block on a place in the reel format, such as `"sound": {"traffic": "none", "season": "winter", "drone": "engine"}`, each word from a short fixed list: `traffic` none, light or busy (overriding the frame's guess); `season` winter (no birds or crickets, a colder wind); and `drone` engine or machine (a low hum in a room). Places without one sound as now, so no reel changes meaning. It is a format change: a Staged D-number, FORMAT-2 and HANDOVER lines, HouseStyle's converter writing it, and new families for the drones (outside the nine the owner accepted), so the owner decides.
+Source: board VX1b (VX1b-BRIEF.md, "Not in this chunk")
+
+## [idea] sound-storm-unheard: Nobody has heard the soundscape's storm {area: Export, tags: export, video, sound, opened: 2026-12-25}
+No bundled reel has a storm, so the thunder (VX1's family, kept at VX1's balance against the bed) has only been measured. Its rare, loud claps sit near the soft limit, and a short storm scene comes out up to about 5 dB under its target. Listen to one before a reel uses `storm`.
+Source: VX1b (D-0078), SoundscapeTests
 
 ## [idea] video-draw-once: Export Video draws every frame, even when nothing moves {area: Export, tags: export, video, performance, opened: 2026-12-25}
 In talking scenes most frames are the same picture (VX1's trial: 18 different pictures in Plan 9's 2,331-frame trailer). Drawing each distinct moment once (knowing when nothing moves, from the scene's tracks or the web export's keyframes) could cut a long export's time several times over. The encoder still gets every frame. Needs a test that the frames stay identical.

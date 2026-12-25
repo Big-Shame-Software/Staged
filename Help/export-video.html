@@ -15,7 +15,7 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 <h1>Export a video</h1>
 <p>Written for the next version of Staged (unreleased) on macOS 27.0.1.</p>
 <p>Staged can save one length of a reel as a video: an <code>.mp4</code> file that plays in QuickTime Player, in a browser, or on YouTube after you upload it yourself. The file is made on your Mac. Staged uploads nothing.</p>
-<p>The video has no sound yet. The words are drawn into the picture as the player draws them, at the Standard reading speed, whatever speed you chose in Staged.</p>
+<p>The video has a quiet background sound that suits each scene's place: wind and birds in open country, cars on a street, a low room tone indoors. Staged makes it on your Mac from noise and tones. It isn't a recording, and there's no speech or music. The words are drawn into the picture as the player draws them, at the Standard reading speed, whatever speed you chose in Staged.</p>
 <h2>Save a reel as a video</h2>
 <ol>
 <li>Play the reel, or in the library move the outline to its cover with the arrow keys.</li>
@@ -27,9 +27,10 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 <p>For a reel with more than one length, choose one under <strong>Length</strong>. It starts on the length you're watching, or on the trailer. A video holds one length.</p>
 </li>
 <li>Under <strong>Size</strong>, choose <strong>1080p (1920 × 1080)</strong> or <strong>720p (1280 × 720)</strong>. 1080p is the default.</li>
+<li><strong>Sound</strong> is on. Turn it off for a silent video.</li>
 <li>
 <p>Choose where to save it, and click <strong>Save</strong>.</p>
-<p>You should see: a small window, <strong>Export Video</strong>, with a progress bar and <strong>Cancel</strong>. Plan 9's trailer took about 15 seconds at 1080p. Plan 9 in full, 67 minutes of video, took about 9 minutes on our Mac and made a 254 MB file. You can keep using Staged while it works. <strong>Cancel</strong> stops it and leaves no file behind.</p>
+<p>You should see: a small window, <strong>Export Video</strong>, with a progress bar and <strong>Cancel</strong>. Plan 9's trailer took about 15 seconds at 1080p. Plan 9 in full, 67 minutes of video with sound, took about 9 minutes on our Mac and made a 334 MB file (254 MB without sound). You can keep using Staged while it works. <strong>Cancel</strong> stops it and leaves no file behind.</p>
 </li>
 <li>
 <p>When it's done, the window says <strong>Saved</strong>, with the video's length and size.</p>
@@ -42,9 +43,18 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 <h2>What's in the file</h2>
 <ul>
 <li>One H.264 video track, 30 frames a second, at the size you chose. 1080p is about 4 MB a minute.</li>
+<li>With <strong>Sound</strong> on, one AAC sound track, 48 kHz stereo, as long as the video. It adds about 1.2 MB a minute. With <strong>Sound</strong> off there's no sound track at all.</li>
 <li>The house frame fills the height. Its sides are plain black bars, because the frame is narrower than a widescreen video. Nothing is cropped or stretched.</li>
 <li>Every scene with its balloons, captions and title cards, and the reel's opening card and rights notice.</li>
-<li>No sound and no subtitles track. No name, file path or anything about your Mac goes in; like any video file, it records the date and time it was made.</li>
+<li>No subtitles track. No name, file path or anything about your Mac goes in; like any video file, it records the date and time it was made.</li>
+</ul>
+<h2>The background sound</h2>
+<ul>
+<li>Each scene's sound comes from its place: whether it's open country, a street or a room, the time of day, and any rain or snow. Open country has wind, with birds by day and crickets at night. A street has passing cars. A room has a low room tone, and a lamp hum when it's lit. Rain, thunder and falling snow add their own sound.</li>
+<li>It's kept quiet on purpose, about 30 dB under the loudest a video can be, and every scene is levelled to about the same loudness, indoors and out. It never gets loud enough to distort.</li>
+<li>At each cut the sound crossfades over a second and a half. It fades in over the first 2 seconds and out over the last 2.</li>
+<li>The same reel always makes the same sound.</li>
+<li>Staged only knows a place's kind, not what it is. A plane's cockpit sounds like any dim room, and a snowy village street gets passing cars. See Limitations.</li>
 </ul>
 <h2>Before you share</h2>
 <ul>
@@ -52,7 +62,7 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 <li>A reel whose drawings carry a licence of their own can't be exported. Staged shows the licence's words and saves nothing.</li>
 </ul>
 <h2>From the command line</h2>
-<p><code>StageRender --export-video &lt;reel or pack&gt; [--length L] [--height 720|1080] [-o file]</code> makes the same kind of video. A reel file with no <code>--length</code> starts on its trailer.</p>
+<p><code>StageRender --export-video &lt;reel or pack&gt; [--length L] [--height 720|1080] [--no-sound] [-o file]</code> makes the same kind of video. <code>--no-sound</code> makes it silent. A reel file with no <code>--length</code> starts on its trailer.</p>
 <h2>If this didn't work</h2>
 <ul>
 <li><strong>Export Video… is greyed, with "This older kind of reel can't be saved as a video yet."</strong> The Cabin on the Cliff, The Last Roll and The Window use the older reel format. Only house-style reels export in this version.</li>

@@ -12,6 +12,7 @@ final class VideoExportTests: XCTestCase {
     static let plan9 = root.appendingPathComponent("Resources/Packs/Plan 9 from Outer Space.stagedreel")
     static let houseReels = root.appendingPathComponent("Tests/house/reels")
     static let coast = houseReels.appendingPathComponent("sl1-coast.reel")
+    static let packs = root.appendingPathComponent("Resources/Packs")
 
     var temps: [URL] = []
     override func tearDown() {
@@ -27,9 +28,9 @@ final class VideoExportTests: XCTestCase {
         return d.appendingPathComponent(name)
     }
 
-    func options(_ size: VideoExport.Size = .hd720, from: Double = 0, limit: Double? = nil, workers: Int = 3) -> VideoExport.Options {
+    func options(_ size: VideoExport.Size = .hd720, from: Double = 0, limit: Double? = nil, workers: Int = 3, sound: Bool = true) -> VideoExport.Options {
         var o = VideoExport.Options()
-        o.size = size; o.from = from; o.limit = limit; o.workers = workers
+        o.size = size; o.from = from; o.limit = limit; o.workers = workers; o.sound = sound
         return o
     }
 
@@ -59,13 +60,13 @@ final class VideoExportTests: XCTestCase {
 
     // MARK: the file
 
-    /// A reel's whole length: every frame that starts inside it, at 30 fps, one H.264 track at the size asked, no sound,
-    /// the index at the front of the file.
+    /// A reel's whole length: every frame that starts inside it, at 30 fps, one H.264 track at the size asked, no sound
+    /// when it is turned off, the index at the front of the file.
     func testFrameCountAndLengthOfAWholeReel() async throws {
         let reel = try HouseReel(path: Self.coast.path)
         let total = (0..<reel.sceneCount).reduce(0.0) { $0 + max(1, reel.duration(scene: $1)) }
         let out = temp("coast.mp4")
-        let s = try VideoExport.write(try VideoExport.source(Self.coast), to: out, options: options())
+        let s = try VideoExport.write(try VideoExport.source(Self.coast), to: out, options: options(sound: false))
         let n = VideoExport.frameCount(seconds: total, fps: 30)
         XCTAssertEqual(s.frames, n)
         XCTAssertEqual(s.seconds, Double(n) / 30, accuracy: 1e-9)
@@ -77,7 +78,141 @@ final class VideoExportTests: XCTestCase {
         XCTAssertEqual(f.fps, 30, accuracy: 0.01)
         XCTAssertEqual(f.codec, "avc1")
         XCTAssertEqual(f.audioTracks, 0, "silent: no audio track at all")
+        XCTAssertFalse(s.sound)
         XCTAssertTrue(try Self.indexAtFront(out), "the moov box before the media data")
+    }
+
+    // MARK: the sound (VX1b)
+
+    /// Sound is on by default: one AAC track, 48 kHz stereo, as long as the video within one frame, decoding to the end,
+    /// and at the soundscape's level (the AAC encoder doesn't move it more than a decibel).
+    func testTheSoundIsAsLongAsTheVideo() async throws {
+        XCTAssertTrue(VideoExport.Options().sound, "on by default")
+        let out = temp("sound.mp4")
+        let src = try VideoExport.source(Self.packs.appendingPathComponent("Street Scene.stagedreel"), length: "trailer")
+        let s = try VideoExport.write(src, to: out, options: options(from: 10, limit: 7.3))
+        XCTAssertTrue(s.sound)
+        XCTAssertEqual(s.frames, 219)
+        XCTAssertEqual(s.soundSeconds, Double(s.frames) / 30, accuracy: 1e-9, "the sound made: exactly the video's length")
+        XCTAssertTrue(try Self.indexAtFront(out))
+        let f = try await Self.read(out)
+        XCTAssertEqual(f.frames, 219)
+        let asset = AVURLAsset(url: out)
+        let audio = try await asset.loadTracks(withMediaType: .audio)
+        XCTAssertEqual(audio.count, 1)
+        let track = try XCTUnwrap(audio.first)
+        let descriptions = try await track.load(.formatDescriptions)
+        let d = try XCTUnwrap(descriptions.first)
+        let asbd = try XCTUnwrap(CMAudioFormatDescriptionGetStreamBasicDescription(d)?.pointee)
+        XCTAssertEqual(asbd.mFormatID, kAudioFormatMPEG4AAC)
+        XCTAssertEqual(asbd.mSampleRate, 48_000)
+        XCTAssertEqual(asbd.mChannelsPerFrame, 2)
+        let videoSeconds = try await asset.loadTracks(withMediaType: .video).first!.load(.timeRange).duration.seconds
+        let audioSeconds = try await track.load(.timeRange).duration.seconds
+        XCTAssertEqual(audioSeconds, videoSeconds, accuracy: 1.0 / 30, "the tracks' lengths")
+        // decoded to the end: the samples come to the video's length within one frame
+        let reader = try AVAssetReader(asset: asset)
+        let output = AVAssetReaderTrackOutput(track: track, outputSettings: [
+            AVFormatIDKey: kAudioFormatLinearPCM, AVLinearPCMBitDepthKey: 32, AVLinearPCMIsFloatKey: true,
+            AVLinearPCMIsNonInterleaved: false, AVLinearPCMIsBigEndianKey: false,
+        ])
+        reader.add(output)
+        XCTAssertTrue(reader.startReading())
+        var samples = 0, sumSq = 0.0
+        while let b = output.copyNextSampleBuffer() {
+            let n = CMSampleBufferGetNumSamples(b)
+            samples += n
+            if let block = CMSampleBufferGetDataBuffer(b) {
+                var length = 0, ptr: UnsafeMutablePointer<CChar>?
+                CMBlockBufferGetDataPointer(block, atOffset: 0, lengthAtOffsetOut: nil, totalLengthOut: &length, dataPointerOut: &ptr)
+                if let ptr, length == n * 8 {
+                    ptr.withMemoryRebound(to: Float.self, capacity: 2 * n) { p in for k in 0..<(2 * n) { sumSq += Double(p[k] * p[k]) } }
+                }
+            }
+        }
+        XCTAssertEqual(reader.status, .completed, "the sound decodes to the end")
+        XCTAssertEqual(Double(samples) / 48_000, Double(s.frames) / 30, accuracy: 1.0 / 30, "decoded sound against the video")
+        let rms = 10 * log10(sumSq / Double(2 * max(1, samples)))
+        let made = s.soundReport.reduce(0.0) { $0 + pow(10, Double($1.rms) / 10) * $1.seconds } / s.soundReport.reduce(0.0) { $0 + $1.seconds }
+        XCTAssertEqual(rms, 10 * log10(made), accuracy: 1, "the file's level is the soundscape's")
+    }
+
+    /// With the sound off the file is VX1a's silent export: the writer gets only the video input, there is no audio
+    /// track, and two runs give the same bytes apart from the writer's own dates and the encoder's one SEI field, which
+    /// differ between any two runs (VX1a's too).
+    func testNoSoundIsTheSilentExport() async throws {
+        let sink = try AssetSink(url: temp("sink.mp4"), size: .hd720, fps: 30, sound: false)
+        XCTAssertEqual(sink.writer.inputs.count, 1)
+        XCTAssertNil(sink.soundInput)
+        XCTAssertEqual(try AssetSink(url: temp("sink2.mp4"), size: .hd720, fps: 30, sound: true).writer.inputs.map(\.mediaType), [.video, .audio])
+        let a = temp("a.mp4"), b = temp("b.mp4")
+        _ = try VideoExport.write(try VideoExport.source(Self.coast), to: a, options: options(limit: 3, sound: false))
+        _ = try VideoExport.write(try VideoExport.source(Self.coast), to: b, options: options(limit: 3, sound: false))
+        let fa = try await Self.read(a)
+        XCTAssertEqual(fa.audioTracks, 0)
+        let da = try Data(contentsOf: a), db = try Data(contentsOf: b)
+        XCTAssertEqual(da.count, db.count)
+        XCTAssertEqual(Self.maskedForRuns(da), Self.maskedForRuns(db), "the same file apart from the dates and the SEI")
+    }
+
+    /// The watchdog covers both inputs: it fires when neither takes anything, when the video stops while the sound is
+    /// done, and when the sound stops while the video is done; never one loop polling both.
+    func testTheWatchdogFiresWithBothInputs() throws {
+        let reel = try HouseReel(path: Self.coast.path)
+        var o = options(limit: 2)
+        o.watchdogSeconds = 4   // long enough for a debug build to level a scene's sound before its first buffer
+        let out = temp("both.mp4")
+        for (takes, buffers, says) in [(0, 0, "frame 0 of 60; sound 0.0 of 2.0 s"), (10, 1000, "frame 10 of 60; sound 2.0 of 2.0 s"),
+                                       (61, 3, "frame 60 of 60; sound 0.3 of 2.0 s")] {
+            let sink = FakeSink(takes: takes, soundTakes: buffers)
+            let t0 = Date()
+            XCTAssertThrowsError(try VideoExport.write(reel, to: out, options: o, sink: { url in sink.touch(url); return sink },
+                                                       progress: nil, cancelled: nil)) { e in
+                XCTAssertTrue((e as? StageError)?.message.contains("stopped taking frames for 4 s (\(says))") ?? false, "\(e)")
+            }
+            XCTAssertLessThan(Date().timeIntervalSince(t0), 15)
+            XCTAssertTrue(sink.cancelled)
+            XCTAssertEqual(try left(out), [], "the part removed")
+        }
+        // a writer with no sound input is refused when the export has sound
+        XCTAssertThrowsError(try VideoExport.write(reel, to: out, options: o, sink: { _ in FakeSink(takes: 60) }, progress: nil, cancelled: nil)) { e in
+            XCTAssertTrue((e as? StageError)?.message.contains("can't take sound") ?? false, "\(e)")
+        }
+    }
+
+    /// A file's bytes with what differs between any two runs of the same export zeroed: the creation and modification
+    /// dates of its movie, track and media headers, and the encoder's SEI messages (NAL type 6) in a video-only mdat.
+    static func maskedForRuns(_ data: Data) -> [UInt8] {
+        var d = [UInt8](data)
+        func u32(_ i: Int) -> Int { Int(d[i]) << 24 | Int(d[i + 1]) << 16 | Int(d[i + 2]) << 8 | Int(d[i + 3]) }
+        func walk(_ start: Int, _ end: Int) {
+            var i = start
+            while i + 8 <= end {
+                var size = u32(i), header = 8
+                if size == 1 { size = (0..<8).reduce(0) { $0 << 8 | Int(d[i + 8 + $1]) }; header = 16 }
+                if size == 0 { size = end - i }
+                guard size >= header, i + size <= end else { return }
+                let kind = String(bytes: d[(i + 4)..<(i + 8)], encoding: .ascii) ?? ""
+                let body = i + header
+                if ["moov", "trak", "mdia"].contains(kind) { walk(body, i + size) }
+                if ["mvhd", "tkhd", "mdhd"].contains(kind) {
+                    let n = d[body] == 1 ? 8 : 4
+                    for k in 0..<(2 * n) { d[body + 4 + k] = 0 }
+                }
+                if kind == "mdat" {
+                    var j = body
+                    while j + 4 <= i + size {
+                        let n = u32(j)
+                        guard n > 0, j + 4 + n <= i + size else { break }
+                        if d[j + 4] & 0x1f == 6 { for k in 0..<n { d[j + 4 + k] = 0 } }
+                        j += 4 + n
+                    }
+                }
+                i += size
+            }
+        }
+        walk(0, d.count)
+        return d
     }
 
     /// One length of a pack, cut with `limit`: the frames asked for, at 1080p.
@@ -232,7 +367,7 @@ final class VideoExportTests: XCTestCase {
     /// file; a writer that refuses a frame part way fails it at once.
     func testTheWatchdogFiresOnAStuckWriter() throws {
         let reel = try HouseReel(path: Self.coast.path)
-        var o = options(limit: 2)
+        var o = options(limit: 2, sound: false)
         o.watchdogSeconds = 1
         let out = temp("stuck.mp4")
         let stuck = FakeSink(takes: 0)
@@ -258,7 +393,7 @@ final class VideoExportTests: XCTestCase {
         // a refused frame fails at once, not after the watchdog
         let refuses = FakeSink(takes: 5, refuseAfter: true)
         let t1 = Date()
-        XCTAssertThrowsError(try VideoExport.write(reel, to: out, options: options(limit: 2), sink: { url in refuses.touch(url); return refuses },
+        XCTAssertThrowsError(try VideoExport.write(reel, to: out, options: options(limit: 2, sound: false), sink: { url in refuses.touch(url); return refuses },
                                                    progress: nil, cancelled: nil)) { e in
             XCTAssertTrue((e as? StageError)?.message.contains("couldn't be written") ?? false, "\(e)")
         }
@@ -270,7 +405,7 @@ final class VideoExportTests: XCTestCase {
     /// finishes fails the run after the watchdog's time; Cancel while it finishes stops at once. Both leave nothing.
     func testFinishingHasAWatchdogAndHearsCancel() throws {
         let reel = try HouseReel(path: Self.coast.path)
-        var o = options(limit: 2)
+        var o = options(limit: 2, sound: false)
         o.watchdogSeconds = 1
         let out = temp("finish.mp4")
         let never = FakeSink(takes: 61)        // takes all 60 frames, then never finishes
@@ -305,13 +440,24 @@ final class VideoExportTests: XCTestCase {
         XCTAssertEqual(s.bytes, (try FileManager.default.attributesOfItem(atPath: out.path)[.size] as? Int) ?? -1)
     }
 
-    /// A stand-in writer: it takes `takes` frames, then is never ready again (or refuses the next frame). It never
-    /// finishes the file.
+    /// A stand-in writer: it takes `takes` frames, then is never ready again (or refuses the next frame). With
+    /// `soundTakes` it has a sound input too, which takes that many buffers. It never finishes the file.
     final class FakeSink: VideoSink, @unchecked Sendable {
-        let takes: Int, refuseAfter: Bool
+        let takes: Int, refuseAfter: Bool, soundTakes: Int?
         private let lock = NSLock()
-        private var count = 0, wasCancelled = false, wasFinishing = false
-        init(takes: Int, refuseAfter: Bool = false) { self.takes = takes; self.refuseAfter = refuseAfter }
+        private var count = 0, wasCancelled = false, wasFinishing = false, soundCount = 0
+        init(takes: Int, refuseAfter: Bool = false, soundTakes: Int? = nil) {
+            self.takes = takes; self.refuseAfter = refuseAfter; self.soundTakes = soundTakes
+        }
+        var hasSound: Bool { soundTakes != nil }
+        func startSound(on queue: DispatchQueue, more: @escaping @Sendable () -> Void) { if (soundTakes ?? 0) > 0 { queue.async(execute: more) } }
+        var isReadyForMoreSound: Bool { lock.lock(); defer { lock.unlock() }; return soundCount < (soundTakes ?? 0) }
+        func appendSound(_ buffer: CMSampleBuffer) -> Bool {
+            lock.lock(); defer { lock.unlock() }
+            guard soundCount < (soundTakes ?? 0) else { return false }
+            soundCount += 1
+            return true
+        }
         var finishing: Bool { lock.lock(); defer { lock.unlock() }; return wasFinishing }
         /// Leaves a part file where the writer would, so the test sees it removed.
         func touch(_ url: URL) { FileManager.default.createFile(atPath: url.path, contents: Data([0])) }

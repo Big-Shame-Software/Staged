@@ -672,6 +672,14 @@ public final class HouseReel {
         return f.size
     }
 
+    /// What scene i's place says about its sound (VX1b): its frame, its time (the scene's own, else the place's), and
+    /// whether it has rain or snowfall, read as the scene is drawn (an empty block is no weather). Draws nothing.
+    public func soundPlace(scene i: Int) -> Soundscape.Place? {
+        guard plans.indices.contains(i) else { return nil }
+        let s = plans[i].template
+        return Soundscape.Place(frame: s.frame, time: s.time, rain: s.rain != nil, snow: s.snowfall != nil)
+    }
+
     /// The balloons and captions showing at scene time `at` (after the lead), laid out in `view`.
     static func textLayout(_ p: Plan, at: Double, view: CGRect) -> HouseText.Layout {
         var balloons: [HouseText.BalloonSpec] = []

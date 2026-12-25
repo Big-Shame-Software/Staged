@@ -41,7 +41,7 @@ public struct TimelineBar: Equatable {
 
 /// One actor's row (or an offstage voice's, after the actors).
 public struct TimelineRow: Equatable {
-    public enum Kind: String { case person, animal, vehicle, flier, voice, notDrawn }
+    public enum Kind: String { case person, animal, vehicle, still, flier, voice, notDrawn }
     public let name: String
     public let kind: Kind
     public let bars: [TimelineBar]
@@ -126,7 +126,8 @@ extension HouseReel {
         var out: [String: TimelineRow.Kind] = [:]
         for a in plans[i].actors {
             let r = a.recipe
-            out[a.name] = r.rolls ? .vehicle : (r.flies ? .flier : (r.kind == "animal" ? .animal : .person))
+            out[a.name] = r.rolls ? .vehicle : r.flies ? .flier : (r.isVehicle && r.movesBy == "still") ? .still
+                : (r.kind == "animal" ? .animal : .person)
         }
         return out
     }
@@ -137,6 +138,14 @@ extension HouseReel {
 
 extension ReelDraft {
     static let waitWords: Set<String> = ["stand", "wait", "pause", "stay"]
+    /// The verb a new wait is written with for a row of this kind: a vehicle that rolls `stop`; anyone else `stand`,
+    /// a still vehicle (a sled, `moves_by: "still"`, RM7) too. `stand` is the format's own waiting verb: a coaster
+    /// refuses `stop`, and `wait` is read as `stand` by meaning, so the check would list it as a replaced word. A sled
+    /// is never seated, so RM4's refusal of a stand after a sit doesn't touch it; its wait carries no pose.
+    public static func waitVerb(_ kind: TimelineRow.Kind) -> String { kind == .vehicle ? "stop" : "stand" }
+    /// Whether a new wait for a row of this kind carries the pose of the action before it: not a vehicle's (a coaster
+    /// refuses a pose, and a rolling vehicle takes none).
+    static func waitHoldsPose(_ kind: TimelineRow.Kind) -> Bool { kind != .vehicle && kind != .still }
     static let waitKeys: Set<String> = ["actor", "verb", "seconds", "pose", "facing"]
     static let plainWaitKeys: Set<String> = ["actor", "verb", "seconds"]
     static let textVerbs: Set<String> = ["say", "think"]
@@ -214,7 +223,7 @@ extension ReelDraft {
         let keys = Set((f.members ?? []).map(\.key))
         let w = verb.lowercased().trimmingCharacters(in: .whitespaces)
         let waitVerb = kind == .vehicle ? w == "stop" : (Self.waitWords.contains(w) && kind != .voice)
-        let isWait = waitVerb && keys.isSubset(of: kind == .vehicle ? Self.waitKeys.subtracting(["pose"]) : Self.waitKeys)
+        let isWait = waitVerb && keys.isSubset(of: Self.waitHoldsPose(kind) ? Self.waitKeys : Self.waitKeys.subtracting(["pose"]))
         let plain = isWait && keys.isSubset(of: Self.plainWaitKeys)
         let text = Self.textVerbs.contains(w) ? f["text"]?.string : nil
         return TimelineBar(index: a.index, n: n, verb: verb, t0: t0, t1: max(t0, t1), kept: kept, written: f["seconds"] != nil,
@@ -297,11 +306,11 @@ extension ReelDraft {
         "\(name) is seated; a wait would stand them up. Lengthen the sit, or add a Stand first."
     }
 
-    /// A new wait for `row`'s actor: `{ "actor", "verb": "stand", "seconds" }` (a vehicle: `stop`), carrying the
+    /// A new wait for `row`'s actor: `{ "actor", "verb": "stand", "seconds" }` (a vehicle: `stop`; a sled's has no pose), carrying the
     /// `pose` and `facing` of `like` (the action it follows) so the picture holds as it was.
     func waitValue(_ scene: Int, _ row: TimelineRow, seconds s: Double, like: TimelineBar?) -> ReelSource.Value {
-        var pairs: [(String, ReelSource.Value)] = [("actor", .string(row.name)), ("verb", .string(row.kind == .vehicle ? "stop" : "stand"))]
-        if row.kind != .vehicle, let l = like, Self.resolved(l.verb) != "sit", let p = fields(scene, l.index)["pose"],
+        var pairs: [(String, ReelSource.Value)] = [("actor", .string(row.name)), ("verb", .string(Self.waitVerb(row.kind)))]
+        if Self.waitHoldsPose(row.kind), let l = like, Self.resolved(l.verb) != "sit", let p = fields(scene, l.index)["pose"],
            let v = Self.value(p) { pairs.append(("pose", v)) }
         pairs.insert(("seconds", Self.seconds(s)), at: 2)       // the format's key order: actor, verb, seconds, pose
         return .object(pairs)
@@ -451,7 +460,7 @@ extension ReelDraft {
                 return first.index
             }
             if t - lead > 1e-9 {
-                guard d.addAction(scene, actor: row.name, verb: row.kind == .vehicle ? "stop" : "stand",
+                guard d.addAction(scene, actor: row.name, verb: Self.waitVerb(row.kind),
                                   [("seconds", Self.seconds(t - lead))]) != nil else { return nil }
             }
             guard let at = d.addAction(scene, actor: row.name, verb: verb, fields) else { return nil }
@@ -466,9 +475,9 @@ extension ReelDraft {
             let rest = bar.t1 - t - newLen
             var at = bar.index + 1
             if rest > Self.timeStep / 2, Self.resolved(verb) != "sit" {
-                var pairs: [(String, ReelSource.Value)] = [("actor", .string(row.name)), ("verb", .string(row.kind == .vehicle ? "stop" : "stand")),
+                var pairs: [(String, ReelSource.Value)] = [("actor", .string(row.name)), ("verb", .string(Self.waitVerb(row.kind))),
                                                            ("seconds", Self.seconds(rest))]
-                if row.kind != .vehicle, let p = fields.first(where: { $0.0 == "pose" }) { pairs.append(p) }
+                if Self.waitHoldsPose(row.kind), let p = fields.first(where: { $0.0 == "pose" }) { pairs.append(p) }
                 guard d.insertAction(scene, at: at, .object(pairs)) else { return nil }
             }
             guard d.insertAction(scene, at: at, value) else { return nil }
@@ -510,6 +519,7 @@ extension ReelDraft {
         case .person, .notDrawn: return ["walk", "sit", "stand", "say", "think", "take", "give", "board", "alight", "climb"]
         case .animal: return ["walk", "sit", "stand"]
         case .vehicle: return ["drive", "stop", "park", "coast", "say"]
+        case .still: return ["coast", "say", "think", "stand"]
         case .flier: return ["fly", "stand", "say"]
         case .voice: return ["say", "think"]
         }

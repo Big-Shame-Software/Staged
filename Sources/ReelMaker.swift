@@ -979,7 +979,7 @@ extension ReelMakerDocument {
                 // the stage's steps, in the order given (RM2's adds and pick; RM3's Go to clicks and more)
                 enum Op { case add(String, String, String), pick(Double, Double), goTo(Double, Double), goToOn, sitHere, at(Double),
                          barMove(String, Int, Double), barResize(String, Int, Double), barChoose(String, Int), barAdd(String, String, Double, String),
-                         word(String, [String]) }
+                         word(String, [String]), rename(Int, String) }
                 var ops: [Op] = []
                 for (i, x) in a.enumerated() {
                     switch x {
@@ -993,6 +993,8 @@ extension ReelMakerDocument {
                         if let n = Int(a[i + 2]), let t = Double(a[i + 3]) { ops.append(.barMove(a[i + 1], n, t)) }
                     case "--maker-bar-resize" where a.count > i + 3:
                         if let n = Int(a[i + 2]), let t = Double(a[i + 3]) { ops.append(.barResize(a[i + 1], n, t)) }
+                    // RM7: a piece's Name field, typed and committed (the inspector's own path)
+                    case "--maker-rename-piece" where a.count > i + 2: if let k = Int(a[i + 1]) { ops.append(.rename(k - 1, a[i + 2])) }
                     case "--maker-bar-choose" where a.count > i + 2: if let n = Int(a[i + 2]) { ops.append(.barChoose(a[i + 1], n)) }
                     case "--maker-bar-add" where a.count > i + 4:
                         if let t = Double(a[i + 3]) { ops.append(.barAdd(a[i + 1], a[i + 2], t, a[i + 4])) }
@@ -1032,6 +1034,10 @@ extension ReelMakerDocument {
                             debugLog("maker: bar resize \(who) \(n) to \(t): \(m.stageNote ?? "done")")
                         case .barChoose(let who, let n): if let (row, b) = m.barRef(who, n) { m.chooseBar(row, b) }
                         case .word(let flag, let args): m.runWordArgument(flag, args)
+                        case .rename(let k, let name):
+                            m.actor = nil; m.piece = k; m.syncPieceText()
+                            m.pieceIDText = name; m.commitText()
+                            debugLog("maker: renamed piece \(k + 1) to \(name): \(m.draft?.piece(m.selection, k)?.id ?? "nothing")")
                         case .barAdd(let who, let verb, let t, let text):
                             if let row = m.sceneTimeline.row(who) {
                                 m.playHead = t
@@ -1049,8 +1055,36 @@ extension ReelMakerDocument {
                         }
                     }
                     if value("--maker-mode") == "play" { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { m.mode = .play } }
+                    // RM7: `--maker-menu-shot <row> <png>`, a row's + menu items drawn from the menu's own view (the open menu is
+                    // a system menu, which a window picture can't hold)
+                    if let i = a.firstIndex(of: "--maker-menu-shot"), a.count > i + 2 {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                            guard let row = m.sceneTimeline.row(a[i + 1]) else { debugLog("maker: no row \(a[i + 1])"); return }
+                            let host = NSHostingView(rootView: VStack(alignment: .leading, spacing: 8) { TimelineAddMenu(model: m, row: row) }
+                                .padding(16).frame(width: 340, alignment: .leading).background(Color(nsColor: .windowBackgroundColor)))
+                            let size = host.fittingSize
+                            let w = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: .borderless, backing: .buffered, defer: false)
+                            w.contentView = host; host.layoutSubtreeIfNeeded()
+                            guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { return }
+                            host.cacheDisplay(in: host.bounds, to: rep)
+                            try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: a[i + 2]))
+                            debugLog("maker: menu shot \(row.name) (\(row.kind.rawValue)) \(rep.pixelsWide)x\(rep.pixelsHigh)")
+                        }
+                    }
+                    // RM7: `--maker-shot <png>`, the maker's window as it draws itself, once the check has caught up
+                    if let shot = value("--maker-shot") {
+                        func take(_ n: Int) {
+                            guard !m.checking || n > 50 else { DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { take(n + 1) }; return }
+                            guard let view = doc.windowControllers.first?.window?.contentView,
+                                  let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { debugLog("maker: no window to shoot"); return }
+                            view.cacheDisplay(in: view.bounds, to: rep)
+                            try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: shot))
+                            debugLog("maker: window shot \(rep.pixelsWide)x\(rep.pixelsHigh)")
+                        }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { take(0) }
+                    }
                 }
-                if !ops.isEmpty || saveAs != nil { DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { step(ops[...]) } }
+                if !ops.isEmpty || value("--maker-shot") != nil || a.contains("--maker-menu-shot") || saveAs != nil { DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { step(ops[...]) } }
                 else if value("--maker-mode") == "play" { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { m.mode = .play } }
             }
             if let open {

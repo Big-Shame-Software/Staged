@@ -1684,3 +1684,46 @@ Made by: lead (Staged Coding, chunk RT1); approach A approved by the Staged PM
 - `scripts/gate.sh` on the final tree: `589 passed, 0 failed`, parity 744 of 744, the export byte-identical, `gate: PASS`.
 - The owner's deck `rt1-reading-speeds-2026-12-24`: accept, no note.
 - Not clicked: the Settings picker and the Playback menu (screen control wasn't granted).
+
+## D-0076 — The reel maker follows a piece rename everywhere, a sled gets its own row, and `--check` notes words too fast to read (RM7)
+
+Date: 2026-12-24
+Status: Implemented
+Approval: User-approved (works, 2026-12-25). Built, the gate passes, used in the Debug app, and the owner accepted both questions of deck `rm7-fixes-2026-12-24` (05:22 UTC) with no note. Not clicked by anyone, so still the lead's: the + menu by mouse, and Edit ▸ Undo from the menu after a rename.
+Made by: lead (Staged Coding, chunk RM7)
+
+**Decision:**
+- **A piece rename follows the piece** (`ReelDraft.renamePiece`, one edit): besides a coast's `down` (RM5b), it rewrites a sit's and a climb's `on`, a take's `what`, a start's `on`, another piece's `on` and the scene camera's `fit` entries, wherever the value is exactly the old id.
+  - This changes RM2's behaviour: before, only the `id` changed and the check reported the rest. The test that locked that in (`testRenamingAPieceLeavesASitsOnAsWritten`) is replaced by one that expects the sit to follow.
+  - Left as written: an actor's name and its `start` key, an action's `actor`, a give's `to`, a sit `on: "ground"` (always the ground, even when a piece is called `ground`), a say's words, an `on` or `what` on a verb that doesn't use it, and any id that only looks alike.
+  - A camera `fit` entry that is both a piece's id and an actor's name names the piece (the check already says so), so it follows the piece.
+  - Clearing the id leaves every reference as written, as before. Renaming a piece to `ground` leaves a sit's `on` as written, since `ground` would make it the ground.
+  - Two pieces with the same old id (the check already reports it): every reference moves to the renamed one.
+  - The verb is read as the maker's timeline reads it (`ReelDraft.resolved`): the house words as written, the rest as StagePlay resolves them.
+  - Beyond the brief: another piece's `on` and the camera `fit` follow too. They are the same kind of stale name, and leaving them would leave the check reporting them.
+- **A still vehicle's row** (`TimelineRow.Kind.still`): a vehicle drawing with `moves_by: "still"` gets its own row kind. Its + menu offers Coast Down…, Say…, Think… and **Wait (Stand)**.
+  - Its wait is written `{ "actor", "verb": "stand", "seconds" }`, with no pose (`ReelDraft.waitVerb`). `stand` is the format's own waiting verb (StageKit's known verbs). The coaster refuses `stop`. `wait`, the word FORMAT-2 §16 uses in prose, is read as `stand` by meaning, so the check lists it as a replaced word ("fallback: verb wait -> stand"); the review found that, and the first build's `wait` was changed. A sled is never seated, so RM4's refusal of a stand after a sit doesn't touch it. A pose isn't copied: a coaster refuses one.
+  - A `stand`, `pause` or `stay` already written is still shown as its wait; nothing is rewritten, so existing reels open and save byte-identical.
+  - The row's icon is a snowflake. So the row changes the menu and drops the pose from waits; the verb is a person's.
+  - It applies to every `moves_by: "still"` vehicle drawing: the sleds, and the ships and the white sleigh, which no reel uses as an actor today. A vehicle that walks (`moves_by: "walk"`, the Martian machines) keeps a person's row, and RM5b's added Coast Down… stays for it.
+- **A reading-speed note** (`HouseText.readingNote`): `--check` and the maker's **Check** list give a note, never a problem, when a say or think with its own `seconds`, a caption with its own `seconds`, or a scene's or the opening card with its own `seconds` goes faster than 20 characters a second.
+  - Counted per balloon as shown (the split, and the seconds shared by reading time); trimmed characters, spaces counted. A card counts its title and lines, not the rights notice.
+  - The note names the fastest balloon, its characters, seconds and rate, and the seconds for the whole text that would bring it to 20; past the most the text may have (60 s for a card, the action limit otherwise) it says to shorten the words. Exactly 20 is not noted. Zero seconds is noted without a rate. A caption that is left out (it starts after the scene ends) gets no note. A card counts its title and lines with a space between.
+  - Not noted: words at their reading time (the formula tops out near 14), a `say` carried by another verb (it shows for its reading time), a card or caption without `seconds`.
+  - No timing changes.
+
+**Why:** three backlog items left by RM5b and RT1 (`rm-piece-rename-refs`, `rm-still-vehicle-row`, `check-reading-speed`), in the PM's RM7 brief. 20 a second is the subtitle guides' adult limit (Netflix English), and the backlog's own number.
+
+**Alternatives:**
+- A rename that asks which references to follow: more clicks for no case found where a stale name is wanted.
+- `wait` for a sled's wait (built first): reads as the format's prose, but the check lists it as a replaced word on every sled wait. `stop`: refused by the coaster.
+- A problem, or a warning at 25 a second as well: the brief asks for a note; one threshold keeps the list short.
+
+**Consequences:** RM2's rename test changed. Ships and the sleigh as actors lose Walk To… in the maker's menu (a walk written by hand still plays and shows). The reading note adds no line to any bundled reel. Debug builds gain `--maker-rename-piece <n> <name>` (the Name field, typed and committed), `--maker-shot <png>` (the maker's window) and `--maker-menu-shot <row> <png>` (a row's + menu items drawn from the menu's own view), for the deck.
+
+**Verified:**
+- Tests: `ReelMakerCoastTests` (rename references, an actor with the same name, a piece called `ground` and a rename to `ground`, clearing an id, the still row and its verbs, a sled's wait written as `stand` and checked with no problem and no fallback, a written `stand` still a wait, the round trip and undo by bytes) and `ReadingSpeedNoteTests` (the rule, a split text, a text that can't be given enough, the formula never noted, notes in the check for each kind, a left-out caption not noted, no timing change, every bundled reel and pack length).
+- A run of `StageRender --check` over the 3 `Resources/` reels, the 10 house productions, the 3 bundled packs and each of the packs' 12 lengths: exit 0 for all, no reading note. The highest rate in the 22 house reels and pack lengths is 12.2 a second (4,285 timed lines and captions).
+- `scripts/gate.sh` on the final tree: `653 passed, 0 failed` (640 at `c234a6e`), parity 744 of 744, check-examples OK, `BUILD SUCCEEDED`, the export byte-identical, `gate: PASS`.
+- The Debug app: a seat renamed through the Name field (the sit's bar follows, the check stays clean, the saved file differs only in the id and the sit's `on`); a sled's row with its snowflake, its menu items, and a wait added from the row (written `stand`, the gap filled, the saved reel checked with no problem and no fallback).
+- Deck `rm7-fixes-2026-12-24`: both questions accepted, no notes.

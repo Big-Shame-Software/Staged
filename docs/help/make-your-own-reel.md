@@ -665,7 +665,7 @@ A house reel can put words on screen: speech and thought balloons, title cards, 
 ]
 ```
 
-- **say** shows a speech balloon with a tail to the speaker's head, and **think** a thought balloon with a trail of small rings. `text` is the words. Each balloon stays up for its reading time: 1.5 seconds plus 1 second for every 14 characters (spaces count), and at least 2 seconds. A `seconds` of your own wins.
+- **say** shows a speech balloon with a tail to the speaker's head, and **think** a thought balloon with a trail of small rings. `text` is the words. Each balloon stays up for its reading time: 1.5 seconds plus 1 second for every 14 characters (spaces count), and at least 2 seconds. A `seconds` of your own wins. `StageRender --check` notes one that gives any balloon more than 20 characters a second, which is faster than most people read; it does the same for a caption or a card with its own `seconds`.
 - A balloon holds up to 140 characters. Longer text is split at the ends of sentences into balloons that follow one another, and `StageRender --check` says so in a note.
 - Any actor on screen can say or think, an animal too. **to** names another actor in the scene, and the speaker turns to face them.
 - **offstage** is `left` or `right`: a voice from off that side of the picture. The balloon stands near that edge with an arrow pointing off the picture, and its `actor` doesn't need to be in the scene. One voice's lines follow one another, but two different voices both start at the beginning of the scene. To have one answer the other, use one voice, or a caption with an `at`.

@@ -138,11 +138,180 @@ final class ReelMakerCoastTests: XCTestCase {
         XCTAssertTrue(action(other, 0).contains(#""down":"elsewhere""#))
     }
 
-    /// Other references to a piece's id (a sit's `on`) are not rewritten by a piece rename: they stay as written.
-    func testRenamingAPieceLeavesASitsOnAsWritten() throws {
-        var d = try reel(coast: #"{ "actor": "kai", "verb": "sit", "on": "hill", "seconds": 2 }"#)
+    // MARK: a piece rename's other references (RM7, D-0076)
+
+    /// A reel that names the hill piece from every place a piece is named, and from places that only look alike.
+    func refsReel(actorNamedHill: Bool = false, hillID: String = "hill") throws -> ReelDraft {
+        let cat = try catalogue()
+        let hillActor = actorNamedHill ? #", "hill": { "use": "snow-queen/cast/kai" }"# : ""
+        let hillStart = actorNamedHill ? #", "hill": [900, 1353]"# : ""
+        let hillActs = actorNamedHill
+            ? #", { "actor": "hill", "verb": "say", "text": "Me too", "seconds": 2 }, { "actor": "kai", "verb": "give", "to": "hill", "seconds": 2 }"#
+            : ""
+        let text = """
+        {
+          "format": "staging/2",
+          "title": "Refs",
+          "catalogue": "\(cat.path)",
+          "places": { "hill": { "frame": "open" } },
+          "scenes": [
+            {
+              "id": "run",
+              "place": "hill",
+              "camera": { "fit": ["\(hillID)", "kai"] },
+              "pieces": [
+                { "id": "\(hillID)", "use": "sl1/settings/hill", "x": -300, "y": 1700, "scale": 2.2 },
+                { "id": "box", "use": "snow-queen/settings/little-sled", "x": 1300, "on": "\(hillID)" },
+                { "id": "hillside", "use": "snow-queen/settings/little-sled", "x": 1500, "y": 1700, "on": "hillsides" }
+              ],
+              "actors": {
+                "kai": { "use": "snow-queen/cast/kai" },
+                "gerda": { "use": "snow-queen/cast/gerda" }\(hillActor)
+              },
+              "start": { "kai": { "on": "\(hillID)", "x": 1150 }, "gerda": [1100, 1353]\(hillStart) },
+              "actions": [
+                { "actor": "kai", "verb": "sit", "on": "\(hillID)", "seconds": 2 },
+                { "actor": "kai", "verb": "sit", "on": "ground", "seconds": 1 },
+                { "actor": "gerda", "verb": "climb", "on": "\(hillID)", "seconds": 2 },
+                { "actor": "gerda", "verb": "take", "what": "\(hillID)", "seconds": 2 },
+                { "actor": "gerda", "verb": "say", "text": "\(hillID)", "on": "\(hillID)", "seconds": 2 },
+                { "actor": "kai", "verb": "take", "what": "hillside", "seconds": 2 }\(hillActs)
+              ]
+            }
+          ]
+        }
+        """
+        return try ReelDraft(data: Data(text.utf8))
+    }
+
+    /// The check's lines with one name put back for another, so a reel's problems can be compared across a rename.
+    func problems(_ d: ReelDraft, renaming new: String, to old: String) -> [String] {
+        problems(d).map { $0.replacingOccurrences(of: new, with: old) }
+    }
+
+    func testRenamingAPieceFollowsItInASitAClimbATakeAStartAPieceAndTheCameraFit() throws {
+        let before = try refsReel()
+        let original = before.data
+        var d = before
         XCTAssertTrue(d.renamePiece(0, 0, to: "slope"))
-        XCTAssertTrue(action(d, 0).contains(#""on":"hill""#), "RM1-RM4 behaviour: a sit's on is not followed")
+        XCTAssertEqual(action(d, 0), #"{"actor":"kai","verb":"sit","on":"slope","seconds":2}"#, "RM7 changes RM2's behaviour: a sit's on follows the piece")
+        XCTAssertEqual(action(d, 1), #"{"actor":"kai","verb":"sit","on":"ground","seconds":1}"#, "the ground is never a piece")
+        XCTAssertEqual(action(d, 2), #"{"actor":"gerda","verb":"climb","on":"slope","seconds":2}"#)
+        XCTAssertEqual(action(d, 3), #"{"actor":"gerda","verb":"take","what":"slope","seconds":2}"#)
+        XCTAssertEqual(action(d, 4), #"{"actor":"gerda","verb":"say","text":"hill","on":"hill","seconds":2}"#,
+                       "a say's words, and an on that names no piece for a say, are left as written")
+        XCTAssertEqual(action(d, 5), #"{"actor":"kai","verb":"take","what":"hillside","seconds":2}"#, "another piece's id that only starts alike")
+        XCTAssertEqual(d.start(0, "kai"), .on("slope", x: 1150))
+        XCTAssertEqual(d.start(0, "gerda"), .point(x: 1100, y: 1353))
+        XCTAssertEqual(d.piece(0, 1)?.on, "slope")
+        XCTAssertEqual(d.piece(0, 2)?.on, "hillsides", "a piece's on that names something else")
+        XCTAssertEqual(d.piece(0, 2)?.id, "hillside")
+        XCTAssertTrue(text(d).contains(#""fit": ["slope", "kai"]"#))
+        // nothing new is wrong: the check reads the same, name for name
+        XCTAssertEqual(problems(d, renaming: "slope", to: "hill"), problems(before))
+        // one edit: the draft from before is untouched (undo gives its bytes), and renaming back gives them by text
+        XCTAssertEqual(before.data, original)
+        var back = d
+        XCTAssertTrue(back.renamePiece(0, 0, to: "hill"))
+        XCTAssertEqual(back.data, original)
+        // the round trip: the renamed text reads back the same and writes the same bytes
+        let reread = try ReelDraft(data: d.data)
+        XCTAssertEqual(reread.data, d.data)
+        XCTAssertEqual(reread.start(0, "kai"), .on("slope", x: 1150))
+    }
+
+    func testRenamingAPieceLeavesAnActorWithTheSameNameAlone() throws {
+        let before = try refsReel(actorNamedHill: true)
+        var d = before
+        XCTAssertTrue(d.renamePiece(0, 0, to: "slope"))
+        XCTAssertNotNil(d.actor(0, "hill"), "the actor keeps its name")
+        XCTAssertEqual(d.start(0, "hill"), .point(x: 900, y: 1353))
+        XCTAssertEqual(action(d, 6), #"{"actor":"hill","verb":"say","text":"Me too","seconds":2}"#)
+        XCTAssertEqual(action(d, 7), #"{"actor":"kai","verb":"give","to":"hill","seconds":2}"#, "a give's to names an actor")
+        XCTAssertEqual(action(d, 0), #"{"actor":"kai","verb":"sit","on":"slope","seconds":2}"#)
+        XCTAssertTrue(text(d).contains(#""fit": ["slope", "kai"]"#), "a camera fit names the piece when an actor has the same name (the check says so)")
+    }
+
+    func testRenamingAPieceCalledGroundLeavesASitOnTheGround() throws {
+        var d = try refsReel(hillID: "ground")
+        XCTAssertTrue(d.renamePiece(0, 0, to: "slope"))
+        XCTAssertEqual(action(d, 0), #"{"actor":"kai","verb":"sit","on":"ground","seconds":2}"#, "a sit on ground is the ground, whatever a piece is called")
+        XCTAssertEqual(action(d, 2), #"{"actor":"gerda","verb":"climb","on":"slope","seconds":2}"#)
+        XCTAssertEqual(d.start(0, "kai"), .on("slope", x: 1150))
+        // and renaming a seat to ground leaves its sit naming the old id: it would otherwise sit on the ground
+        var to = try refsReel()
+        XCTAssertTrue(to.renamePiece(0, 0, to: "ground"))
+        XCTAssertEqual(action(to, 0), #"{"actor":"kai","verb":"sit","on":"hill","seconds":2}"#)
+        XCTAssertEqual(action(to, 2), #"{"actor":"gerda","verb":"climb","on":"ground","seconds":2}"#)
+    }
+
+    func testRemovingAPiecesIdLeavesEveryReferenceAsWritten() throws {
+        let before = try refsReel()
+        var d = before
+        XCTAssertTrue(d.renamePiece(0, 0, to: ""))
+        XCTAssertNil(d.piece(0, 0)?.id)
+        XCTAssertEqual(action(d, 0), action(before, 0))
+        XCTAssertEqual(d.start(0, "kai"), .on("hill", x: 1150))
+        XCTAssertEqual(d.piece(0, 1)?.on, "hill")
+    }
+
+    // MARK: a still vehicle's row (RM7, D-0076)
+
+    func testAStillVehicleHasItsOwnRowWithCoastSayThinkAndWait() throws {
+        let d = try reel()
+        let t = try timeline(d)
+        XCTAssertEqual(t.row("sled")?.kind, .still)
+        XCTAssertEqual(t.row("kai")?.kind, .person)
+        XCTAssertEqual(ReelDraft.addVerbs(.still), ["coast", "say", "think", "stand"], "stand is the + menu's Wait (Stand)")
+        for v in ["walk", "sit", "drive", "stop", "park", "take", "give", "board", "climb", "fly"] { XCTAssertFalse(ReelDraft.addVerbs(.still).contains(v), v) }
+        XCTAssertEqual(ReelDraft.waitVerb(.still), "stand")
+        XCTAssertEqual(ReelDraft.waitVerb(.vehicle), "stop")
+        XCTAssertEqual(ReelDraft.waitVerb(.person), "stand")
+    }
+
+    /// The check's whole verdict on a draft: problems and fallbacks (a replaced word), which must both be empty.
+    func unclean(_ d: ReelDraft) -> [String] {
+        let c = HouseReel.check(data: d.data, reelDir: FileManager.default.temporaryDirectory)
+        return c.problems + c.fallbacks
+    }
+
+    func testAStillVehiclesWaitIsAStandWithNoPoseAndChecksClean() throws {
+        let before = try reel(coast: #"{ "actor": "sled", "verb": "coast", "down": "hill", "riders": ["kai", "gerda"], "to": 1500, "seconds": 5 }"#)
+        let original = before.data
+        var d = before
+        let row = try XCTUnwrap(try timeline(d).row("sled"))
+        // a say after the coast's end leaves a gap: the gap is filled with the sled's own wait
+        let k = try XCTUnwrap(d.addAction(0, row: row, at: 8, verb: "say", [("text", .string("Down we go"))]))
+        XCTAssertEqual(k, 2)
+        XCTAssertEqual(action(d, 1), #"{"actor":"sled","verb":"stand","seconds":3}"#)
+        XCTAssertEqual(action(d, 2), #"{"actor":"sled","verb":"say","text":"Down we go"}"#)
+        XCTAssertEqual(unclean(d), [], "no problem, and no replaced word")
+        let bar = try XCTUnwrap(try timeline(d).row("sled")?.bars.first { $0.index == 1 })
+        XCTAssertTrue(bar.isWait)
+        XCTAssertEqual(bar.label, "wait")
+        XCTAssertEqual(before.data, original, "the old draft is untouched, so undo gives its bytes")
+        // the menu's Wait adds one at the play head, and a wait before the coast checks clean too
+        var w = before
+        XCTAssertNotNil(w.addAction(0, row: row, at: 0, verb: ReelDraft.waitVerb(row.kind)))
+        XCTAssertEqual(action(w, 0), #"{"actor":"sled","verb":"stand"}"#)
+        XCTAssertEqual(unclean(w), [])
+        // dragging the coast later puts the same wait before it
+        var after = before
+        let ps = try XCTUnwrap(try timeline(after).row("sled"))
+        XCTAssertEqual(after.moveBar(0, row: ps, bar: 0, to: 1), .done)
+        XCTAssertEqual(action(after, 0), #"{"actor":"sled","verb":"stand","seconds":1}"#)
+        XCTAssertEqual(unclean(after), [])
+    }
+
+    func testAStillVehiclesWrittenStandStaysAWaitAndItsReelSavesAsItWas() throws {
+        let d = try reel(coast: #"{ "actor": "sled", "verb": "stand", "seconds": 1 }"#)
+        let bar = try XCTUnwrap(try timeline(d).row("sled")?.bars.first)
+        XCTAssertTrue(bar.isWait, "a stand written before RM7 is still the sled's wait")
+        // a pose is no sled's wait: a coaster refuses one
+        let posed = try reel(coast: #"{ "actor": "sled", "verb": "stand", "pose": "arms-up", "seconds": 1 }"#)
+        XCTAssertFalse(try XCTUnwrap(try timeline(posed).row("sled")?.bars.first).isWait)
+        // reading a reel writes nothing: the bytes round-trip
+        XCTAssertEqual(try ReelDraft(data: d.data).data, d.data)
     }
 
     // MARK: adding

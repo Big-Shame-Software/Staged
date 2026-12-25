@@ -915,7 +915,12 @@ extension HouseReel {
                 else { problem("\(prefix)\(what) lines must be a list of text; there are no lines") }
             }
             if let sv = d["seconds"] {
-                if let n = num(sv), HouseText.cardSeconds.contains(Double(n)) { c.seconds = Double(n) }
+                if let n = num(sv), HouseText.cardSeconds.contains(Double(n)) {
+                    c.seconds = Double(n)
+                    let words = ([c.title] + c.lines).joined(separator: " ")
+                    if let m = HouseText.readingNote("\(prefix)\(what)", balloons: [.init(text: words, from: 0, to: c.seconds)],
+                                                     most: HouseText.cardSeconds.upperBound) { note(m) }
+                }
                 else { problem("\(prefix)\(what) seconds must be a number from 0.5 to 60; \(Int(HouseText.defaultCardSeconds)) is used") }
             }
             return c
@@ -933,13 +938,13 @@ extension HouseReel {
                 guard let text = d["text"] as? String, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                     problem("\(label): needs text that is not empty; it is left out"); continue
                 }
-                var at = 0.0, secs = HouseText.readingSeconds(text), sound = false
+                var at = 0.0, secs = HouseText.readingSeconds(text), sound = false, ownSeconds = false
                 if let av = d["at"] {
                     if let n = num(av), n >= 0, n <= CGFloat(StagePlay.maxActionSeconds) { at = Double(n) }
                     else { problem("\(label): at must be a number from 0 to \(Int(StagePlay.maxActionSeconds)); 0 is used") }
                 }
                 if let sv = d["seconds"] {
-                    if let n = num(sv), n > 0, n <= CGFloat(StagePlay.maxActionSeconds) { secs = Double(n) }
+                    if let n = num(sv), n > 0, n <= CGFloat(StagePlay.maxActionSeconds) { secs = Double(n); ownSeconds = true }
                     else { problem("\(label): seconds must be a number above 0, and at most \(Int(StagePlay.maxActionSeconds)); the reading time is used") }
                 }
                 if let bv = d["sound"] {
@@ -954,6 +959,7 @@ extension HouseReel {
                     problem("\(label): starts after the scene's actions end (at \(String(format: "%g", at)); they last \(String(format: "%g", end))); it is left out")
                     continue
                 }
+                if ownSeconds, let m = HouseText.readingNote(label, balloons: [.init(text: caption, from: 0, to: secs)]) { note(m) }
                 var t1 = at + secs
                 if t1 > end {
                     problem("\(label): runs past the end of the scene (to \(String(format: "%g", t1)) seconds; the scene's actions last \(String(format: "%g", end))); it is cut at the end")
@@ -1709,6 +1715,7 @@ extension HouseReel {
                     if HouseText.split(tv).count > HouseText.maxPieces { problem("\(label): the text is too long (more than \(HouseText.maxPieces) balloons); the rest is left out") }
                     let ps = HouseText.pieces(tv, seconds: given)
                     if ps.count > 1 { note("note: \(label): the text is split into \(ps.count) balloons") }
+                    if given != nil, let m = HouseText.readingNote(label, balloons: ps) { note(m) }
                     act.balloon = ps; act.think = word == "think"
                     act.secs = given ?? (ps.last?.to ?? 0)
                 } else if walking {

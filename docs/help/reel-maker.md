@@ -130,7 +130,7 @@ The **Inspector** shows the chosen piece's drawing and its catalogue id, and the
 
 | Field | What it sets |
 |---|---|
-| **Name** | the piece's `id`, which actors and the camera use |
+| **Name** | the piece's `id`, which actors and the camera use. Renaming it changes every place the scene names it: a sit's, a climb's or a start's `on`, a take's `what`, a coast's `down`, another piece's **Stands on** and the camera's fit. The same word anywhere else, such as an actor's name or a line's words, stays as written |
 | **Sign** | the words on its sign board, when the drawing has one (in house stock, the grocer's shop, the bakery and the café front). A drawing with more boards shows **Sign 2** and so on. The words are kept when you press Return or leave the field. Clear the field for a blank board |
 | **Look** | its `variant`: the drawing's own variants, such as a lamp post's `LIT` or a television's `ON` |
 | **X**, **Y** | where it is |
@@ -260,7 +260,7 @@ Drag the right end of its bar. The reel gets the action's `seconds`, to a tenth 
 
 ### Change when an action starts
 
-Drag the bar. The reel gets the wait before it, changed or put in: a `stand` with `seconds`, or a vehicle's `stop`. A wait after the bar gives the time back. Bars snap to the play head and to the ends of other actors' bars, which helps you time one line after another.
+Drag the bar. The reel gets the wait before it, changed or put in: a `stand` with `seconds` (a sled's has no pose), or a vehicle's `stop`. A wait after the bar gives the time back. Bars snap to the play head and to the ends of other actors' bars, which helps you time one line after another.
 
 ### What it won't do
 
@@ -281,7 +281,8 @@ Click **+** on a row, or right-click the row. The action goes in at the play hea
 |---|---|
 | A person | Walk To…, Sit Here, Sit On…, Wait (Stand), Say…, Think…, Take, Give To, Board, Alight…, Climb |
 | An animal | Walk To…, Sit Here, Wait (Stand) |
-| A vehicle | Drive To…, Stop (Wait), Park, Coast Down…, Say… |
+| A vehicle that drives | Drive To…, Stop (Wait), Park, Coast Down…, Say… |
+| A sled (a vehicle drawn to stay put, `moves_by: "still"`) | Coast Down…, Say…, Think…, Wait (Stand) |
 | A flying actor | Fly To…, Wait (Stand), Say… |
 
 Walk To…, Sit On…, Drive To…, Fly To… and Alight… wait for a click on the stage. Say… and Think… ask for the words. An action inside a wait splits the wait. After the actor's last action, a wait fills the gap.
@@ -352,6 +353,8 @@ A caption is a line of words in a band along the bottom of the picture.
     You should see: a caption item on the **Captions** row, starting at the play head, and a **Caption 1** block in the **Inspector**.
 
 A caption shows for its reading time until you set **Seconds**. Its fields are **At** (when it starts, in seconds into the scene), **Seconds** and a **Sound: shown in square brackets** switch, which draws it in italics in square brackets, as a sound in a film's captions. Click the trash button to remove it.
+
+Words given their own seconds can go by too fast to read. When a caption, a card, or a say or think, has more than 20 characters a second in any of its balloons, the **Check** list gives a note with the seconds that would do. It is a note, not a problem: the reel plays as written.
 
 On the timeline, drag a caption's item to change when it starts, or its right end to change how long it shows. It starts inside its scene and before the scene's actions end.
 
@@ -495,7 +498,6 @@ Renaming a person in the **Inspector** updates the riders of every coast that na
 - It doesn't draw a slope. The piece's drawing must have one, such as the snowy slope in Ethan Frome's drawings. House stock has no sled and no stock hill with a slope in this version.
 - Riders sit in the house sit pose, with their legs hanging. The maker has no other.
 - Only a vehicle coasts. A person, an animal or a flying actor has no **Coast Down…**.
-- Renaming a piece doesn't yet update a sit's or a climb's `on`, a take's `what` or a start's `on`. They still name the old id, and the **Check** list reports them.
 - A written line for the slope can't be edited here, only kept. The **Slope** field says "a written line".
 
 ### Example

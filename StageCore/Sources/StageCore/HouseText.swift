@@ -122,6 +122,35 @@ enum HouseText {
     /// One balloon of a text, on the action's own clock (seconds from its start).
     struct Piece: Equatable { var text: String; var from: Double; var to: Double }
 
+    /// Characters a second: words given their own `seconds` faster than this are noted by `--check` (RM7, D-0076). The
+    /// subtitle guides' adult limit (Netflix's English is 20); the reading formula above never goes past 14.
+    static let fastReadingRate = 20.0
+
+    /// The note for words shown for their own written seconds, or nil when no balloon goes faster than
+    /// `fastReadingRate`. `balloons` are the pieces as shown (one for a caption or a card), each with its own span; the
+    /// fastest is named, with the seconds for the whole text that would bring it to the rate (the pieces share the
+    /// seconds in proportion, so every balloon goes as fast as the fastest's rate over the same factor).
+    /// `most` is the most seconds the text may be given; a text that would need more is told to shorten its words.
+    static func readingNote(_ label: String, balloons: [Piece], most: Double = StagePlay.maxActionSeconds) -> String? {
+        let total = balloons.reduce(0) { $0 + max(0, $1.to - $1.from) }
+        func g(_ x: Double) -> String { String(format: "%g", (x * 10).rounded() / 10) }
+        var fastest: (k: Int, chars: Int, secs: Double, rate: Double)? = nil
+        for (k, b) in balloons.enumerated() {
+            let n = b.text.trimmingCharacters(in: .whitespacesAndNewlines).count, d = max(0, b.to - b.from)
+            guard n > 0 else { continue }
+            let r = d > 0 ? Double(n) / d : .infinity
+            if r > fastReadingRate, r > (fastest?.rate ?? 0) { fastest = (k, n, d, r) }
+        }
+        guard let f = fastest else { return nil }
+        let which = balloons.count > 1 ? "balloon \(f.k + 1) of \(balloons.count) has " : ""
+        let need = f.rate.isFinite ? (total * f.rate / fastReadingRate * 10).rounded(.up) / 10 : nil
+        let speed = f.rate.isFinite ? ", \(g(f.rate)) a second" : ""
+        let whole = balloons.count > 1 ? " for the whole text" : ""
+        let fix = need.map { $0 <= most ? "; \(g($0)) seconds\(whole) would do" : "; even \(g(most)) seconds\(whole), the most it may have, is too fast: shorten the words" } ?? ""
+        return "note: \(label): \(which)\(f.chars) characters in \(g(f.secs)) seconds\(speed), faster than the "
+            + "\(Int(fastReadingRate)) a second most people can read\(fix)"
+    }
+
     /// The pieces of a text, following one another, each for its own reading time. With `seconds`, that is the total,
     /// shared in proportion to the pieces' reading times.
     static func pieces(_ text: String, seconds: Double? = nil) -> [Piece] {

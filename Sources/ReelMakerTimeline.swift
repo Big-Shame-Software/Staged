@@ -344,6 +344,7 @@ struct TimelinePanel: View {
         case .person: return "person"
         case .animal: return "pawprint"
         case .vehicle: return "car"
+        case .still: return "snowflake"
         case .flier: return "airplane"
         case .voice: return "speaker.wave.2"
         case .notDrawn: return "questionmark.circle"
@@ -608,8 +609,9 @@ struct TimelineAddMenu: View {
         ForEach(verbs, id: \.self) { v in item(v) }
     }
 
-    /// The row's verbs; a vehicle that doesn't roll (a sled, `moves_by: "still"`) has a person's row, so its coast is
-    /// added here (RM5b): any vehicle that doesn't fly can coast (FORMAT-2 §16.1).
+    /// The row's verbs. A sled (`moves_by: "still"`) has its own row kind with coast in it (RM7); a vehicle that
+    /// neither rolls, flies nor says it is still (a sleigh, a walking machine) has a person's row, so its coast is added
+    /// here (RM5b): any vehicle that doesn't fly can coast (FORMAT-2 §16.1).
     private var verbs: [String] {
         let base = ReelDraft.addVerbs(row.kind)
         guard !base.contains("coast"), let a = model.sceneActors.first(where: { $0.name == row.name }),

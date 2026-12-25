@@ -135,18 +135,41 @@ extension ReelDraft {
         return setRaw(scene, k, key, v)
     }
 
-    /// Gives piece k of scene i the id `new`, and every coast of the scene that names the old id in `down` the new one,
-    /// as one edit (RM5b, FORMAT-2 §16). An empty id removes the id (as setPiece does) and leaves the coasts as written.
-    /// The other places that name a piece (a sit's or climb's `on`, a take's `what`, a start's `on`) are not changed.
+    /// Gives piece k of scene i the id `new`, and every place in the scene that names the old id the new one, as one
+    /// edit (RM5b, RM7, FORMAT-2 §3, §14.1, §16): a coast's `down`, a sit's or a climb's `on`, a take's `what`, a start's
+    /// `on`, another piece's `on` and a camera `fit` entry. Only a value that is exactly the old id, in a key that names a
+    /// piece, changes: an actor's name, an action's `actor`, a give's `to`, a sit `on` "ground" (always the ground) and
+    /// the same text in any other key are left as written, and so is a sit's `on` when the new id is `ground` (it would
+    /// then be the ground). An empty id removes the id (as setPiece does) and leaves every
+    /// reference as written.
     @discardableResult
     public mutating func renamePiece(_ scene: Int, _ k: Int, to new: String) -> Bool {
         guard let p = piece(scene, k), p.isObject else { return false }
         var d = self
         guard d.setPiece(scene, k, "id", .string(new)) else { return false }
         if let old = p.id, !old.isEmpty, !new.isEmpty, old != new {
-            for a in d.actions(scene) where HouseCoast.isCoast(a.verb ?? "") {
-                let path = Self.actionPath(scene, a.index)
-                if d.source.node(at: path + [.key("down")])?.string == old { d.source.set("down", .string(new), in: path) }
+            let s = ReelSource.Value.string(new)
+            func follow(_ key: String, in path: [ReelSource.Step]) {
+                if d.source.node(at: path + [.key(key)])?.string == old { d.source.set(key, s, in: path) }
+            }
+            for a in d.actions(scene) where a.isObject {
+                let path = Self.actionPath(scene, a.index), verb = a.verb ?? ""
+                if HouseCoast.isCoast(verb) { follow("down", in: path); continue }
+                if HouseReel.isClimb(verb) { follow("on", in: path); continue }
+                switch Self.resolved(verb) {
+                case "sit" where old != "ground" && new != "ground": follow("on", in: path)
+                case "take": follow("what", in: path)
+                default: break
+                }
+            }
+            for m in d.source.node(at: Self.startPath(scene))?.members ?? [] where m.value.members != nil {
+                follow("on", in: Self.startPath(scene) + [.key(m.key)])
+            }
+            for q in d.pieces(scene) where q.index != k && q.isObject { follow("on", in: Self.piecePath(scene, q.index)) }
+            let fp = Self.scenePath(scene) + [.key("camera"), .key("fit")]
+            let q = d.source.quoted(new)
+            for (j, e) in (d.source.node(at: fp)?.elements ?? []).enumerated() where e.value.string == old {
+                d.source.update(fp + [.index(j)]) { n in n = .scalar(q); return true }
             }
         }
         self = d

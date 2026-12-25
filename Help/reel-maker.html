@@ -189,7 +189,7 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 <tbody>
 <tr>
 <td><strong>Name</strong></td>
-<td>the piece's <code>id</code>, which actors and the camera use</td>
+<td>the piece's <code>id</code>, which actors and the camera use. Renaming it changes every place the scene names it: a sit's, a climb's or a start's <code>on</code>, a take's <code>what</code>, a coast's <code>down</code>, another piece's <strong>Stands on</strong> and the camera's fit. The same word anywhere else, such as an actor's name or a line's words, stays as written</td>
 </tr>
 <tr>
 <td><strong>Sign</strong></td>
@@ -376,7 +376,7 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 <h3>Change how long an action lasts</h3>
 <p>Drag the right end of its bar. The reel gets the action's <code>seconds</code>, to a tenth of a second, and at least a tenth. A wait right after the action gives or takes the time, so later actions keep their times.</p>
 <h3>Change when an action starts</h3>
-<p>Drag the bar. The reel gets the wait before it, changed or put in: a <code>stand</code> with <code>seconds</code>, or a vehicle's <code>stop</code>. A wait after the bar gives the time back. Bars snap to the play head and to the ends of other actors' bars, which helps you time one line after another.</p>
+<p>Drag the bar. The reel gets the wait before it, changed or put in: a <code>stand</code> with <code>seconds</code> (a sled's has no pose), or a vehicle's <code>stop</code>. A wait after the bar gives the time back. Bars snap to the play head and to the ends of other actors' bars, which helps you time one line after another.</p>
 <h3>What it won't do</h3>
 <p>Staged beeps and says why in a line under the stage when you try to:</p>
 <ul>
@@ -406,8 +406,12 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 <td>Walk To…, Sit Here, Wait (Stand)</td>
 </tr>
 <tr>
-<td>A vehicle</td>
+<td>A vehicle that drives</td>
 <td>Drive To…, Stop (Wait), Park, Coast Down…, Say…</td>
+</tr>
+<tr>
+<td>A sled (a vehicle drawn to stay put, <code>moves_by: "still"</code>)</td>
+<td>Coast Down…, Say…, Think…, Wait (Stand)</td>
 </tr>
 <tr>
 <td>A flying actor</td>
@@ -474,6 +478,7 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 </li>
 </ol>
 <p>A caption shows for its reading time until you set <strong>Seconds</strong>. Its fields are <strong>At</strong> (when it starts, in seconds into the scene), <strong>Seconds</strong> and a <strong>Sound: shown in square brackets</strong> switch, which draws it in italics in square brackets, as a sound in a film's captions. Click the trash button to remove it.</p>
+<p>Words given their own seconds can go by too fast to read. When a caption, a card, or a say or think, has more than 20 characters a second in any of its balloons, the <strong>Check</strong> list gives a note with the seconds that would do. It is a note, not a problem: the reel plays as written.</p>
 <p>On the timeline, drag a caption's item to change when it starts, or its right end to change how long it shows. It starts inside its scene and before the scene's actions end.</p>
 <h3>An action's own caption</h3>
 <p>An action can carry a caption that shows for as long as the action lasts.</p>
@@ -620,7 +625,6 @@ th, td { border: 1px solid GrayText; padding: 4px 8px; text-align: left; vertica
 <li>It doesn't draw a slope. The piece's drawing must have one, such as the snowy slope in Ethan Frome's drawings. House stock has no sled and no stock hill with a slope in this version.</li>
 <li>Riders sit in the house sit pose, with their legs hanging. The maker has no other.</li>
 <li>Only a vehicle coasts. A person, an animal or a flying actor has no <strong>Coast Down…</strong>.</li>
-<li>Renaming a piece doesn't yet update a sit's or a climb's <code>on</code>, a take's <code>what</code> or a start's <code>on</code>. They still name the old id, and the <strong>Check</strong> list reports them.</li>
 <li>A written line for the slope can't be edited here, only kept. The <strong>Slope</strong> field says "a written line".</li>
 </ul>
 <h3>Example</h3>

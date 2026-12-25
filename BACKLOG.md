@@ -624,13 +624,15 @@ Source: St-K
 Closed (HT2): the same two causes, both fixed: the page's plum words, and the check stretching WebKit's one-pixel-shorter stills. Ethan Frome's trailer: 27 stills, worst mean 0.04, 0.035% over 32; the app's export is byte-identical to StageRender's.
 Source: St-K
 
-## [idea] rm-piece-rename-refs: Renaming a piece leaves a sit's, climb's, take's and start's references stale {area: App, tags: reel-maker, opened: 2026-12-24}
+## [x] rm-piece-rename-refs: Renaming a piece leaves a sit's, climb's, take's and start's references stale {area: App, tags: reel-maker, opened: 2026-12-24, status: done, closed: 2026-12-24}
 The reel maker's piece rename (RM2) changes only the piece's `id`; RM5b's `renamePiece` also updates coasts' `down`. A sit's or climb's `on`, a take's `what` and a start's `on` still name the old id, and `--check` reports them. Updating them is a change to RM2's behaviour, so it was left (a test locks in the sit `on` case today).
 Source: RM5b
+Closed: built in RM7 (D-0076): a piece rename also reaches a sit's and a climb's `on`, a take's `what`, a start's `on`, another piece's `on` and the camera's `fit`, in the same edit; an actor's name, a give's `to`, a sit on `ground` and the same text in other keys are left as written.
 
-## [idea] rm-still-vehicle-row: A vehicle that doesn't roll gets a person's timeline row {area: App, tags: reel-maker, vehicles, opened: 2026-12-24}
+## [x] rm-still-vehicle-row: A vehicle that doesn't roll gets a person's timeline row {area: App, tags: reel-maker, vehicles, opened: 2026-12-24, status: done, closed: 2026-12-24}
 `ReelTimeline` gives a row the vehicle kind only when the drawing rolls, so a `moves_by: "still"` vehicle (a sled) has a person's row: its + menu offers walk, sit and the rest, and its waits are `stand`. RM5b adds **Coast Down…** to such a row in the app without changing the kind. Giving still vehicles their own row kind (coast, say, think, wait) would change RM4's wait verb for them.
 Source: RM5b
+Closed: built in RM7 (D-0076): a `moves_by: "still"` vehicle has the `still` row kind (coast, say, think and a wait); its waits are `stand` with no pose (`wait` would be listed as a replaced word), and one already written still reads as its wait. A vehicle that walks keeps a person's row.
 
 ## [idea] rm-stock-slope: No house stock drawing to coast on {area: Format, tags: house, reel-maker, opened: 2026-12-24}
 A new reel can't coast in the maker: no house stock drawing has a `slope`, and Ethan Frome's snowy slope and long sled are that reel's own drawings, which the maker's Library doesn't list. A stock hill with a slope and a stock sled (HouseStyle) would let anyone make a sled scene from **File ▸ New Reel**.
@@ -670,9 +672,10 @@ Source: P4 (D-0073)
 - The real https path to GitHub (and its redirect to githubusercontent.com) is untested until the publish chunk.
 Source: P4
 
-## [idea] check-reading-speed: `--check` doesn't warn when a line's own seconds are too short to read {area: Format, tags: house, format, reel-maker, opened: 2026-12-24}
+## [x] check-reading-speed: `--check` doesn't warn when a line's own seconds are too short to read {area: Format, tags: house, format, reel-maker, opened: 2026-12-24, status: done, closed: 2026-12-24}
 A `say`, `think`, caption or card may carry its own `seconds`, and nothing says when that gives the words too little time: today a 140-character balloon given 2 s passes silently. Subtitle quality checks warn above 20 characters a second and flag above 25 (Netflix's English limit for adults is 20). A note in `--check` and the reel maker's problems list for a line faster than 20 characters a second (by the balloons it splits into) would catch it without changing any timing. The bundled packs never go above 12.7 (they're timed by the reading formula), so no bundled reel would be flagged.
 Source: RT1, the owner's subtitle-timing comparison (owner, 2026-12-24: "Yes, backlog it")
+Closed: built in RM7 (D-0076): a note above 20 characters a second, by balloon, for a say or think with `seconds`, a caption with `seconds` and a card with `seconds`. No bundled reel is noted: the highest over the 22 bundled house reels and pack lengths is 12.2 a second.
 
 ## [idea] reading-speed-elsewhere: The web page and the reel maker play only at Standard {area: App, tags: export, reel-maker, opened: 2026-12-24}
 The player's reading speed (D-0074) warps the scene's clock while words are up. The web export bakes the written times, so its page always plays at Standard, and the reel maker's stage and timeline show the written times. A page could carry the word spans and warp in `player.js` (a choice in the page, not baked); the maker could preview at the player's speed. Neither is needed for SP1.

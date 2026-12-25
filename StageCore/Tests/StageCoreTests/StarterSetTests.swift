@@ -98,7 +98,7 @@ final class StarterSetTests: XCTestCase {
         XCTAssertTrue(report.ok, report.problems.joined(separator: "; "))
         let info = try XCTUnwrap(report.info)
         XCTAssertEqual(info.id, "plan-9")
-        XCTAssertEqual(info.version, 11)
+        XCTAssertEqual(info.version, 12)
         XCTAssertEqual(info.lengths.map(\.length), ["trailer", "summary", "abridged", "full"])
         XCTAssertEqual(info.lengths.first?.spoilers, false)
         let top = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: Self.bundled.appendingPathComponent("pack.json"))) as? [String: Any])
@@ -117,7 +117,7 @@ final class StarterSetTests: XCTestCase {
         XCTAssertTrue(report.ok, report.problems.joined(separator: "; "))
         let info = try XCTUnwrap(report.info)
         XCTAssertEqual(info.id, "street-scene")
-        XCTAssertEqual(info.version, 3)
+        XCTAssertEqual(info.version, 4)
         XCTAssertNil(info.licence)
         XCTAssertEqual(info.lengths.map(\.length), ["trailer", "summary", "abridged", "full"])
         XCTAssertEqual(info.lengths.map(\.spoilers), [false, true, true, true])
@@ -148,7 +148,7 @@ final class StarterSetTests: XCTestCase {
         XCTAssertTrue(report.ok, report.problems.joined(separator: "; "))
         let info = try XCTUnwrap(report.info)
         XCTAssertEqual(info.id, "ethan-frome")
-        XCTAssertEqual(info.version, 2)
+        XCTAssertEqual(info.version, 3)
         XCTAssertNil(info.licence)
         XCTAssertEqual(info.lengths.map(\.length), ["trailer", "summary", "abridged", "full"])
         XCTAssertEqual(info.lengths.map(\.spoilers), [false, true, true, true])
@@ -204,7 +204,7 @@ final class StarterSetTests: XCTestCase {
         let entry = try XCTUnwrap(store.list().first { $0.id == "plan-9" })
         XCTAssertTrue(entry.readInPlace)
         XCTAssertEqual(entry.url, Self.bundled)
-        XCTAssertEqual(entry.version, 11)
+        XCTAssertEqual(entry.version, 12)
         // its own drawings resolve inside the app's copy; nothing was copied into the store's Packs/
         let drawing = try XCTUnwrap(store.resolve("plan-9/cast/the-narrator", pack: "plan-9"))
         XCTAssertTrue(drawing.path.hasPrefix(Self.bundled.path + "/"), drawing.path)
@@ -214,7 +214,7 @@ final class StarterSetTests: XCTestCase {
         }
         // an older Plan 9 from a file is already covered by the bundled one
         guard case .alreadyInstalled(let covering) = try store.install(Self.fixtures.appendingPathComponent("plan-9.stagedreel")) else {
-            return XCTFail("installing version 1 over the bundled version 11 should report already installed")
+            return XCTFail("installing version 1 over the bundled version 12 should report already installed")
         }
         XCTAssertTrue(covering.readInPlace)
         XCTAssertEqual(listing(Self.bundled), before, "reading the bundled pack must not change it")
@@ -251,8 +251,8 @@ final class StarterSetTests: XCTestCase {
         XCTAssertEqual(plan9.lengths, ["Trailer", "Summary", "Abridged", "Full"])
         XCTAssertTrue(plan9.offersChoice)
         XCTAssertEqual(plan9.choices.map(\.spoilers), [false, true, true, true])
-        XCTAssertEqual(plan9.choices.map(\.seconds), [78, 546, 2407, 4078])
-        XCTAssertEqual(plan9.version, 11)
+        XCTAssertEqual(plan9.choices.map(\.seconds), [78, 539, 2383, 4050])
+        XCTAssertEqual(plan9.version, 12)
         let folder = try XCTUnwrap(plan9.packFolder).standardizedFileURL.path + "/"
         XCTAssertTrue(folder.hasPrefix(r.standardizedFileURL.path + "/Packs/"), "read in place, from the app's Resources")
         XCTAssertTrue(plan9.choices.allSatisfy { $0.reel.path.hasPrefix(folder) })
@@ -265,8 +265,8 @@ final class StarterSetTests: XCTestCase {
         XCTAssertEqual(ethan.title, "Ethan Frome")
         XCTAssertEqual(ethan.lengths, ["Trailer", "Summary", "Abridged", "Full"])
         XCTAssertEqual(ethan.choices.map(\.spoilers), [false, true, true, true])
-        XCTAssertEqual(ethan.choices.map(\.seconds), [108, 505, 3308, 4119])
-        XCTAssertEqual(ethan.version, 2)
+        XCTAssertEqual(ethan.choices.map(\.seconds), [104, 498, 3290, 4097])
+        XCTAssertEqual(ethan.version, 3)
         XCTAssertTrue(try XCTUnwrap(ethan.packFolder).standardizedFileURL.path.hasPrefix(r.standardizedFileURL.path + "/Packs/"))
         for c in ethan.choices { XCTAssertTrue(HouseReel.peekIsHouseReel(c.reel.path), c.length) }
     }
@@ -287,16 +287,16 @@ final class StarterSetTests: XCTestCase {
         var shelf = ReelShelf.load(bundledReels: [], bundledPacks: [Self.bundled], storeRoot: root)
         XCTAssertEqual(shelf.filter { $0.packID == "plan-9" }.count, 1)
         XCTAssertEqual(shelf.first?.kind, .bundled)
-        XCTAssertEqual(shelf.first?.version, 11)
+        XCTAssertEqual(shelf.first?.version, 12)
 
-        let v12 = try editedCopy(Self.bundled, in: tmp, name: "v12.stagedreel") { $0["version"] = 12 }
-        guard case .updated = try PackStore(root: root, bundled: [Self.bundled]).install(v12) else {
-            return XCTFail("version 12 should update the store's copy")
+        let v13 = try editedCopy(Self.bundled, in: tmp, name: "v13.stagedreel") { $0["version"] = 13 }
+        guard case .updated = try PackStore(root: root, bundled: [Self.bundled]).install(v13) else {
+            return XCTFail("version 13 should update the store's copy")
         }
         shelf = ReelShelf.load(bundledReels: [], bundledPacks: [Self.bundled], storeRoot: root)
         XCTAssertEqual(shelf.filter { $0.packID == "plan-9" }.count, 1)
         XCTAssertEqual(shelf.first?.kind, .added)
-        XCTAssertEqual(shelf.first?.version, 12)
+        XCTAssertEqual(shelf.first?.version, 13)
         XCTAssertTrue(shelf.first?.removable ?? false)
     }
 
@@ -479,13 +479,13 @@ final class StarterSetTests: XCTestCase {
     }
 
     func testAnAddedCopyOfTheSameVersionGivesWayToTheBundledOne() throws {
-        // the store refuses to install a tie, so the store is laid out by hand: Packs/plan-9 holds the same version 11
+        // the store refuses to install a tie, so the store is laid out by hand: Packs/plan-9 holds the same version 12
         let root = try tempFolder().appendingPathComponent("Staged", isDirectory: true)
         let fm = FileManager.default
         try fm.createDirectory(at: root.appendingPathComponent("Catalogue"), withIntermediateDirectories: true)
         try fm.createDirectory(at: root.appendingPathComponent("Packs"), withIntermediateDirectories: true)
         try fm.copyItem(at: Self.bundled, to: root.appendingPathComponent("Packs/plan-9"))
-        XCTAssertEqual(ReelShelf.added(storeRoot: root).map(\.version), [11])
+        XCTAssertEqual(ReelShelf.added(storeRoot: root).map(\.version), [12])
         let shelf = ReelShelf.load(bundledReels: [], bundledPacks: [Self.bundled], storeRoot: root)
         XCTAssertEqual(shelf.map(\.id), ["pack:plan-9"])
         XCTAssertEqual(shelf.first?.kind, .bundled)

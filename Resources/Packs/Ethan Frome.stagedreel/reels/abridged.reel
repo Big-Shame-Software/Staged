@@ -946,7 +946,7 @@
    "title": "Across the Threshold",
    "place": "u8",
    "camera": {
-    "x": 281.8,
+    "x": 246.8,
     "y": 1508.5,
     "w": 681.5
    },
@@ -1036,9 +1036,9 @@
     {
      "actor": "the-narrator",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 2.4,
      "to": [
-      780,
+      610,
       1760
      ]
     },
@@ -1067,7 +1067,7 @@
     {
      "actor": "the-narrator",
      "verb": "stand",
-     "seconds": 16.2
+     "seconds": 18.3
     }
    ],
    "captions": [
@@ -2216,9 +2216,9 @@
     {
      "actor": "ethan",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.9,
      "to": [
-      860,
+      650,
       1760
      ]
     },
@@ -2244,7 +2244,7 @@
     {
      "actor": "ethan",
      "verb": "stand",
-     "seconds": 1.0
+     "seconds": 3.6
     },
     {
      "actor": "ethan",
@@ -2355,8 +2355,8 @@
    "place": "u13",
    "camera": {
     "x": -57.5,
-    "y": 1156.3,
-    "w": 1313.2
+    "y": 1353.9,
+    "w": 962.0
    },
    "pieces": [
     {
@@ -2463,9 +2463,9 @@
     {
      "actor": "ethan",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.1,
      "to": [
-      800,
+      526,
       1755
      ]
     },
@@ -2477,9 +2477,9 @@
     {
      "actor": "mattie",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.1,
      "to": [
-      986,
+      712,
       1755
      ]
     },
@@ -2541,7 +2541,7 @@
     {
      "actor": "zeena",
      "verb": "stand",
-     "seconds": 25.1
+     "seconds": 21.7
     },
     {
      "actor": "zeena",
@@ -2688,9 +2688,9 @@
     {
      "actor": "ethan",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.1,
      "to": [
-      1160,
+      612,
       1755
      ]
     },
@@ -2708,7 +2708,7 @@
    "title": "Dread at the Wood-Lot",
    "place": "u14",
    "camera": {
-    "x": 458.4,
+    "x": 337.8,
     "y": 1421.2,
     "w": 681.5
    },
@@ -2767,12 +2767,8 @@
     },
     {
      "actor": "ethan",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      960,
-      1675
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "ethan",
@@ -2788,7 +2784,7 @@
     {
      "actor": "jotham-powell",
      "verb": "stand",
-     "seconds": 11.9
+     "seconds": 8.4
     }
    ]
   },
@@ -6467,12 +6463,8 @@
     },
     {
      "actor": "ethan",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1040,
-      1712
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "mattie",
@@ -6487,6 +6479,11 @@
       1100,
       1712
      ]
+    },
+    {
+     "actor": "ethan",
+     "verb": "stand",
+     "seconds": 3.5
     },
     {
      "actor": "ethan",
@@ -6590,9 +6587,9 @@
     {
      "actor": "ethan",
      "verb": "walk",
-     "seconds": 4.9,
+     "seconds": 4.4,
      "to": [
-      680,
+      1000,
       1712
      ]
     }
@@ -8282,8 +8279,8 @@
    "place": "u41",
    "camera": {
     "x": -57.5,
-    "y": 1206.5,
-    "w": 1224.0
+    "y": 1326.3,
+    "w": 1011.0
    },
    "pieces": [
     {
@@ -8409,12 +8406,8 @@
     },
     {
      "actor": "ethan",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      925,
-      1760
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "ethan",
@@ -8425,21 +8418,17 @@
     {
      "actor": "zeena",
      "verb": "stand",
-     "seconds": 16.0
+     "seconds": 12.5
     },
     {
      "actor": "zeena",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1070,
-      1760
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "mattie",
      "verb": "stand",
-     "seconds": 20.5
+     "seconds": 13.5
     },
     {
      "actor": "mattie",
@@ -8461,7 +8450,7 @@
     {
      "actor": "ethan",
      "verb": "stand",
-     "seconds": 26.3
+     "seconds": 22.8
     },
     {
      "actor": "ethan",
@@ -8501,7 +8490,7 @@
     },
     {
      "text": "I knew then that it was she who had been speaking when we entered.",
-     "at": 49.7,
+     "at": 42.7,
      "seconds": 6.3
     }
    ]

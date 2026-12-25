@@ -1378,9 +1378,9 @@
     {
      "actor": "mrs-jones",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.0,
      "to": [
-      1110,
+      800,
       1680
      ]
     },
@@ -1393,7 +1393,7 @@
     {
      "actor": "mrs-maurrant",
      "verb": "stand",
-     "seconds": 57.6
+     "seconds": 54.1
     },
     {
      "actor": "mrs-maurrant",
@@ -1404,7 +1404,7 @@
     {
      "actor": "mrs-fiorentino",
      "verb": "stand",
-     "seconds": 31.1
+     "seconds": 27.6
     },
     {
      "actor": "mrs-fiorentino",
@@ -1455,12 +1455,12 @@
     {
      "actor": "olsen",
      "verb": "stand",
-     "seconds": 149.9
+     "seconds": 146.4
     },
     {
      "actor": "buchanan",
      "verb": "stand",
-     "seconds": 38.0
+     "seconds": 34.5
     }
    ],
    "captions": [
@@ -2660,12 +2660,8 @@
     },
     {
      "actor": "olsen",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1008,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "olsen",
@@ -2676,7 +2672,7 @@
     {
      "actor": "mrs-fiorentino",
      "verb": "stand",
-     "seconds": 8.7
+     "seconds": 5.2
     },
     {
      "actor": "mrs-fiorentino",
@@ -2687,7 +2683,7 @@
     {
      "actor": "jones",
      "verb": "stand",
-     "seconds": 37.5
+     "seconds": 34.0
     },
     {
      "actor": "jones",
@@ -2698,7 +2694,7 @@
     {
      "actor": "mrs-jones",
      "verb": "stand",
-     "seconds": 24.4
+     "seconds": 20.9
     },
     {
      "actor": "mrs-jones",
@@ -4151,12 +4147,8 @@
     },
     {
      "actor": "mrs-hildebrand",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1029,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "charlie",
@@ -4165,12 +4157,8 @@
     },
     {
      "actor": "charlie",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1098,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "mary",
@@ -4179,17 +4167,13 @@
     },
     {
      "actor": "mary",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1167,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "mrs-jones",
      "verb": "stand",
-     "seconds": 48.0
+     "seconds": 44.5
     },
     {
      "actor": "mrs-jones",
@@ -4200,7 +4184,7 @@
     {
      "actor": "lippo",
      "verb": "stand",
-     "seconds": 17.0
+     "seconds": 13.5
     },
     {
      "actor": "lippo",
@@ -4222,7 +4206,7 @@
     {
      "actor": "mrs-fiorentino",
      "verb": "stand",
-     "seconds": 33.9
+     "seconds": 30.4
     },
     {
      "actor": "mrs-fiorentino",
@@ -4244,7 +4228,7 @@
     {
      "actor": "jones",
      "verb": "stand",
-     "seconds": 192.7
+     "seconds": 189.2
     },
     {
      "actor": "jones",
@@ -4300,21 +4284,17 @@
     {
      "actor": "mrs-maurrant",
      "verb": "stand",
-     "seconds": 213.5
+     "seconds": 210.0
     },
     {
      "actor": "mrs-maurrant",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      999,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "lippo",
      "verb": "stand",
-     "seconds": 8.6
+     "seconds": 5.1
     },
     {
      "actor": "lippo",
@@ -4342,7 +4322,7 @@
     {
      "actor": "maurrant",
      "verb": "stand",
-     "seconds": 232.2
+     "seconds": 225.2
     },
     {
      "actor": "maurrant",
@@ -4386,7 +4366,7 @@
     {
      "actor": "jones",
      "verb": "stand",
-     "seconds": 59.2
+     "seconds": 55.7
     },
     {
      "actor": "jones",
@@ -4430,7 +4410,7 @@
     {
      "actor": "miss-simpson",
      "verb": "stand",
-     "seconds": 119.1
+     "seconds": 112.1
     },
     {
      "actor": "miss-simpson",
@@ -4485,7 +4465,7 @@
     {
      "actor": "kaplan",
      "verb": "stand",
-     "seconds": 211.7
+     "seconds": 204.7
     },
     {
      "actor": "kaplan",
@@ -4556,7 +4536,7 @@
     {
      "actor": "mrs-fiorentino",
      "verb": "stand",
-     "seconds": 151.9
+     "seconds": 148.4
     },
     {
      "actor": "mrs-fiorentino",
@@ -4568,7 +4548,7 @@
     {
      "actor": "mrs-jones",
      "verb": "stand",
-     "seconds": 146.0
+     "seconds": 142.5
     },
     {
      "actor": "mrs-jones",
@@ -4595,7 +4575,7 @@
     {
      "actor": "shirley",
      "verb": "stand",
-     "seconds": 258.6
+     "seconds": 251.6
     },
     {
      "actor": "mrs-jones",
@@ -4620,7 +4600,7 @@
     {
      "actor": "olsen",
      "verb": "stand",
-     "seconds": 335.1
+     "seconds": 328.1
     }
    ]
   },
@@ -5642,17 +5622,13 @@
     },
     {
      "actor": "shirley",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1060,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "mrs-jones",
      "verb": "stand",
-     "seconds": 82.0
+     "seconds": 78.5
     },
     {
      "actor": "mrs-jones",
@@ -5663,7 +5639,7 @@
     {
      "actor": "lippo",
      "verb": "stand",
-     "seconds": 192.7
+     "seconds": 189.2
     },
     {
      "actor": "lippo",
@@ -5685,7 +5661,7 @@
     {
      "actor": "jones",
      "verb": "stand",
-     "seconds": 37.1
+     "seconds": 33.6
     },
     {
      "actor": "jones",
@@ -5696,7 +5672,7 @@
     {
      "actor": "mrs-fiorentino",
      "verb": "stand",
-     "seconds": 130.8
+     "seconds": 127.3
     },
     {
      "actor": "mrs-fiorentino",
@@ -5707,7 +5683,7 @@
     {
      "actor": "mrs-maurrant",
      "verb": "stand",
-     "seconds": 51.0
+     "seconds": 47.5
     },
     {
      "actor": "mrs-maurrant",
@@ -5718,7 +5694,7 @@
     {
      "actor": "maurrant",
      "verb": "stand",
-     "seconds": 40.1
+     "seconds": 36.6
     },
     {
      "actor": "maurrant",
@@ -5813,7 +5789,7 @@
     {
      "actor": "olsen",
      "verb": "stand",
-     "seconds": 280.0
+     "seconds": 276.5
     },
     {
      "actor": "mrs-jones",
@@ -5941,22 +5917,13 @@
    "actions": [
     {
      "actor": "sam",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      960,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "shirley",
      "verb": "use",
      "seconds": 2.5
-    },
-    {
-     "actor": "shirley",
-     "verb": "stand",
-     "seconds": 2.0
     },
     {
      "actor": "shirley",
@@ -5968,7 +5935,7 @@
     {
      "actor": "sam",
      "verb": "stand",
-     "seconds": 2.0
+     "seconds": 3.5
     },
     {
      "actor": "sam",
@@ -6057,7 +6024,7 @@
     {
      "actor": "lippo",
      "verb": "stand",
-     "seconds": 34.1
+     "seconds": 32.1
     },
     {
      "actor": "lippo",
@@ -6123,7 +6090,7 @@
     {
      "actor": "mrs-maurrant",
      "verb": "stand",
-     "seconds": 67.8
+     "seconds": 65.8
     },
     {
      "actor": "mrs-maurrant",
@@ -6156,7 +6123,7 @@
     {
      "actor": "mrs-fiorentino",
      "verb": "stand",
-     "seconds": 77.9
+     "seconds": 75.9
     },
     {
      "actor": "mrs-fiorentino",
@@ -6167,7 +6134,7 @@
     {
      "actor": "mrs-jones",
      "verb": "stand",
-     "seconds": 81.9
+     "seconds": 79.9
     },
     {
      "actor": "mrs-jones",
@@ -6189,7 +6156,7 @@
     {
      "actor": "jones",
      "verb": "stand",
-     "seconds": 91.4
+     "seconds": 89.4
     },
     {
      "actor": "jones",
@@ -6222,7 +6189,7 @@
     {
      "actor": "maurrant",
      "verb": "stand",
-     "seconds": 105.8
+     "seconds": 103.8
     },
     {
      "actor": "maurrant",
@@ -6392,12 +6359,8 @@
     },
     {
      "actor": "lippo",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1184,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "mrs-maurrant",
@@ -6406,12 +6369,8 @@
     },
     {
      "actor": "mrs-maurrant",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      688,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "lippo",
@@ -6433,17 +6392,17 @@
     {
      "actor": "mrs-fiorentino",
      "verb": "stand",
-     "seconds": 39.1
+     "seconds": 35.6
     },
     {
      "actor": "maurrant",
      "verb": "stand",
-     "seconds": 89.2
+     "seconds": 85.7
     },
     {
      "actor": "mrs-jones",
      "verb": "stand",
-     "seconds": 71.2
+     "seconds": 67.7
     }
    ]
   },
@@ -7463,9 +7422,9 @@
    "title": "Easter's Proposition",
    "place": "u12",
    "camera": {
-    "x": 542.5,
-    "y": 1155.3,
-    "w": 1315.0
+    "x": -57.5,
+    "y": 1057.4,
+    "w": 1489.0
    },
    "pieces": [
     {
@@ -7575,9 +7534,9 @@
     {
      "actor": "rose",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.0,
      "to": [
-      960,
+      680,
       1680
      ]
     },
@@ -7589,9 +7548,9 @@
     {
      "actor": "easter",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.0,
      "to": [
-      1140,
+      860,
       1680
      ]
     },
@@ -7660,7 +7619,7 @@
     {
      "actor": "mrs-olsen",
      "verb": "stand",
-     "seconds": 52.4
+     "seconds": 48.9
     },
     {
      "actor": "mrs-olsen",
@@ -8031,7 +7990,7 @@
     {
      "actor": "mrs-jones",
      "verb": "stand",
-     "seconds": 187.5
+     "seconds": 184.0
     },
     {
      "actor": "mrs-jones",
@@ -8635,16 +8594,16 @@
     {
      "actor": "easter",
      "verb": "walk",
-     "seconds": 10.2,
+     "seconds": 12.7,
      "to": [
-      1950,
+      -150,
       1680
      ]
     },
     {
      "actor": "rose",
      "verb": "stand",
-     "seconds": 13.1
+     "seconds": 15.6
     },
     {
      "actor": "rose",
@@ -8662,13 +8621,13 @@
      "verb": "say",
      "text": "Good night.",
      "seconds": 2.3,
-     "offstage": "right"
+     "offstage": "left"
     }
    ],
    "captions": [
     {
      "text": "A sudden yell of pain is heard from upstairs",
-     "at": 554.3,
+     "at": 550.8,
      "seconds": 4.7,
      "sound": true
     }
@@ -14117,16 +14076,16 @@
     {
      "actor": "rose",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.6,
      "to": [
-      690,
+      925,
       1680
      ]
     },
     {
      "actor": "maurrant",
      "verb": "stand",
-     "seconds": 21.2
+     "seconds": 18.3
     },
     {
      "actor": "maurrant",
@@ -14363,7 +14322,7 @@
     {
      "actor": "mrs-jones",
      "verb": "stand",
-     "seconds": 288.6
+     "seconds": 285.7
     },
     {
      "actor": "mrs-jones",
@@ -14947,9 +14906,9 @@
     {
      "actor": "mrs-maurrant",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.6,
      "to": [
-      1185,
+      950,
       1680
      ]
     },
@@ -14962,7 +14921,7 @@
     {
      "actor": "rose",
      "verb": "stand",
-     "seconds": 6.8
+     "seconds": 3.9
     },
     {
      "actor": "rose",
@@ -15211,7 +15170,7 @@
     {
      "actor": "jones",
      "verb": "stand",
-     "seconds": 118.4
+     "seconds": 115.5
     },
     {
      "actor": "jones",
@@ -15368,7 +15327,7 @@
     {
      "actor": "buchanan",
      "verb": "stand",
-     "seconds": 211.9
+     "seconds": 209.0
     },
     {
      "actor": "buchanan",
@@ -17148,9 +17107,9 @@
     {
      "actor": "easter",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.6,
      "to": [
-      960,
+      725,
       1680
      ]
     },
@@ -17163,7 +17122,7 @@
     {
      "actor": "rose",
      "verb": "stand",
-     "seconds": 20.6
+     "seconds": 17.7
     },
     {
      "actor": "rose",
@@ -17223,7 +17182,7 @@
     {
      "actor": "mrs-maurrant",
      "verb": "stand",
-     "seconds": 101.6
+     "seconds": 98.7
     },
     {
      "actor": "mrs-maurrant",
@@ -17329,16 +17288,11 @@
     {
      "actor": "easter",
      "verb": "walk",
-     "seconds": 12.4,
+     "seconds": 11.0,
      "to": [
-      1950,
+      -150,
       1680
      ]
-    },
-    {
-     "actor": "rose",
-     "verb": "stand",
-     "seconds": 0.2
     },
     {
      "actor": "rose",
@@ -17350,7 +17304,7 @@
     {
      "actor": "sam",
      "verb": "stand",
-     "seconds": 156.0
+     "seconds": 152.9
     },
     {
      "actor": "sam",
@@ -17659,21 +17613,18 @@
     },
     {
      "actor": "the-marshal",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1088,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "fred",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1216,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "the-marshal",
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "the-marshal",
@@ -17690,7 +17641,7 @@
     {
      "actor": "sam",
      "verb": "stand",
-     "seconds": 7.8
+     "seconds": 5.3
     },
     {
      "actor": "sam",
@@ -17735,7 +17686,7 @@
     {
      "actor": "fred",
      "verb": "stand",
-     "seconds": 18.7
+     "seconds": 19.7
     },
     {
      "actor": "fred",
@@ -17751,7 +17702,7 @@
     {
      "actor": "olsen",
      "verb": "stand",
-     "seconds": 26.7
+     "seconds": 24.2
     },
     {
      "actor": "olsen",
@@ -17857,7 +17808,7 @@
     {
      "actor": "mrs-olsen",
      "verb": "stand",
-     "seconds": 67.3
+     "seconds": 64.8
     },
     {
      "actor": "mrs-olsen",
@@ -17867,7 +17818,7 @@
     {
      "actor": "mrs-jones",
      "verb": "stand",
-     "seconds": 67.3
+     "seconds": 64.8
     },
     {
      "actor": "mrs-jones",
@@ -17964,7 +17915,7 @@
     {
      "actor": "mae",
      "verb": "stand",
-     "seconds": 89.8
+     "seconds": 87.3
     }
    ]
   },
@@ -18526,17 +18477,13 @@
     },
     {
      "actor": "maurrant",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1122,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "the-marshal",
      "verb": "stand",
-     "seconds": 27.9
+     "seconds": 24.4
     },
     {
      "actor": "the-marshal",
@@ -18560,7 +18507,7 @@
     {
      "actor": "olsen",
      "verb": "stand",
-     "seconds": 61.8
+     "seconds": 58.3
     },
     {
      "actor": "olsen",
@@ -18590,7 +18537,7 @@
     {
      "actor": "the-policeman",
      "verb": "stand",
-     "seconds": 68.8
+     "seconds": 65.3
     },
     {
      "actor": "the-policeman",
@@ -18678,7 +18625,7 @@
     {
      "actor": "fred",
      "verb": "stand",
-     "seconds": 66.7
+     "seconds": 63.2
     },
     {
      "actor": "fred",
@@ -18760,7 +18707,7 @@
     {
      "actor": "sam",
      "verb": "stand",
-     "seconds": 143.1
+     "seconds": 139.6
     },
     {
      "actor": "sam",
@@ -18815,7 +18762,7 @@
     {
      "actor": "buchanan",
      "verb": "stand",
-     "seconds": 158.9
+     "seconds": 155.4
     },
     {
      "actor": "buchanan",
@@ -18956,7 +18903,7 @@
     {
      "actor": "the-interne",
      "verb": "stand",
-     "seconds": 212.1
+     "seconds": 208.6
     },
     {
      "actor": "the-interne",
@@ -19280,17 +19227,17 @@
     {
      "actor": "mrs-jones",
      "verb": "stand",
-     "seconds": 357.8
+     "seconds": 354.3
     },
     {
      "actor": "lippo",
      "verb": "stand",
-     "seconds": 357.8
+     "seconds": 354.3
     },
     {
      "actor": "mrs-hildebrand",
      "verb": "stand",
-     "seconds": 357.8
+     "seconds": 354.3
     }
    ],
    "captions": [
@@ -19302,19 +19249,19 @@
     },
     {
      "text": "A scream from Mrs",
-     "at": 51.7,
+     "at": 48.2,
      "seconds": 2.8,
      "sound": true
     },
     {
      "text": "Olsen is heard from the basement",
-     "at": 54.5,
+     "at": 51.0,
      "seconds": 3.8,
      "sound": true
     },
     {
      "text": "An ambulance bell is heard at the left",
-     "at": 194.7,
+     "at": 191.2,
      "seconds": 4.3,
      "sound": true
     }
@@ -19716,12 +19663,8 @@
     },
     {
      "actor": "rose",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1035,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "rose",
@@ -19732,7 +19675,7 @@
     {
      "actor": "mrs-maurrant",
      "verb": "stand",
-     "seconds": 87.0
+     "seconds": 83.5
     },
     {
      "actor": "mrs-maurrant",
@@ -19749,7 +19692,7 @@
     {
      "actor": "the-interne",
      "verb": "stand",
-     "seconds": 17.2
+     "seconds": 13.7
     },
     {
      "actor": "the-interne",
@@ -19760,16 +19703,12 @@
     {
      "actor": "sam",
      "verb": "stand",
-     "seconds": 17.5
+     "seconds": 14.0
     },
     {
      "actor": "sam",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      960,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "rose",
@@ -19778,26 +19717,18 @@
     },
     {
      "actor": "rose",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      675,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "the-interne",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1110,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "fred",
      "verb": "stand",
-     "seconds": 95.1
+     "seconds": 91.6
     },
     {
      "actor": "fred",
@@ -19807,32 +19738,32 @@
     {
      "actor": "the-marshal",
      "verb": "stand",
-     "seconds": 42.3
+     "seconds": 35.3
     },
     {
      "actor": "mrs-fiorentino",
      "verb": "stand",
-     "seconds": 99.6
+     "seconds": 92.6
     },
     {
      "actor": "mrs-jones",
      "verb": "stand",
-     "seconds": 99.6
+     "seconds": 92.6
     },
     {
      "actor": "mrs-hildebrand",
      "verb": "stand",
-     "seconds": 99.6
+     "seconds": 92.6
     },
     {
      "actor": "lippo",
      "verb": "stand",
-     "seconds": 99.6
+     "seconds": 92.6
     },
     {
      "actor": "buchanan",
      "verb": "stand",
-     "seconds": 99.6
+     "seconds": 92.6
     }
    ]
   },
@@ -20658,16 +20589,16 @@
     {
      "actor": "easter",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.0,
      "to": [
-      960,
+      680,
       1680
      ]
     },
     {
      "actor": "mrs-jones",
      "verb": "stand",
-     "seconds": 6.5
+     "seconds": 3.0
     },
     {
      "actor": "mrs-jones",
@@ -20678,7 +20609,7 @@
     {
      "actor": "rose",
      "verb": "stand",
-     "seconds": 174.1
+     "seconds": 170.6
     },
     {
      "actor": "rose",
@@ -21046,7 +20977,7 @@
     {
      "actor": "olsen",
      "verb": "stand",
-     "seconds": 277.1
+     "seconds": 273.6
     },
     {
      "actor": "olsen",
@@ -21146,7 +21077,7 @@
     {
      "actor": "the-policeman",
      "verb": "stand",
-     "seconds": 452.4
+     "seconds": 448.9
     }
    ]
   },
@@ -22454,17 +22385,13 @@
     },
     {
      "actor": "rose",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1041,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "rose",
      "verb": "stand",
-     "seconds": 4.9
+     "seconds": 8.4
     },
     {
      "actor": "rose",

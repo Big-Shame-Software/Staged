@@ -1294,17 +1294,13 @@
     },
     {
      "actor": "rose",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1041,
-      1680
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "rose",
      "verb": "stand",
-     "seconds": 4.9
+     "seconds": 8.4
     },
     {
      "actor": "rose",

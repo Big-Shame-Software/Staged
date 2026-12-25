@@ -370,7 +370,7 @@
    "title": "Dread at the Wood-Lot",
    "place": "u14",
    "camera": {
-    "x": 458.4,
+    "x": 337.8,
     "y": 1421.2,
     "w": 681.5
    },
@@ -429,12 +429,8 @@
     },
     {
      "actor": "ethan",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      960,
-      1675
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "ethan",
@@ -450,7 +446,7 @@
     {
      "actor": "jotham-powell",
      "verb": "stand",
-     "seconds": 11.9
+     "seconds": 8.4
     }
    ],
    "card": {

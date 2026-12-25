@@ -79,7 +79,7 @@
    "title": "Across the Threshold",
    "place": "u8",
    "camera": {
-    "x": 281.8,
+    "x": 246.8,
     "y": 1508.5,
     "w": 681.5
    },
@@ -169,9 +169,9 @@
     {
      "actor": "the-narrator",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 2.4,
      "to": [
-      780,
+      610,
       1760
      ]
     },
@@ -200,7 +200,7 @@
     {
      "actor": "the-narrator",
      "verb": "stand",
-     "seconds": 16.2
+     "seconds": 18.3
     }
    ],
    "captions": [
@@ -1554,8 +1554,8 @@
    "place": "u41",
    "camera": {
     "x": -57.5,
-    "y": 1206.5,
-    "w": 1224.0
+    "y": 1326.3,
+    "w": 1011.0
    },
    "pieces": [
     {
@@ -1681,12 +1681,8 @@
     },
     {
      "actor": "ethan",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      925,
-      1760
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "ethan",
@@ -1697,21 +1693,17 @@
     {
      "actor": "zeena",
      "verb": "stand",
-     "seconds": 16.0
+     "seconds": 12.5
     },
     {
      "actor": "zeena",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1070,
-      1760
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "mattie",
      "verb": "stand",
-     "seconds": 20.5
+     "seconds": 13.5
     },
     {
      "actor": "mattie",
@@ -1733,7 +1725,7 @@
     {
      "actor": "ethan",
      "verb": "stand",
-     "seconds": 26.3
+     "seconds": 22.8
     },
     {
      "actor": "ethan",
@@ -1773,7 +1765,7 @@
     },
     {
      "text": "I knew then that it was she who had been speaking when we entered.",
-     "at": 49.7,
+     "at": 42.7,
      "seconds": 6.3
     }
    ]

@@ -327,16 +327,16 @@
     {
      "actor": "old-man",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 4.4,
      "to": [
-      660,
+      650,
       1780
      ]
     },
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 4.5
+     "seconds": 4.4
     }
    ]
   },
@@ -660,9 +660,9 @@
    "title": "The Widower Leaves Home",
    "place": "u7",
    "camera": {
-    "x": 242.5,
-    "y": 1384.2,
-    "w": 908.0
+    "x": 205.8,
+    "y": 1511.7,
+    "w": 681.5
    },
    "pieces": [
     {
@@ -721,9 +721,9 @@
     {
      "actor": "old-man",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 4.4,
      "to": [
-      660,
+      650,
       1780
      ]
     },
@@ -749,17 +749,13 @@
     },
     {
      "actor": "old-man",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1020,
-      1780
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 14.0
+     "seconds": 10.4
     }
    ]
   },
@@ -833,8 +829,8 @@
    "place": "u9",
    "camera": {
     "x": 242.5,
-    "y": 1418.0,
-    "w": 848.0
+    "y": 1468.6,
+    "w": 758.0
    },
    "pieces": [
     {
@@ -971,18 +967,18 @@
     {
      "actor": "girl",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 2.5,
      "to": [
-      660,
+      500,
       1780
      ]
     },
     {
      "actor": "man",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 2.5,
      "to": [
-      960,
+      800,
       1780
      ]
     },
@@ -994,7 +990,7 @@
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 33.7
+     "seconds": 31.7
     },
     {
      "actor": "criswell",
@@ -3567,8 +3563,8 @@
    "place": "u28",
    "camera": {
     "x": -57.5,
-    "y": 1177.2,
-    "w": 1276.0
+    "y": 1240.8,
+    "w": 1163.0
    },
    "pieces": [
     {
@@ -3614,9 +3610,9 @@
     {
      "actor": "paula",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.6,
      "to": [
-      660,
+      425,
       1780
      ]
     },
@@ -3637,7 +3633,7 @@
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 3.0
+     "seconds": 5.9
     },
     {
      "actor": "paula",
@@ -3654,9 +3650,9 @@
     {
      "actor": "vampire-girl",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.6,
      "to": [
-      1110,
+      875,
       1780
      ]
     },
@@ -3668,7 +3664,7 @@
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 8.7
+     "seconds": 5.8
     },
     {
      "actor": "inspector-clay",
@@ -3687,7 +3683,7 @@
     {
      "actor": "dracula-character",
      "verb": "stand",
-     "seconds": 26.7
+     "seconds": 23.8
     }
    ]
   },
@@ -3848,18 +3844,18 @@
     {
      "actor": "harper",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.6,
      "to": [
-      660,
+      425,
       1780
      ]
     },
     {
      "actor": "larry",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.6,
      "to": [
-      885,
+      650,
       1780
      ]
     }
@@ -3910,9 +3906,9 @@
     {
      "actor": "vampire-girl",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 4.4,
      "to": [
-      660,
+      650,
       1780
      ]
     },
@@ -3924,6 +3920,11 @@
       1110,
       1780
      ]
+    },
+    {
+     "actor": "vampire-girl",
+     "verb": "stand",
+     "seconds": 0.1
     },
     {
      "actor": "vampire-girl",
@@ -4010,16 +4011,16 @@
     {
      "actor": "tanna",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.6,
      "to": [
-      885,
+      650,
       1780
      ]
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 4.5
+     "seconds": 1.6
     },
     {
      "actor": "eros",
@@ -4031,7 +4032,7 @@
     {
      "actor": "vampire-girl",
      "verb": "stand",
-     "seconds": 16.6
+     "seconds": 13.7
     },
     {
      "actor": "vampire-girl",
@@ -4045,7 +4046,7 @@
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 16.6
+     "seconds": 13.7
     },
     {
      "actor": "inspector-clay",
@@ -4616,18 +4617,18 @@
     {
      "actor": "harper",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 2.5,
      "to": [
-      660,
+      500,
       1780
      ]
     },
     {
      "actor": "larry",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 2.5,
      "to": [
-      960,
+      800,
       1780
      ]
     },
@@ -4649,7 +4650,7 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 3.5
+     "seconds": 5.5
     },
     {
      "actor": "harper",
@@ -4659,7 +4660,7 @@
     {
      "actor": "larry",
      "verb": "stand",
-     "seconds": 3.5
+     "seconds": 5.5
     },
     {
      "actor": "larry",
@@ -5249,9 +5250,9 @@
     {
      "actor": "colonel-edwards",
      "verb": "walk",
-     "seconds": 4.9,
+     "seconds": 4.8,
      "to": [
-      660,
+      650,
       1780
      ]
     },
@@ -5339,7 +5340,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 110.4
+     "seconds": 110.3
     }
    ]
   },
@@ -6034,9 +6035,9 @@
     {
      "actor": "colonel-edwards",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 3.3,
      "to": [
-      840,
+      740,
       1780
      ]
     },
@@ -6057,16 +6058,16 @@
     {
      "actor": "harper",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 4.3,
      "to": [
-      660,
+      640,
       1780
      ]
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 29.5
+     "seconds": 28.3
     },
     {
      "actor": "jeff",
@@ -6082,7 +6083,7 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 5.7
+     "seconds": 4.7
     },
     {
      "actor": "harper",
@@ -6126,7 +6127,7 @@
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 34.4
+     "seconds": 33.2
     },
     {
      "actor": "paula",
@@ -7178,18 +7179,18 @@
     {
      "actor": "harper",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 2.5,
      "to": [
-      660,
+      500,
       1780
      ]
     },
     {
      "actor": "colonel-edwards",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 2.5,
      "to": [
-      960,
+      800,
       1780
      ]
     },
@@ -7211,7 +7212,7 @@
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 4.1
+     "seconds": 6.1
     },
     {
      "actor": "harper",
@@ -7227,7 +7228,7 @@
     {
      "actor": "colonel-edwards",
      "verb": "stand",
-     "seconds": 15.1
+     "seconds": 17.1
     },
     {
      "actor": "colonel-edwards",
@@ -7690,9 +7691,9 @@
     {
      "actor": "jeff",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 2.5,
      "to": [
-      660,
+      500,
       1780
      ]
     },
@@ -7713,6 +7714,11 @@
       960,
       1780
      ]
+    },
+    {
+     "actor": "jeff",
+     "verb": "stand",
+     "seconds": 2.0
     },
     {
      "actor": "jeff",
@@ -7837,8 +7843,8 @@
    "place": "u46",
    "camera": {
     "x": 242.5,
-    "y": 1394.9,
-    "w": 889.0
+    "y": 1395.5,
+    "w": 888.0
    },
    "pieces": [
     {
@@ -7975,16 +7981,16 @@
     {
      "actor": "harper",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.0,
      "to": [
-      1020,
+      740,
       1780
      ]
     },
     {
      "actor": "jeff",
      "verb": "stand",
-     "seconds": 14.8
+     "seconds": 11.3
     },
     {
      "actor": "jeff",
@@ -7995,7 +8001,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 31.3
+     "seconds": 27.8
     },
     {
      "actor": "eros",
@@ -8022,7 +8028,7 @@
     {
      "actor": "colonel-edwards",
      "verb": "stand",
-     "seconds": 17.0
+     "seconds": 13.5
     },
     {
      "actor": "colonel-edwards",
@@ -8117,7 +8123,7 @@
     {
      "actor": "harper",
      "verb": "enter",
-     "seconds": 4.5,
+     "seconds": 1.0,
      "to": [
       660,
       1780
@@ -8796,9 +8802,9 @@
     {
      "actor": "tanna",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.0,
      "to": [
-      840,
+      560,
       1780
      ]
     },
@@ -8811,7 +8817,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 30.2
+     "seconds": 26.7
     },
     {
      "actor": "eros",
@@ -9281,16 +9287,16 @@
     {
      "actor": "jeff",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.0,
      "to": [
-      660,
+      940,
       1780
      ]
     },
     {
      "actor": "harper",
      "verb": "stand",
-     "seconds": 13.3
+     "seconds": 9.8
     },
     {
      "actor": "harper",
@@ -9312,7 +9318,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 7.5
+     "seconds": 4.0
     },
     {
      "actor": "eros",
@@ -9375,18 +9381,18 @@
     {
      "actor": "kelton",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.6,
      "to": [
-      885,
+      650,
       1780
      ]
     },
     {
      "actor": "larry",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 3.2,
      "to": [
-      660,
+      550,
       1780
      ]
     },
@@ -9404,7 +9410,7 @@
     {
      "actor": "kelton",
      "verb": "stand",
-     "seconds": 7.5
+     "seconds": 9.1
     },
     {
      "actor": "kelton",
@@ -9415,7 +9421,7 @@
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 15.3
+     "seconds": 14.0
     },
     {
      "actor": "inspector-clay",
@@ -9520,7 +9526,7 @@
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 83.6
+     "seconds": 82.3
     },
     {
      "actor": "paula",

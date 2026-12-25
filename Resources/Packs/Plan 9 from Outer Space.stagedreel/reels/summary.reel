@@ -67,9 +67,9 @@
    "title": "The Widower Leaves Home",
    "place": "u7",
    "camera": {
-    "x": 242.5,
-    "y": 1384.2,
-    "w": 908.0
+    "x": 205.8,
+    "y": 1511.7,
+    "w": 681.5
    },
    "pieces": [
     {
@@ -128,9 +128,9 @@
     {
      "actor": "old-man",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 4.4,
      "to": [
-      660,
+      650,
       1780
      ]
     },
@@ -156,17 +156,13 @@
     },
     {
      "actor": "old-man",
-     "verb": "walk",
-     "seconds": 4.5,
-     "to": [
-      1020,
-      1780
-     ]
+     "verb": "stand",
+     "seconds": 1.0
     },
     {
      "actor": "criswell",
      "verb": "stand",
-     "seconds": 14.0
+     "seconds": 10.4
     }
    ],
    "card": {
@@ -679,8 +675,8 @@
    "place": "u28",
    "camera": {
     "x": -57.5,
-    "y": 1177.2,
-    "w": 1276.0
+    "y": 1240.8,
+    "w": 1163.0
    },
    "pieces": [
     {
@@ -726,9 +722,9 @@
     {
      "actor": "paula",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.6,
      "to": [
-      660,
+      425,
       1780
      ]
     },
@@ -749,7 +745,7 @@
     {
      "actor": "paula",
      "verb": "stand",
-     "seconds": 3.0
+     "seconds": 5.9
     },
     {
      "actor": "paula",
@@ -766,9 +762,9 @@
     {
      "actor": "vampire-girl",
      "verb": "walk",
-     "seconds": 4.5,
+     "seconds": 1.6,
      "to": [
-      1110,
+      875,
       1780
      ]
     },
@@ -780,7 +776,7 @@
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 8.7
+     "seconds": 5.8
     },
     {
      "actor": "inspector-clay",
@@ -799,7 +795,7 @@
     {
      "actor": "dracula-character",
      "verb": "stand",
-     "seconds": 26.7
+     "seconds": 23.8
     }
    ],
    "card": {

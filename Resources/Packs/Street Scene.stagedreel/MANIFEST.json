@@ -42,10 +42,10 @@
   "catalogue/recipes/street-scene/settings/brownstone-front.json": "1158507c193f072ad5a2870802da88d3b4c74dd2dd6d64eb8d70b43da4a68cc6",
   "catalogue/recipes/street-scene/settings/warehouse-corner.json": "8ec997a5254f7f9a3776e48439323870366b7e92a4bb49c058e05bdd17ed5a9a",
   "cover.png": "ed64e6181413a0dbe4a2bb7c70b3d948162a020cc86f230bedf1fafe83b6f605",
-  "pack.json": "fc38e3bd34281a28eb44001aafc743760585dd2078aa5270df35312bd9f65c57",
-  "reels/abridged.reel": "76021110a6c8b832af8eada8fc30331bdec0a742e34f7c87909dfe1681158067",
-  "reels/full.reel": "0eb5e2bc8d61c489d0da21743d4fe69e4756261861767ade2b4aaae1a07eef32",
-  "reels/summary.reel": "c25222fe43a851fbc373409dc33ceeed13aebb2ea7285ef69455a7a99323b8b7",
+  "pack.json": "aea37989da40a0b5b54578b1bb5a3354e0b69291bef0ecd7b017a582619f2293",
+  "reels/abridged.reel": "cf6a325556db95ebe52be1d05ef5b893cb97664b82792ceb2bdd61cd5980db92",
+  "reels/full.reel": "61c4589631e9299923538f41a86a94ea95d252bcca2d12b490fc64f0d1589db9",
+  "reels/summary.reel": "8e454155a7333089462cb61e80a8c65a63d896a6205f6a339ee590a62e2cd474",
   "reels/trailer.reel": "ef06514ae71df28db73c8094254aa8ccb49ba13d66a88387487dd08eb4488f09"
  }
 }

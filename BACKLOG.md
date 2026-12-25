@@ -692,3 +692,8 @@ Source: SP1 (D-0075)
 ## [idea] reading-test-release: The reading test is Debug only {area: App, tags: words, opened: 2026-12-24}
 Help ▸ Reading Test… (RT1) exists only in Debug builds. Shipping it would let anyone find their own speed (and could suggest Slower or Faster from the result). It needs Help, a release-build check, and a decision on whether the result file stays.
 Source: RT1
+
+## [x] stl-bundle-walks: Staged bundles the packs where nobody walks onto anyone {area: Release, tags: packs, house, status: done, opened: 2026-12-25, closed: 2026-12-25}
+HouseStyle's HS15 (its D-0157) makes a walk stop 100 short of anyone standing where it would end, and a walker with less than 50 left stands instead. It rebuilt Plan 9 as version 12, Street Scene as version 4 and Ethan Frome as version 3. St-L bundled all three byte for byte; only `MANIFEST.json`, `pack.json` (the version and the lengths' seconds) and the changed reels differ. The bundled-pack tests follow the new versions, seconds and choice times.
+Closed: `bundle-packs.py --verify` ok for 3 packs; `diff -rq` against HouseStyle's packs empty; `StageRender --check` ok on each. Stills at `--samples 10`, old against new: every changed scene is one of HS15's (Plan 9 16, Street Scene 14, Ethan Frome 8).
+Source: board St-L; HouseStyle HS15 (`hs15-staged-bundle-walks`, D-0157)

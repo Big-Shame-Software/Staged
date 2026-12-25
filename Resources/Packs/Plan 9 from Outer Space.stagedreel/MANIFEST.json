@@ -28,10 +28,10 @@
   "catalogue/recipes/plan-9/settings/ranch-house.json": "bd05701612a09a06a067e491dd46abf8c9c25dfff6faef6ff4c19810c0decb61",
   "catalogue/recipes/stock/settings/crash-barrier.json": "fe215dd0bfc1756f1dcdab442939cd29cbe91ce52c40a9c113b355bc48f7d89f",
   "cover.png": "61c9112e8975b5f76af100ca133baf714079996c20a22507de8ee1cba63baa42",
-  "pack.json": "8e9ff87cd9bcb06ff0895d7507c4b185a7738e14ee66265346fd564c2ce8857d",
-  "reels/abridged.reel": "3c745c8a400bd4b5cfe59400b92667c4e81015dd0767b1d771e1d1e6efa3c4b1",
-  "reels/full.reel": "c432a62cca570a65787a5b843e388cb3bb6a66bbed1abda9117694bdcc096e00",
-  "reels/summary.reel": "211799ee34295eabc4f13deba46481caa0203cfb0a69ba1941da5c9e1e77aeb3",
+  "pack.json": "3d89b201d6e68faf394adf8b3fa1ce7ec63cfa4b7661c6c522255a303aa9923f",
+  "reels/abridged.reel": "58859abab84dd56c4dde40dd3b0d5ee2548632b08ff2ca2956883d79584abba6",
+  "reels/full.reel": "42c6a873c87fd564d8d4c6c4527e98de83f91bd4a40bddf38a609ca05577de07",
+  "reels/summary.reel": "255299ed46b0d2fe6fb1e2e4b0b819486122bc352d73d33a2dd486961ea72af2",
   "reels/trailer.reel": "6febea3cc8113536598aa65e6ada27c3a34f596267fbd6d2d2ca7f3ea9f128a7"
  }
 }

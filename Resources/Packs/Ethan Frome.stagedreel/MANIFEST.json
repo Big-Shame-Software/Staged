@@ -84,10 +84,10 @@
   "catalogue/recipes/stock/settings/garden-fence.json": "ca55c92fbabb9ebb287cfe1530447c3cfd67e686aa422a03dd6170eb49b88fe1",
   "catalogue/recipes/stock/settings/grocer-s-shop.json": "c438028fd25f66f2e0f15d2e95a28eea51fb2630887d88ae927afbaef80f1000",
   "cover.png": "52f245da1b5f806e7ab467af65aad49e6d3d5c10850b81cc791401b927500ea8",
-  "pack.json": "d129720a0f716459b20bed6627c7f88a0912e881877fc81a40d497c1fd53d62a",
-  "reels/abridged.reel": "ecd5ae798b68efa1f45e6bb63d50c15ba774823cd6011589bb5dfa387d15253e",
-  "reels/full.reel": "62c0702d8e8a899bbea4939f425c04af43385a22961ef623d201b12153665c11",
-  "reels/summary.reel": "27335cce091b430defed2994af5c02c19c628b999e23415ac0c06062473f8b1b",
-  "reels/trailer.reel": "03e95086fca102e16f13eab899329a42c0a4160656f07ffaa7523fb1eed0609d"
+  "pack.json": "275c58d679af3eca2fc4510a7044d151b4ab1d6a7d143d530817d712ffe22a06",
+  "reels/abridged.reel": "6dcdae59d4551c0e736467c52a9340711d5cf1d17020e36744145e0b7b7f247f",
+  "reels/full.reel": "79eaf494ce400976cedbd47edc1a82e028e80bc4af314d67bcee457f52032fab",
+  "reels/summary.reel": "450c0caca0d2d2033f250160aee612f785ee828fc4683fb485a17d693e8cf26f",
+  "reels/trailer.reel": "06933b87002fe278bab9174797a2fa178ce98dee8daa223ebbcc7481c3249986"
  }
 }

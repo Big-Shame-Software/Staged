@@ -5,7 +5,7 @@ import StageCore
 import BSSFeedback
 
 // Staged: the app. One window plays a reel (the bundled first reel, or a staging file the owner opens): a reel list
-// with titles and credits, a scene list, play and pause, a scrub bar with scene ticks, speeds from 0.5x to 4x, previous and
+// with titles and credits, a scene list, play and pause, a scrub bar with scene ticks, speeds from 0.5x to 4x, a reading speed for the words (RT1), previous and
 // next scene, and a shot (wide, middle, close, or the scene's own). Keys and menu items carry the same shortcuts. Every
 // control has an accessibility label and a stable identifier. Settings, Help, Credits and About sit beside it. The drawing
 // and the staging road are StageCore; no story content lives in the app.
@@ -69,6 +69,7 @@ struct StagedApp: App {
         else if CommandLine.arguments.contains("--end-probe") { EndProbe.start() }
         CatalogueWindow.launchIfAsked()
         GetMoreReelsWindow.launchIfAsked()
+        ReadingTestWindow.launchIfAsked()
         WebExport.applyLaunchArguments()
         ReelMakerDocument.applyLaunchArguments()
         #endif
@@ -139,16 +140,28 @@ struct PlaybackCommands: Commands {
             Button("Scene's Own Shot") { player.setShot(nil, "menu") }
                 .keyboardShortcut("0", modifiers: .command)
                 .disabled(player.onShelf)
+            Divider()
+            // the reading speed (RT1): one setting for every reel, the same as in Settings
+            Picker("Reading Speed", selection: Binding(get: { player.readingSpeed }, set: { player.setReadingSpeed($0, "menu") })) {
+                ForEach(ReadingSpeed.allCases, id: \.self) { Text($0.title).tag($0) }
+            }
         }
     }
 }
 
-/// Settings (⌘,): one setting, off by default.
+/// Settings (⌘,): the reading speed (Standard by default) and keeping the playback speed (off by default).
 struct SettingsView: View {
     @AppStorage(keepSpeedKey) private var keepSpeed = false
+    @ObservedObject private var reading = player
 
     var body: some View {
         Form {
+            Picker("Reading speed", selection: Binding(get: { reading.readingSpeed }, set: { reading.setReadingSpeed($0, "settings") })) {
+                ForEach(ReadingSpeed.allCases, id: \.self) { Text($0.title).tag($0) }
+            }
+            .accessibilityIdentifier("settings.readingSpeed")
+            Text("How long balloons, captions and title cards stay. Slower gives the words a quarter more time, Faster a quarter less; anything moving while words are up slows or quickens with them.")
+                .font(.caption).foregroundStyle(.secondary)
             Toggle("Keep playback speed when switching reels", isOn: $keepSpeed)
                 .accessibilityIdentifier("settings.keepSpeed")
         }
@@ -310,6 +323,7 @@ struct ReelCommands: Commands {
         #if DEBUG
         CommandGroup(after: .help) {
             Button("Reset Staged State") { player.resetAllState() }
+            Button("Reading Test…") { ReadingTestWindow.show() }
         }
         #endif
     }
@@ -338,6 +352,10 @@ final class Player: ObservableObject {
     /// Whether the clock runs. It follows `clock` (HT2) and is set only by `sync()`.
     @Published private(set) var playing = false
     @Published var speed: Double = 1
+    /// How long the words stay (RT1, D-0074): Slower and Faster stretch the scene's clock while words are on screen.
+    /// One setting for every reel, kept between launches; Standard plays every reel as written.
+    @Published private(set) var readingSpeed: ReadingSpeed =
+        ReadingSpeed(rawValue: UserDefaults.standard.string(forKey: Remembered.readingSpeedKey) ?? "") ?? .standard
     @Published var shot: StageShot? = nil          // nil: each scene's own shot
     @Published private(set) var names: [String] = []
     @Published private(set) var titles: [String] = []
@@ -368,6 +386,11 @@ final class Player: ObservableObject {
     }
 
     init() {
+        #if DEBUG
+        // `--reading-speed slower|standard|faster` plays at that reading speed for this run, without saving it (RT1's deck)
+        if let i = CommandLine.arguments.firstIndex(of: "--reading-speed"), CommandLine.arguments.count > i + 1,
+           let r = ReadingSpeed(rawValue: CommandLine.arguments[i + 1]) { readingSpeed = r }
+        #endif
         var list: [ReelEntry] = []
         if let url = Bundle.main.url(forResource: "the-cabin-on-the-cliff", withExtension: "reel") {
             list.append(ReelEntry(path: url.path, section: .bundled))
@@ -613,7 +636,7 @@ final class Player: ObservableObject {
         let keep = UserDefaults.standard.bool(forKey: keepSpeedKey)
         names = ids
         titles = ids.indices.map { StageRunner.title(sceneIndex: $0) }
-        timeline = StageTimeline(durations: ids.indices.map { max(1, StageRunner.duration(sceneIndex: $0)) })
+        timeline = StageRunner.timeline(speed: readingSpeed)   // at Standard, each scene's own length (at least 1 s)
         error = nil
         // read the title and credit again: the file may have changed since it was listed
         let fresh = ReelEntry(path: e.path, section: e.section, recordID: e.recordID, bookmark: e.bookmark, heading: e.heading)
@@ -623,7 +646,7 @@ final class Player: ObservableObject {
         if !keep { speed = 1 }
         clock = PlayClock(total: timeline.total, at: 0, speed: speed)   // paused at the start
         sync()
-        debugLog("\(source): open \"\(e.title)\" with \(ids.count) scenes, \(fmt(timeline.total)); speed \(speed)x (keep speed \(keep))")
+        debugLog("\(source): open \"\(e.title)\" with \(ids.count) scenes, \(fmt(timeline.total)); speed \(speed)x (keep speed \(keep)); reading \(readingSpeed.rawValue)")
         if persist { persistPosition() }                     // at launch the saved position is read first, then restored
         return true
     }
@@ -682,6 +705,27 @@ final class Player: ObservableObject {
         persistPosition()
     }
 
+    /// Sets the reading speed. The picture stays where it is (the same scene, at the same moment of it); the scrub
+    /// bar and the time show the reel's length at the new speed; playing or paused stays as it was.
+    func setReadingSpeed(_ r: ReadingSpeed, _ source: String = "menu") {
+        guard r != readingSpeed else { return }
+        let date = Date(), wasPlaying = clock.playing
+        let before = clock.time(at: date)
+        let after = current == nil || timeline.count == 0 ? 0 : StageRunner.reelTime(before, from: readingSpeed, to: r)
+        readingSpeed = r
+        UserDefaults.standard.set(r.rawValue, forKey: Remembered.readingSpeedKey)
+        if current != nil, timeline.count > 0 {
+            timeline = StageRunner.timeline(speed: r)
+            clock = PlayClock(total: timeline.total, at: after, speed: speed)
+            // a playing reel goes on playing, unless it had reached the end: then it stays stopped there (play would
+            // start it again from 0)
+            if wasPlaying && after < timeline.total { _ = clock.play(at: date) }
+        }
+        sync()
+        debugLog("\(source): reading speed \(r.rawValue) at \(fmt(before)), now \(fmt(after)) of \(fmt(timeline.total))")
+        persistPosition()
+    }
+
     func seek(to t: Double, _ source: String = "scrub") {
         clock.seek(to: t, at: Date())
         sync()
@@ -714,7 +758,9 @@ final class Player: ObservableObject {
     func frame(at t: Double) -> (image: CGImage?, scene: Int) {
         guard timeline.count > 0 else { return (nil, 0) }
         let i = timeline.index(at: t)
-        return (StageRunner.image(sceneIndex: i, t: timeline.localTime(at: t), shot: shot, clock: t,
+        // the reading speed's warp: the player's time into the scene, as the scene's own time (at Standard, the same)
+        let local = StageRunner.sceneTime(sceneIndex: i, shown: timeline.localTime(at: t), speed: readingSpeed)
+        return (StageRunner.image(sceneIndex: i, t: local, shot: shot, clock: t,
                                   width: drawWidth.map { CGFloat($0) }), i)
     }
 
@@ -1246,6 +1292,178 @@ enum SelfTest {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { state(label); next() }
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { next() }
+    }
+}
+#endif
+
+#if DEBUG
+/// Debug only (RT1): the reading test. Two practice lines, then 40 real balloons and captions from the bundled packs, one
+/// at a time in house text; the reader presses space when they have read each one, and the time from the picture
+/// appearing to the press is kept. Escape stops early and keeps what was read. The times go to a file in Staged's
+/// support folder (`Reading Test/`); nothing is sent anywhere. Help ▸ Reading Test…, or `--reading-test` at launch.
+final class ReadingTestModel: ObservableObject {
+    enum Stage: Equatable { case intro, showing, gap, done }
+    @Published private(set) var stage = Stage.intro
+    @Published private(set) var index = 0
+    @Published private(set) var picture: NSImage? = nil
+    @Published private(set) var saved: URL? = nil
+    @Published private(set) var summary = ""
+    private(set) var lines: [ReadingTest.Line] = []
+    private var timed: [ReadingTest.Timed] = []
+    private var shownAt: CFTimeInterval = 0
+    private var started = Date()
+    private var seed: UInt64 = 0
+    /// Counts every line shown and every stop, so a blank's delayed picture never lands on a later line or test.
+    private var generation = 0
+
+    var total: Int { lines.count }
+    var testCount: Int { lines.filter { $0.kind != "practice" }.count }
+    /// "practice 1 of 2", "line 3 of 40"
+    var counter: String {
+        guard lines.indices.contains(index) else { return "" }
+        let practice = ReadingTest.practice.count
+        return index < practice ? "practice \(index + 1) of \(practice)" : "line \(index - practice + 1) of \(testCount)"
+    }
+
+    func start() {
+        seed = UInt64(Date().timeIntervalSince1970 * 1000)
+        lines = ReadingTest.practiceLines + ReadingTest.lines(packs: Library.bundledPacks, seed: seed)
+        timed = []; index = 0; saved = nil; started = Date()
+        debugLog("reading test: start, seed \(seed), \(lines.count) lines")
+        show()
+    }
+
+    private func show() {
+        guard lines.indices.contains(index) else { finish(complete: true); return }
+        stage = .gap
+        generation += 1
+        let mine = generation
+        let image = ReadingTest.image(lines[index], width: 1280).map { NSImage(cgImage: $0, size: NSSize(width: $0.width, height: $0.height)) }
+        // a short blank between lines, so a new line is seen to arrive; a press in the gap does nothing
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+            guard let self, self.stage == .gap, self.generation == mine else { return }
+            self.picture = image
+            self.stage = .showing
+            // timed from the next screen refresh after the picture is set, not from the press
+            DispatchQueue.main.async { self.shownAt = CACurrentMediaTime() }
+        }
+    }
+
+    func space() {
+        switch stage {
+        case .intro: start()
+        case .gap, .done: break   // an extra press after the last line does not start a new test
+        case .showing:
+            guard shownAt > 0 else { return }
+            let s = CACurrentMediaTime() - shownAt
+            shownAt = 0
+            timed.append(.init(line: lines[index], seconds: (s * 1000).rounded() / 1000))
+            debugLog("reading test: \(counter) \(lines[index].characters) chars \(String(format: "%.2f", s)) s")
+            index += 1
+            show()
+        }
+    }
+
+    func escape() { if stage == .showing || stage == .gap { finish(complete: false) } }
+
+    private func finish(complete: Bool) {
+        stage = .done; picture = nil; generation += 1
+        let r = ReadingTest.Result(started: ReadingTest.stamp(started), finished: ReadingTest.stamp(Date()), seed: seed,
+                                   complete: complete, lines: timed)
+        let read = timed.filter { $0.line.kind != "practice" }
+        let ratios = read.map { $0.seconds / $0.line.formulaSeconds }.sorted()
+        summary = ratios.isEmpty ? "No test lines were read."
+            : "\(read.count) of \(testCount) lines read. Your median time was \(Int((100 * ratios[ratios.count / 2]).rounded()))% of what the player gives them now."
+        guard !timed.isEmpty, let folder = ReadingTest.folder else { return }
+        do { saved = try ReadingTest.write(r, to: folder); debugLog("reading test: saved \(saved!.lastPathComponent), complete \(complete)") }
+        catch { summary += " The file could not be saved: \(error.localizedDescription)"; debugLog("reading test: save failed: \(error)") }
+    }
+}
+
+struct ReadingTestView: View {
+    @ObservedObject var model: ReadingTestModel
+
+    var body: some View {
+        VStack(spacing: 14) {
+            switch model.stage {
+            case .intro:
+                Spacer()
+                Text("The reading test").font(.title)
+                Text("Two practice lines, then \(40) lines from the bundled reels, one at a time, as the player draws them. Read each one as you would while watching, and press Space as soon as you have read it. Escape stops and keeps what you have read. About five minutes.")
+                    .frame(maxWidth: 560).multilineTextAlignment(.center)
+                Text("Your times are saved on this Mac, in Staged's support folder. Nothing is sent anywhere.")
+                    .foregroundStyle(.secondary)
+                Text("Press Space to start.").font(.headline)
+                Spacer()
+            case .showing, .gap:
+                ZStack {
+                    Color(red: 244 / 255, green: 239 / 255, blue: 225 / 255)
+                    if model.stage == .showing, let p = model.picture {
+                        Image(nsImage: p).resizable().aspectRatio(16 / 9, contentMode: .fit)
+                    }
+                }
+                .aspectRatio(16 / 9, contentMode: .fit)
+                .accessibilityIdentifier("readingTest.picture")
+                Text(model.counter + "   ·   Space when read, Escape to stop").foregroundStyle(.secondary)
+            case .done:
+                Spacer()
+                Text("Thank you.").font(.title)
+                Text(model.summary).frame(maxWidth: 560).multilineTextAlignment(.center)
+                if let url = model.saved {
+                    Text("Saved as \(url.lastPathComponent) in Staged's support folder, Reading Test.").foregroundStyle(.secondary)
+                    Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([url]) }
+                }
+                Button("Take It Again") { model.start() }
+                Spacer()
+            }
+        }
+        .padding(20)
+        .frame(minWidth: 960, minHeight: 620)
+    }
+}
+
+enum ReadingTestWindow {
+    static let model = ReadingTestModel()
+    static var window: NSWindow?
+    private static var monitor: Any?
+
+    static func show() {
+        if window == nil {
+            let w = NSWindow(contentViewController: NSHostingController(rootView: ReadingTestView(model: model)))
+            w.styleMask = [.titled, .closable, .resizable, .miniaturizable]
+            w.title = "Reading Test (Debug)"
+            w.isReleasedWhenClosed = false
+            w.setContentSize(NSSize(width: 1040, height: 660))
+            w.identifier = NSUserInterfaceItemIdentifier("readingTest")
+            w.center()
+            window = w
+            // Space and Escape in this window only
+            monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { e in
+                guard e.window === window, e.modifierFlags.intersection(.deviceIndependentFlagsMask).isEmpty else { return e }
+                switch e.keyCode {
+                case 49: if !e.isARepeat { model.space() }; return nil
+                case 53: model.escape(); return nil
+                default: return e
+                }
+            }
+        }
+        NSApp.activate()
+        window?.makeKeyAndOrderFront(nil)
+    }
+
+    static func launchIfAsked() {
+        let args = CommandLine.arguments
+        guard args.contains("--reading-test") || args.contains("--reading-test-drive") else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            show()
+            // `--reading-test-drive`: presses Space every 0.7 s through the whole test, for checking it without a person
+            if args.contains("--reading-test-drive") { drive(0) }
+        }
+    }
+
+    private static func drive(_ n: Int) {
+        guard n < 200, model.stage != .done || n == 0 else { debugLog("reading test drive: done after \(n) presses"); return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { model.space(); drive(n + 1) }
     }
 }
 #endif

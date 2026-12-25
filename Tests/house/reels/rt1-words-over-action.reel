@@ -1,0 +1,96 @@
+{
+ "format": "staging/2",
+ "title": "House reel: RT1 words over action",
+ "credit": "A test reel from the test catalogue; the words are made up for the test.",
+ "catalogue": "../catalogue",
+ "places": {
+  "den": {
+   "frame": "room",
+   "time": "lit",
+   "room": {
+    "wall": "plaster",
+    "floor": "boards"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "rt",
+   "title": "Words over action",
+   "place": "den",
+   "card": {
+    "title": "Act Two",
+    "seconds": 4
+   },
+   "actors": {
+    "tai": {
+     "use": "turk-street/cast/tai"
+    },
+    "hook": {
+     "use": "turk-street/cast/hook"
+    }
+   },
+   "start": {
+    "tai": [
+     150,
+     1775
+    ],
+    "hook": [
+     900,
+     1775
+    ]
+   },
+   "camera": {
+    "fit": [
+     "tai",
+     "hook"
+    ],
+    "pad": 0.8
+   },
+   "actions": [
+    {
+     "actor": "tai",
+     "verb": "walk",
+     "to": [
+      450,
+      1775
+     ],
+     "seconds": 4
+    },
+    {
+     "actor": "tai",
+     "verb": "say",
+     "text": "Is the kettle on?",
+     "seconds": 3
+    },
+    {
+     "actor": "hook",
+     "verb": "stand",
+     "seconds": 4
+    },
+    {
+     "actor": "hook",
+     "verb": "walk",
+     "to": [
+      700,
+      1775
+     ],
+     "seconds": 3
+    },
+    {
+     "actor": "tai",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ],
+   "captions": [
+    {
+     "text": "A kettle sings.",
+     "at": 5,
+     "seconds": 3,
+     "sound": true
+    }
+   ]
+  }
+ ]
+}

@@ -51,7 +51,7 @@ Open the file in a browser: double-click it, or drag it onto a browser window.
 - **Play** and **Pause**: the button, or **Space**.
 - The bar under the picture moves through the reel. Its red ticks are the chapters, one for each scene.
 - **Chapter** lists every scene by name, with the time it starts. The two buttons beside **Play** go to the previous and next chapter. **[** and **]** do the same, and **←** and **→** move 5 seconds.
-- **Speed**: 0.5×, 0.75×, 1×, 1.5× or 2×.
+- **Speed**: 0.5×, 0.75×, 1×, 1.5× or 2×. The page plays the words at Staged's Standard reading speed, whatever you chose in Staged.
 - **Length**: shown only when the file has more than one length.
 - **About this reel**: the credit, the notice and the typeface's licence.
 

@@ -10,6 +10,14 @@ status: reviewed
 
 Open **Staged ▸ Settings…**, or press **⌘,**.
 
+## Reading speed
+
+- **Standard** by default: balloons, captions and title cards stay as long as the reel says. In the reels that come with Staged, that is 1.5 seconds plus a second for every 14 characters, and at least 2 seconds; a reel can give a line its own time.
+- **Slower** gives the words 1.25 times their time, and **Faster** 0.75 of it.
+- While words are on screen, the scene runs slower or faster to match. Anything moving under them (someone walking while a balloon is up, or the camera panning) slows down or speeds up with them. With no words on screen, the reel plays at its own pace. In the reels that come with Staged, almost nothing moves while words are up.
+- One choice for every reel, kept when you quit. The same choice is in **Playback ▸ Reading Speed**.
+- A reel exported as a web page plays at Standard, and so does the reel maker.
+
 ## Keep playback speed when switching reels
 
 - Off by default. When it is off, choosing another reel sets the speed to 1×.
@@ -23,4 +31,4 @@ If the reel you had open was a file that Staged can no longer find or read, Stag
 
 Staged also remembers the window's size and place, and the width of the list on the left. Drag the line between the list and the picture to change that width.
 
-The speed is remembered only when **Keep playback speed when switching reels** is on.
+The reading speed is always remembered. The speed is remembered only when **Keep playback speed when switching reels** is on.

@@ -1635,3 +1635,52 @@ Made by: lead (Staged Coding, P4); the engine by implementation-specialist (Sonn
   - a copy with one byte flipped was refused with "The download didn't match the list (checksum). Nothing was installed.", and the store stayed empty.
 - An independent review (Sonnet, read-only): no critical or high finding. Two medium findings (writes past the size limit during unpack, the network code untested) and seven low ones were all fixed and tested.
 - `scripts/make-pack-list.py` run twice gave byte-identical zips. The zip unpacked by ditto is identical (`diff -r`) to HouseStyle's export.
+
+## D-0074 — A reading speed: the scene's clock stretches while words are on screen; the formula stays (RT1)
+
+Date: 2026-12-24
+Status: Implemented
+Approval: User-approved (works, 2026-12-24). The owner chose to keep the formula after the reading test, and accepted the three speeds in deck `rt1-reading-speeds-2026-12-24`, with no note. The speeds and approach A were the PM's choice ("the owner had no preference"). Not clicked by anyone, so still the lead's: the Settings picker and the Playback menu item.
+Made by: lead (Staged Coding, chunk RT1); approach A approved by the Staged PM
+
+**Decision:**
+- **The formula stays:** `HouseText.readingSeconds = max(2, 1.5 + characters / 14)` (D1), and so does HouseStyle's `reading_seconds`. Standard is the reel as written.
+- **Three reading speeds** in the player: **Slower** gives words 1.25 times their time, **Standard** 1, **Faster** 0.75. One setting for every reel, kept between launches (`staged.readingSpeed`; absent means Standard). It is in Settings and in Playback ▸ Reading Speed.
+- **The warp (approach A):** while words are on screen, the scene's clock runs at 1/k of the player's; with no words up, it runs at the player's own rate.
+  - Words are the union of the scene's lead (the opening and the title card), every balloon and every caption, on the scene's clock. Where they overlap, the clock warps once over the union (`WordClock`), not once per item.
+  - A scene's length at a speed is `length + (k − 1) × word seconds`, still at least 1 s in the timeline.
+  - The scrub bar, the time and the scene ticks show the reel's length at the chosen speed. Scrubbing maps back to the scene's time exactly (`WordClock.sceneTime` inverts `shown`).
+  - Changing the speed keeps the picture at the same moment (`StageRunner.reelTime(_:from:to:)`), playing or paused as it was.
+- **Standard is never warped:** every call returns its input when k = 1, so Standard's stills and lengths are the old ones exactly.
+- **Who plays at Standard:** StageRender, the parity check, the web export (it reads `HouseReel.duration` and bakes at the written times) and the reel maker's stage and timeline ignore the setting. Help says the export plays at Standard.
+- **For SP1:** `WordClock.spans` are public, and nothing assumes one factor for every span, so a step-through mode can hold the clock at a span's end.
+- **The Debug reading test** (Help ▸ Reading Test…, Debug builds only): the owner's times, kept in `<Application Support>/Staged/Reading Test/` (format `staged-reading-test/1`); `ReadingTest` in StageCore.
+
+**Why:** the owner asked how balloon timing is set and wanted a reading speed (RT1).
+- **What the formula is:** 14 characters a second (a little slower than reading aloud at 183 words a minute, about 16 a second; Brysbaert 2019) plus 1.5 s a line. That is 2.9 s for 20 characters, 4.5 s for the median 42, 11.5 s for 140. It is slower than subtitle rules (Netflix English: up to 20 characters a second for adults, 17 for children; BBC/Ofcom: 160–180 words a minute), and within 2% of the formula the owner's pasted subtitle guide gives for newly made intertitles.
+- **The owner's test** (2026-12-25 03:23 UTC, 40 lines): a median of 59% of the player's time (middle half 50–73%); their own line is 0.92 + characters / 22.3. Only 1 line in 40 needed longer than the formula gives. Faster at 0.75 covers 31 of their 40 lines.
+- **Why keep the default anyway:** one practised reader who knows these reels, reading lines in a fixed place; the 1.5 s also covers finding a balloon in a busy picture. Keeping it changes no still, no length and nothing in HouseStyle.
+- **Why the speed can't touch only the words' own `seconds`:** every bundled line carries its own `seconds`, written by HouseStyle's converter with the same formula (re-timing gives +0.0% on all 12 lengths). Turn-taking is written as `stand` waits sized to the other speakers' lines (Street Scene abridged u5: Jones stands 28.8 s while Mrs Jones talks).
+
+**Alternatives:**
+- (B) Scale only the words' own seconds: rejected. The waits stay put, so Faster leaves silent gaps, Slower overlaps speakers and loses their order, and lengths barely change.
+- (C) Treat the converter's `stand` waits as word time: rejected. A dramatic pause and a wait for another speaker look the same in the file.
+- Changing the default to 1 + c/17: rejected by the owner. It would make the packs 17–20% shorter once HouseStyle re-times them, and would change parity stills.
+
+**Consequences:**
+- **Action under words stretches with them:** someone walking or the camera panning while a balloon or caption is up goes 20% slower at Slower and 33% faster at Faster. Action with no words up keeps its timing exactly.
+- **How much that is in the bundled packs:** at most 0.27% of a reel's time, all short gestures easing while a line is up; nobody walks, drives or coasts under a balloon. Lengths at Slower and Faster: about ±20–25%.
+- **A measuring error, corrected:** the first measure, 0–17%, counted whole segments where only a pose eased or a sled waited after its run, and was sent to the PM before it was corrected. The corrected figure is 0–0.27% (0% in the trailers; Plan 9 full 0.22%; Street Scene full 0.20%; Ethan Frome full 0.16%).
+- **Where it matters more:** reels with `say` or `caption` on a moving action (the format allows it; the reel maker can write it).
+- The speed applies to house reels; staging/1 reels have no words and are never warped.
+- The saved time (`staged.time`) is on the timeline of the reading speed in use, which is the saved one. A Debug run with `--reading-speed` doesn't save its speed but does save its position, so the next normal launch can open a few seconds off (Debug only; from the independent review, left as is).
+
+**Verified:**
+- `swift test`: ReadingClockTests (10): the speeds' factors; spans merged, clamped and cleaned; Standard exact; only word time stretched; the warp's round trip both ways and monotone.
+- On `Tests/house/reels/rt1-words-over-action.reel`: the union warped once; a walk with no words up is 4 s at every speed, a walk under the balloon 3k; the timeline at Standard equals the old one; the scrub bar's length at each speed; the scrub and speed changes round-trip.
+- On Street Scene's trailer: each scene's length at each speed. On The Cabin on the Cliff (no words): never warped.
+- ReadingTestTests (6).
+- The Debug app at each speed (`--reel … --reel-at … --reading-speed …`): 16 / 14 / 12 s, the same moment drawn pixel-identical in the player window. Clips through `StageRunner.sceneTime`: the same scene moments give byte-identical frames at all three speeds.
+- `scripts/gate.sh` on the final tree: `589 passed, 0 failed`, parity 744 of 744, the export byte-identical, `gate: PASS`.
+- The owner's deck `rt1-reading-speeds-2026-12-24`: accept, no note.
+- Not clicked: the Settings picker and the Playback menu (screen control wasn't granted).

@@ -669,3 +669,15 @@ Source: P4 (D-0073)
 - `needs` is compared with Staged's version in the window only (`pack-needs-version` is still open for files added by hand).
 - The real https path to GitHub (and its redirect to githubusercontent.com) is untested until the publish chunk.
 Source: P4
+
+## [idea] check-reading-speed: `--check` doesn't warn when a line's own seconds are too short to read {area: Format, tags: house, format, reel-maker, opened: 2026-12-24}
+A `say`, `think`, caption or card may carry its own `seconds`, and nothing says when that gives the words too little time: today a 140-character balloon given 2 s passes silently. Subtitle quality checks warn above 20 characters a second and flag above 25 (Netflix's English limit for adults is 20). A note in `--check` and the reel maker's problems list for a line faster than 20 characters a second (by the balloons it splits into) would catch it without changing any timing. The bundled packs never go above 12.7 (they're timed by the reading formula), so no bundled reel would be flagged.
+Source: RT1, the owner's subtitle-timing comparison (owner, 2026-12-24: "Yes, backlog it")
+
+## [idea] reading-speed-elsewhere: The web page and the reel maker play only at Standard {area: App, tags: export, reel-maker, opened: 2026-12-24}
+The player's reading speed (D-0074) warps the scene's clock while words are up. The web export bakes the written times, so its page always plays at Standard, and the reel maker's stage and timeline show the written times. A page could carry the word spans and warp in `player.js` (a choice in the page, not baked); the maker could preview at the player's speed. Neither is needed for SP1.
+Source: RT1 (D-0074)
+
+## [idea] reading-test-release: The reading test is Debug only {area: App, tags: words, opened: 2026-12-24}
+Help ▸ Reading Test… (RT1) exists only in Debug builds. Shipping it would let anyone find their own speed (and could suggest Slower or Faster from the result). It needs Help, a release-build check, and a decision on whether the result file stays.
+Source: RT1

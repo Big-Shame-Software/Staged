@@ -10,6 +10,8 @@ public enum StageRunner {
     private static var skies: [StageSky] = []
     private static var reelTotal: Double = 0
     private static var house: HouseReel? = nil   // set while a house reel (staging/2 with framed places) is open
+    /// Each scene's words (RT1), read once when a house reel opens; empty for other reels, which have no words.
+    private static var wordClocks: [WordClock] = []
     /// Whether the open reel is a house reel, so `image(…, width:)` applies (D-0047).
     public static var isHouse: Bool { house != nil }
     private static var reelIs12 = false   // a staging/1 reel (or an alias): its snow follows the reel clock (Phase 4)
@@ -23,6 +25,7 @@ public enum StageRunner {
             do {
                 let reel = try HouseReel(path: path)
                 house = reel
+                wordClocks = (0..<reel.sceneCount).map { reel.wordClock(scene: $0) }
                 scenes = []; titles = reel.sceneTitles; skies = []; reelTotal = 0; reelIs12 = false
                 stageCastProblems += reel.problems
                 stageFallbackLog += reel.fallbacks
@@ -39,6 +42,7 @@ public enum StageRunner {
         }
         guard !loaded.isEmpty else { throw StageRunnerError(message: "the staging file has no scenes") }
         house = nil
+        wordClocks = []
         scenes = loaded
         titles = sceneTitles(path)
         // the reel's sky block (staging/1.2) and the reel's length, which the sky's arc is measured against
@@ -107,6 +111,43 @@ public enum StageRunner {
             out.formUnion(StageHouse.builtBy(scenes[j]))
         }
         return out
+    }
+
+    /// Scene i's words and the warp of its clock (RT1). A reel with no words, or a scene out of range, has no spans.
+    public static func wordClock(sceneIndex i: Int) -> WordClock {
+        wordClocks.indices.contains(i) ? wordClocks[i] : WordClock(length: duration(sceneIndex: i), spans: [])
+    }
+
+    /// Seconds scene i takes on the player's clock at a reading speed. At Standard, exactly `duration(sceneIndex:)`.
+    public static func duration(sceneIndex i: Int, speed: ReadingSpeed) -> Double {
+        speed == .standard ? duration(sceneIndex: i) : wordClock(sceneIndex: i).shownLength(factor: speed.factor)
+    }
+
+    /// The scene time to draw for the player's time `shown` into scene i at a reading speed. At Standard, `shown`.
+    public static func sceneTime(sceneIndex i: Int, shown: Double, speed: ReadingSpeed) -> Double {
+        speed == .standard ? shown : wordClock(sceneIndex: i).sceneTime(shown, factor: speed.factor)
+    }
+
+    /// The player's time into scene i for a scene time, at a reading speed: the inverse of `sceneTime`.
+    public static func shownTime(sceneIndex i: Int, sceneTime t: Double, speed: ReadingSpeed) -> Double {
+        speed == .standard ? t : wordClock(sceneIndex: i).shown(t, factor: speed.factor)
+    }
+
+    /// The same moment of the film at another reading speed: the reel time `t` at `from` (in the scene playing there,
+    /// at the same scene time) as a reel time at `to`. The picture doesn't move when the reading speed changes.
+    public static func reelTime(_ t: Double, from: ReadingSpeed, to: ReadingSpeed) -> Double {
+        guard from != to else { return t }
+        let a = timeline(speed: from), b = timeline(speed: to)
+        guard a.count > 0, b.count == a.count else { return t }
+        let i = a.index(at: t)
+        let scene = sceneTime(sceneIndex: i, shown: a.localTime(at: t), speed: from)
+        let local = min(shownTime(sceneIndex: i, sceneTime: scene, speed: to), b.durations[i])
+        return min(b.start(of: i) + local, b.total)
+    }
+
+    /// The film as one timeline at a reading speed, each scene at least a second long. At Standard, `timeline()`.
+    public static func timeline(speed: ReadingSpeed) -> StageTimeline {
+        StageTimeline(durations: (0..<(house?.sceneCount ?? scenes.count)).map { max(1, duration(sceneIndex: $0, speed: speed)) })
     }
 
     /// The film as one timeline: each scene at least a second long, the same rule the app's player uses.

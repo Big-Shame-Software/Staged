@@ -44,6 +44,16 @@ These steps start with the reel playing. If it is paused, press **Space** once f
 1. Click **0.5×**, **1×**, **2×** or **4×** above the scrub bar.
     - You should see: the chosen speed is filled in with the accent colour.
 
+## Give the words more or less time
+
+1. Choose **Playback ▸ Reading Speed ▸ Slower**, **Standard** or **Faster**. The same choice is in **Staged ▸ Settings…**.
+    - You should see: the time under the picture shows the reel's new length, and the picture stays where it was.
+2. To go back to the reel as written, choose **Standard**.
+
+**Slower** gives balloons, captions and title cards a quarter more time; **Faster** a quarter less. Anything that moves while words are up slows or speeds up with them. With no words up, the reel plays as written.
+
+The reading speed is separate from the speed buttons, which speed up or slow down everything.
+
 ## Change the shot
 
 1. Click the **Shot** pop-up menu under the picture and choose **Scene's own**, **Wide**, **Middle** or **Close**.

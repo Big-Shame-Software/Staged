@@ -57,7 +57,9 @@ struct StagedApp: App {
             let plain = event.modifierFlags.intersection(.deviceIndependentFlagsMask).isEmpty
             guard plain, !player.onShelf, let main = player.window, event.window === main else { return event }
             switch event.keyCode {
-            case 49: player.togglePlay("key"); return nil          // space
+            case 49:                                                // space; with step-through on, it moves the words on (SP1)
+                if player.stepThrough { player.press("key") } else { player.togglePlay("key") }
+                return nil
             case 123: player.step(by: -1, "key"); return nil       // left arrow: previous scene
             case 124: player.step(by: 1, "key"); return nil        // right arrow: next scene
             default: return event
@@ -110,6 +112,15 @@ struct StagedApp: App {
     }
 }
 
+/// With step-through on (SP1), a click on the picture does what Space does. Off, nothing is added to the picture.
+struct StepClick: ViewModifier {
+    let on: Bool
+    let action: () -> Void
+    func body(content: Content) -> some View {
+        if on { content.contentShape(Rectangle()).onTapGesture(perform: action) } else { content }
+    }
+}
+
 /// The Playback menu. Its Space and arrow shortcuts work only while the player's window is the key window: a menu
 /// shortcut with no modifier would otherwise take those keys from a text field in another window.
 struct PlaybackCommands: Commands {
@@ -117,9 +128,16 @@ struct PlaybackCommands: Commands {
 
     var body: some Commands {
         CommandMenu("Playback") {
-            Button(player.playing ? "Pause" : "Play") { player.togglePlay("menu") }
-                .keyboardShortcut(.space, modifiers: [])
-                .disabled(!player.windowIsKey || player.onShelf)
+            if player.stepThrough {
+                // step-through (SP1): Space moves the words on; with no words up it plays and pauses as before
+                Button(player.held ? "Next Words" : player.playing ? "Pause" : "Play") { player.press("menu") }
+                    .keyboardShortcut(.space, modifiers: [])
+                    .disabled(!player.windowIsKey || player.onShelf)
+            } else {
+                Button(player.playing ? "Pause" : "Play") { player.togglePlay("menu") }
+                    .keyboardShortcut(.space, modifiers: [])
+                    .disabled(!player.windowIsKey || player.onShelf)
+            }
             Divider()
             Button("Previous Scene") { player.step(by: -1, "menu") }
                 .keyboardShortcut(.leftArrow, modifiers: [])
@@ -145,6 +163,8 @@ struct PlaybackCommands: Commands {
             Picker("Reading Speed", selection: Binding(get: { player.readingSpeed }, set: { player.setReadingSpeed($0, "menu") })) {
                 ForEach(ReadingSpeed.allCases, id: \.self) { Text($0.title).tag($0) }
             }
+            // step-through reading (SP1, D-0075): no shortcut, since the free ones are standard macOS shortcuts
+            Toggle("Step Through Words", isOn: Binding(get: { player.stepThrough }, set: { player.setStepThrough($0, "menu") }))
         }
     }
 }
@@ -161,6 +181,10 @@ struct SettingsView: View {
             }
             .accessibilityIdentifier("settings.readingSpeed")
             Text("How long balloons, captions and title cards stay. Slower gives the words a quarter more time, Faster a quarter less; anything moving while words are up slows or quickens with them.")
+                .font(.caption).foregroundStyle(.secondary)
+            Toggle("Step through the words", isOn: Binding(get: { reading.stepThrough }, set: { reading.setStepThrough($0, "settings") }))
+                .accessibilityIdentifier("settings.stepThrough")
+            Text("Each title card, balloon and caption waits for you to press Space before the next. What moves between the words plays on its own.")
                 .font(.caption).foregroundStyle(.secondary)
             Toggle("Keep playback speed when switching reels", isOn: $keepSpeed)
                 .accessibilityIdentifier("settings.keepSpeed")
@@ -356,6 +380,17 @@ final class Player: ObservableObject {
     /// One setting for every reel, kept between launches; Standard plays every reel as written.
     @Published private(set) var readingSpeed: ReadingSpeed =
         ReadingSpeed(rawValue: UserDefaults.standard.string(forKey: Remembered.readingSpeedKey) ?? "") ?? .standard
+    /// Step-through reading (SP1, D-0075): each card, balloon and caption holds on its last moment until Space. One
+    /// setting for every reel, kept between launches; off plays every reel straight through, as before.
+    @Published private(set) var stepThrough = UserDefaults.standard.bool(forKey: Remembered.stepThroughKey)
+    /// Waiting at a hold: the clock is stopped there, and Space, a click on the picture or Play moves on.
+    @Published private(set) var held = false
+    /// The open reel's holds at the reading speed in use (none for a reel with no words).
+    private(set) var holds = StepHolds.none
+    /// The hold the running clock is heading for, with the mode on; the time never reads past it.
+    private var pendingHold: Double? = nil
+    /// The stop at that hold: `PlayEndTimer` on a copy of the clock whose end is the hold.
+    private lazy var holdTimer = PlayEndTimer { [weak self] in self?.stopAtHold() }
     @Published var shot: StageShot? = nil          // nil: each scene's own shot
     @Published private(set) var names: [String] = []
     @Published private(set) var titles: [String] = []
@@ -390,6 +425,8 @@ final class Player: ObservableObject {
         // `--reading-speed slower|standard|faster` plays at that reading speed for this run, without saving it (RT1's deck)
         if let i = CommandLine.arguments.firstIndex(of: "--reading-speed"), CommandLine.arguments.count > i + 1,
            let r = ReadingSpeed(rawValue: CommandLine.arguments[i + 1]) { readingSpeed = r }
+        // `--step-through` turns step-through reading on for this run, without saving it (SP1's deck)
+        if CommandLine.arguments.contains("--step-through") { stepThrough = true }
         #endif
         var list: [ReelEntry] = []
         if let url = Bundle.main.url(forResource: "the-cabin-on-the-cliff", withExtension: "reel") {
@@ -637,6 +674,8 @@ final class Player: ObservableObject {
         names = ids
         titles = ids.indices.map { StageRunner.title(sceneIndex: $0) }
         timeline = StageRunner.timeline(speed: readingSpeed)   // at Standard, each scene's own length (at least 1 s)
+        holds = StageRunner.stepHolds(speed: readingSpeed)
+        if held { held = false }
         error = nil
         // read the title and credit again: the file may have changed since it was listed
         let fresh = ReelEntry(path: e.path, section: e.section, recordID: e.recordID, bookmark: e.bookmark, heading: e.heading)
@@ -663,7 +702,13 @@ final class Player: ObservableObject {
     /// (it is asked while SwiftUI draws); a clock found at the end is stopped just after, as `sync()`'s stop would.
     func now(_ date: Date) -> Double {
         if clock.reachedEnd(at: date) { DispatchQueue.main.async { [weak self] in self?.stopIfAtEnd() } }
-        return clock.time(at: date)
+        let t = clock.time(at: date)
+        // step-through (SP1): a running clock never reads past the hold it is heading for; the hold's stop is just after
+        if stepThrough, clock.playing, let h = pendingHold, t >= h {
+            DispatchQueue.main.async { [weak self] in self?.stopAtHold() }
+            return h
+        }
+        return t
     }
 
     /// Publishes whether the clock runs, and sets the stop at the reel's end (HT2): due when the clock reaches the
@@ -671,11 +716,75 @@ final class Player: ObservableObject {
     private func sync() {
         if playing != clock.playing { playing = clock.playing }
         endTimer.set(clock)
+        // step-through (SP1): the stop at the next hold ahead; with the mode off, or the clock stopped, there is none
+        pendingHold = stepThrough && clock.playing ? holds.next(after: clock.time(at: Date())) : nil
+        if let h = pendingHold {
+            var toHold = clock
+            toHold.total = h
+            holdTimer.set(toHold)
+        } else {
+            holdTimer.cancel()
+        }
+    }
+
+    /// The stop at a hold (SP1): if the clock has reached the hold it was heading for, it stops exactly there and
+    /// waits; if it hasn't yet, the stop is set again. VoiceOver hears the words held, then how to go on.
+    private func stopAtHold() {
+        guard stepThrough, clock.playing, let h = pendingHold else { return }
+        let date = Date()
+        guard clock.time(at: date) >= h else { sync(); return }
+        clock.pause(at: date)
+        clock.seek(to: h, at: date)
+        held = true
+        sync()
+        debugLog("step-through: hold at \(fmt(h))")
+        let words = StageRunner.words(atReelTime: h, speed: readingSpeed).joined(separator: " ")
+        let say = (words.isEmpty ? "" : words + " ") + "Space for the next words."
+        NSAccessibility.post(element: window ?? NSApp as Any, notification: .announcementRequested,
+                             userInfo: [.announcement: say, .priority: NSAccessibilityPriorityLevel.high.rawValue])
+    }
+
+    /// Space, a click on the picture, or Playback ▸ Next Words, with step-through on (SP1): at a hold, play on; while
+    /// a line is still within its time, go to its hold and play on from there; otherwise play or pause as before.
+    func press(_ source: String = "key") {
+        guard stepThrough else { togglePlay(source); return }
+        catchHold()
+        let t = now(Date())
+        switch holds.press(at: t, held: held, playing: clock.playing) {
+        case .moveOn:
+            debugLog("\(source): next words from \(fmt(t))")
+            togglePlay(source)
+        case .jump(let h):
+            debugLog("\(source): next words early, from \(fmt(t)) to \(fmt(h))")
+            clock.seek(to: h, at: Date())
+            sync()
+            persistPosition()
+        case .playPause:
+            togglePlay(source)
+        }
+    }
+
+    /// A hold the running clock has already reached, whose stop hasn't run yet (timer jitter), is taken now, so a
+    /// press or a speed change in those milliseconds acts on the hold instead of passing it (SP1).
+    private func catchHold() {
+        if stepThrough, clock.playing, let h = pendingHold, clock.time(at: Date()) >= h { stopAtHold() }
+    }
+
+    /// Turns step-through reading on or off (SP1). Off drops a hold where it is, paused; on holds at the next line's end.
+    func setStepThrough(_ on: Bool, _ source: String = "menu") {
+        guard on != stepThrough else { return }
+        stepThrough = on
+        if !Remembered.muted { UserDefaults.standard.set(on, forKey: Remembered.stepThroughKey) }
+        held = false
+        sync()
+        debugLog("\(source): step-through \(on ? "on" : "off")")
     }
 
     /// The stop at the end: if the clock is there, it stops at the reel's length; if it isn't yet, the stop is set again.
     private func stopIfAtEnd() {
         guard clock.playing else { return }
+        // step-through (SP1): a hold just before the end comes first, even when both stops are due together
+        if stepThrough, let h = pendingHold, h < clock.total { stopAtHold(); return }
         guard clock.reachedEnd(at: Date()) else { sync(); return }
         clock.stopAtEnd()
         sync()
@@ -683,6 +792,7 @@ final class Player: ObservableObject {
     }
 
     func togglePlay(_ source: String = "button") {
+        if held { held = false }                              // at a hold (SP1), Play moves on
         if playing {
             clock.pause(at: Date())
             debugLog("\(source): pause at \(fmt(clock.base))")
@@ -697,6 +807,7 @@ final class Player: ObservableObject {
     }
 
     func setSpeed(_ s: Double, _ source: String = "button") {
+        catchHold()
         let before = clock.time(at: Date())
         clock.setSpeed(s, at: Date())
         speed = s
@@ -711,11 +822,16 @@ final class Player: ObservableObject {
         guard r != readingSpeed else { return }
         let date = Date(), wasPlaying = clock.playing
         let before = clock.time(at: date)
-        let after = current == nil || timeline.count == 0 ? 0 : StageRunner.reelTime(before, from: readingSpeed, to: r)
+        var after = current == nil || timeline.count == 0 ? 0 : StageRunner.reelTime(before, from: readingSpeed, to: r)
         readingSpeed = r
         UserDefaults.standard.set(r.rawValue, forKey: Remembered.readingSpeedKey)
         if current != nil, timeline.count > 0 {
             timeline = StageRunner.timeline(speed: r)
+            holds = StageRunner.stepHolds(speed: r)
+            // a hold stays a hold: the same line's end at the new speed, taken exactly from the new holds
+            if held {
+                if let h = holds.times.min(by: { abs($0 - after) < abs($1 - after) }), abs(h - after) < 1e-3 { after = h } else { held = false }
+            }
             clock = PlayClock(total: timeline.total, at: after, speed: speed)
             // a playing reel goes on playing, unless it had reached the end: then it stays stopped there (play would
             // start it again from 0)
@@ -727,7 +843,12 @@ final class Player: ObservableObject {
     }
 
     func seek(to t: Double, _ source: String = "scrub") {
+        // a scrub drops a hold (SP1) and goes on as before it, playing
+        let wasHeld = held
+        if held { held = false }
         clock.seek(to: t, at: Date())
+        // (a scrub to the very end stays stopped there: play at the end would start the reel again from 0)
+        if wasHeld && clock.base < clock.total { clock.play(at: Date()) }
         sync()
         debugLog("\(source): seek to \(fmt(clock.base))")
         persistPosition()
@@ -1031,6 +1152,19 @@ struct PlayerView: View {
                         .interpolation(.high)
                         .frame(width: w, height: h)
                         .border(Color.black, width: 2)
+                        // the cue at a hold (SP1): drawn over the player's view only, never into a frame
+                        .overlay(alignment: .bottomTrailing) {
+                            if player.held {
+                                Text("Space ▸")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(.secondary)
+                                    .padding(.horizontal, 8).padding(.vertical, 3)
+                                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 5))
+                                    .padding(10)
+                                    .accessibilityHidden(true)
+                                    .accessibilityIdentifier("stepThrough.cue")
+                            }
+                        }
                 } else {
                     Text(player.error ?? "No frame to show.")
                         .foregroundStyle(.secondary)
@@ -1041,8 +1175,10 @@ struct PlayerView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .onAppear { player.requestDrawWidth(want) }
             .onChange(of: want) { _, new in player.requestDrawWidth(new) }
+            // with step-through on (SP1), a click on the picture does what Space does; off, a click does nothing, as before
+            .modifier(StepClick(on: player.stepThrough) { player.press("click") })
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(player.accessibleName(scene))
+            .accessibilityLabel(player.held ? "\(player.accessibleName(scene)), waiting" : player.accessibleName(scene))
             .accessibilityIdentifier("picture")
         }
         .frame(minHeight: 300)

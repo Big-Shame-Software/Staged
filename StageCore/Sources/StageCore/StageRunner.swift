@@ -12,6 +12,8 @@ public enum StageRunner {
     private static var house: HouseReel? = nil   // set while a house reel (staging/2 with framed places) is open
     /// Each scene's words (RT1), read once when a house reel opens; empty for other reels, which have no words.
     private static var wordClocks: [WordClock] = []
+    /// The open house reel, for the step-through mode's words (SP1); nil for other reels.
+    static var houseReel: HouseReel? { house }
     /// Whether the open reel is a house reel, so `image(…, width:)` applies (D-0047).
     public static var isHouse: Bool { house != nil }
     private static var reelIs12 = false   // a staging/1 reel (or an alias): its snow follows the reel clock (Phase 4)

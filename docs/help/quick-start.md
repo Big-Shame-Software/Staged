@@ -54,6 +54,18 @@ These steps start with the reel playing. If it is paused, press **Space** once f
 
 The reading speed is separate from the speed buttons, which speed up or slow down everything.
 
+## Step through the words
+
+1. Choose **Playback ▸ Step Through Words**. The same switch is in **Staged ▸ Settings…**.
+2. Press **Space** to play.
+    - You should see: when a title card, balloon or caption has had its time, the picture stops on it, and **Space ▸** shows in the picture's bottom right corner.
+3. Press **Space**, or click the picture, when you have read it.
+    - You should see: the reel plays on to the next card, balloon or caption.
+
+If you press **Space** while a line is still on screen, the reel goes to the end of that line and plays on. While nothing is written on screen, **Space** pauses and plays as usual. The left and right arrow keys still go to the previous and next scene. To play straight through again, choose **Playback ▸ Step Through Words** again to turn it off.
+
+Holding on a line adds no time to the reel: the clock stops, so the time under the picture stays where the line ended. Dragging the scrub bar leaves the wait and plays on from where you drop it. With VoiceOver, Staged reads the words on screen each time it stops.
+
 ## Change the shot
 
 1. Click the **Shot** pop-up menu under the picture and choose **Scene's own**, **Wide**, **Middle** or **Close**.

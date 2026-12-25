@@ -18,6 +18,13 @@ Open **Staged ▸ Settings…**, or press **⌘,**.
 - One choice for every reel, kept when you quit. The same choice is in **Playback ▸ Reading Speed**.
 - A reel exported as a web page plays at Standard, and so does the reel maker.
 
+## Step through the words
+
+- Off by default: the reel plays straight through.
+- When it is on, each title card, balloon and caption waits on screen until you press **Space** or click the picture. Anything that moves between the words plays on its own. See [Quick Start](quick-start.html).
+- One choice for every reel, kept when you quit. The same switch is in **Playback ▸ Step Through Words**. It has no keyboard shortcut.
+- A reel exported as a web page plays straight through, and so does the reel maker.
+
 ## Keep playback speed when switching reels
 
 - Off by default. When it is off, choosing another reel sets the speed to 1×.
@@ -31,4 +38,4 @@ If the reel you had open was a file that Staged can no longer find or read, Stag
 
 Staged also remembers the window's size and place, and the width of the list on the left. Drag the line between the list and the picture to change that width.
 
-The reading speed is always remembered. The speed is remembered only when **Keep playback speed when switching reels** is on.
+The reading speed and **Step through the words** are always remembered. The speed is remembered only when **Keep playback speed when switching reels** is on.

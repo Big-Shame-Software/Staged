@@ -1685,6 +1685,85 @@ Made by: lead (Staged Coding, chunk RT1); approach A approved by the Staged PM
 - The owner's deck `rt1-reading-speeds-2026-12-24`: accept, no note.
 - Not clicked: the Settings picker and the Playback menu (screen control wasn't granted).
 
+## D-0075 — Step-through reading: each card, balloon and caption waits for Space (SP1)
+
+Date: 2026-12-24
+Status: Implemented
+Approval: User-approved (works, 2026-12-25). The owner accepted all three questions of deck `sp1-step-through-2026-12-24`, with no notes: a held balloon with its cue (Street Scene), a conversation stepped through (Plan 9), and a card and a caption (Ethan Frome). The design was proposed by the lead and approved by the Staged PM, with one change: no ⌘T.
+Made by: lead (Staged Coding, chunk SP1); design approved by the Staged PM
+
+**Decision:**
+- **What it is:** a player mode in which the words wait for the viewer. When an item has shown for its time, the player holds on it until Space. The action between words plays on its own clock.
+- **The holds come per item, not per union of `WordClock.spans`.** The items are the opening card, the title card, each balloon and each caption.
+  - A hold falls on the item's last drawn moment, its end minus 1 ms, since an item draws while start ≤ t < end.
+  - Ends within 0.05 s of each other are one hold, the earliest.
+  - Where items overlap, each end is a hold.
+- **How it sits on `WordClock`:** it gains `items` and `holds` beside its spans. The spans, the warp and Standard are unchanged; nothing in the warp reads the new fields.
+  - `HouseReel.wordClock` passes the opening and the title card as separate items. The spans are still built from the lead as one item.
+  - `StepHolds` places the holds on the player's timeline through `WordClock.shown` at the reading speed, so an item shows for k × its time, then holds.
+  - There is no second renderer: the player stops its clock at the hold.
+- **Space with the mode on:**
+  - At a hold, it plays on.
+  - While a line is still within its time, it goes to that line's hold and plays on (one press, one line).
+  - With no words up, or when paused, it plays and pauses as with the mode off.
+  - A click on the picture does the same; with the mode off a click still does nothing. At a hold, the Play button plays on.
+  - The arrow keys are unchanged.
+  - Playback's first item reads **Next Words** at a hold, else Play or Pause.
+- **Turning it on:** **Playback ▸ Step Through Words** (a checkmark) and a switch in Settings. **No keyboard shortcut.** ⌘T is the standard Show Fonts or new-tab shortcut. Every other free plain ⌘-letter, and ⇧⌘T, is a standard macOS or common app shortcut, so the PM's rule (a shortcut only if one is free and not standard) left none.
+- **The cue:** "Space ▸" in the picture's bottom right corner while held. It is a SwiftUI overlay on the player's view, never in a frame, so never in stills, StageRender, clips or the export.
+- **The scrub bar and time:** holds add no length. While held, the clock is stopped at the hold, and the time and the scrub knob show it.
+  - A scrub or a scene change drops the hold and plays on, as the player was before the hold.
+  - A hold that is scrubbed past doesn't fire; the next one ahead does.
+  - At the reel's end, the last hold comes before the end stop (HT2).
+- **VoiceOver:** at each hold, an announcement with the words on screen, then "Space for the next words." The picture's label adds "waiting".
+- **Remembered:** one setting for every reel, `staged.stepThrough` (absent = off). A Debug run can use `--step-through` (not saved).
+- **Out of scope:** the web export (plays straight through), the reel maker, StageRender and parity. staging/1 reels have no words, so the mode does nothing there. The format is unchanged.
+
+**Why:** the owner asked for "a version where a viewer advances reels by space bar (just the text, not the action)".
+- **Per item, not per span:** the 12 bundled lengths have no true overlaps, but their lines are written back to back. The spans merge them: Plan 9 full, scene 25, is one 171 s span of 33 lines; Street Scene full has 352 spans of 458 holding more than one balloon. A hold per span would be one wait after minutes of talk.
+- **Space early jumps:** one press reads one line. It skips at most the short gestures under that line, 0–0.27% of a reel (D-0074).
+
+**Alternatives:**
+- A hold per span: rejected (above).
+- Space early waits for the line's own time: rejected. It reads slower than the viewer.
+- Space ignored during action: rejected by the PM. Space then sometimes does nothing.
+- ⌘T: rejected by the PM (a standard shortcut).
+- A setting per reel: rejected for one setting, like the reading speed.
+
+**Consequences:**
+- **Mode off:** the player is as before. The new paths run only with the mode on: the hold timer, the time clamp, the click and Space's branch.
+- **The hold timer:** `PlayEndTimer` on a copy of the clock whose end is the hold.
+  - The end stop hands over to the hold when both are due together. Found in the Debug app: a caption ending with the reel lost its hold to the end stop.
+- **The menu title can lag:** it doesn't say "Next Words" while a line is still up, although Space then jumps. Read over accessibility, it showed the last state until the menu was next built. BACKLOG `step-through-menu-title`.
+- **The web page:** BACKLOG `step-through-web`.
+- **From the independent review (fixed):**
+  - A press or a speed change in the milliseconds after the clock reaches a hold, before its stop runs, takes the hold first (`catchHold`).
+  - A scrub to the very end while held stays stopped there, instead of restarting from 0.
+  - A reading-speed change while held lands exactly on the same line's hold at the new speed.
+  - `held` is written only when it changes, so the mode-off paths publish nothing new.
+  - The click and its hit area are added to the picture only with the mode on.
+- **From the review (left):**
+  - The app-side hold state (`held`, the timers, the end handover) has no unit tests. It was checked in the Debug app only.
+  - Space early goes to the next hold ahead. Where a line's hold was merged into an earlier one (under 0.05 s), that is the later line's.
+
+**Verified:**
+- `swift test --filter StepThroughTests`: 14 tests, 0 failures. They cover:
+  - holds per item and merged ends;
+  - overlapping items (`rt1-words-over-action.reel`);
+  - a back-and-forth with an opening and a title card (`sp1-back-and-forth.reel`);
+  - holds at Slower and Faster, and holds across scenes (Plan 9 trailer);
+  - Space at a hold, early, during action and when paused;
+  - scrubbing during a hold, and the hold timer's clock copy;
+  - every bundled length's timeline unchanged.
+- The Debug app, with real key presses, clicks and menu commands, and the log:
+  - On the test reel: holds at 3, 7, 10, 12, 14 and 17 s; Space early from 9.31 s went to 10 s and held at 12 s; a click moved on; Space during action paused; Playback ▸ Next Words moved on.
+  - At Slower: the card held at 5.00 s (4 × 1.25).
+  - Scrubbing during a hold: back to 1.99 s held again at 5.00 s; on to 5.99 s held next at 12.75 s.
+  - Turned off while held: Space played straight to the end with no holds.
+  - All three packs' trailers stepped through (the deck).
+- The gate and the independent review: see SP1's hand-back.
+- Not checked: VoiceOver's announcement, heard by a person; the Settings switch, clicked.
+
 ## D-0076 — The reel maker follows a piece rename everywhere, a sled gets its own row, and `--check` notes words too fast to read (RM7)
 
 Date: 2026-12-24

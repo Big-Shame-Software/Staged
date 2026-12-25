@@ -9,6 +9,7 @@ enum Remembered {
     static let shotKey = "staged.shot"               // "wide", "middle" or "close"; absent: each scene's own
     static let speedKey = "staged.speed"             // saved always; used at launch only when keep speed is on
     static let readingSpeedKey = "staged.readingSpeed" // "slower", "standard" or "faster" (RT1); absent: standard
+    static let stepThroughKey = "staged.stepThrough"   // Bool: step through the words (SP1); absent: off
     static let openedKey = "staged.opened"           // [[String: Any]]: id, name, path, bookmark
     static let frameKey = "staged.windowFrame"       // the window's frame, as a rect string
     static let sidebarKey = "staged.sidebarWidth"    // the sidebar's width, in points

@@ -681,6 +681,14 @@ Closed: built in RM7 (D-0076): a note above 20 characters a second, by balloon, 
 The player's reading speed (D-0074) warps the scene's clock while words are up. The web export bakes the written times, so its page always plays at Standard, and the reel maker's stage and timeline show the written times. A page could carry the word spans and warp in `player.js` (a choice in the page, not baked); the maker could preview at the player's speed. Neither is needed for SP1.
 Source: RT1 (D-0074)
 
+## [idea] step-through-web: The web page plays straight through, with no step-through {area: App, tags: export, words, opened: 2026-12-24}
+The player's step-through mode (D-0075) holds each card, balloon and caption until Space. The web export bakes frames at the written times and never holds. A page could carry each item's hold times and wait for a key or tap in `player.js` (a choice in the page, the frames unchanged). Not needed for SP1.
+Source: SP1 (D-0075)
+
+## [idea] step-through-menu-title: Playback's first item can name what Space will do a beat late {area: App, tags: words, accessibility, opened: 2026-12-24}
+With step-through on, the item reads **Next Words** at a wait and **Play** or **Pause** otherwise. It doesn't say "Next Words" while a line is still up, although Space then goes to that line's end. Read over accessibility, the title also showed the last state until the menu was next built. A published "words up" flag (set when a line starts and ends) would keep it exact.
+Source: SP1 (D-0075)
+
 ## [idea] reading-test-release: The reading test is Debug only {area: App, tags: words, opened: 2026-12-24}
 Help ▸ Reading Test… (RT1) exists only in Debug builds. Shipping it would let anyone find their own speed (and could suggest Slower or Faster from the result). It needs Help, a release-build check, and a decision on whether the result file stays.
 Source: RT1

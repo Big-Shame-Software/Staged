@@ -592,8 +592,9 @@ Source: St-H (STH-BRIEF step 2), HouseStyle `HOUSE-STYLE-FOR-STAGED.md` (HS10's 
 A reel stands a horse between `farm-cart`'s shafts by position (the horse at the cart's `x` + 146, `farm-cart-near-shaft` at + 165 with `layer: 1`). When the cart drives, the horse and the shaft drawing stay where they were. HouseStyle's note says a later hitching action must move the shaft with the cart; the horse needs to go with it too. Who boards the cart is hidden while aboard (its vehicle block has no windows), which `--check` notes.
 Source: St-H (STH-BRIEF step 2), HouseStyle D-0142
 
-## [task] sth-sign-words: The HS10 shop fronts' sign boards are blank {area: Format, tags: house, format, opened: 2026-12-23}
+## [x] sth-sign-words: The HS10 shop fronts' sign boards are blank {area: Format, tags: house, format, status: done, opened: 2026-12-23, closed: 2026-12-24}
 The grocer's shop, bakery and cafe front have blank sign boards: house drawings carry no text (FORMAT-2 §3.3). The owner wants shop names; board chunk SG1 (a reel gives a sign board its words, lettered into the board's box) does this. The boxes are in HouseStyle's `HOUSE-STYLE-FOR-STAGED.md` (HS10). Close this when SG1 lands.
+Closed (SG1, D-0072): a piece's `sign` letters a drawing's `sign` boards (FORMAT-2 §17). Staged's half is done on its own fixtures (`Tests/signs/`); round 2 re-copied HouseStyle's export with the boards (and the Ethan Frome pack as v2), and `Tests/house/reels/sg1-names.reel` names the three fronts.
 Source: St-H; HouseStyle BACKLOG `hs10-sign-text`; board SG1
 
 ## [x] export-check-street-scene-trailer: Street Scene's trailer fails the export check at u5 {area: Export, tags: export, status: done, opened: 2026-12-24, closed: 2026-12-24}
@@ -639,3 +640,6 @@ Source: RM5b deck
 Found in HT2. `HouseText.drawLine` sets the context's fill to plum (`#2a1633`, D-0024's ink) before `CTLineDraw`, but CoreText draws a line in its own colour, and the line has none, so cards, captions and balloons have always been drawn black in the player and the stills. HT2 made the web page match (black). Making them plum everywhere would change every still with words (parity) and HouseStyle's own drawing would need checking too; it's a look for the owner to choose, not a fix. Until then, `HouseText.drawLine`'s plum fill does nothing.
 Source: HT2
 
+## [task] sign-follow-ups: Small things left by SG1's words on signs {area: Format, tags: house, format, reel-maker, opened: 2026-12-24}
+From SG1's review (D-0072): a piece's `sign` that isn't words (`"sign": 7`) can be replaced from the reel maker's inspector but not cleared; the sign's glyph outlines are rebuilt every frame (a cache by words and size would be cheap); words on a drawing of `kind: "animal"` pass `--check` silently and aren't drawn (a note would be kinder); a vehicle that drives is an actor, so it can't carry a sign (FORMAT-2 §17.2 allows pieces only).
+Source: SG1 independent review; board SG1

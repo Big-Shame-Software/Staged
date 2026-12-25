@@ -154,6 +154,7 @@ A list of `{ "id": …, "use": …, "x": …, "y": … }`.
 - `use` is a drawing ID. `x` is the drawing's left edge. `y` is the line it stands on.
 - `id` is optional, but give one to any piece the camera or an actor names. The camera's `fit`, `take`'s `what` and `on` name this `id`, never the drawing ID in `use`.
 - Optional: `flip` (true faces it the other way), `scale` (1 is normal), `variant`, `on` (another piece's `id`: stand on that piece's outline at this `x`; the `y` is then not needed).
+- Optional: `sign`, the words on a shop front's sign board, only for `stock/settings/grocer-s-shop`, `stock/settings/bakery` and `stock/settings/cafe-front`: `"sign": "Hartley's Grocer"`. At most 26 characters on the grocer's or the bakery's board, 33 on the café's; plain letters, digits, spaces and punctuation, no space at either end or two in a row. Leave it out for a blank board.
 - A larger `y` is drawn in front. Don't put two pieces at the same `y` where they overlap, and don't put an actor at a `y` that puts it on top of a car or a table by accident.
 
 ### Actors

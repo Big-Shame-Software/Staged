@@ -391,6 +391,24 @@ extension HouseScene {
                 }
             }
         }
+        // a sign's words (FORMAT-2 §17, SG1): lettered over the drawing's own marks, mirrored boxes but never mirrored
+        // words, turned with a lean; a sign with any problem is not drawn (the reel's --check reports it)
+        if let sv = it["sign"], let boards = r.signBoards, r.kind != "animal" {
+            let words = HouseSign.read(sv, boards: boards).words
+            if words.contains(where: { $0 != nil }) {
+                let skip = Set((it["skip"] as? [Int]) ?? [])
+                let sp = HouseRig.span(r, variants: variants, skip: skip)
+                var after = CGAffineTransform.identity
+                if let ln = num(it["lean"]), ln != 0, ln.isFinite {
+                    after = after.concatenating(HouseRig.turn(ln, about: CGPoint(x: (sp.left + sp.right) / 2, y: r.ground)))
+                }
+                if drop != 0 { after = after.concatenating(CGAffineTransform(translationX: 0, y: drop)) }
+                let t = time
+                marks += HouseSign.marks(words, boards: boards, body: r.bodyColour, flip: flip, span: sp, after: after) { c in
+                    HouseWorld.env(c, time: t, glowing: glow, actor: false)
+                }
+            }
+        }
         // place: the drawing's left edge at x, its ground line at y (compose prints these to one place)
         let place = CGAffineTransform(translationX: r1(x), y: r1(y)).scaledBy(x: Self.r4(s), y: Self.r4(s))
             .translatedBy(x: -r1(left), y: -r1(r.ground))

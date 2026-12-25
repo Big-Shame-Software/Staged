@@ -569,6 +569,20 @@ The sled starts where it is, put onto the line, and speeds up as it goes. Its `s
 ]
 ```
 
+### Words on signs
+
+A drawing never carries words, so one shop front can be any shop. A piece gives its sign board words with `sign`, and Staged letters them on the board in Courier Prime, the house face, on one line.
+
+```json
+{ "id": "grocer", "use": "stock/settings/grocer-s-shop", "x": 300, "y": 1450, "sign": "Hartley's Grocer" }
+```
+
+- Only a drawing with a sign board takes words: in house stock, the grocer's shop, the bakery and the café front, and in *Ethan Frome*, the brick store. A drawing with two boards or more takes a list, board by board, with `""` for a board left blank: `"sign": ["The Bell", "Rooms"]`.
+- The words fill the board, with room at each end. A long name gets smaller letters, down to half the size; one that would need smaller letters than that isn't drawn, and `--check` says how many characters fit. On the grocer's and the bakery's boards that is 26; on the café's, 33.
+- The letters are dark on a light board and light on a dark one, and they darken at night as the board does. A flipped front still reads left to right.
+- Up to 40 characters: letters (with accents), digits, spaces and common punctuation, such as `' & . , - ! ?` and curly quotes. No space at either end, and no two in a row.
+- A piece without `sign` shows a blank board, as before. Actors can't carry a sign.
+
 ### Climbing
 
 A person can **climb** a ladder: `on` names the ladder piece's `id`, and `to` is the rung the hands end on, counting the bottom rung as 1. Leave out `to` to climb to the top.

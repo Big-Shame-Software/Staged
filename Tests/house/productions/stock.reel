@@ -122,6 +122,10 @@
    "frame": "street",
    "time": "day"
   },
+  "main-street-names": {
+   "frame": "street",
+   "time": "day"
+  },
   "main-church": {
    "frame": "street",
    "time": "day"
@@ -1358,6 +1362,126 @@
      "use": "stock/settings/cafe-front",
      "x": 1140,
      "y": 1450
+    },
+    {
+     "use": "stock/settings/shop-door",
+     "x": 1155,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/lamp-post",
+     "x": 1100,
+     "y": 1690
+    }
+   ],
+   "actors": {
+    "ray-the-shopkeeper": {
+     "use": "stock/cast/ray-the-shopkeeper"
+    },
+    "jo-the-parent": {
+     "use": "stock/cast/jo-the-parent"
+    },
+    "pip-the-little-child": {
+     "use": "stock/cast/pip-the-little-child"
+    },
+    "ned-the-cook": {
+     "use": "stock/cast/ned-the-cook"
+    },
+    "len-the-grandparent": {
+     "use": "stock/cast/len-the-grandparent"
+    }
+   },
+   "start": {
+    "ray-the-shopkeeper": [
+     390,
+     1585
+    ],
+    "jo-the-parent": [
+     560,
+     1560
+    ],
+    "pip-the-little-child": [
+     500,
+     1570
+    ],
+    "ned-the-cook": [
+     1230,
+     1610
+    ],
+    "len-the-grandparent": [
+     880,
+     1600
+    ]
+   },
+   "actions": [
+    {
+     "actor": "ray-the-shopkeeper",
+     "verb": "stand",
+     "seconds": 3
+    },
+    {
+     "actor": "jo-the-parent",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "pip-the-little-child",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "ned-the-cook",
+     "verb": "stand",
+     "seconds": 3,
+     "facing": "left"
+    },
+    {
+     "actor": "len-the-grandparent",
+     "verb": "stand",
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "main-street-names",
+   "title": "House stock: Main Street, the shops named",
+   "place": "main-street-names",
+   "time": "day",
+   "camera": {
+    "x": 250,
+    "y": 1010,
+    "w": 1360
+   },
+   "pieces": [
+    {
+     "use": "stock/settings/grocer-s-shop",
+     "x": 300,
+     "y": 1450,
+     "sign": "Hartley's Grocer"
+    },
+    {
+     "use": "stock/settings/shop-door-open",
+     "x": 330,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/bakery",
+     "x": 720,
+     "y": 1450,
+     "sign": "Bell Bakery"
+    },
+    {
+     "use": "stock/settings/shop-door",
+     "x": 1020,
+     "y": 1450
+    },
+    {
+     "use": "stock/settings/cafe-front",
+     "x": 1140,
+     "y": 1450,
+     "sign": "Corner Caf\u00e9"
     },
     {
      "use": "stock/settings/shop-door",

@@ -921,7 +921,8 @@
     {
      "use": "ethan-frome/settings/brick-store",
      "x": 430,
-     "y": 1450
+     "y": 1450,
+     "sign": "Eady's"
     },
     {
      "use": "ethan-frome/settings/brick-store-roof-snow",

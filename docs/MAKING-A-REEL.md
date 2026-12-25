@@ -571,6 +571,20 @@ The sled starts where it is, put onto the line, and speeds up as it goes. Its `s
 ]
 ```
 
+### Words on signs
+
+A drawing never carries words, so one shop front can be any shop. A piece gives its sign board words with `sign`, and Staged letters them on the board in Courier Prime, the house face, on one line.
+
+```json
+{ "id": "grocer", "use": "stock/settings/grocer-s-shop", "x": 300, "y": 1450, "sign": "Hartley's Grocer" }
+```
+
+- Only a drawing with a sign board takes words: in house stock, the grocer's shop, the bakery and the café front, and in *Ethan Frome*, the brick store. A drawing with two boards or more takes a list, board by board, with `""` for a board left blank: `"sign": ["The Bell", "Rooms"]`.
+- The words fill the board, with room at each end. A long name gets smaller letters, down to half the size; one that would need smaller letters than that isn't drawn, and `--check` says how many characters fit. On the grocer's and the bakery's boards that is 26; on the café's, 33.
+- The letters are dark on a light board and light on a dark one, and they darken at night as the board does. A flipped front still reads left to right.
+- Up to 40 characters: letters (with accents), digits, spaces and common punctuation, such as `' & . , - ! ?` and curly quotes. No space at either end, and no two in a row.
+- A piece without `sign` shows a blank board, as before. Actors can't carry a sign.
+
 ### Climbing
 
 A person can **climb** a ladder: `on` names the ladder piece's `id`, and `to` is the rung the hands end on, counting the bottom rung as 1. Leave out `to` to climb to the top.
@@ -1102,7 +1116,7 @@ Places: `frame`, `time`, `env`, `room`, `rain`, `snowfall`.
 Scene fields: `id`, `title`, `place`, `time`, `camera`, `pieces`, `actors`, `start`, `actions`, `card`, `captions`, `shots`, `marks`. An `id` is different within the reel.
 
 - **camera**: `{ "x": 360, "y": 1360, "w": 880 }`, or `{ "fit": [ids] }` (with an optional `pad`), where an id names a piece or an actor. The picture shows exactly what the camera frames, in its own shape, as HouseStyle composes it.
-- **pieces**: things that stand still. Keys: `id`, `use`, `x`, `y`, `scale`, `flip`, `variant`, `glow`, `layer`, `on`, `sink`, `skip`, `solid`, `lean`, `head`, `far`. `x` is the drawing's left edge and `y` its ground line, in world units (a grown-up is about 115 tall). `on` names another piece's `id` and stands on its outline, `sink` units into it. `far` is read and changes nothing in the house style; HouseStyle's scenes write it for things in the distance.
+- **pieces**: things that stand still. Keys: `id`, `use`, `x`, `y`, `scale`, `flip`, `variant`, `glow`, `layer`, `on`, `sink`, `skip`, `solid`, `lean`, `head`, `far`, `sign`. `x` is the drawing's left edge and `y` its ground line, in world units (a grown-up is about 115 tall). `on` names another piece's `id` and stands on its outline, `sink` units into it. `far` is read and changes nothing in the house style; HouseStyle's scenes write it for things in the distance.
 - **actors**: a name for each, and a block with `use`, `scale`, `variant`, `head`, `glow`, `layer`, `holds`, `far`, `driver`. `use` is any drawing: a person, a figure or an animal. `holds` is `{ "use": …, "hand": "near" or "far", "glow": … }` and is for people only.
 - **head** on a piece or an actor that is a person: fields that change that person's house head for this item alone, over their drawing's own. `skin` is `skin1`, `skin2`, `skin3`, `skin4`, `skin5`; `top` is `bald`, `short`, `long`, `bob`, `bun`, `cloud`, `pony`, `swept`, `spikes`, `flattop`, `brim`, `peak`, `feather`, `kerchief`, `straw`, `bowler`, `tricorn`, `fedora`, `beanie`, `antennae`, `crown`; `moustache` and `child` are true or false; `colour` is a fedora's or a crown's own colour, `#rrggbb`; `hair` is only `"grey"`, grey hair and moustache under hats that stay black; `scar` true draws a short scar from the hairline down across the temple, on the side away from the gaze. A head with a bad field is reported and ignored.
 - **start**: each actor's place: `[x, y]`, or `{ "on": a piece's id, "x": … }` to stand on that piece's outline.
@@ -1169,6 +1183,19 @@ A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` 
 
 ```json
 { "actor": "sled", "verb": "coast", "down": "slope", "riders": ["ethan", "mattie"], "seconds": 6 }
+```
+
+**Words on signs** (FORMAT-2 §17, chunk SG1). A drawing carries no words. One with a `sign` block (`"sign": { "boards": [ { "box": [x, y, w, h], "colour": "body" } ] }`, 1 to 4 boards in the drawing's own units, the inner panel of each) takes words from a piece's `sign`.
+
+- **sign**: a string letters the first board; a list of strings letters the boards in turn, `""` leaving one blank. Only pieces take it. A piece without it draws its boards blank.
+- **the lettering**: Courier Prime, one line, centred, the capitals centred on the board's middle. The largest size makes the capitals half the board's height; a longer line is set smaller to leave a quarter of the board's height clear at each end, down to half the largest size. Words that would need less aren't drawn.
+- **colour**: the house ink (#222222) or paper (#f4efe1), whichever stands out more from the board's own colour, then lit by the scene as the board is. A piece's `glow` lights it; a `LIT` look doesn't.
+- **flipped, scaled, leaning**: the board moves, scales and mirrors with the piece, and the words are laid out again in it, so they never read backwards. A `lean` turns them with the board. They are drawn just over the piece, under anything drawn after it.
+- **limits**: at most 40 characters a board: printable ASCII, accented Latin letters (U+00A1 to U+017F but the soft hyphen, ĸ, ŉ and ſ), and ‘ ’ “ ” – — €. No space at either end, and no two in a row.
+- `--check` reports a `sign` that isn't words or a list of words, an empty one, more words than boards, a drawing with no boards, too many characters, a character a sign can't use, a space at an end or two in a row, and words too long for their board at the smallest size (saying how many fit). A sign with a problem isn't drawn. It notes capitals under 8 units tall in the scene, and a list that leaves every board blank.
+
+```json
+{ "id": "grocer", "use": "my-reel/settings/grocer", "x": 300, "y": 1450, "sign": "Hartley's Grocer" }
 ```
 
 **Text on screen.** House reels show text drawn over the picture, in the paper and plum of the house style, in a bundled monospaced face (Courier Prime; italic for sound captions). Text is never drawn into a drawing. The words are `say` and `think` (verbs), `card` and `captions` (scene fields), `opening` and `notes` (reel fields), and `text`, `offstage`, `say` and `caption` (action keys). `--check` reports each mistake with the field left out or ignored.

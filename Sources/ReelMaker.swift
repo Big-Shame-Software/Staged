@@ -190,6 +190,9 @@ final class ReelMakerModel: ObservableObject {
     @Published var piece: Int? = nil { didSet { if piece != nil, actor != nil { actor = nil }; if piece != nil, word != nil { word = nil } } }
     @Published var pieceIDText = ""
     private var pieceIDTarget: (scene: Int, piece: Int)? = nil
+    /// The chosen piece's sign words as typed, board by board (SG1); an edit on Return or leaving the field, as the name.
+    @Published var signTexts: [String] = []
+    private var signTarget: (scene: Int, piece: Int)? = nil
     /// The chosen actor of the chosen scene (RM3), by name; never at the same time as a piece. Its name as typed.
     @Published var actor: String? = nil { didSet { if actor != nil, piece != nil { piece = nil }; if actor != nil, word != nil { word = nil }; if actor != oldValue { goTo = nil; bar = nil } } }
     /// The chosen bar of the timeline (RM4): an action of the chosen actor, by its place in the scene's `actions`.
@@ -275,8 +278,17 @@ final class ReelMakerModel: ObservableObject {
     func syncPieceText() {
         pieceIDTarget = piece.map { (selection, $0) }
         pieceIDText = chosenPiece?.id ?? ""
+        signTarget = piece.map { (selection, $0) }
+        signTexts = chosenPiece?.sign ?? []
         actorNameTarget = actor.map { (selection, $0) }
         actorNameText = actor ?? ""
+    }
+
+    /// Sign words without the blank boards at the end, to tell whether typing changed anything.
+    static func trimmed(_ w: [String]) -> [String] {
+        var w = w
+        while let last = w.last, last.isEmpty { w.removeLast() }
+        return w
     }
 
     /// Turns typed text into edits (two, each undoable, when both changed).
@@ -295,6 +307,10 @@ final class ReelMakerModel: ObservableObject {
         if let (s, k) = pieceIDTarget, let p = draft?.piece(s, k), p.isObject, pieceIDText != (p.id ?? "") {
             let id = pieceIDText
             editNow("Rename Piece") { $0.renamePiece(s, k, to: id) }
+        }
+        if let (s, k) = signTarget, let p = draft?.piece(s, k), p.isObject, Self.trimmed(signTexts) != Self.trimmed(p.sign) {
+            let words = signTexts
+            editNow("Change Sign") { $0.setSign(s, k, words) }
         }
         if let (s, n) = actorNameTarget, draft?.actor(s, n) != nil, actorNameText != n {
             let new = actorNameText
@@ -518,7 +534,7 @@ final class ReelMakerModel: ObservableObject {
 struct ReelMakerView: View {
     @ObservedObject var model: ReelMakerModel
     @Environment(\.displayScale) private var displayScale
-    enum Field { case title, sceneName, pieceID, actorName, stage }
+    enum Field: Hashable { case title, sceneName, pieceID, actorName, stage, sign(Int) }
     @FocusState private var focus: Field?
     @State private var drawWidth: Int? = nil
 

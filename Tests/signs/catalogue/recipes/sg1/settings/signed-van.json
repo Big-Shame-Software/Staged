@@ -1,0 +1,482 @@
+{
+ "format": "house-recipe/1",
+ "name": "Moving van, lettered",
+ "kind": "vehicle",
+ "moves_by": "roll",
+ "body_colour": "#8a4a32",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 514,
+  "h": 201
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "bar",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "canopy",
+   "name": "wide roof cap",
+   "path": "M0 100L5 0H95L100 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "elbow",
+   "name": "square elbow",
+   "path": "M0 0H20V78H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "pane",
+   "name": "soft corner block",
+   "path": "M13 0H87Q100 0 100 13V87Q100 100 87 100H13Q0 100 0 87V13Q0 0 13 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "road",
+   "name": "ring with a short spoke",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0ZM20 45H51V55H20A30.4 30.4 0 1 0 20 45Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "dot",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "guard",
+   "name": "curved mudguard",
+   "path": "M0 100C0 42 21 0 50 0C79 0 100 42 100 100H88C88 55 72 22 50 22C28 22 12 55 12 100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "post",
+   "name": "cap on a post",
+   "path": "M0 0H100V20H62V100H38V20H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 263,
+     "y": 789,
+     "w": 300,
+     "h": 133,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 413,
+      "y": 855.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "canopy",
+     "x": 251,
+     "y": 779,
+     "w": 324,
+     "h": 14,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 413,
+      "y": 786
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 261,
+     "y": 918,
+     "w": 467,
+     "h": 13,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 494.5,
+      "y": 924.5
+     }
+    },
+    {
+     "piece": "elbow",
+     "x": 243,
+     "y": 898,
+     "w": 33,
+     "h": 42,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 259.5,
+      "y": 919
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 559,
+     "y": 879,
+     "w": 85,
+     "h": 43,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 601.5,
+      "y": 900.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 614,
+     "y": 836,
+     "w": 30,
+     "h": 47,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 629,
+      "y": 859.5
+     }
+    },
+    {
+     "piece": "canopy",
+     "x": 554,
+     "y": 825,
+     "w": 100,
+     "h": 13,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 604,
+      "y": 831.5
+     }
+    },
+    {
+     "piece": "pane",
+     "x": 619,
+     "y": 843,
+     "w": 19,
+     "h": 30,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 628.5,
+      "y": 858
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 641,
+     "y": 870,
+     "w": 95,
+     "h": 52,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 688.5,
+      "y": 896
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 730,
+     "y": 866,
+     "w": 12,
+     "h": 63,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 736,
+      "y": 897.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "road",
+     "x": 302,
+     "y": 906,
+     "w": 70,
+     "h": 70,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel-far",
+     "pivot": {
+      "x": 337,
+      "y": 941
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 327,
+     "y": 931,
+     "w": 20,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel-far",
+     "pivot": {
+      "x": 337,
+      "y": 941
+     }
+    },
+    {
+     "piece": "road",
+     "x": 637,
+     "y": 906,
+     "w": 70,
+     "h": 70,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel-far",
+     "pivot": {
+      "x": 672,
+      "y": 941
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 662,
+     "y": 931,
+     "w": 20,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel-far",
+     "pivot": {
+      "x": 672,
+      "y": 941
+     }
+    },
+    {
+     "piece": "guard",
+     "x": 294,
+     "y": 894,
+     "w": 102,
+     "h": 51,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 345,
+      "y": 919.5
+     }
+    },
+    {
+     "piece": "guard",
+     "x": 629,
+     "y": 894,
+     "w": 102,
+     "h": 51,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 680,
+      "y": 919.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "road",
+     "x": 310,
+     "y": 910,
+     "w": 70,
+     "h": 70,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 345,
+      "y": 945
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 335,
+     "y": 935,
+     "w": 20,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 345,
+      "y": 945
+     }
+    },
+    {
+     "piece": "road",
+     "x": 645,
+     "y": 910,
+     "w": 70,
+     "h": 70,
+     "rotate": 0,
+     "colour": "black",
+     "part": "wheel",
+     "pivot": {
+      "x": 680,
+      "y": 945
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 670,
+     "y": 935,
+     "w": 20,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "wheel",
+     "pivot": {
+      "x": 680,
+      "y": 945
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "post",
+     "x": 578,
+     "y": 863,
+     "w": 25,
+     "h": 19,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 590.5,
+      "y": 872.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 562,
+     "y": 926,
+     "w": 65,
+     "h": 9,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 594.5,
+      "y": 930.5
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 737,
+     "y": 857,
+     "w": 20,
+     "h": 20,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 747,
+      "y": 867
+     }
+    },
+    {
+     "piece": "dot",
+     "x": 742,
+     "y": 862,
+     "w": 10,
+     "h": 10,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 747,
+      "y": 867
+     }
+    }
+   ]
+  }
+ ],
+ "vehicle": {
+  "faces": "right",
+  "windows": {
+   "cab": [
+    619,
+    843,
+    19,
+    30
+   ]
+  },
+  "driver": "cab",
+  "door": [
+   628,
+   980
+  ]
+ },
+ "sign": {
+  "boards": [
+   {
+    "box": [
+     283,
+     810,
+     260,
+     50
+    ],
+    "colour": "body"
+   }
+  ]
+ },
+ "source": {
+  "derived": "a test drawing: the stock moving van with a sign box on its side (SG1)"
+ }
+}

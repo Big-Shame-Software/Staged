@@ -1,0 +1,293 @@
+{
+ "format": "house-recipe/1",
+ "name": "Meg the farmer",
+ "kind": "person",
+ "moves_by": "walk",
+ "body_colour": "#46669a",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 39.5,
+  "h": 119.6
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "round",
+   "name": "round disc",
+   "path": "M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "slim",
+   "name": "narrow-waist block",
+   "path": "M12 0H88L100 12L84 78L90 100H10L16 78L0 12Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "shoulder-hs10",
+   "name": "round-top stick",
+   "path": "M0 100V13Q0 0 50 0Q100 0 100 13V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bar",
+   "name": "block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "bib-hs10",
+   "name": "stepped block",
+   "path": "M12 0H88V64L100 76V100H0V76L12 64Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "boot",
+   "name": "wide-top stick",
+   "path": "M0 0H100L86 100H13Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "sole",
+   "name": "flat boot toe",
+   "path": "M0 0H56L64 37H83Q100 37 100 70V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "round",
+     "x": 486.44,
+     "y": 860.4,
+     "w": 29.12,
+     "h": 29.12,
+     "rotate": 0,
+     "colour": "body",
+     "part": "head",
+     "pivot": {
+      "x": 501,
+      "y": 874.96
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "slim",
+     "x": 487,
+     "y": 887.5,
+     "w": 26,
+     "h": 43,
+     "rotate": 0,
+     "colour": "black",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 909
+     }
+    },
+    {
+     "piece": "shoulder-hs10",
+     "x": 511,
+     "y": 890,
+     "w": 7.5,
+     "h": 40,
+     "rotate": -11,
+     "colour": "black",
+     "part": "arm-far",
+     "pivot": {
+      "x": 511.4,
+      "y": 892.64
+     }
+    },
+    {
+     "piece": "shoulder-hs10",
+     "x": 481.5,
+     "y": 889.5,
+     "w": 8,
+     "h": 41,
+     "rotate": 11,
+     "colour": "black",
+     "part": "arm-near",
+     "pivot": {
+      "x": 488.8,
+      "y": 892.64
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 491,
+     "y": 889,
+     "w": 4.5,
+     "h": 19,
+     "rotate": -7,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 493.25,
+      "y": 898.5
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 505,
+     "y": 889.5,
+     "w": 4.5,
+     "h": 18.5,
+     "rotate": 6,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 507.25,
+      "y": 898.75
+     }
+    },
+    {
+     "piece": "bib-hs10",
+     "x": 488,
+     "y": 903,
+     "w": 25,
+     "h": 33,
+     "rotate": 0,
+     "colour": "body",
+     "part": "garment-body",
+     "pivot": {
+      "x": 500.5,
+      "y": 919.5
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "bar",
+     "x": 502.5,
+     "y": 932.5,
+     "w": 9.5,
+     "h": 43,
+     "rotate": -3,
+     "colour": "body",
+     "part": "leg-far",
+     "pivot": {
+      "x": 506.2,
+      "y": 934.24
+     }
+    },
+    {
+     "piece": "bar",
+     "x": 488,
+     "y": 932,
+     "w": 10,
+     "h": 43.5,
+     "rotate": 4,
+     "colour": "body",
+     "part": "leg-near",
+     "pivot": {
+      "x": 494.3,
+      "y": 934.24
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "boot",
+     "x": 502,
+     "y": 958,
+     "w": 13,
+     "h": 18,
+     "rotate": -3,
+     "colour": "black",
+     "part": "garment-leg-far",
+     "pivot": {
+      "x": 506.2,
+      "y": 934.24
+     }
+    },
+    {
+     "piece": "boot",
+     "x": 484,
+     "y": 957,
+     "w": 13.5,
+     "h": 19,
+     "rotate": 4,
+     "colour": "black",
+     "part": "garment-leg-near",
+     "pivot": {
+      "x": 494.3,
+      "y": 934.24
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "sole",
+     "x": 503,
+     "y": 971,
+     "w": 18,
+     "h": 9,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-far",
+     "pivot": {
+      "x": 506.2,
+      "y": 934.24
+     }
+    },
+    {
+     "piece": "sole",
+     "x": 484.5,
+     "y": 970.5,
+     "w": 17.5,
+     "h": 9.5,
+     "rotate": 0,
+     "colour": "black",
+     "part": "foot-near",
+     "pivot": {
+      "x": 494.3,
+      "y": 934.24
+     }
+    }
+   ]
+  }
+ ],
+ "house_head": {
+  "skin": "skin1",
+  "top": "peak"
+ }
+}

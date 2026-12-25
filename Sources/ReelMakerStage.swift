@@ -538,6 +538,23 @@ struct PieceInspector: View {
                         .help("The piece's id: actors and the camera name a piece by it")
                         .accessibilityIdentifier("maker.piece.id")
                 }
+                let boards = recipe?.signBoards?.count ?? 0
+                ForEach(0..<max(boards, p.sign.count), id: \.self) { b in
+                    row(b == 0 ? "Sign" : "Sign \(b + 1)") {
+                        TextField(b < boards ? "Blank" : "(no board)", text: Binding(
+                            get: { b < model.signTexts.count ? model.signTexts[b] : "" },
+                            set: { v in
+                                while model.signTexts.count <= b { model.signTexts.append("") }
+                                model.signTexts[b] = v
+                            }))
+                            .textFieldStyle(.roundedBorder)
+                            .focused(focus, equals: .sign(b))
+                            .onSubmit { model.commitText() }
+                            .help(b < boards ? "The words on this sign board, lettered in Courier Prime on one line (at most \(HouseSign.maxCharacters) characters)"
+                                             : "The drawing has no board for these words, so they aren't drawn")
+                            .accessibilityIdentifier("maker.piece.sign.\(b)")
+                    }
+                }
                 let variants = recipe.map(HouseReel.variants) ?? []
                 row("Look") {
                     Picker("Look", selection: Binding(get: { p.variant ?? "" },

@@ -1,0 +1,174 @@
+{
+  "format": "staging/2",
+  "title": "House reel: SG1 sign problems",
+  "credit": "A test reel of planted sign problems and notes (SG1); --check reports 13 problems and 2 notes.",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "street": {
+      "frame": "street",
+      "time": "day"
+    }
+  },
+  "scenes": [
+    {
+      "id": "problems",
+      "place": "street",
+      "pieces": [
+        {
+          "id": "p1",
+          "use": "stock/settings/grocer-s-shop",
+          "x": 520,
+          "y": 1450,
+          "sign": 12
+        },
+        {
+          "id": "p2",
+          "use": "stock/settings/grocer-s-shop",
+          "x": 940,
+          "y": 1450,
+          "sign": ""
+        },
+        {
+          "id": "p3",
+          "use": "stock/settings/grocer-s-shop",
+          "x": 1360,
+          "y": 1450,
+          "sign": [
+            "Hartley's",
+            "Grocer"
+          ]
+        },
+        {
+          "id": "p4",
+          "use": "stock/settings/shop-door",
+          "x": 100,
+          "y": 1450,
+          "sign": "Door"
+        },
+        {
+          "id": "p5",
+          "use": "stock/settings/grocer-s-shop",
+          "x": 520,
+          "y": 1450,
+          "sign": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "id": "p6",
+          "use": "stock/settings/grocer-s-shop",
+          "x": 940,
+          "y": 1450,
+          "sign": "Tab\there"
+        },
+        {
+          "id": "p7",
+          "use": "stock/settings/grocer-s-shop",
+          "x": 1360,
+          "y": 1450,
+          "sign": "Smith’s 😀"
+        },
+        {
+          "id": "p8",
+          "use": "stock/settings/grocer-s-shop",
+          "x": 100,
+          "y": 1450,
+          "sign": " Eady's"
+        },
+        {
+          "id": "p9",
+          "use": "stock/settings/grocer-s-shop",
+          "x": 520,
+          "y": 1450,
+          "sign": "Eady's  Store"
+        },
+        {
+          "id": "p10",
+          "use": "stock/settings/cafe-front",
+          "x": 940,
+          "y": 1450,
+          "sign": "The Starkfield Village Coffee Rooms"
+        },
+        {
+          "id": "p11",
+          "use": "stock/settings/grocer-s-shop",
+          "x": 1360,
+          "y": 1450,
+          "sign": [
+            1
+          ]
+        },
+        {
+          "id": "p12",
+          "use": "sg1/settings/two-boards",
+          "x": 100,
+          "y": 1450,
+          "sign": [
+            "Ok",
+            "Fresh Bread Daily Here"
+          ]
+        }
+      ],
+      "actors": {
+        "ray": {
+          "use": "stock/cast/ray-the-shopkeeper",
+          "sign": "Ray"
+        }
+      },
+      "start": {
+        "ray": [
+          300,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "ray",
+          "verb": "stand",
+          "seconds": 2
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "place": "street",
+      "pieces": [
+        {
+          "id": "p13",
+          "use": "stock/settings/grocer-s-shop",
+          "x": 520,
+          "y": 1450,
+          "sign": "Tiny",
+          "scale": 0.2
+        },
+        {
+          "id": "p14",
+          "use": "sg1/settings/two-boards",
+          "x": 940,
+          "y": 1450,
+          "sign": [
+            "",
+            ""
+          ]
+        }
+      ],
+      "actors": {
+        "meg": {
+          "use": "stock/cast/meg-the-farmer"
+        }
+      },
+      "start": {
+        "meg": [
+          300,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "meg",
+          "verb": "stand",
+          "seconds": 2
+        }
+      ]
+    }
+  ]
+}

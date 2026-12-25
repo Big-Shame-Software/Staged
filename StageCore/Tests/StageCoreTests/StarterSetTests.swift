@@ -148,7 +148,7 @@ final class StarterSetTests: XCTestCase {
         XCTAssertTrue(report.ok, report.problems.joined(separator: "; "))
         let info = try XCTUnwrap(report.info)
         XCTAssertEqual(info.id, "ethan-frome")
-        XCTAssertEqual(info.version, 1)
+        XCTAssertEqual(info.version, 2)
         XCTAssertNil(info.licence)
         XCTAssertEqual(info.lengths.map(\.length), ["trailer", "summary", "abridged", "full"])
         XCTAssertEqual(info.lengths.map(\.spoilers), [false, true, true, true])
@@ -266,7 +266,7 @@ final class StarterSetTests: XCTestCase {
         XCTAssertEqual(ethan.lengths, ["Trailer", "Summary", "Abridged", "Full"])
         XCTAssertEqual(ethan.choices.map(\.spoilers), [false, true, true, true])
         XCTAssertEqual(ethan.choices.map(\.seconds), [108, 505, 3308, 4119])
-        XCTAssertEqual(ethan.version, 1)
+        XCTAssertEqual(ethan.version, 2)
         XCTAssertTrue(try XCTUnwrap(ethan.packFolder).standardizedFileURL.path.hasPrefix(r.standardizedFileURL.path + "/Packs/"))
         for c in ethan.choices { XCTAssertTrue(HouseReel.peekIsHouseReel(c.reel.path), c.length) }
     }

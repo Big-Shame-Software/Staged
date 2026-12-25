@@ -134,6 +134,27 @@ verb, FORMAT-2 §16) carries its surface as a line:
 HouseStyle keeps each production's blocks in `productions/<production>/slopes.json`, by drawing name, beside the
 runs; `catalogue.py` copies them in. Ethan Frome's slope has one; the elm beside it is a separate drawing.
 
+**The sign block** (any `kind`; optional; FORMAT-2 §17.1, D-0153). A drawing still carries no words: it names its
+sign boards, and a reel's or frame's piece gives each board its words (`"sign": "Hartley's Grocer"`, or a list, one
+entry per board, `""` for a blank one).
+
+```
+"sign": { "boards": [ { "box": [326, 696, 348, 48], "colour": "body" } ] }
+```
+
+- `boards` (needed): 1 to 4 boards, in reading order (the first is the main sign).
+- `box` (needed): the panel the words go in, `[x, y, w, h]` in canvas units, top-left first, y down: the inside of
+  any frame, not the frame. Four finite numbers; `h` at least 10 and `w` at least `h`; inside the canvas.
+- `colour` (optional): the board's own colour, as a placed piece's: `body` (the default), `accent` or `black`.
+- No other key may be in the block or a board; `catalogue.py` refuses one, as Staged does.
+- The words are lettered in Courier Prime, one line, centred in the box, the capitals half the box's height or less
+  to fit, never under a quarter of it (words too long for that leave the board blank, never cut); in the house ink or
+  the frame paper, whichever stands out more from the board, then lit with the scene as the board is; never mirrored.
+  Staged and `compose.py` letter them the same way (FORMAT-2 §17.3).
+HouseStyle keeps each production's blocks in `productions/<production>/signs.json`, by drawing name, beside the
+runs; `catalogue.py` copies them in. House stock's grocer's shop, bakery and café front and Ethan Frome's brick store
+have one board each.
+
 ## Checking
 
 `the house style's validate.py` checks every recipe against this file, and `catalogue.py` fails if one breaks it

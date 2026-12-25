@@ -1,0 +1,186 @@
+{
+  "format": "staging/2",
+  "title": "House reel: SG1 shop names",
+  "credit": "A test reel from the test catalogue: house stock's three shop fronts named on their sign boards by day, Ethan Frome's brick store and a flipped bakery by night, and a long name at its smallest size (SG1).",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "street": {
+      "frame": "street",
+      "time": "day"
+    },
+    "street-night": {
+      "frame": "street",
+      "time": "night"
+    }
+  },
+  "scenes": [
+    {
+      "id": "names",
+      "place": "street",
+      "camera": {
+        "x": 250,
+        "y": 1010,
+        "w": 1360
+      },
+      "pieces": [
+        {
+          "id": "grocer",
+          "use": "stock/settings/grocer-s-shop",
+          "x": 300,
+          "y": 1450,
+          "sign": "Hartley's Grocer"
+        },
+        {
+          "use": "stock/settings/shop-door-open",
+          "x": 330,
+          "y": 1450
+        },
+        {
+          "id": "bakery",
+          "use": "stock/settings/bakery",
+          "x": 720,
+          "y": 1450,
+          "sign": "Eady's"
+        },
+        {
+          "use": "stock/settings/shop-door",
+          "x": 1020,
+          "y": 1450
+        },
+        {
+          "id": "cafe",
+          "use": "stock/settings/cafe-front",
+          "x": 1140,
+          "y": 1450,
+          "sign": "The Blue Cup"
+        },
+        {
+          "use": "stock/settings/shop-door",
+          "x": 1155,
+          "y": 1450
+        }
+      ],
+      "actors": {
+        "ray": {
+          "use": "stock/cast/ray-the-shopkeeper"
+        }
+      },
+      "start": {
+        "ray": [
+          390,
+          1585
+        ]
+      },
+      "actions": [
+        {
+          "actor": "ray",
+          "verb": "walk",
+          "to": [
+            900,
+            1585
+          ],
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "place": "street-night",
+      "camera": {
+        "x": 250,
+        "y": 1010,
+        "w": 1360
+      },
+      "pieces": [
+        {
+          "id": "store",
+          "use": "ethan-frome/settings/brick-store",
+          "x": 300,
+          "y": 1450,
+          "sign": "Eady's Store"
+        },
+        {
+          "id": "bakery",
+          "use": "stock/settings/bakery",
+          "x": 720,
+          "y": 1450,
+          "sign": "Mattie's Bread",
+          "flip": true
+        },
+        {
+          "use": "stock/settings/shop-door",
+          "x": 750,
+          "y": 1450,
+          "flip": true
+        },
+        {
+          "id": "cafe",
+          "use": "stock/settings/cafe-front",
+          "x": 1140,
+          "y": 1450,
+          "sign": "The Blue Cup"
+        },
+        {
+          "use": "stock/settings/shop-door",
+          "x": 1155,
+          "y": 1450
+        }
+      ],
+      "actors": {
+        "meg": {
+          "use": "stock/cast/meg-the-farmer"
+        }
+      },
+      "start": {
+        "meg": [
+          600,
+          1590
+        ]
+      },
+      "actions": [
+        {
+          "actor": "meg",
+          "verb": "stand",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "long",
+      "place": "street",
+      "camera": {
+        "x": 250,
+        "y": 1080,
+        "w": 760
+      },
+      "pieces": [
+        {
+          "id": "grocer",
+          "use": "stock/settings/grocer-s-shop",
+          "x": 300,
+          "y": 1450,
+          "sign": "The Starkfield Grocery Co."
+        }
+      ],
+      "actors": {
+        "jo": {
+          "use": "stock/cast/jo-the-parent"
+        }
+      },
+      "start": {
+        "jo": [
+          900,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "jo",
+          "verb": "stand",
+          "seconds": 3
+        }
+      ]
+    }
+  ]
+}

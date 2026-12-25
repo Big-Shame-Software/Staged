@@ -19,7 +19,7 @@ public final class HouseReel {
     static let topKeys = ["format", "title", "credit", "needs", "catalogue", "places", "scenes", "opening", "notes", "rights"]
     static let placeKeys = ["frame", "time", "env", "room", "rain", "snowfall"]
     static let sceneKeys = ["id", "title", "place", "time", "camera", "pieces", "actors", "start", "actions", "card", "captions", "shots", "marks"]
-    public static let pieceKeys = ["id", "use", "x", "y", "scale", "flip", "variant", "glow", "layer", "on", "sink", "skip", "solid", "lean", "head", "far"]
+    public static let pieceKeys = ["id", "use", "x", "y", "scale", "flip", "variant", "glow", "layer", "on", "sink", "skip", "solid", "lean", "head", "far", "sign"]
     public static let actorKeys = ["use", "scale", "variant", "head", "glow", "layer", "holds", "far", "driver"]
     public static let holdKeys = ["use", "hand", "glow"]
     public static let startKeys = ["on", "x"]
@@ -1099,7 +1099,28 @@ extension HouseReel {
                 } else { problem("\(label): head must be a block of fields on a person; it is ignored") }
             }
             if !bad.isEmpty { problem("\(label): bad \(bad.joined(separator: ", ")); it is left out"); return nil }
+            if !actor, let sv = d["sign"] { sign(sv, r, scale: num(out["scale"]) ?? 1, label: label, into: &out) }
             return (out, r)
+        }
+
+        /// A piece's words (FORMAT-2 §17.2, SG1): kept when they can be lettered; otherwise reported and not drawn.
+        mutating func sign(_ v: Any, _ r: HouseRecipe, scale: CGFloat, label: String, into out: inout [String: Any]) {
+            let got = HouseSign.read(v, boards: r.signBoards)
+            if !got.problems.isEmpty {
+                for p in got.problems { problem("\(label): \(p); it is not drawn") }
+                return
+            }
+            out["sign"] = v
+            guard let boards = r.signBoards else { return }
+            if !got.words.contains(where: { $0 != nil }) { note("\(label): every sign board is left blank") }
+            for (i, w) in got.words.enumerated() {
+                guard let w else { continue }
+                let cap = HouseSign.size(characters: w.unicodeScalars.count, box: boards[i].box).size * HouseSign.capRatio * scale
+                if cap < HouseSign.readableCap {
+                    let at = boards.count > 1 ? "sign board \(i + 1)" : "sign"
+                    note("\(label): \(at)'s capitals are \(String(format: "%.1f", Double(cap))) units tall in the scene; it may not read")
+                }
+            }
         }
 
         /// A held prop, read; nil (reported) when it cannot be held.

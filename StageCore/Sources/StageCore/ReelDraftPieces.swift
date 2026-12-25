@@ -22,11 +22,14 @@ extension ReelDraft {
         /// The keys it has that the inspector doesn't show (`skip`, `head`, `far`, or a key the format doesn't have),
         /// in file order: kept as written.
         public let keptKeys: [String]
+        /// Its sign's words board by board (FORMAT-2 §17.2): a string is the first board's; a list's strings in order.
+        /// Empty when it has no `sign`, or one that isn't words (that one is replaced by an edit).
+        public var sign: [String] = []
     }
 
     /// The piece fields the inspector shows and edits (HouseReel.pieceKeys, less `skip`, `head` and `far`, which are
     /// kept as written: `skip` is a list of build steps, `head` a person's head, and `far` changes nothing in 1.0).
-    public static let shownPieceKeys = ["id", "use", "x", "y", "scale", "flip", "variant", "glow", "layer", "on", "sink", "solid", "lean"]
+    public static let shownPieceKeys = ["id", "use", "x", "y", "scale", "flip", "variant", "glow", "layer", "on", "sink", "solid", "lean", "sign"]
 
     static func piecesPath(_ scene: Int) -> [ReelSource.Step] { scenePath(scene) + [.key("pieces")] }
     static func piecePath(_ scene: Int, _ k: Int) -> [ReelSource.Step] { piecesPath(scene) + [.index(k)] }
@@ -51,10 +54,33 @@ extension ReelDraft {
         return Piece(index: index, isObject: n.members != nil, use: n["use"]?.string, id: n["id"]?.string,
                      x: d("x"), y: d("y"), scale: d("scale"), layer: d("layer"), lean: d("lean"), sink: d("sink"),
                      flip: b("flip"), glow: b("glow"), solid: b("solid"), variant: n["variant"]?.string, on: n["on"]?.string,
-                     keptKeys: kept)
+                     keptKeys: kept, sign: signWords(n["sign"]))
+    }
+
+    static func signWords(_ n: ReelSource.Node?) -> [String] {
+        guard let n else { return [] }
+        if let s = n.string { return [s] }
+        guard let es = n.elements else { return [] }
+        let words = es.compactMap { $0.value.string }
+        return words.count == es.count ? words : []
     }
 
     // MARK: edits (each returns false, changing nothing, when it can't be done)
+
+    /// Gives piece k of scene i its sign's words, board by board (SG1, FORMAT-2 §17.2). Blank boards at the end are
+    /// dropped; one board's words are written as a string, more as a list (`""` for a blank board between); no words
+    /// remove the key. The words are written as typed: the check reports any it can't letter.
+    @discardableResult
+    public mutating func setSign(_ scene: Int, _ k: Int, _ words: [String]) -> Bool {
+        guard let p = piece(scene, k), p.isObject else { return false }
+        var w = words
+        while let last = w.last, last.isEmpty { w.removeLast() }
+        let path = Self.piecePath(scene, k)
+        if w.isEmpty { return source.node(at: path + [.key("sign")]) != nil && source.remove("sign", in: path) }
+        let v: ReelSource.Value = w.count == 1 ? .string(w[0]) : .array(w.map { .string($0) })
+        if let old = source.node(at: path + [.key("sign")]), old == source.node(v, depth: path.count + 1) { return false }
+        return setRaw(scene, k, "sign", v)
+    }
 
     /// Adds a piece to the end of scene i's `pieces` (drawn over the others at the same depth) and returns its index.
     /// It is written as `{ "use": …, "x": …, "y": … }`, laid out like the piece before it; a scene with no list gets one.

@@ -1,0 +1,210 @@
+{
+  "format": "staging/2",
+  "title": "House reel: SG1 signs",
+  "credit": "A test reel from the signs test catalogue: Main Street's three shop fronts with their names lettered on their boards, by day and by night, a long name at its smallest size, two boards, a black board and a lettered van (SG1).",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "street": {
+      "frame": "street",
+      "time": "day"
+    },
+    "street-night": {
+      "frame": "street",
+      "time": "night"
+    }
+  },
+  "scenes": [
+    {
+      "id": "names",
+      "place": "street",
+      "camera": {
+        "x": 250,
+        "y": 1010,
+        "w": 1360
+      },
+      "pieces": [
+        {
+          "id": "grocer",
+          "use": "stock/settings/grocer-s-shop",
+          "x": 300,
+          "y": 1450,
+          "sign": "Hartley's Grocer"
+        },
+        {
+          "use": "stock/settings/shop-door-open",
+          "x": 330,
+          "y": 1450
+        },
+        {
+          "id": "bakery",
+          "use": "stock/settings/bakery",
+          "x": 720,
+          "y": 1450,
+          "sign": "Eady's"
+        },
+        {
+          "use": "stock/settings/shop-door",
+          "x": 1020,
+          "y": 1450
+        },
+        {
+          "id": "cafe",
+          "use": "stock/settings/cafe-front",
+          "x": 1140,
+          "y": 1450,
+          "sign": "The Blue Cup"
+        },
+        {
+          "use": "stock/settings/shop-door",
+          "x": 1155,
+          "y": 1450
+        }
+      ],
+      "actors": {
+        "ray": {
+          "use": "stock/cast/ray-the-shopkeeper"
+        }
+      },
+      "start": {
+        "ray": [
+          390,
+          1585
+        ]
+      },
+      "actions": [
+        {
+          "actor": "ray",
+          "verb": "walk",
+          "to": [
+            900,
+            1585
+          ],
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "place": "street-night",
+      "camera": {
+        "x": 250,
+        "y": 1010,
+        "w": 1360
+      },
+      "pieces": [
+        {
+          "id": "store",
+          "use": "ethan-frome/settings/brick-store",
+          "x": 300,
+          "y": 1450,
+          "sign": "Eady's Store"
+        },
+        {
+          "id": "bakery",
+          "use": "stock/settings/bakery",
+          "x": 720,
+          "y": 1450,
+          "flip": true,
+          "sign": "Mattie's Bread"
+        },
+        {
+          "id": "late",
+          "use": "sg1/settings/black-board",
+          "x": 1140,
+          "y": 1450,
+          "sign": "Open Late"
+        }
+      ],
+      "actors": {
+        "meg": {
+          "use": "stock/cast/meg-the-farmer"
+        }
+      },
+      "start": {
+        "meg": [
+          600,
+          1590
+        ]
+      },
+      "actions": [
+        {
+          "actor": "meg",
+          "verb": "stand",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "long",
+      "place": "street",
+      "camera": {
+        "x": 250,
+        "y": 1010,
+        "w": 1360
+      },
+      "pieces": [
+        {
+          "id": "grocer",
+          "use": "stock/settings/grocer-s-shop",
+          "x": 300,
+          "y": 1450,
+          "sign": "The Starkfield Grocery Co."
+        },
+        {
+          "id": "two",
+          "use": "sg1/settings/two-boards",
+          "x": 720,
+          "y": 1450,
+          "sign": [
+            "Corbury Bakery",
+            "Fresh"
+          ]
+        },
+        {
+          "id": "cafe",
+          "use": "stock/settings/cafe-front",
+          "x": 1140,
+          "y": 1450,
+          "lean": 4,
+          "sign": "Café Ruth"
+        },
+        {
+          "id": "van",
+          "use": "sg1/settings/signed-van",
+          "x": 1250,
+          "y": 1640,
+          "flip": true,
+          "layer": 1,
+          "sign": "Frome & Sons"
+        },
+        {
+          "id": "van2",
+          "use": "sg1/settings/signed-van",
+          "x": 550,
+          "y": 1660,
+          "layer": 1,
+          "sign": "Frome & Sons"
+        }
+      ],
+      "actions": [
+        {
+          "actor": "jo",
+          "verb": "stand",
+          "seconds": 3
+        }
+      ],
+      "actors": {
+        "jo": {
+          "use": "stock/cast/jo-the-parent"
+        }
+      },
+      "start": {
+        "jo": [
+          1000,
+          1600
+        ]
+      }
+    }
+  ]
+}

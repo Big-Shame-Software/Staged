@@ -131,6 +131,7 @@ The **Inspector** shows the chosen piece's drawing and its catalogue id, and the
 | Field | What it sets |
 |---|---|
 | **Name** | the piece's `id`, which actors and the camera use |
+| **Sign** | the words on its sign board, when the drawing has one (in house stock, the grocer's shop, the bakery and the café front). A drawing with more boards shows **Sign 2** and so on. The words are kept when you press Return or leave the field. Clear the field for a blank board |
 | **Look** | its `variant`: the drawing's own variants, such as a lamp post's `LIT` or a television's `ON` |
 | **X**, **Y** | where it is |
 | **Band** | a menu that moves it to a band |

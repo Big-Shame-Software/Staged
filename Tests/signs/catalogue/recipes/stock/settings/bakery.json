@@ -1,0 +1,429 @@
+{
+ "format": "house-recipe/1",
+ "name": "Bakery",
+ "kind": "building",
+ "moves_by": "still",
+ "body_colour": "#d0a060",
+ "canvas": [
+  1000,
+  1000
+ ],
+ "ground": 980,
+ "units": "staged (a grown-up is about 115)",
+ "size": {
+  "w": 400,
+  "h": 415
+ },
+ "variants": [],
+ "pieces": [
+  {
+   "id": "block",
+   "name": "straight block",
+   "path": "M0 0H100V100H0Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "step-hs10",
+   "name": "two-step block",
+   "path": "M0 100V50H25V0H75V50H100V100Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "frame-hs10",
+   "name": "square-corner frame",
+   "path": "M0 0H100V100H0ZM1.666667 10V90H98.333333V10Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "clip",
+   "name": "clipped sill",
+   "path": "M0 0H100L97 100H3Z",
+   "fill": true,
+   "stroke_width": 0
+  },
+  {
+   "id": "loaf",
+   "name": "rounded hump",
+   "path": "M0 100V68C0 22 20 0 50 0C80 0 100 22 100 68V100Z",
+   "fill": true,
+   "stroke_width": 0
+  }
+ ],
+ "steps": [
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 300,
+     "y": 610,
+     "w": 400,
+     "h": 370,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 795
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 332,
+     "y": 595,
+     "w": 336,
+     "h": 15,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 602.5
+     }
+    },
+    {
+     "piece": "step-hs10",
+     "x": 382,
+     "y": 565,
+     "w": 236,
+     "h": 30,
+     "rotate": 0,
+     "colour": "body",
+     "part": "body",
+     "pivot": {
+      "x": 500,
+      "y": 580
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 330,
+     "y": 800,
+     "w": 240,
+     "h": 130,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 450,
+      "y": 865
+     }
+    },
+    {
+     "piece": "block",
+     "x": 600,
+     "y": 840,
+     "w": 70,
+     "h": 140,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 635,
+      "y": 910
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "frame-hs10",
+     "x": 320,
+     "y": 690,
+     "w": 360,
+     "h": 60,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 500,
+      "y": 720
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "clip",
+     "x": 322,
+     "y": 934,
+     "w": 256,
+     "h": 8,
+     "rotate": 0,
+     "colour": "black",
+     "part": "detail",
+     "pivot": {
+      "x": 450,
+      "y": 938
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 447,
+     "y": 800,
+     "w": 6,
+     "h": 130,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 450,
+      "y": 865
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "block",
+     "x": 336,
+     "y": 851,
+     "w": 228,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 450,
+      "y": 854
+     }
+    },
+    {
+     "piece": "block",
+     "x": 336,
+     "y": 911,
+     "w": 228,
+     "h": 6,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 450,
+      "y": 914
+     }
+    }
+   ]
+  },
+  {
+   "variant": false,
+   "label": "",
+   "add": [
+    {
+     "piece": "loaf",
+     "x": 341,
+     "y": 833,
+     "w": 29,
+     "h": 18,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 355.5,
+      "y": 842
+     }
+    },
+    {
+     "piece": "loaf",
+     "x": 376,
+     "y": 830,
+     "w": 31,
+     "h": 21,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 391.5,
+      "y": 840.5
+     }
+    },
+    {
+     "piece": "loaf",
+     "x": 414,
+     "y": 834,
+     "w": 26,
+     "h": 17,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 427,
+      "y": 842.5
+     }
+    },
+    {
+     "piece": "loaf",
+     "x": 460,
+     "y": 832,
+     "w": 30,
+     "h": 19,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 475,
+      "y": 841.5
+     }
+    },
+    {
+     "piece": "loaf",
+     "x": 496,
+     "y": 834,
+     "w": 27,
+     "h": 17,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 509.5,
+      "y": 842.5
+     }
+    },
+    {
+     "piece": "loaf",
+     "x": 529,
+     "y": 831,
+     "w": 30,
+     "h": 20,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 544,
+      "y": 841
+     }
+    },
+    {
+     "piece": "loaf",
+     "x": 341,
+     "y": 890,
+     "w": 32,
+     "h": 21,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 357,
+      "y": 900.5
+     }
+    },
+    {
+     "piece": "loaf",
+     "x": 380,
+     "y": 894,
+     "w": 26,
+     "h": 17,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 393,
+      "y": 902.5
+     }
+    },
+    {
+     "piece": "loaf",
+     "x": 413,
+     "y": 892,
+     "w": 28,
+     "h": 19,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 427,
+      "y": 901.5
+     }
+    },
+    {
+     "piece": "loaf",
+     "x": 460,
+     "y": 893,
+     "w": 28,
+     "h": 18,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 474,
+      "y": 902
+     }
+    },
+    {
+     "piece": "loaf",
+     "x": 494,
+     "y": 890,
+     "w": 32,
+     "h": 21,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 510,
+      "y": 900.5
+     }
+    },
+    {
+     "piece": "loaf",
+     "x": 533,
+     "y": 894,
+     "w": 26,
+     "h": 17,
+     "rotate": 0,
+     "colour": "body",
+     "part": "detail",
+     "pivot": {
+      "x": 546,
+      "y": 902.5
+     }
+    }
+   ]
+  }
+ ],
+ "sign": {
+  "boards": [
+   {
+    "box": [
+     326,
+     696,
+     348,
+     48
+    ],
+    "colour": "body"
+   }
+  ]
+ },
+ "source": {
+  "derived": "Tests/house stock/settings/bakery with the sign block HouseStyle is to add (FORMAT-2 §17, SG1)"
+ }
+}

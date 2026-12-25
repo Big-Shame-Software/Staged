@@ -253,6 +253,8 @@ public struct HouseRecipe {
     /// A slope's line (SL1, D-0068): `"slope": { "line": [[x, y], …] }` in canvas units along the surface, top first,
     /// 2 to 16 points. Read on any kind; nil when the drawing has none.
     public let slope: [CGPoint]?
+    /// Sign boards (FORMAT-2 §17.1, SG1, D-0072): where a reel's words go. Read on any kind; nil when it has none.
+    public let signBoards: [HouseSignBoard]?
 
     public var isVehicle: Bool { kind == "vehicle" }
     /// Whether the drawing can `drive`: a vehicle that rolls, or one that doesn't say how it moves but has wheels.
@@ -363,6 +365,8 @@ public struct HouseRecipe {
                 return CGPoint(x: try number(a[0], "slope line"), y: try number(a[1], "slope line"))
             }
         } else { slope = nil }
+        let cv2 = canvas
+        if let sg = o["sign"] { signBoards = try HouseSign.boards(json: sg, canvas: cv2) } else { signBoards = nil }
     }
 }
 

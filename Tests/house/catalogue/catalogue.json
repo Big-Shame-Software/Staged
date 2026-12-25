@@ -1,6 +1,6 @@
 {
  "format": "house-catalogue/1",
- "built": "2026-12-24T12:03:31-07:00",
+ "built": "2026-12-24T17:25:00-07:00",
  "about": "Every drawing in use in the house style, one self-contained recipe each; see FORMAT.md. Exported for Staged; productions with their own licence are not included.",
  "productions": [
   {
@@ -3774,7 +3774,7 @@
   },
   {
    "id": "stock",
-   "scenes": 21,
+   "scenes": 22,
    "drawings": [
     {
      "name": "Robin the grown-up",
@@ -3853,7 +3853,8 @@
       "home-kitchen",
       "home-living",
       "main-shop",
-      "main-street-day"
+      "main-street-day",
+      "main-street-names"
      ],
      "status": "approved"
     },
@@ -3892,7 +3893,8 @@
       "home-front-day",
       "home-kitchen",
       "home-living",
-      "main-street-day"
+      "main-street-day",
+      "main-street-names"
      ],
      "status": "approved"
     },
@@ -3926,7 +3928,8 @@
      "used_in": [
       "home-grandparents",
       "main-church",
-      "main-street-day"
+      "main-street-day",
+      "main-street-names"
      ],
      "status": "approved"
     },
@@ -3942,7 +3945,8 @@
      "variants": [],
      "used_in": [
       "main-shop",
-      "main-street-day"
+      "main-street-day",
+      "main-street-names"
      ],
      "status": "approved"
     },
@@ -3974,7 +3978,8 @@
      "variants": [],
      "used_in": [
       "main-cafe",
-      "main-street-day"
+      "main-street-day",
+      "main-street-names"
      ],
      "status": "approved"
     },
@@ -4153,6 +4158,7 @@
      ],
      "used_in": [
       "main-street-day",
+      "main-street-names",
       "street-furniture"
      ],
      "status": "approved"
@@ -4386,7 +4392,8 @@
      },
      "variants": [],
      "used_in": [
-      "main-street-day"
+      "main-street-day",
+      "main-street-names"
      ],
      "status": "approved"
     },
@@ -4401,7 +4408,8 @@
      },
      "variants": [],
      "used_in": [
-      "main-street-day"
+      "main-street-day",
+      "main-street-names"
      ],
      "status": "approved"
     },
@@ -4416,7 +4424,8 @@
      },
      "variants": [],
      "used_in": [
-      "main-street-day"
+      "main-street-day",
+      "main-street-names"
      ],
      "status": "approved"
     },
@@ -4431,7 +4440,8 @@
      },
      "variants": [],
      "used_in": [
-      "main-street-day"
+      "main-street-day",
+      "main-street-names"
      ],
      "status": "approved"
     },
@@ -4446,7 +4456,8 @@
      },
      "variants": [],
      "used_in": [
-      "main-street-day"
+      "main-street-day",
+      "main-street-names"
      ],
      "status": "approved"
     },

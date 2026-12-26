@@ -1946,3 +1946,43 @@ Made by: lead (Staged Coding, chunk SW1); built by implementation-specialist (So
 - `StageRender --check`: `sw1-sink`, `sw1-swim` and `sw1-look` ok, no problems.
 - An independent review (Sonnet, read-only): no critical or high; findings fixed or recorded above.
 - Deck `sw1-water-2026-12-26`: both looks **accepted**, no notes (clips from `StageRender --export-video`). The player window itself was not yet seen (SW1's hand-back).
+
+## D-0081 — Automated release checks: a runner beside the gate, a check copy with its own bundle id, `--isolated` (AC1)
+
+Date: 2026-12-26
+Status: Implemented
+Approval: User-approved (works, 2026-12-26): built, the gate passes, and the runner ran on the real apps with the owner's files proved unchanged (Verified). Not seen: the refusal when a Staged app is running
+Made by: lead (Staged Coding, chunk AC1), from the research and the PM's brief (`AUTOCHECK-RESEARCH.md`, `AC1-BRIEF.md`)
+
+**Decision:** The machine part of the manual release checks runs from its own script, `scripts/release-checks.sh --release <app> --debug <app> [--network] [--only <id>] [--out <folder>]`, not from the gate.
+- **Isolation by a check bundle id.** Every app run is a copy in scratch, with `CFBundleIdentifier` set to `io.github.big-shame-software.Staged.check` and ad hoc re-signed. Its preferences, caches and saved window state are its own. The runner refuses to start if it can't make the copy, if a gate is running, or if another check copy is running. It deletes the check domain, its saved state, its caches and the copy at the end. Debug runs always get `--isolated --store <scratch>` and `-ApplePersistenceIgnoreState YES`. The runner checksums the owner's preferences file, the domain as `defaults export` serves it, and every entry and file's bytes in `Application Support/Staged`, before and after; any difference fails the run, whatever the checks said.
+- **`--isolated`** (Debug only) is belt and braces on top of the bundle id. It sets `Remembered.muted`, and routes the writes that went round `Remembered`:
+  1. the reading speed (`Player.setReadingSpeed`) now saves through `Remembered.set`;
+  2. keep speed: Settings' toggle and the self-test go through `Remembered.setKeepSpeed`, which keeps a muted run's change for that run only (the self-test used to write the owner's setting and then delete it);
+  3. the sidebar's width (`@AppStorage`) keeps a muted run's drag for that run only;
+  4. AppKit's and SwiftUI's window-frame autosave and window restoration are switched off on every window as it updates (`Remembered.isolateWindows`); the Catalogue and Get More Reels windows set no autosave name;
+  5. recent documents are not noted;
+  6. the Debug reading test saves into `--store`, not the real `Application Support/Staged/Reading Test`.
+
+  `--isolated` without `--store` quits at launch (exit 2). In a normal run every one of these behaves as before. Items 1 to 3 also apply in the runs that were already muted (`--selftest`, `--ax-dump`, `--end-probe`), which is what `muted` already promised.
+- **Check 7 and the guard** are `scripts/check-product.sh <app>`: version, build and copyright equal `project.yml`'s, the N©! line, `Packs/`, `catalogue/` and `productions/` present, `codesign --verify --deep --strict`, and none of seven Debug hook strings anywhere in the bundle. `release-build.sh` runs it after `check-bundled.sh` (one line). The hook strings are all longer than 15 bytes: Swift keeps shorter strings inside the code, where no search finds them.
+- **The log reader** is `EndProbeLog` in StageCore, with tests, and a small `ReleaseCheck` executable in the StageCore package that the runner builds. It ticks nothing.
+- **The report.** `report.md` and `results.json` in the scratch folder, with every log and still kept; the last line says how many passed and which checks still need the owner. It never ticks a box in `docs/manual-checks.md`.
+
+**Why:** the owner's hour of manual checks can mostly be done by the app's existing Debug hooks. Debug and Release share one bundle id and one preferences file, and the pack store isn't bundle-id based, so a check run must never use the real id or the real store. The gate runs in worktrees, sometimes two at once, and must stay fast and windowless; these checks take the screen.
+**Alternatives:** a gate step (fights over the screen, slows every chunk); XCUITest (a new target, a signed runner, permission prompts); a separate macOS user or a VM (heavy, the owner's grants don't carry); `-NSUserDefaults` arguments (writes still reach the shared file); `--isolated` alone without the bundle id (AppKit's own keys, such as the panels', can't be routed: BACKLOG `isolated-appkit-keys`); the log reader in the shell (no tests).
+**Consequences:**
+- AC2 to AC6 add their checks to the runner and `ReleaseCheck` (BACKLOG `ac2-pure-checks` to `ac6-release-layer-deck`). Docs last, after AC6.
+- The StageCore package gains an executable target; nothing ships it.
+- `release-build.sh` fails a Release product that carries a Debug hook string.
+- **`--isolated` goes last** on the command line, or before another flag: AppKit reads `-name value` pairs from the arguments, and `--isolated --store <folder>` left the folder on its own to be opened as a file, so the player's picture never drew. Found in AC1's first run, by experiment; the runner puts it last.
+- **The probe can't read the controls** of an app started from a shell (the Play button and scrub bar log "-"), with or without `--isolated`. The reader then checks the clock only, and says so in its verdict.
+- The guard samples seven long hook strings; the short ones (`--end-probe`, `--isolated`, `--window-shot`) rest on `#if DEBUG` alone. A sample, not a proof.
+**Verified:**
+- `scripts/gate.sh` on the final tree: 735 passed (base 722), 0 failed; parity 744 of 744; BUILD SUCCEEDED; check-export PASS; Help current; gate: PASS.
+- `EndProbeLogTests` (13), including a real log from the run below.
+- `check-product.sh`: PASS on this tree's Release build (made by `release-build.sh`'s new line, from a copy pointed at scratch so R11's candidate in `/Users/Shared/bss-release` was not touched); PASS on R11's 1.1.0 (4) product with R11's `project.yml`, FAIL (version, build) with this tree's; FAIL on that product with a planted `--export-video-to` (re-signed, so only the guard fails); FAIL on the Debug build, all seven strings found in `Staged.debug.dylib`.
+- `release-checks.sh` (full, `--only 7`, `--only plan9-end`): 2 of 2, 1 of 1, 1 of 1 passed; isolation pass each time. Plan 9's trailer stopped at 77.70 s of 77.70 s; the window shot shows Play and 78 / 78 s. The isolated copy left no keys in its own domain. The owner's preferences file, defaults domain and Application Support/Staged had the same SHA-256 before the first run and after the last, by the runner's checksums and by separate ones.
+- Refusals seen: a scratch folder inside the repository (nothing made); `--isolated` without `--store` (the app exits 2).
+- An independent review (Sonnet, read-only): one high (bash 3.2's empty arrays under `set -u`, already found and fixed), three medium (a running Staged, overlapping runs, `swift build` in the repo) and lows; fixed, or answered in AC1's hand-back.
+- Not seen: the refusal when a Staged app is running; a run with the owner's real Staged open.

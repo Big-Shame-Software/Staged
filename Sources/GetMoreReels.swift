@@ -41,7 +41,7 @@ import StageCore
             w.title = "Get More Reels"
             w.isReleasedWhenClosed = false
             w.setContentSize(NSSize(width: 640, height: 480))
-            w.setFrameAutosaveName("GetMoreReels")
+            if !Remembered.isolated { w.setFrameAutosaveName("GetMoreReels") }   // AC1: no saved frame in an isolated run
             w.identifier = NSUserInterfaceItemIdentifier("get-more-reels")
             w.delegate = closer
             if w.frame.origin == .zero { w.center() }

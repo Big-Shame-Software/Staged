@@ -66,6 +66,7 @@ struct StagedApp: App {
             }
         }
         #if DEBUG
+        Remembered.isolateWindows()                         // `--isolated` (AC1): before any window, and quits without --store
         if CommandLine.arguments.contains("--ax-dump") { AXDump.start() }
         else if CommandLine.arguments.contains("--selftest") { SelfTest.start() }
         else if CommandLine.arguments.contains("--end-probe") { EndProbe.start() }
@@ -172,8 +173,16 @@ struct PlaybackCommands: Commands {
 
 /// Settings (⌘,): the reading speed (Standard by default) and keeping the playback speed (off by default).
 struct SettingsView: View {
-    @AppStorage(keepSpeedKey) private var keepSpeed = false
+    @AppStorage(keepSpeedKey) private var savedKeepSpeed = false
+    @State private var sessionKeepSpeed = Remembered.sessionKeepSpeed   // set only in a muted run (AC1)
     @ObservedObject private var reading = player
+
+    /// The setting as shown: saved as before in a normal run; for this run only in a muted one (`Remembered.setKeepSpeed`).
+    private var keepSpeed: Binding<Bool> {
+        Binding(get: { sessionKeepSpeed ?? savedKeepSpeed }, set: { v in
+            if Remembered.muted { Remembered.setKeepSpeed(v); sessionKeepSpeed = v } else { savedKeepSpeed = v }
+        })
+    }
 
     var body: some View {
         Form {
@@ -187,7 +196,7 @@ struct SettingsView: View {
                 .accessibilityIdentifier("settings.stepThrough")
             Text("Each title card, balloon and caption waits for you to press Space before the next. What moves between the words plays on its own.")
                 .font(.caption).foregroundStyle(.secondary)
-            Toggle("Keep playback speed when switching reels", isOn: $keepSpeed)
+            Toggle("Keep playback speed when switching reels", isOn: keepSpeed)
                 .accessibilityIdentifier("settings.keepSpeed")
         }
         .padding(20)
@@ -518,7 +527,7 @@ final class Player: ObservableObject {
         case "close": shot = .close
         default: shot = nil
         }
-        if UserDefaults.standard.bool(forKey: keepSpeedKey) {
+        if Remembered.keepSpeed {
             let s = UserDefaults.standard.double(forKey: Remembered.speedKey)
             if [0.5, 1, 2, 4].contains(s) { speed = s }
         }
@@ -603,7 +612,7 @@ final class Player: ObservableObject {
         let path = url.standardizedFileURL.path
         if let existing = entries.first(where: { $0.path == path && !$0.missing }) {
             guard open(existing, source) else { return }     // it has set its message; the current reel stays
-            if !existing.appOwned { NSDocumentController.shared.noteNewRecentDocumentURL(url) }   // the app's own reels are not "recent"
+            if !existing.appOwned, !Remembered.isolated { NSDocumentController.shared.noteNewRecentDocumentURL(url) }   // the app's own reels are not "recent"
             refreshRecents()
             return
         }
@@ -621,7 +630,7 @@ final class Player: ObservableObject {
         entries.append(entry)
         saveOpenedRecords()
         open(entry, source)
-        NSDocumentController.shared.noteNewRecentDocumentURL(url)
+        if !Remembered.isolated { NSDocumentController.shared.noteNewRecentDocumentURL(url) }   // AC1: not in an isolated run
         refreshRecents()
         message = nil                                       // a good open clears an earlier message that is still waiting
     }
@@ -671,7 +680,7 @@ final class Player: ObservableObject {
             report(error, path: e.path, source)
             return false
         }
-        let keep = UserDefaults.standard.bool(forKey: keepSpeedKey)
+        let keep = Remembered.keepSpeed
         names = ids
         titles = ids.indices.map { StageRunner.title(sceneIndex: $0) }
         timeline = StageRunner.timeline(speed: readingSpeed)   // at Standard, each scene's own length (at least 1 s)
@@ -825,7 +834,7 @@ final class Player: ObservableObject {
         let before = clock.time(at: date)
         var after = current == nil || timeline.count == 0 ? 0 : StageRunner.reelTime(before, from: readingSpeed, to: r)
         readingSpeed = r
-        UserDefaults.standard.set(r.rawValue, forKey: Remembered.readingSpeedKey)
+        Remembered.set(r.rawValue, Remembered.readingSpeedKey)   // muted runs keep it for this run only (AC1)
         if current != nil, timeline.count > 0 {
             timeline = StageRunner.timeline(speed: r)
             holds = StageRunner.stepHolds(speed: r)
@@ -979,8 +988,14 @@ struct WindowFrameKeeper: NSViewRepresentable {
 struct PlayerView: View {
     @Environment(\.displayScale) private var displayScale
     @ObservedObject var player: Player
-    @AppStorage(Remembered.sidebarKey) private var sidebarWidth: Double = 220
+    @AppStorage(Remembered.sidebarKey) private var savedSidebarWidth: Double = 220
+    @State private var sessionSidebarWidth: Double? = nil      // set only in a muted run (AC1): not saved
     @State private var dragStart: Double? = nil
+
+    private var sidebarWidth: Double { sessionSidebarWidth ?? savedSidebarWidth }
+    private func setSidebarWidth(_ w: Double) {
+        if Remembered.muted { sessionSidebarWidth = w } else { savedSidebarWidth = w }
+    }
 
     /// The line between the sidebar and the picture. Dragging it changes the sidebar's width, kept for the next launch.
     private var sidebarDivider: some View {
@@ -995,7 +1010,7 @@ struct PlayerView: View {
                     .onChanged { v in
                         let start = dragStart ?? sidebarWidth
                         dragStart = start
-                        sidebarWidth = min(max(start + v.translation.width, 180), 380)
+                        setSidebarWidth(min(max(start + v.translation.width, 180), 380))
                     }
                     .onEnded { _ in dragStart = nil }
             )
@@ -1359,7 +1374,7 @@ enum SelfTest {
         let t = player.now(Date())
         let scene = player.timeline.index(at: t) + 1
         let shot = player.shot.map { "\($0)" } ?? "own"
-        debugLog("selftest \(label): reel=\(player.current?.title ?? "-") t=\(String(format: "%.2f", t)) scene=\(scene) shot=\(shot) speed=\(player.speed) playing=\(player.playing) keepSpeed=\(UserDefaults.standard.bool(forKey: keepSpeedKey))")
+        debugLog("selftest \(label): reel=\(player.current?.title ?? "-") t=\(String(format: "%.2f", t)) scene=\(scene) shot=\(shot) speed=\(player.speed) playing=\(player.playing) keepSpeed=\(Remembered.keepSpeed)")
     }
 
     static func start() {
@@ -1380,23 +1395,23 @@ enum SelfTest {
             ("shot close", { player.setShot(.close, "selftest") }),
             ("shot own", { player.setShot(nil, "selftest") }),
         ]
-        // Switching reels, both ways, with the speed setting off and then on. The setting is cleared at the end, so the
-        // owner's default (off) is left as it was.
+        // Switching reels, both ways, with the speed setting off and then on. The run is muted, so the setting changes
+        // for this run only (`Remembered.setKeepSpeed`, AC1) and the owner's saved setting is never touched.
         if let bundled = player.entries.first(where: { $0.bundled }), let test = player.entries.first(where: { $0.section == .test }) {
             steps += [
                 ("setting off: speed 2, scene 3, close shot", {
-                    UserDefaults.standard.set(false, forKey: keepSpeedKey)
+                    Remembered.setKeepSpeed(false)
                     player.setSpeed(2, "selftest"); player.select(scene: 2, "selftest"); player.setShot(.close, "selftest")
                 }),
                 ("setting off: switch to the test reel", { player.open(test, "selftest") }),
                 ("setting off: switch back to the bundled reel", { player.open(bundled, "selftest") }),
                 ("setting on: speed 2, then switch to the test reel", {
-                    UserDefaults.standard.set(true, forKey: keepSpeedKey)
+                    Remembered.setKeepSpeed(true)
                     player.setSpeed(2, "selftest"); player.open(test, "selftest")
                 }),
                 ("setting on: switch back to the bundled reel", { player.open(bundled, "selftest") }),
                 ("setting cleared: back to the default (off), speed 1", {
-                    UserDefaults.standard.removeObject(forKey: keepSpeedKey)
+                    Remembered.setKeepSpeed(nil)
                     player.setSpeed(1, "selftest")
                 }),
             ]
@@ -1511,7 +1526,9 @@ final class ReadingTestModel: ObservableObject {
         let ratios = read.map { $0.seconds / $0.line.formulaSeconds }.sorted()
         summary = ratios.isEmpty ? "No test lines were read."
             : "\(read.count) of \(testCount) lines read. Your median time was \(Int((100 * ratios[ratios.count / 2]).rounded()))% of what the player gives them now."
-        guard !timed.isEmpty, let folder = ReadingTest.folder else { return }
+        // an isolated run (AC1) saves into its own store, never the real Application Support folder
+        let place = Remembered.isolated ? Library.storeRoot?.appendingPathComponent("Reading Test", isDirectory: true) : ReadingTest.folder
+        guard !timed.isEmpty, let folder = place else { return }
         do { saved = try ReadingTest.write(r, to: folder); debugLog("reading test: saved \(saved!.lastPathComponent), complete \(complete)") }
         catch { summary += " The file could not be saved: \(error.localizedDescription)"; debugLog("reading test: save failed: \(error)") }
     }

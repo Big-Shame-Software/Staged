@@ -451,7 +451,7 @@ enum CatalogueWindow {
             w.title = "Catalogue"
             w.isReleasedWhenClosed = false
             w.setContentSize(NSSize(width: 1180, height: 760))
-            w.setFrameAutosaveName("Catalogue")
+            if !Remembered.isolated { w.setFrameAutosaveName("Catalogue") }   // AC1: no saved frame in an isolated run
             w.identifier = NSUserInterfaceItemIdentifier("catalogue")
             if w.frame.origin == .zero { w.center() }
             window = w

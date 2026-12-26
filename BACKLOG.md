@@ -765,3 +765,31 @@ Source: SW1 review (medium finding)
 ## [idea] house-board-from-water: Climbing into a boat from the water shows a moment waist-deep {area: Format, tags: house, look, opened: 2026-12-26}
 A `board` from a swim walks the swimmer to the boat's door at the boat's own ground line, still clipped at the surface, so for the board's time they show waist-deep beside the boat, then vanish inside (`sw1-look`, scene 1, about 1 s). A short lift into the boat would read better. Left for the owner's look.
 Source: SW1, the lead's look at the deck clip
+
+## [task] ac2-pure-checks: Release checks as StageCore tests in the gate (AC2) {area: Release, tags: release, checks, opened: 2026-12-26}
+Checks 1 (every balloon inside the frame, every scene, every length), 2 (the marked lines' horns and ring from the planner), 3 (the opening card's notice, the "until the end of 2037" wording and the red-horns sentence; its dwell at least words ÷ the reading rate), 4 (credits: Street Scene with Elmer Rice and its notice, Plan 9, one entry per house production), 8 (reading-speed maths: Slower longer by the expected factor, the same fraction kept, Standard unchanged) and 14 (the manifest's named Home and Main Street drawings). Ordinary tests, no window; they run in every gate.
+Source: AUTOCHECK-RESEARCH.md "Recommended plan" (AC2); AC1, D-0081
+
+## [task] ac3-player-drivers: Release checks through the player, library and Catalogue (AC3) {area: Release, tags: release, checks, debug, opened: 2026-12-26}
+Checks 1, 2, 6, 9 and 15 through `--end-probe`, the library hooks and `--window-shot`; 5 and 14's Catalogue part through `--ax-dump`; a Debug step-through driver built like `SelfTest` (presses Space and clicks the picture). Each runs in `release-checks.sh` on the isolated Debug copy with `--store <scratch>`. Window shots compare only the stage region, against StageRender, with a tolerance.
+Source: AUTOCHECK-RESEARCH.md (AC3); AC1, D-0081
+
+## [task] ac4-export-checks: Release checks for Export Video and Export as Web Page (AC4) {area: Release, tags: release, checks, export, opened: 2026-12-26}
+Check 10: an AVFoundation checker (H.264, 1920×1080, 30 fps, duration within 0.1 s, one audio track, a sound-level band, black side bars, a balloon frame against StageRender's still, Cancel leaves no file and no temporary folder; timing on the release StageRender, never the Debug app). Check 11: DOM assertions in a headless WKWebView (card text and notice, one chapter per scene, Speed, "About this reel"). The numbers for timing and the sound band come from the first good run, with a margin, written in the check.
+Source: AUTOCHECK-RESEARCH.md (AC4); AC1, D-0081
+
+## [task] ac5-maker-get-more: Release checks for the reel maker and Get More Reels (AC5) {area: Release, tags: release, checks, opened: 2026-12-26}
+Check 13 from RM7's recipe (`--maker-new`, `--maker-add`, `--maker-save-as`, "No problems.", `StageRender --check`, reopened in the player); check 12 from P5's (`--get-more-download ethan-frome --hide-bundled ethan-frome --store <scratch>`, installed folder byte-identical to HouseStyle's). Against a local `--pack-list` in routine runs; against the real list only with `--network`, once per release.
+Source: AUTOCHECK-RESEARCH.md (AC5); AC1, D-0081
+
+## [task] ac6-release-layer-deck: The Release build's menus by System Events, and one deck for the owner (AC6) {area: Release, tags: release, checks, opened: 2026-12-26}
+A System Events script for the Release copy's About panel and menus (File ▸ Export Video…, Playback ▸ Reading Speed), which needs a one-time Accessibility grant from the owner; and `release-checks.sh --deck`, a Lightbox deck of every still and window shot the run took, so the owner looks once. Then the docs: `docs/manual-checks.md` and Help say which parts the machine does (docs last, after AC6).
+Source: AUTOCHECK-RESEARCH.md (AC6); AC1, D-0081
+
+## [idea] isolated-appkit-keys: `--isolated` can't stop AppKit's own keys from the open and save panels {area: App, tags: debug, release, checks, opened: 2026-12-26}
+The open and save panels (Add Reel…, Export Video…'s panel) and a few other AppKit parts write their own keys into the app's defaults domain (for example the last folder). `--isolated` can't route them; only the check copy's own bundle id keeps them out of the owner's file. The checks that open a real panel (AC4 to AC6) must run on the check copy, never on a copy with the real id.
+Source: AC1 audit, D-0081
+
+## [idea] release-build-shared-folder: `release-build.sh` has one product folder for every worktree {area: Release, tags: release, opened: 2026-12-26}
+`release-build.sh` always builds into `/Users/Shared/bss-release/derived`, so a release build in one worktree removes another's product (R11's 1.1.0 candidate sits there now). AC1 tested its `release-build.sh` change on a copy pointed at scratch for that reason. An `--out <folder>` option would let a chunk test without touching the candidate.
+Source: AC1

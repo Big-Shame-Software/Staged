@@ -4,6 +4,7 @@
 #   - builds Release under /Users/Shared/bss-release (outside the home folder), with the prefix maps below, so no source
 #     path or user name is left in the binary; coverage off; ad hoc signing (project.yml); no team;
 #   - stops with the build's own exit status if the build fails (the log is printed);
+#   - checks the product (check-product.sh: release check 7 and no Debug hooks, AC1), then
 #   - ends with bss-check --app on the new product, and stops if the gate fails.
 # Debug builds keep source paths and are never shipped. --clean also removes the derived folder first.
 set -euo pipefail
@@ -49,5 +50,6 @@ if [ ! -d "$APP" ]; then
 fi
 
 "$ROOT/scripts/check-bundled.sh" "$APP"   # every reel in Resources/ must be in the app
+"$ROOT/scripts/check-product.sh" "$APP"   # version, copyright, bundled folders, signature; no Debug hook ships (AC1)
 echo "release-build: gate on $APP"
 "$GATE" "$ROOT" --app "$APP"

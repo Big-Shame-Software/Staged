@@ -3,7 +3,9 @@
 # times a scene and compared with StageRender's stills within the accepted tolerance (scripts/export-stills.swift);
 # and, when the Debug app is built, its export compared byte for byte with StageRender's.
 #   usage: check-export.sh [--keep <folder>] [<pack> [<length>]]
-#          check-export.sh [--keep <folder>] --all        (every bundled pack's trailer, one after another)
+#          check-export.sh [--keep <folder>] --all        (every bundled pack's trailer, one after another, then
+#                                                          Ethan Frome's, the first download (P5), from HouseStyle's
+#                                                          export beside the main checkout when it is there)
 #   <pack> is a bundled pack's name ("Street Scene") or a path to a .stagedreel folder; the default is Plan 9 from
 #   Outer Space. <length> is the reel's file name without .reel; the default is trailer.
 #   --keep <folder> keeps the stills: <folder>/<pack> <length>/{ref,web}/<scene>@<k>.png, StageRender's and WebKit's.
@@ -62,6 +64,14 @@ if [ "$ALL" = 1 ]; then
     for p in "$ROOT"/Resources/Packs/*.stagedreel; do
         check_one "$p" trailer || failed+=("$(basename "$p" .stagedreel)")
     done
+    # the first download (P5): not bundled, so it is drawn from the copy the download file is made from
+    common="$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)"
+    download="$(dirname "${common:-$ROOT/.git}")/../HouseStyle/export/packs/Ethan Frome.stagedreel"
+    if [ -d "$download" ]; then
+        check_one "$download" trailer || failed+=("Ethan Frome (download)")
+    else
+        echo "== Ethan Frome (download): skipped, no HouseStyle export beside the checkout"
+    fi
 else
     check_one "${POS[0]:-Plan 9 from Outer Space}" "${POS[1]:-trailer}" || failed+=("${POS[0]:-Plan 9 from Outer Space}")
 fi

@@ -183,7 +183,7 @@ final class StepThroughTests: XCTestCase {
     func testTheBundledPacksTimelinesAreUnchanged() throws {
         let packs = ReelLengthsTests.repo.appendingPathComponent("Resources/Packs")
         let names = try FileManager.default.contentsOfDirectory(atPath: packs.path).filter { $0.hasSuffix(".stagedreel") }.sorted()
-        XCTAssertEqual(names.count, 3)
+        XCTAssertEqual(names.count, 2)   // Plan 9 and Street Scene (Ethan Frome left the bundle in P5)
         var lengths = 0
         for pack in names {
             for len in ["trailer", "summary", "abridged", "full"] {
@@ -206,6 +206,6 @@ final class StepThroughTests: XCTestCase {
                 lengths += 1
             }
         }
-        XCTAssertEqual(lengths, 12)
+        XCTAssertEqual(lengths, 8)
     }
 }

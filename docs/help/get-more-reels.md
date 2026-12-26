@@ -12,7 +12,7 @@ Written for the next version of Staged (unreleased) on macOS 27.0.1.
 
 Staged can download reels that don't come with the app from a list that Big Shame Software keeps on GitHub. Staged doesn't fetch the list on its own. It asks for it only when you open the window below, and only while that window is open.
 
-The list isn't on GitHub yet, so for now the window says there's no list. When it's up, its first reel will be *Ethan Frome*, which also comes with Staged, so its row will say **Comes with Staged**.
+The list has one reel so far: *Ethan Frome*, from Edith Wharton's 1911 novel, drawn in the house style. It's a 263 KB download in four lengths: **Trailer** (1 min 44 s), **Summary** (8 min 18 s), **Abridged** (54 min 50 s) and **Full** (1 h 8 min 17 s). The characters speak lines from the book, and the narrator's telling shows as captions. Its opening card carries a content warning: "Content warning: this story includes a suicide attempt." The scene cuts away before the sled reaches the tree, and nothing shows the crash.
 
 ## Download a reel
 
@@ -25,6 +25,12 @@ The list isn't on GitHub yet, so for now the window says there's no list. When i
     You should see: a progress bar and **Cancel** on that row, then **Checking…** while Staged checks the file, then **Installed**. The reel is now on your shelf under **Added**, the same as a reel file added with **File ▸ Add Reel…**.
 
 3. Close the window when you're done. Closing it stops any download that's still running.
+
+## Remove a downloaded reel
+
+A downloaded reel is removed like any reel under **Added**: right-click its cover and choose **Remove from Library…** (see [Your library](library.html)). To have it back, download it again.
+
+A reel of your own keeps working without *Ethan Frome*. The house stock drawings it uses come with Staged. The reel maker doesn't offer *Ethan Frome*'s own drawings, such as its people, its farmhouse and its slope. If you wrote one of those into a reel by hand, the scene that uses it can't be drawn until you download *Ethan Frome* again.
 
 ## What the button on a row means
 

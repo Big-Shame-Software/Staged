@@ -139,7 +139,7 @@ final class ReadingSpeedNoteTests: XCTestCase {
             let all = fm.enumerator(at: p, includingPropertiesForKeys: nil)?.allObjects as? [URL] ?? []
             reels += all.filter { $0.pathExtension == "reel" }
         }
-        XCTAssertGreaterThanOrEqual(reels.count, 22, "the ten house productions and the packs' lengths")
+        XCTAssertGreaterThanOrEqual(reels.count, 18, "the ten house productions and the two bundled packs' lengths")
         for u in reels {
             let c = HouseReel.check(u.path)
             XCTAssertEqual(c.problems, [], u.lastPathComponent)

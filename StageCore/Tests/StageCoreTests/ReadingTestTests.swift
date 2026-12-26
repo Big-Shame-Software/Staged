@@ -6,7 +6,7 @@ final class ReadingTestTests: XCTestCase {
     static let packs: [URL] = {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Resources/Packs")
-        return ["Ethan Frome", "Plan 9 from Outer Space", "Street Scene"].map { root.appendingPathComponent("\($0).stagedreel") }
+        return ["Plan 9 from Outer Space", "Street Scene"].map { root.appendingPathComponent("\($0).stagedreel") }
     }()
 
     func testFortyLinesFromEveryBandAndPack() {
@@ -14,9 +14,9 @@ final class ReadingTestTests: XCTestCase {
         XCTAssertEqual(lines.count, 40)
         XCTAssertEqual(Set(lines.map(\.text)).count, 40, "no text twice")
         for b in ReadingTest.bands { XCTAssertEqual(lines.filter { b.contains($0.characters) }.count, 5, "band \(b)") }
-        XCTAssertEqual(Set(lines.map(\.pack)), ["Ethan Frome", "Plan 9 from Outer Space", "Street Scene"])
+        XCTAssertEqual(Set(lines.map(\.pack)), ["Plan 9 from Outer Space", "Street Scene"])
         let captions = lines.filter { $0.kind == "caption" || $0.kind == "sound" }
-        XCTAssertGreaterThanOrEqual(captions.count, 6, "one caption in each band the packs have captions for")
+        XCTAssertGreaterThanOrEqual(captions.count, 4, "one caption in each band the packs have captions for (Street Scene's, since Ethan Frome left the bundle in P5)")
         XCTAssertTrue(captions.allSatisfy { $0.pack != "Plan 9 from Outer Space" }, "Plan 9 has no captions")
         XCTAssertTrue(lines.allSatisfy { $0.characters <= 140 || $0.kind != "balloon" }, "a balloon is one piece of at most 140")
         for l in lines { XCTAssertEqual(l.formulaSeconds, HouseText.readingSeconds(l.text), accuracy: 1e-12) }

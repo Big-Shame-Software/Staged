@@ -4,14 +4,14 @@
 
 Filed under: Graphics, Generative and Fractal
 
-Staged plays reels, one scene at a time: drawn productions with people who walk, sit, drive, climb and talk in speech balloons. A reel can be built from any source: a silent film, a comic, a book, a play, or something you made up. Version 1.0, "City Street", comes with two reels in the house style: *Plan 9 from Outer Space*, and Elmer Rice's 1929 play *Street Scene*. The source since then adds a third, Edith Wharton's 1911 novel *Ethan Frome*; its opening card warns that the story includes a suicide attempt. It is source only: there is no prebuilt download, so build it yourself before you invest any time. It needs macOS 27.0 or later and Xcode 27.2 (the version it was built and tested with; earlier Xcode 27 releases may work but weren't tried).
+Staged plays reels, one scene at a time: drawn productions with people who walk, sit, drive, climb and talk in speech balloons. A reel can be built from any source: a silent film, a comic, a book, a play, or something you made up. Version 1.0, "City Street", comes with two reels in the house style: *Plan 9 from Outer Space*, and Elmer Rice's 1929 play *Street Scene*. The source since then adds **File ▸ Get More Reels…**, whose first download is Edith Wharton's 1911 novel *Ethan Frome*; its opening card warns that the story includes a suicide attempt. It is source only: there is no prebuilt download, so build it yourself before you invest any time. It needs macOS 27.0 or later and Xcode 27.2 (the version it was built and tested with; earlier Xcode 27 releases may work but weren't tried).
 
 *Street Scene* is in the public domain in the United States, and may still be under copyright elsewhere, including the UK and the EU, until the end of 2037. Check its status where you live before you share or show it.
 
 ## What it does
 
 - Opens on a library of reels, each with a cover, and plays the one you choose. A reel can come in up to four lengths (trailer, summary, abridged and full), and says which ones give the ending away.
-- Comes with *Plan 9 from Outer Space*, *Street Scene* and *Ethan Frome* (content warning: a suicide attempt), each in four lengths, a **House stock** sampler, and Staged's own three reels in their older look.
+- Comes with *Plan 9 from Outer Space* and *Street Scene*, each in four lengths, a **House stock** sampler, and Staged's own three reels in their older look. In the source since 1.0, *Ethan Frome* (content warning: a suicide attempt), also in four lengths, is a download from **File ▸ Get More Reels…**.
 - Plays house reels with motion: people walk, sit, take and give things, and climb ladders; cars drive, park and pick people up; a saucer flies and lands; the camera pans. Lines show in speech and thought balloons, with title cards and captions.
 - Marks a bigoted line with red horns on the speaker, and shows a reel's rights notice on its opening card.
 - Shows every drawing that comes with it in **Window ▸ Catalogue**, with the ID to use in a reel of your own.
@@ -32,7 +32,7 @@ cd StageCore && swift test
 ## What it doesn't do yet
 
 - There is no reel maker: you write a reel as a text file, by hand or with a language model, and check it with `StageRender --check`.
-- There is no list of reels to download. Reels come with the app, or you add a reel file you have.
+- Version 1.0 has no list of reels to download: reels come with the app, or you add a reel file you have. The source since then has **File ▸ Get More Reels…**, with one reel so far, *Ethan Frome*.
 - It does not change your files. It reads the reel files you open, and keeps its own copy of a reel file you add.
 - House stock has eight people, but no ladder or flying drawing for reels of your own.
 - It has no sound.

@@ -24,15 +24,14 @@ A warning-triangle symbol and the words "Not from Big Shame Software" under a re
 
 ## What comes with Staged
 
-Seven reels come with Staged:
+Six reels come with Staged:
 
-- **Ethan Frome**, from Edith Wharton's 1911 novel, drawn in the house style, in four lengths: **Trailer**, **Summary**, **Abridged** and **Full**. The characters speak lines from the book, and the narrator's telling shows as captions. Its opening card carries a content warning: "Content warning: this story includes a suicide attempt." The scene cuts away before the sled reaches the tree, and nothing shows the crash.
-- **Plan 9 from Outer Space**, drawn in the house style, in the same four lengths. It's a public-domain film.
+- **Plan 9 from Outer Space**, drawn in the house style, in four lengths: **Trailer**, **Summary**, **Abridged** and **Full**. It's a public-domain film.
 - **Street Scene**, from the 1929 play by Elmer Rice, drawn in the house style, in the same four lengths. The characters speak lines from the play. When someone says something bigoted, two small red horns show on their head, and on their speech balloon, while they say it. Its opening card carries this notice, which Help ▸ Credits also shows: "Adapted from *Street Scene* (1929) by Elmer Rice, which is in the public domain in the United States. It may still be under copyright elsewhere, including the UK and the EU, until the end of 2037. Check its status where you live before you share or show this reel."
 - **House stock**, a short sampler of ordinary drawings that any reel can use: a road, a waterside and a room. It shows the length **Full**.
 - **The Cabin on the Cliff**, **The Last Roll** and **The Window**, Staged's own reels. Each shows the length **Full**.
 
-Every other reel comes as a reel file that you add (see "Add a reel" below). The drawings that the house productions are made from are in the Catalogue window (**Window ▸ Catalogue**).
+*Ethan Frome*, from Edith Wharton's 1911 novel, is a download: choose **File ▸ Get More Reels…** (see [Getting more reels](get-more-reels.html)). Every other reel comes as a reel file that you add (see "Add a reel" below). The drawings that the house productions are made from are in the Catalogue window (**Window ▸ Catalogue**).
 
 ## Play a reel
 

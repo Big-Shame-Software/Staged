@@ -4,6 +4,7 @@ it uploads nothing and makes no release.
 
     python3 scripts/make-pack-list.py "Ethan Frome" --out <folder>
     python3 scripts/make-pack-list.py "Ethan Frome" --out <folder> --base-url file:///<folder>/   # a local list (Debug)
+    python3 scripts/make-pack-list.py "Ethan Frome" --out <folder> --needs 1.1.0   # the list's lowest Staged version
 
 The pack is read from HouseStyle's export/packs/ beside the main checkout (as bundle-packs.py does), or from --from.
 It is checked with bundle-packs.py's own checks first (plain files, MANIFEST.json, no licence, no tools paths), and
@@ -14,7 +15,7 @@ Writes, in --out:
   bytes: entries sorted, every time 1980-01-01, folders 0755 and files 0644 (unix), deflated.
 - `packs.json` (`pack-list/1`): the entry for this pack, added or replacing one with the same id; other entries kept.
 
-Each entry: id, version, title, credit, needs, lengths (length and seconds), size, sha256, url (--base-url plus the
+Each entry: id, version, title, credit, needs (--needs, else the pack's own), lengths (length and seconds), size, sha256, url (--base-url plus the
 file's name; the default is the official list's release, https://github.com/Big-Shame-Software/Staged/releases/download/packs/).
 Prints the file's size and sha256. Exit 0 made, 1 refused, 2 usage.
 """
@@ -42,7 +43,7 @@ def bundle_packs():
 def usage(msg=None):
     if msg:
         print(f"make-pack-list: {msg}", file=sys.stderr)
-    print('usage: make-pack-list.py <pack name> --out <folder> [--from <folder>] [--base-url <url ending />]',
+    print('usage: make-pack-list.py <pack name> --out <folder> [--from <folder>] [--base-url <url ending />] [--needs <version>]',
           file=sys.stderr)
     return 2
 
@@ -86,7 +87,7 @@ def main(argv):
     args, opts, i = [], {}, 0
     while i < len(argv):
         a = argv[i]
-        if a in ("--out", "--from", "--base-url"):
+        if a in ("--out", "--from", "--base-url", "--needs"):
             if i + 1 >= len(argv):
                 return usage(f"{a} needs a value")
             opts[a] = argv[i + 1]
@@ -106,6 +107,9 @@ def main(argv):
     base = opts.get("--base-url", OFFICIAL_BASE)
     if not base.endswith("/"):
         return usage("--base-url must end with /")
+    needs = opts.get("--needs")
+    if needs is not None and not all(p.isdigit() for p in needs.split(".")):
+        return usage("--needs must be a version such as 1.1.0")
 
     bp = bundle_packs()
     source = opts.get("--from") or bp.default_source()
@@ -138,7 +142,7 @@ def main(argv):
         "version": info["version"],
         "title": info["title"],
         "credit": info.get("credit"),
-        "needs": info.get("needs"),
+        "needs": needs or info.get("needs"),
         "lengths": [{"length": l["length"], "seconds": l["seconds"]} for l in info.get("lengths", [])],
         "size": os.path.getsize(dest),
         "sha256": sha256(dest),

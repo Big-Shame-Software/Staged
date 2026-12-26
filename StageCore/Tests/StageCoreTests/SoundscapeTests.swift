@@ -72,10 +72,10 @@ final class SoundscapeTests: XCTestCase {
     // MARK: safe samples
 
     /// No NaN or infinity, and no sample at or over the ceiling (−6 dBFS), in every kind of place, storms included,
-    /// and in the three trailers.
+    /// and in the two bundled trailers (Ethan Frome, a download since P5, is no longer here).
     func testNoNaNAndNothingOverTheCeiling() throws {
         var sources = [Self.everyPlaceReel(seconds: 6)]
-        for p in ["Plan 9 from Outer Space", "Street Scene", "Ethan Frome"] {
+        for p in ["Plan 9 from Outer Space", "Street Scene"] {
             let reel = try Self.trailer(p)
             sources.append(Soundscape(reel: reel, seconds: 15))
         }
@@ -130,10 +130,10 @@ final class SoundscapeTests: XCTestCase {
         }
     }
 
-    /// The three trailers' scenes at their targets (each scene with a steady middle of 10 s or more), and the targets
+    /// The two bundled trailers' scenes at their targets (each scene with a steady middle of 10 s or more), and the targets
     /// themselves: the bed at −30 dBFS, and Street Scene's place about 8 dB under what VX1 made.
     func testTheTrailersAreAtTheirTargets() throws {
-        for p in ["Plan 9 from Outer Space", "Street Scene", "Ethan Frome"] {
+        for p in ["Plan 9 from Outer Space", "Street Scene"] {
             let reel = try Self.trailer(p)
             let total = StageTimeline(durations: (0..<reel.sceneCount).map { max(1, reel.duration(scene: $0)) }).total
             let s = Soundscape(reel: reel, seconds: min(total, 60))

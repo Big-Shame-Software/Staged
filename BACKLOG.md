@@ -646,7 +646,7 @@ Source: HT2
 From SG1's review (D-0072): a piece's `sign` that isn't words (`"sign": 7`) can be replaced from the reel maker's inspector but not cleared; the sign's glyph outlines are rebuilt every frame (a cache by words and size would be cheap); words on a drawing of `kind: "animal"` pass `--check` silently and aren't drawn (a note would be kinder); a vehicle that drives is an actor, so it can't carry a sign (FORMAT-2 §17.2 allows pieces only).
 Source: SG1 independent review; board SG1
 
-## [task] packs-publish: Publish the download list and move Ethan Frome out of the bundle {area: Release, tags: packs, release, opened: 2026-12-24}
+## [x] packs-publish: Publish the download list and move Ethan Frome out of the bundle {area: Release, tags: packs, release, opened: 2026-12-24, status: done, closed: 2026-12-26}
 P4 built the list, the window and the script, and published nothing (owner: "leave publishing out"). Each step below needs the owner's yes in that session, in this order, so nobody loses Ethan Frome:
 1. Make the files: `python3 scripts/make-pack-list.py "Ethan Frome" --out <scratch>`. That gives `ethan-frome-<version>.stagedreel.zip` and `packs.json`, with the official URL `https://github.com/Big-Shame-Software/Staged/releases/download/packs/<file>`. Unzip a copy with `ditto -x -k` and run `StageRender --check` on it: it must say `ok`.
 2. Run the identity check (`bss-check.sh`) on the two files: no home paths and no names.
@@ -655,6 +655,7 @@ P4 built the list, the window and the script, and published nothing (owner: "lea
 5. Then, in a later chunk, take Ethan Frome out of the bundle: drop it from `STARTER` in `scripts/bundle-packs.py`, run the script and `check-bundled.sh`, and update the tests that count bundled packs (`StarterSetTests`). Also update `check-export.sh` and the gate's export step (they draw every bundled pack's trailer), the parity notes, Help ("What comes with Staged"), the README and the CHANGELOG. Its row then reads **Download**, or **Installed** for anyone who downloaded it. Saved reels that use its stock keep it while the pack is installed (D-0070).
 6. Later changes to the list: `gh release upload packs --clobber` with the new `packs.json` and file. Raise the pack's `version` on every change. Never replace a file under the same version.
 Source: P4 (D-0073)
+Closed: done in P5 (D-0079). The `packs` pre-release holds `packs.json` (864 bytes) and `ethan-frome-3.stagedreel.zip` (263,453 bytes, sha256 `7c166ba5…7978`), with `needs` 1.1.0 (`make-pack-list.py --needs`). `curl -L` gave the same bytes through GitHub's redirect to `release-assets.githubusercontent.com`; a Debug build with its version set to 1.1.0 downloaded, installed and played it from the official URL, and the unchanged 1.0.0 build showed **Needs Staged 1.1.0**. Ethan Frome left `STARTER` and `Resources/Packs`; `check-export.sh --all` still draws its trailer from HouseStyle's copy when that's beside the checkout.
 
 ## [idea] pack-list-sources: Lists from other sources, added by URL {area: App, tags: packs, opened: 2026-12-24}
 FORMAT-2 §13.6 allows other list sources ("theoretically there could be another list source"). P4 left them out, so the app knows only the official list. When they come:
@@ -669,7 +670,7 @@ Source: P4 (D-0073)
 - The list shows no covers, because fetching more than the list wasn't wanted.
 - The unpack watchdog samples every 0.1 s, so a zip that lies about its sizes can write a little past 200 MB before ditto is killed. It is never installed.
 - `needs` is compared with Staged's version in the window only (`pack-needs-version` is still open for files added by hand).
-- The real https path to GitHub (and its redirect to githubusercontent.com) is untested until the publish chunk.
+- The real https path to GitHub and its redirect were tested in P5: the list and the file came through `release-assets.githubusercontent.com` and installed.
 Source: P4
 
 ## [x] check-reading-speed: `--check` doesn't warn when a line's own seconds are too short to read {area: Format, tags: house, format, reel-maker, opened: 2026-12-24, status: done, closed: 2026-12-24}
@@ -739,3 +740,7 @@ Source: VX1a independent review
 At `7312279`, running `scripts/build-help.py` changes `docs/MAKING-A-REEL.md` (+59/−14) and `Help/make-your-own-reel.html`: the generated reference (`StageRender --reference`) gained `rights`, `marks`, `sign`, `head` and the coast keys since it was last regenerated. VX1a left both files as they were, to stay in scope. Regenerating them, and a check that they are current, would keep the guide in step.
 Closed (HP1): the page and `Help/make-your-own-reel.html` are rebuilt, and `scripts/check-help.sh`, a step of `scripts/gate.sh`, fails when `build-help.py` would change either.
 Source: VX1a, running build-help.py
+
+## [idea] reading-test-downloads: The Debug reading test draws only on bundled packs {area: App, tags: words, debug, opened: 2026-12-26}
+RT1's reading test takes its lines from `Library.bundledPacks`. Since Ethan Frome left the bundle (P5), that's Plan 9 and Street Scene, and only Street Scene has captions, so the test gets captions in four bands, not six. Taking lines from installed packs too would bring Ethan Frome's back where it's installed.
+Source: P5

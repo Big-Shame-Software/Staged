@@ -770,9 +770,18 @@ Source: SW1 review (medium finding)
 A `board` from a swim walks the swimmer to the boat's door at the boat's own ground line, still clipped at the surface, so for the board's time they show waist-deep beside the boat, then vanish inside (`sw1-look`, scene 1, about 1 s). A short lift into the boat would read better. Left for the owner's look.
 Source: SW1, the lead's look at the deck clip
 
-## [task] ac2-pure-checks: Release checks as StageCore tests in the gate (AC2) {area: Release, tags: release, checks, opened: 2026-12-26}
+## [task] ac2-pure-checks: Release checks as StageCore tests in the gate (AC2) {area: Release, tags: release, checks, opened: 2026-12-26, status: done, closed: 2026-12-26}
 Checks 1 (every balloon inside the frame, every scene, every length), 2 (the marked lines' horns and ring from the planner), 3 (the opening card's notice, the "until the end of 2037" wording and the red-horns sentence; its dwell at least words ÷ the reading rate), 4 (credits: Street Scene with Elmer Rice and its notice, Plan 9, one entry per house production), 8 (reading-speed maths: Slower longer by the expected factor, the same fraction kept, Standard unchanged) and 14 (the manifest's named Home and Main Street drawings). Ordinary tests, no window; they run in every gate.
+Closed (AC2): `StageCore/Tests/StageCoreTests/ReleaseCheckTests.swift`, one class per check (`ReleaseCheck1…`, `ReleaseCheck2…`, `ReleaseCheck3…`, `ReleaseCheck4…`, `ReleaseCheck8…`, `ReleaseCheck14…`), 10 tests in the gate's `swift test`; each was shown to fail with its fact broken on a scratch copy. Check 15 was already proved by SW1's `HouseWaterTests.testEveryMarkIsClippedToAboveTheSurface`. Check 2 is not covered by the parity gate (it draws no pack reels).
 Source: AUTOCHECK-RESEARCH.md "Recommended plan" (AC2); AC1, D-0081
+
+## [task] credits-entries-in-stagecore: Gather Help ▸ Credits' entries in StageCore, so the release check tests the app's own list {area: Release, tags: release, checks, credits, opened: 2026-12-26}
+`showCredits` (`Sources/AboutAndHelp.swift`) gathers the entries in the app: the top-level reels, the house productions, then each starter pack once through `ReelCredits.add`. AC2's `ReleaseCheck4CreditsTests` gathers them the same way in the test, because AC2 could not change app code, so a change to the app's loop alone would not be caught. A `ReelCredits.entries(resources:productions:packs:)` in StageCore, called by the app and the test, would close that gap.
+Source: AC2, writing check 4
+
+## [task] release-check-8-wording: Check 8's "same fraction" is the same moment {area: Docs, tags: docs, checks, opened: 2026-12-26}
+AUTOCHECK-RESEARCH.md's row 8 says a scrub position "stays at the same fraction" when the reading speed changes. The player keeps the same moment instead (D-0074; `StageRunner.reelTime`): the same scene at the same scene time, so the picture does not jump, while the fraction of the reel changes because only word time stretches. AC2's test checks the moment. When the docs follow AC6, word the check by the moment.
+Source: AC2, writing check 8; D-0074
 
 ## [task] ac3-player-drivers: Release checks through the player, library and Catalogue (AC3) {area: Release, tags: release, checks, debug, opened: 2026-12-26}
 Checks 1, 2, 6, 9 and 15 through `--end-probe`, the library hooks and `--window-shot`; 5 and 14's Catalogue part through `--ax-dump`; a Debug step-through driver built like `SelfTest` (presses Space and clicks the picture). Each runs in `release-checks.sh` on the isolated Debug copy with `--store <scratch>`. Window shots compare only the stage region, against StageRender, with a tolerance.

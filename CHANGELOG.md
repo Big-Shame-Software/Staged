@@ -48,6 +48,7 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 - Docs: Help ▸ Make your own reel (and `docs/MAKING-A-REEL.md`) lists all eight stock people with their sizes and variants, and the cat. Two new sections show a living room with Len, Pip and the cat, and how to put the house front in a street with its door shut or open. Limitations, the README and the language-model prompt now say house stock has eight people, and the prompt lists the new drawings.
 
 ### Fixed
+- Help: **Making a reel** now describes `rights`, `marks`, `sign`, `head`, `coast` and `fly`, which its reference had been missing. A check in the gate fails if Help is ever out of date again.
 - The player stops at the end of a reel. It holds the last frame, the time reads the reel's length and the button says Play, even when the window isn't being drawn. Before, it could go on saying it was playing after the reel was done. Play at the end starts the reel again from the beginning, as before (D-0071).
 - A reel saved as a web page draws its words black, as the player does. They were dark plum on the page.
 

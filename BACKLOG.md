@@ -735,6 +735,7 @@ Source: VX1a (D-0077); VX1 hand-back
 `WebExport.showWindow` sets no window delegate, so closing the Export as Web Page window while it runs leaves the export going with no window, and the menu stays greyed until it ends. The comment on `close()` says the close box cancels. Export Video's window does (D-0077, `CloseWatcher`); the web page's could use the same.
 Source: VX1a independent review
 
-## [task] making-a-reel-reference-stale: `build-help.py` rewrites the reference part of MAKING-A-REEL.md {area: Docs, tags: docs, opened: 2026-12-25}
+## [task] making-a-reel-reference-stale: `build-help.py` rewrites the reference part of MAKING-A-REEL.md {area: Docs, tags: docs, opened: 2026-12-25, status: done, closed: 2026-12-26}
 At `7312279`, running `scripts/build-help.py` changes `docs/MAKING-A-REEL.md` (+59/−14) and `Help/make-your-own-reel.html`: the generated reference (`StageRender --reference`) gained `rights`, `marks`, `sign`, `head` and the coast keys since it was last regenerated. VX1a left both files as they were, to stay in scope. Regenerating them, and a check that they are current, would keep the guide in step.
+Closed (HP1): the page and `Help/make-your-own-reel.html` are rebuilt, and `scripts/check-help.sh`, a step of `scripts/gate.sh`, fails when `build-help.py` would change either.
 Source: VX1a, running build-help.py

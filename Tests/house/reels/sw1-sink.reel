@@ -1,0 +1,120 @@
+{
+  "format": "staging/2",
+  "title": "House reel: SW1 sinking",
+  "credit": "A test reel from the test catalogue, with stock stand-ins: the War of the Worlds passenger steamer plunges bow first into the sea and is gone; Thunder Child dives ahead and is held at a depth showing a little of itself; then it dives and is gone (SW1).",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "sea": {
+      "frame": "open",
+      "time": "sunset",
+      "env": {
+        "water": [
+          1450,
+          1700
+        ]
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "plunge",
+      "place": "sea",
+      "camera": {
+        "x": 150,
+        "y": 1050,
+        "w": 1500
+      },
+      "actors": {
+        "steamer": {
+          "use": "war-of-the-worlds/settings/passenger-steamer",
+          "scale": 0.8
+        }
+      },
+      "start": {
+        "steamer": [
+          450,
+          1620
+        ]
+      },
+      "actions": [
+        {
+          "actor": "steamer",
+          "verb": "stand",
+          "seconds": 1.5
+        },
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "seconds": 12
+        }
+      ]
+    },
+    {
+      "id": "dive-held",
+      "place": "sea",
+      "camera": {
+        "x": 150,
+        "y": 1050,
+        "w": 1500
+      },
+      "actors": {
+        "thunder-child": {
+          "use": "war-of-the-worlds/settings/thunder-child",
+          "scale": 0.8
+        }
+      },
+      "start": {
+        "thunder-child": [
+          250,
+          1640
+        ]
+      },
+      "actions": [
+        {
+          "actor": "thunder-child",
+          "verb": "sink",
+          "how": "dive",
+          "to": 800,
+          "depth": 100,
+          "seconds": 6
+        },
+        {
+          "actor": "thunder-child",
+          "verb": "stand",
+          "seconds": 2
+        }
+      ]
+    },
+    {
+      "id": "dive-gone",
+      "place": "sea",
+      "camera": {
+        "x": 150,
+        "y": 1050,
+        "w": 1500
+      },
+      "actors": {
+        "thunder-child": {
+          "use": "war-of-the-worlds/settings/thunder-child",
+          "scale": 0.8
+        }
+      },
+      "start": {
+        "thunder-child": [
+          250,
+          1640
+        ]
+      },
+      "actions": [
+        {
+          "actor": "thunder-child",
+          "verb": "sink",
+          "how": "dive",
+          "to": 1000,
+          "seconds": 6
+        }
+      ]
+    }
+  ]
+}

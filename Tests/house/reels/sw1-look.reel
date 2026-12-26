@@ -1,0 +1,48 @@
+{
+  "format": "staging/2",
+  "title": "House reel: SW1 swimming, a closer look",
+  "credit": "A test reel from the test catalogue, with stock stand-ins: a cook jumps off the end of a landing stage, swims out, says a line, treads water and climbs into a rowboat; a grown-up wades in from the near shore, bathes and walks out (SW1).",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "river": { "frame": "open", "time": "day", "env": { "water": [1450, 1700] } }
+  },
+  "scenes": [
+    {
+      "id": "jump",
+      "place": "river",
+      "camera": { "x": 150, "y": 1300, "w": 800 },
+      "pieces": [
+        { "id": "stage", "use": "stock/settings/landing-stage", "x": 200, "y": 1660 }
+      ],
+      "actors": {
+        "ned": { "use": "stock/cast/ned-the-cook", "layer": 1 },
+        "boat": { "use": "treasure-island/settings/rowboat", "layer": 1 }
+      },
+      "start": { "ned": [395, 1606], "boat": [640, 1648] },
+      "actions": [
+        { "actor": "ned", "verb": "stand", "seconds": 1 },
+        { "actor": "ned", "verb": "swim", "start": "jump", "surface": 1640, "to": 560, "seconds": 5 },
+        { "actor": "ned", "verb": "say", "text": "Cold, but fine.", "seconds": 2 },
+        { "actor": "ned", "verb": "tread-water", "seconds": 3 },
+        { "actor": "ned", "verb": "swim", "to": 620, "seconds": 2 },
+        { "actor": "ned", "verb": "board", "into": "boat", "seconds": 1.5 }
+      ]
+    },
+    {
+      "id": "wade",
+      "place": "river",
+      "camera": { "x": 50, "y": 1300, "w": 800 },
+      "actors": {
+        "robin": { "use": "stock/cast/robin-the-grown-up", "layer": 1 }
+      },
+      "start": { "robin": [150, 1700] },
+      "actions": [
+        { "actor": "robin", "verb": "stand", "seconds": 1 },
+        { "actor": "robin", "verb": "swim", "start": "wade", "surface": 1692, "to": 560, "seconds": 7 },
+        { "actor": "robin", "verb": "bathe", "seconds": 3 },
+        { "actor": "robin", "verb": "walk", "to": [300, 1720], "seconds": 3 }
+      ]
+    }
+  ]
+}

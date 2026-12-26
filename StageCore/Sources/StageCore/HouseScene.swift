@@ -433,7 +433,7 @@ extension HouseScene {
                 return HouseMark(path: p, paint: paint, part: m.part, source: m.source, clip: cl)
             }
             discs = discs.map { d in let q = CGPoint(x: d.0, y: d.1).applying(turn); return (q.x, q.y, d.2) }
-            return (marks, discs)
+            return (atSurface(it, marks), discs)
         }
         marks = marks.map { m in
             var t = place
@@ -444,7 +444,20 @@ extension HouseScene {
             if case .stroke(let col, let w) = m.paint { paint = .stroke(col, width: w * k) } else { paint = m.paint }
             return HouseMark(path: p, paint: paint, part: m.part, source: m.source, clip: c)
         }
-        return (marks, discs)
+        return (atSurface(it, marks), discs)
+    }
+
+    /// An item in the water (HouseReel, SW1): its marks cut at the surface, and a wave line across it as the band's own
+    /// waves are drawn, with a splash ring while one is showing. An item with no `_surface` (a scene file can't write
+    /// one) is as it was.
+    func atSurface(_ it: [String: Any], _ marks: [HouseMark]) -> [HouseMark] {
+        guard let s = num(it["_surface"]) else { return marks }
+        let wave = HouseWorld.mix(HouseWorld.pick(HouseWorld.water, time), HouseRGB(hex: "#ffffff")!, HouseWater.waveMix)
+        var out = HouseWater.surfaced(marks, surface: s, wave: wave)
+        if let sp = it["_splash"] as? [Double], sp.count == 2 {
+            out += HouseWater.splashMarks(x: CGFloat(sp[0]), progress: sp[1], surface: s, wave: wave)
+        }
+        return out
     }
 
     static func r4(_ v: CGFloat) -> CGFloat { CGFloat(Double(String(format: "%.4f", Double(v)))!) }

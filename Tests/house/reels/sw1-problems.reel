@@ -1,0 +1,1024 @@
+{
+  "format": "staging/2",
+  "title": "House reel: SW1 problems",
+  "credit": "A test reel from the test catalogue, with stock stand-ins: every problem and note that sink and swim report, planted once (SW1).",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "sea": {
+      "frame": "open",
+      "time": "day",
+      "env": {
+        "water": [
+          1450,
+          1700
+        ]
+      }
+    },
+    "dry": {
+      "frame": "open",
+      "time": "day"
+    }
+  },
+  "scenes": [
+    {
+      "id": "person-sinks",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "ned": {
+          "use": "stock/cast/ned-the-cook"
+        }
+      },
+      "start": {
+        "ned": [
+          400,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "ned",
+          "verb": "sink",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "animal-sinks",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "cat": {
+          "use": "stock/animals/cat"
+        }
+      },
+      "start": {
+        "cat": [
+          400,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "cat",
+          "verb": "sink",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "flier-sinks",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "saucer": {
+          "use": "plan-9/settings/flying-saucer"
+        }
+      },
+      "start": {
+        "saucer": [
+          400,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "saucer",
+          "verb": "sink",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "vehicle-swims",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "steamer": {
+          "use": "war-of-the-worlds/settings/passenger-steamer"
+        }
+      },
+      "start": {
+        "steamer": [
+          400,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "steamer",
+          "verb": "swim",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "animal-swims",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "cat": {
+          "use": "stock/animals/cat"
+        }
+      },
+      "start": {
+        "cat": [
+          400,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "cat",
+          "verb": "swim",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "no-water-sink",
+      "place": "dry",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "steamer": {
+          "use": "war-of-the-worlds/settings/passenger-steamer"
+        }
+      },
+      "start": {
+        "steamer": [
+          400,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "id": "no-water-swim",
+      "place": "dry",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "ned": {
+          "use": "stock/cast/ned-the-cook"
+        }
+      },
+      "start": {
+        "ned": [
+          400,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "sink-off-band",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "steamer": {
+          "use": "war-of-the-worlds/settings/passenger-steamer"
+        }
+      },
+      "start": {
+        "steamer": [
+          400,
+          1300
+        ]
+      },
+      "actions": [
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "id": "swim-off-band",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "ned": {
+          "use": "stock/cast/ned-the-cook"
+        }
+      },
+      "start": {
+        "ned": [
+          400,
+          1300
+        ]
+      },
+      "actions": [
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "bad-how",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "steamer": {
+          "use": "war-of-the-worlds/settings/passenger-steamer"
+        }
+      },
+      "start": {
+        "steamer": [
+          400,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "how": "swoop",
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "id": "bad-start",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "ned": {
+          "use": "stock/cast/ned-the-cook"
+        }
+      },
+      "start": {
+        "ned": [
+          400,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "start": "leap",
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "bad-depth",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "steamer": {
+          "use": "war-of-the-worlds/settings/passenger-steamer"
+        }
+      },
+      "start": {
+        "steamer": [
+          400,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "depth": 0,
+          "seconds": 5
+        },
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "depth": "deep",
+          "seconds": 5
+        },
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "depth": -20,
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "id": "bad-surface-and-to",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "steamer": {
+          "use": "war-of-the-worlds/settings/passenger-steamer"
+        },
+        "ned": {
+          "use": "stock/cast/ned-the-cook"
+        }
+      },
+      "start": {
+        "steamer": [
+          100,
+          1600
+        ],
+        "ned": [
+          900,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "surface": "high",
+          "seconds": 5
+        },
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "to": "left",
+          "seconds": 5
+        },
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "surface": true,
+          "seconds": 3
+        },
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "to": "pier",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "boat-with-someone",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "steamer": {
+          "use": "war-of-the-worlds/settings/passenger-steamer"
+        },
+        "ned": {
+          "use": "stock/cast/ned-the-cook"
+        }
+      },
+      "start": {
+        "steamer": [
+          400,
+          1620
+        ],
+        "ned": [
+          300,
+          1640
+        ]
+      },
+      "actions": [
+        {
+          "actor": "steamer",
+          "verb": "stand",
+          "seconds": 4
+        },
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "seconds": 6
+        },
+        {
+          "actor": "ned",
+          "verb": "board",
+          "into": "steamer",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "after-gone",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "steamer": {
+          "use": "war-of-the-worlds/settings/passenger-steamer"
+        }
+      },
+      "start": {
+        "steamer": [
+          400,
+          1620
+        ]
+      },
+      "actions": [
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "seconds": 5
+        },
+        {
+          "actor": "steamer",
+          "verb": "stand",
+          "seconds": 2
+        },
+        {
+          "actor": "steamer",
+          "verb": "say",
+          "text": "Glug.",
+          "seconds": 2
+        }
+      ]
+    },
+    {
+      "id": "second-sink",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "steamer": {
+          "use": "war-of-the-worlds/settings/passenger-steamer"
+        }
+      },
+      "start": {
+        "steamer": [
+          400,
+          1620
+        ]
+      },
+      "actions": [
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "how": "dive",
+          "depth": 40,
+          "seconds": 5
+        },
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "id": "swim-in-boat",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "boat": {
+          "use": "treasure-island/settings/rowboat"
+        },
+        "ned": {
+          "use": "stock/cast/ned-the-cook"
+        }
+      },
+      "start": {
+        "boat": [
+          500,
+          1640
+        ],
+        "ned": [
+          450,
+          1640
+        ]
+      },
+      "actions": [
+        {
+          "actor": "ned",
+          "verb": "board",
+          "into": "boat",
+          "seconds": 3
+        },
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "swim-on-ladder",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "pieces": [
+        {
+          "id": "ladder",
+          "use": "frankenstein/settings/ladder",
+          "x": 672,
+          "y": 1700,
+          "scale": 1.4,
+          "lean": 18
+        }
+      ],
+      "actors": {
+        "ned": {
+          "use": "stock/cast/ned-the-cook",
+          "layer": 1
+        }
+      },
+      "start": {
+        "ned": [
+          640,
+          1690
+        ]
+      },
+      "actions": [
+        {
+          "actor": "ned",
+          "verb": "climb",
+          "on": "ladder",
+          "seconds": 4
+        },
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "swim-seated",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "ned": {
+          "use": "stock/cast/ned-the-cook"
+        }
+      },
+      "start": {
+        "ned": [
+          400,
+          1640
+        ]
+      },
+      "actions": [
+        {
+          "actor": "ned",
+          "verb": "sit",
+          "on": "ground",
+          "seconds": 2
+        },
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "swim-on-run",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "sled": {
+          "use": "snow-queen/settings/little-sled",
+          "scale": 1.6,
+          "layer": 1
+        },
+        "ned": {
+          "use": "stock/cast/ned-the-cook"
+        }
+      },
+      "start": {
+        "sled": [
+          400,
+          1500
+        ],
+        "ned": [
+          450,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "sled",
+          "verb": "coast",
+          "down": [
+            [
+              400,
+              1500
+            ],
+            [
+              1000,
+              1650
+            ]
+          ],
+          "riders": [
+            "ned"
+          ],
+          "seconds": 5
+        },
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "fields-on-other-verbs",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "ned": {
+          "use": "stock/cast/ned-the-cook"
+        }
+      },
+      "start": {
+        "ned": [
+          400,
+          1640
+        ]
+      },
+      "actions": [
+        {
+          "actor": "ned",
+          "verb": "walk",
+          "to": [
+            600,
+            1640
+          ],
+          "how": "dive",
+          "depth": 30,
+          "start": "jump",
+          "surface": 1640,
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "pose-on-swim-and-sink",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "ned": {
+          "use": "stock/cast/ned-the-cook"
+        },
+        "steamer": {
+          "use": "war-of-the-worlds/settings/passenger-steamer"
+        }
+      },
+      "start": {
+        "ned": [
+          900,
+          1640
+        ],
+        "steamer": [
+          100,
+          1620
+        ]
+      },
+      "actions": [
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "pose": "point",
+          "seconds": 3
+        },
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "pose": "point",
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "id": "facing-on-sink",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "steamer": {
+          "use": "war-of-the-worlds/settings/passenger-steamer"
+        }
+      },
+      "start": {
+        "steamer": [
+          100,
+          1620
+        ]
+      },
+      "actions": [
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "facing": "left",
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "id": "wade-from-afar",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "ned": {
+          "use": "stock/cast/ned-the-cook"
+        }
+      },
+      "start": {
+        "ned": [
+          400,
+          1500
+        ]
+      },
+      "actions": [
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "start": "wade",
+          "surface": 1600,
+          "to": 700,
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "jump-no-surface",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "ned": {
+          "use": "stock/cast/ned-the-cook"
+        }
+      },
+      "start": {
+        "ned": [
+          600,
+          1520
+        ]
+      },
+      "actions": [
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "start": "jump",
+          "to": 900,
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "steamer": {
+          "use": "war-of-the-worlds/settings/passenger-steamer"
+        },
+        "ned": {
+          "use": "stock/cast/ned-the-cook",
+          "layer": 1
+        },
+        "tc": {
+          "use": "war-of-the-worlds/settings/thunder-child"
+        }
+      },
+      "start": {
+        "steamer": [
+          100,
+          1620
+        ],
+        "ned": [
+          1000,
+          1100
+        ],
+        "tc": [
+          900,
+          1640
+        ]
+      },
+      "actions": [
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "seconds": 2
+        },
+        {
+          "actor": "tc",
+          "verb": "sink",
+          "how": "dive",
+          "depth": 60,
+          "seconds": 0
+        },
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "start": "jump",
+          "surface": 1500,
+          "to": 1200,
+          "seconds": 4
+        },
+        {
+          "actor": "ned",
+          "verb": "walk",
+          "to": [
+            1500,
+            1000
+          ],
+          "seconds": 8
+        }
+      ]
+    },
+    {
+      "id": "more-notes",
+      "place": "sea",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "steamer": {
+          "use": "war-of-the-worlds/settings/passenger-steamer"
+        },
+        "ned": {
+          "use": "stock/cast/ned-the-cook",
+          "layer": 1
+        }
+      },
+      "start": {
+        "steamer": [
+          100,
+          1620
+        ],
+        "ned": [
+          1000,
+          1400
+        ]
+      },
+      "actions": [
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "depth": 200,
+          "seconds": 6
+        },
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "surface": 1600,
+          "seconds": 0
+        },
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "surface": 1600,
+          "seconds": 3
+        }
+      ]
+    },
+    {
+      "id": "no-band-ok",
+      "place": "dry",
+      "camera": {
+        "x": 0,
+        "y": 1100,
+        "w": 1800
+      },
+      "actors": {
+        "steamer": {
+          "use": "war-of-the-worlds/settings/passenger-steamer"
+        },
+        "ned": {
+          "use": "stock/cast/ned-the-cook"
+        }
+      },
+      "start": {
+        "steamer": [
+          100,
+          1620
+        ],
+        "ned": [
+          1000,
+          1640
+        ]
+      },
+      "actions": [
+        {
+          "actor": "steamer",
+          "verb": "sink",
+          "surface": 1620,
+          "seconds": 5
+        },
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "surface": 1640,
+          "to": 1300,
+          "seconds": 4
+        }
+      ]
+    }
+  ]
+}

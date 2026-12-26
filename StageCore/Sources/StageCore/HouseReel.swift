@@ -24,7 +24,7 @@ public final class HouseReel {
     public static let holdKeys = ["use", "hand", "glow"]
     public static let startKeys = ["on", "x"]
     public static let actionKeys = ["actor", "verb", "to", "seconds", "pose", "facing", "on", "what", "text", "offstage", "say", "caption",
-                                    "into", "from", "land", "mark", "down", "riders", "ends"]
+                                    "into", "from", "land", "mark", "down", "riders", "ends", "how", "depth", "surface", "start"]
     /// A scene's `marks` entry's keys (FORMAT-2 §3.6, D-0058).
     public static let markKeys = ["mark", "actor", "from", "to"]
     /// The most characters of a `rights` notice; the opening card holds this many at a 16:9 view.
@@ -104,13 +104,16 @@ public final class HouseReel {
     /// stays put, with no pose). `verb` is as written or as resolved.
     static func waitsInside(_ verb: String, posed: Bool) -> Bool {
         if verb == "say" || verb == "think" { return true }
-        if posed || vehicleVerbs.contains(verb) || riderVerbs.contains(verb) || isClimb(verb) || isFly(verb) || HouseCoast.isCoast(verb) || walks(verb) { return false }
+        if posed || vehicleVerbs.contains(verb) || riderVerbs.contains(verb) || isClimb(verb) || isFly(verb) || HouseCoast.isCoast(verb)
+            || HouseWater.isSink(verb) || HouseWater.isSwim(verb) || walks(verb) { return false }
         return !["sit", "take", "give"].contains(StagePlay.resolveVerb(verb).0)
     }
 
     /// Whether a verb walks: what it resolves to (by StagePlay.resolveVerb) is walk, enter or run. A `climb` is its own
     /// word in a house reel (M5), never a walk.
-    static func walks(_ verb: String) -> Bool { !isClimb(verb) && ["walk", "enter", "run"].contains(StagePlay.resolveVerb(verb).0) }
+    static func walks(_ verb: String) -> Bool {
+        !isClimb(verb) && !HouseWater.isSink(verb) && !HouseWater.isSwim(verb) && ["walk", "enter", "run"].contains(StagePlay.resolveVerb(verb).0)
+    }
 
     /// The climbing word (FORMAT-2 §14.1, M5, D-0056), read as written and never by typo. staging/1 keeps reading
     /// `climb` as a walk.
@@ -160,6 +163,14 @@ public final class HouseReel {
         /// A run down a slope (SL1), played instead of `from`: the sled's, or a rider's on it; and the waits after it,
         /// held at its end, slanted as the slope is there.
         var coast: HouseCoast.Run? = nil
+        /// A ship going under (SW1): played instead of `from`; and the waits after it, held at its end (still clipped,
+        /// or out of sight once it has gone).
+        var sink: HouseWater.Sink? = nil
+        /// A swimmer's stretch in the water (SW1), played instead of `from` and `pose`.
+        var swim: HouseWater.Swim? = nil
+        /// The surface a segment is clipped at without being a swim's (a wade walking in, a swimmer going to a boat or a
+        /// ladder from the water): the item is drawn above it only.
+        var surface: CGFloat? = nil
     }
 
     /// What a flier does in one segment (FORMAT-2 §15.2, M6): a move eases in and out (cosine) and tilts by `tilt`
@@ -525,6 +536,20 @@ public final class HouseReel {
                 let g = r.at(t)
                 if g.angle != 0 { items[a.index]["_tilt"] = Double(g.angle); items[a.index]["_pivot"] = [Double(g.anchor.x), Double(g.anchor.y)] }
             }
+            // in the water (SW1): what is below the surface is not drawn; a ship going under is tipped about the surface
+            if let k = lastSeg(a.segs, t) {
+                let sg = a.segs[k]
+                if let w = sg.sink {
+                    let g = w.at(t)
+                    if abs(g.angle) > 1e-9 { items[a.index]["_tilt"] = Double(g.angle); items[a.index]["_pivot"] = [Double(g.pivot.x), Double(g.pivot.y)] }
+                    items[a.index]["_surface"] = Double(w.surface)
+                    if w.gone && t >= w.t1 { items[a.index]["_hidden"] = HouseHiddenItem() }
+                } else if let w = sg.swim {
+                    let g = w.at(t)
+                    if g.clip { items[a.index]["_surface"] = Double(w.surface) }
+                    if let sp = g.splash, let sx = w.splashX { items[a.index]["_splash"] = [Double(sx), sp] }
+                } else if let sf = sg.surface { items[a.index]["_surface"] = Double(sf) }
+            }
         }
         // vehicles (M3): wheels that have rolled, heads in the windows; riders inside are not drawn
         if !p.rides.isEmpty || p.actors.contains(where: \.isVehicle) {
@@ -557,6 +582,8 @@ public final class HouseReel {
         let s = a.segs[k]
         var out: (pos: CGPoint, flip: Bool, pose: ActorPose?)
         if let r = s.coast { return (r.pos(t), s.flip, s.pose) }      // on a slope (SL1)
+        if let w = s.sink { return (w.at(t).pos, s.flip, s.pose) }    // going under (SW1)
+        if let w = s.swim { let g = w.at(t); return (g.pos, s.flip, .person(g.pose)) }    // in the water (SW1)
         if let f = s.flight {
             // a flier (M6): a move eased in and out, a wait in the air hovering
             if t >= s.t1 || !f.move { out = (s.to, s.flip, nil) }
@@ -593,7 +620,7 @@ public final class HouseReel {
     static func rolled(_ a: Actor, _ t: Double) -> CGFloat {
         guard let k = lastSeg(a.segs, t) else { return 0 }
         let s = a.segs[k]
-        guard s.walk, s.length > 0 else { return s.dist0 }
+        guard s.walk, s.length > 0, s.sink == nil else { return s.dist0 }       // a ship going under (SW1) doesn't roll
         if t >= s.t1 { return s.dist0 + s.length / a.scale }
         let u = progress(s, (t - s.t0) / (s.t1 - s.t0))
         return s.dist0 + (abs(s.to.x - s.from.x) * u.x + abs(s.to.y - s.from.y) * u.y) / a.scale
@@ -751,6 +778,7 @@ extension HouseReel {
         var fitStopped = false
         var climbSamples = 0, climbStopped = false, climbs = 0        // climbing looked at for missed rungs (M5)
         var coasts = 0                                                // coasts read so far (SL1)
+        var sinks = 0, swims = 0                                      // sinks and swims read so far (SW1)
         static let maxFitSamples = 2000
         var fallbacks: [String] = []
         var notes: [String] = []
@@ -1478,6 +1506,8 @@ extension HouseReel {
             if offTop { (viewTop, flyX) = flyViewTop(s, base: base, actors: actors, index: index, frame: frame, time: time) }
             var sim = Sim(scene: id, actors: actors, pieces: infos, pieceByID: Dictionary(infos.compactMap { p in p.id.map { ($0, p.base) } }) { _, b in b }, acts: parsed, solver: reach)
             sim.road = road; sim.view = view; sim.groundTop = groundTop; sim.viewTop = viewTop
+            // the water band (SW1): a sink or a swim's surface is its actor's own y where it starts, within the band
+            if let wa = env?["water"] as? [Any], wa.count == 2, let w0 = num(wa[0]), let w1 = num(wa[1]) { sim.waterBand = (min(w0, w1), max(w0, w1)) }
             sim.flyView = view
             if let fx = flyX { sim.flyView = (min(view.x0, fx.x0), max(view.x1, fx.x1)) }
             for raw in (s["shots"] as? [Any]) ?? [] {
@@ -1498,6 +1528,21 @@ extension HouseReel {
                 for sg in actors[k].segs {
                     if let r = sg.coast {
                         for i in 0...16 { let q = r.pos(r.t0 + (r.t1 - r.t0) * Double(i) / 16); xs.append(q.x); ys.append(q.y) }
+                    } else { xs += [sg.from.x, sg.to.x]; ys += [sg.from.y, sg.to.y] }
+                }
+                actors[k].layoutY = ys.min()
+                actors[k].fitBox = [Double(xs.min()!), Double(xs.max()!), Double(ys.max()!)]
+            }
+            // in the water (SW1): the same for a ship going under and a swimmer (bobbing, jumping, rising out): the frame
+            // keeps one size, each laid out at the highest point it reaches; a ship's lowest point is the surface it goes
+            // under, as the part below is not drawn
+            for k in actors.indices where actors[k].layoutY == nil && actors[k].segs.contains(where: { $0.sink != nil || $0.swim != nil }) {
+                var xs: [CGFloat] = [actors[k].start.x], ys: [CGFloat] = [actors[k].start.y]
+                for sg in actors[k].segs {
+                    if let w = sg.sink {
+                        xs += [w.from.x, w.to.x]; ys += [w.from.y, w.surface]
+                    } else if sg.swim != nil {
+                        for i in 0...16 { let q = HouseReel.state(actors[k], sg.t0 + (sg.t1 - sg.t0) * Double(i) / 16).pos; xs.append(q.x); ys.append(q.y) }
                     } else { xs += [sg.from.x, sg.to.x]; ys += [sg.from.y, sg.to.y] }
                 }
                 actors[k].layoutY = ys.min()
@@ -1706,7 +1751,9 @@ extension HouseReel {
                 let climbVerb = HouseReel.isClimb(word)
                 let flyVerb = HouseReel.isFly(word)
                 let coastVerb = HouseCoast.isCoast(word)
-                let walking = !textVerb && !carVerb && !climbVerb && !flyVerb && !coastVerb && HouseReel.walks(verb)
+                let sinkVerb = HouseWater.isSink(word), swimVerb = HouseWater.isSwim(word)
+                let waterVerb = sinkVerb || swimVerb
+                let walking = !textVerb && !carVerb && !climbVerb && !flyVerb && !coastVerb && !waterVerb && HouseReel.walks(verb)
                 var given: Double? = nil
                 if let sv = d["seconds"] {
                     guard let n = num(sv), n >= 0, n <= CGFloat(StagePlay.maxActionSeconds) else {
@@ -1720,7 +1767,7 @@ extension HouseReel {
                     guard let fs = f as? String, ["left", "right"].contains(fs) else { problem("\(label): facing must be left or right; it is left out"); continue }
                     face = fs == "left"
                 }
-                let (resolved, how) = textVerb || carVerb || climbVerb || flyVerb || coastVerb ? (word, "as written") : StagePlay.resolveVerb(verb)
+                let (resolved, how) = textVerb || carVerb || climbVerb || flyVerb || coastVerb || waterVerb ? (word, "as written") : StagePlay.resolveVerb(verb)
                 if how != "as written" { fallback("fallback: verb \(verb) -> \(resolved) (\(how); scene \(scene))") }
                 var act = Act(n: i + 1, verb: resolved, secs: secs, face: face)
                 if textVerb {
@@ -1844,15 +1891,78 @@ extension HouseReel {
                         else { problem("\(label): ends must be rest or cut; rest is used") }
                     }
                     if d["pose"] != nil { problem("\(label): \"pose\" is not used on coast; it is ignored") }
+                } else if waterVerb {
+                    // the water words (SW1): a vehicle `sink`s, a person `swim`s; where, how deep and how it begins
+                    if let r = recipe {
+                        if sinkVerb, !r.isVehicle {
+                            problem("\(label): \(name) is \(r.isPerson ? "a person" : r.kind == "animal" ? "an animal" : "not a vehicle"); only a vehicle (a ship, a submarine) sinks; it is left out"); continue
+                        }
+                        if sinkVerb, r.flies {
+                            problem("\(label): \(name) flies (moves_by fly); sink is for a vehicle on the water, such as a ship; it is left out"); continue
+                        }
+                        if swimVerb, !r.isPerson {
+                            problem("\(label): \(name) is \(r.isVehicle ? "a vehicle" : r.kind == "animal" ? "an animal" : "not a person"); only a person swims; it is left out"); continue
+                        }
+                    }
+                    let what = sinkVerb ? "sink" : "swim"
+                    if sinkVerb {
+                        sinks += 1
+                        guard sinks <= HouseWater.maxSinks else {
+                            problem("\(label): the reel has more than \(HouseWater.maxSinks) sinks; this one is left out"); continue
+                        }
+                        if let hv = d["how"] {
+                            guard let h = hv as? String, ["plunge", "dive"].contains(h) else {
+                                problem("\(label): a sink's \"how\" must be plunge or dive; it is left out"); continue
+                            }
+                            act.how = h
+                        }
+                        if let dv = d["depth"] {
+                            guard let x = num(dv), x > 0 else {
+                                problem("\(label): a sink's \"depth\" must be a number above 0 (world units below the surface); it is left out"); continue
+                            }
+                            act.depth = x
+                        }
+                    } else {
+                        swims += 1
+                        guard swims <= HouseWater.maxSwims else {
+                            problem("\(label): the reel has more than \(HouseWater.maxSwims) swims; this one is left out"); continue
+                        }
+                        if let sv = d["start"] {
+                            guard let st = sv as? String, ["in", "jump", "wade"].contains(st) else {
+                                problem("\(label): a swim's \"start\" must be in, jump or wade; it is left out"); continue
+                            }
+                            act.swimStart = st
+                        }
+                    }
+                    if let sv = d["surface"] {
+                        guard let y = num(sv) else { problem("\(label): a \(what)'s \"surface\" must be a number (the water's y in scene units); it is left out"); continue }
+                        act.surface = y
+                    }
+                    if let tv = d["to"] {
+                        if let x = num(tv) { act.waterTo = x }
+                        else if swimVerb, let arr = tv as? [Any], arr.count == 2, let x = num(arr[0]), num(arr[1]) != nil { act.waterTo = x }
+                        else {
+                            problem("\(label): a \(what)'s \"to\" must be an x\(swimVerb ? " (or an [x, y], whose x is used)" : ""); it is left out"); continue
+                        }
+                    }
+                    if d["pose"] != nil { problem("\(label): \"pose\" is not used on \(what); it is ignored") }
+                    if sinkVerb, d["facing"] != nil { problem("\(label): \"facing\" is not used on sink; it is ignored"); act.face = nil }
+                    if secs == 0 { note("note: \(label): a \(what) of 0 seconds puts \(name) at its end at once") }
+                    if sinkVerb, act.how != "dive", secs > 0, secs < HouseWater.shortPlunge {
+                        note("note: \(label): a plunge of \(String(format: "%g", secs)) seconds is quick; a ship going down takes at least \(String(format: "%g", HouseWater.shortPlunge)) seconds to read")
+                    }
                 }
                 if !coastVerb {
                     for k in ["down", "riders", "ends"] where d[k] != nil { problem("\(label): \"\(k)\" is for coast; it is ignored") }
                 }
+                for k in ["how", "depth"] where !sinkVerb && d[k] != nil { problem("\(label): \"\(k)\" is for sink; it is ignored") }
+                if !swimVerb, d["start"] != nil { problem("\(label): \"start\" is for swim; it is ignored") }
+                if !waterVerb, d["surface"] != nil { problem("\(label): \"surface\" is for sink and swim; it is ignored") }
                 if !flyVerb, d["land"] != nil { problem("\(label): \"land\" is for fly; it is ignored") }
                 if !carVerb {
                     for k in ["into", "from"] where d[k] != nil { problem("\(label): \"\(k)\" is for \(k == "into" ? "board" : "alight"); it is ignored") }
                 }
-                if !walking, !carVerb, !climbVerb, !flyVerb, !coastVerb, recipe != nil, let pv = d["pose"] {
+                if !walking, !carVerb, !climbVerb, !flyVerb, !coastVerb, !waterVerb, recipe != nil, let pv = d["pose"] {
                     guard let rc = recipe, let q = pose(pv, recipe: rc, label: label) else { continue }
                     act.pose = q
                 }
@@ -1888,7 +1998,7 @@ extension HouseReel {
                     for k in ["say", "caption"] where d[k] != nil { problem("\(label): \"\(k)\" is not used on \(resolved); it is ignored") }
                 } else {
                     for k in ["text", "offstage"] where d[k] != nil { problem("\(label): \"\(k)\" is for say and think; it is ignored") }
-                    if d["to"] is String, !walking, !carVerb, !climbVerb, !flyVerb, !coastVerb, resolved != "give" {
+                    if d["to"] is String, !walking, !carVerb, !climbVerb, !flyVerb, !coastVerb, !waterVerb, resolved != "give" {
                         problem("\(label): \"to\" as an actor's name is for say, think and give; it is ignored")
                     }
                     if let sv = d["say"] {
@@ -2056,6 +2166,11 @@ extension HouseReel {
         var riders: [String] = []               // who rides a coast, front first
         var coastTo: CGFloat? = nil             // the x a coast ends at (nil: the foot)
         var cut = false                         // a coast still going at its end, the scene cutting away
+        var how: String? = nil                  // a sink's way: plunge (the default) or dive (SW1)
+        var depth: CGFloat? = nil               // how far a sink's ground line ends below the surface (nil: out of sight)
+        var surface: CGFloat? = nil             // the y of the water's surface, for a sink or a swim
+        var swimStart: String? = nil            // how a swim begins: in (the default), jump or wade
+        var waterTo: CGFloat? = nil             // the x a sink moves ahead to, or a swim swims to
     }
 
     /// A coast's slope (SL1): a piece whose drawing has a `slope` block, or a line written in scene units, top first.
@@ -2147,6 +2262,8 @@ extension HouseReel {
         var viewTop: CGFloat = 0
         /// The x span off-left and off-right fly past (M6): the scene's view, widened by every pan.
         var flyView: (x0: CGFloat, x1: CGFloat) = (0, 1800)
+        /// The place's water band (SW1): its top and bottom y, if it has one.
+        var waterBand: (top: CGFloat, bottom: CGFloat)? = nil
 
         init(scene: String, actors: [Actor], pieces: [PieceInfo], pieceByID: [String: Int], acts: [[Act]], solver: ReachSolver) {
             self.solver = solver; self.scene = scene; self.actors = actors; self.pieces = pieces; self.pieceByID = pieceByID; self.acts = acts
@@ -2420,9 +2537,81 @@ extension HouseReel {
             return b
         }
 
+        /// The surface a sink or a swim goes into (SW1): the action's own `surface`, else its actor's ground line y where
+        /// it starts, which must be within the place's water band (10 units to spare either side). Or why not.
+        func surface(of act: Act, y: CGFloat, _ lbl: String, _ name: String, verb: String) -> (y: CGFloat?, problem: String?) {
+            func g(_ v: CGFloat) -> String { String(format: "%g", (Double(v) * 10).rounded() / 10) }
+            if let s = act.surface { return (s, nil) }
+            guard let band = waterBand else {
+                return (nil, "\(lbl): \(verb) needs water: the place's env needs a \"water\": [top, bottom] band, or write a \"surface\" y; it is left out")
+            }
+            guard y >= band.top - HouseWater.slack, y <= band.bottom + HouseWater.slack else {
+                return (nil, "\(lbl): \(name)'s ground line is at y \(g(y)), outside the water (the band runs from y \(g(band.top)) to \(g(band.bottom)), with \(g(HouseWater.slack)) units to spare); put it in the water, or write a \"surface\" y; it is left out")
+            }
+            return (y, nil)
+        }
+
+        /// A vehicle that sinks in the scene (SW1, FORMAT-2 §18): `sink` into the water, a plunge (bow first, settling as
+        /// time squared) or a dive (level, eased in and out); it ends gone, or held at `depth`; and say, think and waits
+        /// before and while it is held. Anything it does once it is gone is reported and left out.
+        func buildSinker(_ ai: Int) -> Built {
+            let a = actors[ai]
+            var b = Built()
+            let facesLeft = a.vehicle?.facesLeft ?? false
+            var t = 0.0, pos = a.start, flip = false
+            var under: HouseWater.Sink? = nil
+            func g(_ v: CGFloat) -> String { String(format: "%g", (Double(v) * 10).rounded() / 10) }
+            let height = -a.top * a.scale
+            for act in acts[ai] {
+                let n = act.n
+                if excluded.contains(key(a, n)) { continue }
+                let t1 = t + act.secs
+                let lbl = label(a, n)
+                if HouseWater.isSink(act.verb) {
+                    guard under == nil else {
+                        b.problems.append("\(lbl): \(a.name) has already sunk in this scene; a second sink is left out"); continue
+                    }
+                    let r = surface(of: act, y: pos.y, lbl, a.name, verb: "a sink")
+                    guard let sy = r.y else { b.problems.append(r.problem!); continue }
+                    let plunge = act.how != "dive"
+                    let bowRight = flip == facesLeft          // the way it faces (its drawing's, turned by a flip)
+                    let clear = HouseWater.Sink.clearDepth(width: a.width, height: height, bowRight: bowRight, plunge: plunge)
+                    let depth = act.depth ?? clear + HouseWater.goneMargin
+                    let gone = depth >= height - 1e-9
+                    if act.depth != nil, gone, depth < clear - 1e-9 {
+                        b.notes.append("note: \(lbl): depth \(g(depth)) takes \(a.name) under, but tipped as it is then its stern is still above the water; a depth of \(g(clear)) or more clears it")
+                    }
+                    let x1 = act.waterTo ?? (plunge ? pos.x + (bowRight ? 1 : -1) * HouseWater.drift * a.width : pos.x)
+                    let sink = HouseWater.Sink(surface: sy, t0: t, t1: t1, from: pos, to: CGPoint(x: x1, y: sy + depth), plunge: plunge,
+                                               width: a.width, height: height, bowRight: bowRight, gone: gone)
+                    var sg = Seg(t0: t, t1: t1, from: pos, to: sink.to, walk: true, dist0: 0, length: abs(x1 - pos.x) + abs(sink.to.y - pos.y), flip: flip, pose: nil)
+                    sg.sink = sink; sg.n = n
+                    b.segs.append(sg)
+                    pos = sink.to; under = sink
+                } else {
+                    if let u = under, u.gone {
+                        b.problems.append("\(lbl): \(a.name) has gone under at \(String(format: "%g", u.t1)) s, so there is nothing of it to \(act.verb); it is left out"); continue
+                    }
+                    // it may speak and wait where it is; anything else would slide it or pose it
+                    guard act.pose == nil, HouseReel.waitsInside(act.verb, posed: false) else {
+                        b.problems.append("\(lbl): a vehicle that sinks in a scene can sink, say, think and wait; \(act.verb) is left out"); continue
+                    }
+                    if let f = act.face { flip = f != facesLeft }
+                    var sg = Seg(t0: t, t1: t1, from: pos, to: pos, walk: false, dist0: 0, length: 0, flip: flip, pose: nil)
+                    sg.sink = under                       // after a sink: held at its end, still clipped at the surface
+                    sg.n = n
+                    b.segs.append(sg)
+                }
+                t = t1
+            }
+            return b
+        }
+
         func build(_ ai: Int) -> Built {
             // a vehicle that coasts in the scene (SL1); one that doesn't acts as before
             if actors[ai].isVehicle && acts[ai].contains(where: { HouseCoast.isCoast($0.verb) }) { return buildCoaster(ai) }
+            // a vehicle that sinks in the scene (SW1)
+            if actors[ai].isVehicle && acts[ai].contains(where: { HouseWater.isSink($0.verb) }) { return buildSinker(ai) }
             if actors[ai].recipe.rolls { return buildVehicle(ai) }
             // a flier that flies in the scene (M6); one that doesn't acts as before, as a sleigh or a walker does
             if actors[ai].recipe.flies && acts[ai].contains(where: { HouseReel.isFly($0.verb) }) { return buildFlier(ai) }
@@ -2580,10 +2769,40 @@ extension HouseReel {
                 return true
             }
 
-            for act in acts[ai] {
+            // in the water (SW1): the surface, the ground line a swimmer floats at, where the bob and the arms count from,
+            // whether it is crawling (not on the spot), and the arms as they were last
+            var water: (surface: CGFloat, swimY: CGFloat, bobFrom: Double, phaseFrom: Double, crawling: Bool)? = nil
+            var waterPose = HousePose()
+            func addSwim(_ sw: HouseWater.Swim, _ f: Bool, _ n: Int) {
+                var sg = Seg(t0: sw.t0, t1: sw.t1, from: sw.from, to: sw.to, walk: false, dist0: walked, length: 0, flip: f, pose: nil)
+                sg.swim = sw; sg.n = n
+                b.segs.append(sg)
+            }
+
+            for act0 in acts[ai] {
+                var act = act0
                 let n = act.n
                 if excluded.contains(key(a, n)) { continue }
                 while let r = handed.first, r.t <= t { holding = r.hand; handed.removeFirst() }
+                // getting out of the water (SW1): the next move first rises them to stand at the surface (0.8 s of the
+                // action's time, at most half of it, the line sliding down their body); a board or a climb takes them
+                // from the water as it is, so they stay clipped until they are in the boat or at the ladder
+                var clipFor: CGFloat? = nil
+                if let w = water, !HouseWater.isSwim(act.verb), !HouseReel.waitsInside(act.verb, posed: act.pose != nil) {
+                    if act.verb == "board" || HouseReel.isClimb(act.verb) { clipFor = w.surface }
+                    else {
+                        if HouseReel.walks(act.verb), let dest = act.to, abs(dest.y - w.surface) > HouseWater.walkOut {
+                            b.notes.append("note: \(lbl(n)): the walk goes to y \(g1(dest.y)), \(g1(abs(dest.y - w.surface))) units from the water's surface; \(a.name) steps out where they are")
+                        }
+                        let r = min(HouseWater.riseSeconds, act.secs / 2)
+                        if r > 0 {
+                            addSwim(HouseWater.Swim(kind: .rise, t0: t, t1: t + r, from: pos, to: CGPoint(x: pos.x, y: w.surface), surface: w.surface, poseFrom: waterPose), flip, n)
+                            t += r; act.secs -= r
+                        }
+                        pos = CGPoint(x: pos.x, y: w.surface)
+                        shown = nil; held = nil; afterWalk = false; moved = true; water = nil
+                    }
+                }
                 let t1 = t + act.secs
                 if HouseReel.vehicleVerbs.contains(act.verb) {
                     b.problems.append(a.isVehicle ? "\(lbl(n)): \(notRolling(a, act.verb)); it is left out"
@@ -2631,6 +2850,18 @@ extension HouseReel {
                         t = t1; continue
                     }
                 }
+                // a say, a think or a wait while swimming (SW1): they go on, the arms sweeping, the bob unbroken
+                if let w = water, clipFor == nil, !HouseWater.isSwim(act.verb) {
+                    if let f = act.face { flip = f }
+                    let at = CGPoint(x: pos.x, y: w.swimY)
+                    let sw = HouseWater.Swim(kind: .sweep, t0: t, t1: t1, from: at, to: at, surface: w.surface, bobFrom: w.bobFrom,
+                                             phaseFrom: w.crawling ? t : w.phaseFrom, poseFrom: waterPose)
+                    addSwim(sw, flip, n)
+                    water = (w.surface, w.swimY, w.bobFrom, sw.phaseFrom, false)
+                    waterPose = sw.at(t1).pose
+                    pos = CGPoint(x: pos.x, y: w.swimY + sw.bob(t1)); shown = .person(waterPose); held = shown
+                    t = t1; continue
+                }
                 if let l = onLadder, !HouseReel.isClimb(act.verb), !HouseReel.walks(act.verb), !HouseReel.waitsInside(act.verb, posed: act.pose != nil) {
                     b.problems.append("\(lbl(n)): \(a.name) is on \(pieces[l.piece].label); only climb, walk, say, think and waits work there; it is left out"); continue
                 }
@@ -2638,7 +2869,13 @@ extension HouseReel {
                     b.problems.append("\(lbl(n)): \(a.name) is inside \(actors[v].name); only alight, say, think and waits work there; it is left out"); continue
                 }
                 let firstSeg = b.segs.count
-                defer { for i in firstSeg..<b.segs.count { b.segs[i].n = n } }
+                defer {
+                    for i in firstSeg..<b.segs.count {
+                        b.segs[i].n = n
+                        if let c = clipFor { b.segs[i].surface = c }
+                    }
+                    if clipFor != nil, b.segs.count > firstSeg { water = nil }      // out of the water, into a boat or onto a ladder
+                }
                 switch act.verb {
                 case "board":
                     if animal { b.problems.append("\(lbl(n)): an animal cannot board; it is left out"); continue }
@@ -2646,6 +2883,9 @@ extension HouseReel {
                         b.problems.append("\(lbl(n)): into names \(act.into ?? ""), which is not a vehicle in this scene; it is left out"); continue
                     }
                     let v = actors[vi]
+                    guard !v.segs.contains(where: { $0.sink != nil && $0.walk && $0.t0 < t1 - 1e-9 }) else {
+                        b.problems.append("\(lbl(n)): \(vn) is going under by then; it is left out"); continue
+                    }
                     let tDoor = t1 - min(HouseReel.doorSeconds, act.secs / 2)
                     guard !airborne(vi, from: tDoor, to: t1) else {
                         b.problems.append("\(lbl(n)): \(vn) is in the air then; a board needs it landed (a fly with land: true); it is left out"); continue
@@ -2763,6 +3003,80 @@ extension HouseReel {
                     standUp(&c, t1)
                     if let m = HouseReel.paceNote(lbl(n), distance: hypot(dest.x - pos.x, dest.y - pos.y), seconds: t1 - c) { b.notes.append(m) }
                     walkSeg(c, t1, to: dest, face: act.face, n)
+
+                case "swim", "bathe", "tread-water":
+                    // a person in the water (SW1, FORMAT-2 §18): in at the surface, a jump or a wade from the edge; crawling
+                    // to `to`, or on the spot with the arms sweeping; a bob all the while
+                    if seated { b.problems.append("\(lbl(n)): \(a.name) is seated; stand first, then swim; it is left out"); continue }
+                    if water == nil, act.swimStart == "jump", act.surface == nil {
+                        // the surface is otherwise where they stand, so a jump would have no height (SW1)
+                        b.problems.append("\(lbl(n)): a jump needs a \"surface\": the y of the water \(a.name) lands in, below where they stand; it is left out"); continue
+                    }
+                    var sy: CGFloat
+                    if let w = water { sy = act.surface ?? w.surface }
+                    else {
+                        let r = surface(of: act, y: pos.y, lbl(n), a.name, verb: "a swim")
+                        guard let y = r.y else { b.problems.append(r.problem!); continue }
+                        sy = y
+                    }
+                    guard let body = HouseWater.body(a.recipe, variants: a.variants) else {
+                        b.problems.append("\(lbl(n)): \(a.name) (\(a.use)) has no arm to swim with; it is left out"); continue
+                    }
+                    let swimY = body.swimY(surface: sy, scale: a.scale), chinY = body.chinY(surface: sy, scale: a.scale)
+                    let start = water != nil ? "in" : (act.swimStart ?? "in")
+                    if start == "wade", abs(pos.y - sy) > HouseWater.wadeReach {
+                        b.problems.append("\(lbl(n)): a wade starts at the water's edge, within \(g1(HouseWater.wadeReach)) units of the surface (y \(g1(sy))); \(a.name) starts at y \(g1(pos.y)); it is left out"); continue
+                    }
+                    let moving = act.waterTo.map { abs($0 - pos.x) > 0.01 } ?? false
+                    let x1 = moving ? act.waterTo! : pos.x
+                    if moving { flip = x1 < pos.x } else if let f = act.face { flip = f }
+                    var poseFrom = water != nil ? waterPose : HousePose()
+                    if water == nil, case .person(let q)? = shown { poseFrom = q }
+                    var c = t, x = pos.x, bobFrom = water?.bobFrom ?? t
+                    switch start {
+                    case "jump":
+                        if sy - pos.y > HouseWater.jumpNote { b.notes.append("note: \(lbl(n)): \(a.name) jumps from \(g1(sy - pos.y)) units above the water") }
+                        let dir: CGFloat = moving ? (x1 > pos.x ? 1 : -1) : (flip ? -1 : 1)
+                        let xL = pos.x + dir * HouseWater.jumpReach
+                        let da = min(HouseWater.jumpSeconds, act.secs), dc = min(HouseWater.chinSeconds, act.secs - da), du = min(HouseWater.upSeconds, act.secs - da - dc)
+                        let enter = t + da
+                        var arc = HouseWater.Swim(kind: .arc, t0: t, t1: enter, from: pos, to: CGPoint(x: xL, y: sy), surface: sy, poseFrom: poseFrom)
+                        arc.splashX = xL + a.width / 2; arc.splashT = enter
+                        addSwim(arc, flip, n)
+                        c = enter; x = xL
+                        for (kind, len, y1) in [(HouseWater.Swim.Kind.chin, dc, chinY), (.up, du, swimY)] where len > 1e-9 {
+                            let from = kind == .chin ? sy : chinY
+                            var sw = HouseWater.Swim(kind: kind, t0: c, t1: c + len, from: CGPoint(x: x, y: from), to: CGPoint(x: x, y: y1), surface: sy, poseFrom: HouseWater.armsUp)
+                            sw.splashX = xL + a.width / 2; sw.splashT = enter
+                            addSwim(sw, flip, n)
+                            c += len
+                        }
+                        poseFrom = HouseWater.armsUp; bobFrom = c
+                    case "wade":
+                        let dw = min(HouseWater.wadeSeconds, act.secs)
+                        if dw > 0 {
+                            let xw = act.secs > 0 ? pos.x + (x1 - pos.x) * CGFloat(dw / act.secs) : x1
+                            walkSeg(c, c + dw, to: CGPoint(x: xw, y: swimY), face: nil, n)
+                            b.segs[b.segs.count - 1].surface = sy
+                            c += dw; x = xw
+                            if case .person(let q)? = shown { poseFrom = q }
+                        }
+                        bobFrom = c
+                    default:
+                        if water == nil, sy - pos.y > HouseWater.dropNote {
+                            b.notes.append("note: \(lbl(n)): \(a.name)'s feet are \(g1(sy - pos.y)) units above the water; they drop in")
+                        }
+                    }
+                    // swimming (or on the spot) the rest of the time, from where the entry left them
+                    let crawling = moving && abs(x1 - x) > 0.01
+                    let phaseFrom = (water.map { $0.crawling == crawling } ?? false) ? water!.phaseFrom : c
+                    let sw = HouseWater.Swim(kind: crawling ? .crawl : .sweep, t0: c, t1: max(c, t1), from: CGPoint(x: x, y: swimY),
+                                             to: CGPoint(x: crawling ? x1 : x, y: swimY), surface: sy, bobFrom: bobFrom, phaseFrom: phaseFrom, poseFrom: poseFrom)
+                    addSwim(sw, flip, n)
+                    water = (sy, swimY, bobFrom, phaseFrom, crawling)
+                    waterPose = sw.at(t1).pose
+                    pos = CGPoint(x: sw.to.x, y: swimY + sw.bob(t1)); shown = .person(waterPose); held = shown
+                    afterWalk = false; moved = true
 
                 case "sit":
                     var spot = pos, spotFlip = act.face ?? flip, seat: Int? = nil
@@ -2989,6 +3303,16 @@ extension HouseReel {
                 }
             }
             func change(_ ai: Int, _ tm: Double) { res.holdsAt[ai].append((tm, holds[ai])) }
+            // a ship that sinks has nobody inside (SW1): alight them first
+            for (vi, bv) in built.enumerated() {
+                for sg in bv.segs where sg.walk && sg.sink != nil {
+                    let inside = built.enumerated().flatMap { (ai, ob) in
+                        ob.insides.filter { $0.vehicle == vi && $0.t0 <= sg.t0 + 1e-9 && sg.t0 < $0.t1 - 1e-9 }.map { _ in actors[ai].name }
+                    }.sorted()
+                    guard !inside.isEmpty else { continue }
+                    leftOut(vi, sg.n, "\(inside.joined(separator: ", ")) \(inside.count == 1 ? "is" : "are") inside \(actors[vi].name); alight them first")
+                }
+            }
             for e in events {
                 switch e.kind {
                 case .take(let pi):

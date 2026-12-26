@@ -571,6 +571,31 @@ The sled starts where it is, put onto the line, and speeds up as it goes. Its `s
 ]
 ```
 
+### In the water
+
+A ship can `sink`, and a person can `swim`. The water is the place's band, `"env": { "water": [top, bottom] }`. The surface is wherever the actor's `y` is when the action starts, so put the ship or the swimmer inside the band. For water with no band, such as a pool you drew yourself, write the action's `surface` y. Below the surface nothing of the actor is drawn, and a short wave line crosses it where it meets the water. Anything drawn behind the actor there, such as a dock post, still shows, as if the water were clear. Neither move shows anyone hurt.
+
+- **sink** takes a vehicle down. `how` is `plunge` (the default), bow first and tipping as it settles, or `dive`, level as a submarine goes down. `to` is an x it moves ahead to. `depth` is how far below the surface it stops; leave it out and it goes all the way under and is gone for the rest of the scene. Nobody may be inside it: `--check` reports a ship with anyone aboard, so have them `alight` first.
+- **swim** puts a person in the water to the shoulders, bobbing. With `to` they swim across; without it they stay on the spot. `bathe` and `tread-water` mean the same. `start` is `in` (the default), `wade` to walk in from an edge at the surface, or `jump` to leap off a deck or a dock. A jump must say where the water is with `surface`, since where they stand is above it.
+- **Getting out:** their next `walk` brings them up out of the water first. A `climb` takes them up a ladder from the water, and a `board` takes them into a boat.
+
+No house stock drawing is a ship in this version. Try `sink` with a drawing of your own, or with a stock vehicle on a band of water. Here a cook jumps off the end of a landing stage and swims out:
+
+```json
+"places": { "river": { "frame": "open", "time": "day", "env": { "water": [1450, 1700] } } },
+"scenes": [{
+  "place": "river",
+  "pieces": [{ "id": "stage", "use": "stock/settings/landing-stage", "x": 200, "y": 1660 }],
+  "actors": { "ned": { "use": "stock/cast/ned-the-cook", "layer": 1 } },
+  "start": { "ned": [395, 1606] },
+  "actions": [
+    { "actor": "ned", "verb": "swim", "start": "jump", "surface": 1640, "to": 560, "seconds": 5 },
+    { "actor": "ned", "verb": "say", "text": "Cold, but fine." },
+    { "actor": "ned", "verb": "tread-water", "seconds": 3 }
+  ]
+}]
+```
+
 ### Words on signs
 
 A drawing never carries words, so one shop front can be any shop. A piece gives its sign board words with `sign`, and Staged letters them on the board in Courier Prime, the house face, on one line.
@@ -1120,7 +1145,7 @@ Scene fields: `id`, `title`, `place`, `time`, `camera`, `pieces`, `actors`, `sta
 - **actors**: a name for each, and a block with `use`, `scale`, `variant`, `head`, `glow`, `layer`, `holds`, `far`, `driver`. `use` is any drawing: a person, a figure or an animal. `holds` is `{ "use": …, "hand": "near" or "far", "glow": … }` and is for people only.
 - **head** on a piece or an actor that is a person: fields that change that person's house head for this item alone, over their drawing's own. `skin` is `skin1`, `skin2`, `skin3`, `skin4`, `skin5`; `top` is `bald`, `short`, `long`, `bob`, `bun`, `cloud`, `pony`, `swept`, `spikes`, `flattop`, `brim`, `peak`, `feather`, `kerchief`, `straw`, `bowler`, `tricorn`, `fedora`, `beanie`, `antennae`, `crown`; `moustache` and `child` are true or false; `colour` is a fedora's or a crown's own colour, `#rrggbb`; `hair` is only `"grey"`, grey hair and moustache under hats that stay black; `scar` true draws a short scar from the hairline down across the temple, on the side away from the gaze. A head with a bad field is reported and ignored.
 - **start**: each actor's place: `[x, y]`, or `{ "on": a piece's id, "x": … }` to stand on that piece's outline.
-- **actions**: in order for each actor, with `actor`, `verb`, `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`, `into`, `from`, `land`, `mark`, `down`, `riders`, `ends`. `seconds` defaults to 3 and is at most 3600. `facing` is `left` or `right`.
+- **actions**: in order for each actor, with `actor`, `verb`, `to`, `seconds`, `pose`, `facing`, `on`, `what`, `text`, `offstage`, `say`, `caption`, `into`, `from`, `land`, `mark`, `down`, `riders`, `ends`, `how`, `depth`, `surface`, `start`. `seconds` defaults to 3 and is at most 3600. `facing` is `left` or `right`.
 
 A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` or `run` walks from where the actor is to `to`, in a straight line over `seconds`, facing the way it goes; `sit`, `take` and `give` are below; every other verb stands where the actor is, in the action's `pose`. Walk at about 80 units a second, as house reels do: a walk's `seconds` is its distance divided by 80. `--check` notes a walk or an enter below half or above double that pace. An actor keeps its last pose and facing after its last action. A scene lasts as long as its busiest actor's actions added together, and at least 1 second.
 
@@ -1183,6 +1208,19 @@ A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` 
 
 ```json
 { "actor": "sled", "verb": "coast", "down": "slope", "riders": ["ethan", "mattie"], "seconds": 6 }
+```
+
+**In the water** (chunk SW1). `sink` is read only as written; `swim` is read as `swim`, `bathe` or `tread-water`, never by meaning or typo. A vehicle sinks (a ship, a submarine); a person swims. The water is the place's `env.water` band, `[top, bottom]`, or a `surface` y written on the action for a place with none. The surface is the actor's own `y` where the action starts, which must be within 10 units of the band; a written `surface` wins and needs no band. Whatever is below the surface is not drawn (the water behind shows), and one short wave line is drawn across what shows. Only motion: nobody drowns and nobody is hurt.
+
+- **sink**: `how` is `plunge` (the default: bow first, settling slowly then faster, tipping 25° bow-down over the first 60% of the time about a point on the surface a third of its length from the bow, drifting ahead 0.1 of its length unless `to` says where) or `dive` (level, eased in and out, at most 4° bow-down, moving ahead to `to`). `depth` is how far its ground line ends below the surface; with none it goes out of sight, and is not drawn after, and anything it does after is reported and left out. A `depth` less than its height holds it there, still clipped, with `say`, `think` and waits allowed. The bow is the way its drawing faces (its `faces`, default right, turned by a flip). Only a vehicle that doesn't fly sinks, and not one with anyone inside: alight them first. A second sink in a scene is reported.
+- **swim**: `to` is an x (an `[x, y]` is read as its x); with none they stay on the spot. `start` is `in` (the default: in the water at the surface from the start), `jump` (a 0.8 s arc from where they stand to 30 units ahead on the surface, standing, arms up, then down to the chin and back up; a jump must write its `surface`, the water it lands in, since where they stand is not in it) or `wade` (walking in from the edge, which must be within 10 units of the surface, down to swim height over the first 1.2 s). Swimming, the figure is set so the surface crosses 6 units under the shoulders, bobbing 3 units every 1.2 s: the arms crawl over in turn (up and over behind, forward, down into the water) leaning 10° into the travel, or sweep slowly at the sides on the spot. They face the way they go. A `say`, `think` or wait keeps them swimming.
+- **getting out**: the next move (a `walk`, `enter`, `run`, a `sit`, a `take`) first rises them to stand at the surface, over 0.8 s of its time, then plays as written. A `board` takes them into the boat from the water as it is, and a `climb` goes to the ladder from there.
+- `--check` reports a sink by a person, an animal or a flier, and a swim by a vehicle or an animal; a place with no water and no `surface`; a start outside the band; a `how`, `start`, `depth`, `surface` or `to` it can't read; a `depth` of 0 or less; a sink with anyone inside, and anything a ship does once it is gone or a second sink; a swim by someone inside a vehicle, on a ladder, seated or on a sled run; a jump with no `surface`; a wade that doesn't start at the surface; `facing` on a sink; and `how`, `depth`, `start` or `surface` on another verb, and a `pose` on either. It notes a jump from more than 300 units above the water, a swimmer put in more than 40 units above it (they drop in), a plunge under 4 seconds, a walk out to a target more than 200 units from the surface, a `depth` that leaves a plunging ship's stern above the water, and a sink or swim of 0 seconds. At most 200 sinks and 200 swims in a reel.
+
+```json
+{ "actor": "liner", "verb": "sink", "how": "plunge", "seconds": 12 }
+{ "actor": "u-33", "verb": "sink", "how": "dive", "to": 1400, "depth": 40, "seconds": 6 }
+{ "actor": "lys", "verb": "swim", "start": "jump", "surface": 1640, "to": 700, "seconds": 5 }
 ```
 
 **Words on signs** (FORMAT-2 §17, chunk SG1). A drawing carries no words. One with a `sign` block (`"sign": { "boards": [ { "box": [x, y, w, h], "colour": "body" } ] }`, 1 to 4 boards in the drawing's own units, the inner panel of each) takes words from a piece's `sign`.

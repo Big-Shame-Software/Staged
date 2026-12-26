@@ -744,3 +744,24 @@ Source: VX1a, running build-help.py
 ## [idea] reading-test-downloads: The Debug reading test draws only on bundled packs {area: App, tags: words, debug, opened: 2026-12-26}
 RT1's reading test takes its lines from `Library.bundledPacks`. Since Ethan Frome left the bundle (P5), that's Plan 9 and Street Scene, and only Street Scene has captions, so the test gets captions in four bands, not six. Taking lines from installed packs too would bring Ethan Frome's back where it's installed.
 Source: P5
+
+## [x] house-water: A ship going under and a person swimming in house reels (Caspak) {area: Format, tags: house, motion, vehicles, status: done, opened: 2026-12-26, closed: 2026-12-26}
+The adaptation engine's first live story, Caspak, stopped at a liner sinking and a U-boat diving (u3, u40) and at people swimming (u3, u12, u91, u190): no house verb played them. The owner: "always ask for a new move". The PM approved SW1's proposal as proposed (the owner, "Approve as proposed").
+Closed: built in SW1 (D-0080): `sink` (`how` plunge or dive, `depth`, `to`) and `swim` (`to`, `start` in, jump or wade; also read `bathe`, `tread-water`), the surface from the place's water band or a written `surface`, the actor clipped above it with a wave line, and `--check` problems and notes (HouseWaterTests). FORMAT-2 §18's text is in SW1's hand-back for HouseStyle.
+Source: SW1 brief; the PM, 2026-12-26
+
+## [idea] house-surface: A submarine coming back up {area: Format, tags: house, motion, vehicles, opened: 2026-12-26}
+`sink` takes a vessel down and holds it or loses it; nothing brings it back up. A second `sink` by the same vessel in a scene is a problem. Surfacing (the U-33 in Caspak comes up again) would be its own new move: a proposal, the owner's yes, then FORMAT-2 text, as SW1 did.
+Source: SW1, the PM's answer to question 1
+
+## [idea] house-water-show-through: What is behind a swimmer shows where the swimmer is hidden {area: Format, tags: house, look, opened: 2026-12-26}
+`sink` and `swim` hide the actor below the surface by clipping its own drawing (D-0080), so whatever is drawn behind it there (a dock post, a ladder's foot, a far ship's hull) shows through, as if the water were clear. Nothing is drawn in front. Rare in the stock; a water piece drawn in front, or clipping the pieces behind too, would fix it. Written into FORMAT-2 §18.1 as a known limit.
+Source: SW1 proposal; the PM
+
+## [idea] web-swim-size: A swimming reel's web page is about twice the size {area: Export, tags: web, house, opened: 2026-12-26}
+In the web export each frame of a swimmer's limb that crosses the surface is a new clipped shape: `sw1-swim` makes a 894 KB page with 12447 shapes, where a reel of that length without water makes about 400 KB. Snapping the wave line and the clip rect to a grid saved only 4%. A clip drawn once per actor per frame in the web player, rather than baked into each shape, would remove it. Not urgent: Caspak's swims are short.
+Source: SW1 review (medium finding)
+
+## [idea] house-board-from-water: Climbing into a boat from the water shows a moment waist-deep {area: Format, tags: house, look, opened: 2026-12-26}
+A `board` from a swim walks the swimmer to the boat's door at the boat's own ground line, still clipped at the surface, so for the board's time they show waist-deep beside the boat, then vanish inside (`sw1-look`, scene 1, about 1 s). A short lift into the boat would read better. Left for the owner's look.
+Source: SW1, the lead's look at the deck clip

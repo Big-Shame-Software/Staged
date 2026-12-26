@@ -1,0 +1,137 @@
+{
+  "format": "staging/2",
+  "title": "House reel: SW1 swimming",
+  "credit": "A test reel from the test catalogue, with stock stand-ins: a cook jumps from the stone quay, swims across, speaks, treads water, and walks out onto the landing stage; a grown-up wades in from the shore and swims (SW1).",
+  "needs": "1.0",
+  "catalogue": "../catalogue",
+  "places": {
+    "sea": {
+      "frame": "open",
+      "time": "day",
+      "env": {
+        "water": [
+          1450,
+          1700
+        ]
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "jump",
+      "place": "sea",
+      "camera": {
+        "x": 50,
+        "y": 1250,
+        "w": 1400
+      },
+      "pieces": [
+        {
+          "id": "quay",
+          "use": "treasure-island/settings/stone-quay",
+          "x": 100,
+          "y": 1620
+        },
+        {
+          "id": "stage",
+          "use": "stock/settings/landing-stage",
+          "x": 1150,
+          "y": 1640
+        }
+      ],
+      "actors": {
+        "ned": {
+          "use": "stock/cast/ned-the-cook",
+          "layer": 1
+        }
+      },
+      "start": {
+        "ned": [
+          600,
+          1520
+        ]
+      },
+      "actions": [
+        {
+          "actor": "ned",
+          "verb": "stand",
+          "seconds": 1
+        },
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "start": "jump",
+          "surface": 1620,
+          "to": 1000,
+          "seconds": 6
+        },
+        {
+          "actor": "ned",
+          "verb": "say",
+          "text": "Cold, but fine.",
+          "seconds": 2
+        },
+        {
+          "actor": "ned",
+          "verb": "tread-water",
+          "seconds": 3
+        },
+        {
+          "actor": "ned",
+          "verb": "swim",
+          "to": 1150,
+          "seconds": 2
+        },
+        {
+          "actor": "ned",
+          "verb": "walk",
+          "to": [
+            1210,
+            1590
+          ],
+          "seconds": 1.8
+        }
+      ]
+    },
+    {
+      "id": "wade",
+      "place": "sea",
+      "camera": {
+        "x": 50,
+        "y": 1250,
+        "w": 1400
+      },
+      "actors": {
+        "robin": {
+          "use": "stock/cast/robin-the-grown-up",
+          "layer": 1
+        }
+      },
+      "start": {
+        "robin": [
+          300,
+          1600
+        ]
+      },
+      "actions": [
+        {
+          "actor": "robin",
+          "verb": "stand",
+          "seconds": 1
+        },
+        {
+          "actor": "robin",
+          "verb": "swim",
+          "start": "wade",
+          "to": 900,
+          "seconds": 7
+        },
+        {
+          "actor": "robin",
+          "verb": "bathe",
+          "seconds": 3
+        }
+      ]
+    }
+  ]
+}

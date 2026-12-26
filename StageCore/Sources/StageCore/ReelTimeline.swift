@@ -298,7 +298,8 @@ extension ReelDraft {
     /// rest as StagePlay resolves them.
     static func resolved(_ verb: String) -> String {
         let w = verb.lowercased().trimmingCharacters(in: .whitespaces)
-        if textVerbs.contains(w) || HouseReel.vehicleVerbs.contains(w) || HouseReel.riderVerbs.contains(w) || w == "climb" || w == "fly" { return w }
+        if textVerbs.contains(w) || HouseReel.vehicleVerbs.contains(w) || HouseReel.riderVerbs.contains(w) || w == "climb" || w == "fly"
+            || HouseWater.isSink(w) || HouseWater.isSwim(w) { return w }      // in the water (SW1): never read as a sit
         return StagePlay.resolveVerb(w).0
     }
 

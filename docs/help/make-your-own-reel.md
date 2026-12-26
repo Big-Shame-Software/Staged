@@ -569,6 +569,31 @@ The sled starts where it is, put onto the line, and speeds up as it goes. Its `s
 ]
 ```
 
+### In the water
+
+A ship can `sink`, and a person can `swim`. The water is the place's band, `"env": { "water": [top, bottom] }`. The surface is wherever the actor's `y` is when the action starts, so put the ship or the swimmer inside the band. For water with no band, such as a pool you drew yourself, write the action's `surface` y. Below the surface nothing of the actor is drawn, and a short wave line crosses it where it meets the water. Anything drawn behind the actor there, such as a dock post, still shows, as if the water were clear. Neither move shows anyone hurt.
+
+- **sink** takes a vehicle down. `how` is `plunge` (the default), bow first and tipping as it settles, or `dive`, level as a submarine goes down. `to` is an x it moves ahead to. `depth` is how far below the surface it stops; leave it out and it goes all the way under and is gone for the rest of the scene. Nobody may be inside it: `--check` reports a ship with anyone aboard, so have them `alight` first.
+- **swim** puts a person in the water to the shoulders, bobbing. With `to` they swim across; without it they stay on the spot. `bathe` and `tread-water` mean the same. `start` is `in` (the default), `wade` to walk in from an edge at the surface, or `jump` to leap off a deck or a dock. A jump must say where the water is with `surface`, since where they stand is above it.
+- **Getting out:** their next `walk` brings them up out of the water first. A `climb` takes them up a ladder from the water, and a `board` takes them into a boat.
+
+No house stock drawing is a ship in this version. Try `sink` with a drawing of your own, or with a stock vehicle on a band of water. Here a cook jumps off the end of a landing stage and swims out:
+
+```json
+"places": { "river": { "frame": "open", "time": "day", "env": { "water": [1450, 1700] } } },
+"scenes": [{
+  "place": "river",
+  "pieces": [{ "id": "stage", "use": "stock/settings/landing-stage", "x": 200, "y": 1660 }],
+  "actors": { "ned": { "use": "stock/cast/ned-the-cook", "layer": 1 } },
+  "start": { "ned": [395, 1606] },
+  "actions": [
+    { "actor": "ned", "verb": "swim", "start": "jump", "surface": 1640, "to": 560, "seconds": 5 },
+    { "actor": "ned", "verb": "say", "text": "Cold, but fine." },
+    { "actor": "ned", "verb": "tread-water", "seconds": 3 }
+  ]
+}]
+```
+
 ### Words on signs
 
 A drawing never carries words, so one shop front can be any shop. A piece gives its sign board words with `sign`, and Staged letters them on the board in Courier Prime, the house face, on one line.

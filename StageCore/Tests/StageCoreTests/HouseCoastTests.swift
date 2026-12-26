@@ -444,7 +444,7 @@ final class HouseCoastTests: XCTestCase {
 
     func testNoOtherHouseReelCoastsOrTurns() throws {
         let fm = FileManager.default
-        var files = try fm.contentsOfDirectory(atPath: Self.reels.path).filter { $0.hasSuffix(".reel") && !$0.hasPrefix("sl1-") }
+        var files = try fm.contentsOfDirectory(atPath: Self.reels.path).filter { $0.hasSuffix(".reel") && !$0.hasPrefix("sl1-") && !$0.hasPrefix("sw1-") }
             .map { Self.reels.appendingPathComponent($0) }
         let prods = HouseGoldenTests.house.appendingPathComponent("productions")
         files += try fm.contentsOfDirectory(atPath: prods.path).filter { $0.hasSuffix(".reel") }.map { prods.appendingPathComponent($0) }

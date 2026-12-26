@@ -783,7 +783,8 @@ Source: AC2, writing check 4
 AUTOCHECK-RESEARCH.md's row 8 says a scrub position "stays at the same fraction" when the reading speed changes. The player keeps the same moment instead (D-0074; `StageRunner.reelTime`): the same scene at the same scene time, so the picture does not jump, while the fraction of the reel changes because only word time stretches. AC2's test checks the moment. When the docs follow AC6, word the check by the moment.
 Source: AC2, writing check 8; D-0074
 
-## [task] ac3-player-drivers: Release checks through the player, library and Catalogue (AC3) {area: Release, tags: release, checks, debug, opened: 2026-12-26}
+## [x] ac3-player-drivers: Release checks through the player, library and Catalogue (AC3) {area: Release, tags: release, checks, debug, opened: 2026-12-26, status: done, closed: 2026-12-26}
+Closed: `release-checks.sh` runs 1, 2, 5, 6, 9, 14 and 15 on the isolated Debug copy through the Debug driver `--release-check-drive` (D-0082), which reads the windows' models (the accessibility tree is empty in a shell-started app) and posts a real Space; the click calls the picture's handler. Full run 8 of 8 with AC1's 7; each check shown to fail with `RELEASE_CHECKS_BREAK`.
 Checks 1, 2, 6, 9 and 15 through `--end-probe`, the library hooks and `--window-shot`; 5 and 14's Catalogue part through `--ax-dump`; a Debug step-through driver built like `SelfTest` (presses Space and clicks the picture). Each runs in `release-checks.sh` on the isolated Debug copy with `--store <scratch>`. Window shots compare only the stage region, against StageRender, with a tolerance.
 Source: AUTOCHECK-RESEARCH.md (AC3); AC1, D-0081
 
@@ -801,8 +802,22 @@ Source: AUTOCHECK-RESEARCH.md (AC6); AC1, D-0081
 
 ## [idea] isolated-appkit-keys: `--isolated` can't stop AppKit's own keys from the open and save panels {area: App, tags: debug, release, checks, opened: 2026-12-26}
 The open and save panels (Add Reel…, Export Video…'s panel) and a few other AppKit parts write their own keys into the app's defaults domain (for example the last folder). `--isolated` can't route them; only the check copy's own bundle id keeps them out of the owner's file. The checks that open a real panel (AC4 to AC6) must run on the check copy, never on a copy with the real id.
-Source: AC1 audit, D-0081
+AC3 saw the Catalogue window's split view write `NSSplitView Subview Frames main` and `SidebarNavigationSplitView…` into the check copy's own domain (removed at cleanup; the owner's domain unchanged). Window frames AppKit saves for a split view are another key `--isolated` doesn't route.
+Source: AC1 audit, D-0081; AC3's report
 
 ## [idea] release-build-shared-folder: `release-build.sh` has one product folder for every worktree {area: Release, tags: release, opened: 2026-12-26}
 `release-build.sh` always builds into `/Users/Shared/bss-release/derived`, so a release build in one worktree removes another's product (R11's 1.1.0 candidate sits there now). AC1 tested its `release-build.sh` change on a copy pointed at scratch for that reason. An `--out <folder>` option would let a chunk test without touching the candidate.
 Source: AC1
+
+## [bug] library-remove-answered-unasked: Once, a launch-time Remove confirmation came back "Remove" with no click {area: App, tags: library, debug, checks, opened: 2026-12-26}
+In one AC3 run (`RELEASE_CHECKS_BREAK=6`, the third step: `--library-ask-remove pack:house-stock` at launch), the log says `library: remove asked for pack:house-stock; Remove` about 2 s after launch, before the release checks' driver had looked or clicked anything, and the pack was removed. `Library.askToRemove` shows a sheet when `player.window` is set and otherwise calls `alert.runModal()`; at launch the window may not be set yet. Not reproduced: four more runs each showed the sheet and waited. Either the `runModal` path returned the second button by itself, or something outside clicked the sheet while windows were opening. Worth a look: whether `runModal` can be reached in normal use (Remove from Library… with no player window) and what it returns for an app that isn't active. Not fixed (a fix chunk, if real).
+Source: AC3, logs of the break-6 run
+
+## [idea] release-checks-click-picture: The step-through check clicks through the handler, not the mouse {area: Release, tags: release, checks, debug, opened: 2026-12-26}
+A made-up mouse click never reaches SwiftUI's tap gesture in an app started from a shell, because that app is never the active one (D-0082), so check 9 calls the picture's click handler. AC6's System Events layer (with the owner's Accessibility grant) could click the picture for real.
+Source: AC3, D-0082
+
+## [idea] release-checks-catalogue-shot: The Catalogue window's shot draws the selection black and the inspector blank {area: Release, tags: release, checks, opened: 2026-12-26}
+`cacheDisplay` doesn't draw the sidebar's selection material or, at the window's default size, show the inspector, so check 5's still is a weak glance. AC6's deck could use `screencapture -l <window>` (it needs Screen Recording for whatever runs it) or a wider window.
+Source: AC3's report
+

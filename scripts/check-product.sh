@@ -23,7 +23,9 @@ done
 [ -f "$PROJECT" ] || { echo "check-product: no $PROJECT" >&2; exit 2; }
 PLIST="$APP/Contents/Info.plist"
 HOOKS=(--export-video-to --export-video-panel --export-video-close-at --get-more-download --library-ask-remove
-       --catalogue-search --catalogue-select)
+       --catalogue-search --catalogue-select
+       --release-check-drive --release-check-confirm-remove --release-check-search --release-check-shot
+       --release-check-speed --release-check-play)   # the last six: AC3's driver (D-0082)
 FAILS=0
 ok() { echo "    ok: $1"; }
 bad() { echo "    FAIL: $1"; FAILS=$((FAILS + 1)); }

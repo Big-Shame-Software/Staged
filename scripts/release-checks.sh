@@ -1,12 +1,23 @@
 #!/bin/bash
 # The automated part of the release checks in docs/manual-checks.md (AC1, D-0081; the plan is AC1 to AC6). It is not a
 # gate step: it opens real windows, so it runs on its own, on a quiet, unlocked Mac.
-#   usage: release-checks.sh --release <Staged.app> --debug <Staged.app> [--network] [--only <id>] [--out <folder>]
+#   usage: release-checks.sh --release <Staged.app> --debug <Staged.app> [--network] [--only <check>] [--out <folder>]
 #   --release  a Release product (release-build.sh's); --debug  a Debug build (the gate's);
-#   --only     one check: 7 or plan9-end;  --network  allows the checks that go online (none yet, AC5);
+#   --only     one check: 1, 2, 5, 6, 7, 9, 14 or 15 (plan9-end, AC1's name, runs 1);
+#   --network  allows the checks that go online (none yet, AC5);
 #   --out      the scratch folder (default: a new one under $TMPDIR); never the repo, never .ledger/.
-# Checks so far: 7 (About: version, build, copyright, bundled folders, signature, no Debug hooks; static) and
-# plan9-end (the Debug copy opens Plan 9's trailer near its end, presses Play and stops at the end).
+# Checks so far (docs/manual-checks.md's numbers; AC1 and AC3, D-0081 and D-0082):
+#   7  About: version, build, copyright, bundled folders, signature, no Debug hooks (static, on the Release product);
+#   1  Plan 9's trailer stops at its end; the summary's row says "Shows the ending" and plays as "… · Summary";
+#   2  Street Scene's trailer stops at its end; the player's window at a marked line (Abridged) against the still;
+#   5  the Catalogue: House stock's counts against the bundled catalogue, a chosen drawing's ID, kind and size, "taxi";
+#   6  add house-stock.stagedreel (under Added), refuse broken/escape.stagedreel (store unchanged), Remove asks first;
+#   9  step through the words by Space and by a click, a stop at every hold, then straight through with the mode off;
+#  14  the Home and Main Street drawings in their Catalogue groups, and the searches "house front" and "barn";
+#  15  sink and swim test reels in the player's window at set times, the picture against StageRender's still.
+# The Debug checks run the copy's own Debug hooks and AC3's driver (`--release-check-drive`, in StagedApp.swift),
+# which reads the windows' models and posts real key and mouse events. RELEASE_CHECKS_BREAK=<check> breaks one
+# expected fact on purpose, to show that check can fail; never set it for a real run.
 # Isolation: every app run is a copy in scratch with its own bundle id (CHECK_ID below), ad hoc re-signed. Debug runs
 # always get --isolated and --store <scratch>. The owner's preferences file and Application Support/Staged are
 # checksummed before and after; any change fails the run. The copy, its defaults and its saved state are removed at the end.
@@ -28,13 +39,14 @@ while [ $# -gt 0 ]; do
         --only) [ $# -ge 2 ] || die "--only needs a check id"; ONLY="$2"; shift 2 ;;
         --out) [ $# -ge 2 ] || die "--out needs a folder"; OUT="$2"; shift 2 ;;
         --network) NETWORK=1; shift ;;
-        -h|--help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) die "unknown argument $1" ;;
     esac
 done
 [ -n "$RELEASE" ] && [ -d "$RELEASE" ] || die "--release <Staged.app> is required"
 [ -n "$DEBUG_APP" ] && [ -d "$DEBUG_APP" ] || die "--debug <Staged.app> is required"
-case "$ONLY" in ""|7|plan9-end) ;; *) die "unknown check $ONLY (7, plan9-end)" ;; esac
+case "$ONLY" in ""|1|2|5|6|7|9|14|15|plan9-end) ;; *) die "unknown check $ONLY (1, 2, 5, 6, 7, 9, 14, 15)" ;; esac
+[ "$ONLY" = plan9-end ] && ONLY=1
 RELEASE="$(cd "$RELEASE" && pwd)" DEBUG_APP="$(cd "$DEBUG_APP" && pwd)"
 
 # --- the scratch folder: new, outside the repo
@@ -99,7 +111,10 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# runs the Debug copy, isolated, for at most $1 seconds; the rest are the app's arguments. Its log is the last one.
+# runs the Debug copy, isolated, for at most $1 seconds; then the log; the rest are the app's arguments. Give every
+# "--flag value" pair first and the flags with no value last: AppKit pairs "-name value" arguments, so a lone flag in
+# the middle takes the next flag as its value and leaves that one's value to be opened as a file, and then no window is
+# made (AC1's first run; AC3's, twice).
 run_debug() {
     local limit="$1"; shift
     local log="$1"; shift
@@ -133,33 +148,199 @@ if want 7; then
     else record 7 "About says the version (static)" fail "$(grep 'FAIL' "$OUT/logs/check-7.log" | head -3 | tr '\n' ' ')" "fix the build"; fi
 fi
 
-# plan9-end: the Debug copy, Plan 9's trailer, near its end, Play, stops at its end
-if want plan9-end; then
+# --- the Debug checks: one isolated copy, and ReleaseCheck to read what each run logged
+DEBUG_CHECKS=(1 2 5 6 9 14 15)
+need_debug=0
+for c in "${DEBUG_CHECKS[@]}"; do want "$c" && need_debug=1; done
+if [ "$need_debug" -eq 1 ]; then
     make_copy "$DEBUG_APP" debug; made=$?; DCOPY="$COPY"
     if [ "$made" -ne 0 ]; then
         echo "release-checks: cannot make an isolated Debug copy (see $OUT/logs/sign-debug.log); stopping" >&2; exit 2
     fi
     echo "release-checks: debug copy $DCOPY ($CHECK_ID), plist $HOME/Library/Preferences/$CHECK_ID.plist, store $OUT/store"
-    REEL="$DCOPY/Contents/Resources/Packs/Plan 9 from Outer Space.stagedreel/reels/trailer.reel"
+    RES="$DCOPY/Contents/Resources"
+    CAT="$RES/catalogue"
+    PLAN9="$RES/Packs/Plan 9 from Outer Space.stagedreel/reels" PLAN9_ITEM=pack:plan-9
+    STREET="$RES/Packs/Street Scene.stagedreel/reels"
     RC="$ROOT/StageCore/.build/release/ReleaseCheck"
-    (cd "$ROOT/StageCore" && swift build -c release --product ReleaseCheck) >"$OUT/logs/build-releasecheck.log" 2>&1 \
-        || { record plan9-end "Plan 9's trailer plays to its end" fail "ReleaseCheck did not build" "fix the build"; RC=""; }
-    if [ -n "$RC" ]; then
-        # first run: the trailer's length at Standard, from the probe's own total=
-        run_debug 60 "$OUT/logs/plan9-length.log" --reel "$REEL" --reel-at 0 --end-probe
-        total="$(sed -n 's/.* total=\([0-9.]*\)$/\1/p' "$OUT/logs/plan9-length.log" | tail -1)"
-        if [ -z "$total" ]; then
-            record plan9-end "Plan 9's trailer plays to its end" fail "no total in the first probe (logs/plan9-length.log)" "look at the log"
-        else
-            at="$(echo "$total - 3" | bc)"
-            run_debug 60 "$OUT/logs/plan9-end.log" --reel "$REEL" --reel-at "$at" --reel-play --end-probe \
-                --window-shot "$OUT/stills/plan9-trailer-end.png"
-            verdict="$("$RC" probe "$OUT/logs/plan9-end.log")"
-            if [ $? -eq 0 ]; then record plan9-end "Plan 9's trailer plays to its end" pass "$verdict (still: stills/plan9-trailer-end.png)" "nothing"
-            else record plan9-end "Plan 9's trailer plays to its end" fail "$verdict" "look at logs/plan9-end.log"; fi
-        fi
+    if ! (cd "$ROOT/StageCore" && swift build -c release --product ReleaseCheck) >"$OUT/logs/build-releasecheck.log" 2>&1; then
+        echo "release-checks: ReleaseCheck did not build (logs/build-releasecheck.log); stopping" >&2; exit 2
     fi
-    # what the isolated run left in its own domain, for the report (it should be nothing of the app's own)
+fi
+# RELEASE_CHECKS_BREAK=<check> breaks one expected fact on purpose, to show that check can fail (AC3's proofs)
+BREAK="${RELEASE_CHECKS_BREAK:-}"
+broken() { [ "$BREAK" = "$1" ]; }
+# a check's result from a ReleaseCheck verdict: $1 id, $2 name, $3 the person's part, $4 the verdict, $5 its exit status
+judge() { if [ "$5" -eq 0 ]; then record "$1" "$2" pass "$4" "$3"; else record "$1" "$2" fail "$4" "$3"; fi; }
+
+# a reel played from 3 s before its end, with Play pressed: it must stop at its end. $1 tag, $2 reel. Prints the verdict.
+plays_to_end() {
+    local tag="$1" reel="$2" total at
+    run_debug 60 "$OUT/logs/$tag-length.log" --reel "$reel" --reel-at 0 --end-probe
+    total="$(sed -n 's/.* total=\([0-9.]*\)$/\1/p' "$OUT/logs/$tag-length.log" | tail -1)"
+    [ -n "$total" ] || { echo "no total in the first probe (logs/$tag-length.log)"; return 1; }
+    at="$(echo "$total - 3" | bc)"
+    run_debug 60 "$OUT/logs/$tag-end.log" --reel "$reel" --reel-at "$at" --reel-play --end-probe \
+        --window-shot "$OUT/stills/$tag-end.png"
+    "$RC" probe "$OUT/logs/$tag-end.log"
+}
+# the player's window at a reel time, compared with StageRender's still there. $1 tag, $2 reel, $3 reel time.
+# The tolerance: mean at most 2 of 255 a channel, at most 0.2% of pixels more than 32 apart on a channel. AC3's first
+# good runs gave a worst mean of 0.08 and no pixel over 32 (the isolated copy opens at its default size, and the player
+# draws its frame at the picture's own pixel width, so the two are nearly equal). The share is kept small because a small
+# figure in a large scene (a swimmer at sea) changes few pixels: at 1% a still from the wrong moment passed. Never
+# pixel-exact.
+MAX_MEAN=2 MAX_OVER=0.2
+window_matches() {
+    local tag="$1" reel="$2" at="$3" still_at="$3"
+    # broken on purpose: the still is drawn at the reel's first half second, not where the window was shot (2 s later
+    # was not enough: a held balloon on a still street draws the same picture)
+    if broken 15 || broken 2; then still_at=0.5; fi
+    run_debug 60 "$OUT/logs/$tag.log" --reel "$reel" --reel-at "$at" --window-shot "$OUT/stills/$tag-window.png" --end-probe
+    "$RC" compare "$reel" --catalogue "$CAT" "$still_at" "$OUT/stills/$tag-window.png" "$OUT/stills/$tag-still.png" \
+        --max-mean "$MAX_MEAN" --max-over32 "$MAX_OVER"
+}
+
+# check 1: Plan 9's trailer reaches its end; the summary is marked "Shows the ending" and plays under its title
+if want 1 || want plan9-end; then
+    name="Plan 9's trailer and summary play"
+    person="owner glance pending: does the trailer look right (stills/plan9-*.png); balloons inside the picture are AC2's test"
+    v="$(plays_to_end plan9-trailer "$PLAN9/trailer.reel")"; s=$?
+    problems=""
+    [ "$s" -eq 0 ] || problems="trailer: $v"
+    # the shelf's Plan 9: its length choice, then Summary played as Return plays it
+    run_debug 60 "$OUT/logs/plan9-summary.log" --library-play "$PLAN9_ITEM" --release-check-drive library \
+        --release-check-play summary --release-check-shot "$OUT/stills/plan9-summary.png"
+    row="$(sed -n "s/.* check: length $PLAN9_ITEM summary note=//p" "$OUT/logs/plan9-summary.log" | head -1)"
+    title="$(sed -n 's/.* check: played window title=\(.*\) shelf=.*/\1/p' "$OUT/logs/plan9-summary.log" | head -1)"
+    want_title="Plan 9 from Outer Space · Summary"
+    broken 1 && want_title="Plan 9 from Outer Space · Trailer"
+    [ "$row" = "Shows the ending" ] || problems="$problems${problems:+; }the summary's row says \"${row:-nothing}\", not \"Shows the ending\""
+    [ "$title" = "$want_title" ] || problems="$problems${problems:+; }the window's title is \"${title:-nothing}\", not \"$want_title\""
+    grep -q ' check: FAIL' "$OUT/logs/plan9-summary.log" && problems="$problems${problems:+; }$(sed -n 's/.* check: FAIL //p' "$OUT/logs/plan9-summary.log" | head -1)"
+    if [ -z "$problems" ]; then record 1 "$name" pass "$v; the summary's row says \"Shows the ending\"; the window reads \"$title\"" "$person"
+    else record 1 "$name" fail "$problems" "$person"; fi
+fi
+
+# check 2: Street Scene's trailer reaches its end; a still at a marked line (Abridged) matches StageRender's
+if want 2; then
+    name="Street Scene's trailer and a marked line"
+    person="owner glance pending: do the horns sit on the head and read as horns (stills/street-marked-window.png)"
+    v="$(plays_to_end street-trailer "$STREET/trailer.reel")"; s=$?
+    at="$("$RC" marked "$STREET/abridged.reel" --catalogue "$CAT" | head -1)"
+    if [ -z "$at" ]; then record 2 "$name" fail "no marked line found in the Abridged length" "$person"
+    else
+        w="$(window_matches street-marked "$STREET/abridged.reel" "$at")"; ws=$?
+        if [ "$s" -eq 0 ] && [ "$ws" -eq 0 ]; then record 2 "$name" pass "$v; marked line at $at s: $w" "$person"
+        else record 2 "$name" fail "$([ "$s" -eq 0 ] || echo "trailer: $v; ")marked line at $at s: $w" "$person"; fi
+    fi
+fi
+
+# checks 5 and 14: the Catalogue window, read from its model by the driver
+if want 5 || want 14; then
+    MANIFEST="$CAT/catalogue.json"
+    if broken 5; then   # the catalogue's list one drawing short: the window's counts no longer equal it
+        python3 -c 'import json,sys; c=json.load(open(sys.argv[1])); s=[p for p in c["productions"] if p["id"]=="stock"][0]; s["drawings"].pop(); json.dump(c,open(sys.argv[2],"w"))' \
+            "$CAT/catalogue.json" "$OUT/logs/catalogue-broken.json"
+        MANIFEST="$OUT/logs/catalogue-broken.json"
+    fi
+    run_debug 90 "$OUT/logs/catalogue.log" --catalogue-select stock/settings/old-taxi --release-check-drive catalogue \
+        --release-check-search taxi --release-check-search "house front" --release-check-search barn \
+        --release-check-shot "$OUT/stills/catalogue-old-taxi.png" --catalogue
+    if want 5; then
+        v="$("$RC" catalogue "$OUT/logs/catalogue.log" "$MANIFEST" --counts --select stock/settings/old-taxi --only-matching --search taxi)"
+        judge 5 "The Catalogue window" "owner glance pending: one drawing's larger picture (stills/catalogue-old-taxi.png)" "$v" $?
+    fi
+    if want 14; then
+        names="stock/cast/alex-the-parent,stock/cast/jo-the-parent,stock/cast/sam-the-older-child,stock/cast/pip-the-little-child"
+        names="$names,stock/cast/ada-the-grandparent,stock/cast/len-the-grandparent,stock/cast/ray-the-shopkeeper"
+        names="$names,stock/cast/meg-the-farmer,stock/cast/ned-the-cook,stock/animals/cat,stock/animals/horse,stock/animals/cow"
+        names="$names,stock/animals/sheep,stock/animals/hen,stock/interiors/armchair,stock/interiors/bath"
+        names="$names,stock/settings/grocer-s-shop,stock/settings/church,stock/settings/barn"
+        broken 14 && names="$names,stock/cast/nobody-at-all"
+        v="$("$RC" catalogue "$OUT/logs/catalogue.log" "$CAT/catalogue.json" --names "$names" --search "house front" --search barn)"
+        judge 14 "Home and Main Street drawings in the Catalogue (window part)" "owner glance pending: a contact sheet of the new drawings, if wanted" "$v" $?
+    fi
+fi
+
+# check 6: add and remove a reel file, in the scratch store
+store_sum() { (cd "$OUT/store" && find . -print -type f -exec shasum -a 256 {} \; 2>/dev/null | LC_ALL=C sort | shasum -a 256 | cut -c1-16); }
+if want 6; then
+    name="Add and remove a reel file"
+    person="the real File ▸ Add Reel… panel and the cover's Remove from Library… menu, once (the hooks skip both; the Remove button is clicked)"
+    problems="" L="$OUT/logs/library"
+    # 1. house-stock.stagedreel: installed, under Added, shown there
+    run_debug 90 "$L-add.log" --library-add "$ROOT/Tests/packs/house-stock.stagedreel" --release-check-drive library \
+        --release-check-shot "$OUT/stills/library-added.png"
+    grep -q ' library: installed house-stock version' "$L-add.log" || problems="house-stock was not installed"
+    grep -q ' check: shelf pack:house-stock kind=added ' "$L-add.log" || problems="$problems${problems:+; }house-stock is not on the shelf under Added"
+    # the Added collection is every item of kind added (Library.matches); the shelf stays on the collection it shows,
+    # which here (All Reels) holds it too
+    grep -q ' check: collection [a-z]* shown=\(.*,\)\{0,1\}pack:house-stock\(,\|$\)' "$L-add.log" || problems="$problems${problems:+; }the shelf doesn't show house-stock"
+    bundled_before="$(sed -n 's/.* check: shelf \([^ ]*\) kind=bundled .*/\1/p' "$L-add.log" | sort | tr '\n' ' ')"
+    before="$(store_sum)"
+    broken 6 && echo "planted by RELEASE_CHECKS_BREAK" >"$OUT/store/planted.txt"
+    # 2. broken/escape.stagedreel: refused, says why, the store unchanged
+    run_debug 90 "$L-refuse.log" --library-add "$ROOT/Tests/packs/broken/escape.stagedreel" --release-check-drive library
+    grep -q ' library: refused escape.stagedreel: ' "$L-refuse.log" || problems="$problems${problems:+; }escape was not refused"
+    note="$(sed -n 's/.* check: note title=//p' "$L-refuse.log" | head -1)"
+    case "$note" in "Staged didn"*" body=Nothing was added."*) ;; *) problems="$problems${problems:+; }no note saying why (\"$note\")" ;; esac
+    grep -q ' check: shelf pack:escape' "$L-refuse.log" && problems="$problems${problems:+; }escape is on the shelf"
+    after="$(store_sum)"
+    [ "$before" = "$after" ] || problems="$problems${problems:+; }the store changed when escape was refused"
+    rm -f "$OUT/store/planted.txt"
+    # 3. Remove: asks first (a sheet, nothing removed yet), then the cover is gone and the bundled reels stay
+    run_debug 90 "$L-remove.log" --library-ask-remove pack:house-stock --release-check-drive library \
+        --release-check-shot "$OUT/stills/library-removed.png" --release-check-confirm-remove
+    sed -n '1,/ check: click Remove/p' "$L-remove.log" >"$L-remove-before.log"
+    grep -q ' check: sheet text=Remove “' "$L-remove-before.log" || problems="$problems${problems:+; }Remove did not ask first"
+    grep -q ' check: shelf pack:house-stock ' "$L-remove-before.log" || problems="$problems${problems:+; }house-stock was gone before Remove was clicked"
+    grep -q ' library: remove house-stock' "$L-remove-before.log" && problems="$problems${problems:+; }it removed before asking"
+    grep -q ' library: removed house-stock' "$L-remove.log" || problems="$problems${problems:+; }house-stock was not removed"
+    grep -q ' check: after shelf pack:house-stock ' "$L-remove.log" && problems="$problems${problems:+; }house-stock is still on the shelf"
+    [ -e "$OUT/store/Packs/house-stock" ] && problems="$problems${problems:+; }house-stock is still in the store"
+    bundled_after="$(sed -n 's/.* check: after shelf \([^ ]*\) kind=bundled .*/\1/p' "$L-remove.log" | sort | tr '\n' ' ')"
+    [ -n "$bundled_after" ] && [ "$bundled_after" = "$bundled_before" ] || problems="$problems${problems:+; }the reels that come with Staged changed: before \"$bundled_before\", after \"$bundled_after\""
+    if [ -z "$problems" ]; then record 6 "$name" pass "house-stock added under Added; escape refused (\"${note%% body=*}\"), store unchanged; Remove asked, then removed it; these stayed: $bundled_after" "$person"
+    else record 6 "$name" fail "$problems" "$person"; fi
+fi
+
+# check 9: step through the words, with Space and a click on the picture, then with the mode off
+if want 9; then
+    name="Step through the words with Space and a click"
+    person="a real click on the picture, once (the driver posts a real Space but calls the click's handler: a made-up click never reaches an inactive window); and a real Space, once"
+    expect="$PLAN9/trailer.reel"
+    broken 9 && expect="$STREET/trailer.reel"   # the wrong reel's holds: the stop count no longer agrees
+    # a flag with no value goes last (before --isolated): AppKit pairs "-name value" arguments, and a lone flag in the
+    # middle left the next value to be opened as a file, so no window was made (found in AC3's first runs)
+    run_debug 300 "$OUT/logs/step-on.log" --reel "$PLAN9/trailer.reel" --reel-at 0 --release-check-drive step-through \
+        --release-check-shot "$OUT/stills/step-first-stop.png" --step-through
+    von="$("$RC" step "$OUT/logs/step-on.log" "$expect" --catalogue "$CAT" --on)"; son=$?
+    run_debug 120 "$OUT/logs/step-off.log" --reel "$PLAN9/trailer.reel" --reel-at 0 --release-check-drive step-through \
+        --release-check-speed 2
+    voff="$("$RC" step "$OUT/logs/step-off.log" "$PLAN9/trailer.reel" --catalogue "$CAT" --off)"; soff=$?
+    if [ "$son" -eq 0 ] && [ "$soff" -eq 0 ]; then record 9 "$name" pass "on: $von; off (at 2x): $voff" "$person"
+    else record 9 "$name" fail "on: $von; off: $voff" "$person"; fi
+fi
+
+# check 15: sink and swim in the player's window at set times, the picture against StageRender's still
+if want 15; then
+    name="Sink and swim in the player's window"
+    person="owner glance pending: reads right, a ship going under and people in the water (stills/sw1-*-window.png)"
+    problems="" passed=""
+    for spec in "sw1-sink 1 9" "sw1-sink 2 4" "sw1-swim 1 5" "sw1-swim 2 6"; do
+        set -- $spec
+        reel="$ROOT/Tests/house/reels/$1.reel"
+        at="$("$RC" reel-time "$reel" --catalogue "$CAT" "$2" "$3")" || { problems="$problems${problems:+; }$1 scene $2 has no moment $3 s"; continue; }
+        v="$(window_matches "$1-s$2" "$reel" "$at")"
+        if [ $? -eq 0 ]; then passed="$passed${passed:+; }$1 scene $2 at $3 s: ${v#compare: PASS: }"
+        else problems="$problems${problems:+; }$1 scene $2 at $3 s: ${v#compare: FAIL: }"; fi
+    done
+    if [ -z "$problems" ]; then record 15 "$name" pass "$passed" "$person"; else record 15 "$name" fail "$problems" "$person"; fi
+fi
+
+if [ "$need_debug" -eq 1 ]; then
+    # what the isolated runs left in their own domain, for the report (it should be nothing of the app's own)
     defaults export "$CHECK_ID" - 2>/dev/null | plutil -convert xml1 -o - - 2>/dev/null | sed -n 's#.*<key>\(.*\)</key>.*#\1#p' \
         | LC_ALL=C sort -u >"$OUT/check-domain-keys.txt"
 fi
@@ -180,6 +361,8 @@ for r in ${RESULTS[@]+"${RESULTS[@]}"}; do
     [ "$status" = pass ] && [ "$person" = nothing ] || needs+=("$id")
 done
 for c in ${ALL_CHECKS[@]+"${ALL_CHECKS[@]}"}; do [[ " ${ran[*]-} " == *" $c "* ]] || needs+=("$c"); done
+# a pass with something left for a person is "mechanics pass": the machine proved the mechanics, not the look (research)
+said() { if [ "$1" != pass ]; then echo "$1"; elif [ "$2" = nothing ]; then echo pass; else echo "mechanics pass"; fi; }
 json_str() { python3 -c 'import json,sys; print(json.dumps(sys.argv[1]))' "$1"; }
 {
     echo "{"
@@ -193,7 +376,7 @@ json_str() { python3 -c 'import json,sys; print(json.dumps(sys.argv[1]))' "$1"; 
     for r in ${RESULTS[@]+"${RESULTS[@]}"}; do
         IFS="$SEP" read -r id name status evidence person <<<"$r"
         n=$((n + 1)); sep=","; [ "$n" -eq "${#RESULTS[@]}" ] && sep=""
-        echo "    {\"id\": $(json_str "$id"), \"name\": $(json_str "$name"), \"status\": \"$status\", \"evidence\": $(json_str "$evidence"), \"person\": $(json_str "$person")}$sep"
+        echo "    {\"id\": $(json_str "$id"), \"name\": $(json_str "$name"), \"status\": \"$status\", \"result\": $(json_str "$(said "$status" "$person")"), \"evidence\": $(json_str "$evidence"), \"person\": $(json_str "$person")}$sep"
     done
     echo "  ],"
     echo "  \"needOwner\": [$(printf '"%s",' ${needs[@]+"${needs[@]}"} | sed 's/,$//')]"
@@ -203,10 +386,11 @@ json_str() { python3 -c 'import json,sys; print(json.dumps(sys.argv[1]))' "$1"; 
     echo "# Staged release checks, $(date -u +%Y-%m-%d) UTC"
     echo
     echo "Machine checks only. Nothing here ticks a box in Help ▸ Manual Checks…; that stays the owner's."
+    [ -z "$BREAK" ] || { echo; echo "**RELEASE_CHECKS_BREAK=$BREAK: check $BREAK was broken on purpose. This run proves nothing about the app.**"; }
     echo
     echo "| Check | | Result | Evidence | Still for a person |"
     echo "|---|---|---|---|---|"
-    for r in ${RESULTS[@]+"${RESULTS[@]}"}; do IFS="$SEP" read -r id name status evidence person <<<"$r"; echo "| $id | $name | $status | ${evidence//|/\\|} | $person |"; done
+    for r in ${RESULTS[@]+"${RESULTS[@]}"}; do IFS="$SEP" read -r id name status evidence person <<<"$r"; echo "| $id | $name | $(said "$status" "$person") | ${evidence//|/\\|} | $person |"; done
     echo
     echo "**Isolation: $ISOLATION.** The owner's preferences file, its defaults domain and Application Support/Staged,"
     echo "before and after (SHA-256 of the bytes):"
@@ -217,10 +401,10 @@ json_str() { python3 -c 'import json,sys; print(json.dumps(sys.argv[1]))' "$1"; 
         echo "Keys the isolated copy left in its own domain ($CHECK_ID) before it was removed: $(tr '\n' ' ' <"$OUT/check-domain-keys.txt")"
     fi
     echo
-    echo "Not automated yet (AC2 to AC6): every check not in the table."
+    echo "Not automated yet (AC2, AC4 to AC6): every check not in the table. Every still and log is kept in this folder."
 } >"$OUT/report.md"
 
 echo "release-checks: report $OUT/report.md"
 [ "$ISOLATION" = pass ] || { echo "release-checks: FAIL: isolation broke; $passed of ${#RESULTS[@]} passed; still need the owner: ${needs[*]-}"; exit 1; }
-echo "release-checks: $passed of ${#RESULTS[@]} passed$([ "$failed" -gt 0 ] && echo ", $failed failed"); still need the owner: ${needs[*]-}"
+echo "release-checks: $passed of ${#RESULTS[@]} passed (the machine's part; \"mechanics pass\" in the report where a person still looks)$([ "$failed" -gt 0 ] && echo ", $failed failed"); still need the owner: ${needs[*]-}"
 [ "$failed" -eq 0 ]

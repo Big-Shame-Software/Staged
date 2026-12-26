@@ -1987,6 +1987,39 @@ Made by: lead (Staged Coding, chunk AC1), from the research and the PM's brief (
 - An independent review (Sonnet, read-only): one high (bash 3.2's empty arrays under `set -u`, already found and fixed), three medium (a running Staged, overlapping runs, `swift build` in the repo) and lows; fixed, or answered in AC1's hand-back.
 - Not seen: the refusal when a Staged app is running; a run with the owner's real Staged open.
 
+## D-0082 — The release checks' driver: a Debug `--release-check-drive` that reads the windows' models (AC3)
+
+Date: 2026-12-26
+Status: Implemented
+Approval: User-approved (works, 2026-12-26): built, the gate passes, and the full release-checks run passed with the owner's files proved unchanged (Verified)
+Made by: lead (Staged Coding, chunk AC3), from the PM's brief (`AC3-BRIEF.md`) and `AUTOCHECK-RESEARCH.md`
+
+**Decision:** `scripts/release-checks.sh` gains checks 1, 2, 5, 6, 9, 14 and 15 on AC1's isolated Debug copy, driven by one Debug-only driver in the `SelfTest` style: `CheckDriver` in `StagedApp.swift`, started by `--release-check-drive <verb>`.
+- **It reads the models the windows show, not the accessibility tree.** An app started from a shell gives `--ax-dump` nothing below a window's root (AC3's first run, as AC1 found for the probe). The driver logs `check:` lines from `Player`, `Library` and `CatalogueModel`; `ReleaseCheck` (StageCore's runner tool) and the runner read them.
+- **Verbs:** `step-through` (Space to play, then at each hold a stop logged and moved on, by Space and by the picture's click in turn, to the end); `catalogue` (every group and drawing, the chosen drawing in the inspector's own words, each `--release-check-search` through the window's search); `library` (the shelf, the length choice, a note and a sheet once the launch arguments' adds and removes are done; `--release-check-confirm-remove` clicks the sheet's own Remove button; `--release-check-play <length>` plays from the length choice as Return does). `--release-check-shot` saves a window; `--release-check-speed` sets the speed. Without `--isolated` and `--store` it refuses (exit 2); `muted` alone (which `--end-probe` also sets) is not enough (from the review).
+- **Space is a real key event, the click is the handler.** Space is posted to the app's own queue, so it goes through the player's key monitor. A made-up mouse click never reached SwiftUI's tap gesture (tried: posted to the queue, `NSWindow.sendEvent`, straight to the hosting view): an app started from a shell is never the active app, because macOS keeps the front for the app in use (`NSApp.activate`, with or without `ignoringOtherApps`, and `open -a` all left it inactive), and a click on an inactive window only activates it. So the driver calls the picture's click handler, `player.press("click")`, what `StepClick` calls. The player's own log then says which way each stop was left (`key:` or `click:`), and the check counts both. The real click stays the owner's, once.
+- **Window shots are compared inside the picture's border only** (`WindowShot` in StageCore): the picture is found by its 2-point black border, the still is drawn by `StageRunner` at the picture's pixel size and time, and the two are compared inside an 8-pixel margin: mean at most 2 of 255 a channel, at most 0.2% of pixels more than 32 apart. First good runs: worst mean 0.08, no pixel over 32.
+- **Two app lines besides the driver:** `CatalogueWindow.model` and `CatalogueInspector.kind(_:)` lose `private` so the driver can read them. Nothing else in Standard code changes.
+- `check-product.sh`'s guard looks for six more strings, every driver flag: `--release-check-drive`, `-confirm-remove`, `-search`, `-shot`, `-speed` and `-play` (13 in all).
+- `RELEASE_CHECKS_BREAK=<check>` breaks one expected fact on purpose (a wrong title, a catalogue list one short, a planted file in the store, the wrong reel's holds, a missing drawing id, a still from the reel's start), so each check can be shown to fail. The report says so in bold when it is set.
+
+**Why:** the brief asks for the player, library and Catalogue checks with one Debug driver as the chunk's only app change. The accessibility tree, which the research planned to read, is empty in a shell-started app, and synthetic clicks can't reach an inactive window; reading models and calling the handler were the ways left that still go through the app's own code.
+**Alternatives:** XCUITest (a new target, a signed runner, permission prompts; the brief rules it out); System Events (needs an Accessibility grant, AC6); `--ax-dump` (empty here); a Debug log line in each window (more app changes than one driver); making the app active by a private API (not justified for a check).
+**Consequences:**
+- Debug-only code grows by one enum (about 240 lines). Release is unchanged; the guard passes on a Release product and finds both new strings in the Debug build.
+- **Arguments:** every `--flag value` pair first, flags with no value last (before `--isolated`). A lone flag in the middle (`--step-through`, `--end-probe`) took the next flag as its value and left that one's value to be opened as a file, and no window was made. Found twice in AC3; written in `run_debug`'s comment.
+- The real Space press, the real click on the picture, the Add Reel… panel and the cover's menu stay the owner's, once each; the report says so per check.
+- The Catalogue window's shot draws its selected sidebar row black and its inspector blank (`cacheDisplay` doesn't draw materials), so that still is weak for the owner's glance. AC6's deck should take its stills another way.
+**Verified:**
+- `scripts/gate.sh` in the worktree, after the review's fixes: 741 passed (base 735), 0 failed; parity 744 of 744; BUILD SUCCEEDED; check-export PASS; Help current; gate: PASS.
+- `WindowShotTests` (6). The transparent-pixel test fails (2 failures) with the alpha test taken out of `Pixels.dark`, and passes with it.
+- The driver refused, exit 2, on a check-id copy started without `--isolated` (with `--end-probe`, which sets `muted`).
+- `check-product.sh`: PASS on a Release build made in scratch from this tree (13 strings looked for); FAIL on the Debug build, with all six driver strings found.
+- An independent review (Sonnet, read-only): requires correction; two medium (the driver's guard on `muted`, a test that didn't discriminate) and four low. Fixed: both medium, the guard's list, a comment on the size text, the last line's wording. Answered: check 6's store path (`Packs/<id>`, PackStore's layout).
+- `release-checks.sh --release <scratch Release build> --debug <worktree Debug build>` (after the review's fixes): 8 of 8 passed (1, 2, 5, 6, 7, 9, 14, 15), isolation pass; Plan 9's trailer stopped at 77.70 s of 77.70 s; 16 stops at StageCore's 16 holds, 8 left by Space and 8 by the click; window shots within mean 0.08.
+- Each of 1, 2, 5, 6, 9, 14 and 15 failed with `RELEASE_CHECKS_BREAK` set to it.
+- The owner's preferences file, defaults domain and Application Support/Staged had the same SHA-256 at the start of the day and after the last run.
+
 ## D-0083 — The house head draws a principal's own head and short and full beards (HD-S)
 
 Date: 2026-12-26

@@ -421,7 +421,7 @@ struct CatalogueInspector: View {
         }
     }
 
-    private func kind(_ d: CatalogueDrawing) -> String {
+    func kind(_ d: CatalogueDrawing) -> String {    // the inspector's Kind; the release checks' driver logs it (AC3)
         let source = CatalogueBrowser.sourceTitle(d.source)
         guard let shape = d.shape, !shape.isEmpty else { return source }
         return "\(source) (\(shape))"
@@ -439,7 +439,7 @@ struct CatalogueInspector: View {
 /// the SwiftUI view through the hosting controller.
 enum CatalogueWindow {
     private static var window: NSWindow?
-    private static let model = CatalogueModel()
+    static let model = CatalogueModel()             // the release checks' driver reads it (AC3)
 
     static func show() {
         model.load()

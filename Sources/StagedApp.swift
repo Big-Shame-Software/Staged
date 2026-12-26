@@ -76,6 +76,7 @@ struct StagedApp: App {
         WebExport.applyLaunchArguments()
         VideoExporter.applyLaunchArguments()
         ReelMakerDocument.applyLaunchArguments()
+        CheckDriver.launchIfAsked()                         // the release checks' driver (AC3)
         #endif
     }
 
@@ -1444,6 +1445,251 @@ enum SelfTest {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { state(label); next() }
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { next() }
+    }
+}
+
+/// Debug only (AC3, D-0082): the release checks' driver, in the `SelfTest` style. `--release-check-drive <verb>` runs
+/// one scripted check in this app, writes what it saw to the event log as `check:` lines, and exits; the runner
+/// (scripts/release-checks.sh) reads those lines. It reads the models the windows show, because an app started from a
+/// shell gives no accessibility tree to read (AC1). Its Space is a real key event posted to the app's own queue, so it
+/// goes through the player's key monitor as a person's would; its click calls the picture's click handler (see
+/// `clickPicture`). The system's panels (open, save) are never shown. Verbs:
+///   step-through  with `--reel <f> --reel-at 0` (and `--step-through`, last, for the mode on): presses Space to play,
+///                 then at each hold logs the stop and moves on, by Space and by the picture's click in turn, to the end;
+///   catalogue     with `--catalogue` (and `--catalogue-select <id>`): logs every group and drawing, the chosen drawing
+///                 as the inspector shows it, and each `--release-check-search <words>` through the window's search;
+///   library       logs the shelf, the length choice, a note and a sheet once the launch arguments' adds and removes are
+///                 done; `--release-check-confirm-remove` then clicks the sheet's Remove, and `--release-check-play
+///                 <length>` plays that length from the length choice, as Return would.
+/// `--release-check-shot <png>` saves the window it ends on (step-through: at the first stop). `--release-check-speed
+/// <x>` plays at that speed. It never runs without `--isolated` (which needs `--store`): it changes a scratch store only.
+enum CheckDriver {
+    static let args = CommandLine.arguments
+    static func value(_ k: String) -> String? { args.firstIndex(of: k).flatMap { args.count > $0 + 1 ? args[$0 + 1] : nil } }
+    static func values(_ k: String) -> [String] {
+        args.indices.filter { args[$0] == k && args.count > $0 + 1 }.map { args[$0 + 1] }
+    }
+    static func log(_ s: String) { debugLog("check: " + s) }
+    static func finish(_ code: Int32) { log(code == 0 ? "done" : "done, with a failure"); exit(code) }
+    static func fail(_ s: String) { log("FAIL " + s); finish(1) }
+    /// Runs `then` once `ready` holds (polled every 0.1 s), or fails after `limit` seconds.
+    static func when(_ what: String, limit: Double, _ ready: @escaping () -> Bool, then: @escaping () -> Void) {
+        let start = Date()
+        func poll() {
+            if ready() { then(); return }
+            if Date().timeIntervalSince(start) > limit {
+                log("state: shelf=\(player.onShelf) reel=\(player.current?.title ?? "-") window=\(player.window?.title ?? "none") windows=\(NSApp.windows.map { "\($0.title)/\($0.isVisible)" })")
+                fail("timed out after \(Int(limit)) s waiting for \(what)"); return
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1, execute: poll)
+        }
+        poll()
+    }
+    static func one(_ s: String) -> String { s.replacingOccurrences(of: "\n", with: " / ") }
+
+    static func launchIfAsked() {
+        guard let verb = value("--release-check-drive") else { return }
+        // `--isolated` itself, not `muted` (which --end-probe and --ax-dump also set): it quits at launch without --store
+        // (Remembered.isolateWindows, AC1), so the driver only ever changes a scratch store (review, AC3)
+        guard Remembered.isolated, args.contains("--store") else {
+            debugLog("check: refused: --release-check-drive runs only with --isolated and --store"); exit(2)
+        }
+        log("start \(verb)")
+        switch verb {
+        case "step-through": DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { stepThrough() }
+        case "catalogue": DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { catalogue() }
+        case "library": DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { libraryState() }
+        default: debugLog("check: unknown verb \(verb)"); exit(2)
+        }
+        // a run that hangs ends itself; the runner's own limit is longer
+        DispatchQueue.main.asyncAfter(deadline: .now() + 600) { fail("the driver ran for 600 s") }
+    }
+
+    // MARK: shots and events
+
+    /// The window as it draws itself, as pixels (EndProbe's shot).
+    static func bitmap(_ w: NSWindow) -> NSBitmapImageRep? {
+        guard let view = w.contentView, let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return nil }
+        view.cacheDisplay(in: view.bounds, to: rep)
+        return rep
+    }
+    static func shot(_ w: NSWindow?) {
+        guard let path = value("--release-check-shot"), let w, let rep = bitmap(w),
+              let png = rep.representation(using: .png, properties: [:]) else { return }
+        try? png.write(to: URL(fileURLWithPath: path))
+        log("shot \(rep.pixelsWide)x\(rep.pixelsHigh) of \"\(w.title)\"")
+    }
+    /// Space, as the keyboard sends it, to the player's window.
+    static func space(_ w: NSWindow) {
+        for type in [NSEvent.EventType.keyDown, .keyUp] {
+            if let e = NSEvent.keyEvent(with: type, location: .zero, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                                        windowNumber: w.windowNumber, context: nil, characters: " ", charactersIgnoringModifiers: " ",
+                                        isARepeat: false, keyCode: 49) { NSApp.postEvent(e, atStart: false) }
+        }
+    }
+    /// A click on the picture: the handler the picture's click calls with the mode on (`StepClick`, SP1). A made-up
+    /// mouse event never reached SwiftUI's tap gesture here, posted, sent to the window or to the hosting view: an app
+    /// started from a shell is never the active app (macOS keeps the front for the app in use), and a click on an
+    /// inactive window only activates it. The real click stays the owner's, once.
+    static func clickPicture() { player.press("click") }
+
+    // MARK: step-through
+
+    static func stepThrough() {
+        when("the player to open the reel", limit: 30, { !player.onShelf && player.current != nil && player.window != nil }) {
+            guard let w = player.window else { return }
+            NSApp.activate()
+            w.makeKeyAndOrderFront(nil)
+            if let s = value("--release-check-speed").flatMap(Double.init), s != 1 { player.setSpeed(s, "check") }
+            let total = player.timeline.total
+            log("step-through \(player.stepThrough ? "on" : "off") holds=\(player.holds.times.count) total=\(String(format: "%.3f", total)) reel=\(player.current?.title ?? "-")")
+            var stops = 0, presses = 0
+            // Space plays the reel from its start, paused there (no words are up at 0 before the first card is drawn,
+            // or a card is: then the press goes to its hold, as SP1 does)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                space(w)
+                log("press \(presses) key (play)")
+                var lastStop: Double? = nil, pausedSince: Date? = nil, pressedAt: Date? = nil
+                func watch() {
+                    let t = player.now(Date())
+                    // still held at the same stop 3 s after a press: the press did not reach the player
+                    if player.held, let l = lastStop, abs(l - t) <= 1e-6, let p = pressedAt, Date().timeIntervalSince(p) > 3 {
+                        fail("press \(presses) (\(presses % 2 == 1 ? "key" : "click")) did not move it on from \(String(format: "%.3f", t))"); return
+                    }
+                    if player.held, lastStop.map({ abs($0 - t) > 1e-6 }) ?? true {
+                        stops += 1
+                        lastStop = t
+                        pausedSince = nil
+                        let words = StageRunner.words(atReelTime: t, speed: player.readingSpeed)
+                        log("stop \(stops) at \(String(format: "%.3f", t)) hold=\(player.holds.isHold(t)) words=\(words.count) cue=\(player.held)")
+                        if stops == 1 { shot(w) }
+                        // move on: Space and a click on the picture in turn
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                            presses += 1
+                            pressedAt = Date()
+                            if presses % 2 == 1 {
+                                space(w); log("press \(presses) key")
+                            } else {
+                                clickPicture(); log("press \(presses) click (the picture's handler)")
+                            }
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1, execute: watch)
+                        }
+                        return
+                    }
+                    if !player.playing && !player.held {
+                        if t >= total - 0.01 {
+                            log("end at \(String(format: "%.3f", t)) of \(String(format: "%.3f", total)) stops=\(stops) presses=\(presses)")
+                            if stops == 0 { shot(w) }
+                            finish(0)
+                            return
+                        }
+                        // stopped short of the end with no hold: a press that did not move it on
+                        if let since = pausedSince { if Date().timeIntervalSince(since) > 3 { fail("paused at \(String(format: "%.3f", t)) with no hold") ; return } }
+                        else { pausedSince = Date() }
+                    } else if player.playing { pausedSince = nil }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.05, execute: watch)
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.2, execute: watch)
+            }
+        }
+    }
+
+    // MARK: catalogue
+
+    static func catalogue() {
+        let m = CatalogueWindow.model
+        when("the Catalogue to load", limit: 60, { m.loaded && !m.browser.groups.isEmpty }) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                for g in m.browser.groups {
+                    log("group \(g.id) count=\(g.drawings.count) section=\(g.section.title) title=\(g.title)")
+                    for d in g.drawings { log("drawing \(g.id) \(d.drawingID) name=\(d.name)") }
+                }
+                if let d = m.selected {
+                    // the inspector's own words: the ID and the kind (CatalogueInspector.kind itself); the size text is
+                    // written out here as the inspector writes it, so a change of wording there needs one here too
+                    let size = d.size.map { "\(Int($0.width.rounded())) × \(Int($0.height.rounded())) house units" } ?? "-"
+                    log("selected id=\(d.drawingID) kind=\(CatalogueInspector(drawing: d).kind(d)) size=\(size) group=\(d.groupID) shown=\(m.shownGroups.contains { $0.drawings.contains { $0.id == d.id } })")
+                } else if value("--catalogue-select") != nil {
+                    log("selected none")
+                }
+                let window = NSApp.windows.first { $0.identifier?.rawValue == "catalogue" }
+                shot(window)
+                for q in values("--release-check-search") {
+                    m.query = q
+                    let found = m.shownGroups.flatMap(\.drawings)
+                    log("search \"\(q)\" found=\(found.count)")
+                    for d in found { log("found \"\(q)\" \(d.groupID) \(d.drawingID) name=\(d.name)") }
+                }
+                m.query = ""
+                finish(0)
+            }
+        }
+    }
+
+    // MARK: library
+
+    static func dumpLibrary(_ tag: String) {
+        log("\(tag)window title=\(player.window?.title ?? "-") shelf=\(player.onShelf)")
+        log("\(tag)collection \(library.collection.rawValue) shown=\(library.shown.map(\.id).joined(separator: ","))")
+        for i in library.items { log("\(tag)shelf \(i.id) kind=\(i.kind == .added ? "added" : "bundled") title=\(i.title)") }
+        if let c = library.choosing {
+            for l in c.choices { log("\(tag)length \(c.id) \(l.length) note=\(l.endingNote ?? "No spoilers")") }
+        }
+        if let n = library.note { log("\(tag)note title=\(one(n.title)) body=\(one(n.body))") }
+        if let s = player.window?.attachedSheet {
+            for t in texts(s.contentView) { log("\(tag)sheet text=\(one(t))") }
+            for b in buttons(s.contentView) { log("\(tag)sheet button=\(b.title) id=\(b.accessibilityIdentifier())") }
+        }
+    }
+    static func texts(_ v: NSView?) -> [String] {
+        guard let v else { return [] }
+        let mine = (v as? NSTextField).map { [$0.stringValue] } ?? []
+        return mine.filter { !$0.isEmpty } + v.subviews.flatMap { texts($0) }
+    }
+    static func buttons(_ v: NSView?) -> [NSButton] {
+        guard let v else { return [] }
+        return ((v as? NSButton).map { [$0] } ?? []) + v.subviews.flatMap { buttons($0) }
+    }
+    /// Quiet: the launch arguments applied, the shelf read, nothing being added or removed, for a whole second.
+    static func settled(_ then: @escaping () -> Void) {
+        var quietSince: Date? = nil
+        when("the library to settle", limit: 90, {
+            let quiet = LibraryView.argumentsApplied && library.loaded && library.busy == nil
+            if !quiet { quietSince = nil; return false }
+            if quietSince == nil { quietSince = Date() }
+            return Date().timeIntervalSince(quietSince!) >= 1.0
+        }, then: then)
+    }
+
+    static func libraryState() {
+        settled {
+            dumpLibrary("")
+            if args.contains("--release-check-confirm-remove") {
+                guard let s = player.window?.attachedSheet,
+                      let remove = buttons(s.contentView).first(where: { $0.accessibilityIdentifier() == "library.remove.confirm" }) else {
+                    fail("no Remove sheet to confirm"); return
+                }
+                log("click Remove")
+                remove.performClick(nil)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    settled { dumpLibrary("after "); shot(player.window); finish(0) }
+                }
+                return
+            }
+            if let l = value("--release-check-play") {
+                guard let c = library.choosing, c.choices.contains(where: { $0.length == l }) else { fail("no length choice offering \(l)"); return }
+                library.picked = l
+                library.playPicked()                       // what Return does in the length choice
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                    log("played window title=\(player.window?.title ?? "-") shelf=\(player.onShelf) reel=\(player.current?.title ?? "-")")
+                    shot(player.window)
+                    finish(0)
+                }
+                return
+            }
+            shot(player.window)
+            finish(0)
+        }
     }
 }
 #endif

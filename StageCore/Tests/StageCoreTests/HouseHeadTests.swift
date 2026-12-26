@@ -5,7 +5,7 @@ import ImageIO
 
 /// Golden test for the house head (D-0031): each case in Tests/house/heads/ (every top at one skin, every skin at one
 /// top, children, moustaches, a fedora's and a crown's own colour,
-/// grey hair and the scar) is drawn by HouseHead and compared with HouseStyle's
+/// grey hair and the scar, HouseStyle's six study own heads, beards and a grey own head) is drawn by HouseHead and compared with HouseStyle's
 /// own drawing of it (front_head.py's head_for_piece, rendered with rsvg-convert by scripts/house-head-refs.py). The
 /// same rule as the recipes' golden test (D-0029): a pixel differs when a channel is off by more than 24, and a head
 /// passes when at most 0.5% of its ink pixels differ.
@@ -23,7 +23,7 @@ final class HouseHeadTests: XCTestCase {
         let out = ProcessInfo.processInfo.environment["HOUSE_GOLDEN_OUT"].map { URL(fileURLWithPath: $0) }
         if let out { try FileManager.default.createDirectory(at: out, withIntermediateDirectories: true) }
         let cases = index["cases"] as! [[String: Any]]
-        XCTAssertEqual(cases.count, 37)
+        XCTAssertEqual(cases.count, 46)
         var seenTops = Set<String>(), seenSkins = Set<String>(), worst = 0.0, differing = 0
         for c in cases {
             let id = c["id"] as! String
@@ -52,10 +52,14 @@ final class HouseHeadTests: XCTestCase {
                                                      to: out.appendingPathComponent("head--\(id).png"))
             }
         }
-        XCTAssertEqual(seenTops, Set(HouseHead.tops))
+        XCTAssertEqual(seenTops, Set(HouseHead.tops + [HouseHead.own]))
         XCTAssertEqual(seenSkins, Set(HouseRecipeDraw.skins.keys))
         XCTAssertTrue(cases.contains { ($0["spec"] as? [String: Any])?["hair"] as? String == "grey" })
         XCTAssertTrue(cases.contains { ($0["spec"] as? [String: Any])?["scar"] as? Bool == true })
+        for b in HouseHead.beards.keys {
+            XCTAssertTrue(cases.contains { ($0["spec"] as? [String: Any])?["beard"] as? String == b }, b)
+        }
+        XCTAssertGreaterThanOrEqual(cases.filter { ($0["spec"] as? [String: Any])?["top"] as? String == "own" }.count, 7)
         print("house heads: \(cases.count) cases; worst \(String(format: "%.4f", worst)); \(differing) differing pixels")
     }
 
@@ -156,5 +160,142 @@ final class HouseHeadTests: XCTestCase {
         XCTAssertTrue(marks.suffix(head.count).allSatisfy { $0.source == nil })   // painted last
         let hatted = HouseRecipeDraw.marks(r, variants: ["HAT"]).filter { $0.source == nil }
         XCTAssertNotEqual(hatted.count, head.count)                           // the straw hat's head, not the plain one
+    }
+
+    // MARK: own heads and beards (HouseStyle D-0160, D-0083)
+
+    static let shape: [String: Any] = ["layer": "over", "ink": "hair", "d": "M-9,-2 Q0,-14 9,-2 L7,-3 Q0,-8 -7,-3 Z"]
+    static func ownHead(_ shapes: [Any], extra: [String: Any] = [:]) -> [String: Any] {
+        ["top": "own", "own": ["shapes": shapes]].merging(extra) { $1 }
+    }
+
+    /// Bad own heads and bad beards are refused with a plain message, in a recipe's head and in its variants.
+    func testBadOwnHeadsAndBeardsAreRefused() throws {
+        func refused(_ d: [String: Any], _ message: String, file: StaticString = #filePath, line: UInt = #line) {
+            do { _ = try HouseHeadSpec(json: d); XCTFail("accepted: \(d)", file: file, line: line) } catch {
+                XCTAssertEqual("\(error)", message, file: file, line: line)
+            }
+        }
+        func d(_ path: String) -> [String: Any] { Self.ownHead([["d": path]]) }
+        refused(d("m-9,-2 l9,-12 l9,12 z"), "bad house_head own shape 1 d: relative coordinates (`m`) are not allowed; use absolute M, L, Q, C and Z")
+        refused(d("M-9,-2 l9,-12 Z"), "bad house_head own shape 1 d: relative coordinates (`l`) are not allowed; use absolute M, L, Q, C and Z")
+        refused(d("M-9,-2 H9 Z"), "bad house_head own shape 1 d: unknown path command `H`; only absolute M, L, Q, C and Z")
+        refused(d("M-9,-2 A3,3 0 0 1 9,-2 Z"), "bad house_head own shape 1 d: unknown path command `A`; only absolute M, L, Q, C and Z")
+        refused(d("M-9,-2 S1,2 3,4 Z"), "bad house_head own shape 1 d: unknown path command `S`; only absolute M, L, Q, C and Z")
+        refused(d("L-9,-2 L9,-2 Z"), "bad house_head own shape 1 d: a path must start with M")
+        refused(d("-9,-2 L9,-2"), "bad house_head own shape 1 d: a path must start with M")
+        refused(d("M-9,-2 Q0,-14 9 Z"), "bad house_head own shape 1 d: a number is expected at character 17")
+        refused(d("M-9,-2 L9,-2 Z 3,4"), "bad house_head own shape 1 d: numbers after Z; start a new shape with M")
+        refused(d("M-9,-2 L9;-2 Z"), "bad house_head own shape 1 d: unexpected character at 10; only absolute M, L, Q, C and Z, numbers, spaces and commas")
+        refused(d("M1e,2 L3,4 Z"), "bad house_head own shape 1 d: a number's exponent has no digits at character 2")
+        refused(d(""), "bad house_head own shape 1 d: an empty path")
+        refused(d("M0,0 L1,1 L"), "bad house_head own shape 1 d: `L` needs 2 numbers")
+        refused(d("M0,0 L Z"), "bad house_head own shape 1 d: `L` needs 2 numbers")
+        refused(d("M0,0 Q1,1 2,2 C Z"), "bad house_head own shape 1 d: `C` needs 6 numbers")
+        refused(d("M"), "bad house_head own shape 1 d: `M` needs 2 numbers")
+        refused(d("M-9,-2 L30,-2 Z"), "bad house_head own shape 1 d: goes outside the head's box (x within ±24, y from -32 to 20)")
+        refused(d("M-9,-2 Q0,-70 9,-2 Z"), "bad house_head own shape 1 d: goes outside the head's box (x within ±24, y from -32 to 20)")
+        refused(Self.ownHead(Array(repeating: Self.shape, count: 9)), "bad house_head own shapes: 9 shapes; at most 8")
+        let long = "M0,0 " + (1...24).map { "L\($0 % 9),\($0 % 7)" }.joined(separator: " ") + " Z"      // 25 pairs
+        refused(Self.ownHead([["d": long], ["d": long]]), "bad house_head own shapes: 50 points in all; at most 48")
+        XCTAssertNoThrow(try HouseHeadSpec(json: Self.ownHead([["d": long]])))
+        refused(Self.ownHead([["layer": "under", "d": "M0,0 L1,1 Z"]]), "bad house_head own shape 1 layer (\"behind\" or \"over\")")
+        refused(Self.ownHead([["ink": "red", "d": "M0,0 L1,1 Z"]]), "bad house_head own shape 1 ink (\"hair\", \"hat\" or \"colour\")")
+        refused(Self.ownHead([["ink": "colour", "d": "M0,0 L1,1 Z"]]), "bad house_head own (the colour ink needs the head's own \"colour\": \"#rrggbb\")")
+        refused(Self.ownHead([["d": "M0,0 L1,1 Z", "fill": "#fff"]]), "bad house_head own shape 1 fill (only layer, ink and d)")
+        refused(Self.ownHead([["d": 3]]), "bad house_head own shape 1 d (path text)")
+        refused(Self.ownHead([]), "bad house_head own shapes (a list of {layer, ink, d})")
+        refused(Self.ownHead(["M0,0 L1,1 Z"]), "bad house_head own shape 1 (a block of layer, ink and d)")
+        refused(["top": "own"], "bad house_head own (a top of \"own\" needs an own block with shapes)")
+        refused(["top": "own", "own": "hair"], "bad house_head own (a block of about, shapes and bald)")
+        refused(["top": "own", "own": ["shapes": [Self.shape], "beard": "short"]], "bad house_head own beard (only about, shapes and bald)")
+        refused(["top": "own", "own": ["shapes": [Self.shape], "bald": "no"]], "bad house_head own bald (true or false)")
+        refused(["top": "own", "own": ["shapes": [Self.shape], "about": 7]], "bad house_head own about (text)")
+        refused(["top": "short", "own": ["shapes": [["d": "c1,2"]]]], "bad house_head own shape 1 d: relative coordinates (`c`) are not allowed; use absolute M, L, Q, C and Z")
+        for b: Any in ["long", "Short", true, 1] {
+            refused(["beard": b], "bad house_head beard (\"short\" or \"full\")")
+        }
+        refused(["variants": ["CAP": ["beard": "goatee"]]], "bad house_head variants CAP beard (\"short\" or \"full\")")
+        refused(["variants": ["CAP": Self.ownHead([["d": "M0,0 h1 Z"]])]],
+                "bad house_head variants CAP own shape 1 d: relative coordinates (`h`) are not allowed; use absolute M, L, Q, C and Z")
+        XCTAssertEqual(try HouseHeadSpec(json: ["beard": NSNull()]), HouseHeadSpec())
+        XCTAssertNoThrow(try HouseHeadSpec(json: Self.ownHead([["ink": "colour", "d": "M0,0 L1,1 Z"]], extra: ["colour": "#e8e4d8"])))
+    }
+
+    /// An own head and a beard are kept through variants and a scene's own head, as the other keys are.
+    func testOwnHeadsAndBeardsFollowVariantsAndMerging() throws {
+        let h = try HouseHeadSpec(json: Self.ownHead([Self.shape], extra: ["beard": "full", "hair": "grey",
+                                                                         "variants": ["HAT": ["top": "bowler"], "OLD": ["beard": "short"]]]))
+        XCTAssertEqual(h.top, "own"); XCTAssertEqual(h.beard, "full"); XCTAssertEqual(h.own?.shapes.count, 1)
+        XCTAssertEqual(h.own?.shapes.first?.layer, "over"); XCTAssertEqual(h.own?.shapes.first?.ink, "hair")
+        let hat = h.resolved(variants: ["HAT"])
+        XCTAssertEqual(hat.top, "bowler"); XCTAssertEqual(hat.beard, "full"); XCTAssertNotNil(hat.own)
+        XCTAssertEqual(h.resolved(variants: ["OLD"]).beard, "short")
+        let merged = try h.merging(json: ["skin": "skin4"])
+        XCTAssertEqual(merged.own, h.own); XCTAssertEqual(merged.beard, "full"); XCTAssertEqual(merged.top, "own")
+        XCTAssertNil(try h.merging(json: ["beard": NSNull()]).beard)
+        XCTAssertEqual(try h.merging(json: ["top": "short"]).top, "short")
+        XCTAssertThrowsError(try HouseHeadSpec().merging(json: ["top": "own"]))
+        let fromScene = try HouseHeadSpec().merging(json: Self.ownHead([Self.shape], extra: ["beard": "short"]))
+        XCTAssertEqual(fromScene.top, "own"); XCTAssertEqual(fromScene.beard, "short")
+    }
+
+    /// The order front_head.py paints in: `behind` shapes before the disc, `over` shapes after the face, then the
+    /// beard and the moustache in the hair's ink (grey when the hair is), the scar last; hats black, `colour` its own.
+    func testOwnHeadsAndBeardsPaintInFrontHeadsOrder() throws {
+        let c = HouseHead.Colours.plain(skin: HouseRecipeDraw.skins["skin2"]!, accent: .ink)
+        let colour = HouseRGB(hex: "#e8e4d8")!
+        let spec = try HouseHeadSpec(json: Self.ownHead([
+            ["layer": "behind", "ink": "hat", "d": "M-8,-10 L-12.6,4.4 L-10.4,5.6 L-6,-9 Z"],
+            ["d": "M-9,-2 Q0,-14 9,-2 L7,-3 Q0,-8 -7,-3 Z"],
+            ["ink": "colour", "d": "M-10.4,-12 L-13.8,-16.2 Q0,-19.6 13.8,-16.2 L10.4,-12 Z"],
+            ["layer": "over", "ink": "hat", "d": "M2,-8.8 L10.4,-8.8 Q14.4,-8.4 15.2,-6.4 Q8,-5.6 2,-7.2 Z"],
+        ], extra: ["colour": "#e8e4d8", "hair": "grey", "beard": "short", "moustache": true, "scar": true]))
+        let s = HouseHead.shapes(spec, colours: c, gaze: HouseHead.gaze)
+        func fill(_ i: Int) -> HouseRGB? { if case .pen(let f, _, _, _) = s[i].paint { return f }; return nil }
+        // behind (hat), the disc, 2 eyes and 2 brows, three over shapes, the beard, the moustache's line and shape, the scar
+        XCTAssertEqual(s.count, 1 + 1 + 4 + 3 + 1 + 2 + 1)
+        XCTAssertEqual(fill(0), .ink)                                  // behind, hat ink
+        XCTAssertEqual(fill(1), c.skin)                                // the disc
+        XCTAssertEqual([fill(6), fill(7), fill(8)], [HouseHead.grey, colour, .ink])   // hair (grey), colour, hat
+        XCTAssertEqual(fill(9), HouseHead.grey)                        // the beard, in the hair's ink
+        XCTAssertEqual(s[9].path.boundingBoxOfPath, HouseHead.beardPaths["short"]!.boundingBoxOfPath)
+        XCTAssertEqual(fill(11), HouseHead.grey)                       // the moustache
+        XCTAssertNil(fill(12))                                         // the scar, last
+        // a named top's shapes are unchanged by an own block it doesn't use, and a beard adds one shape
+        let plain = HouseHead.shapes(HouseHeadSpec(top: "fedora"), colours: c, gaze: HouseHead.gaze)
+        XCTAssertEqual(HouseHead.shapes(HouseHeadSpec(top: "fedora", own: spec.own), colours: c, gaze: HouseHead.gaze).count, plain.count)
+        let bearded = HouseHead.shapes(HouseHeadSpec(top: "fedora", beard: "full"), colours: c, gaze: HouseHead.gaze)
+        XCTAssertEqual(bearded.count, plain.count + 1)
+        XCTAssertEqual(bearded.last?.path.boundingBoxOfPath, HouseHead.beardPaths["full"]!.boundingBoxOfPath)
+        // the beards' own paths parse, and reach the chin
+        for (name, d) in HouseHead.beards {
+            let p = try HouseOwnHead.parse(d)
+            XCTAssertGreaterThan(p.path.boundingBoxOfPath.maxY, 10, name)
+        }
+    }
+
+    /// The path text is read as SVG reads it: numbers after a command repeat it, numbers after M are lines, a minus
+    /// sign or a second point starts a new number, exponents work; pairs and flattened points are counted as
+    /// head_check.py counts them.
+    func testOwnPathsAreReadAsSVGReadsThem() throws {
+        func read(_ d: String) throws -> (pairs: Int, points: [CGPoint], box: CGRect) {
+            let p = try HouseOwnHead.parse(d)
+            return (p.pairs, p.points, p.path.boundingBoxOfPath)
+        }
+        let lines = try read("M0,0 1,1 2,2")                     // implicit lines after M
+        XCTAssertEqual(lines.pairs, 3); XCTAssertEqual(lines.points, [CGPoint(x: 0, y: 0), CGPoint(x: 1, y: 1), CGPoint(x: 2, y: 2)])
+        let packed = try read("M1-2L3.5.5")                      // "1-2" is 1 and -2; "3.5.5" is 3.5 and .5
+        XCTAssertEqual(packed.points, [CGPoint(x: 1, y: -2), CGPoint(x: 3.5, y: 0.5)])
+        let curves = try read("M1e1,2 Q1 2 3 4 5 6 7 8")          // an exponent, and a repeated Q
+        XCTAssertEqual(curves.pairs, 1 + 2 + 2)
+        XCTAssertEqual(curves.points.count, 1 + 8 + 8)
+        XCTAssertEqual(curves.points.first, CGPoint(x: 10, y: 2))
+        XCTAssertEqual(curves.points.last, CGPoint(x: 7, y: 8))
+        let cubic = try read("M0,0 C0,-4 4,-4 4,0 4,4 8,4 8,0 Z M-1,1 L-2,2 Z")   // a repeated C, and a second subpath
+        XCTAssertEqual(cubic.pairs, 1 + 3 + 3 + 2)
+        XCTAssertEqual(cubic.points.count, 1 + 8 + 8 + 2)
+        XCTAssertEqual(cubic.box.minX, -2, accuracy: 1e-9); XCTAssertEqual(cubic.box.maxX, 8, accuracy: 1e-9)
+        XCTAssertEqual(try read("M+1,.5 L-.5,1E1").points, [CGPoint(x: 1, y: 0.5), CGPoint(x: -0.5, y: 10)])
     }
 }

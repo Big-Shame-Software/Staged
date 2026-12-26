@@ -533,6 +533,10 @@ Source: St-I, St-J
 HH2 (D-0066) added `hair: "grey"` and `scar: true` to the house head. The reel maker's cast inspector shows `skin`, `top`, `moustache`, `child` and `colour` (`ReelDraft.shownHeadKeys`) and keeps the two new fields as written without showing them. A checkbox for each would let the maker set them.
 Source: HH2
 
+## [idea] hds-inspector-own-beard: The cast inspector doesn't show an own head or a beard {area: App, tags: reel-maker, house, opened: 2026-12-26}
+HD-S (D-0083) added `top: "own"`, `own` and `beard` to the house head. The reel maker's cast inspector offers only the named tops, so an actor whose `head` has `"top": "own"` shows a blank Hair picker, and there is no beard field. Both are kept as written (`head.own` and `head.beard` are kept keys). A Beard picker (none, short, full) and an "Own head" entry in the Hair picker would let the maker see them.
+Source: HD-S
+
 ## [idea] ct1-wide-frame-cards: A long card title in a frame far wider than tall runs past the border {area: Engine, tags: cards, opened: 2026-12-23}
 A scene with no camera can have a frame much wider than tall (1800 by 352 in a test). There, a long title (over 60 characters) can't fit even at its smallest size, the lines' size, and runs past the border; `--check` gives a note (D-0064). House reels give every scene a camera, which is 16:9, so none of them reach this. Scaling the lines too, as a rights notice's card does, or letting the card use the player's 16:9 rather than the frame's own shape, would fit it.
 Source: CT1

@@ -1986,3 +1986,48 @@ Made by: lead (Staged Coding, chunk AC1), from the research and the PM's brief (
 - Refusals seen: a scratch folder inside the repository (nothing made); `--isolated` without `--store` (the app exits 2).
 - An independent review (Sonnet, read-only): one high (bash 3.2's empty arrays under `set -u`, already found and fixed), three medium (a running Staged, overlapping runs, `swift build` in the repo) and lows; fixed, or answered in AC1's hand-back.
 - Not seen: the refusal when a Staged app is running; a run with the owner's real Staged open.
+
+## D-0083 — The house head draws a principal's own head and short and full beards (HD-S)
+
+Date: 2026-12-26
+Status: Implemented
+Approval: Agent-selected, not user-approved. The look is HouseStyle D-0160, whose six study heads the owner accepted 6 of 6.
+Made by: lead (Staged Coding worker, Opus), from the PM's HD-S brief
+
+**Decision**
+- `HouseHead` ports HouseStyle D-0160 line for line from `front_head.py`, as D-0031 and D-0066 did:
+  - `"top": "own"` with `"own": {"about", "shapes": [{"layer", "ink", "d"}], "bald"}`;
+  - `behind` shapes are drawn before the head disc, `over` shapes after every named top's code;
+  - inks: `hair` (black, or grey with `"hair": "grey"`), `hat` (black) and `colour` (the head's own `colour`, not time-adjusted, as a fedora's isn't);
+  - `"beard": "short"` or `"full"`, a key of any head, drawn in the hair's ink after the top and before the moustache; front_head.py's two path strings are kept verbatim.
+- **Read strictly** (`HouseOwnHead`, `HouseHeadSpec`), in a drawing's `house_head`, its `variants` and a reel's `head`. Refused, each with a plain message:
+  - relative or unknown path commands, a command without its numbers, numbers before `M` or after `Z`, a malformed number;
+  - more than 8 shapes or 48 coordinate pairs;
+  - a point outside head_check.py's box (x within ±24, y from −32 to 20, curves flattened to 8 steps);
+  - an unknown layer, ink, beard or key;
+  - `top: "own"` with no `own` block;
+  - the `colour` ink with no head `colour` (front_head.py would fall back to black; head_check.py refuses it, and so does Staged).
+- An `own` block on a head whose top isn't `own` is still read strictly, then ignored, as front_head.py ignores it, so a variant can change the top and keep the block.
+- A `"beard": null` means no beard, as head_check.py allows; a scene can use it to take a drawing's beard off Any other value but `"short"` and `"full"` (`false` included) is refused.
+- HouseStyle's look checks (eyes and brows clear, the scalp covered unless `bald`, distinct silhouettes) stay in `head_check.py`; Staged doesn't repeat them. `bald` is read and kept, and changes nothing drawn.
+
+**Why:** Caspak's principals need their own heads (owner: "we need character specific heads"), and Staged must draw any head HouseStyle draws, exactly.
+
+**Alternatives:**
+- Read `own` from a promoted shared set (`house-tops.json`). That format comes with HouseStyle's HD2.
+- Skip the box check. Rejected: a shape far outside the head would draw across the scene.
+- Default the `colour` ink to black as front_head.py does. Rejected: head_check.py refuses it, and a silent black would hide the slip.
+
+**Consequences:**
+- A reel can give a person an own head through `head`. The LLM prompt says not to write one: those are made and checked in HouseStyle.
+- The reel maker's cast inspector shows a blank Hair picker for an own head and has no beard field; both are kept as written (BACKLOG `hds-inspector-own-beard`).
+- `house-tops.json` waits for HD2.
+
+**Verified:**
+- `HouseHeadTests`: 46 of 46 references, 0 differing pixels. The 9 new references, made by `scripts/house-head-refs.py` from front_head.py, are byte-identical over two runs. The 6 study specs equal `studies/heads-own/heads-own.json`'s. The 37 old ones regenerate byte-identical.
+- Mutation: with the over shapes and beards turned off, the golden test failed on 9 cases.
+- Refusal tests for every rule above, and tests for variants, merging and paint order.
+- A scratch reel giving an actor the tug captain's head passed `StageRender --check` and drew as expected. A bad head was reported and ignored.
+- `scripts/gate.sh` on the final tree: 739 passed (base 735), 0 failed; parity 744 of 744; BUILD SUCCEEDED; check-export PASS; Help current; gate: PASS.
+- An independent review (Sonnet, read-only): PASS WITH MINOR FINDINGS, no high or medium. A command written with no numbers (`M0,0 L`) was accepted; it is now refused, by test. Tests now assert how the parser reads implicit repeats, `1-2`, `3.5.5` and exponents.
+

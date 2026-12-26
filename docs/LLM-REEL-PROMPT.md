@@ -159,7 +159,7 @@ A list of `{ "id": …, "use": …, "x": …, "y": … }`.
 
 ### Actors
 
-`"actors": { "robin": { "use": "stock/cast/robin-the-grown-up", "variant": "STRIPES" }, "heron": { "use": "stock/animals/heron" } }`. The name is yours. Optional: `scale`, `variant`, and for a person `holds`: `{ "use": a prop's ID, "hand": "near" }`, a prop in the hand from the start. For an older person, `"head": { "hair": "grey" }` gives grey hair (hats stay black), and `"scar": true` in the same block a short scar from the hairline down across the temple; leave `head` out otherwise.
+`"actors": { "robin": { "use": "stock/cast/robin-the-grown-up", "variant": "STRIPES" }, "heron": { "use": "stock/animals/heron" } }`. The name is yours. Optional: `scale`, `variant`, and for a person `holds`: `{ "use": a prop's ID, "hand": "near" }`, a prop in the hand from the start. For an older person, `"head": { "hair": "grey" }` gives grey hair (hats stay black), and `"scar": true` in the same block a short scar from the hairline down across the temple; `"beard": "short"` or `"full"` gives anyone a beard in their hair's colour. Leave `head` out otherwise. Don't write an `"own"` head (drawn shapes): those are made and checked in HouseStyle.
 
 Any drawing listed as a vehicle can be an actor too, to drive (see Actions). Give it `"driver": "robin"` to put Robin inside from the start; a driver needs no `start`, and nor does someone whose first action is `alight`. People inside show as heads in its windows. The saloon car, the old car and the old taxi have two windows, driver in front; the sports car and the two vans have one, so they show only the driver.
 

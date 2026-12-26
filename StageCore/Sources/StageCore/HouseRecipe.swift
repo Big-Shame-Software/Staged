@@ -112,12 +112,18 @@ public struct HouseHeadSpec: Equatable {
     public var greyHair: Bool
     /// `"scar": true`: a scar across the temple, away from the gaze (HouseStyle D-0145, D-0066).
     public var scar: Bool
+    /// `"beard": "short"` or `"full"`: a beard in the hair's ink, on any head (HouseStyle D-0160, D-0083).
+    public var beard: String?
+    /// `"own": {...}`: a principal's own head shapes, drawn when `top` is `"own"` (HouseStyle D-0160, D-0083).
+    public var own: HouseOwnHead?
     public var variants: [String: HouseHeadSpec]
 
     public init(skin: String = "skin2", top: String = "short", moustache: Bool = false, child: Bool = false,
-                colour: HouseRGB? = nil, greyHair: Bool = false, scar: Bool = false, variants: [String: HouseHeadSpec] = [:]) {
+                colour: HouseRGB? = nil, greyHair: Bool = false, scar: Bool = false, beard: String? = nil,
+                own: HouseOwnHead? = nil, variants: [String: HouseHeadSpec] = [:]) {
         self.skin = skin; self.top = top; self.moustache = moustache; self.child = child
-        self.colour = colour; self.greyHair = greyHair; self.scar = scar; self.variants = variants
+        self.colour = colour; self.greyHair = greyHair; self.scar = scar; self.beard = beard; self.own = own
+        self.variants = variants
     }
 
     /// The head to draw when `shown` variants are drawn: the first of them with a head of its own, else this one.
@@ -131,6 +137,8 @@ public struct HouseHeadSpec: Equatable {
         if let c = colour { base["colour"] = String(format: "#%02x%02x%02x", c.r, c.g, c.b) }
         if greyHair { base["hair"] = "grey" }
         if scar { base["scar"] = true }
+        if let b = beard { base["beard"] = b }
+        if let o = own { base["own"] = o.json }
         var out = try HouseHeadSpec(json: d, over: base, at: "head")
         out.variants = variants
         return out
@@ -147,7 +155,7 @@ public struct HouseHeadSpec: Equatable {
         skin = (m["skin"] as? String) ?? "skin2"
         guard HouseRecipeDraw.skins[skin] != nil else { throw HouseRecipeError.bad("\(k) skin") }
         top = (m["top"] as? String) ?? "short"
-        guard HouseHead.tops.contains(top) else { throw HouseRecipeError.bad("\(k) top") }
+        guard HouseHead.tops.contains(top) || top == HouseHead.own else { throw HouseRecipeError.bad("\(k) top") }
         moustache = try flag("moustache"); child = try flag("child"); scar = try flag("scar")
         if let h = m["hair"] {
             guard let g = h as? String, g == "grey" else { throw HouseRecipeError.bad("\(k) hair (only \"grey\")") }
@@ -157,6 +165,17 @@ public struct HouseHeadSpec: Equatable {
             guard let h = c as? String, let rgb = HouseRGB(hex: h) else { throw HouseRecipeError.bad("\(k) colour") }
             colour = rgb
         } else { colour = nil }
+        if let b = m["beard"], !(b is NSNull) {
+            guard let s = b as? String, HouseHead.beards[s] != nil else { throw HouseRecipeError.bad("\(k) beard (\"short\" or \"full\")") }
+            beard = s
+        } else { beard = nil }
+        own = try m["own"].map { try HouseOwnHead(json: $0, at: "\(k) own") }
+        if top == HouseHead.own {
+            guard let o = own else { throw HouseRecipeError.bad("\(k) own (a top of \"own\" needs an own block with shapes)") }
+            if colour == nil, o.shapes.contains(where: { $0.ink == "colour" }) {
+                throw HouseRecipeError.bad("\(k) own (the colour ink needs the head's own \"colour\": \"#rrggbb\")")
+            }
+        }
         var vs: [String: HouseHeadSpec] = [:]
         if base.isEmpty, let v = d["variants"] {
             guard let vd = v as? [String: Any] else { throw HouseRecipeError.bad("\(k) variants") }
@@ -375,7 +394,7 @@ private func str(_ o: [String: Any], _ k: String) throws -> String {
     return s
 }
 
-private func isBool(_ any: Any?) -> Bool {
+func isBool(_ any: Any?) -> Bool {
     guard let n = any as? NSNumber else { return false }
     return CFGetTypeID(n) == CFBooleanGetTypeID()
 }

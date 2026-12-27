@@ -58,6 +58,19 @@
      "variants": [],
      "status": "approved",
      "share": "stock"
+    },
+    {
+     "name": "Kitchen chair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/stock/interiors/kitchen-chair.json",
+     "size": {
+      "w": 40,
+      "h": 64
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "stock"
     }
    ]
   },

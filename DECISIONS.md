@@ -2261,3 +2261,29 @@ Made by: lead (Staged Coding, chunk SEAT-S), from the PM's brief (`SEAT-S-BRIEF.
 - `HouseSeatTests` (18 tests, among them a second sit on seat 2 that stays there, which fails with the fix switched off, and a scaled, flipped throne): the block and its refusals, the `face: front` line in `--check`, hips and feet where they should be (measured from the rig's hip), flipped seats, `facing`, the Ruler's step and depth, three inside a boat, the dangling upper bunk, a chair behind a desk, next free seat, a taken named seat, a seat freed by standing, the `seat` problems, a sit on a vehicle, the height note, and a piece with no seats unchanged. `StageMovesTests` checks `sit`'s keys.
 - HouseStyle's real catalogue (read only): every drawing SEAT-H gave seats loads, and a scratch reel of the six SEAT1 scenes checks with no problems (deck `seat-s-sit-2026-12-27`).
 - Parity and the gate: see the SEAT-S hand-back.
+
+## D-0090 — The shipped reels' new pack versions (Plan 9 13, Street Scene 5, Ethan Frome 4) and Staged's house copies with seat blocks (SR4 S, SEAT-R)
+
+Date: 2026-12-27
+Status: Implemented
+Approval: Agent-selected, not user-approved
+Made by: lead (Staged Coding, chunk SR4 part S, with SEAT-R folded in), from the PM's brief (`SR4-BRIEF.md`) and part H's hand-over (HouseStyle `8bd646f`)
+
+**Decision:**
+- **The bundle.** `Resources/Packs/Plan 9 from Outer Space.stagedreel` (version 13) and `Street Scene.stagedreel` (version 5) are HouseStyle's packs from `export/packs/`, copied by `scripts/bundle-packs.py` exactly as written (byte-identical, `diff -r`). They carry SR3's accepted drafts (HouseStyle D-0173, D-0174): seat points, desks' chairs, balloons for drawn speakers, principals and openers chosen case by case. No reel was edited in Staged.
+- **SEAT-R.** `Tests/house/catalogue/` and `Tests/house/MANIFEST.json` are re-copied from HouseStyle's `export/staged/`, unchanged, by the rule HouseStyle's chain checks (catalogue as it is, `reels/` into `productions/`, `reference/recipes/` as it is, MANIFEST beside them). The only differences were the seat blocks on 11 recipes (each JSON-equal to the old copy with `seats` taken out), `catalogue.json`'s `built` stamp and FORMAT.md's text on seats and own heads. `productions/` and `reference/recipes/` were already identical. Tests/house's other folders are Staged's own and were left alone.
+- **Ethan Frome.** The repo holds no copy of the download: `check-export.sh` and `release-checks.sh` make it from HouseStyle's export, so they read version 4 already. The download itself is the `packs` pre-release on GitHub (D-0073, D-0079). Version 4's `packs.json` and `ethan-frome-4.stagedreel.zip` are made by `make-pack-list.py --needs 1.1.0`, and are uploaded as an R11 release step when 1.1.0 is published, on the owner's yes then (the PM's call: the list should match the app that's out).
+
+**Why:** Staged 1.1.0 (R11) ships with the staging fixes, and HouseStyle's chain keeps a seats-only allowance until Staged's copies carry the seat blocks (HouseStyle D-0172).
+
+**Alternatives:** copying only the 11 recipes (the MANIFEST and FORMAT.md would stay stale, and the chain warns on both); editing the published `packs.json` by hand (not reproducible, D-0079).
+
+**Consequences:**
+- Until R11 uploads version 4, Get More Reels offers version 3, and `release-checks.sh --network` check 12 is expected to fail on the version, since it compares the download with HouseStyle's copy.
+- The CHANGELOG's Ethan Frome lines give version 4's size and lengths.
+
+**Verified:**
+- `bundle-packs.py` then `--verify`: 2 packs, 0 refused; `diff -r` with HouseStyle's packs: identical. `StageRender --check` on each: `ok … no problems` (Plan 9 version 13, 32 drawings; Street Scene version 5, 40 drawings).
+- `Tests/house`: `diff -r` with `export/staged/` (catalogue; reels against productions; reference/recipes): identical. MANIFEST.json matches every file beside it.
+- Ethan Frome: `make-pack-list.py "Ethan Frome" --needs 1.1.0` into scratch, from the published `packs.json`: `ethan-frome-4.stagedreel.zip`, 264,877 bytes, sha256 `94ff250d…b000`; unzipped with `ditto`, it is HouseStyle's version 4 byte for byte, and `StageRender --check` says `ok … no problems`. Not published.
+- `scripts/gate.sh`: `786 passed, 0 failed`, `check-parity: 744 of 744 stills identical` (744 before, no rebaseline: no still changed), check-export PASS for all three trailers, `gate: PASS`. Tests that pin the packs' versions, drawing counts and lengths were moved to the new values, and the step-through test reads the airliner scene at its new place (scene 3, after Criswell's introduction).

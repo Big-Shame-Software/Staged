@@ -1,7 +1,8 @@
 {
  "format": "reel-pack-manifest/1",
  "files": {
-  "catalogue/catalogue.json": "f27539577218c9774239283fd197a113c87cadccc64f3cc47d2955cfab0bc224",
+  "catalogue/catalogue.json": "7ee5a57eae1217ae215af3d3a7fbdcdf1772a5b8804cc4a252468560a53e9f92",
+  "catalogue/recipes/stock/interiors/kitchen-chair.json": "465510664dd3f40a74fdd94da446dc84a3c5557d4fe820d5b14449b9f882d99d",
   "catalogue/recipes/stock/settings/ash-can.json": "52a81734e29d86cdeb135e4455b2a5be7dd248a64e98cd84a1c9687543ecdbac",
   "catalogue/recipes/stock/settings/garbage-can.json": "f4957fe546d8d11a2189a611d915cc21ee7fd17408875a3632a126e968767dd0",
   "catalogue/recipes/stock/settings/lamp-post.json": "b5bfffc8239409017cd1e5c36dfba7cdc01fd2184cd7b8d9131df271f836fc93",
@@ -42,10 +43,10 @@
   "catalogue/recipes/street-scene/settings/brownstone-front.json": "1158507c193f072ad5a2870802da88d3b4c74dd2dd6d64eb8d70b43da4a68cc6",
   "catalogue/recipes/street-scene/settings/warehouse-corner.json": "8ec997a5254f7f9a3776e48439323870366b7e92a4bb49c058e05bdd17ed5a9a",
   "cover.png": "ed64e6181413a0dbe4a2bb7c70b3d948162a020cc86f230bedf1fafe83b6f605",
-  "pack.json": "aea37989da40a0b5b54578b1bb5a3354e0b69291bef0ecd7b017a582619f2293",
-  "reels/abridged.reel": "cf6a325556db95ebe52be1d05ef5b893cb97664b82792ceb2bdd61cd5980db92",
-  "reels/full.reel": "61c4589631e9299923538f41a86a94ea95d252bcca2d12b490fc64f0d1589db9",
-  "reels/summary.reel": "8e454155a7333089462cb61e80a8c65a63d896a6205f6a339ee590a62e2cd474",
+  "pack.json": "d9242c9c1943b7b96c1f03c611cb1e72813e02851475d2050c6f25fbc4ed59bc",
+  "reels/abridged.reel": "09acc9f57db0a22c89b1676abaca789985a53c0fb0c14b2c049a2677c8a1a5d7",
+  "reels/full.reel": "1266866d893fa0b9c27431a3ada3df09411c30bfea6583487128fc2b503a62d3",
+  "reels/summary.reel": "a7829c94a841921e556cd378acb8204f3a34869ab1dca83d0a2488d901f5b010",
   "reels/trailer.reel": "ef06514ae71df28db73c8094254aa8ccb49ba13d66a88387487dd08eb4488f09"
  }
 }

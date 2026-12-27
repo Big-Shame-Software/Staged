@@ -93,7 +93,9 @@ to the finished drawing and is drawn only when that variant is wanted.
 and the `top` (the hair or hat shape), plus `moustache` and `child` (a child's head is 1.25 times bigger, growing up
 from the neck) where set. The head is drawn centred on the head piece's box with that box's radius;
 the house style's `front_head.py` (`head_for_piece`) is the reference drawing, with the skin colours (`SKINS`) and
-every top shape (`TOPS`). An extra drawn in several versions (a villager with a hat, a kerchief or an apron) may carry
+every top shape (`TOPS`). A principal may have `"top": "own"` with an `own` block of shapes, and any head may have
+`"beard": "short"` or `"full"` (D-0160, D-0162): `catalogue/heads/FORMAT.md` is that contract, and `validate.py`
+checks an own head with `head_check.py`. An extra drawn in several versions (a villager with a hat, a kerchief or an apron) may carry
 `variants`: a map from a variant label to the fields that change, such as `{"HAT": {"skin": "skin3", "top": "straw"}}`.
 When that variant is drawn, its fields replace the plain head's; a scene may then give one extra its own head on top
 (D-0063; `stage_people.py` merges them in that order).
@@ -154,6 +156,34 @@ entry per board, `""` for a blank one).
 HouseStyle keeps each production's blocks in `productions/<production>/signs.json`, by drawing name, beside the
 runs; `catalogue.py` copies them in. House stock's grocer's shop, bakery and café front and Ethan Frome's brick store
 have one board each.
+
+**The seats block** (any `kind`; optional; FORMAT-2 §20.1, D-0172). Where people sit on a drawing, so Staged's
+`sit on` puts the hips on the seat, not in the air:
+
+```
+"seats": [ { "at": [459, 945], "face": "right" }, { "at": [541, 945], "face": "right" } ]
+```
+
+- `at` (needed): `[x, y]` in canvas units (y counts down, as `ground` does). `x` is where the sitter's hip goes; `y` is
+  the top of the seat under the hip.
+- `face` (optional, `right`): `left` or `right`, the way the sitter faces in the drawing as drawn; a flipped piece flips
+  it. `front` is not allowed (it waits for a front-facing seated pose).
+- `feet` (optional, the drawing's `ground`): a canvas `y`, the line the sitter's feet rest on: a throne's step, a boat's
+  floor, or feet dangling from a high seat. Never above `at` (a smaller y).
+- `inside` (optional, `false`): `true` when the sitter sits inside the piece (a boat), so its front hides their legs.
+- 1 to 8 seats, numbered from 1 in the order written, written left to right as drawn. A flipped piece keeps the
+  numbers on the same seats, mirrored.
+- Staged places the points with the piece, as it places a slope line: its left edge at the piece's `x`, its `ground`
+  line at the piece's `y`, scaled, and mirrored when flipped. The house `sit` pose is fixed (the thighs about 20 above
+  the feet), so `feet` and the pose give the hip height; `--check` notes a seat more than 12 off that.
+- Any drawing with a block counts as a seat in Staged, whatever its kind (a boat, a log). A desk carries none: its
+  chair is a separate piece, 6 units behind the desk's ground line.
+- Refused by `catalogue.py`, as Staged refuses it: not a list, or 0 or more than 8 seats; a seat not an object or with
+  any other key; `at` missing or not two finite numbers; a point outside the canvas; `face` not `left` or `right`;
+  `feet` not a finite number, outside the canvas or above `at`; `inside` not `true` or `false`.
+HouseStyle keeps each production's blocks in `productions/<production>/seats.json`, by drawing name, beside the runs
+(house stock's in `productions/stock/seats.json`); `catalogue.py` copies them in. `the house style's seat_points.py`
+estimates the points from each drawing's geometry and draws a sheet per drawing with them ringed, for the owner's deck.
 
 ## Checking
 

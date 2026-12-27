@@ -12,7 +12,7 @@ Written for the next version of Staged (unreleased) on macOS 27.0.1.
 
 Staged can download reels that don't come with the app from a list that Big Shame Software keeps on GitHub. Staged doesn't fetch the list on its own. It asks for it only when you open the window below, and only while that window is open.
 
-The list has one reel so far: *Ethan Frome*, from Edith Wharton's 1911 novel, drawn in the house style. It's a 263 KB download in four lengths: **Trailer** (1 min 44 s), **Summary** (8 min 18 s), **Abridged** (54 min 50 s) and **Full** (1 h 8 min 17 s). The characters speak lines from the book, and the narrator's telling shows as captions. Its opening card carries a content warning: "Content warning: this story includes a suicide attempt." The scene cuts away before the sled reaches the tree, and nothing shows the crash.
+The list has one reel so far: *Ethan Frome*, from Edith Wharton's 1911 novel, drawn in the house style. It's a 265 KB download in four lengths: **Trailer** (1 min 45 s), **Summary** (10 min 12 s), **Abridged** (54 min 47 s) and **Full** (1 h 8 min 14 s). The characters speak lines from the book, and the narrator's telling shows as captions. Its opening card carries a content warning: "Content warning: this story includes a suicide attempt." The scene cuts away before the sled reaches the tree, and nothing shows the crash.
 
 ## Download a reel
 

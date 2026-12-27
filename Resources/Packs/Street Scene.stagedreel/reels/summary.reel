@@ -1065,8 +1065,7 @@
      "actor": "mrs-maurrant",
      "verb": "say",
      "text": "Frank! Frank!",
-     "seconds": 2.5,
-     "offstage": "left"
+     "seconds": 2.5
     },
     {
      "actor": "sankey",
@@ -1687,8 +1686,8 @@
    "place": "u44",
    "camera": {
     "x": 542.5,
-    "y": 1411.5,
-    "w": 750.3
+    "y": 1411.0,
+    "w": 752.0
    },
    "pieces": [
     {
@@ -1726,6 +1725,12 @@
      "use": "stock/settings/lamp-post",
      "x": 1400,
      "y": 1655
+    },
+    {
+     "id": "chair",
+     "use": "stock/interiors/kitchen-chair",
+     "x": 1197,
+     "y": 1680
     }
    ],
    "actors": {
@@ -1749,7 +1754,7 @@
      1680
     ],
     "kaplan": [
-     1200,
+     1205.2,
      1680
     ]
    },
@@ -1910,6 +1915,7 @@
     {
      "actor": "kaplan",
      "verb": "sit",
+     "on": "chair",
      "seconds": 2.0
     }
    ],

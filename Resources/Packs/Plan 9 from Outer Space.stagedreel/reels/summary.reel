@@ -4,6 +4,10 @@
  "credit": "Skeleton drafted from a Shooting Script export (B4), cut to its summary (HS2)",
  "catalogue": "../catalogue",
  "places": {
+  "u1": {
+   "frame": "room",
+   "time": "day"
+  },
   "u3": {
    "frame": "open",
    "time": "sunset"
@@ -38,6 +42,71 @@
   }
  },
  "scenes": [
+  {
+   "id": "u1",
+   "title": "Criswell's Opening Address",
+   "place": "u1",
+   "camera": {
+    "x": 580.8,
+    "y": 1511.7,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place-bookcase",
+     "use": "plan-9/interiors/bookcase",
+     "x": 470,
+     "y": 1700
+    },
+    {
+     "id": "place-chair",
+     "use": "plan-9/interiors/desk-chair",
+     "x": 774.0,
+     "y": 1769
+    },
+    {
+     "id": "place",
+     "use": "plan-9/interiors/narrator-s-desk",
+     "x": 720,
+     "y": 1775
+    }
+   ],
+   "actors": {
+    "criswell": {
+     "use": "plan-9/cast/the-narrator"
+    }
+   },
+   "start": {
+    "criswell": [
+     782.0,
+     1769
+    ]
+   },
+   "actions": [
+    {
+     "actor": "criswell",
+     "verb": "sit",
+     "on": "place-chair",
+     "seconds": 2.0
+    },
+    {
+     "actor": "criswell",
+     "verb": "say",
+     "text": "Greetings, my friend. We are all interested in the future, for that is where you and I are going to spend the rest of our lives. And remember my friend, future events such as these will affect you in the future. You are interested in the unknown, the mysterious, the unexplainable. That is why you are here. And now, for the first time, we are bringing to you the full story of what happened on that fateful day. We are giving you all the evidence, based only on the secret testimonies of the miserable souls who survived this terrifying ordeal. The incidents, the places, my friend we cannot keep this a secret any longer. Let us punish the guilty, let us reward the innocent. My friend, can your heart stand the shocking facts about grave robbers from outer space?",
+     "seconds": 64.8
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 1.0
+    }
+   ]
+  },
   {
    "id": "u3",
    "title": "The Saucer Lands",
@@ -117,8 +186,7 @@
      "actor": "criswell",
      "verb": "say",
      "text": "The grief of his wife's death became greater and greater agony. The home they had so long shared together, became a tomb. A sweet memory of her joyous living. The sky to which she had once looked, was now only a covering for her dead body. The ever-beautiful flowers she had planted with her own hand, became nothing more than the lost roses of her cheeks. Confused by his great loss, the old man left that home, never to return again.",
-     "seconds": 36.9,
-     "offstage": "right"
+     "seconds": 36.9
     },
     {
      "actor": "old-man",
@@ -340,15 +408,27 @@
    "place": "u23",
    "camera": {
     "x": -57.5,
-    "y": 1283.0,
-    "w": 1088.0
+    "y": 1311.1,
+    "w": 1038.0
    },
    "pieces": [
     {
+     "id": "place-star-port",
+     "use": "plan-9/interiors/star-port",
+     "x": 470,
+     "y": 1560
+    },
+    {
      "id": "place",
      "use": "plan-9/interiors/ruler-s-seat",
-     "x": 100,
-     "y": 1780
+     "x": 760,
+     "y": 1760
+    },
+    {
+     "id": "place-screen",
+     "use": "plan-9/interiors/earth-screen",
+     "x": 1060,
+     "y": 1745
     }
    ],
    "actors": {
@@ -365,18 +445,24 @@
    "start": {
     "eros": [
      -150,
-     1780
+     1765
     ],
     "tanna": [
      -150,
-     1780
+     1765
     ],
     "the-ruler": [
-     900,
-     1780
+     785.0,
+     1742
     ]
    },
    "actions": [
+    {
+     "actor": "the-ruler",
+     "verb": "sit",
+     "on": "place",
+     "seconds": 2.0
+    },
     {
      "actor": "eros",
      "verb": "say",
@@ -387,7 +473,7 @@
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 4.8
+     "seconds": 2.8
     },
     {
      "actor": "the-ruler",
@@ -421,10 +507,10 @@
     {
      "actor": "eros",
      "verb": "enter",
-     "seconds": 5.7,
+     "seconds": 7.5,
      "to": [
-      300,
-      1780
+      450,
+      1765
      ]
     },
     {
@@ -435,16 +521,16 @@
     {
      "actor": "tanna",
      "verb": "enter",
-     "seconds": 9.4,
+     "seconds": 10.0,
      "to": [
-      600,
-      1780
+      650,
+      1765
      ]
     },
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 19.4
+     "seconds": 20.0
     },
     {
      "actor": "the-ruler",
@@ -455,7 +541,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 7.2
+     "seconds": 6.0
     },
     {
      "actor": "eros",
@@ -575,16 +661,16 @@
     {
      "actor": "the-ruler",
      "verb": "walk",
-     "seconds": 13.2,
+     "seconds": 12.1,
      "to": [
       -150,
-      1780
+      1765
      ]
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 25.2
+     "seconds": 24.1
     },
     {
      "actor": "eros",
@@ -607,7 +693,7 @@
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 100.9
+     "seconds": 99.8
     },
     {
      "actor": "tanna",
@@ -1417,6 +1503,9 @@
     },
     "kelton": {
      "use": "plan-9/cast/officer-kelton"
+    },
+    "tanna": {
+     "use": "plan-9/cast/tanna"
     }
    },
    "start": {
@@ -1442,6 +1531,10 @@
     ],
     "kelton": [
      1050,
+     1780
+    ],
+    "tanna": [
+     1200,
      1780
     ]
    },
@@ -1593,11 +1686,20 @@
      "seconds": 1.0
     },
     {
-     "actor": "jeff",
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 40.7
+    },
+    {
+     "actor": "tanna",
      "verb": "say",
      "text": "Fire! Eros! Aaaaaaaaah!",
-     "seconds": 3.2,
-     "offstage": "right"
+     "seconds": 3.2
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 0.0
     }
    ]
   }

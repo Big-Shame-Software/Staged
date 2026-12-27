@@ -219,16 +219,28 @@
    "title": "Criswell's Opening Address",
    "place": "u1",
    "camera": {
-    "x": -19.2,
+    "x": 580.8,
     "y": 1511.7,
     "w": 681.5
    },
    "pieces": [
     {
+     "id": "place-bookcase",
+     "use": "plan-9/interiors/bookcase",
+     "x": 470,
+     "y": 1700
+    },
+    {
+     "id": "place-chair",
+     "use": "plan-9/interiors/desk-chair",
+     "x": 774.0,
+     "y": 1769
+    },
+    {
      "id": "place",
      "use": "plan-9/interiors/narrator-s-desk",
-     "x": 100,
-     "y": 1780
+     "x": 720,
+     "y": 1775
     }
    ],
    "actors": {
@@ -238,14 +250,15 @@
    },
    "start": {
     "criswell": [
-     300,
-     1780
+     782.0,
+     1769
     ]
    },
    "actions": [
     {
      "actor": "criswell",
      "verb": "sit",
+     "on": "place-chair",
      "seconds": 2.0
     },
     {
@@ -316,8 +329,7 @@
      "actor": "criswell",
      "verb": "say",
      "text": "All of us on this earth, know that there is a time to live, and that there is a time to die, yet death is always a shock to those left behind. It is even more of a shock, when death, the proud brother, comes suddenly without warning. Just at sundown, a small group, gathered in silent prayer around the newly-opened grave of the beloved wife of an elderly man. Sundown of the day, yet also the sundown of the old man's heart, for the shadows of grief clouded his very reason. The funeral over, the saddened group left the graveside. It was when the gravediggers started their task that strange things began to take place.",
-     "seconds": 53.0,
-     "offstage": "right"
+     "seconds": 53.0
     },
     {
      "actor": "old-man",
@@ -369,16 +381,34 @@
    "title": "A Routine Flight",
    "place": "u4",
    "camera": {
-    "x": -14.2,
+    "x": 535.8,
     "y": 1511.7,
     "w": 681.5
    },
    "pieces": [
     {
+     "id": "place-windows",
+     "use": "plan-9/interiors/flight-windows",
+     "x": 760,
+     "y": 1580
+    },
+    {
      "id": "place",
      "use": "plan-9/interiors/instrument-panel",
-     "x": 100,
-     "y": 1780
+     "x": 760,
+     "y": 1745
+    },
+    {
+     "id": "place-seat",
+     "use": "plan-9/interiors/pilot-s-seat",
+     "x": 640,
+     "y": 1760
+    },
+    {
+     "id": "place-column",
+     "use": "plan-9/interiors/control-column",
+     "x": 700,
+     "y": 1765
     }
    ],
    "actors": {
@@ -388,8 +418,8 @@
    },
    "start": {
     "jeff": [
-     300,
-     1780
+     642.5,
+     1760
     ]
    },
    "actions": [
@@ -403,6 +433,7 @@
     {
      "actor": "jeff",
      "verb": "sit",
+     "on": "place-seat",
      "seconds": 2.0
     },
     {
@@ -522,16 +553,34 @@
    "title": "Saucer Buffets the Airliner",
    "place": "u6",
    "camera": {
-    "x": -14.2,
+    "x": 535.8,
     "y": 1511.7,
     "w": 681.5
    },
    "pieces": [
     {
+     "id": "place-windows",
+     "use": "plan-9/interiors/flight-windows",
+     "x": 760,
+     "y": 1580
+    },
+    {
      "id": "place",
      "use": "plan-9/interiors/instrument-panel",
-     "x": 100,
-     "y": 1780
+     "x": 760,
+     "y": 1745
+    },
+    {
+     "id": "place-seat",
+     "use": "plan-9/interiors/pilot-s-seat",
+     "x": 640,
+     "y": 1760
+    },
+    {
+     "id": "place-column",
+     "use": "plan-9/interiors/control-column",
+     "x": 700,
+     "y": 1765
     }
    ],
    "actors": {
@@ -541,8 +590,8 @@
    },
    "start": {
     "jeff": [
-     300,
-     1780
+     850,
+     1765
     ]
    },
    "actions": [
@@ -710,8 +759,7 @@
      "actor": "criswell",
      "verb": "say",
      "text": "The grief of his wife's death became greater and greater agony. The home they had so long shared together, became a tomb. A sweet memory of her joyous living. The sky to which she had once looked, was now only a covering for her dead body. The ever-beautiful flowers she had planted with her own hand, became nothing more than the lost roses of her cheeks. Confused by his great loss, the old man left that home, never to return again.",
-     "seconds": 36.9,
-     "offstage": "right"
+     "seconds": 36.9
     },
     {
      "actor": "old-man",
@@ -870,8 +918,7 @@
      "actor": "criswell",
      "verb": "say",
      "text": "At the funeral of the old man, unknown to his mourners, his dead wife was watching.",
-     "seconds": 7.5,
-     "offstage": "right"
+     "seconds": 7.5
     },
     {
      "actor": "man",
@@ -996,8 +1043,7 @@
      "actor": "criswell",
      "verb": "say",
      "text": "Then, as two of his mourners left his final resting place.",
-     "seconds": 5.7,
-     "offstage": "right"
+     "seconds": 5.7
     },
     {
      "actor": "man",
@@ -2603,15 +2649,27 @@
    "place": "u23",
    "camera": {
     "x": -57.5,
-    "y": 1283.0,
-    "w": 1088.0
+    "y": 1311.1,
+    "w": 1038.0
    },
    "pieces": [
     {
+     "id": "place-star-port",
+     "use": "plan-9/interiors/star-port",
+     "x": 470,
+     "y": 1560
+    },
+    {
      "id": "place",
      "use": "plan-9/interiors/ruler-s-seat",
-     "x": 100,
-     "y": 1780
+     "x": 760,
+     "y": 1760
+    },
+    {
+     "id": "place-screen",
+     "use": "plan-9/interiors/earth-screen",
+     "x": 1060,
+     "y": 1745
     }
    ],
    "actors": {
@@ -2628,18 +2686,24 @@
    "start": {
     "eros": [
      -150,
-     1780
+     1765
     ],
     "tanna": [
      -150,
-     1780
+     1765
     ],
     "the-ruler": [
-     900,
-     1780
+     785.0,
+     1742
     ]
    },
    "actions": [
+    {
+     "actor": "the-ruler",
+     "verb": "sit",
+     "on": "place",
+     "seconds": 2.0
+    },
     {
      "actor": "eros",
      "verb": "say",
@@ -2650,7 +2714,7 @@
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 4.8
+     "seconds": 2.8
     },
     {
      "actor": "the-ruler",
@@ -2684,10 +2748,10 @@
     {
      "actor": "eros",
      "verb": "enter",
-     "seconds": 5.7,
+     "seconds": 7.5,
      "to": [
-      300,
-      1780
+      450,
+      1765
      ]
     },
     {
@@ -2698,16 +2762,16 @@
     {
      "actor": "tanna",
      "verb": "enter",
-     "seconds": 9.4,
+     "seconds": 10.0,
      "to": [
-      600,
-      1780
+      650,
+      1765
      ]
     },
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 19.4
+     "seconds": 20.0
     },
     {
      "actor": "the-ruler",
@@ -2718,7 +2782,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 7.2
+     "seconds": 6.0
     },
     {
      "actor": "eros",
@@ -2838,16 +2902,16 @@
     {
      "actor": "the-ruler",
      "verb": "walk",
-     "seconds": 13.2,
+     "seconds": 12.1,
      "to": [
       -150,
-      1780
+      1765
      ]
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 25.2
+     "seconds": 24.1
     },
     {
      "actor": "eros",
@@ -2870,7 +2934,7 @@
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 100.9
+     "seconds": 99.8
     },
     {
      "actor": "tanna",
@@ -3150,16 +3214,34 @@
    "title": "Jeff Worries in Flight",
    "place": "u25",
    "camera": {
-    "x": -14.2,
+    "x": 535.8,
     "y": 1511.7,
     "w": 681.5
    },
    "pieces": [
     {
+     "id": "place-windows",
+     "use": "plan-9/interiors/flight-windows",
+     "x": 760,
+     "y": 1580
+    },
+    {
      "id": "place",
      "use": "plan-9/interiors/instrument-panel",
-     "x": 100,
-     "y": 1780
+     "x": 760,
+     "y": 1745
+    },
+    {
+     "id": "place-seat",
+     "use": "plan-9/interiors/pilot-s-seat",
+     "x": 640,
+     "y": 1760
+    },
+    {
+     "id": "place-column",
+     "use": "plan-9/interiors/control-column",
+     "x": 700,
+     "y": 1765
     }
    ],
    "actors": {
@@ -3169,8 +3251,8 @@
    },
    "start": {
     "jeff": [
-     300,
-     1780
+     850,
+     1765
     ]
    },
    "actions": [
@@ -5219,8 +5301,7 @@
      "actor": "eros",
      "verb": "say",
      "text": "This is Eros, a space soldier from a planet of your galaxy. I fully realize our language differences, however I also know you finally have perfected the dictorobitary, or as you on Earth put it, the language computer. So you can now understand that which I speak. Since the beginning of your time, we have been far beyond your planet. It has taken you centuries to even grasp what we developed eons of your years ago. Do you still believe it impossible we exist? You didn't actually think you were the only inhabited planet in the universe? How can any race be so stupid? Permit me to set your mind at ease. We do not want to conquer your planet. Only save it. We could have destroyed it long ago, if that had been our aim. Our principal purpose is friendly. I admit, we have had to take certain means which you might refer to as criminal, but that is because of your big guns which have destroyed some of our representatives. If you persist in denying us our landings, then we must only accept that you do not want us on friendly terms. We then have no alternative but to destroy you before you destroy us. With your ancient, juvenile minds, you have developed explosives too fast for your minds to conceive what you were doing. You are on the verge of destroying the entire universe. We are part of that universe. This is our last -",
-     "seconds": 112.5,
-     "offstage": "right"
+     "seconds": 112.5
     },
     {
      "actor": "colonel-edwards",
@@ -5350,15 +5431,27 @@
    "place": "u35",
    "camera": {
     "x": -57.5,
-    "y": 817.8,
-    "w": 1915.0
+    "y": 1284.7,
+    "w": 1085.0
    },
    "pieces": [
     {
+     "id": "place-star-port",
+     "use": "plan-9/interiors/star-port",
+     "x": 470,
+     "y": 1560
+    },
+    {
      "id": "place",
      "use": "plan-9/interiors/ruler-s-seat",
-     "x": 100,
-     "y": 1780
+     "x": 760,
+     "y": 1760
+    },
+    {
+     "id": "place-screen",
+     "use": "plan-9/interiors/earth-screen",
+     "x": 1060,
+     "y": 1745
     }
    ],
    "actors": {
@@ -5378,22 +5471,28 @@
    "start": {
     "eros": [
      -150,
-     1780
+     1765
     ],
     "tanna": [
      -150,
-     1780
+     1765
     ],
     "the-ruler": [
-     -150,
-     1780
+     785.0,
+     1742
     ],
     "inspector-clay": [
-     1950,
-     1780
+     -150,
+     1765
     ]
    },
    "actions": [
+    {
+     "actor": "the-ruler",
+     "verb": "sit",
+     "on": "place",
+     "seconds": 2.0
+    },
     {
      "actor": "eros",
      "verb": "say",
@@ -5404,10 +5503,10 @@
     {
      "actor": "eros",
      "verb": "enter",
-     "seconds": 5.7,
+     "seconds": 7.5,
      "to": [
-      300,
-      1780
+      450,
+      1765
      ]
     },
     {
@@ -5418,25 +5517,26 @@
     {
      "actor": "tanna",
      "verb": "enter",
-     "seconds": 8.5,
+     "seconds": 9.4,
      "to": [
-      525,
-      1780
+      600,
+      1765
      ]
     },
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 4.0
+     "seconds": 2.0
     },
     {
      "actor": "the-ruler",
-     "verb": "enter",
-     "seconds": 11.3,
-     "to": [
-      750,
-      1780
-     ]
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "the-ruler",
+     "verb": "stand",
+     "seconds": 8.4
     },
     {
      "actor": "the-ruler",
@@ -5447,7 +5547,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 8.8
+     "seconds": 5.1
     },
     {
      "actor": "eros",
@@ -5525,21 +5625,21 @@
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 50.1
+     "seconds": 47.3
     },
     {
      "actor": "tanna",
      "verb": "walk",
-     "seconds": 8.5,
+     "seconds": 9.4,
      "to": [
       -150,
-      1780
+      1765
      ]
     },
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 13.7
+     "seconds": 14.6
     },
     {
      "actor": "the-ruler",
@@ -5550,7 +5650,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 13.0
+     "seconds": 13.9
     },
     {
      "actor": "eros",
@@ -5616,15 +5716,15 @@
     {
      "actor": "inspector-clay",
      "verb": "stand",
-     "seconds": 131.7
+     "seconds": 130.7
     },
     {
      "actor": "inspector-clay",
      "verb": "enter",
-     "seconds": 12.2,
+     "seconds": 13.2,
      "to": [
-      975,
-      1780
+      900,
+      1765
      ]
     },
     {
@@ -5635,16 +5735,16 @@
     {
      "actor": "tanna",
      "verb": "enter",
-     "seconds": 8.5,
+     "seconds": 9.4,
      "to": [
-      525,
-      1780
+      600,
+      1765
      ]
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 21.2
+     "seconds": 22.2
     },
     {
      "actor": "eros",
@@ -5655,7 +5755,7 @@
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 11.5
+     "seconds": 11.6
     },
     {
      "actor": "tanna",
@@ -5682,7 +5782,7 @@
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 27.3
+     "seconds": 28.3
     },
     {
      "actor": "the-ruler",
@@ -5851,10 +5951,10 @@
     {
      "actor": "inspector-clay",
      "verb": "walk",
-     "seconds": 12.2,
+     "seconds": 13.2,
      "to": [
-      1950,
-      1780
+      -150,
+      1765
      ]
     },
     {
@@ -5865,16 +5965,16 @@
     {
      "actor": "tanna",
      "verb": "walk",
-     "seconds": 8.5,
+     "seconds": 9.4,
      "to": [
       -150,
-      1780
+      1765
      ]
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 38.5
+     "seconds": 39.5
     },
     {
      "actor": "eros",
@@ -5885,7 +5985,7 @@
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 16.0
+     "seconds": 17.0
     },
     {
      "actor": "the-ruler",
@@ -9128,8 +9228,8 @@
    "place": "u49",
    "camera": {
     "x": 242.5,
-    "y": 1395.5,
-    "w": 888.0
+    "y": 1298.8,
+    "w": 1060.0
    },
    "pieces": [
     {
@@ -9154,6 +9254,9 @@
     },
     "jeff": {
      "use": "plan-9/cast/jeff-trent"
+    },
+    "paula": {
+     "use": "plan-9/cast/paula-trent"
     }
    },
    "start": {
@@ -9175,6 +9278,10 @@
     ],
     "jeff": [
      1020,
+     1780
+    ],
+    "paula": [
+     1200,
      1780
     ]
    },
@@ -9325,6 +9432,11 @@
      "verb": "say",
      "text": "She is unharmed, but he would kill in seconds if I so choose.",
      "seconds": 5.9
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 46.2
     }
    ]
   },
@@ -9853,6 +9965,9 @@
     },
     "kelton": {
      "use": "plan-9/cast/officer-kelton"
+    },
+    "tanna": {
+     "use": "plan-9/cast/tanna"
     }
    },
    "start": {
@@ -9878,6 +9993,10 @@
     ],
     "kelton": [
      1050,
+     1780
+    ],
+    "tanna": [
+     1200,
      1780
     ]
    },
@@ -10029,11 +10148,20 @@
      "seconds": 1.0
     },
     {
-     "actor": "jeff",
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 40.7
+    },
+    {
+     "actor": "tanna",
      "verb": "say",
      "text": "Fire! Eros! Aaaaaaaaah!",
-     "seconds": 3.2,
-     "offstage": "right"
+     "seconds": 3.2
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 0.0
     }
    ]
   },
@@ -10042,16 +10170,28 @@
    "title": "Criswell's Closing Warning",
    "place": "u53",
    "camera": {
-    "x": -19.2,
+    "x": 580.8,
     "y": 1511.7,
     "w": 681.5
    },
    "pieces": [
     {
+     "id": "place-bookcase",
+     "use": "plan-9/interiors/bookcase",
+     "x": 470,
+     "y": 1700
+    },
+    {
+     "id": "place-chair",
+     "use": "plan-9/interiors/desk-chair",
+     "x": 774.0,
+     "y": 1769
+    },
+    {
      "id": "place",
      "use": "plan-9/interiors/narrator-s-desk",
-     "x": 100,
-     "y": 1780
+     "x": 720,
+     "y": 1775
     }
    ],
    "actors": {
@@ -10061,14 +10201,15 @@
    },
    "start": {
     "criswell": [
-     300,
-     1780
+     782.0,
+     1769
     ]
    },
    "actions": [
     {
      "actor": "criswell",
      "verb": "sit",
+     "on": "place-chair",
      "seconds": 2.0
     },
     {

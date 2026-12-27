@@ -289,6 +289,45 @@
      "share": "specific"
     },
     {
+     "name": "Desk chair",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/desk-chair.json",
+     "size": {
+      "w": 48,
+      "h": 64
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Bookcase",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/bookcase.json",
+     "size": {
+      "w": 116,
+      "h": 144
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Flight windows",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/flight-windows.json",
+     "size": {
+      "w": 256,
+      "h": 85
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
      "name": "Instrument panel",
      "kind": "prop",
      "source": "interiors",
@@ -296,6 +335,32 @@
      "size": {
       "w": 250,
       "h": 76
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Pilot's seat",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/pilot-s-seat.json",
+     "size": {
+      "w": 47,
+      "h": 91
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Control column",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/control-column.json",
+     "size": {
+      "w": 40,
+      "h": 72
      },
      "variants": [],
      "status": "approved",
@@ -311,6 +376,34 @@
       "h": 132
      },
      "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Star port",
+     "kind": "building",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/star-port.json",
+     "size": {
+      "w": 88,
+      "h": 88
+     },
+     "variants": [],
+     "status": "approved",
+     "share": "specific"
+    },
+    {
+     "name": "Earth screen",
+     "kind": "prop",
+     "source": "interiors",
+     "recipe": "recipes/plan-9/interiors/earth-screen.json",
+     "size": {
+      "w": 108,
+      "h": 150
+     },
+     "variants": [
+      "LIT"
+     ],
      "status": "approved",
      "share": "specific"
     },

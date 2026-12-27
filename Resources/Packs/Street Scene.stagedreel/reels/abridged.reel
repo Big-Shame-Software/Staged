@@ -90,9 +90,9 @@
    "title": "Heat and Stoop Gossip",
    "place": "u1",
    "camera": {
-    "x": -57.5,
-    "y": 1045.6,
-    "w": 1510.0
+    "x": 542.5,
+    "y": 1155.3,
+    "w": 1315.0
    },
    "pieces": [
     {
@@ -130,6 +130,12 @@
      "use": "stock/settings/lamp-post",
      "x": 1400,
      "y": 1655
+    },
+    {
+     "id": "chair",
+     "use": "stock/interiors/kitchen-chair",
+     "x": 962,
+     "y": 1680
     }
    ],
    "actors": {
@@ -162,7 +168,7 @@
      1680
     ],
     "mrs-jones": [
-     -150,
+     1950,
      1680
     ],
     "mrs-olsen": [
@@ -197,16 +203,16 @@
     {
      "actor": "mrs-jones",
      "verb": "enter",
-     "seconds": 13.2,
+     "seconds": 12.4,
      "to": [
-      900,
+      960.0,
       1680
      ]
     },
     {
      "actor": "mrs-fiorentino",
      "verb": "stand",
-     "seconds": 24.5
+     "seconds": 23.7
     },
     {
      "actor": "mrs-fiorentino",
@@ -273,7 +279,7 @@
     {
      "actor": "mrs-olsen",
      "verb": "stand",
-     "seconds": 66.8
+     "seconds": 66.0
     },
     {
      "actor": "mrs-olsen",
@@ -340,6 +346,7 @@
     {
      "actor": "mrs-jones",
      "verb": "sit",
+     "on": "chair",
      "seconds": 2.0
     },
     {
@@ -395,7 +402,7 @@
     {
      "actor": "willie",
      "verb": "stand",
-     "seconds": 126.9
+     "seconds": 126.1
     },
     {
      "actor": "willie",
@@ -433,7 +440,7 @@
     {
      "actor": "mrs-maurrant",
      "verb": "stand",
-     "seconds": 139.4
+     "seconds": 138.6
     },
     {
      "actor": "mrs-maurrant",
@@ -3027,8 +3034,7 @@
      "actor": "buchanan",
      "verb": "say",
      "text": "Miss Maurrant, did you get them?",
-     "seconds": 3.8,
-     "offstage": "left"
+     "seconds": 3.8
     },
     {
      "actor": "rose",
@@ -3064,15 +3070,13 @@
      "actor": "buchanan",
      "verb": "say",
      "text": "She\u2019s got terrible pains. Your mother\u2019s up here, with her.",
-     "seconds": 5.7,
-     "offstage": "left"
+     "seconds": 5.7
     },
     {
      "actor": "buchanan",
      "verb": "say",
      "text": "I think she\u2019s calling me.",
-     "seconds": 3.3,
-     "offstage": "left"
+     "seconds": 3.3
     },
     {
      "actor": "vincent",
@@ -5158,8 +5162,7 @@
      "actor": "mrs-maurrant",
      "verb": "say",
      "text": "Frank! Frank!",
-     "seconds": 2.5,
-     "offstage": "left"
+     "seconds": 2.5
     },
     {
      "actor": "sankey",
@@ -6829,6 +6832,9 @@
     },
     "buchanan": {
      "use": "street-scene/cast/daniel-buchanan"
+    },
+    "maurrant": {
+     "use": "street-scene/cast/frank-maurrant"
     }
    },
    "start": {
@@ -6874,6 +6880,10 @@
     ],
     "buchanan": [
      1410,
+     1680
+    ],
+    "maurrant": [
+     1110,
      1680
     ]
    },
@@ -7205,6 +7215,11 @@
     },
     {
      "actor": "mrs-olsen",
+     "verb": "stand",
+     "seconds": 94.7
+    },
+    {
+     "actor": "maurrant",
      "verb": "stand",
      "seconds": 94.7
     }
@@ -8147,8 +8162,8 @@
    "place": "u44",
    "camera": {
     "x": 542.5,
-    "y": 1411.5,
-    "w": 750.3
+    "y": 1411.0,
+    "w": 752.0
    },
    "pieces": [
     {
@@ -8186,6 +8201,12 @@
      "use": "stock/settings/lamp-post",
      "x": 1400,
      "y": 1655
+    },
+    {
+     "id": "chair",
+     "use": "stock/interiors/kitchen-chair",
+     "x": 1197,
+     "y": 1680
     }
    ],
    "actors": {
@@ -8209,7 +8230,7 @@
      1680
     ],
     "kaplan": [
-     1200,
+     1205.2,
      1680
     ]
    },
@@ -8370,6 +8391,7 @@
     {
      "actor": "kaplan",
      "verb": "sit",
+     "on": "chair",
      "seconds": 2.0
     }
    ]

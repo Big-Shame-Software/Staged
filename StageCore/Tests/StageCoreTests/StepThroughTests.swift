@@ -119,8 +119,8 @@ final class StepThroughTests: XCTestCase {
             n += mine.count
         }
         XCTAssertEqual(n, h.times.count)
-        // the airliner scene's eleven back-to-back lines: one span, eleven holds
-        let c = StageRunner.wordClock(sceneIndex: 1)
+        // the airliner scene's eleven back-to-back lines: one span, eleven holds (scene 3 since version 13, after Criswell's introduction)
+        let c = StageRunner.wordClock(sceneIndex: 2)
         XCTAssertGreaterThanOrEqual(c.holds.count, 11)
         XCTAssertLessThan(c.spans.count, c.holds.count)
     }

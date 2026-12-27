@@ -4,6 +4,10 @@
  "credit": "Skeleton drafted from a Shooting Script export (B4), cut to its abridged (HS2)",
  "catalogue": "../catalogue",
  "places": {
+  "u1": {
+   "frame": "room",
+   "time": "day"
+  },
   "u2": {
    "frame": "open",
    "time": "day"
@@ -119,6 +123,71 @@
  },
  "scenes": [
   {
+   "id": "u1",
+   "title": "Criswell's Opening Address",
+   "place": "u1",
+   "camera": {
+    "x": 580.8,
+    "y": 1511.7,
+    "w": 681.5
+   },
+   "pieces": [
+    {
+     "id": "place-bookcase",
+     "use": "plan-9/interiors/bookcase",
+     "x": 470,
+     "y": 1700
+    },
+    {
+     "id": "place-chair",
+     "use": "plan-9/interiors/desk-chair",
+     "x": 774.0,
+     "y": 1769
+    },
+    {
+     "id": "place",
+     "use": "plan-9/interiors/narrator-s-desk",
+     "x": 720,
+     "y": 1775
+    }
+   ],
+   "actors": {
+    "criswell": {
+     "use": "plan-9/cast/the-narrator"
+    }
+   },
+   "start": {
+    "criswell": [
+     782.0,
+     1769
+    ]
+   },
+   "actions": [
+    {
+     "actor": "criswell",
+     "verb": "sit",
+     "on": "place-chair",
+     "seconds": 2.0
+    },
+    {
+     "actor": "criswell",
+     "verb": "say",
+     "text": "Greetings, my friend. We are all interested in the future, for that is where you and I are going to spend the rest of our lives. And remember my friend, future events such as these will affect you in the future. You are interested in the unknown, the mysterious, the unexplainable. That is why you are here. And now, for the first time, we are bringing to you the full story of what happened on that fateful day. We are giving you all the evidence, based only on the secret testimonies of the miserable souls who survived this terrifying ordeal. The incidents, the places, my friend we cannot keep this a secret any longer. Let us punish the guilty, let us reward the innocent. My friend, can your heart stand the shocking facts about grave robbers from outer space?",
+     "seconds": 64.8
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 1.0
+    },
+    {
+     "actor": "criswell",
+     "verb": "stand",
+     "seconds": 1.0
+    }
+   ]
+  },
+  {
    "id": "u2",
    "title": "The Wife's Funeral",
    "place": "u2",
@@ -168,8 +237,7 @@
      "actor": "criswell",
      "verb": "say",
      "text": "All of us on this earth, know that there is a time to live, and that there is a time to die, yet death is always a shock to those left behind. It is even more of a shock, when death, the proud brother, comes suddenly without warning. Just at sundown, a small group, gathered in silent prayer around the newly-opened grave of the beloved wife of an elderly man. Sundown of the day, yet also the sundown of the old man's heart, for the shadows of grief clouded his very reason. The funeral over, the saddened group left the graveside. It was when the gravediggers started their task that strange things began to take place.",
-     "seconds": 53.0,
-     "offstage": "right"
+     "seconds": 53.0
     },
     {
      "actor": "old-man",
@@ -221,16 +289,34 @@
    "title": "Saucer Buffets the Airliner",
    "place": "u6",
    "camera": {
-    "x": -14.2,
+    "x": 535.8,
     "y": 1511.7,
     "w": 681.5
    },
    "pieces": [
     {
+     "id": "place-windows",
+     "use": "plan-9/interiors/flight-windows",
+     "x": 760,
+     "y": 1580
+    },
+    {
      "id": "place",
      "use": "plan-9/interiors/instrument-panel",
-     "x": 100,
-     "y": 1780
+     "x": 760,
+     "y": 1745
+    },
+    {
+     "id": "place-seat",
+     "use": "plan-9/interiors/pilot-s-seat",
+     "x": 640,
+     "y": 1760
+    },
+    {
+     "id": "place-column",
+     "use": "plan-9/interiors/control-column",
+     "x": 700,
+     "y": 1765
     }
    ],
    "actors": {
@@ -240,8 +326,8 @@
    },
    "start": {
     "jeff": [
-     300,
-     1780
+     850,
+     1765
     ]
    },
    "actions": [
@@ -413,8 +499,7 @@
      "actor": "criswell",
      "verb": "say",
      "text": "The grief of his wife's death became greater and greater agony. The home they had so long shared together, became a tomb. A sweet memory of her joyous living. The sky to which she had once looked, was now only a covering for her dead body. The ever-beautiful flowers she had planted with her own hand, became nothing more than the lost roses of her cheeks. Confused by his great loss, the old man left that home, never to return again.",
-     "seconds": 36.9,
-     "offstage": "right"
+     "seconds": 36.9
     },
     {
      "actor": "old-man",
@@ -573,8 +658,7 @@
      "actor": "criswell",
      "verb": "say",
      "text": "At the funeral of the old man, unknown to his mourners, his dead wife was watching.",
-     "seconds": 7.5,
-     "offstage": "right"
+     "seconds": 7.5
     },
     {
      "actor": "man",
@@ -699,8 +783,7 @@
      "actor": "criswell",
      "verb": "say",
      "text": "Then, as two of his mourners left his final resting place.",
-     "seconds": 5.7,
-     "offstage": "right"
+     "seconds": 5.7
     },
     {
      "actor": "man",
@@ -1821,15 +1904,27 @@
    "place": "u23",
    "camera": {
     "x": -57.5,
-    "y": 1283.0,
-    "w": 1088.0
+    "y": 1311.1,
+    "w": 1038.0
    },
    "pieces": [
     {
+     "id": "place-star-port",
+     "use": "plan-9/interiors/star-port",
+     "x": 470,
+     "y": 1560
+    },
+    {
      "id": "place",
      "use": "plan-9/interiors/ruler-s-seat",
-     "x": 100,
-     "y": 1780
+     "x": 760,
+     "y": 1760
+    },
+    {
+     "id": "place-screen",
+     "use": "plan-9/interiors/earth-screen",
+     "x": 1060,
+     "y": 1745
     }
    ],
    "actors": {
@@ -1846,18 +1941,24 @@
    "start": {
     "eros": [
      -150,
-     1780
+     1765
     ],
     "tanna": [
      -150,
-     1780
+     1765
     ],
     "the-ruler": [
-     900,
-     1780
+     785.0,
+     1742
     ]
    },
    "actions": [
+    {
+     "actor": "the-ruler",
+     "verb": "sit",
+     "on": "place",
+     "seconds": 2.0
+    },
     {
      "actor": "eros",
      "verb": "say",
@@ -1868,7 +1969,7 @@
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 4.8
+     "seconds": 2.8
     },
     {
      "actor": "the-ruler",
@@ -1902,10 +2003,10 @@
     {
      "actor": "eros",
      "verb": "enter",
-     "seconds": 5.7,
+     "seconds": 7.5,
      "to": [
-      300,
-      1780
+      450,
+      1765
      ]
     },
     {
@@ -1916,16 +2017,16 @@
     {
      "actor": "tanna",
      "verb": "enter",
-     "seconds": 9.4,
+     "seconds": 10.0,
      "to": [
-      600,
-      1780
+      650,
+      1765
      ]
     },
     {
      "actor": "the-ruler",
      "verb": "stand",
-     "seconds": 19.4
+     "seconds": 20.0
     },
     {
      "actor": "the-ruler",
@@ -1936,7 +2037,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 7.2
+     "seconds": 6.0
     },
     {
      "actor": "eros",
@@ -2056,16 +2157,16 @@
     {
      "actor": "the-ruler",
      "verb": "walk",
-     "seconds": 13.2,
+     "seconds": 12.1,
      "to": [
       -150,
-      1780
+      1765
      ]
     },
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 25.2
+     "seconds": 24.1
     },
     {
      "actor": "eros",
@@ -2088,7 +2189,7 @@
     {
      "actor": "tanna",
      "verb": "stand",
-     "seconds": 100.9
+     "seconds": 99.8
     },
     {
      "actor": "tanna",
@@ -3084,8 +3185,7 @@
      "actor": "eros",
      "verb": "say",
      "text": "This is Eros, a space soldier from a planet of your galaxy. I fully realize our language differences, however I also know you finally have perfected the dictorobitary, or as you on Earth put it, the language computer. So you can now understand that which I speak. Since the beginning of your time, we have been far beyond your planet. It has taken you centuries to even grasp what we developed eons of your years ago. Do you still believe it impossible we exist? You didn't actually think you were the only inhabited planet in the universe? How can any race be so stupid? Permit me to set your mind at ease. We do not want to conquer your planet. Only save it. We could have destroyed it long ago, if that had been our aim. Our principal purpose is friendly. I admit, we have had to take certain means which you might refer to as criminal, but that is because of your big guns which have destroyed some of our representatives. If you persist in denying us our landings, then we must only accept that you do not want us on friendly terms. We then have no alternative but to destroy you before you destroy us. With your ancient, juvenile minds, you have developed explosives too fast for your minds to conceive what you were doing. You are on the verge of destroying the entire universe. We are part of that universe. This is our last -",
-     "seconds": 112.5,
-     "offstage": "right"
+     "seconds": 112.5
     },
     {
      "actor": "colonel-edwards",
@@ -4849,8 +4949,8 @@
    "place": "u49",
    "camera": {
     "x": 242.5,
-    "y": 1395.5,
-    "w": 888.0
+    "y": 1298.8,
+    "w": 1060.0
    },
    "pieces": [
     {
@@ -4875,6 +4975,9 @@
     },
     "jeff": {
      "use": "plan-9/cast/jeff-trent"
+    },
+    "paula": {
+     "use": "plan-9/cast/paula-trent"
     }
    },
    "start": {
@@ -4896,6 +4999,10 @@
     ],
     "jeff": [
      1020,
+     1780
+    ],
+    "paula": [
+     1200,
      1780
     ]
    },
@@ -5046,6 +5153,11 @@
      "verb": "say",
      "text": "She is unharmed, but he would kill in seconds if I so choose.",
      "seconds": 5.9
+    },
+    {
+     "actor": "paula",
+     "verb": "stand",
+     "seconds": 46.2
     }
    ],
    "card": {
@@ -5578,6 +5690,9 @@
     },
     "kelton": {
      "use": "plan-9/cast/officer-kelton"
+    },
+    "tanna": {
+     "use": "plan-9/cast/tanna"
     }
    },
    "start": {
@@ -5603,6 +5718,10 @@
     ],
     "kelton": [
      1050,
+     1780
+    ],
+    "tanna": [
+     1200,
      1780
     ]
    },
@@ -5754,11 +5873,20 @@
      "seconds": 1.0
     },
     {
-     "actor": "jeff",
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 40.7
+    },
+    {
+     "actor": "tanna",
      "verb": "say",
      "text": "Fire! Eros! Aaaaaaaaah!",
-     "seconds": 3.2,
-     "offstage": "right"
+     "seconds": 3.2
+    },
+    {
+     "actor": "tanna",
+     "verb": "stand",
+     "seconds": 0.0
     }
    ]
   }

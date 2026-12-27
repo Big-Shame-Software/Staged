@@ -1,7 +1,7 @@
 {
  "format": "reel-pack-manifest/1",
  "files": {
-  "catalogue/catalogue.json": "145e5d52d8214b850cfc5f8da0150e52ceb51828f63e235dd3693e0b2e81e15c",
+  "catalogue/catalogue.json": "5c7888f8e81d9ec13f99645e053e01551aa4c4a248396802cbf61dea52f6222e",
   "catalogue/recipes/plan-9/cast/colonel-edwards.json": "ea9d6f502c4fbb16357f107fccfac9947c1c6781aab285660c47f19bd52a55a2",
   "catalogue/recipes/plan-9/cast/eros.json": "284110ff417547677266512efbe713fd10f61b08ff17d5585da3243e61737402",
   "catalogue/recipes/plan-9/cast/inspector-clay.json": "fbef907df7dd987109be035bbb78dadbb7a79079e2ee3985e3ea2bbece38137b",
@@ -15,10 +15,17 @@
   "catalogue/recipes/plan-9/cast/the-narrator.json": "e4374d3c918b5a31d82bacc7cb56b78ff07c151348fb6f0496acfe675a8a7f2d",
   "catalogue/recipes/plan-9/cast/the-ruler.json": "7b6fed6581b7e76fbd6e1c3b556e7b900391e354c0c9ae07d9199a0fb6011d1a",
   "catalogue/recipes/plan-9/cast/the-vampire-girl.json": "f24cb80af2cb5a11f8fd48d303ab79e613d8b8273df42c26563c5e85901d0859",
+  "catalogue/recipes/plan-9/interiors/bookcase.json": "5285fb041af3549ce2818fe5522f794e6387c96aea52c7b3eedc4408fd6f42f1",
+  "catalogue/recipes/plan-9/interiors/control-column.json": "3217200fae79f9f224d8c4dfba5fb6170d18c6b5ef7d29df8c3e4691d1bfff36",
   "catalogue/recipes/plan-9/interiors/control-desk.json": "16d804dab2e98e1299b4f0ed3c6d1fce79679d22205c0abacf224de54882a086",
+  "catalogue/recipes/plan-9/interiors/desk-chair.json": "193e2eade54ad1860fbaff5fa774ed190946f9a787924fe03cf39590a1a68a3f",
+  "catalogue/recipes/plan-9/interiors/earth-screen.json": "4e06ba8b4c1fa81061272da43f624a5f40dec848d28840b727d947c4b7ecea68",
+  "catalogue/recipes/plan-9/interiors/flight-windows.json": "a9405a78548cea8907c9caf158b4dc1aaeea8f68a683c3ed734543e44ffe517b",
   "catalogue/recipes/plan-9/interiors/instrument-panel.json": "987b0fa0f783048247815979b02f4a8fed0596047f95e5dca7a7e56d30fc5eed",
   "catalogue/recipes/plan-9/interiors/narrator-s-desk.json": "c1ae4a8e94cab38f33d35378e4b75835b234d3a1c17d51eb758d2b6f2ca09e7d",
-  "catalogue/recipes/plan-9/interiors/ruler-s-seat.json": "e84ca1baa1636c1a789934aeb82eb7821dcf375c79a0d12dea2eabd9df3ff3fd",
+  "catalogue/recipes/plan-9/interiors/pilot-s-seat.json": "6e57f093249554392877de54065913e1554330b564315c54a3027d6f17e15c2c",
+  "catalogue/recipes/plan-9/interiors/ruler-s-seat.json": "9d6e64d99bc77b5974bbd31dd384cb16081bd474508146b6ee595704cd6ec190",
+  "catalogue/recipes/plan-9/interiors/star-port.json": "135788211b2d045c42c2fd81de3313732ba0800e92c670f67e185b58b93e87b0",
   "catalogue/recipes/plan-9/settings/cemetery-hill.json": "5dd02444393b36ef29406a8fc08a82013a8718b0a1c2df2445482c4a8a719259",
   "catalogue/recipes/plan-9/settings/flying-saucer.json": "a0040e6f6abce8357167c6cd5e538f6525acf96057c9bde75ee3bcec51be49e0",
   "catalogue/recipes/plan-9/settings/government-building.json": "c56b761c5834d6730a3246429731a66e1482ea8b81fb5bb6f504ae31905c3f5b",
@@ -28,10 +35,10 @@
   "catalogue/recipes/plan-9/settings/ranch-house.json": "bd05701612a09a06a067e491dd46abf8c9c25dfff6faef6ff4c19810c0decb61",
   "catalogue/recipes/stock/settings/crash-barrier.json": "fe215dd0bfc1756f1dcdab442939cd29cbe91ce52c40a9c113b355bc48f7d89f",
   "cover.png": "61c9112e8975b5f76af100ca133baf714079996c20a22507de8ee1cba63baa42",
-  "pack.json": "3d89b201d6e68faf394adf8b3fa1ce7ec63cfa4b7661c6c522255a303aa9923f",
-  "reels/abridged.reel": "58859abab84dd56c4dde40dd3b0d5ee2548632b08ff2ca2956883d79584abba6",
-  "reels/full.reel": "42c6a873c87fd564d8d4c6c4527e98de83f91bd4a40bddf38a609ca05577de07",
-  "reels/summary.reel": "255299ed46b0d2fe6fb1e2e4b0b819486122bc352d73d33a2dd486961ea72af2",
-  "reels/trailer.reel": "6febea3cc8113536598aa65e6ada27c3a34f596267fbd6d2d2ca7f3ea9f128a7"
+  "pack.json": "e241f7ac141c55483c8e1835a670ca5c0320fa7fa0bffe5de82e69684ff7a7ed",
+  "reels/abridged.reel": "26bfdf424d19f051ba89f806f13874f79a657598d56eb77c76ec234f8fbccccd",
+  "reels/full.reel": "3e48016d72d4b6ee3dd2b4b5376d433d39a4eecf6239ed99b1536ce5139e94af",
+  "reels/summary.reel": "38dff5f593c121301634dcf734a910a5824d97c8baec09ab45aff45cc89ec446",
+  "reels/trailer.reel": "3799b552d9d4a67d986abdc8ffaed5a197d82378216811f853ee6129ff191e8d"
  }
 }

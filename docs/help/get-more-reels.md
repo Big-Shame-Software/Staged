@@ -1,14 +1,14 @@
 ---
 title: Getting more reels
-verified_version: unreleased
-verified_commit: unreleased
+verified_version: 1.1.0
+verified_commit: e7522ed
 macos: "27.0.1"
 status: draft
 ---
 
 # Getting more reels
 
-Written for the next version of Staged (unreleased) on macOS 27.0.1.
+Written for Staged 1.1.0 on macOS 27.0.1.
 
 Staged can download reels that don't come with the app from a list that Big Shame Software keeps on GitHub. Staged doesn't fetch the list on its own. It asks for it only when you open the window below, and only while that window is open.
 

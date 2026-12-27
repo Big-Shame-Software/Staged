@@ -4,21 +4,24 @@
 
 Filed under: Graphics, Generative and Fractal
 
-Staged plays reels, one scene at a time: drawn productions with people who walk, sit, drive, climb and talk in speech balloons. A reel can be built from any source: a silent film, a comic, a book, a play, or something you made up. Version 1.0, "City Street", comes with two reels in the house style: *Plan 9 from Outer Space*, and Elmer Rice's 1929 play *Street Scene*. The source since then adds **File ▸ Get More Reels…**, whose first download is Edith Wharton's 1911 novel *Ethan Frome*; its opening card warns that the story includes a suicide attempt. It is source only: there is no prebuilt download, so build it yourself before you invest any time. It needs macOS 27.0 or later and Xcode 27.2 (the version it was built and tested with; earlier Xcode 27 releases may work but weren't tried).
+Staged plays reels, one scene at a time: drawn productions with people who walk, sit, drive, climb and talk in speech balloons. A reel can be built from any source: a silent film, a comic, a book, a play, or something you made up. Version 1.1, "Home and Main Street", comes with two reels in the house style: *Plan 9 from Outer Space*, and Elmer Rice's 1929 play *Street Scene*. **File ▸ Get More Reels…** downloads a third, Edith Wharton's 1911 novel *Ethan Frome*; its opening card warns that the story includes a suicide attempt. It also has a reel maker, so you can make a reel without writing one by hand. It is source only: there is no prebuilt download, so build it yourself before you invest any time. It needs macOS 27.0 or later and Xcode 27.2 (the version it was built and tested with; earlier Xcode 27 releases may work but weren't tried).
 
 *Street Scene* is in the public domain in the United States, and may still be under copyright elsewhere, including the UK and the EU, until the end of 2037. Check its status where you live before you share or show it.
 
 ## What it does
 
 - Opens on a library of reels, each with a cover, and plays the one you choose. A reel can come in up to four lengths (trailer, summary, abridged and full), and says which ones give the ending away.
-- Comes with *Plan 9 from Outer Space* and *Street Scene*, each in four lengths, a **House stock** sampler, and Staged's own three reels in their older look. In the source since 1.0, *Ethan Frome* (content warning: a suicide attempt), also in four lengths, is a download from **File ▸ Get More Reels…**.
-- Plays house reels with motion: people walk, sit, take and give things, and climb ladders; cars drive, park and pick people up; a saucer flies and lands; the camera pans. Lines show in speech and thought balloons, with title cards and captions.
+- Comes with *Plan 9 from Outer Space* and *Street Scene*, each in four lengths, a **House stock** sampler, and Staged's own three reels in their older look. *Ethan Frome* (content warning: a suicide attempt), also in four lengths, is a download from **File ▸ Get More Reels…**.
+- Plays house reels with motion: people walk, sit on a drawing's seats, take and give things, climb ladders and swim; cars drive, park and pick people up; a saucer flies and lands; a ship goes under; the camera pans. Lines show in speech and thought balloons, with title cards and captions.
 - Marks a bigoted line with red horns on the speaker, and shows a reel's rights notice on its opening card.
 - Shows every drawing that comes with it in **Window ▸ Catalogue**, with the ID to use in a reel of your own.
 - Adds reel files (`.stagedreel`) to the library, after checking them, and removes them again.
 - Opens your own reel files (`.reel` and plain `.json` reels) from the File menu, by dragging them onto the window, or from the Dock or Finder.
 - Plays and pauses, moves between scenes, scrubs, and changes the speed (0.5× to 4×) and the shot. It remembers where you were.
-- Saves a house-style reel as one web page (**File ▸ Export as Web Page…**) that plays offline in a browser, with chapters and speeds. The file is made on your Mac and nothing is uploaded; you send it however you like.
+- Gives the words more or less time with a reading speed (**Slower**, **Standard** or **Faster**), and can stop on each line until you press **Space** (**Playback ▸ Step Through Words**).
+- Makes and changes house-style reels in a reel maker (**File ▸ New Reel**): drop people, vehicles and drawings on a stage, give them actions and lines on a timeline, and save.
+- Saves a house-style reel as one web page (**File ▸ Export as Web Page…**) that plays offline in a browser, with chapters and speeds. It also saves one length as an `.mp4` video with a quiet made-up background sound (**File ▸ Export Video…**). The files are made on your Mac and nothing is uploaded; you send them however you like.
+- Downloads reels from Big Shame Software's list on GitHub (**File ▸ Get More Reels…**), and asks GitHub for the list only while that window is open.
 - Includes a **Make your own reel** guide, in the app's Help and in [docs/MAKING-A-REEL.md](docs/MAKING-A-REEL.md). It comes with a prompt for having a language model write a reel ([docs/LLM-REEL-PROMPT.md](docs/LLM-REEL-PROMPT.md)). Help also has a page on how *Street Scene* was made.
 
 ## Tests
@@ -31,12 +34,12 @@ cd StageCore && swift test
 
 ## What it doesn't do yet
 
-- There is no reel maker: you write a reel as a text file, by hand or with a language model, and check it with `StageRender --check`.
-- Version 1.0 has no list of reels to download: reels come with the app, or you add a reel file you have. The source since then has **File ▸ Get More Reels…**, with one reel so far, *Ethan Frome*.
+- The reel maker doesn't do everything: a camera's `fit` list and `pad`, and cuts between shots, are still written in the reel's text, and it opens only house-style reels.
+- The download list has one reel so far, *Ethan Frome*, and it isn't signed: Staged trusts HTTPS and GitHub, then checks each download's size and checksum.
 - It does not change your files. It reads the reel files you open, and keeps its own copy of a reel file you add.
-- House stock has eight people, but no ladder or flying drawing for reels of your own.
-- It has no sound.
-- The web page export plays the reel only: you can't edit it in the browser. Only house-style reels export, and a reel whose drawings carry a licence is refused.
+- House stock has eight people, but no ladder, ship or flying drawing for reels of your own.
+- The player has no sound. Only an exported video has one, made from noise and tones.
+- A web page plays the reel only: you can't edit it in the browser. Only house-style reels export as web pages or videos, and a reel whose drawings carry a licence is refused.
 - It is not signed with a developer ID and is not notarized.
 - The 16 pt icon is only a blob: the curtain and spotlight don't read at that size.
 - Accessibility checks, such as the VoiceOver labels, are deferred to 2.0.
@@ -60,6 +63,12 @@ Staged's own Help is under **Help ▸ Staged Help**.
 ![Street Scene's abridged length playing a marked line. A woman on a tenement sidewalk says a bigoted line about Jews in a speech balloon; two small red horns sit on her head and on her balloon, which has a red ring. The player shows the scene list and playback controls.](docs/screenshots/street-scene-marked.png)
 
 ![The Catalogue window, showing House stock's settings: an ash can, a fire hydrant, a lamp post, old cars and vans and more. The old taxi is chosen, shown larger with its ID, stock/settings/old-taxi, a Copy ID button, its kind and its size.](docs/screenshots/catalogue.png)
+
+![The reel maker with House stock's living room scene: the scene list and a Library of stock people on the left; the stage in the middle, with Alex, Jo, Sam and Pip in a living room with a sofa, a bookcase, a lamp and a television; a timeline under it with a row for each of them and rows for Cards, Captions, Marks and Camera; the check saying No problems; and the Inspector on the right.](docs/screenshots/reel-maker.png)
+
+![The Export Video save panel's options: Length, set to trailer; Size, set to 1080p (1920 × 1080); and Sound, ticked; with Cancel and Save buttons.](docs/screenshots/export-video-options.png)
+
+![The Export Video window while it works: Saving "Plan 9 from Outer Space (summary)" as a video, a progress bar about a third of the way, the words "A full-length reel takes several minutes. You can keep using Staged." and a Cancel button.](docs/screenshots/export-video.png)
 
 ## Requirements
 

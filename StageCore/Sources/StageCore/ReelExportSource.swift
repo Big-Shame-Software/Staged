@@ -4,9 +4,9 @@ import Foundation
 // the app and by StageRender so both write the same bytes. The licence check lives here, in one place.
 
 extension ReelExport {
-    /// The app's version in the page ("Made with Staged 1.0"): major and minor only, nothing about the build. A test
+    /// The app's version in the page ("Made with Staged 1.1"): major and minor only, nothing about the build. A test
     /// keeps it in step with Info.plist.
-    public static let appVersion = "1.0"
+    public static let appVersion = "1.1"
     public static var madeWith: String { "Made with Staged \(appVersion)" }
 
     /// A reel ready to export: its title and credit, and the lengths in the order the page offers them.

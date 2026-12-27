@@ -1,7 +1,7 @@
 ---
 title: The Catalogue
-verified_version: unreleased
-verified_commit: unreleased
+verified_version: 1.1.0
+verified_commit: e7522ed
 macos: "27.0.1"
 status: draft
 ---
@@ -114,4 +114,4 @@ To use the ID, paste it into a reel as a drawing's `use`. **Write a house reel**
 
 The Catalogue only shows drawings. It doesn't add or remove reels or drawings.
 
-Written for Staged after 1.0.0 (unreleased) on macOS 27.0.1.
+Written for Staged 1.1.0 on macOS 27.0.1.

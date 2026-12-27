@@ -1,14 +1,14 @@
 ---
 title: Make your own reel
-verified_version: unreleased
-verified_commit: unreleased
+verified_version: 1.1.0
+verified_commit: e7522ed
 macos: "27.0.1"
 status: draft
 ---
 
 # Make your own reel
 
-Written for the next version of Staged (unreleased) on macOS 27.0.1.
+Written for Staged 1.1.0 on macOS 27.0.1.
 
 A reel is a short piece made of scenes, played in order. A reel is a plain text file. Staged opens it and plays it, one scene at a time.
 

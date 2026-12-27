@@ -1,6 +1,6 @@
 ---
 title: Quick Start
-verified_version: 1.0.0
+verified_version: 1.1.0
 verified_commit: bce1cb6
 macos: "27.0.1"
 status: reviewed
@@ -8,7 +8,7 @@ status: reviewed
 
 # Quick Start
 
-Written for Staged 1.0.0 on macOS 27.0.1.
+Written for Staged 1.1.0 on macOS 27.0.1.
 
 Staged opens on your library, a shelf of reels. See [Your library](library.html).
 

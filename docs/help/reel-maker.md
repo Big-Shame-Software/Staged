@@ -1,14 +1,14 @@
 ---
 title: Making a reel in Staged (first steps)
-verified_version: unreleased
-verified_commit: unreleased
+verified_version: 1.1.0
+verified_commit: e7522ed
 macos: "27.0.1"
 status: draft
 ---
 
 # Making a reel in Staged (first steps)
 
-Written for the next version of Staged (unreleased) on macOS 27.0.1.
+Written for Staged 1.1.0 on macOS 27.0.1.
 
 The reel maker is a window for making and changing a house-style reel without writing its text by hand. This version is small. It opens a reel, shows its scenes, plays it, and saves it. It changes the reel's title, which scenes there are and in what order, and each scene's place, time of day and name. It puts pieces on the stage (settings and interiors), and people, animals and vehicles, with where they start and where they go. A timeline sets when each action happens and how long it lasts. It also sets the words on screen (cards, captions, horns, the credit and the rights notice) and the camera, with its moves. A sled can coast down a slope with people on it.
 

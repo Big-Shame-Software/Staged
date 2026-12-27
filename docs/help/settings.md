@@ -1,6 +1,6 @@
 ---
 title: Settings
-verified_version: 1.0.0
+verified_version: 1.1.0
 verified_commit: bce1cb6
 macos: "27.0.1"
 status: reviewed

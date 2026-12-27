@@ -1,7 +1,7 @@
 ---
 title: Make your own reel
-verified_version: unreleased
-verified_commit: unreleased
+verified_version: 1.1.0
+verified_commit: e7522ed
 macos: "27.0.1"
 status: draft
 ---
@@ -10,7 +10,7 @@ status: draft
 
 # Make your own reel
 
-Written for the next version of Staged (unreleased) on macOS 27.0.1.
+Written for Staged 1.1.0 on macOS 27.0.1.
 
 A reel is a short piece made of scenes, played in order. A reel is a plain text file. Staged opens it and plays it, one scene at a time.
 
@@ -1197,7 +1197,7 @@ A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` 
 { "actor": "saucer", "verb": "fly", "to": [700, 1640], "land": true, "seconds": 5 }
 ```
 
-**Coasting** (chunk SL1). `coast` is read only as written, never by meaning or typo. A vehicle, such as a sled, coasts down a slope; any vehicle drawing that doesn't fly can.
+**Coasting**. `coast` is read only as written, never by meaning or typo. A vehicle, such as a sled, coasts down a slope; any vehicle drawing that doesn't fly can.
 
 - **coast**: `down` is the slope: a piece whose drawing has a `slope` block (`"slope": { "line": [[x, y], …] }` in the drawing's own units, top first), or a line written in scene units, `[[x, y], …]`, top first, 2 to 16 points. The sled starts where it is, put on the nearest point of the line, and runs down it over `seconds`. The middle of its runners stays on the line, and it is turned to the line's slant across its length. `to` is an x on the slope where the run ends; without it, the foot. It speeds up as it goes, as a sled does.
 - **ends**: `rest` (the default) slows to a stop over the last quarter of the time, and the sled stays there. `cut` is still going at `to`: the coast must then be the last thing in its scene, so the scene cuts away while the sled moves, to a card or the next scene. No stop against anything is drawn.
@@ -1210,7 +1210,7 @@ A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` 
 { "actor": "sled", "verb": "coast", "down": "slope", "riders": ["ethan", "mattie"], "seconds": 6 }
 ```
 
-**In the water** (chunk SW1). `sink` is read only as written; `swim` is read as `swim`, `bathe` or `tread-water`, never by meaning or typo. A vehicle sinks (a ship, a submarine); a person swims. The water is the place's `env.water` band, `[top, bottom]`, or a `surface` y written on the action for a place with none. The surface is the actor's own `y` where the action starts, which must be within 10 units of the band; a written `surface` wins and needs no band. Whatever is below the surface is not drawn (the water behind shows), and one short wave line is drawn across what shows. Only motion: nobody drowns and nobody is hurt.
+**In the water**. `sink` is read only as written; `swim` is read as `swim`, `bathe` or `tread-water`, never by meaning or typo. A vehicle sinks (a ship, a submarine); a person swims. The water is the place's `env.water` band, `[top, bottom]`, or a `surface` y written on the action for a place with none. The surface is the actor's own `y` where the action starts, which must be within 10 units of the band; a written `surface` wins and needs no band. Whatever is below the surface is not drawn (the water behind shows), and one short wave line is drawn across what shows. Only motion: nobody drowns and nobody is hurt.
 
 - **sink**: `how` is `plunge` (the default: bow first, settling slowly then faster, tipping 25° bow-down over the first 60% of the time about a point on the surface a third of its length from the bow, drifting ahead 0.1 of its length unless `to` says where) or `dive` (level, eased in and out, at most 4° bow-down, moving ahead to `to`). `depth` is how far its ground line ends below the surface; with none it goes out of sight, and is not drawn after, and anything it does after is reported and left out. A `depth` less than its height holds it there, still clipped, with `say`, `think` and waits allowed. The bow is the way its drawing faces (its `faces`, default right, turned by a flip). Only a vehicle that doesn't fly sinks, and not one with anyone inside: alight them first. A second sink in a scene is reported.
 - **swim**: `to` is an x (an `[x, y]` is read as its x); with none they stay on the spot. `start` is `in` (the default: in the water at the surface from the start), `jump` (a 0.8 s arc from where they stand to 30 units ahead on the surface, standing, arms up, then down to the chin and back up; a jump must write its `surface`, the water it lands in, since where they stand is not in it) or `wade` (walking in from the edge, which must be within 10 units of the surface, down to swim height over the first 1.2 s). Swimming, the figure is set so the surface crosses 6 units under the shoulders, bobbing 3 units every 1.2 s: the arms crawl over in turn (up and over behind, forward, down into the water) leaning 10° into the travel, or sweep slowly at the sides on the spot. They face the way they go. A `say`, `think` or wait keeps them swimming.
@@ -1223,7 +1223,7 @@ A verb is read by meaning, as in `staging/1`. One that reads as `walk`, `enter` 
 { "actor": "lys", "verb": "swim", "start": "jump", "surface": 1640, "to": 700, "seconds": 5 }
 ```
 
-**Words on signs** (FORMAT-2 §17, chunk SG1). A drawing carries no words. One with a `sign` block (`"sign": { "boards": [ { "box": [x, y, w, h], "colour": "body" } ] }`, 1 to 4 boards in the drawing's own units, the inner panel of each) takes words from a piece's `sign`.
+**Words on signs** (FORMAT-2 §17). A drawing carries no words. One with a `sign` block (`"sign": { "boards": [ { "box": [x, y, w, h], "colour": "body" } ] }`, 1 to 4 boards in the drawing's own units, the inner panel of each) takes words from a piece's `sign`.
 
 - **sign**: a string letters the first board; a list of strings letters the boards in turn, `""` leaving one blank. Only pieces take it. A piece without it draws its boards blank.
 - **the lettering**: Courier Prime, one line, centred, the capitals centred on the board's middle. The largest size makes the capitals half the board's height; a longer line is set smaller to leave a quarter of the board's height clear at each end, down to half the largest size. Words that would need less aren't drawn.

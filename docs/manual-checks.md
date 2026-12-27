@@ -1,6 +1,6 @@
 ---
 title: Manual checks
-verified_version: 1.0.0
+verified_version: 1.1.0
 macos: "27.0.1"
 status: reviewed
 ---
@@ -91,3 +91,33 @@ These need a person. Tick a check in Help ▸ Manual Checks… when it passes.
 - [ ] **Add and remove a reel file** (added 2026-12-23)
   - Do: choose **File ▸ Add Reel…** and add `Tests/packs/house-stock.stagedreel`. Then add `Tests/packs/broken/escape.stagedreel`. Right-click the added cover, choose **Remove from Library…**, and click **Remove**.
   - Look for: the first file appears under **Added**; the broken one is not added, and Staged says why; the remove asks first, then the cover is gone and the reels that come with Staged are still there.
+
+## 6. Before 1.1.0
+
+- [ ] **About says 1.1.0** (added 2026-12-26)
+  - Do: choose **Staged ▸ About Staged**.
+  - Look for: Version 1.1.0 (4), the one-line description and the N©! line.
+- [ ] **A slower reading speed keeps a balloon up longer** (added 2026-12-26)
+  - Do: play Plan 9's trailer and note the time under the picture when the first balloon goes. Choose **Playback ▸ Reading Speed ▸ Slower**, go back to the start, and play it again. Then choose **Standard**.
+  - Look for: with **Slower**, the time shows a longer reel, the picture stays where it was when you change it, and the first balloon stays up longer. **Standard** gives the old length back.
+- [ ] **Step through the words with Space and a click** (added 2026-12-26)
+  - Do: choose **Playback ▸ Step Through Words**, and play Plan 9's trailer from its start. When it stops, press **Space**. At the next stop, click the picture. Choose **Step Through Words** again to turn it off.
+  - Look for: the picture stops on each card or balloon with **Space ▸** in the bottom right corner, and goes on after Space and after the click. Turned off, it plays straight through.
+- [ ] **Export Video… by hand, with its sound, and Cancel** (added 2026-12-26)
+  - Do: play Plan 9 and choose **File ▸ Export Video…**. Look at **Length**, **Size** and **Sound** in the save panel, keep **trailer**, **1080p** and **Sound** on, and save to the Desktop. Open the file in QuickTime Player and play it with the sound up. Then export **full** and click **Cancel** in the progress window.
+  - Look for: the panel starts on the trailer with 1080p and Sound on; the trailer saves in under a minute; QuickTime plays it with black bars at the sides, the balloons in the picture and a quiet background sound; after Cancel, no file for the full reel is left on the Desktop.
+- [ ] **Export as Web Page… plays in Safari** (added 2026-12-26)
+  - Do: play Street Scene's trailer, choose **File ▸ Export as Web Page…**, keep the lengths it offers, and save to the Desktop. Click **Done**, then open the file in Safari and click **Play**.
+  - Look for: the page plays the trailer with its opening card and rights notice, the **Chapter** list and **Speed** work, and **About this reel** shows the credit and the notice.
+- [ ] **Get More Reels downloads Ethan Frome** (added 2026-12-26)
+  - Do: if *Ethan Frome* is on the shelf under **Added**, remove it first (right-click the cover, **Remove from Library…**). Choose **File ▸ Get More Reels…**, and click **Download** on *Ethan Frome*'s row. Close the window, and play its trailer.
+  - Look for: the list shows *Ethan Frome* with its size and four lengths; the row goes through a progress bar and **Checking…** to **Installed**; the cover is on the shelf under **Added**; the trailer opens on its content warning and plays.
+- [ ] **The reel maker: a new reel with a person and a line** (added 2026-12-26)
+  - Do: choose **File ▸ New Reel** (⌘N). Drag **Robin the grown-up** from the **Library** onto the stage. Click **+** on Robin's row in the timeline, choose **Say…**, type "Good morning." and click **Add**. Click **Play**, then **Edit**. Choose **File ▸ Save**, and save it to the Desktop. Close the window, and open the saved file with **File ▸ Open…**.
+  - Look for: the **Check** list says **No problems.**; Robin stands where you dropped them and the say shows as a bar with its words; **Play** shows the balloon; the saved file plays in the player.
+- [ ] **Home and Main Street drawings in the Catalogue** (added 2026-12-26)
+  - Do: choose **Window ▸ Catalogue** (⇧⌘C). Under House stock, look through **Cast**, **Settings**, **Interiors** and **Animals**. Search for "house front", then "barn".
+  - Look for: the household (Alex, Jo, Sam, Pip, Ada and Len), Ray, Meg and Ned, the cat, the horse, cow, sheep and hen, and the room, shop, church and farm pieces; each search finds its drawings, shown larger with an ID when chosen.
+- [ ] **Sink and swim in house reels** (added 2026-12-27)
+  - Do: choose **File ▸ Open…** and open `Tests/house/reels/sw1-sink.reel`. Play its first two scenes. Then open `Tests/house/reels/sw1-swim.reel` and play both its scenes.
+  - Look for: the steamer goes down bow first and tips as it settles, and the submarine goes down level; a short wave line crosses each where it meets the water, and nothing of it shows below. Ned jumps from the stone quay, swims across, says "Cold, but fine.", treads water and walks out onto the landing stage; Robin wades in from the shore and swims. Each swimmer is in to the shoulders, bobbing, and nobody is shown hurt.

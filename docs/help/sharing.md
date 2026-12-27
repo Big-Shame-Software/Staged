@@ -1,14 +1,14 @@
 ---
 title: Sharing a reel as a web page
-verified_version: unreleased
-verified_commit: unreleased
+verified_version: 1.1.0
+verified_commit: e7522ed
 macos: "27.0.1"
 status: draft
 ---
 
 # Sharing a reel as a web page
 
-Written for the next version of Staged (unreleased) on macOS 27.0.1.
+Written for Staged 1.1.0 on macOS 27.0.1.
 
 Staged can save a reel as one web page: a single `.html` file that plays the reel in a browser, with no Staged needed. The file is made on your Mac. Staged uploads nothing and keeps no copy anywhere else. You send the file however you like, or not at all.
 
@@ -38,7 +38,7 @@ Staged can save a reel as one web page: a single `.html` file that plays the ree
 - The red horns that mark a bigoted line, on the speaker's head and on their balloon.
 - **About this reel**: the reel's title, its credit and its rights notice.
 - The lettering's typeface, Courier Prime, and its licence, the SIL Open Font License 1.1.
-- One line about the app: "Made with Staged 1.0".
+- One line about the app: "Made with Staged 1.1".
 
 Nothing else goes in. There is no file path, user name, Mac name, date or tracking in the file. The page makes no network requests: it doesn't ask for anything from the internet, and it plays with Wi-Fi off.
 

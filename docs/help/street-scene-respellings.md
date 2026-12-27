@@ -1,6 +1,6 @@
 ---
 title: "Street Scene: every respelling"
-verified_version: 1.0.0
+verified_version: 1.1.0
 verified_commit: bce1cb6
 macos: "27.0.1"
 status: reviewed
@@ -458,4 +458,4 @@ Two more changes were made by hand, and aren't in the table: "foinicher" is show
 | you' | your | 1 |
 | yust | just | 1 |
 
-Written for Staged 1.0.0 on macOS 27.0.1.
+Written for Staged 1.1.0 on macOS 27.0.1.

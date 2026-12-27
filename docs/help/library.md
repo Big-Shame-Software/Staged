@@ -1,6 +1,6 @@
 ---
 title: Your library
-verified_version: 1.0.0
+verified_version: 1.1.0
 verified_commit: bce1cb6
 macos: "27.0.1"
 status: reviewed
@@ -115,4 +115,4 @@ Staged shows a message.
 
 Reels under **Comes with Staged** can't be removed. The menu item isn't offered for them.
 
-Written for Staged 1.0.0 on macOS 27.0.1.
+Written for Staged 1.1.0 on macOS 27.0.1.

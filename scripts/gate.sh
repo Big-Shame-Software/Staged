@@ -1,6 +1,6 @@
 #!/bin/bash
 # The gate every chunk passes (TRACKER rule 6), in order, stopping at the first failure:
-#   1. StageCore's tests (swift test): 0 failures;
+#   1. StageCore's tests (swift test): at least one passed and 0 failures;
 #   2. parity (scripts/check-parity.sh): every still of every bundled and test reel identical to 0.1.0;
 #   3. the examples check (scripts/check-examples.sh);
 #   4. the Debug app build, in Xcode's usual place for this project (never installed: Ledger installs builds);
@@ -18,6 +18,7 @@ echo "1/6 swift test"
 passed=$(grep -c "' passed (" "$LOGS/test.log"); failed=$(grep -c "' failed (" "$LOGS/test.log")
 echo "    $passed passed, $failed failed"
 [ "$failed" -eq 0 ] || fail "swift test"
+[ "$passed" -gt 0 ] || fail "swift test (no tests ran)"
 
 echo "2/6 parity"
 (cd "$ROOT/StageCore" && swift build -c release --product StageRender) > "$LOGS/render.log" 2>&1 || { tail -20 "$LOGS/render.log"; fail "StageRender build"; }

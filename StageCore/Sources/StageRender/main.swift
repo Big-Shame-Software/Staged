@@ -229,7 +229,7 @@ if args.count >= 3 && args[1] == "--sound-levels" {
             sumSq += pow(10, Double(r.rms) / 10) * r.seconds; n += r.seconds
         }
         print(String(format: "sound: %@, %@, %.1f s, RMS %.1f dBFS%@; made in %.1f s", source.title, source.lengths[0].name, total,
-                     10 * log10(max(1e-12, sumSq / max(1, n))), vx1 ? " (VX1's fixed gains)" : "", Date().timeIntervalSince(start)))
+                     10 * log10(max(1e-12, sumSq / max(1, n))), vx1 ? " (fixed gains)" : "", Date().timeIntervalSince(start)))
         exit(0)
     } catch let r as ReelExport.Refused { print("refused: \(r.message)"); exit(1)
     } catch { fail2("failed: \((error as? StageError)?.message ?? "\(error)")") }

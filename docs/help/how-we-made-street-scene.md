@@ -1,6 +1,6 @@
 ---
 title: How we made Street Scene
-verified_version: 1.0.0
+verified_version: 1.1.0
 verified_commit: bce1cb6
 macos: "27.0.1"
 status: reviewed
@@ -35,8 +35,8 @@ The full play runs for hours at reading pace, so the reel comes in four lengths.
 |---|---|---|---|
 | Trailer | 1 min 59 s | 1 of 45 | Scene 5, "Seen at the Warehouse": the neighbours gossip, and fall silent when the husband comes out. It stops before the story turns, so it gives nothing away. |
 | Summary | 9 min 44 s | 5 of 45 | The five turning points: scenes 10, 31, 33, 41 and 44. |
-| Abridged | 55 min 36 s | 17 of 45 | The Maurrant family's story, Rose and Sam, and the street around them: scenes 1, 3, 4, 5, 10, 15, 24, 26, 31, 33, 34, 35, 40, 41, 43, 44 and 45. |
-| Full | 2 h 45 min 33 s | 45 of 45 | Every scene. |
+| Abridged | 55 min 16 s | 17 of 45 | The Maurrant family's story, Rose and Sam, and the street around them: scenes 1, 3, 4, 5, 10, 15, 24, 26, 31, 33, 34, 35, 40, 41, 43, 44 and 45. |
+| Full | 2 h 44 min 43 s | 45 of 45 | Every scene. |
 
 We split the play into 45 scenes. The abridged length was planned first, at about 45 to 60 minutes: the main storyline, and enough of the street to show who is watching. The summary keeps only the scenes where the story turns. The trailer keeps one scene from before the turn.
 
@@ -114,4 +114,4 @@ The reel was made in four steps, with our own tools and with help from a languag
 3. **Drawings in the house style.** Each person, building and street thing the script names was drawn in the house style: the brownstone, the tenement and warehouse, the neighbours, a dog, and 1920s things such as a taxi, an ash can and milk bottles. The ordinary things went into house stock, so any reel can use them. The people and buildings belong to *Street Scene*.
 4. **The reels.** The script and the drawings became four reels, one for each length, framed scene by scene. Each one passes the same check as any reel you write, `StageRender --check`, and the four are bundled as a reel file with the notice and the content note.
 
-Written for Staged 1.0.0 on macOS 27.0.1.
+Written for Staged 1.1.0 on macOS 27.0.1.

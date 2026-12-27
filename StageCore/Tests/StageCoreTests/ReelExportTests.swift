@@ -389,7 +389,7 @@ final class ReelExportTests: XCTestCase {
         XCTAssertThrowsError(try ReelExport.shareFile(Self.houseReels.appendingPathComponent("licence.reel")))
     }
 
-    /// "Made with Staged 1.0" keeps step with the app's version (major and minor only).
+    /// "Made with Staged 1.1" keeps step with the app's version (major and minor only).
     func testMadeWithMatchesTheAppVersion() throws {
         let plist = try PropertyListSerialization.propertyList(from: Data(contentsOf: Self.root.appendingPathComponent("Info.plist")), format: nil) as! [String: Any]
         let v = (plist["CFBundleShortVersionString"] as! String).split(separator: ".").prefix(2).joined(separator: ".")

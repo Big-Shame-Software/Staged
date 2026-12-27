@@ -1,14 +1,14 @@
 ---
 title: Export a video
-verified_version: unreleased
-verified_commit: unreleased
+verified_version: 1.1.0
+verified_commit: e7522ed
 macos: "27.0.1"
 status: draft
 ---
 
 # Export a video
 
-Written for the next version of Staged (unreleased) on macOS 27.0.1.
+Written for Staged 1.1.0 on macOS 27.0.1.
 
 Staged can save one length of a reel as a video: an `.mp4` file that plays in QuickTime Player, in a browser, or on YouTube after you upload it yourself. The file is made on your Mac. Staged uploads nothing.
 

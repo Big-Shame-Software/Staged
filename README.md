@@ -36,7 +36,7 @@ cd StageCore && swift test
 
 - The reel maker doesn't do everything: a camera's `fit` list and `pad`, and cuts between shots, are still written in the reel's text, and it opens only house-style reels.
 - The download list has one reel so far, *Ethan Frome*, and it isn't signed: Staged trusts HTTPS and GitHub, then checks each download's size and checksum.
-- It does not change your files. It reads the reel files you open, and keeps its own copy of a reel file you add.
+- It does not change your files. It reads the reel files you open, and keeps its own copy of a reel file you add. The exceptions are ones you ask for, such as saving in the reel maker; [PRIVACY.md](PRIVACY.md) lists them, along with what goes over the network (only Get More Reels) and what stays on your Mac.
 - House stock has eight people, but no ladder, ship or flying drawing for reels of your own.
 - The player has no sound. Only an exported video has one, made from noise and tones.
 - A web page plays the reel only: you can't edit it in the browser. Only house-style reels export as web pages or videos, and a reel whose drawings carry a licence is refused.

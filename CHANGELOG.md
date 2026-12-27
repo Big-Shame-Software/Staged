@@ -2,6 +2,12 @@
 
 All notable changes to Staged are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the version numbers follow the Big Shame Software rules in `bss-version`.
 
+## [Unreleased]
+
+### Added
+
+- `PRIVACY.md`: what Staged sends (only the Get More Reels list and downloads, to GitHub), what it keeps on your Mac, and the few times it writes to your files, each one at your request. The README and Help ▸ Limitations point to it.
+
 ## [1.1.0] - 2026-12-26
 
 "Home and Main Street". Three days after 1.0.0 said there was no reel maker and no list of reels to download, we made both, which is either diligence or a poor reading of our own release notes. Staged now has a reel maker, a reading speed, video and web page export, and a first reel to download. House stock gains a home, a main street and a farm. It is still source only: build it yourself.

@@ -2064,3 +2064,31 @@ Made by: lead (Staged Coding worker, Opus), from the PM's HD-S brief
 - `scripts/gate.sh` on the final tree: 739 passed (base 735), 0 failed; parity 744 of 744; BUILD SUCCEEDED; check-export PASS; Help current; gate: PASS.
 - An independent review (Sonnet, read-only): PASS WITH MINOR FINDINGS, no high or medium. A command written with no numbers (`M0,0 L`) was accepted; it is now refused, by test. Tests now assert how the parser reads implicit repeats, `1-2`, `3.5.5` and exponents.
 
+
+## D-0085 — Release checks 12 and 13: Get More Reels against a local list by default, and the reel maker through the driver (AC5)
+
+Date: 2026-12-26
+Status: Implemented
+Approval: User-approved (works, 2026-12-26): built, the gate passes, and `--only 12`, `--only 13` and the full run passed with isolation proved in every run (Verified)
+Made by: lead (Staged Coding, chunk AC5), from the PM's brief (`AC5-BRIEF.md`) and `AUTOCHECK-RESEARCH.md`
+
+**Decision:** `scripts/release-checks.sh` gains checks 12 and 13 on AC1's isolated Debug copy, with two more verbs for AC3's driver (`CheckDriver`, D-0082).
+- **Check 12 runs without the network by default.** It makes a list and a download file with `make-pack-list.py` from HouseStyle's copy of Ethan Frome beside the main checkout (the same folder `check-export.sh` uses), with `needs` set to the build's own version, and gives the app that list with `--pack-list` (a `file://` address, which Debug allows). Only `--network` makes the app fetch the real list on GitHub; the runner then fetches the same file to read it on its own. If the real list needs a newer Staged than the build (1.1.0 against 1.0.0 until R11's version lands), a second scratch copy says that version (P5's way); the report says so.
+- **What check 12 asserts:** the row's own second line (`PackRow.details`, now a static function) against the list, read independently by `ReleaseCheck get-more`: the size as the row writes it (read, not hard-coded: 263 KB today) and each length with its minutes. It also asserts Download, then every state the row goes through, to Installed at the list's version; the app's `packs: installed <id> version <N>`; the pack on the shelf under Added; `diff -rq` of the installed folder against the pack it came from (HouseStyle's copy, refused if its version isn't the list's); the trailer's opening card has "Content warning" from 0 s, its window against the still there; and it plays to its end.
+- **Check 13** saves a new reel through the maker's Debug hooks (`--maker-new`, `--maker-add stock/cast/robin-the-grown-up 0.45 0.8`, `--maker-bar-add robin say 1 "Good morning."`, `--maker-save-as` in scratch). The driver's `maker` verb waits for the save and the check, then logs the check's own summary line (`ReelMakerModel.checkSummary`, moved out of the view unchanged) and whether the maker's list noted the file (it must not, in an isolated run). It also asserts: the file has `actors.robin` using Robin and a `say` with those words; reopened in the player, the words are up (`ReleaseCheck find`) and the window at their middle matches the still (AC3's tolerance); it plays to its end.
+- **`StageRender --check` runs on a copy of the saved reel that names the app's bundled catalogue.** A maker reel names none, and StageRender on the command line sets none (BACKLOG `rm1-render-catalogues`, as RM1 to RM7 did by hand). The plain file's result is kept in the log.
+- **A known flaw is named, not failed:** after installing, the row offers Download again until the offers are recomputed. Check 12 reports it in its evidence; the PM made it fix chunk GM1 (BACKLOG `get-more-download-flash`).
+- `RELEASE_CHECKS_BREAK=12` changes one installed file; `=13` saves a say with other words. `check-product.sh`'s guard looks for `--release-check-download` too (14 strings).
+
+**Why:** the brief: routine runs with no network, the real list once per release behind `--network`, the same recipes as P5 and RM7, the maker's summary read from the app. The accessibility tree is empty in a shell-started app (D-0082), so the driver reads the models; two small refactors let it read the row's and the check's own words instead of restating them.
+**Alternatives:** a local copy of the release's zip kept in the repo (it would go stale against HouseStyle's pack); hard-coding 263 KB (the brief rules it out); `StageRender --check` with a new `--catalogue` option (a CLI change outside this chunk; BACKLOG has it); failing check 12 on the flash (the PM made it a separate fix).
+**Consequences:**
+- Check 12 needs HouseStyle's export beside the main checkout (without it the check fails and says why). Once R11 sets 1.1.0, the `--network` run needs no second copy.
+- The person's parts: for 13, the real drag from the Library onto the stage and the real Save panel, once each; for 12, nothing.
+- App changes beyond the Debug driver: `GetMoreReelsWindow.model` is `private(set)`; `PackRow` is internal with `details(_:)` and `installedLabel(bundled:)`; `checkSummary` moved to a `ReelMakerModel` extension. Each gives the same strings as before.
+**Verified:**
+- `scripts/gate.sh` (worktree): 755 passed, 0 failed; parity 744 of 744; BUILD SUCCEEDED; check-export PASS; Help current; gate: PASS.
+- `check-product.sh`: PASS on a Release build made in scratch (14 strings); the Debug build carries `--release-check-download`.
+- `release-checks.sh --only 13` and `--only 12` (local list) pass; `--only 12 --network` passed once against the real list (on a copy saying 1.1.0). The full run with a scratch Release build: 10 of 10 passed, isolation pass.
+- `RELEASE_CHECKS_BREAK=12`: fails, "the installed folder differs from the pack it came from"; `=13`: fails, "the saved file: robin no-say … the player never shows "Good morning."".
+- An independent review (Sonnet, read-only): accept, minor findings; fixed: the local list's URL is percent-encoded, Installed is matched exactly, the row's minutes are checked against the list's seconds, a redundant test removed.

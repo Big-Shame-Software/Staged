@@ -1461,6 +1461,12 @@ enum SelfTest {
 ///   library       logs the shelf, the length choice, a note and a sheet once the launch arguments' adds and removes are
 ///                 done; `--release-check-confirm-remove` then clicks the sheet's Remove, and `--release-check-play
 ///                 <length>` plays that length from the length choice, as Return would.
+///   get-more      with `--get-more-reels` (and `--pack-list`): once the list is in, logs each row as the window writes it,
+///                 presses Download on `--release-check-download <id>`, logs each state the row goes through to
+///                 Installed, then the shelf (AC5, check 12);
+///   maker         with `--maker-new … --maker-save-as <path>`: once the reel is saved there and the check has caught up,
+///                 logs the check's summary line and every problem, replaced word and note, and whether the maker's own
+///                 list noted the file (AC5, check 13).
 /// `--release-check-shot <png>` saves the window it ends on (step-through: at the first stop). `--release-check-speed
 /// <x>` plays at that speed. It never runs without `--isolated` (which needs `--store`): it changes a scratch store only.
 enum CheckDriver {
@@ -1499,6 +1505,8 @@ enum CheckDriver {
         case "step-through": DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { stepThrough() }
         case "catalogue": DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { catalogue() }
         case "library": DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { libraryState() }
+        case "get-more": DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { getMore() }
+        case "maker": DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { maker() }
         default: debugLog("check: unknown verb \(verb)"); exit(2)
         }
         // a run that hangs ends itself; the runner's own limit is longer
@@ -1688,6 +1696,106 @@ enum CheckDriver {
                 return
             }
             shot(player.window)
+            finish(0)
+        }
+    }
+
+    // MARK: get more reels (AC5, check 12)
+
+    static func offerWord(_ o: PackOffer?) -> String {
+        switch o {
+        case .download?: return "download"
+        case .update(let from)?: return "update-from-\(from)"
+        case .installed(let v, let bundled)?: return "\(bundled ? "bundled" : "installed")-\(v)"
+        case .needsNewer(let v)?: return "needs-\(v)"
+        case nil: return "none"
+        }
+    }
+    static func rowWord(_ r: PackListModel.RowState?) -> String {
+        switch r ?? .idle {
+        case .idle: return "idle"
+        case .downloading: return "downloading"
+        case .installing: return "installing"
+        case .failed(let m): return "failed " + one(m)
+        }
+    }
+
+    static func getMore() {
+        guard let id = value("--release-check-download") else { fail("get-more needs --release-check-download <id>"); return }
+        // the window's model is the main actor's; the driver runs on the main queue (as GetMoreReelsWindow's own hooks)
+        func listDone() -> Bool { MainActor.assumeIsolated {
+            guard let m = GetMoreReelsWindow.model else { return false }
+            if case .failed = m.state { return true }
+            return m.state == .loaded && m.entries.allSatisfy { m.offers[$0.id] != nil }
+        } }
+        when("the Get More Reels list", limit: 60, listDone) { MainActor.assumeIsolated {
+            guard let m = GetMoreReelsWindow.model else { return }
+            if case .failed(let message) = m.state { fail("the list did not load: \(one(message))"); return }
+            log("list url=\(GetMoreReelsWindow.listURL.url.absoluteString) app=\(GetMoreReelsWindow.appVersion) entries=\(m.entries.count)")
+            // the row's own second line (PackRow.details), and what its button says
+            for e in m.entries {
+                log("row \(e.id) version=\(e.version) size=\(e.size) offer=\(offerWord(m.offers[e.id])) details=\(PackRow.details(e))")
+            }
+            guard m.entries.contains(where: { $0.id == id }) else { fail("no row \(id) in the list"); return }
+            guard m.offers[id] == .download else { fail("\(id) offers \(offerWord(m.offers[id])), not Download"); return }
+            log("press Download \(id)")
+            m.download(id)                                 // what the row's Download button calls
+            var last = ""
+            let start = Date()
+            @MainActor func watch() {
+                let now = "\(rowWord(m.rows[id])) offer=\(offerWord(m.offers[id]))"
+                if now != last {
+                    var extra = ""
+                    if case .downloading(let got, let of)? = m.rows[id] { extra = " received=\(got) of=\(of)" }
+                    log("state \(id) \(now)\(extra)")
+                    last = now
+                }
+                if case .failed(let message)? = m.rows[id] { fail("the download failed: \(one(message))"); return }
+                if (m.rows[id] ?? .idle) == .idle, case .installed(let v, let bundled)? = m.offers[id] {
+                    log("row \(id) installed version=\(v) label=\(PackRow.installedLabel(bundled: bundled))")
+                    when("the shelf to show it", limit: 30, { library.loaded && library.items.contains { $0.id == "pack:\(id)" } }) {
+                        for i in library.items { log("shelf \(i.id) kind=\(i.kind == .added ? "added" : "bundled") title=\(i.title)") }
+                        shot(NSApp.windows.first { $0.identifier?.rawValue == "get-more-reels" })
+                        finish(0)
+                    }
+                    return
+                }
+                if Date().timeIntervalSince(start) > 120 { fail("the download did not finish in 120 s"); return }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.02) { MainActor.assumeIsolated { watch() } }
+            }
+            watch()
+        } }
+    }
+
+    // MARK: the reel maker (AC5, check 13)
+
+    static func maker() {
+        guard let path = value("--maker-save-as") else { fail("maker needs --maker-save-as <path>"); return }
+        let want = URL(fileURLWithPath: path).standardizedFileURL.path
+        // compared with symlinks resolved, each time: /private/tmp and /tmp are one folder, and a path resolves only once
+        // the file exists
+        func same(_ a: String, _ b: String) -> Bool {
+            URL(fileURLWithPath: a).resolvingSymlinksInPath().path == URL(fileURLWithPath: b).resolvingSymlinksInPath().path
+        }
+        func doc() -> ReelMakerDocument? {
+            NSDocumentController.shared.documents.lazy.compactMap { $0 as? ReelMakerDocument }
+                .first { $0.fileURL.map { same($0.path, want) } ?? false }
+        }
+        // saved there, and the check quiet for a whole second after it
+        var quietSince: Date? = nil
+        when("the reel to be saved and checked", limit: 90, {
+            guard let d = doc(), !d.model.checking, FileManager.default.fileExists(atPath: want) else { quietSince = nil; return false }
+            if quietSince == nil { quietSince = Date() }
+            return Date().timeIntervalSince(quietSince!) >= 1.0
+        }) {
+            guard let d = doc() else { return }
+            let m = d.model
+            log("maker saved=\(want) summary=\(m.checkSummary) problems=\(m.problems.count) fallbacks=\(m.fallbacks.count) notes=\(m.notes.count)")
+            for p in m.problems { log("maker problem \(one(p))") }
+            for f in m.fallbacks { log("maker fallback \(one(f))") }
+            for n in m.notes { log("maker note \(one(n))") }
+            log("maker list noted=\(Remembered.makerReels().contains { same($0, want) })")
+            shot(d.windowControllers.first?.window)
             finish(0)
         }
     }

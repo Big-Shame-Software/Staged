@@ -3,8 +3,9 @@
 # gate step: it opens real windows, so it runs on its own, on a quiet, unlocked Mac.
 #   usage: release-checks.sh --release <Staged.app> --debug <Staged.app> [--network] [--only <check>] [--out <folder>]
 #   --release  a Release product (release-build.sh's); --debug  a Debug build (the gate's);
-#   --only     one check: 1, 2, 5, 6, 7, 9, 14 or 15 (plan9-end, AC1's name, runs 1);
-#   --network  allows the checks that go online (none yet, AC5);
+#   --only     one check: 1, 2, 5, 6, 7, 9, 12, 13, 14 or 15 (plan9-end, AC1's name, runs 1);
+#   --network  check 12 uses the real list on GitHub (once per release); without it nothing goes online, and check 12
+#              uses a local list made from HouseStyle's copy of the pack;
 #   --out      the scratch folder (default: a new one under $TMPDIR); never the repo, never .ledger/.
 # Checks so far (docs/manual-checks.md's numbers; AC1 and AC3, D-0081 and D-0082):
 #   7  About: version, build, copyright, bundled folders, signature, no Debug hooks (static, on the Release product);
@@ -14,7 +15,12 @@
 #   6  add house-stock.stagedreel (under Added), refuse broken/escape.stagedreel (store unchanged), Remove asks first;
 #   9  step through the words by Space and by a click, a stop at every hold, then straight through with the mode off;
 #  14  the Home and Main Street drawings in their Catalogue groups, and the searches "house front" and "barn";
-#  15  sink and swim test reels in the player's window at set times, the picture against StageRender's still.
+#  15  sink and swim test reels in the player's window at set times, the picture against StageRender's still;
+#  12  Get More Reels downloads Ethan Frome into the scratch store: the row's size and lengths, Download to Installed,
+#      the log line, the installed folder byte-identical to the pack it came from, its trailer opens on its content
+#      warning and plays to its end (AC5);
+#  13  the reel maker: a new reel, Robin added, a say "Good morning.", saved in scratch; the check says "No problems.",
+#      StageRender --check says ok, the file has Robin and the say, and the player plays it with that balloon (AC5).
 # The Debug checks run the copy's own Debug hooks and AC3's driver (`--release-check-drive`, in StagedApp.swift),
 # which reads the windows' models and posts real key and mouse events. RELEASE_CHECKS_BREAK=<check> breaks one
 # expected fact on purpose, to show that check can fail; never set it for a real run.
@@ -45,7 +51,7 @@ while [ $# -gt 0 ]; do
 done
 [ -n "$RELEASE" ] && [ -d "$RELEASE" ] || die "--release <Staged.app> is required"
 [ -n "$DEBUG_APP" ] && [ -d "$DEBUG_APP" ] || die "--debug <Staged.app> is required"
-case "$ONLY" in ""|1|2|5|6|7|9|14|15|plan9-end) ;; *) die "unknown check $ONLY (1, 2, 5, 6, 7, 9, 14, 15)" ;; esac
+case "$ONLY" in ""|1|2|5|6|7|9|12|13|14|15|plan9-end) ;; *) die "unknown check $ONLY (1, 2, 5, 6, 7, 9, 12, 13, 14, 15)" ;; esac
 [ "$ONLY" = plan9-end ] && ONLY=1
 RELEASE="$(cd "$RELEASE" && pwd)" DEBUG_APP="$(cd "$DEBUG_APP" && pwd)"
 
@@ -149,7 +155,7 @@ if want 7; then
 fi
 
 # --- the Debug checks: one isolated copy, and ReleaseCheck to read what each run logged
-DEBUG_CHECKS=(1 2 5 6 9 14 15)
+DEBUG_CHECKS=(1 2 5 6 9 12 13 14 15)
 need_debug=0
 for c in "${DEBUG_CHECKS[@]}"; do want "$c" && need_debug=1; done
 if [ "$need_debug" -eq 1 ]; then
@@ -162,9 +168,10 @@ if [ "$need_debug" -eq 1 ]; then
     CAT="$RES/catalogue"
     PLAN9="$RES/Packs/Plan 9 from Outer Space.stagedreel/reels" PLAN9_ITEM=pack:plan-9
     STREET="$RES/Packs/Street Scene.stagedreel/reels"
-    RC="$ROOT/StageCore/.build/release/ReleaseCheck"
-    if ! (cd "$ROOT/StageCore" && swift build -c release --product ReleaseCheck) >"$OUT/logs/build-releasecheck.log" 2>&1; then
-        echo "release-checks: ReleaseCheck did not build (logs/build-releasecheck.log); stopping" >&2; exit 2
+    RC="$ROOT/StageCore/.build/release/ReleaseCheck" SR="$ROOT/StageCore/.build/release/StageRender"
+    if ! (cd "$ROOT/StageCore" && swift build -c release --product ReleaseCheck && swift build -c release --product StageRender) \
+            >"$OUT/logs/build-releasecheck.log" 2>&1; then
+        echo "release-checks: ReleaseCheck or StageRender did not build (logs/build-releasecheck.log); stopping" >&2; exit 2
     fi
 fi
 # RELEASE_CHECKS_BREAK=<check> breaks one expected fact on purpose, to show that check can fail (AC3's proofs)
@@ -337,6 +344,134 @@ if want 15; then
         else problems="$problems${problems:+; }$1 scene $2 at $3 s: ${v#compare: FAIL: }"; fi
     done
     if [ -z "$problems" ]; then record 15 "$name" pass "$passed" "$person"; else record 15 "$name" fail "$problems" "$person"; fi
+fi
+
+# check 12: Get More Reels downloads Ethan Frome, into the scratch store
+if want 12; then
+    name="Get More Reels downloads Ethan Frome"
+    person="nothing"
+    problems="" G="$OUT/get-more" EF=ethan-frome
+    mkdir -p "$G"
+    # the pack the download is made from: HouseStyle's export beside the main checkout (as make-pack-list.py and
+    # check-export.sh find it)
+    common="$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)"
+    SOURCE="$(dirname "${common:-$ROOT/.git}")/../HouseStyle/export/packs/Ethan Frome.stagedreel"
+    app_version="$(plutil -extract CFBundleShortVersionString raw -o - "$DCOPY/Contents/Info.plist")"
+    GCOPY="$DCOPY" list_args=() how=""
+    if [ "$NETWORK" -eq 0 ]; then
+        # routine: a local list and a local file, made here from that pack (needs: this app's own version)
+        if [ ! -d "$SOURCE" ]; then problems="no HouseStyle export beside the checkout to make the local list from ($SOURCE)"
+        elif ! python3 "$ROOT/scripts/make-pack-list.py" "Ethan Frome" --from "$(dirname "$SOURCE")" --out "$G/list" \
+                --base-url "$(python3 -c 'import sys, urllib.parse as u; print("file://" + u.quote(sys.argv[1]))' "$G/list/")" --needs "$app_version" >"$OUT/logs/get-more-list.log" 2>&1; then
+            problems="make-pack-list.py refused (logs/get-more-list.log)"
+        fi
+        LIST="$G/list/packs.json" list_args=(--pack-list "$G/list/packs.json")
+        how="a local list made from HouseStyle's copy (no network)"
+    else
+        # --network: the real list on GitHub, as the app fetches it; the same file is read here, on its own
+        LIST="$G/packs.json"
+        if ! curl -sSfL --max-time 60 -o "$LIST" "https://github.com/Big-Shame-Software/Staged/releases/download/packs/packs.json"; then
+            problems="the real list could not be fetched"
+        else
+            needs="$(python3 -c 'import json,sys; print(next(p.get("needs","0") for p in json.load(open(sys.argv[1]))["packs"] if p["id"]==sys.argv[2]))' "$LIST" "$EF" 2>/dev/null)"
+            how="the real list on GitHub"
+            # the list may ask for a Staged newer than this build (1.1.0 before R11's version lands): a second copy says
+            # that version, as P5 did by hand; the report says so
+            if [ -n "$needs" ] && [ "$(printf '%s\n%s\n' "$needs" "$app_version" | sort -t. -k1,1n -k2,2n -k3,3n | tail -1)" != "$app_version" ]; then
+                make_copy "$DEBUG_APP" debug-net-$needs && GCOPY="$COPY" && \
+                    plutil -replace CFBundleShortVersionString -string "$needs" "$GCOPY/Contents/Info.plist" && \
+                    codesign --force --deep --sign - "$GCOPY" >>"$OUT/logs/sign-debug-net.log" 2>&1 || problems="cannot make a copy that says $needs"
+                how="$how, on a copy that says version $needs (this build says $app_version; the list needs $needs)"
+            fi
+        fi
+    fi
+    if [ -z "$problems" ]; then
+        DSAVE="$DCOPY"; DCOPY="$GCOPY"
+        run_debug 240 "$OUT/logs/get-more.log" ${list_args[@]+"${list_args[@]}"} --hide-bundled "$EF" --release-check-download "$EF" \
+            --release-check-drive get-more --release-check-shot "$OUT/stills/get-more-installed.png" --get-more-reels
+        DCOPY="$DSAVE"
+        v="$("$RC" get-more "$OUT/logs/get-more.log" "$LIST" "$EF" --lengths 4)" || problems="$v"
+        INSTALLED="$OUT/store/Packs/$EF"
+        listed_version="$(python3 -c 'import json,sys; print(next(p["version"] for p in json.load(open(sys.argv[1]))["packs"] if p["id"]==sys.argv[2]))' "$LIST" "$EF" 2>/dev/null)"
+        if [ ! -d "$INSTALLED" ]; then problems="$problems${problems:+; }nothing installed at Packs/$EF in the scratch store"
+        else
+            # broken on purpose: one installed file changed, so the folder is no longer the pack it came from
+            broken 12 && printf ' ' >>"$INSTALLED/reels/summary.reel"
+            if [ ! -d "$SOURCE" ]; then problems="$problems${problems:+; }no HouseStyle copy to compare the installed folder with"
+            elif [ "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$SOURCE/pack.json")" != "$listed_version" ]; then
+                problems="$problems${problems:+; }HouseStyle's copy is not the version the list gives ($listed_version), so it can't be compared"
+            elif ! diff -rq "$INSTALLED" "$SOURCE" >"$OUT/logs/get-more-diff.log" 2>&1; then
+                problems="$problems${problems:+; }the installed folder differs from the pack it came from: $(head -2 "$OUT/logs/get-more-diff.log" | sed "s#$OUT/##g; s#$SOURCE#<source>#g" | tr '\n' ' ')"
+            fi
+            # its trailer: opens on its content warning (the opening card), and plays to its end
+            trailer="$INSTALLED/$(python3 -c 'import json,sys; print(next(l["reel"] for l in json.load(open(sys.argv[1]))["lengths"] if l["length"]=="trailer"))' "$INSTALLED/pack.json")"
+            span="$("$RC" find "$trailer" --catalogue "$CAT" "Content warning")"
+            first="${span%% *}" last="${span##* }"
+            if [ -z "$span" ] || [ "$(echo "$first > 0.2" | bc)" -eq 1 ]; then
+                problems="$problems${problems:+; }the trailer does not open on its content warning (${span:-never up})"
+            else
+                w="$(window_matches ef-warning "$trailer" "$(echo "($first + $last) / 2" | bc -l | xargs printf '%.3f')")" \
+                    || problems="$problems${problems:+; }the content warning in the player's window: $w"
+            fi
+            p="$(plays_to_end ef-trailer "$trailer")" || problems="$problems${problems:+; }trailer: $p"
+        fi
+    fi
+    if [ -z "$problems" ]; then
+        record 12 "$name" pass "$how; ${v#get-more: PASS: }; installed folder identical to the pack it came from (diff -rq); the trailer opens on its content warning (0 to $last s; ${w#compare: PASS: }); $p" "$person"
+    else record 12 "$name" fail "${how:+$how: }$problems" "$person"; fi
+fi
+
+# check 13: the reel maker, a new reel with Robin and a say, saved in scratch, checked, and played
+if want 13; then
+    name="The reel maker: a new reel, a person, a line"
+    person="the real drag from the Library onto the stage and the real Save panel, once each (the hooks make the same edit and save without them)"
+    problems="" M="$OUT/maker" SAY="Good morning." ACTOR=robin
+    mkdir -p "$M"
+    SAVED="$M/good-morning.reel"
+    said="$SAY"
+    broken 13 && said="Good evening."   # broken on purpose: a say with other words
+    # Robin dropped on the stage, a say on Robin's row at 1 s, saved there; the driver waits for the check to catch up
+    run_debug 120 "$OUT/logs/maker.log" --maker-add stock/cast/robin-the-grown-up 0.45 0.8 \
+        --maker-bar-add "$ACTOR" say 1 "$said" --maker-save-as "$SAVED" --release-check-drive maker \
+        --release-check-shot "$OUT/stills/maker-saved.png" --maker-new
+    summary="$(sed -n 's/.* check: maker saved=.* summary=\(.*\) problems=[0-9]* fallbacks=.*/\1/p' "$OUT/logs/maker.log" | head -1)"
+    grep -q ' check: FAIL' "$OUT/logs/maker.log" && problems="the driver: $(sed -n 's/.* check: FAIL //p' "$OUT/logs/maker.log" | head -1)"
+    [ "$summary" = "No problems." ] || problems="$problems${problems:+; }the check says \"${summary:-nothing}\", not \"No problems.\" $(sed -n 's/.* check: maker \(problem\|fallback\|note\) /\1: /p' "$OUT/logs/maker.log" | head -3 | tr '\n' ' ')"
+    grep -q ' check: maker list noted=false' "$OUT/logs/maker.log" || problems="$problems${problems:+; }the maker's list noted the scratch file (it must not, in an isolated run)"
+    if [ ! -f "$SAVED" ]; then problems="$problems${problems:+; }nothing saved at $SAVED"
+    else
+        # StageRender --check. A maker reel names no catalogue (the app finds house stock itself), and StageRender on the
+        # command line sets none (BACKLOG rm1-render-catalogues), so it checks a copy that names the app's own bundled
+        # catalogue, as RM1 to RM7 did; the file as saved is checked too, and its result kept in the log
+        "$SR" --check "$SAVED" >"$OUT/logs/maker-check-as-saved.log" 2>&1
+        python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); d["catalogue"]=sys.argv[2]; json.dump(d,open(sys.argv[3],"w"),indent=1)' \
+            "$SAVED" "$CAT" "$M/good-morning-with-catalogue.reel"
+        "$SR" --check "$M/good-morning-with-catalogue.reel" >"$OUT/logs/maker-check.log" 2>&1
+        ok="$(grep '^ok:' "$OUT/logs/maker-check.log" | head -1)"
+        [ -n "$ok" ] || problems="$problems${problems:+; }StageRender --check: $(grep -v '^$' "$OUT/logs/maker-check.log" | head -2 | tr '\n' ' ')"
+        # the file itself has Robin and the say
+        has="$(python3 - "$SAVED" "$ACTOR" "$SAY" <<'PY'
+import json, sys
+reel, actor, say = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
+scenes = reel.get("scenes", [])
+who = [s for s in scenes if (s.get("actors") or {}).get(actor, {}).get("use") == "stock/cast/robin-the-grown-up"]
+says = [x for s in scenes for x in (s.get("actions") or []) if x.get("actor") == actor and x.get("verb") == "say" and x.get("text") == say]
+print(("robin" if who else "no-robin") + " " + ("say" if says else "no-say"))
+PY
+)"
+        [ "$has" = "robin say" ] || problems="$problems${problems:+; }the saved file: $has (wants Robin, as \"$ACTOR\", and a say \"$SAY\")"
+        # reopened in the player: the balloon with those words, the window against the still there; then it plays
+        span="$("$RC" find "$SAVED" --catalogue "$CAT" "$SAY")"
+        if [ -z "$span" ]; then problems="$problems${problems:+; }the player never shows \"$SAY\""
+        else
+            at="$(echo "(${span%% *} + ${span##* }) / 2" | bc -l | xargs printf '%.3f')"
+            w="$(window_matches maker-say "$SAVED" "$at")" || problems="$problems${problems:+; }the balloon in the player's window: $w"
+        fi
+        p="$(plays_to_end maker-reel "$SAVED")" || problems="$problems${problems:+; }played: $p"
+    fi
+    if [ -z "$problems" ]; then
+        record 13 "$name" pass "the check says \"No problems.\"; StageRender --check (a copy naming the app's catalogue, rm1-render-catalogues): $ok; the file has Robin and the say \"$SAY\"; reopened, the balloon is up from ${span%% *} to ${span##* } s and the window at $at s matches the still (${w#compare: PASS: }); $p; the maker's own list did not note it" "$person"
+    else record 13 "$name" fail "$problems" "$person"; fi
 fi
 
 if [ "$need_debug" -eq 1 ]; then

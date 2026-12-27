@@ -792,7 +792,8 @@ Source: AUTOCHECK-RESEARCH.md (AC3); AC1, D-0081
 Check 10: an AVFoundation checker (H.264, 1920×1080, 30 fps, duration within 0.1 s, one audio track, a sound-level band, black side bars, a balloon frame against StageRender's still, Cancel leaves no file and no temporary folder; timing on the release StageRender, never the Debug app). Check 11: DOM assertions in a headless WKWebView (card text and notice, one chapter per scene, Speed, "About this reel"). The numbers for timing and the sound band come from the first good run, with a margin, written in the check.
 Source: AUTOCHECK-RESEARCH.md (AC4); AC1, D-0081
 
-## [task] ac5-maker-get-more: Release checks for the reel maker and Get More Reels (AC5) {area: Release, tags: release, checks, opened: 2026-12-26}
+## [x] ac5-maker-get-more: Release checks for the reel maker and Get More Reels (AC5) {area: Release, tags: release, checks, opened: 2026-12-26, status: done, closed: 2026-12-26}
+Closed: `release-checks.sh --only 12` and `--only 13` (D-0085). Check 12 downloads Ethan Frome through Get More Reels into the scratch store from a local list made from HouseStyle's copy, or from the real list with `--network`; check 13 makes, saves, checks and plays a maker reel with Robin saying "Good morning.". Each shown to fail with `RELEASE_CHECKS_BREAK`. Found: `get-more-download-flash`, `release-checks-pgrep-self`.
 Check 13 from RM7's recipe (`--maker-new`, `--maker-add`, `--maker-save-as`, "No problems.", `StageRender --check`, reopened in the player); check 12 from P5's (`--get-more-download ethan-frome --hide-bundled ethan-frome --store <scratch>`, installed folder byte-identical to HouseStyle's). Against a local `--pack-list` in routine runs; against the real list only with `--network`, once per release.
 Source: AUTOCHECK-RESEARCH.md (AC5); AC1, D-0081
 
@@ -826,3 +827,11 @@ Source: AC3, D-0082
 `cacheDisplay` doesn't draw the sidebar's selection material or, at the window's default size, show the inspector, so check 5's still is a weak glance. AC6's deck could use `screencapture -l <window>` (it needs Screen Recording for whatever runs it) or a wider window.
 Source: AC3's report
 
+
+## [bug] release-checks-pgrep-self: The runner's refusal matches any command line that mentions a gate or Staged {area: Release, tags: release, checks, opened: 2026-12-26}
+`release-checks.sh` refuses with `pgrep -f "scripts/gate.sh"` and `pgrep -f "Staged.app/Contents/MacOS/Staged"`, which match any process whose arguments hold that text: another session's shell that waits for the gate to end made the runner refuse with "a gate is running" while no gate ran. It only ever refuses (the safe side), but it can hold the checks up for as long as such a loop runs. Match the process itself instead (for example the gate's own `bash` with `pgrep -lf` filtered to `^[0-9]+ /bin/bash .*scripts/gate.sh`, or the Staged executables by `pgrep -x Staged`).
+Source: AC5's runs
+
+## [bug] get-more-download-flash: After a download installs, its row offers Download again for a moment {area: App, tags: packs, get-more, opened: 2026-12-26}
+`PackListModel.download` sets the row to `.idle` and then awaits `recomputeOffers()`, which reads the pack store on another task; until it returns, `offers[id]` is still `.download`, so the row shows **Download** again between "Checking…" and **Installed**. Release check 12 logged it for about 1.7 s on a busy Mac (`state … installing`, then `idle offer=download`, then `idle offer=installed-3`). A click in that moment would start a second download of a pack that is already installed (the store would then answer "already installed"). Fix: recompute the offers before the row goes idle, or keep the row at installing until they are in. Not fixed in AC5 (a fix chunk).
+Source: AC5's check 12

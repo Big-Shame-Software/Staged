@@ -14,6 +14,12 @@
 //   ReleaseCheck catalogue <log> <catalogue.json> [--counts] [--select <id>] [--search <words> [--only-matching]]...
 //                [--names <id,id,...>]
 //       the driver's Catalogue log (checks 5 and 14) against the bundled catalogue's own list
+//   ReleaseCheck get-more <log> <packs.json> <id> --lengths N
+//       the driver's Get More Reels log (check 12) against the list it was given, read here on its own: the row's size
+//       and N lengths, Download through to Installed, the app's "installed <id> version V" line, the pack on the shelf
+//   ReleaseCheck find <reel> --catalogue <dir> <words>
+//       prints "<first> <last>": the first stretch of reel time, to a tenth of a second, where a card, balloon or caption
+//       up holds those words (checks 12 and 13); exit 1 if they are never up
 // Exit 0 on a pass, 1 on a fail, 2 on a usage error.
 import Foundation
 import CoreGraphics
@@ -22,7 +28,7 @@ import StageCore
 
 let args = CommandLine.arguments
 func usage() -> Never {
-    FileHandle.standardError.write(Data("usage: ReleaseCheck probe|step|marked|reel-time|compare|catalogue … (see the source)\n".utf8)); exit(2)
+    FileHandle.standardError.write(Data("usage: ReleaseCheck probe|step|marked|reel-time|compare|catalogue|get-more|find … (see the source)\n".utf8)); exit(2)
 }
 func verdict(_ name: String, _ problems: [String], pass: String) -> Never {
     if problems.isEmpty { print("\(name): PASS: \(pass)"); exit(0) }
@@ -271,6 +277,75 @@ case "catalogue":
     }
     guard rest.isEmpty else { usage() }
     verdict("catalogue", problems, pass: passed.joined(separator: "; "))
+
+case "get-more":
+    guard let lengths = take("--lengths", &rest).flatMap(Int.init), rest.count == 3 else { usage() }
+    let text = read(rest[0], "get-more"), id = rest[2]
+    let lines = checkLines(text)
+    var problems = lines.filter { $0.hasPrefix("FAIL ") }.map { "the driver: " + $0.dropFirst(5) }
+    // the list, read here on its own
+    guard let data = FileManager.default.contents(atPath: rest[1]),
+          let top = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+          let packs = top["packs"] as? [[String: Any]],
+          let entry = packs.first(where: { ($0["id"] as? String) == id }),
+          let size = entry["size"] as? Int, let version = entry["version"] as? Int,
+          let listed = entry["lengths"] as? [[String: Any]] else { print("get-more: FAIL: no entry \(id) in \(rest[1])"); exit(1) }
+    let sizeText = ByteCountFormatter.string(fromByteCount: Int64(size), countStyle: .file)
+    let names = listed.compactMap { $0["length"] as? String }
+    if names.count != lengths { problems.append("the list gives \(names.count) lengths, the check wants \(lengths)") }
+    // "row <id> version=V size=S offer=O details=<size> · <Length> <n> min · …"
+    var details = ""
+    if let row = lines.first(where: { $0.hasPrefix("row \(id) version=") }) {
+        let f = fields(row, ["version", "size", "offer", "details"])
+        details = f["details"] ?? ""
+        if f["size"] != String(size) { problems.append("the row's size is \(f["size"] ?? "-"), the list's \(size)") }
+        if f["version"] != String(version) { problems.append("the row's version is \(f["version"] ?? "-"), the list's \(version)") }
+        if f["offer"] != "download" { problems.append("the row offers \(f["offer"] ?? "-"), not Download") }
+        let parts = details.components(separatedBy: " · ")
+        if parts.first != sizeText { problems.append("the row says \"\(parts.first ?? "")\", the list's size is \(sizeText)") }
+        // each length as the list gives it: its name, and its seconds as the row rounds them (under a minute in
+        // seconds, else whole minutes)
+        let want = listed.compactMap { l -> String? in
+            guard let n = l["length"] as? String, let sec = (l["seconds"] as? NSNumber)?.doubleValue else { return nil }
+            return "\(n.capitalized) " + (sec < 60 ? "\(Int(sec.rounded())) s" : "\(Int((sec / 60).rounded())) min")
+        }
+        let shown = Array(parts.dropFirst())
+        if shown != want || shown.count != lengths {
+            problems.append("the row shows the lengths \(shown.joined(separator: ", ")), the list \(want.joined(separator: ", "))")
+        }
+    } else { problems.append("no row \(id)") }
+    // Download, then the states it went through, to Installed
+    let states = lines.filter { $0.hasPrefix("state \(id) ") }.map { String($0.dropFirst("state \(id) ".count)) }
+    if !lines.contains("press Download \(id)") { problems.append("Download was not pressed") }
+    if !(states.first ?? "").hasPrefix("downloading ") { problems.append("the row did not start by downloading (\(states.first ?? "no state"))") }
+    if states.last != "idle offer=installed-\(version)" { problems.append("the row ended \"\(states.last ?? "-")\", not Installed at version \(version)") }
+    if !lines.contains("row \(id) installed version=\(version) label=Installed") { problems.append("the row never said Installed") }
+    let installedLine = " packs: installed \(id) version \(version)"
+    if !text.contains(installedLine + "\n") && !text.hasSuffix(installedLine) { problems.append("the log has no \"packs: installed \(id) version \(version)\"") }
+    if !lines.contains(where: { $0.hasPrefix("shelf pack:\(id) kind=added ") }) { problems.append("pack:\(id) is not on the shelf under Added") }
+    // the states in order, as "downloading", "installing", "Download" (idle offering Download) and "Installed"
+    let path = states.map { st -> String in
+        if st.hasPrefix("idle offer=download") { return "Download" }
+        if st.hasPrefix("idle offer=installed") { return "Installed" }
+        return st.split(separator: " ").first.map(String.init) ?? ""
+    }
+    // noted, not failed: the row offering Download again between installing and Installed (BACKLOG get-more-download-flash)
+    let flash = path.firstIndex(of: "installing").map { path[$0...].contains("Download") } ?? false
+    verdict("get-more", problems, pass: "the row read \"\(details)\"; Download, then \(path.joined(separator: " → ")); \"packs: installed \(id) version \(version)\"; on the shelf under Added" + (flash ? " (note: after installing, the row offered Download again before it said Installed)" : ""))
+
+case "find":
+    let catalogue = take("--catalogue", &rest)
+    guard rest.count == 2 else { usage() }
+    openReel(rest[0], catalogue: catalogue)
+    let tl = StageRunner.timeline(speed: .standard)
+    var t = 0.0, first: Double? = nil, last: Double? = nil
+    while t < tl.total {
+        if StageRunner.words(atReelTime: t, speed: .standard).contains(where: { $0.contains(rest[1]) }) { if first == nil { first = t }; last = t }
+        else if first != nil { break }
+        t += 0.1
+    }
+    guard let a = first, let b = last else { FileHandle.standardError.write(Data("find: the words are never up\n".utf8)); exit(1) }
+    print("\(f3(a)) \(f3(b))")
 
 default:
     usage()

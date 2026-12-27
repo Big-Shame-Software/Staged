@@ -10,7 +10,7 @@ import StageCore
 
 @MainActor enum GetMoreReelsWindow {
     private static var window: NSWindow?
-    private static var model: PackListModel?
+    private(set) static var model: PackListModel?   // read by the release checks' driver (AC5)
     private static let closer = Closer()
 
     /// The official list; in Debug builds `--pack-list <url or path>` points at another one (a local test list).
@@ -168,7 +168,7 @@ struct GetMoreReelsView: View {
     }
 }
 
-private struct PackRow: View {
+struct PackRow: View {
     let entry: PackList.Entry
     let offer: PackOffer?
     let row: PackListModel.RowState
@@ -196,11 +196,17 @@ private struct PackRow: View {
         .accessibilityIdentifier("get-more-row-\(entry.id)")
     }
 
-    private var details: String {
+    private var details: String { Self.details(entry) }
+
+    /// The row's second line: the download's size, then each length and its minutes (the release checks read it, AC5).
+    static func details(_ entry: PackList.Entry) -> String {
         let size = ByteCountFormatter.string(fromByteCount: Int64(entry.size), countStyle: .file)
-        let lengths = entry.lengths.map { "\($0.length.capitalized) \(Self.minutes($0.seconds))" }
+        let lengths = entry.lengths.map { "\($0.length.capitalized) \(minutes($0.seconds))" }
         return ([size] + lengths).joined(separator: " · ")
     }
+
+    /// The words beside the tick once a pack is in the library.
+    static func installedLabel(bundled: Bool) -> String { bundled ? "Comes with Staged" : "Installed" }
 
     static func minutes(_ s: Double) -> String { s < 60 ? "\(Int(s.rounded())) s" : "\(Int((s / 60).rounded())) min" }
 
@@ -224,7 +230,7 @@ private struct PackRow: View {
             case .update(_)?:
                 Button("Update to Version \(entry.version)", action: download).accessibilityIdentifier("get-more-download-\(entry.id)")
             case .installed(_, let bundled)?:
-                Label(bundled ? "Comes with Staged" : "Installed", systemImage: "checkmark.circle")
+                Label(Self.installedLabel(bundled: bundled), systemImage: "checkmark.circle")
                     .foregroundStyle(.secondary)
                     .accessibilityIdentifier("get-more-installed-\(entry.id)")
             case .needsNewer(let v)?:

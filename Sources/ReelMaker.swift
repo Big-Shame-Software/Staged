@@ -885,15 +885,7 @@ struct ReelMakerView: View {
         }
     }
 
-    private var checkSummary: String {
-        let p = model.problems.count, f = model.fallbacks.count, n = model.notes.count
-        if p == 0 && f == 0 && n == 0 { return model.checking ? "Checking…" : "No problems." }
-        var parts: [String] = []
-        if p > 0 { parts.append("\(p) problem\(p == 1 ? "" : "s")") }
-        if f > 0 { parts.append("\(f) word\(f == 1 ? "" : "s") replaced") }
-        if n > 0 { parts.append("\(n) note\(n == 1 ? "" : "s")") }
-        return parts.joined(separator: ", ") + (p > 0 ? ". The reel still saves; the player leaves out what a problem names." : ".")
-    }
+    private var checkSummary: String { model.checkSummary }
 }
 
 // MARK: menus
@@ -1099,3 +1091,16 @@ extension ReelMakerDocument {
     }
 }
 #endif
+
+extension ReelMakerModel {
+    /// The check's one line beside "Check" (`maker.checkSummary`); the release checks' driver reads it too (AC5).
+    var checkSummary: String {
+        let p = problems.count, f = fallbacks.count, n = notes.count
+        if p == 0 && f == 0 && n == 0 { return checking ? "Checking…" : "No problems." }
+        var parts: [String] = []
+        if p > 0 { parts.append("\(p) problem\(p == 1 ? "" : "s")") }
+        if f > 0 { parts.append("\(f) word\(f == 1 ? "" : "s") replaced") }
+        if n > 0 { parts.append("\(n) note\(n == 1 ? "" : "s")") }
+        return parts.joined(separator: ", ") + (p > 0 ? ". The reel still saves; the player leaves out what a problem names." : ".")
+    }
+}

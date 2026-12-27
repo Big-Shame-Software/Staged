@@ -11,6 +11,10 @@ import Foundation
 // paths (`treasure-island/cast/jim-hawkins`).
 
 public struct HouseScene {
+    /// The ground line an item is drawn in order of within its layer: its `y`, or the seat piece's line a reel's sitter
+    /// is sorted at (HouseDepth, FORMAT-2 §20.1).
+    static func sortY(_ it: [String: Any]) -> CGFloat { (it["_depth"] as? HouseDepth)?.y ?? num(it["y"]) ?? 0 }
+
     public static let format = "house-scene/1"
     public let id: String
     public let time: String
@@ -250,7 +254,7 @@ extension HouseScene {
         var halos: [HouseMark] = [], drawn: [HouseMark] = []
         let order = items.indices.sorted { a, b in
             let la = num(items[a]["layer"]) ?? 0, lb = num(items[b]["layer"]) ?? 0
-            return la != lb ? la < lb : num(items[a]["y"])! < num(items[b]["y"])!
+            return la != lb ? la < lb : Self.sortY(items[a]) < Self.sortY(items[b])
         }
         for i in order {
             let rr = try r(i)

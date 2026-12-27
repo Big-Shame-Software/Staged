@@ -228,7 +228,7 @@ extension HouseReel {
         let order = what.keys.sorted { a, b in
             let la = num(items[a]["layer"]) ?? 0, lb = num(items[b]["layer"]) ?? 0
             if la != lb { return la < lb }
-            let ya = num(items[a]["y"]) ?? 0, yb = num(items[b]["y"]) ?? 0
+            let ya = HouseScene.sortY(items[a]), yb = HouseScene.sortY(items[b])
             return ya != yb ? ya < yb : a < b
         }
         var boxes: [StageLayout.Box] = []

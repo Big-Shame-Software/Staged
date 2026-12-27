@@ -24,7 +24,7 @@ public final class HouseReel {
     public static let holdKeys = ["use", "hand", "glow"]
     public static let startKeys = ["on", "x"]
     public static let actionKeys = ["actor", "verb", "to", "seconds", "pose", "facing", "on", "what", "text", "offstage", "say", "caption",
-                                    "into", "from", "land", "mark", "down", "riders", "ends", "how", "depth", "surface", "start"]
+                                    "into", "from", "land", "mark", "down", "riders", "ends", "how", "depth", "surface", "start", "seat"]
     /// A scene's `marks` entry's keys (FORMAT-2 §3.6, D-0058).
     public static let markKeys = ["mark", "actor", "from", "to"]
     /// The most characters of a `rights` notice; the opening card holds this many at a 16:9 view.
@@ -66,6 +66,20 @@ public final class HouseReel {
     public static let giveReach: CGFloat = 80
     /// World units: how far a piece's ground line may be from a walk's ends for the crossing note.
     public static let onLine: CGFloat = 8
+    /// Seat points (FORMAT-2 §20, SEAT-S): how far over (or, `inside`, under) its seat piece's ground line a sitter is
+    /// sorted, and how far a seat's top may be from the sit pose's thighs before `--check` notes it.
+    static let seatDepth: CGFloat = 0.001, seatTolerance: CGFloat = 12
+
+    /// A drawing's seat `k` (from 0) placed as the scene places the piece, as a slope's line is (FORMAT-2 §20.1): the
+    /// piece's left edge at its x, its ground line at its y, scaled, mirrored across the drawing's own span when flipped
+    /// (the seat keeps its number). `hip` is where the hip goes (y: the seat's top), `feet` the line the feet rest on.
+    static func seatPoint(_ pc: PieceInfo, _ k: Int) -> (hip: CGPoint, feet: CGFloat, facesLeft: Bool, inside: Bool) {
+        let st = pc.recipe.seats![k]
+        let sp = HouseRig.span(pc.recipe, variants: pc.variant.map { [$0] } ?? [], skip: pc.skip)
+        let x = pc.x + ((pc.flip ? sp.left + sp.right - st.at.x : st.at.x) - sp.left) * pc.scale
+        func y(_ v: CGFloat) -> CGFloat { pc.y + (v - pc.recipe.ground) * pc.scale }
+        return (CGPoint(x: x, y: y(st.at.y)), y(st.feet ?? pc.recipe.ground), st.facesLeft != pc.flip, st.inside)
+    }
     /// World units: a reach that ends farther than this from where it should is noted.
     public static let reachMiss: CGFloat = 15
     /// Degrees: the most a reach leans forward. At 40 a standing actor's hand stopped about 13 units short of a prop on the
@@ -171,6 +185,9 @@ public final class HouseReel {
         /// The surface a segment is clipped at without being a swim's (a wade walking in, a swimmer going to a boat or a
         /// ladder from the water): the item is drawn above it only.
         var surface: CGFloat? = nil
+        /// Seated on a drawing's seat point (FORMAT-2 §20.1, SEAT-S): the layer and ground line the sitter is sorted at,
+        /// the seat piece's, just over it (or just under it when the seat is `inside`), so a lift never sends them behind it.
+        var depth: (layer: CGFloat, y: CGFloat)? = nil
     }
 
     /// What a flier does in one segment (FORMAT-2 §15.2, M6): a move eases in and out (cosine) and tilts by `tilt`
@@ -522,6 +539,9 @@ public final class HouseReel {
                 items[a.index]["holds"] = h.holds                       // nil removes it
             }
             if let k = lastSeg(a.segs, t), let l = a.segs[k].layer { items[a.index]["layer"] = Double(l) }
+            if let k = lastSeg(a.segs, t), let d = a.segs[k].depth {
+                items[a.index]["layer"] = Double(d.layer); items[a.index]["_depth"] = HouseDepth(y: d.y)
+            }
             if marked(p, ai, t) { items[a.index]["_horns"] = HouseHornsOn() }
             // a flier (M6): its tilt, its LANDED look once down, and the height the frame is laid out for
             if let ly = a.layoutY {
@@ -1632,7 +1652,7 @@ extension HouseReel {
                 if let sv = s["shots"] { shots(sv, into: &plan, scene: sl, pieces: infos) }
                 plan.pieceSources = keptSources
                 plan.pieceGrounds = keptWork.map { num($0["y"]) ?? 0 }
-                plan.pieceSeats = infos.map(\.seatLike)
+                plan.pieceSeats = infos.map(\.isSeat)
                 plan.road = road
                 return plan
             } catch { problem("\(sl): \(error); the scene is left out"); return nil }
@@ -1973,6 +1993,13 @@ extension HouseReel {
                     guard let s = v as? String else { problem("\(label): \"\(key)\" must be \(key == "on" ? "\"ground\" or a piece's id" : "a piece's id"); it is ignored"); continue }
                     if key == "on" { act.on = s } else { act.what = s }
                 }
+                // a seat number on a drawing with seats (FORMAT-2 §20.3); its range is checked against the drawing when played
+                if let sv = d["seat"] {
+                    if resolved != "sit" { problem("\(label): \"seat\" is for sit; it is ignored") }
+                    else if act.on == nil || act.on == "ground" { problem("\(label): \"seat\" needs an \"on\" naming a piece with seats; it is ignored") }
+                    else if let k = num(sv), !isBool(sv), k == k.rounded(), k >= 1, k <= CGFloat(HouseSeat.maxSeats) { act.seat = Int(k) }
+                    else { problem("\(label): seat must be a whole number from 1 to the drawing's seat count; it is ignored") }
+                }
                 if resolved == "give", let v = d["to"] {
                     if let s = v as? String { act.giveTo = s } else { problem("\(label): a give's \"to\" must be an actor's name; it is ignored") }
                 }
@@ -2149,6 +2176,7 @@ extension HouseReel {
         var pose: ActorPose? = nil
         var to: CGPoint? = nil      // a walk's end
         var on: String? = nil       // a sit's seat
+        var seat: Int? = nil        // a sit's seat number on a drawing with seats (FORMAT-2 §20.3), from 1 as written
         var what: String? = nil     // a take's prop
         var giveTo: String? = nil   // a give's receiver
         var balloon: [HouseText.Piece] = []     // what is said or thought (say, think), or rides on the action, from its start
@@ -2208,6 +2236,8 @@ extension HouseReel {
         var glow: Bool
         var width: CGFloat          // the drawing's width in world units
         var seatLike: Bool          // an interiors or prop drawing: a seat, and a thing to take
+        /// A seat for `sit on`: `seatLike`, or any drawing with a `seats` block (FORMAT-2 §20.2), whatever its source or kind.
+        var isSeat: Bool { seatLike || recipe.seats != nil }
         var skipAll: [Int]          // every build piece: what hides it
         var scale: CGFloat
         var grip: CGPoint?          // where its grip lies, in world units: the grip part's middle, or a fifth up from the foot
@@ -2227,7 +2257,11 @@ extension HouseReel {
     }
 
     /// A sitter's hold on a seat: from the start of its sit until it next moves.
-    struct Claim { var seat: Int, t0: Double, n: Int, release = Double.infinity }
+    struct Claim {
+        var seat: Int, t0: Double, n: Int, release = Double.infinity
+        /// The seat number asked for on a drawing with seats (from 0), or nil for the first free one.
+        var want: Int? = nil
+    }
 
     struct Played {
         var segs: [[Seg]], holdsAt: [[(t: Double, holds: [String: Any]?)]], overlays: [[Overlay]]
@@ -2247,6 +2281,8 @@ extension HouseReel {
         let acts: [[Act]]
         var excluded = Set<String>()
         var second = Set<String>()
+        /// From the last pass 2: the seat (from 0) each sit on a drawing with seats was given, by action key (SEAT-S).
+        var slots: [String: Int] = [:]
         /// From the last pass 2: the gives that stayed gestures (by action key), and what each actor was handed, when.
         var gestured = Set<String>()
         var received: [Int: [Received]] = [:]
@@ -2627,6 +2663,9 @@ extension HouseReel {
             var t = 0.0, pos = a.start, flip = false, walked: CGFloat = 0
             var shown: ActorPose? = nil, held: ActorPose? = nil
             var moved = false, afterWalk = false, seated = false
+            // on a drawing's seat point (SEAT-S): the spot, and the depth the sitter is sorted at while there (seated, or
+            // standing up on the seat's feet line before walking away)
+            var seatHold: (spot: CGPoint, layer: CGFloat, y: CGFloat)? = nil
             // the hand that holds something: what it starts with, its takes, its gives that the last pass 2 let through,
             // and what it was handed then (applied from its first action that starts after the hand-over)
             var holding: HouseSide? = nil
@@ -2653,7 +2692,9 @@ extension HouseReel {
                 return (start, start + min(length, end - start))
             }
             func still(_ t0: Double, _ t1: Double, at p: CGPoint, _ f: Bool, from: ActorPose?, to: ActorPose?, window w: (Double, Double), reach: (from: Double, to: Double)? = nil, reachPose: HousePose? = nil) {
-                b.segs.append(Seg(t0: t0, t1: t1, from: p, to: p, walk: false, dist0: walked, length: 0, flip: f, pose: to, poseFrom: from, e0: w.0, e1: w.1, reach: reach, reachPose: reachPose))
+                var s = Seg(t0: t0, t1: t1, from: p, to: p, walk: false, dist0: walked, length: 0, flip: f, pose: to, poseFrom: from, e0: w.0, e1: w.1, reach: reach, reachPose: reachPose)
+                if let h = seatHold, h.spot == p { s.depth = (h.layer, h.y) }
+                b.segs.append(s)
             }
             func crossing(_ from: CGPoint, _ to: CGPoint, _ n: Int) {
                 guard !animal else { return }
@@ -3080,17 +3121,55 @@ extension HouseReel {
                     afterWalk = false; moved = true
 
                 case "sit":
-                    var spot = pos, spotFlip = act.face ?? flip, seat: Int? = nil
+                    var spot = pos, spotFlip = act.face ?? flip, seat: Int? = nil, want: Int? = nil
+                    var hold: (spot: CGPoint, layer: CGFloat, y: CGFloat)? = nil
                     if let on = act.on, on != "ground" {
                         if animal { b.problems.append("\(lbl(n)): an animal sits where it is; \"on\" is ignored") }
                         else {
-                            guard let pi = pieceByID[on] else { b.problems.append("\(lbl(n)): on names \(on), which is not a piece in this scene; it is left out"); continue }
-                            let pc = pieces[pi]
-                            guard pc.seatLike else {
-                                b.problems.append("\(lbl(n)): on names \(on), which is not a seat (only interiors drawings, and props that are not cast, settings or animals, are); it is left out"); continue
+                            guard let pi = pieceByID[on] else {
+                                if let vi = vehicleIndex(on) {
+                                    // a sitter in something that drives (FORMAT-2 §20.4, §20.6): not yet
+                                    b.problems.append("\(lbl(n)): on names \(on), a vehicle actor (\(actors[vi].use)); sitting on a vehicle that moves isn't supported yet (place it as a piece to sit on it, or board it); it is left out"); continue
+                                }
+                                b.problems.append("\(lbl(n)): on names \(on), which is not a piece in this scene; it is left out"); continue
                             }
-                            spotFlip = act.face ?? pc.flip
-                            spot = CGPoint(x: pc.x + pc.width / 2 - (spotFlip ? a.hipR : a.hipL), y: pc.y + (second.contains(key(a, n)) ? 25 : 0))
+                            let pc = pieces[pi]
+                            guard pc.isSeat else {
+                                b.problems.append("\(lbl(n)): on names \(on), which is not a seat (only interiors drawings, props that are not cast, settings or animals, and drawings with seats, are); it is left out"); continue
+                            }
+                            if let pts = pc.recipe.seats {
+                                // the drawing's seat points (FORMAT-2 §20.2): the one pass 2 gave, else the one asked for, else seat 1
+                                if let k = act.seat {
+                                    if k <= pts.count { want = k - 1 }
+                                    else { b.problems.append("\(lbl(n)): seat \(k) is not a seat of \(on) (\(pc.use) has \(pts.count)); it is ignored") }
+                                }
+                                let k = key(a, n)
+                                // already seated on this piece and no seat named: keep the seat they are in (the open
+                                // claim's), so a second sit there stays put and the build loop settles
+                                let kept = act.seat == nil ? b.claims.last { $0.release == .infinity && $0.seat == pi }.flatMap { slots[key(a, $0.n)] } : nil
+                                let slot = kept ?? slots[k] ?? want ?? 0
+                                if second.contains(k) {
+                                    // every seat taken: on the ground in front, as today
+                                    spotFlip = act.face ?? pc.flip
+                                    spot = CGPoint(x: pc.x + pc.width / 2 - (spotFlip ? a.hipR : a.hipL), y: pc.y + 25)
+                                } else {
+                                    let pt = HouseReel.seatPoint(pc, slot)
+                                    spotFlip = act.face ?? pt.facesLeft
+                                    spot = CGPoint(x: pt.hip.x - (spotFlip ? a.hipR : a.hipL), y: pt.feet)
+                                    hold = (spot, pc.layer, pc.y + (pt.inside ? -HouseReel.seatDepth : HouseReel.seatDepth))
+                                    // the seat's top against the sit pose's thighs (§20.4), when the sit pose is the one drawn
+                                    if act.pose == nil, let th = HouseCoast.thighHeight(a.recipe, variants: a.variants) {
+                                        let off = (pt.feet - th * a.scale) - pt.hip.y
+                                        if abs(off) > HouseReel.seatTolerance {
+                                            b.notes.append("note: \(lbl(n)): seat \(slot + 1) of \(on) (\(pc.use)) is \(g1(abs(off))) units \(off > 0 ? "above" : "below") where the sit pose puts \(a.name)'s thighs")
+                                        }
+                                    }
+                                }
+                            } else {
+                                if let k = act.seat { b.problems.append("\(lbl(n)): seat \(k) names a seat of \(on), but \(pc.use) has no seats; it is ignored") }
+                                spotFlip = act.face ?? pc.flip
+                                spot = CGPoint(x: pc.x + pc.width / 2 - (spotFlip ? a.hipR : a.hipL), y: pc.y + (second.contains(key(a, n)) ? 25 : 0))
+                            }
                             seat = pi
                         }
                     }
@@ -3109,10 +3188,11 @@ extension HouseReel {
                     let sameSeat = !walking && seat != nil && b.claims.contains { $0.release == .infinity && $0.seat == seat! }
                     if !sameSeat {
                         unseat(t)
-                        if let s = seat { b.claims.append(Claim(seat: s, t0: t, n: n)) }
+                        if let s = seat { b.claims.append(Claim(seat: s, t0: t, n: n, want: want)) }
                     }
                     var c = t
                     if su > 0 { let up = carried(shown); still(c, c + su, at: pos, flip, from: shown, to: up, window: (c, c + su)); c += su; shown = up }
+                    seatHold = hold
                     if walking { walkSeg(c, c + walkLen, to: spot, face: nil, n); c += walkLen }
                     flip = spotFlip; pos = spot
                     let once = t == 0 && !moved && !walking         // a sit in effect at time 0 is there at once
@@ -3225,6 +3305,7 @@ extension HouseReel {
             var gestured = Set<String>()
             var received: [Int: [Received]] = [:]
             var second = Set<String>()
+            var slots: [String: Int] = [:]
             var excluded = Set<String>()
             var excludedProblems: [String: String] = [:]
             var holdsAt: [[(t: Double, holds: [String: Any]?)]]
@@ -3239,12 +3320,26 @@ extension HouseReel {
             var claims: [(ai: Int, c: Claim)] = []
             for (ai, b) in built.enumerated() { for c in b.claims { claims.append((ai, c)) } }
             claims.sort { ($0.c.t0, actors[$0.ai].name, $0.c.n) < ($1.c.t0, actors[$1.ai].name, $1.c.n) }
-            var holders: [(ai: Int, c: Claim)] = []
+            var holders: [(ai: Int, c: Claim, slot: Int?)] = []
             for e in claims {
-                if let h = holders.first(where: { $0.ai != e.ai && $0.c.seat == e.c.seat && $0.c.t0 <= e.c.t0 && e.c.t0 < $0.c.release }) {
+                let live = holders.filter { $0.ai != e.ai && $0.c.seat == e.c.seat && $0.c.t0 <= e.c.t0 && e.c.t0 < $0.c.release }
+                if let count = pieces[e.c.seat].recipe.seats?.count {
+                    // a drawing with seats (FORMAT-2 §20.2): the seat asked for, else the first free one in number order
+                    let k = key(actors[e.ai], e.c.n), taken = Set(live.compactMap(\.slot))
+                    let slot = e.c.want.flatMap { taken.contains($0) ? nil : $0 } ?? (0..<count).first { !taken.contains($0) }
+                    if let s = slot {
+                        if let w = e.c.want, w != s, let h = live.first(where: { $0.slot == w }) {
+                            res.notes.append("note: \(label(actors[e.ai], e.c.n)): seat \(w + 1) of \(pieces[e.c.seat].label) is taken by \(actors[h.ai].name); sits in seat \(s + 1)")
+                        }
+                        res.slots[k] = s; holders.append((e.ai, e.c, s))
+                    } else {
+                        res.second.insert(k)
+                        res.notes.append("note: \(label(actors[e.ai], e.c.n)): every seat of \(pieces[e.c.seat].label) is taken (by \(live.map { actors[$0.ai].name }.joined(separator: ", "))); sits on the ground in front of it")
+                    }
+                } else if let h = live.first {
                     res.second.insert(key(actors[e.ai], e.c.n))
                     res.notes.append("note: \(label(actors[e.ai], e.c.n)): seat \(pieces[e.c.seat].label) is taken by \(actors[h.ai].name); sits on the ground in front of it")
-                } else { holders.append(e) }
+                } else { holders.append((e.ai, e.c, nil)) }
             }
             // what is held, in time order of the takes' and gives' midpoints, ties by actor name then action
             enum Kind { case take(Int), give(Int, Double, Double) }
@@ -3385,8 +3480,8 @@ extension HouseReel {
                 for (k, v) in res.excludedProblems { excludedProblems[k] = v }
                 excluded.formUnion(res.excluded)
                 let nextFaces = faceTargets(built)
-                steady = fresh.isEmpty && res.second == second && nextFaces == faces && res.gestured == gestured && res.received == received
-                second = res.second; faces = nextFaces; gestured = res.gestured; received = res.received
+                steady = fresh.isEmpty && res.second == second && res.slots == slots && nextFaces == faces && res.gestured == gestured && res.received == received
+                second = res.second; slots = res.slots; faces = nextFaces; gestured = res.gestured; received = res.received
                 if steady { break }
             }
             if !steady {

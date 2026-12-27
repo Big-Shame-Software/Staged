@@ -2224,3 +2224,40 @@ Made by: lead (Staged Coding, chunk OR1), from the PM's brief (`OR1-BRIEF.md`)
 - With the fix, cold: `open: the window isn't up, so it is opened`, then `picture: draw house frames 2026 px wide`.
 - See the OR1 hand-back for the gate, check R and the full runs.
 
+
+## D-0089 — `sit on` at a drawing's seat points: hips at `at`, feet at `feet`, the next free seat, and `seat <n>` (SEAT-S)
+
+Date: 2026-12-27
+Status: Implemented
+Approval: Agent-selected, not user-approved
+Made by: lead (Staged Coding, chunk SEAT-S), from the PM's brief (`SEAT-S-BRIEF.md`), SEAT1's proposal §1 and §3, and FORMAT-2 §20 (HouseStyle D-0172, SEAT-H)
+
+**Decision:**
+- **The block.** `HouseRecipe` reads an optional `seats` list (`HouseSeat`, FORMAT-2 §20.1) on any kind, strictly: 1 to 8 objects of `at`, `face`, `feet` and `inside`, every point on the canvas, `feet` never above `at`, `inside` a real true or false. Anything else refuses the drawing, and `--check` says `the drawing <use> is refused: bad seat <n> …`. `face: front` is refused with its own line: `front is not supported yet (it waits for a front-facing seated pose)` (FP1).
+- **Placement.** A seat is placed as a slope's line is (`HouseCoast.line`): the drawing's own span's left edge at the piece's `x`, its ground at the piece's `y`, scaled, mirrored when flipped (the numbers stay on the same seats). The hip goes at `at`'s x; the actor's ground line goes at `feet` (the drawing's ground when missing). The house `sit` pose is not bent.
+- **Facing.** The seat's `face`, flipped with the piece, unless the action says `facing`.
+- **Depth.** While a sitter is at their seat spot (seated, and standing up there before they walk off), their segments carry the seat piece's layer and a sort line `seatDepth` (0.001) below or above the piece's ground line (`inside` or not). `frameItems` hands it to HouseScene as `_depth`, a `HouseDepth` value no scene file can write, and HouseScene and StageLayout sort by it in place of `y`. A sitter on a drawing with no seats gets none, so nothing old changes.
+- **Which seat.** Pass 2 gives each sit on a drawing with seats a seat, in the sits' time order (ties by actor name, as before): the `seat` asked for when free, else the first free seat in number order (with a note when a named seat was taken), else the floor 25 in front with a note naming every sitter. The seats each sit got are part of the steady-state test of the build loop. A sit with no `seat` by someone already seated on that piece keeps the seat they are in (the open claim's), so sitting again stays put and the loop settles (the independent review found it flipping between seats without this).
+- **`seat`.** A new action key on `sit`, a whole number from 1 to 8 when read; the drawing's count is checked when played. `--check` reports it with no `on` or `on: ground`, on another verb, out of range, or on a piece without seats, and the sit plays as if it had none (§20.3).
+- **A seat is a seat.** `PieceInfo.isSeat` is `seatLike` or a `seats` block. It is used for `sit on` and the reel maker's "Go to" list (`pieceSeats`) only; `take` and the walk-through note keep `seatLike`, so a lifeboat with seats can be sat in but not picked up.
+- **Drive.** A `sit` names a piece, and pieces never drive, so a seated-on piece can't be driven. The one way to aim a sit at something that drives is to name a vehicle actor: that is now reported (`on names <x>, a vehicle actor …; sitting on a vehicle that moves isn't supported yet …; it is left out`), where before it said only that it is not a piece. FORMAT-2 §20.4's literal check (a `drive` of a seated-on piece) can't arise in Staged.
+- **The height note.** For a sit in the house `sit` pose, `--check` notes a seat whose top is more than 12 units from where the pose puts the thighs (`feet` less `HouseCoast.thighHeight` times the actor's scale), §20.4.
+- **`StageRender --moves`.** `StageMove` gains an optional `keys`, printed after `spec` only when set. `sit` has `["on", "seat"]`. The format stays `stagerender-moves/1`: HouseStyle's reader (`adapt/moves.py`) reads only `move`. Other moves don't list their keys yet.
+
+**Why:** SR1 found people seated in midair or on nothing. The owner approved seat points (SEAT1, 2026-12-27). This chunk is Staged's half; HouseStyle writes the format and the points (SEAT-H).
+
+**Alternatives:**
+- Raising the sitter's layer to sort them over the seat: that would also draw them over a desk standing in front of the chair. A sort line at the piece's ground keeps the desk in front.
+- A named seat that is taken going to the floor: FORMAT-2 §20.3 says the next free seat.
+- Making seats-block pieces `seatLike`: that would let a lifeboat be taken and add walk-through notes for vehicles.
+- Listing every move's keys in `--moves` now: more than this chunk needs, and a guess for many moves.
+
+**Consequences:**
+- A sitter walking to a raised seat rises along the walk (the walk eases y from the floor to the `feet` line), and walking off sinks back the same way; during that walk they sort by their own feet.
+- On HouseStyle's real points, Staged notes three seats a little past 12 (the Ruler's seat 13, the horsehair sofa 13.5 for a grown-up and 15 to 25 for smaller people, the ship bunk's upper seat 14.5). They are notes, not problems.
+- `take` of a piece someone sits on is not checked (as before).
+
+**Verified:**
+- `HouseSeatTests` (18 tests, among them a second sit on seat 2 that stays there, which fails with the fix switched off, and a scaled, flipped throne): the block and its refusals, the `face: front` line in `--check`, hips and feet where they should be (measured from the rig's hip), flipped seats, `facing`, the Ruler's step and depth, three inside a boat, the dangling upper bunk, a chair behind a desk, next free seat, a taken named seat, a seat freed by standing, the `seat` problems, a sit on a vehicle, the height note, and a piece with no seats unchanged. `StageMovesTests` checks `sit`'s keys.
+- HouseStyle's real catalogue (read only): every drawing SEAT-H gave seats loads, and a scratch reel of the six SEAT1 scenes checks with no problems (deck `seat-s-sit-2026-12-27`).
+- Parity and the gate: see the SEAT-S hand-back.

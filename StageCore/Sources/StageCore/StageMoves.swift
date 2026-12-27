@@ -15,6 +15,13 @@ public struct StageMove: Equatable, Sendable {
     public let kinds: [String]
     /// Where FORMAT-2 describes it.
     public let spec: String
+    /// The action keys of the move's own that people and ReelBacklot most need to know, when listed (SEAT-S: `sit`'s
+    /// `on` and `seat`, FORMAT-2 §20.3); empty for a move whose keys aren't listed here yet. The check doesn't read it.
+    public var keys: [String] = []
+
+    public init(move: String, family: Family, kinds: [String], spec: String, keys: [String] = []) {
+        self.move = move; self.family = family; self.kinds = kinds; self.spec = spec; self.keys = keys
+    }
 }
 
 extension StageKit {
@@ -26,7 +33,7 @@ extension StageKit {
         // the 0.1.0 verbs, in knownVerbs' order (the typo match takes the first nearest)
         StageMove(move: "walk", family: .everyReel, kinds: ["person", "animal"], spec: "FORMAT-2 §4.7"),
         StageMove(move: "enter", family: .everyReel, kinds: ["person", "animal"], spec: "FORMAT-2 §4.7"),
-        StageMove(move: "sit", family: .everyReel, kinds: ["person", "animal"], spec: "FORMAT-2 §4.1"),
+        StageMove(move: "sit", family: .everyReel, kinds: ["person", "animal"], spec: "FORMAT-2 §4.1", keys: ["on", "seat"]),
         StageMove(move: "eat", family: .everyReel, kinds: ["person"], spec: "FORMAT-2 §4.7"),
         StageMove(move: "stand", family: .everyReel, kinds: ["person", "animal", "still", "flier"], spec: "FORMAT-2 §4.1"),
         StageMove(move: "use", family: .everyReel, kinds: ["person"], spec: "FORMAT-2 §4.7"),
@@ -68,7 +75,7 @@ extension StageKit {
     public static let movesFormat = "stagerender-moves/1"
 
     /// `StageRender --moves`: `{"format": "stagerender-moves/1", "moves": [{"move", "kinds", "spec"}, …]}`, in the
-    /// list's order, ending in a newline.
+    /// list's order, ending in a newline. A move with `keys` lists them too (`"keys": [...]`, after `spec`).
     public static func movesJSON() -> String {
         func q(_ s: String) -> String {
             // the words, kinds and specs are plain text with no quote, backslash or control character; JSON-escape anyway
@@ -78,7 +85,8 @@ extension StageKit {
             return json.utf16.map { $0 < 0x80 ? String(UnicodeScalar(UInt8($0))) : String(format: "\\u%04x", $0) }.joined()
         }
         let rows = allMoves.map { m in
-            "    {\"move\": \(q(m.move)), \"kinds\": [\(m.kinds.map(q).joined(separator: ", "))], \"spec\": \(q(m.spec))}"
+            "    {\"move\": \(q(m.move)), \"kinds\": [\(m.kinds.map(q).joined(separator: ", "))], \"spec\": \(q(m.spec))"
+                + (m.keys.isEmpty ? "" : ", \"keys\": [\(m.keys.map(q).joined(separator: ", "))]") + "}"
         }
         return "{\"format\": \(q(movesFormat)),\n \"moves\": [\n" + rows.joined(separator: ",\n") + "\n ]}\n"
     }

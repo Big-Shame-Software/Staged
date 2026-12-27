@@ -94,3 +94,7 @@ public enum HouseHorns {
 
 /// An item's horns showing now (HouseReel to HouseScene): a value no scene or reel file can write.
 struct HouseHornsOn {}
+
+/// The ground line an item is sorted at when it isn't its `y` (HouseReel to HouseScene): a sitter on a drawing's seat
+/// point is sorted at its seat piece's line (FORMAT-2 §20.1, SEAT-S). A value no scene or reel file can write.
+struct HouseDepth { var y: CGFloat }

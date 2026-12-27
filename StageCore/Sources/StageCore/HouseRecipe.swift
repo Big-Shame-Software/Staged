@@ -244,6 +244,55 @@ public struct HouseVehicleSpec: Equatable {
     public var driverWindow: String? { driver ?? windows.first?.name }
 }
 
+/// One seat point (FORMAT-2 §20.1, SEAT-S): where a sitter's hip goes (`at`, canvas units, y the seat's top), which way
+/// they face as drawn, the line their feet rest on, and whether they sit inside the piece (its front hides their legs).
+public struct HouseSeat: Equatable {
+    public static let maxSeats = 8
+    public var at: CGPoint
+    /// True when the sitter faces left as drawn; the default faces right.
+    public var facesLeft = false
+    /// The canvas y the feet rest on; nil: the drawing's ground.
+    public var feet: CGFloat? = nil
+    public var inside = false
+
+    /// Reads a `seats` block strictly (§20.1): 1 to 8 objects of `at`, `face`, `feet` and `inside`, inside the canvas,
+    /// the feet never above the seat. `face: front` waits for a front-facing seated pose (FP1).
+    static func seats(json v: Any, canvas: CGSize) throws -> [HouseSeat] {
+        guard let list = v as? [Any], (1...maxSeats).contains(list.count) else { throw HouseRecipeError.bad("seats: a list of 1 to \(maxSeats) seats") }
+        func coord(_ x: Any?, _ at: String) throws -> CGFloat {
+            guard let n = x as? NSNumber, CFGetTypeID(n) != CFBooleanGetTypeID(), n.doubleValue.isFinite else { throw HouseRecipeError.bad(at) }
+            return CGFloat(n.doubleValue)
+        }
+        return try list.enumerated().map { i, e in
+            let at = "seat \(i + 1)"
+            guard let d = e as? [String: Any] else { throw HouseRecipeError.bad("\(at): not an object") }
+            for k in d.keys.sorted() where !["at", "face", "feet", "inside"].contains(k) { throw HouseRecipeError.bad("\(at) \(k): only at, face, feet and inside") }
+            guard let a = d["at"] as? [Any], a.count == 2 else { throw HouseRecipeError.bad("\(at) at: two numbers [x, y]") }
+            let p = CGPoint(x: try coord(a[0], "\(at) at"), y: try coord(a[1], "\(at) at"))
+            guard p.x >= 0, p.x <= canvas.width, p.y >= 0, p.y <= canvas.height else { throw HouseRecipeError.bad("\(at) at: outside the canvas") }
+            var s = HouseSeat(at: p)
+            if let f = d["face"] {
+                if let fs = f as? String, fs == "front" {
+                    throw HouseRecipeError.bad("\(at) face: front is not supported yet (it waits for a front-facing seated pose); use left or right")
+                }
+                guard let fs = f as? String, ["left", "right"].contains(fs) else { throw HouseRecipeError.bad("\(at) face: left or right") }
+                s.facesLeft = fs == "left"
+            }
+            if let fv = d["feet"] {
+                let y = try coord(fv, "\(at) feet")
+                guard y >= 0, y <= canvas.height else { throw HouseRecipeError.bad("\(at) feet: outside the canvas") }
+                guard y >= p.y else { throw HouseRecipeError.bad("\(at) feet: above the seat (a smaller y than at's)") }
+                s.feet = y
+            }
+            if let iv = d["inside"] {
+                guard isBool(iv), let b = iv as? Bool else { throw HouseRecipeError.bad("\(at) inside: true or false") }
+                s.inside = b
+            }
+            return s
+        }
+    }
+}
+
 public struct HouseRecipe {
     public static let format = "house-recipe/1"
     /// Bounds on a recipe from outside the app, so one can't stall a frame.
@@ -274,6 +323,9 @@ public struct HouseRecipe {
     public let slope: [CGPoint]?
     /// Sign boards (FORMAT-2 §17.1, SG1, D-0072): where a reel's words go. Read on any kind; nil when it has none.
     public let signBoards: [HouseSignBoard]?
+    /// Seat points (FORMAT-2 §20.1, SEAT-S): where a `sit on` puts its sitters, numbered from 1 in the order written.
+    /// Read on any kind; nil when the drawing has none.
+    public let seats: [HouseSeat]?
 
     public var isVehicle: Bool { kind == "vehicle" }
     /// Whether the drawing can `drive`: a vehicle that rolls, or one that doesn't say how it moves but has wheels.
@@ -386,6 +438,7 @@ public struct HouseRecipe {
         } else { slope = nil }
         let cv2 = canvas
         if let sg = o["sign"] { signBoards = try HouseSign.boards(json: sg, canvas: cv2) } else { signBoards = nil }
+        if let sv = o["seats"] { seats = try HouseSeat.seats(json: sv, canvas: cv2) } else { seats = nil }
     }
 }
 

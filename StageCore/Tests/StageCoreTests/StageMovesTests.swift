@@ -34,8 +34,14 @@ final class StageMovesTests: XCTestCase {
         let word = try NSRegularExpression(pattern: "^[a-z][a-z-]*$")
         var words: [String] = []
         for m in moves {
-            XCTAssertEqual(Set(m.keys), ["move", "kinds", "spec"])
             let w = try XCTUnwrap(m["move"] as? String)
+            // `keys` is optional, listed where a move's own keys are (SEAT-S: sit's on and seat), and only action keys
+            XCTAssertEqual(Set(m.keys).subtracting(["keys"]), ["move", "kinds", "spec"], w)
+            if let ks = m["keys"] {
+                let list = try XCTUnwrap(ks as? [String], w)
+                XCTAssertFalse(list.isEmpty, w)
+                XCTAssertTrue(Set(list).isSubset(of: HouseReel.actionKeys), "\(w): \(list)")
+            }
             XCTAssertNotNil(word.firstMatch(in: w, range: NSRange(w.startIndex..., in: w)), "\(w) is a plain word")
             let kinds = try XCTUnwrap(m["kinds"] as? [String], w)
             XCTAssertFalse(kinds.isEmpty, w)
@@ -46,6 +52,8 @@ final class StageMovesTests: XCTestCase {
         XCTAssertEqual(words.count, Set(words).count, "no duplicates")
         XCTAssertEqual(words, StageKit.allMoves.map(\.move), "the order Staged declares them in")
         XCTAssertEqual(StageKit.movesJSON(), text, "the same every time")
+        // a sit's seat number (FORMAT-2 §20.3) is on the one list
+        XCTAssertEqual(moves.first { $0["move"] as? String == "sit" }?["keys"] as? [String], ["on", "seat"])
     }
 
     // MARK: parity with the checker

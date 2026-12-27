@@ -24,7 +24,11 @@
 //                --rms-max B --max-mean M --max-over32 P [--bar-inset K] [--still-at S]
 //       an exported video against its reel (check 10, AC4; Exports.swift)
 //   ReleaseCheck web <page.html> <reel> <pack> --catalogue <dir> [--require notice|chapters]... [--break card|chapter|speed|about]
+//                [--shot <png>]
 //       an exported web page, run by WebKit off the screen (check 11, AC4; Exports.swift)
+//   ReleaseCheck release-ui <Staged.app> <reel> --home <dir> --shots <dir> [--app-log <file>] [--break about|panel|speed|step|grant]
+//       the Release build's real menus through Accessibility (AC6, ReleaseUI.swift): About, Export Video's save panel
+//       (cancelled), Reading Speed's tick, Step Through Words; exit 3 ("not run") without the Accessibility grant
 // Exit 0 on a pass, 1 on a fail, 2 on a usage error.
 import Foundation
 import CoreGraphics
@@ -33,7 +37,7 @@ import StageCore
 
 let args = CommandLine.arguments
 func usage() -> Never {
-    FileHandle.standardError.write(Data("usage: ReleaseCheck probe|step|marked|reel-time|compare|catalogue|get-more|find|video|web … (see the source)\n".utf8)); exit(2)
+    FileHandle.standardError.write(Data("usage: ReleaseCheck probe|step|marked|reel-time|compare|catalogue|get-more|find|video|web|release-ui … (see the source)\n".utf8)); exit(2)
 }
 func verdict(_ name: String, _ problems: [String], pass: String) -> Never {
     if problems.isEmpty { print("\(name): PASS: \(pass)"); exit(0) }
@@ -356,6 +360,9 @@ case "video":
 
 case "web":
     runWeb(rest)
+
+case "release-ui":
+    runReleaseUI(rest)
 
 default:
     usage()

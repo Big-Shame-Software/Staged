@@ -798,8 +798,8 @@ Closed: `release-checks.sh --only 12` and `--only 13` (D-0085). Check 12 downloa
 Check 13 from RM7's recipe (`--maker-new`, `--maker-add`, `--maker-save-as`, "No problems.", `StageRender --check`, reopened in the player); check 12 from P5's (`--get-more-download ethan-frome --hide-bundled ethan-frome --store <scratch>`, installed folder byte-identical to HouseStyle's). Against a local `--pack-list` in routine runs; against the real list only with `--network`, once per release.
 Source: AUTOCHECK-RESEARCH.md (AC5); AC1, D-0081
 
-## [task] ac6-release-layer-deck: The Release build's menus by System Events, and one deck for the owner (AC6) {area: Release, tags: release, checks, opened: 2026-12-26}
-A System Events script for the Release copy's About panel and menus (File ▸ Export Video…, Playback ▸ Reading Speed), which needs a one-time Accessibility grant from the owner; and `release-checks.sh --deck`, a Lightbox deck of every still and window shot the run took, so the owner looks once. Then the docs: `docs/manual-checks.md` and Help say which parts the machine does (docs last, after AC6).
+## [x] ac6-release-layer-deck: The Release build's menus by Accessibility, and one deck for the owner (AC6) {area: Release, tags: release, checks, opened: 2026-12-26, status: done, closed: 2026-12-27}
+Closed: `release-checks.sh --release-ui` (check R, D-0087) drives the Release check copy's real menus through Accessibility (`ReleaseCheck release-ui`, a Swift AX driver, not System Events: no Automation prompt): About's version, File ▸ Export Video…'s save panel and its defaults, then Cancel; Playback ▸ Reading Speed's tick; Step Through Words stopping at the first words. Without the Accessibility grant it is "not run" and asks nothing. `--deck` writes one Lightbox deck of every still and window shot into HouseStyle's `lightbox-decks/release-checks-<date>/`. The last line counts machine done, owner glance pending and not run. Checks 3, 4 and 8 (AC2's tests) now run in the runner too. Found: `open-reel-at-launch-no-window` (fix chunk OR1), `step-cue-hidden-from-accessibility`. Still to do, after the code is accepted (R11): `docs/manual-checks.md` and Help say which parts the machine does.
 Source: AUTOCHECK-RESEARCH.md (AC6); AC1, D-0081
 
 ## [idea] isolated-appkit-keys: `--isolated` can't stop AppKit's own keys from the open and save panels {area: App, tags: debug, release, checks, opened: 2026-12-26}
@@ -829,8 +829,9 @@ Source: AC3, D-0082
 Source: AC3's report
 
 
-## [bug] release-checks-pgrep-self: The runner's refusal matches any command line that mentions a gate or Staged {area: Release, tags: release, checks, opened: 2026-12-26}
-`release-checks.sh` refuses with `pgrep -f "scripts/gate.sh"` and `pgrep -f "Staged.app/Contents/MacOS/Staged"`, which match any process whose arguments hold that text: another session's shell that waits for the gate to end made the runner refuse with "a gate is running" while no gate ran. It only ever refuses (the safe side), but it can hold the checks up for as long as such a loop runs. Match the process itself instead (for example the gate's own `bash` with `pgrep -lf` filtered to `^[0-9]+ /bin/bash .*scripts/gate.sh`, or the Staged executables by `pgrep -x Staged`).
+## [x] release-checks-pgrep-self: The runner's refusal matched any command line that mentions a gate or Staged {area: Release, tags: release, checks, opened: 2026-12-26, status: done, closed: 2026-12-27}
+Closed in AC6: the gate is matched as its own shell's first argument (`pgrep -f '^[^ ]*/?(ba|z)?sh [^ ]*scripts/gate\.sh( |$)'`) and the app by its process name (`pgrep -x Staged`). Tried against sample command lines: `/bin/bash scripts/gate.sh`, `bash ./scripts/gate.sh` and a gate with arguments match; a `zsh -c "while pgrep -f scripts/gate.sh …"` wait loop, `grep scripts/gate.sh` and `gate.sh.bak` don't. Left: a gate started from a folder whose path has a space, or with shell flags (`bash -x scripts/gate.sh`), isn't seen (the owner's checksums still guard the run).
+`release-checks.sh` refused with `pgrep -f "scripts/gate.sh"` and `pgrep -f "Staged.app/Contents/MacOS/Staged"`, which match any process whose arguments hold that text: another session's shell that waits for the gate to end made the runner refuse with "a gate is running" while no gate ran. It only ever refused (the safe side), but it could hold the checks up for as long as such a loop ran.
 Source: AC5's runs
 
 ## [x] get-more-download-flash: After a download installs, its row offers Download again for a moment {area: App, tags: packs, get-more, opened: 2026-12-26, status: done, closed: 2026-12-26}
@@ -858,3 +859,17 @@ Source: RB3-S brief, RB3A hand-back (HouseStyle D-0169)
 ## [idea] house-leave-window: House reels play `leave` and `window` (FORMAT-2 §4.2, §4.3) {area: Engine, tags: house, motion, opened: 2026-12-27}
 FORMAT-2 §4 describes `leave` (out of a door) and `window` (at a window), but a house reel's check walks them or reads them as typos, so they aren't in `StageKit.allMoves`. When one is built it goes in the list first, and `StageRender --moves` tells HouseStyle. Related: `stg-house-spots` (the door and window places).
 Source: RB3-S (D-0086)
+
+## [bug] open-reel-at-launch-no-window: Opening a reel while Staged isn't running shows no window {area: App, tags: player, launch, opened: 2026-12-27}
+Double-clicking a reel in Finder (or `open -a Staged x.reel`) with Staged not running starts the app, makes it frontmost with its menu bar, loads the reel into the player, and shows **no window**: Accessibility lists 0 windows and the window server 4 unnamed ones, none on screen. Nothing is logged after the reel loads (a Debug log ends at `open: open "Plan 9 from Outer Space · Trailer" with 2 scenes, 77.70 s; …`, and no `picture: draw` line follows). Launched with no file it shows All Reels; with the app already running, the same reel opens in the player at once. Seen on check copies of the Release and Debug builds and of the installed build, each on a fresh check domain (a new person's first double-click). Found by AC6's check R, which names it and then opens the reel into a running copy instead. Not fixed: the PM's fix chunk OR1, before 1.1.0.
+Likely cause (read, not tested): one `Window("Staged", id: "main")` scene, `applicationShouldOpenUntitledFile` false, and `AppDelegate.application(_:open:)` handing the file to `openAnyFile`, which sets the player's reel and `onShelf = false` but never opens the scene's window; SwiftUI doesn't open a `Window` scene at launch when the launch brings files to open.
+Source: AC6, check R; hand-back 2026-12-27-AC6
+
+## [idea] step-cue-hidden-from-accessibility: The "Space ▸" cue is hidden from Accessibility {area: App, tags: player, accessibility, opened: 2026-12-27}
+The step-through cue has `.accessibilityHidden(true)` (and an identifier, `stepThrough.cue`, that nothing can then find), so VoiceOver never says that the player is waiting for Space. AC6's check R reads the sign that goes with it instead: the Playback menu's first item reads "Next Words" exactly while the player holds. Worth deciding whether a VoiceOver user should hear the hold (an accessibility label, or an announcement when it holds).
+Source: AC6, check R
+
+
+## [idea] release-checks-display-sleep: A run on an idle Mac fails when the display sleeps {area: Release, tags: release, checks, opened: 2026-12-27}
+In AC6's third full run the display turned off (25-minute display sleep, nobody at the Mac) during check 11. The Plan 9 page "painted no frames" and timed out, and Street Scene's page export didn't finish in 300 s (22 s in the run before). Rerun under `caffeinate -du`, check 11 passed. Worth having: the runner holds the display awake for its own run (`caffeinate -d -w $$`) and says so, or refuses to start when the display is asleep or the screen is locked.
+Source: AC6's full runs

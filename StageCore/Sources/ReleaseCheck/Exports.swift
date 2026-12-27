@@ -130,7 +130,7 @@ func runVideo(_ args: [String]) -> Never {
 /// (the runner's proofs that each can fail). Nothing is sent anywhere: the page is loaded from its file.
 func runWeb(_ args: [String]) -> Never {
     var rest = args
-    let catalogue = take("--catalogue", &rest), spoil = take("--break", &rest)
+    let catalogue = take("--catalogue", &rest), spoil = take("--break", &rest), shot = take("--shot", &rest)
     var required = Set<String>()
     while let r = take("--require", &rest) { required.insert(r) }
     guard rest.count == 3 else { usage() }
@@ -144,7 +144,7 @@ func runWeb(_ args: [String]) -> Never {
     let card = wordSpans(total: min(tl.total, 30)).first
     let checker = WebCheck(page: page, starts: (0..<tl.count).map { tl.start(of: $0) }, card: card?.words ?? [],
                            cardAt: card.map { ($0.from + $0.to) / 2 } ?? 0, notice: notice, credit: credit, spoil: spoil,
-                           required: required)
+                           required: required, shot: shot)
     let app = NSApplication.shared
     app.setActivationPolicy(.prohibited)
     _ = checker
@@ -162,10 +162,12 @@ func squeezed(_ s: String) -> String { s.unicodeScalars.filter { CharacterSet.al
 final class WebCheck: NSObject, WKNavigationDelegate {
     let web: WKWebView, window: NSWindow
     let starts: [Double], card: [String], cardAt: Double, notice: String?, credit: String, spoil: String?, required: Set<String>
+    let shot: String?
 
-    init(page: URL, starts: [Double], card: [String], cardAt: Double, notice: String?, credit: String, spoil: String?, required: Set<String>) {
+    init(page: URL, starts: [Double], card: [String], cardAt: Double, notice: String?, credit: String, spoil: String?, required: Set<String>,
+         shot: String? = nil) {
         self.starts = starts; self.card = card; self.cardAt = cardAt; self.notice = notice; self.credit = credit; self.spoil = spoil
-        self.required = required
+        self.required = required; self.shot = shot
         // nothing kept between pages or runs (the page's own storage, caches)
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .nonPersistent()
@@ -221,6 +223,12 @@ final class WebCheck: NSObject, WKNavigationDelegate {
         else if !missing.isEmpty { p.append("the opening card at \(String(format: "%.1f", cardAt)) s lacks: " + missing.map { "\"\($0.prefix(40))\"" }.joined(separator: ", ")) }
         if let n = notice, !shown.contains(squeezed(n)) { p.append("the rights notice is not on the opening card") }
         if notice == nil && required.contains("notice") { p.append("the reel has no rights notice to look for") }
+        // the page as it shows the card, for the owner's deck (AC6): WebKit's own snapshot of the 1280 × 900 view
+        if let shot {
+            if let img = try? await web.takeSnapshot(configuration: nil), let cg = img.cgImage(forProposedRect: nil, context: nil, hints: nil) {
+                savePNG(cg, shot)
+            } else { p.append("no snapshot of the page could be taken") }
+        }
         said.append("the opening card's words\(notice == nil ? " (the reel has no rights notice)" : " and the rights notice") at \(String(format: "%.1f", cardAt)) s")
 
         // 2. the Chapter menu: one entry per scene, and choosing one moves the time to its start

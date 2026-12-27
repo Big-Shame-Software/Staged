@@ -2154,3 +2154,43 @@ Made by: lead (Staged Coding, chunk RB3-S), from the PM's brief (`RB3-S-BRIEF.md
 - `StageMovesTests` (7): the shape and plain ASCII; every listed word read as written by a real `HouseReel.check`; over 80 candidate words (the verb table, the maker's menus, HouseStyle's list, every verb in a bundled or test reel, near misses), the check accepts as written exactly the listed ones; the old lists unchanged in order; the six HouseStyle words not read as written; `StageRender --moves` exit 0 with stdout equal to the list, `--moves extra` exit 2.
 - HouseStyle's `adapt/moves.probe` on the release StageRender, read only and under `LANG=C`: "25 moves from `StageRender --moves`", source stagerender.
 - An independent review (Sonnet, read-only): no regression found; its four small findings were fixed (a dictionary lookup, ASCII-only JSON, a test that pinned HouseStyle's list dropped) or answered (the CLI test ran, not skipped).
+
+## D-0087 — The Release layer: the Release check copy's real menus through Accessibility, and one Lightbox deck (AC6)
+
+Date: 2026-12-27
+Status: Implemented
+Approval: User-approved (works, 2026-12-27): built, the gate passes, and R and --deck ran in full runs with isolation proved (Verified)
+Made by: lead (Staged Coding, chunk AC6), from the PM's brief (`AC6-BRIEF.md`) and `AUTOCHECK-RESEARCH.md`
+
+**Decision:** `scripts/release-checks.sh` gains check **R** (`--release-ui` runs it alone), `--deck`, checks 3, 4 and 8, and a last line that counts.
+- **R drives the Release product, not the Debug one.** The Release build made by `xcodebuild -configuration Release` into scratch is copied with the check bundle id and ad hoc signed, as before. Then `ReleaseCheck release-ui`, a Swift Accessibility driver (`ReleaseUI.swift`), opens it with `open`, as Finder does, and presses its real menu items. It reads About's "Version V (B)" against the copy's Info.plist. It chooses File ▸ Export Video… and reads the save panel's name, Length, Size and Sound from their ids (`video.*`); then it presses Cancel and checks that no window opened. It chooses Playback ▸ Reading Speed ▸ Slower, checks that the tick moved from Standard, and puts it back. It turns on Step Through Words, presses the player's `transport.play`, and waits until the player holds at the first words. Window shots come from `screencapture -l` of the window number.
+- **Swift Accessibility, not System Events.** AppleScript to System Events needs an Automation grant as well, and that asks with a prompt. `AXIsProcessTrustedWithOptions` with the prompt off asks nothing. Without the Accessibility grant, R opens nothing and is reported "not run", with the one-time grant named (System Settings ▸ Privacy & Security ▸ Accessibility ▸ the app found up the parent chain). Shots likewise use `CGPreflightScreenCaptureAccess`, never the request.
+- **The Release copy's store is redirected with `CFFIXED_USER_HOME`.** Release has no `--store`, and `PackStore.applicationSupportRoot()` has no bundle id in its path, so a plain Release copy would open the owner's `Application Support/Staged`. With CoreFoundation's fixed home set to a scratch folder, the copy's Application Support and caches go there. Its preferences don't: cfprefsd keeps them in the check domain, which the Debug copies share. So the runner clears the check domain and the copy's saved state right after R; AC6's first full run failed checks 1, 2, 9, 12 and 13 on R's Step Through Words before that. The runner's before-and-after checksums prove the owner's files are untouched.
+- **The cold open is named, not failed.** Opening a reel while the app isn't running shows no window (BACKLOG `open-reel-at-launch-no-window`; the PM's fix chunk OR1). R tries it first and writes the result into its evidence. Then it launches with no file and opens the reel into the running copy (the PM's call).
+- **The "Space ▸" cue is hidden from Accessibility**, so R reads the sign that goes with it: the Playback menu's first item reads "Next Words" exactly while `player.held`. The window shot shows the cue itself (BACKLOG `step-cue-hidden-from-accessibility`).
+- **Checks 3, 4 and 8** run AC2's StageCore tests by class (`swift test --filter 'ReleaseCheck(3|4|8)'`), so each has its own result. When R passed in the same run, 8's "the menu itself, once" is done.
+- **`--deck`** (`scripts/release-deck.py`) writes one Lightbox deck of every still and window shot into HouseStyle's `lightbox-decks/release-checks-<date>[-n]/`. It never writes into an existing folder and never removes one. There is one accept-change question per picture, asking what the research's "Still a person" column leaves the owner, with StageRender's still beside a window shot where the check compared one. The exported video is in it too, for the listen. The report links the deck and ticks nothing.
+- **The last line** counts checks 1 to 15 and R in four piles: machine done, owner glance pending, not run and failed. `results.json` lists each pile.
+- `RELEASE_CHECKS_BREAK=R-about|R-panel|R-speed|R-step` breaks one step on purpose; `R-grant` takes the missing-grant path.
+- The runner's refusals match the gate's own shell and `pgrep -x Staged`, not any command line that mentions them (BACKLOG `release-checks-pgrep-self`). Not seen: a gate run from a path with a space or with shell flags.
+- `--debug` is refused up front when a Debug check would run; `results.json` lists each pile as a JSON list (`[]` when empty); the isolation-fail path prints the same count line, marked as not counting (from the review).
+- The `web` verb's `--shot` saves WebKit's own picture of the page at the opening card, for the deck.
+
+**Why:** the brief asks for the real menus of the Release build, one grant and never a prompt, one deck for the owner's look, and a report that says what the machine did and what it didn't. Driving from outside is the only way to reach Release's menus without compiling hooks into it (the research's AC7 option, held back).
+**Alternatives:**
+- AppleScript to System Events: a second grant, with a prompt.
+- XCUITest: a new target and a signed runner.
+- A Check build configuration with hooks (AC7): risks shipping a hook.
+- Leaving the store unredirected and running R on a scratch user: heavier, and the owner's grants don't follow.
+- Failing R on the cold open: the PM chose to name it.
+**Consequences:**
+- R needs the Accessibility grant (and Screen Recording for its shots) for the app that runs the script; this Mac has both for the app that ran AC6.
+- R takes the front for about half a minute, so run it on a quiet Mac, as the other checks.
+- 3, 4 and 8 add a `swift test` to each full run.
+- No app code changed; `check-product.sh`'s guard is unchanged (no new hook strings).
+**Verified:**
+- `scripts/gate.sh` on the final tree: 768 passed, 0 failed; parity 744 of 744; BUILD SUCCEEDED; check-export PASS; Help current; gate: PASS.
+- The final full run (scratch Release build, the worktree's Debug build, `--deck`): every check passed. Last line: `of 16 (checks 1 to 15 and R): machine done 4 (7 4 8 12), owner glance pending 12 (R 3 1 2 5 14 6 9 15 10 11 13), not run 0`. Isolation pass. The deck `release-checks-2026-12-27-4` has 29 questions and passes Lightbox's `deck.py validate`.
+- R: About "Version 1.0.0 (3)"; the save panel trailer, 1080p (1920 × 1080), Sound on, cancelled; Reading Speed Standard → Slower and back; Play held at the first words ("Next Words"), with the cue in the window shot. Each of `RELEASE_CHECKS_BREAK=R-about|R-panel|R-speed|R-step` fails R with what it saw; `R-grant` reports "not run: needs the one-time Accessibility grant: … ▸ Claude".
+- The owner's four checksums were identical before and after every run (13 runner runs and both gates).
+- An independent review (Sonnet, read-only): pass with minor findings, fixed (JSON lists, `--debug` refused up front, the deck's order and intro, the count line on the isolation-fail path, a wait before the domain reset, the person text without shots, the not-run line) or answered (no Files and Folders prompt was seen in any run).

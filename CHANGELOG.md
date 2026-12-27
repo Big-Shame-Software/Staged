@@ -54,6 +54,7 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 - Help: **Making a reel** now describes `rights`, `marks`, `sign`, `head`, `coast` and `fly`, which its reference had been missing. A check in the gate fails if Help is ever out of date again.
 - The player stops at the end of a reel. It holds the last frame, the time reads the reel's length and the button says Play, even when the window isn't being drawn. Before, it could go on saying it was playing after the reel was done. Play at the end starts the reel again from the beginning, as before (D-0071).
 - A reel saved as a web page draws its words black, as the player does. They were dark plum on the page.
+- Opening a reel or a reel pack while Staged isn't running, by double-clicking it in Finder, shows Staged's window with that reel again. Since the reel maker, Staged started but showed no window at all (D-0088).
 - In **File ▸ Get More Reels…**, a reel that has just downloaded goes from **Checking…** straight to **Installed**. Its row briefly offered **Download** again first, and a click then started a second download.
 
 ### Known issues

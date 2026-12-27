@@ -301,9 +301,31 @@ func handleDrop(_ providers: [NSItemProvider], _ p: Player, _ source: String = "
 /// A file from Finder, the Dock, a drop or Open: a reel pack is added to the library; a reel opens in the player,
 /// which is then shown (unless it would not open: its message shows over the library).
 func openAnyFile(_ url: URL, _ p: Player, _ source: String) {
+    MainWindow.showIfNeeded()
     if isReelPack(url) { library.add(url); return }
     p.openFile(url, source)
     if p.message == nil { p.onShelf = false }
+}
+
+/// The one window, opened when a file arrives and it isn't up (OR1). A file given at launch (a Finder double-click with
+/// Staged not running) reaches the reel maker's document controller (RM1), and SwiftUI then opens no window of its
+/// own: the reel reached the player, but nothing showed it. The open action is SwiftUI's, kept by ReelCommands.
+enum MainWindow {
+    static var open: OpenWindowAction?
+
+    static func showIfNeeded(tries: Int = 40) {
+        DispatchQueue.main.async {
+            if let w = player.window, w.isVisible { return }
+            guard let open else {
+                // at launch the menus (and so the action) may not be made yet: try again shortly, for at most 2 s
+                if tries > 0 { DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { showIfNeeded(tries: tries - 1) } }
+                else { debugLog("open: no window and no way to open one") }
+                return
+            }
+            debugLog("open: the window isn't up, so it is opened")
+            open(id: "main")
+        }
+    }
 }
 
 /// The owner's own reel type (declared in project.yml); a plain staging `.json` opens too.
@@ -332,8 +354,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 /// File ▸ Open… (⌘O), Open Recent and Clear Opened List. Recents are the system's own list (NSDocumentController).
 struct ReelCommands: Commands {
     @ObservedObject var player: Player
+    @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
+        // kept for a file that arrives with no window up (OR1, MainWindow)
+        let _ = { MainWindow.open = openWindow }()
         CommandGroup(replacing: .newItem) {
             // the reel maker (RM1, D-0061): a document window for a house reel
             Button("New Reel") { ReelMakerCommands.newReel() }

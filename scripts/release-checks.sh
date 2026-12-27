@@ -29,7 +29,8 @@
 #  13  the reel maker: a new reel, Robin added, a say "Good morning.", saved in scratch; the check says "No problems.",
 #      StageRender --check says ok, the file has Robin and the say, and the player plays it with that balloon (AC5).
 #   3, 4, 8  AC2's StageCore tests (the opening card, Credits, the reading-speed maths), run here by `swift test`;
-#   R  the Release layer (AC6, D-0087): the Release check copy, opened with a reel and no Debug hooks, driven through its
+#   R  the Release layer (AC6, D-0087): the Release check copy opened cold on a reel, as a Finder double-click opens it,
+#      must show the player's window in 15 s (OR1, D-0088); then, opened with a reel and no Debug hooks, driven through its
 #      real menus by Accessibility (ReleaseCheck release-ui): About's version, File ▸ Export Video…'s save panel (then
 #      Cancel), Playback ▸ Reading Speed's tick, Step Through Words stopping at the first words. It needs the one-time
 #      Accessibility grant for the app running this script; without it R is "not run", never passed, and nothing asks.

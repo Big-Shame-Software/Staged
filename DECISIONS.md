@@ -2158,7 +2158,7 @@ Made by: lead (Staged Coding, chunk RB3-S), from the PM's brief (`RB3-S-BRIEF.md
 ## D-0087 — The Release layer: the Release check copy's real menus through Accessibility, and one Lightbox deck (AC6)
 
 Date: 2026-12-27
-Status: Implemented
+Status: Implemented (its "cold open is named, not failed" part superseded by D-0088)
 Approval: User-approved (works, 2026-12-27): built, the gate passes, and R and --deck ran in full runs with isolation proved (Verified)
 Made by: lead (Staged Coding, chunk AC6), from the PM's brief (`AC6-BRIEF.md`) and `AUTOCHECK-RESEARCH.md`
 
@@ -2194,3 +2194,33 @@ Made by: lead (Staged Coding, chunk AC6), from the PM's brief (`AC6-BRIEF.md`) a
 - R: About "Version 1.0.0 (3)"; the save panel trailer, 1080p (1920 × 1080), Sound on, cancelled; Reading Speed Standard → Slower and back; Play held at the first words ("Next Words"), with the cue in the window shot. Each of `RELEASE_CHECKS_BREAK=R-about|R-panel|R-speed|R-step` fails R with what it saw; `R-grant` reports "not run: needs the one-time Accessibility grant: … ▸ Claude".
 - The owner's four checksums were identical before and after every run (13 runner runs and both gates).
 - An independent review (Sonnet, read-only): pass with minor findings, fixed (JSON lists, `--debug` refused up front, the deck's order and intro, the count line on the isolation-fail path, a wait before the domain reset, the person text without shots, the not-run line) or answered (no Files and Folders prompt was seen in any run).
+
+## D-0088 — A file opened at launch opens the window itself, and check R fails a cold open with no window (OR1)
+
+Date: 2026-12-27
+Status: Implemented
+Approval: Agent-selected, not user-approved
+Made by: lead (Staged Coding, chunk OR1), from the PM's brief (`OR1-BRIEF.md`)
+
+**Decision:**
+- **The cause.** RM1 (`6a82132`) made `ReelDocumentController` the shared document controller (`StagedApp.init`, `_ = ReelDocumentController()`), with a document class for the reel type. Since then a file given at launch (a Finder double-click with Staged not running) reaches its `openDocument(withContentsOf:display:)`, not `AppDelegate.application(_:open:)`. The override sends it to the player through `openAnyFile` and hands back no document, and SwiftUI opens no window of its own. The reel loaded, and nothing showed it.
+- **The fix.** `openAnyFile` calls `MainWindow.showIfNeeded()` first. When the player's window isn't up and visible, it opens the `Window("Staged", id: "main")` scene with SwiftUI's own `openWindow` action, which `ReelCommands` keeps from its environment. The commands exist from launch, before any window. Until the action is there it tries again every 50 ms, for at most 2 s. The document controller keeps its role: the reel maker's opens still go to the maker, and every other open to the player.
+- **Check R fails a cold open.** `ReleaseCheck release-ui` opens the Release copy cold on Plan 9's trailer first. If no window titled with a reel (not "All Reels", not "Staged") shows in 15 s, R fails. Before, it was a named finding (D-0087).
+
+**Why:** The window has to show for the open from Finder, the most common way a person opens a reel. Opening the window where every file arrives covers a reel and a pack, at launch and later, the same way. A window that is already up is left alone.
+
+**Alternatives:**
+- `.defaultLaunchBehavior(.presented)` on the scene. Tried, built and run: still no window.
+- Giving the document controller a document class only while the maker asks for an open. That would also change how maker windows restore, Save As and New Reel, for a bug outside them.
+- Taking the controller out. That shows the window, which confirmed the cause, but it removes the reel maker's documents.
+- Finding the Window menu's "Staged" item and pressing it. That leans on how SwiftUI builds its menus.
+
+**Consequences:**
+- A file opened while the app runs with its window closed now opens the window too. Not tried, before or after the fix.
+- `MainWindow.open` holds an action from the commands' environment. If a later SwiftUI stops building commands at launch, the fallback logs `open: no window and no way to open one`, and check R fails.
+
+**Verified:**
+- Bisect by building Debug, each on a check copy (`open -n -a <copy> <trailer.reel>`, scratch store, `--isolated` where the tree has it). `6a82132^`: the window drew. `6a82132`: no `picture: draw` line. Today's tree without the `_ = ReelDocumentController()` line: the window drew.
+- With the fix, cold: `open: the window isn't up, so it is opened`, then `picture: draw house frames 2026 px wide`.
+- See the OR1 hand-back for the gate, check R and the full runs.
+

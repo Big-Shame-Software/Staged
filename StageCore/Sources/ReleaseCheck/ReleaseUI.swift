@@ -89,8 +89,8 @@ func runReleaseUI(_ args: [String]) -> Never {
     else { verdict("release-ui", ["cannot read \(appPath)/Contents/Info.plist"], pass: "") }
 
     // 2. the check copy, opened as Finder opens it (LaunchServices, `open`), with no Debug hooks. First as a person's
-    // double-click on a reel does with Staged not running; that shows no window (BACKLOG open-reel-at-launch-no-window,
-    // fix chunk OR1), so it is named here, not failed. Then launched with no file, and the reel opened into it.
+    // double-click on a reel does with Staged not running: the player's window must show that reel in 15 s, or R fails
+    // (OR1; before its fix no window showed at all). Then launched with no file, and the reel opened into it.
     FileManager.default.createFile(atPath: logPath, contents: nil)
     let appURL = URL(fileURLWithPath: appPath).standardizedFileURL
     let bundleID = info["CFBundleIdentifier"] as? String ?? ""
@@ -119,9 +119,11 @@ func runReleaseUI(_ args: [String]) -> Never {
     // 2a. the cold open: the reel given at launch
     if !launch([reel], fresh: true) { verdict("release-ui", ["open could not start the Release copy with the reel"], pass: "") }
     if let a = waitFor(20, running) {
-        let shown = waitFor(15, { axWindows(a.processIdentifier).isEmpty ? nil : axWindows(a.processIdentifier).map(axTitle) })
-        if let shown { said.append("opened cold with the reel, it showed \(shown)") }
-        else { said.append("finding (not failed; BACKLOG open-reel-at-launch-no-window, OR1): opened cold with the reel, the copy showed no window in 15 s") }
+        // the player's window is titled with the reel's title (Plan 9's trailer: "Plan 9 from Outer Space · Trailer");
+        // the library's is "All Reels", and a window with no reel is "Staged"
+        let shown = waitFor(15, { axWindows(a.processIdentifier).map(axTitle).first(where: { !["", "Staged", "All Reels"].contains($0) }) })
+        if let shown { said.append("opened cold with the reel, it showed \"\(shown)\"") }
+        else { problems.append("opened cold with the reel, the copy showed no player window in 15 s (windows: \(axWindows(a.processIdentifier).map(axTitle)))") }
         quit(a)
     } else { problems.append("the copy didn't start when opened with the reel") }
 

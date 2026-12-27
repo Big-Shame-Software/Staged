@@ -53,6 +53,7 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 - Help: **Making a reel** now describes `rights`, `marks`, `sign`, `head`, `coast` and `fly`, which its reference had been missing. A check in the gate fails if Help is ever out of date again.
 - The player stops at the end of a reel. It holds the last frame, the time reads the reel's length and the button says Play, even when the window isn't being drawn. Before, it could go on saying it was playing after the reel was done. Play at the end starts the reel again from the beginning, as before (D-0071).
 - A reel saved as a web page draws its words black, as the player does. They were dark plum on the page.
+- In **File ▸ Get More Reels…**, a reel that has just downloaded goes from **Checking…** straight to **Installed**. Its row briefly offered **Download** again first, and a click then started a second download.
 
 ### Known issues
 - In the reel maker, a camera's `fit` list and `pad`, and cuts between shots, are still written in the reel's text. House reels have no way to pause someone who is sitting, so the timeline won't put a wait before a seated person's next action; lengthen the sit instead. `StageRender --check` on the command line doesn't find house stock for a reel with no `catalogue` field.

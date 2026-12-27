@@ -1,5 +1,6 @@
 import XCTest
 import CryptoKit
+import Combine
 @testable import StageCore
 
 /// The download engine: the archive checks, the unpack, the install, the transport on file: URLs, and the model.
@@ -637,6 +638,44 @@ final class PackDownloadTests: XCTestCase {
         await waitFor("offer") { m.offers["plan-9"] == .installed(version: 1, bundled: false) }
         XCTAssertEqual(m.rows["plan-9"], .idle)
         m.download("plan-9")          // not on offer any more
+        XCTAssertEqual(m.rows["plan-9"], .idle)
+    }
+
+    /// GM1 (`get-more-download-flash`): once a download has installed, the row goes from downloading to Installed
+    /// without ever offering Download in between, and no second download can start while the offers are recomputed.
+    @MainActor func testInstalledRowNeverOffersDownloadAgain() async throws {
+        let zip = try ditto(ReelPackTests.plan9)
+        let e = entry(for: zip)
+        let router = Router(list: try write(listData(e), as: "packs.json"), zip: zip)
+        let installed = LockedInt()
+        let root = try tempFolder().appendingPathComponent("Staged")
+        let m = PackListModel(listURL: URL(string: "https://example.com/packs.json")!, transport: router, appVersion: "1.0", allowLocal: true,
+                              makeStore: { try PackStore(root: root) }, onInstalled: { _ in installed.bump() })
+        m.windowOpened()
+        await waitFor("loaded") { m.state == .loaded }
+        // What the row would draw after each change: an idle row draws its offer.
+        var drawn: [String] = []
+        var secondTries = 0
+        let watch = m.$rows.sink { rows in
+            let row = rows["plan-9"] ?? .idle
+            if row == .idle, case .download? = m.offers["plan-9"] { drawn.append("Download") }
+            else if row == .idle, case .update? = m.offers["plan-9"] { drawn.append("Update") }
+            else { drawn.append("\(row)") }
+        }
+        m.download("plan-9")
+        drawn.removeAll()             // the "Download" before the click is right; only what follows counts
+        // Keep clicking until it's installed: none of these may start a second download.
+        while installed.value == 0 {
+            m.download("plan-9"); secondTries += 1
+            try await Task.sleep(nanoseconds: 1_000_000)
+            if secondTries > 20_000 { XCTFail("never installed"); break }
+        }
+        await waitFor("offer") { m.offers["plan-9"] == .installed(version: 1, bundled: false) }
+        watch.cancel()
+        XCTAssertFalse(drawn.contains("Download") || drawn.contains("Update"),
+                       "the row offered the pack again after it installed: \(drawn)")
+        XCTAssertEqual(router.zipCalls, 1, "a second download started")
+        XCTAssertEqual(installed.value, 1)
         XCTAssertEqual(m.rows["plan-9"], .idle)
     }
 

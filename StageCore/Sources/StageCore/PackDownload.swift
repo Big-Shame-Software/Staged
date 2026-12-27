@@ -710,16 +710,18 @@ public enum PackDownload {
             catch is CancellationError { failure = .cancelled }
             catch { failure = .transport((error as NSError).localizedDescription) }
             guard let self else { return }
-            if self.stopping[id]?.token == token { self.stopping[id] = nil }
-            let current = self.downloads[id]?.token == token
-            if current { self.downloads[id] = nil }
             if let result {
-                if current { self.rows[id] = .idle }
+                // Stays "Checking…", and stays the running download, until the offers know it's installed (GM1):
+                // an idle row with the old offer would show Download again and let a second download start.
+                if self.downloads[id]?.token == token { self.rows[id] = .installing }
                 await self.recomputeOffers()
+                if self.downloads[id]?.token == token { self.downloads[id] = nil; self.rows[id] = .idle }
                 self.onInstalled(result)
-            } else if current {
+            } else if self.downloads[id]?.token == token {
+                self.downloads[id] = nil
                 if let failure, failure != .cancelled { self.rows[id] = .failed(failure.message) } else { self.rows[id] = .idle }
             }
+            if self.stopping[id]?.token == token { self.stopping[id] = nil }
         }
         downloads[id] = (token, task)
     }

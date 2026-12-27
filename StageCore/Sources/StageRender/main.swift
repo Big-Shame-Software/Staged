@@ -11,6 +11,13 @@ if args.count == 2 && args[1] == "--reference" {
     print(StageReference.markdown(), terminator: "")
     exit(0)
 }
+// --moves: every move --check accepts as written, as stagerender-moves/1 JSON (RB3-S, D-0086), read by HouseStyle's
+// adaptation engine and ReelBacklot. Nothing else goes on stdout.
+if args.count >= 2 && args[1] == "--moves" {
+    guard args.count == 2 else { fail2("usage: StageRender --moves") }
+    print(StageKit.movesJSON(), terminator: "")
+    exit(0)
+}
 // Reel packs (FORMAT-2 §13, D-0043). `--check <pack>` runs the pack checks; `--root <folder>` names a pack store (there is
 // no default: tests and scripts always name one) and, with `--check`, also checks for stock clashes against it.
 func fail2(_ s: String) -> Never { FileHandle.standardError.write(Data("StageRender: \(s)\n".utf8)); exit(2) }
@@ -283,7 +290,7 @@ if tOverride != nil && samples > 0 {
     exit(2)
 }
 guard rest.count == 2 else {
-    FileHandle.standardError.write(Data("usage: StageRender <staging.json> <outdir> [--clock S] [--samples N] [--width W] [--t S] | StageRender --check <reel> | StageRender --check <pack> [--root <folder>] | StageRender --pack-install <pack> --root <folder> | StageRender --pack-remove <id> --root <folder> | StageRender --pack-list --root <folder> | StageRender --reference | StageRender --cast-sheet <dir>\n".utf8))
+    FileHandle.standardError.write(Data("usage: StageRender <staging.json> <outdir> [--clock S] [--samples N] [--width W] [--t S] | StageRender --check <reel> | StageRender --check <pack> [--root <folder>] | StageRender --pack-install <pack> --root <folder> | StageRender --pack-remove <id> --root <folder> | StageRender --pack-list --root <folder> | StageRender --reference | StageRender --moves | StageRender --cast-sheet <dir>\n".utf8))
     exit(2)
 }
 if width != nil && !HouseReel.peekIsHouseReel(rest[0]) {

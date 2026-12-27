@@ -90,7 +90,7 @@ public final class HouseReel {
 
     /// The vehicle words (FORMAT-2 §4.5, M3, D-0055), read as written and never by typo: a vehicle drives, stops and
     /// parks; a person boards and alights.
-    public static let vehicleVerbs = ["drive", "stop", "park"], riderVerbs = ["board", "alight"]
+    public static let vehicleVerbs = StageKit.moveWords(.vehicle), riderVerbs = StageKit.moveWords(.rider)   // from StageKit.allMoves
     /// Seconds a rider takes at the door, getting in at the end of a board and out at the start of an alight.
     public static let doorSeconds = 0.4
     /// Seconds a drive takes to speed up and to slow down, or a third of the drive if that is less.
@@ -117,10 +117,10 @@ public final class HouseReel {
 
     /// The climbing word (FORMAT-2 §14.1, M5, D-0056), read as written and never by typo. staging/1 keeps reading
     /// `climb` as a walk.
-    static func isClimb(_ verb: String) -> Bool { verb.lowercased().trimmingCharacters(in: .whitespaces) == "climb" }
+    static func isClimb(_ verb: String) -> Bool { StageKit.houseMove(verb)?.family == .climb }
 
     /// The flying word (FORMAT-2 §15.2, M6, D-0057), read as written and never by typo.
-    static func isFly(_ verb: String) -> Bool { verb.lowercased().trimmingCharacters(in: .whitespaces) == "fly" }
+    static func isFly(_ verb: String) -> Bool { StageKit.houseMove(verb)?.family == .fly }
     /// Degrees a flier tilts into its travel at most, and the hover's height (world units) and time (seconds).
     public static let flyTilt: CGFloat = 6, hoverHeight: CGFloat = 3, hoverSeconds = 2.0
     /// World units past a picture's edge that a fly off it ends, beyond the drawing's own size.
@@ -1746,7 +1746,7 @@ extension HouseReel {
                 for k in d.keys.sorted() where !HouseReel.actionKeys.contains(k) { problem("\(label): \"\(k)\" is not used here; it is ignored") }
                 guard let verb = d["verb"] as? String else { problem("\(label): needs a verb; it is left out"); continue }
                 let word = verb.lowercased().trimmingCharacters(in: .whitespaces)
-                let textVerb = word == "say" || word == "think"         // read here, so staging/1's verb table is untouched
+                let textVerb = StageKit.houseMove(word)?.family == .text  // read here, so staging/1's verb table is untouched
                 let carVerb = HouseReel.vehicleVerbs.contains(word) || HouseReel.riderVerbs.contains(word)
                 let climbVerb = HouseReel.isClimb(word)
                 let flyVerb = HouseReel.isFly(word)
@@ -1767,7 +1767,8 @@ extension HouseReel {
                     guard let fs = f as? String, ["left", "right"].contains(fs) else { problem("\(label): facing must be left or right; it is left out"); continue }
                     face = fs == "left"
                 }
-                let (resolved, how) = textVerb || carVerb || climbVerb || flyVerb || coastVerb || waterVerb ? (word, "as written") : StagePlay.resolveVerb(verb)
+                // as written: any word in StageKit.allMoves (a 0.1.0 verb comes back from resolveVerb as written too)
+                let (resolved, how) = StageKit.houseMove(word) != nil ? (word, "as written") : StagePlay.resolveVerb(verb)
                 if how != "as written" { fallback("fallback: verb \(verb) -> \(resolved) (\(how); scene \(scene))") }
                 var act = Act(n: i + 1, verb: resolved, secs: secs, face: face)
                 if textVerb {

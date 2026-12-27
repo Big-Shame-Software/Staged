@@ -849,3 +849,12 @@ Source: AC4 hand-back
 ## [idea] release-checks-shared-lock-wait: Parallel sessions' release-checks runs collide on the one lock and the one-Staged rule {area: Release, tags: release, checks, opened: 2026-12-26}
 AC4, AC5 and LR1 each drive the check copy, and the runner (rightly) refuses while any Staged runs or another run holds the lock. Sessions wait by polling. A `--wait` flag that waits for the lock and a quiet minute would save each session its own loop; never a flag that skips the refusal.
 Source: AC4 hand-back
+
+## [x] rb3s-stagerender-moves: StageRender lists the moves it knows {area: Engine, tags: cli, house, opened: 2026-12-27, status: done, closed: 2026-12-27}
+`StageKit.allMoves` is the one list of moves the check reads as written (25), and `StageRender --moves` prints it as `stagerender-moves/1` for HouseStyle's adaptation engine and ReelBacklot. HouseStyle's fallback has six more words that aren't moves Staged reads: leave, window, carry, put (not played yet; `house-carry-put`), pan (a shot) and land (a fly field).
+Closed: RB3-S, D-0086; pending the PM's review.
+Source: RB3-S brief, RB3A hand-back (HouseStyle D-0169)
+
+## [idea] house-leave-window: House reels play `leave` and `window` (FORMAT-2 §4.2, §4.3) {area: Engine, tags: house, motion, opened: 2026-12-27}
+FORMAT-2 §4 describes `leave` (out of a door) and `window` (at a window), but a house reel's check walks them or reads them as typos, so they aren't in `StageKit.allMoves`. When one is built it goes in the list first, and `StageRender --moves` tells HouseStyle. Related: `stg-house-spots` (the door and window places).
+Source: RB3-S (D-0086)

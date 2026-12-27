@@ -148,7 +148,7 @@ extension ReelDraft {
     static func waitHoldsPose(_ kind: TimelineRow.Kind) -> Bool { kind != .vehicle && kind != .still }
     static let waitKeys: Set<String> = ["actor", "verb", "seconds", "pose", "facing"]
     static let plainWaitKeys: Set<String> = ["actor", "verb", "seconds"]
-    static let textVerbs: Set<String> = ["say", "think"]
+    static let textVerbs = Set(StageKit.moveWords(.text))     // say, think
 
     /// Scene i's timeline, from its text (the rows, in the scene's actor order, then offstage voices; each action's
     /// words) and from `reel`, the check's drawing of it (`drawn` is the scene's place among the drawn scenes), for the

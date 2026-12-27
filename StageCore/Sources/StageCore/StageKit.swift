@@ -73,7 +73,8 @@ public enum StageKit {
         "fight": "fight", "brawl": "fight", "hit": "fight", "punch": "fight", "struggle": "fight", "wrestle": "fight",
         "build": "build", "construct": "build", "frame": "build", "wag": "wag",
     ]
-    public static let knownVerbs = ["walk", "enter", "sit", "eat", "stand", "use", "take", "give", "fight", "build", "wag"]
+    /// The 0.1.0 verbs, from `allMoves` (StageMoves.swift): walk, enter, sit, eat, stand, use, take, give, fight, build, wag.
+    public static let knownVerbs = moveWords(.everyReel)
 
     /// Typos only: the nearest known word within 2 edits; further away returns nil.
     public static func typoNearest(_ word: String, in known: [String]) -> String? {

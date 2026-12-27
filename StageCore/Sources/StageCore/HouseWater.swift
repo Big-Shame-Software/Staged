@@ -38,10 +38,9 @@ public enum HouseWater {
     /// The wave line's width (the band's own wave arcs), its mix toward white, and its length of one wave.
     static let waveWidth: CGFloat = 2.5, waveMix = 0.45, waveLength: CGFloat = 24, waveRise: CGFloat = 8
 
-    /// The words, read as written and never by typo.
-    static func word(_ verb: String) -> String { verb.lowercased().trimmingCharacters(in: .whitespaces) }
-    static func isSink(_ verb: String) -> Bool { word(verb) == "sink" }
-    static func isSwim(_ verb: String) -> Bool { ["swim", "bathe", "tread-water"].contains(word(verb)) }
+    /// The words (StageKit.allMoves), read as written and never by typo.
+    static func isSink(_ verb: String) -> Bool { StageKit.houseMove(verb)?.family == .sink }
+    static func isSwim(_ verb: String) -> Bool { StageKit.houseMove(verb)?.family == .swim }     // swim, bathe, tread-water
 
     // MARK: a ship going under
 

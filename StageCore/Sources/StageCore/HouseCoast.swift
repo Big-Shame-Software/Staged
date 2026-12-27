@@ -18,7 +18,7 @@ public enum HouseCoast {
     public static let steep: CGFloat = 35
 
     /// The word, read as written and never by typo.
-    static func isCoast(_ verb: String) -> Bool { verb.lowercased().trimmingCharacters(in: .whitespaces) == "coast" }
+    static func isCoast(_ verb: String) -> Bool { StageKit.houseMove(verb)?.family == .coast }
 
     /// The share of the run's distance covered at fraction `u` of its time. `cut`: speeding up the whole way
     /// (distance ∝ time², a hill's steady pull). Otherwise speeding up for `restShare` of the time, then slowing to a

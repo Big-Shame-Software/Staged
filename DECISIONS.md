@@ -2130,3 +2130,27 @@ Made by: lead (Staged Coding, chunk AC5), from the PM's brief (`AC5-BRIEF.md`) a
 - `release-checks.sh --only 13` and `--only 12` (local list) pass; `--only 12 --network` passed once against the real list (on a copy saying 1.1.0). The full run with a scratch Release build: 10 of 10 passed, isolation pass.
 - `RELEASE_CHECKS_BREAK=12`: fails, "the installed folder differs from the pack it came from"; `=13`: fails, "the saved file: robin no-say … the player never shows "Good morning."".
 - An independent review (Sonnet, read-only): accept, minor findings; fixed: the local list's URL is percent-encoded, Installed is matched exactly, the row's minutes are checked against the list's seconds, a redundant test removed.
+
+## D-0086 — One list of moves in StageCore, printed by `StageRender --moves` as `stagerender-moves/1` (RB3-S)
+
+Date: 2026-12-27
+Status: Implemented
+Approval: Agent-selected, not user-approved
+Made by: lead (Staged Coding, chunk RB3-S), from the PM's brief (`RB3-S-BRIEF.md`) and RB3A's proposal (HouseStyle D-0169)
+
+**Decision:** `StageKit.allMoves` (`StageMoves.swift`) holds every move `StageRender --check` accepts as written, in the order Staged declares them: the eleven 0.1.0 verbs in `knownVerbs`' old order, then say, think, drive, stop, park, board, alight, climb, fly, coast, sink, swim, bathe and tread-water (25). Each has a family (which code reads it), its kinds (the reel maker's actor kinds it is for) and its FORMAT-2 section.
+- The checker reads its words from the list: `knownVerbs`, `HouseReel.vehicleVerbs` and `riderVerbs`, the text verbs, and the climb, fly, coast, sink and swim tests are all made from it, and a house reel's action is read as written when its word is in the list. The per-move drawing code is unchanged.
+- `StageRender --moves`, with no other argument, prints `{"format": "stagerender-moves/1", "moves": [{"move", "kinds", "spec"}, …]}` and exits 0; anything after it exits 2 with `usage: StageRender --moves`. The usage line lists it.
+- Six of HouseStyle's 31 fallback words are not listed, because the check doesn't accept them as written: `leave`, `window`, `carry` and `put` are FORMAT-2 §4 verbs Staged doesn't play yet (BACKLOG `house-carry-put`; leave and window have no entry of their own), `pan` is a camera move in `shots` (§14.2) and `land` is a field of `fly` (§15.2).
+
+**Why:** a new move had to be added by hand in Staged's several lists and in HouseStyle's copy. Now it lands in one list, and HouseStyle's engine and ReelBacklot read it from the StageRender they pinned.
+**Alternatives:** printing the old lists joined at the CLI (two places still to keep in step); listing the six HouseStyle words anyway (the engine would then say Staged knows moves it walks); adding the kinds to the check (a behaviour change, out of scope).
+**Consequences:**
+- When HouseStyle's engine reads this list instead of its fallback, `leave`, `window`, `carry`, `put`, `pan` and `land` stop counting as known moves; a breakdown that names one gets a new-move ask, which is what the check does with them today. The PM is told in RB3-S's hand-back.
+- staging/1 and plain staging/2 reels still read only the 0.1.0 verbs as written (`StagePlay.resolveVerb`); the family says which those are.
+- `kinds` is information only: nothing checks an action's actor against it. A test holds the reel maker's add menus inside it.
+**Verified:**
+- `scripts/gate.sh` (worktree): 768 passed, 0 failed; parity 744 of 744; examples; BUILD SUCCEEDED; check-export PASS; Help current; gate: PASS.
+- `StageMovesTests` (7): the shape and plain ASCII; every listed word read as written by a real `HouseReel.check`; over 80 candidate words (the verb table, the maker's menus, HouseStyle's list, every verb in a bundled or test reel, near misses), the check accepts as written exactly the listed ones; the old lists unchanged in order; the six HouseStyle words not read as written; `StageRender --moves` exit 0 with stdout equal to the list, `--moves extra` exit 2.
+- HouseStyle's `adapt/moves.probe` on the release StageRender, read only and under `LANG=C`: "25 moves from `StageRender --moves`", source stagerender.
+- An independent review (Sonnet, read-only): no regression found; its four small findings were fixed (a dictionary lookup, ASCII-only JSON, a test that pinned HouseStyle's list dropped) or answered (the CLI test ran, not skipped).

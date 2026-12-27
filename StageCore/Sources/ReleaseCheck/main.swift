@@ -20,6 +20,11 @@
 //   ReleaseCheck find <reel> --catalogue <dir> <words>
 //       prints "<first> <last>": the first stretch of reel time, to a tenth of a second, where a card, balloon or caption
 //       up holds those words (checks 12 and 13); exit 1 if they are never up
+//   ReleaseCheck video <file.mp4> <reel> --catalogue <dir> --stills <dir> --width W --height H --fps N --rms-min A
+//                --rms-max B --max-mean M --max-over32 P [--bar-inset K] [--still-at S]
+//       an exported video against its reel (check 10, AC4; Exports.swift)
+//   ReleaseCheck web <page.html> <reel> <pack> --catalogue <dir> [--require notice|chapters]... [--break card|chapter|speed|about]
+//       an exported web page, run by WebKit off the screen (check 11, AC4; Exports.swift)
 // Exit 0 on a pass, 1 on a fail, 2 on a usage error.
 import Foundation
 import CoreGraphics
@@ -28,7 +33,7 @@ import StageCore
 
 let args = CommandLine.arguments
 func usage() -> Never {
-    FileHandle.standardError.write(Data("usage: ReleaseCheck probe|step|marked|reel-time|compare|catalogue|get-more|find … (see the source)\n".utf8)); exit(2)
+    FileHandle.standardError.write(Data("usage: ReleaseCheck probe|step|marked|reel-time|compare|catalogue|get-more|find|video|web … (see the source)\n".utf8)); exit(2)
 }
 func verdict(_ name: String, _ problems: [String], pass: String) -> Never {
     if problems.isEmpty { print("\(name): PASS: \(pass)"); exit(0) }
@@ -346,6 +351,11 @@ case "find":
     }
     guard let a = first, let b = last else { FileHandle.standardError.write(Data("find: the words are never up\n".utf8)); exit(1) }
     print("\(f3(a)) \(f3(b))")
+case "video":
+    runVideo(rest)
+
+case "web":
+    runWeb(rest)
 
 default:
     usage()

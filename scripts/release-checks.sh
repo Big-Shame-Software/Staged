@@ -3,11 +3,11 @@
 # gate step: it opens real windows, so it runs on its own, on a quiet, unlocked Mac.
 #   usage: release-checks.sh --release <Staged.app> --debug <Staged.app> [--network] [--only <check>] [--out <folder>]
 #   --release  a Release product (release-build.sh's); --debug  a Debug build (the gate's);
-#   --only     one check: 1, 2, 5, 6, 7, 9, 12, 13, 14 or 15 (plan9-end, AC1's name, runs 1);
+#   --only     one check: 1, 2, 5, 6, 7, 9, 10, 11, 12, 13, 14 or 15 (plan9-end, AC1's name, runs 1);
 #   --network  check 12 uses the real list on GitHub (once per release); without it nothing goes online, and check 12
 #              uses a local list made from HouseStyle's copy of the pack;
 #   --out      the scratch folder (default: a new one under $TMPDIR); never the repo, never .ledger/.
-# Checks so far (docs/manual-checks.md's numbers; AC1 and AC3, D-0081 and D-0082):
+# Checks so far (docs/manual-checks.md's numbers; AC1, AC3, AC4 and AC5, D-0081, D-0082, D-0084 and D-0085):
 #   7  About: version, build, copyright, bundled folders, signature, no Debug hooks (static, on the Release product);
 #   1  Plan 9's trailer stops at its end; the summary's row says "Shows the ending" and plays as "… · Summary";
 #   2  Street Scene's trailer stops at its end; the player's window at a marked line (Abridged) against the still;
@@ -16,6 +16,10 @@
 #   9  step through the words by Space and by a click, a stop at every hold, then straight through with the mode off;
 #  14  the Home and Main Street drawings in their Catalogue groups, and the searches "house front" and "barn";
 #  15  sink and swim test reels in the player's window at set times, the picture against StageRender's still;
+#  10  Export Video: the panel's defaults, Plan 9's trailer exported (codec, size, rate, length, tracks, black bars, a
+#      balloon frame, the sound's level), Cancel at 50% leaves nothing, and StageRender's release export under 60 s;
+#  11  Export as Web Page: Street Scene's and Plan 9's trailers as pages, run by WebKit: the opening card and the
+#      notice, the Chapter menu, Speed, About this reel.
 #  12  Get More Reels downloads Ethan Frome into the scratch store: the row's size and lengths, Download to Installed,
 #      the log line, the installed folder byte-identical to the pack it came from, its trailer opens on its content
 #      warning and plays to its end (AC5);
@@ -51,7 +55,7 @@ while [ $# -gt 0 ]; do
 done
 [ -n "$RELEASE" ] && [ -d "$RELEASE" ] || die "--release <Staged.app> is required"
 [ -n "$DEBUG_APP" ] && [ -d "$DEBUG_APP" ] || die "--debug <Staged.app> is required"
-case "$ONLY" in ""|1|2|5|6|7|9|12|13|14|15|plan9-end) ;; *) die "unknown check $ONLY (1, 2, 5, 6, 7, 9, 12, 13, 14, 15)" ;; esac
+case "$ONLY" in ""|1|2|5|6|7|9|10|11|12|13|14|15|plan9-end) ;; *) die "unknown check $ONLY (1, 2, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15)" ;; esac
 [ "$ONLY" = plan9-end ] && ONLY=1
 RELEASE="$(cd "$RELEASE" && pwd)" DEBUG_APP="$(cd "$DEBUG_APP" && pwd)"
 
@@ -155,7 +159,7 @@ if want 7; then
 fi
 
 # --- the Debug checks: one isolated copy, and ReleaseCheck to read what each run logged
-DEBUG_CHECKS=(1 2 5 6 9 12 13 14 15)
+DEBUG_CHECKS=(1 2 5 6 9 10 11 12 13 14 15)
 need_debug=0
 for c in "${DEBUG_CHECKS[@]}"; do want "$c" && need_debug=1; done
 if [ "$need_debug" -eq 1 ]; then
@@ -166,8 +170,9 @@ if [ "$need_debug" -eq 1 ]; then
     echo "release-checks: debug copy $DCOPY ($CHECK_ID), plist $HOME/Library/Preferences/$CHECK_ID.plist, store $OUT/store"
     RES="$DCOPY/Contents/Resources"
     CAT="$RES/catalogue"
-    PLAN9="$RES/Packs/Plan 9 from Outer Space.stagedreel/reels" PLAN9_ITEM=pack:plan-9
-    STREET="$RES/Packs/Street Scene.stagedreel/reels"
+    PLAN9_PACK="$RES/Packs/Plan 9 from Outer Space.stagedreel" STREET_PACK="$RES/Packs/Street Scene.stagedreel"
+    PLAN9="$PLAN9_PACK/reels" PLAN9_ITEM=pack:plan-9
+    STREET="$STREET_PACK/reels"
     RC="$ROOT/StageCore/.build/release/ReleaseCheck" SR="$ROOT/StageCore/.build/release/StageRender"
     if ! (cd "$ROOT/StageCore" && swift build -c release --product ReleaseCheck && swift build -c release --product StageRender) \
             >"$OUT/logs/build-releasecheck.log" 2>&1; then
@@ -344,6 +349,110 @@ if want 15; then
         else problems="$problems${problems:+; }$1 scene $2 at $3 s: ${v#compare: FAIL: }"; fi
     done
     if [ -z "$problems" ]; then record 15 "$name" pass "$passed" "$person"; else record 15 "$name" fail "$problems" "$person"; fi
+fi
+
+# check 10: Export Video, with its sound, and Cancel (AC4). The checker is ReleaseCheck's `video` verb: it reads the file
+# through AVFoundation, as a player does, against StageCore's own reading of the reel (Exports.swift).
+# The numbers, set from AC4's first good runs with a margin:
+#   the sound: RMS from -36 to -24 dBFS over the whole file. Plan 9's trailer measured -30.2 dBFS (peak -16.5), in
+#     StageRender's export and the Debug app's alike (the soundscape is seeded by the reel, so it is the same every
+#     run); 6 dB either way is quieter or louder than anyone would call "a quiet background sound" passing unnoticed,
+#     and a silent or a clipped track is far outside it;
+#   the bars: black within ExportCheck.barLimit (2 of 255), since H.264 decodes some black as 1;
+#   the balloon frame: AC3's window tolerance (MAX_MEAN, MAX_OVER above); the first runs gave a mean of 0.50 and no
+#     pixel over 32, once the frame's own numbers are compared (ExportCheck.frame says why);
+#   the time: StageRender's release export of the same trailer, wall time, under 60 s. AC4's runs: 11 s, on a busy Mac.
+# RELEASE_CHECKS_BREAK=10-panel|10-size|10-bars|10-frame|10-sound|10-cancel|10-time breaks one group on purpose.
+RMS_MIN=-36 RMS_MAX=-24 VIDEO_SECONDS=60
+if want 10; then
+    name="Export Video, with its sound, and Cancel"
+    person="listen to video/Plan 9 from Outer Space (trailer).mp4 once (30 s, sound up): is the background sound quiet and pleasant under the picture; and the real File ▸ Export Video… save panel, once. Not checked by the machine: the video's colour tags (BACKLOG video-colour-tag)"
+    V="$OUT/video" problems="" said=""
+    mkdir -p "$V/cancel"
+    # 1. the panel's defaults, read from its own controls (a Debug hook: the panel is cancelled and nothing is saved)
+    run_debug 60 "$OUT/logs/video-panel.log" --export-video-panel "$PLAN9_PACK" --export-video-panel-read
+    panel="$(sed -n 's/.* video: panel //p' "$OUT/logs/video-panel.log" | head -1)"
+    want_size="1080p (1920 × 1080)"
+    broken 10-panel && want_size="720p (1280 × 720)"
+    want_panel="shown=true name=Plan 9 from Outer Space (trailer).mp4 length=trailer size=$want_size sound=on"
+    if [ "$panel" = "$want_panel" ]; then said="panel: trailer, $want_size, Sound on"
+    else problems="the panel says \"${panel:-nothing}\", not \"$want_panel\""; fi
+    # 2. the export: Plan 9's trailer, as the panel's defaults would make it
+    file="$V/Plan 9 from Outer Space (trailer).mp4"
+    nosound=(); broken 10-sound && nosound=(--export-video-no-sound)   # a muted export
+    run_debug 900 "$OUT/logs/video-export.log" --export-video "$PLAN9_PACK" --export-video-to "$file" --export-video-length trailer \
+        --export-video-shot "$OUT/stills/video-window.png" ${nosound[@]+"${nosound[@]}"}
+    es=$?
+    if [ "$es" -ne 0 ] || [ ! -s "$file" ]; then problems="$problems${problems:+; }the export failed (exit $es; logs/video-export.log)"
+    else
+        VW=1920; broken 10-size && VW=1280        # a wrong expected size
+        extra=(); broken 10-bars && extra+=(--bar-inset 300); broken 10-frame && extra+=(--still-at 0.5)
+        v="$("$RC" video "$file" "$PLAN9/trailer.reel" --catalogue "$CAT" --stills "$OUT/stills" --width "$VW" --height 1080 --fps 30 \
+            --rms-min "$RMS_MIN" --rms-max "$RMS_MAX" --max-mean "$MAX_MEAN" --max-over32 "$MAX_OVER" ${extra[@]+"${extra[@]}"})"
+        if [ $? -eq 0 ]; then said="$said; ${v#video: PASS: }"; else problems="$problems${problems:+; }${v#video: FAIL: }"; fi
+    fi
+    # 3. Cancel at about 50%: the full length, cut to 20 s so half way comes soon, closed by the window's close box.
+    # The export works in a folder of its own beside the system's temporary items (FileManager's item replacement
+    # folder, NSIRD_<app>_…); it is watched during the run, so the check knows it looked in the right place.
+    TI="$(getconf DARWIN_USER_TEMP_DIR)TemporaryItems"
+    nsird() { ls -d "$TI"/NSIRD_Staged_* 2>/dev/null | LC_ALL=C sort; }
+    nsird >"$OUT/logs/video-nsird-before.txt"
+    ( while :; do nsird; sleep 0.2; done ) >"$OUT/logs/video-nsird-during.txt" 2>/dev/null &
+    watcher=$!
+    closeat=(--export-video-close-at 0.5); broken 10-cancel && closeat=()   # not cancelled: the file is written
+    run_debug 600 "$OUT/logs/video-cancel.log" --export-video "$PLAN9_PACK" --export-video-to "$V/cancel/Plan 9 from Outer Space (full).mp4" \
+        --export-video-length full --export-video-limit 20 ${closeat[@]+"${closeat[@]}"}
+    cs=$?
+    kill "$watcher" 2>/dev/null; wait "$watcher" 2>/dev/null
+    sleep 1
+    nsird >"$OUT/logs/video-nsird-after.txt"
+    seen="$(LC_ALL=C sort -u "$OUT/logs/video-nsird-during.txt" | LC_ALL=C comm -13 "$OUT/logs/video-nsird-before.txt" - | head -1)"
+    left_tmp="$(LC_ALL=C comm -13 "$OUT/logs/video-nsird-before.txt" "$OUT/logs/video-nsird-after.txt" | tr '\n' ' ')"
+    left_files="$(cd "$V/cancel" && ls -A | tr '\n' ' ')"
+    at="$(sed -n 's/.* video: closing the window at \([0-9]*\)%.*/\1/p' "$OUT/logs/video-cancel.log" | head -1)"
+    [ -n "$at" ] && [ "$at" -ge 45 ] && [ "$at" -le 60 ] || problems="$problems${problems:+; }the window was not closed at about 50% (\"${at:-never}\")"
+    # the close box sets the window idle first, so the worker returns without its own "cancelled" line; the hook logs
+    # "stopped, no export running" only once the worker has finished (VideoExportWindow.swift)
+    grep -q ' video: stopped, no export running' "$OUT/logs/video-cancel.log" || problems="$problems${problems:+; }the log doesn't say the export stopped"
+    grep -q ' video: wrote ' "$OUT/logs/video-cancel.log" && problems="$problems${problems:+; }the export finished writing although it was cancelled"
+    [ "$cs" -eq 1 ] || problems="$problems${problems:+; }the cancelled run quit with $cs, not 1 (stopped)"
+    [ -z "$left_files" ] || problems="$problems${problems:+; }Cancel left: $left_files"
+    [ -z "$left_tmp" ] || problems="$problems${problems:+; }Cancel left the temporary folder $left_tmp"
+    [ -n "$seen" ] || problems="$problems${problems:+; }no temporary folder was seen during the export, so its removal proves nothing"
+    [ -n "$at" ] && [ -z "$left_files$left_tmp" ] && [ -n "$seen" ] && said="$said; Cancel at $at% left no (full) file and no temporary folder (seen during the run: $(basename "$seen"))"
+    # 4. the time, on the release StageRender (never judged from the Debug app)
+    limit_s="$VIDEO_SECONDS"; broken 10-time && limit_s=1
+    /usr/bin/time -p "$SR" --export-video "$PLAN9_PACK" --length trailer -o "$V/stagerender-trailer.mp4" \
+        >"$OUT/logs/video-time.log" 2>&1
+    ts=$?
+    secs="$(sed -n 's/^real *//p' "$OUT/logs/video-time.log" | tail -1)"
+    if [ "$ts" -ne 0 ] || [ -z "$secs" ] || [ ! -s "$V/stagerender-trailer.mp4" ]; then problems="$problems${problems:+; }StageRender's export failed or wrote nothing (logs/video-time.log)"
+    elif [ "$(echo "$secs < $limit_s" | bc)" -eq 1 ]; then said="$said; StageRender's release export took $secs s (under $limit_s s)"
+    else problems="$problems${problems:+; }StageRender's release export took $secs s, not under $limit_s s"; fi
+    if [ -z "$problems" ]; then record 10 "$name" pass "${said#; }" "$person"; else record 10 "$name" fail "$problems" "$person"; fi
+fi
+
+# check 11: Export as Web Page plays (AC4). Two pages, each exported by the Debug copy as the menu would: Street Scene's
+# trailer (its opening card carries the rights notice; one scene) and Plan 9's trailer (two scenes, for the Chapter
+# menu). ReleaseCheck's `web` verb runs each in WebKit, in a nearly clear window at the screen's corner for a few
+# seconds (WebKit runs no animation frames off the screen, so Speed can't be timed there).
+# RELEASE_CHECKS_BREAK=11-card|11-chapter|11-speed|11-about spoils one fact in the loaded pages on purpose.
+if want 11; then
+    name="Export as Web Page plays"
+    person="open web/Street Scene (trailer).html once in real Safari and press Play (30 s): WebKit here is Safari's engine, not Safari with its own settings"
+    W="$OUT/web" problems="" said=""
+    mkdir -p "$W"
+    spoil=(); case "$BREAK" in 11-*) spoil=(--break "${BREAK#11-}") ;; esac
+    for spec in "Street Scene|$STREET_PACK|notice" "Plan 9 from Outer Space|$PLAN9_PACK|chapters"; do
+        IFS='|' read -r title pack need <<<"$spec"
+        page="$W/$title (trailer).html"
+        run_debug 300 "$OUT/logs/web-$need.log" --export-web "$pack" --export-length trailer --export-to "$page"
+        es=$?
+        if [ "$es" -ne 0 ] || [ ! -s "$page" ]; then problems="$problems${problems:+; }$title: the export failed (exit $es)"; continue; fi
+        v="$("$RC" web "$page" "$pack/reels/trailer.reel" "$pack" --catalogue "$CAT" --require "$need" ${spoil[@]+"${spoil[@]}"})"
+        if [ $? -eq 0 ]; then said="$said; $title: ${v#web: PASS: }"; else problems="$problems${problems:+; }$title: ${v#web: FAIL: }"; fi
+    done
+    if [ -z "$problems" ]; then record 11 "$name" pass "${said#; }" "$person"; else record 11 "$name" fail "$problems" "$person"; fi
 fi
 
 # check 12: Get More Reels downloads Ethan Frome, into the scratch store
@@ -536,7 +645,7 @@ json_str() { python3 -c 'import json,sys; print(json.dumps(sys.argv[1]))' "$1"; 
         echo "Keys the isolated copy left in its own domain ($CHECK_ID) before it was removed: $(tr '\n' ' ' <"$OUT/check-domain-keys.txt")"
     fi
     echo
-    echo "Not automated yet (AC2, AC4 to AC6): every check not in the table. Every still and log is kept in this folder."
+    echo "Not automated yet (AC2, AC6): every check not in the table. Every still, video, page and log is kept in this folder."
 } >"$OUT/report.md"
 
 echo "release-checks: report $OUT/report.md"

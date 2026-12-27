@@ -788,7 +788,8 @@ Closed: `release-checks.sh` runs 1, 2, 5, 6, 9, 14 and 15 on the isolated Debug 
 Checks 1, 2, 6, 9 and 15 through `--end-probe`, the library hooks and `--window-shot`; 5 and 14's Catalogue part through `--ax-dump`; a Debug step-through driver built like `SelfTest` (presses Space and clicks the picture). Each runs in `release-checks.sh` on the isolated Debug copy with `--store <scratch>`. Window shots compare only the stage region, against StageRender, with a tolerance.
 Source: AUTOCHECK-RESEARCH.md (AC3); AC1, D-0081
 
-## [task] ac4-export-checks: Release checks for Export Video and Export as Web Page (AC4) {area: Release, tags: release, checks, export, opened: 2026-12-26}
+## [x] ac4-export-checks: Release checks for Export Video and Export as Web Page (AC4) {area: Release, tags: release, checks, export, opened: 2026-12-26, status: done, closed: 2026-12-26}
+Closed (D-0084): `release-checks.sh` runs 10 and 11 on the isolated Debug copy through `ReleaseCheck video` (AVFoundation) and `ReleaseCheck web` (WebKit). The sound band is −36 to −24 dBFS (Plan 9's trailer −30.2), the time limit 60 s on the release StageRender (10 s measured), the bars black within 2 of 255. Full run 10 of 10; each assertion group shown to fail with `RELEASE_CHECKS_BREAK`.
 Check 10: an AVFoundation checker (H.264, 1920×1080, 30 fps, duration within 0.1 s, one audio track, a sound-level band, black side bars, a balloon frame against StageRender's still, Cancel leaves no file and no temporary folder; timing on the release StageRender, never the Debug app). Check 11: DOM assertions in a headless WKWebView (card text and notice, one chapter per scene, Speed, "About this reel"). The numbers for timing and the sound band come from the first good run, with a margin, written in the check.
 Source: AUTOCHECK-RESEARCH.md (AC4); AC1, D-0081
 
@@ -836,3 +837,15 @@ Source: AC5's runs
 Closed: GM1. `PackListModel.download` keeps the row at installing, and the download as the running one, until `recomputeOffers()` is in, so the row goes from "Checking…" straight to Installed and a second download can't start meanwhile. `testInstalledRowNeverOffersDownloadAgain` fails on the old code (the row drew Download, and a second download started) and passes now. `release-checks.sh --only 12`: pass, path downloading → installing → Installed, with no note of the flash.
 `PackListModel.download` sets the row to `.idle` and then awaits `recomputeOffers()`, which reads the pack store on another task; until it returns, `offers[id]` is still `.download`, so the row shows **Download** again between "Checking…" and **Installed**. Release check 12 logged it for about 1.7 s on a busy Mac (`state … installing`, then `idle offer=download`, then `idle offer=installed-3`). A click in that moment would start a second download of a pack that is already installed (the store would then answer "already installed"). Fix: recompute the offers before the row goes idle, or keep the row at installing until they are in. Not fixed in AC5 (a fix chunk).
 Source: AC5's check 12
+
+## [idea] video-colour-tag: The exported video decodes as HDTV-tagged, a few steps from the player's colours under colour management {area: Export, tags: export, video, opened: 2026-12-26}
+Found in AC4. `AVAssetImageGenerator` hands back Export Video's frames tagged HDTV (Rec. 709). Their numbers equal StageCore's still to a step or two, but drawn into sRGB under that tag every value moves by several steps (mean 9.5 of 255 against the still, no pixel more than 32 apart, Plan 9's trailer at 1080p). A colour-managed player may show the video slightly off the player's picture. Not looked into: whether `AssetSink` writes colour properties (primaries, transfer, matrix) at all, and what QuickTime and YouTube show. Check 10 compares the encoded numbers (`ExportCheck.frame`).
+Source: AC4 hand-back, D-0084
+
+## [idea] release-checks-refuse-before-folder: release-checks.sh makes its scratch folder before it refuses for a running app or the lock {area: Release, tags: release, checks, opened: 2026-12-26}
+Found in AC4, while AC5 and LR1 ran their own copies: a refused run (a Staged app running, or another run's lock) has already made `--out` with its empty subfolders, so the same `--out` can't be used again ("the scratch folder is not empty"). Move the refusals before `mkdir`, or remove the empty folder on refusal.
+Source: AC4 hand-back
+
+## [idea] release-checks-shared-lock-wait: Parallel sessions' release-checks runs collide on the one lock and the one-Staged rule {area: Release, tags: release, checks, opened: 2026-12-26}
+AC4, AC5 and LR1 each drive the check copy, and the runner (rightly) refuses while any Staged runs or another run holds the lock. Sessions wait by polling. A `--wait` flag that waits for the lock and a quiet minute would save each session its own loop; never a flag that skips the refusal.
+Source: AC4 hand-back

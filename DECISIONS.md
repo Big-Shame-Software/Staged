@@ -2065,6 +2065,44 @@ Made by: lead (Staged Coding worker, Opus), from the PM's HD-S brief
 - An independent review (Sonnet, read-only): PASS WITH MINOR FINDINGS, no high or medium. A command written with no numbers (`M0,0 L`) was accepted; it is now refused, by test. Tests now assert how the parser reads implicit repeats, `1-2`, `3.5.5` and exponents.
 
 
+## D-0084 — Release checks for the two exports: ReleaseCheck reads the video with AVFoundation and runs the page in WebKit (AC4)
+
+Date: 2026-12-26
+Status: Implemented
+Approval: User-approved (works, 2026-12-26): built, the gate passes, and the release-checks runs passed with the owner's files proved unchanged in each run (Verified)
+Made by: lead (Staged Coding, chunk AC4), from the PM's brief (`AC4-BRIEF.md`) and `AUTOCHECK-RESEARCH.md`
+
+**Decision:** `scripts/release-checks.sh` gains checks 10 (Export Video) and 11 (Export as Web Page) on AC1's isolated Debug copy.
+- **The checker is two new `ReleaseCheck` verbs, not a separate script:** `video` reads the file through AVFoundation (as a player does) and `web` runs the page in a `WKWebView`. Both take their expected facts from StageCore's reading of the reel (its timeline at Standard, its words, its rights notice) and from `pack.json`, never from the export's own numbers. The pure parts (the bars, where the picture sits, the compare, the sound's level, the file's facts) are `ExportCheck` in StageCore, with tests. No new dependency: AVFoundation, AppKit and WebKit only.
+- **Check 10:**
+  - the panel's defaults are read from the save panel's own controls by one new Debug hook, `--export-video-panel-read` (logs, cancels the panel, quits; in the guard's list);
+  - Plan 9's trailer, exported by the Debug copy: H.264, 1920×1080, 30 fps, within 0.1 s of the reel's length, one video and one audio track;
+  - the edge columns of five frames black within 2 of 255 (`ExportCheck.barLimit`): the export fills them with 0, but H.264 decodes some of that black as 1;
+  - the frame in the middle of the first balloon after the opening card against StageCore's still, inside an 8-pixel margin, with AC3's tolerance (mean at most 2, at most 0.2% over 32). The frame is compared by the numbers the file holds: the decoder tags it as HDTV, and drawn into sRGB under that tag every value moves by several steps (mean 9.5 in the first run, none over 32), although the numbers equal the still's;
+  - the sound: RMS from −36 to −24 dBFS over the whole file (Plan 9's trailer measures −30.2; 6 dB either way);
+  - Cancel: the full length cut to 20 s, its window closed at 50%: the run stops (exit 1, "video: stopped, no export running" and no "wrote"), leaves nothing in its folder, and the export's own temporary folder (`TemporaryItems/NSIRD_Staged_…`), which the check sees during the run, is gone after;
+  - the time: StageRender's release `--export-video` of the same trailer, wall time under 60 s, never the Debug app.
+- **Check 11:** two pages exported by the Debug copy, Street Scene's trailer (the opening card carries the rights notice; one scene) and Plan 9's (two scenes, for the Chapter menu): the card's words and the notice in the picture at the card's middle; one Chapter entry per scene, and choosing the first, middle and last moves the clock to that scene's start; Speed 2× and 0.5× timed inside the page within 10%; About this reel opens with the pack's credit and the notice. The page's window sits at the screen's corner, 2% opaque, for a few seconds: WebKit runs no animation frames for a window off the screen, so the clock never moved there.
+- `RELEASE_CHECKS_BREAK=10-panel|10-size|10-bars|10-frame|10-sound|10-cancel|10-time|11-card|11-chapter|11-speed|11-about` breaks one assertion group (a muted export, no Cancel, a wrong expected size, a spoiled page, and so on).
+- The report says "mechanics pass"; the owner's part is the listen and the real save panel for 10, one open in real Safari for 11.
+
+**Why:** the brief asks for an AVFoundation checker and DOM assertions in a headless WKWebView. One tool already holds the runner's readers; two more verbs keep them together and build with the runner.
+**Alternatives:** a Swift script per check (as `export-stills.swift`: slower to start, and a second place for the same reel reading); ffprobe (a new dependency); a pixel-exact frame compare (H.264 is lossy); colour-managed frame compare (fails a good file on a tag, not on the picture); the page's own `#selftest` (the page judging itself).
+**Consequences:**
+- Check 11 shows a nearly clear window at the screen's corner for about ten seconds.
+- The exported video is tagged in a way a colour-managed player may show a few steps away from the player's picture; noted in BACKLOG (`video-colour-tag`), not checked here.
+- AppKit's save-panel keys land in the check copy's own domain and are removed at cleanup.
+**Verified:**
+- `scripts/gate.sh` in the worktree: 760 passed (base 755), 0 failed; parity 744 of 744; BUILD SUCCEEDED; check-export PASS; Help current; gate: PASS.
+- `ExportCheckTests` (5), among them a real 2 s export read back. At 720p and at 1080p an edge column decoded as 1, which is why the bars allow 2.
+- `check-product.sh`: PASS on a Release build made in scratch from this tree (14 strings); on the Debug build it finds `--export-video-panel-read`.
+- `release-checks.sh --only 10` on the Debug copy: pass. Panel trailer, 1080p, Sound on; avc1 1920×1080 at 30 fps, 77.700 s (the reel 77.700 s), one video and one audio track; bars at most 2 at five times; balloon frame mean 0.50, none over 32; sound −30.2 dBFS (peak −16.5) in the Debug export as in StageRender's; Cancel at 56%, nothing left, `NSIRD_Staged_…` seen during the run and gone after; StageRender's release export 10.0 s (10.2 and 11.2 s in other runs, the Mac's load average 15 to 55).
+- `--only 11`: pass. Street Scene's card and notice at 13.9 s; Plan 9's chapters 1 at 0.00 s and 2 at 1.00 s; Speed 2× at 1.98 to 2.00×, 0.5× at 0.49 to 0.50×; About with the credit (and Street Scene's notice).
+- Each of the eleven `RELEASE_CHECKS_BREAK` values failed its group: the panel said 1080p not 720p; 1920×1080 not 1280; column 300 brightest 244 to 254; the still at 0.5 s gave mean 76.8; the muted export had no audio track; without Cancel the (full) file was left and the run quit 0; 10.2 s not under 1 s; the card's words missing; the Chapter menu one short; Speed played at 1×; About's credit empty.
+- The full run with a scratch Release build: 10 of 10 passed (1, 2, 5, 6, 7, 9, 10, 11, 14, 15), isolation pass.
+- An independent review (Sonnet, read-only): PASS WITH MINOR FINDINGS. Fixed: the web verb's missing deadline (90 s), the timed export's file not checked, WebKit's persistent store, a typo; the report now says the colour tags are not checked. Answered: `blocking` is safe in Swift 5 mode (the package's), noted for Swift 6.
+- In every run the owner's preferences file, defaults domain and Application Support/Staged were byte-identical before and after. Between runs they changed (a `caspak` pack installed in the owner's library at 17:05 and 18:06 local, the preferences written at 18:09), when none of these runs was going.
+
 ## D-0085 — Release checks 12 and 13: Get More Reels against a local list by default, and the reel maker through the driver (AC5)
 
 Date: 2026-12-26

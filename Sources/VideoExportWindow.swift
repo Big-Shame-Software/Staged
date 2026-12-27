@@ -100,6 +100,9 @@ final class VideoExporter: ObservableObject {
             p.target = follow; p.action = #selector(PanelNameFollower.changed)
             follower = follow
         }
+        #if DEBUG
+        Self.panelShown?(panel, lengthPopup, sizePopup, soundBox)
+        #endif
 
         let done: (NSApplication.ModalResponse) -> Void = { [weak self] r in
             self?.follower = nil
@@ -283,11 +286,26 @@ extension VideoExporter {
     /// menu, without the save panel, and quits with 0 when the file is written (`--export-stay` keeps the window open).
     /// `--export-video-shot <png>` saves the window while it runs (a third of the way) and when done (`-done.png`).
     /// `--export-video-close-at F` presses the window's close box at fraction F (it should cancel and leave no file).
-    /// `--export-video-panel <reel or pack>` opens the save panel.
+    /// `--export-video-panel <reel or pack>` opens the save panel; with `--export-video-panel-read` it logs the panel's
+    /// choices and quits.
+    /// Called with the save panel and its own controls once they are set up (`--export-video-panel-read`).
+    static var panelShown: ((NSSavePanel, NSPopUpButton?, NSPopUpButton, NSButton) -> Void)?
+
     static func applyLaunchArguments() {
         let a = CommandLine.arguments
         func value(_ k: String) -> String? { a.firstIndex(of: k).flatMap { a.count > $0 + 1 ? a[$0 + 1] : nil } }
         if let p = value("--export-video-panel") {
+            // `--export-video-panel-read` (release check 10, AC4): a second after the panel is up, log what its own
+            // controls say (the file name, the length, the size, the Sound box), then cancel it and quit with 0
+            if a.contains("--export-video-panel-read") {
+                panelShown = { panel, length, size, sound in
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                        debugLog("video: panel shown=\(panel.isVisible) name=\(panel.nameFieldStringValue) length=\(length?.titleOfSelectedItem ?? "-") size=\(size.titleOfSelectedItem ?? "-") sound=\(sound.state == .on ? "on" : "off")")
+                        panel.cancel(nil)
+                        exit(0)
+                    }
+                }
+            }
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
                 let u = URL(fileURLWithPath: p)
                 videoExport.begin(u, title: (try? VideoExport.source(u).title) ?? u.lastPathComponent)

@@ -106,7 +106,8 @@ struct StagedApp: App {
                 Button("Credits") { HelpWindow.showCredits() }
             }
         }
-        .commands { FeedbackCommands(app: "Staged") }
+        // Help ▸ Report an Issue…: a prefilled GitHub issue with the app and macOS versions (FB1)
+        .commands { FeedbackCommands(repository: "Big-Shame-Software/Staged") }
         .commands { PlaybackCommands(player: player) }
         .commands { ExportCommands(player: player, library: library, export: webExport, video: videoExport) }
         Settings {

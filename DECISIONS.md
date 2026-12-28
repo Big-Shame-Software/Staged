@@ -2287,3 +2287,28 @@ Made by: lead (Staged Coding, chunk SR4 part S, with SEAT-R folded in), from the
 - `Tests/house`: `diff -r` with `export/staged/` (catalogue; reels against productions; reference/recipes): identical. MANIFEST.json matches every file beside it.
 - Ethan Frome: `make-pack-list.py "Ethan Frome" --needs 1.1.0` into scratch, from the published `packs.json`: `ethan-frome-4.stagedreel.zip`, 264,877 bytes, sha256 `94ff250d…b000`; unzipped with `ditto`, it is HouseStyle's version 4 byte for byte, and `StageRender --check` says `ok … no problems`. Not published.
 - `scripts/gate.sh`: `786 passed, 0 failed`, `check-parity: 744 of 744 stills identical` (744 before, no rebaseline: no still changed), check-export PASS for all three trailers, `gate: PASS`. Tests that pin the packs' versions, drawing counts and lengths were moved to the new values, and the step-through test reads the airliner scene at its new place (scene 3, after Criswell's introduction).
+
+## D-0091 — Help ▸ Report an Issue… replaces the old feedback items, from a refreshed Gadgets copy (FB1)
+
+Date: 2026-12-27
+Status: Implemented
+Approval: Agent-selected, not user-approved
+Made by: lead (Staged Coding, chunk FB1), from the PM's brief and the feedback-menus skill
+
+**Decision:**
+- `Sources/StagedApp.swift` calls `FeedbackCommands(repository: "Big-Shame-Software/Staged")` in place of `FeedbackCommands(app: "Staged")`. Help ▸ Report an Issue… opens `https://github.com/Big-Shame-Software/Staged/issues/new` in the browser, its body holding the app's name, version and build and the macOS version, and empty headings. Report a Problem…, Suggest an Idea… and their `.statusque` notes and git-exclude edits are gone from every build.
+- `Packages/Gadgets` is refreshed from Gadgets `d1d9aa2` (fingerprint `ac05df893915`) by a new `scripts/update-gadgets.sh`, the same script the other vendored apps use, writing Staged's existing `fingerprint <hex>` line. Only `BSSFeedback`, `BSSDebugMenu` (its Show Problem Reports item and folder link went with them) and the one `Package.swift` line changed. Staged doesn't use `BSSDebugMenu`.
+- `scripts/check-feedback.sh` runs the vendored `BSSFeedbackTests` (which build Staged's own issue URL) and checks the app passes `origin`'s `owner/name` and never the old call. It is not part of `gate.sh`.
+- `PRIVACY.md`, the README, Help ▸ Limitations and `docs/manual-checks.md` say so; the manual check that typed into the Report a Problem window now types into a new reel's title box and is unticked until it passes again.
+
+**Why:** the old items were the owner's private workflow and wrote into the user's folders. Published Big Shame apps use Report an Issue… (Gadgets D-0001); the owner's own notes go through Ledger's Quick Note.
+
+**Alternatives:** leaving the menu out (no way to report from the app); editing the vendored copy by hand (the copy must match Gadgets).
+
+**Consequences:** Gadgets removed `FeedbackCommands(app:)`, so any later refresh needed this change anyway. The policy now names one more thing that leaves the Mac, through the browser and only on submit.
+
+**Verified:**
+- `scripts/check-feedback.sh`: `BSSFeedback tests: 8 passed`, repository matches `origin`, no `FeedbackCommands(app:)`, `check-feedback: PASS`.
+- Debug build (`xcodegen generate`, then `xcodebuild … Debug build`): `BUILD SUCCEEDED`. Launched in the background, its Help menu read by System Events is `Staged Help, Credits, Report an Issue…`. The binary holds `Report an Issue` and `Big-Shame-Software/Staged`, and no `Report a Problem`, `Suggest an Idea` or `statusque`. The menu item was not clicked, so the browser page was not opened.
+- `scripts/gate.sh`: `786 passed, 0 failed`, `744 of 744 stills identical`, check-export PASS, `gate: PASS`.
+- Not checked: a Release build, and the GitHub page itself in a browser (the skill's step 3).

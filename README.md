@@ -89,7 +89,7 @@ Versioning follows Semantic Versioning, adapted for Mac apps; see [CHANGELOG.md]
 
 ## How to help
 
-Please open an issue. The most useful report says what you opened, what you expected, and what happened, with the message the app showed if there was one.
+Please open an issue: **Help ▸ Report an Issue…** in the app opens one with Staged's version and your macOS version filled in. The most useful report says what you opened, what you expected, and what happened, with the message the app showed if there was one.
 
 This repository does not take pull requests. Outside commits would break its bot-only, UTC commit rule, and they would need public-domain dedications.
 

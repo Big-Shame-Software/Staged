@@ -7,7 +7,7 @@ status: reviewed
 
 # Manual checks
 
-These need a person. Tick a check in Help ▸ Manual Checks… when it passes.
+These need a person. Tick a check in Ledger's checks sheet when it passes.
 
 ## 1. Owner checks before 0.1.0
 
@@ -28,8 +28,8 @@ These need a person. Tick a check in Help ▸ Manual Checks… when it passes.
   - Do: open `Resources/the-window.reel` and play its first three scenes.
   - Look for: the moon keeps moving from one scene into the next, with no jump back to the start.
 
-- [x] **Typing in another window leaves the film alone** (added 2026-11-28; passed 2026-11-28)
-  - Do: start a reel playing, choose **Help ▸ Report a Problem…**, and type a few words with spaces in the text box. Use the arrow keys to move the cursor. Close the window, click the picture, and press Space.
+- [ ] **Typing in another window leaves the film alone** (added 2026-11-28; passed 2026-11-28; steps changed 2026-12-27, FB1: the Report a Problem window is gone)
+  - Do: start a reel playing, choose **File ▸ New Reel**, and type a few words with spaces in the reel title box. Use the arrow keys to move the cursor. Close the window, click the picture, and press Space.
   - Look for: the spaces are typed, the cursor moves, and the film never pauses or jumps while you type. Back in the main window, Space pauses and plays, and the arrow keys change scenes.
 - [x] **A listed reel that stops reading says so** (added 2026-11-28; passed 2026-11-28)
   - Do: copy `Examples/the-last-roll.reel` to your Desktop and open it. Choose another reel. Delete the last `}` from the copy, save it, then click it under **Opened**. Put the `}` back, click it again, and leave it on screen. Quit, delete the `}` once more, and open Staged again.

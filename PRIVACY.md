@@ -12,6 +12,8 @@ Only **File ▸ Get More Reels…** uses the network.
 - It talks only to `github.com` and `githubusercontent.com` over HTTPS, and refuses any other address, redirects included.
 - Each request sends no cookies, stores none and keeps no cache. It names the app as "Staged", with no version. GitHub sees the request and your IP address, as with any download.
 
+**Help ▸ Report an Issue…** opens your web browser at a new issue on Staged's GitHub page. The address carries Staged's name, version and build and your macOS version, and nothing else about your Mac. You read and change the text there, and nothing is sent unless you submit it on GitHub.
+
 Nothing else in Staged opens a connection. Exported web pages and videos are made on your Mac and are not uploaded. **Share…** and **Share Reel File…** hand a file to the Mac's share menu, and only a target you pick sends it.
 
 ## What stays on your Mac
@@ -27,7 +29,7 @@ Staged reads the reel files you open and does not change them, with these except
 
 - **Save in the reel maker** writes over the reel you opened in it. A reel inside a reel file or inside Staged is only ever saved as a copy. There is no autosave.
 - **Export as Web Page…** and **Export Video…** write a new file where you choose.
-- **Help ▸ Report a Problem…** and **Suggest an Idea…** don't send anything. They save your note, with the app's version and macOS version, into a `.statusque` folder inside a folder you choose, which must hold Staged's source (`project.yml` or `Staged.xcodeproj`). A screenshot of the window behind is added only if you tick the box. If that folder is a git repository, Staged also adds `.statusque/` to its `.git/info/exclude` file so the notes stay out of commits.
+- Staged writes no notes or reports into your folders, and no `.statusque` folder.
 
 ## Contact
 

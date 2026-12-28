@@ -8,6 +8,10 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 
 - A `hold` move for house reels: `{ "actor": "len", "verb": "hold", "seconds": 6 }` waits in the pose the actor is in, so someone who sits stays seated on the same seat instead of standing up, as a `stand` would. It never moves anyone, and `--check` reports a `to` or a `pose` on it. `stand` and every reel written before it play exactly as they did (D-0094).
 
+### Changed
+
+- Stepping through the words has a reading bar. Turn it on with **Step Through** in the player's toolbar (still also in **Playback** and Settings). While it's on, the scrub bar gives way to **‹ Last Words**, a count such as **Words 7 of 41** with what **Space** does next, and **Next Words ›**. **Shift-Space** plays the last words again, even back into the scene before. The small **Space ▸** in the picture's corner is gone, and VoiceOver now finds the two buttons and the count (D-0095).
+
 ## [1.1.1] - 2026-12-28
 
 1.1.0 shipped with two Help items we had built for ourselves, which wrote notes into your source folder instead of telling us anything. This release swaps them for one that opens a GitHub issue, and adds the privacy page we should have written first.

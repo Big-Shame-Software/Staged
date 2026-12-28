@@ -318,6 +318,16 @@ struct RootView: View {
                                 .help("Back to your library")
                                 .accessibilityIdentifier("player.library")
                         }
+                        // step-through reading's switch (ST1, D-0095), the same as Playback ▸ Step Through Words
+                        ToolbarItem(placement: .primaryAction) {
+                            Toggle(isOn: Binding(get: { player.stepThrough }, set: { player.setStepThrough($0, "toolbar") })) {
+                                Label("Step Through", systemImage: "text.bubble")
+                            }
+                            .toggleStyle(.button)
+                            .labelStyle(.titleAndIcon)
+                            .help("Stop on each card, balloon and caption until you press Space")
+                            .accessibilityIdentifier("player.stepThrough")
+                        }
                     }
             }
         }

@@ -243,10 +243,9 @@ func runReleaseUI(_ args: [String]) -> Never {
         if waitFor(5, { tickedSpeed() == ["Standard"] ? true : nil }) == nil { problems.append("Standard couldn't be chosen again (tick on \(tickedSpeed()))") }
     } else { problems.append("no Playback ▸ Reading Speed ▸ Slower") }
 
-    // 6. Playback ▸ Step Through Words: ticked, then Play stops at the first words with the "Space ▸" cue. The cue is
-    // hidden from Accessibility (it is drawn over the picture only), so the layer reads the sign that goes with it: the
-    // Playback menu's first item reads "Next Words" exactly while the player holds at words (`player.held`, which also
-    // draws the cue), and the window shot shows the cue itself.
+    // 6. Playback ▸ Step Through Words: ticked, then Play stops at the first words with the reading bar (ST1). The layer
+    // reads the menu: Playback's first item reads "Next Words" exactly while the player holds at words (`player.held`),
+    // and the window shot shows the reading bar.
     if let step = menus.item(["Playback", "Step Through Words"]) {
         let was = Menus.ticked(step)
         _ = axPress(step)
@@ -258,8 +257,8 @@ func runReleaseUI(_ args: [String]) -> Never {
             let want = spoil == "step" ? "Never Words" : "Next Words"
             let start = Date()
             if waitFor(20, { menus.items(["Playback"]).first.map(axTitle) == want ? true : nil }) != nil {
-                Thread.sleep(forTimeInterval: 0.6)   // the cue's material fades in
-                said.append(String(format: "Step Through Words ticked; Play stopped at the first words after %.1f s, the Playback menu reading \"Next Words\" (the cue's state)", Date().timeIntervalSince(start)))
+                Thread.sleep(forTimeInterval: 0.6)   // the reading bar redraws with the hold
+                said.append(String(format: "Step Through Words ticked; Play stopped at the first words after %.1f s, the Playback menu reading \"Next Words\" (the hold's state)", Date().timeIntervalSince(start)))
                 shoot(playerTitle, "release-step-cue.png")
             } else { problems.append("with Step Through Words on, Play never stopped at words (Playback's first item: \"\(menus.items(["Playback"]).first.map(axTitle) ?? "none")\")") }
         } else { problems.append("no transport.play button in the player's window") }

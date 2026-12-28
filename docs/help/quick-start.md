@@ -56,15 +56,18 @@ The reading speed is separate from the speed buttons, which speed up or slow dow
 
 ## Step through the words
 
-1. Choose **Playback ▸ Step Through Words**. The same switch is in **Staged ▸ Settings…**.
+1. Click **Step Through** in the window's toolbar. The same switch is in **Playback ▸ Step Through Words** and **Staged ▸ Settings…**.
+    - You should see: under the picture, the scrub bar gives way to a reading bar: **‹ Last Words**, a count such as **Words 1 of 41**, and **Next Words ›**.
 2. Press **Space** to play.
-    - You should see: when a title card, balloon or caption has had its time, the picture stops on it, and **Space ▸** shows in the picture's bottom right corner.
-3. Press **Space**, or click the picture, when you have read it.
-    - You should see: the reel plays on to the next card, balloon or caption.
+    - You should see: when a title card, balloon or caption has had its time, the picture stops on it, and the reading bar says **Space for the next**.
+3. Press **Space**, click the picture or click **Next Words ›** when you have read it.
+    - You should see: the reel plays on to the next card, balloon or caption, and the count goes up by one.
+4. To read the last words again, press **Shift-Space** or click **‹ Last Words**.
+    - You should see: the reel goes back to the start of the words before and stops at their end again, even if they were in the scene before.
 
-If you press **Space** while a line is still on screen, the reel goes to the end of that line and plays on. While nothing is written on screen, **Space** pauses and plays as usual. The left and right arrow keys still go to the previous and next scene. To play straight through again, choose **Playback ▸ Step Through Words** again to turn it off.
+If you press **Space** while a line is still on screen, the reel goes to the end of that line and plays on. While nothing is written on screen, **Space** pauses and plays as usual. The left and right arrow keys still go to the previous and next scene. At the last words the reading bar says **Space plays to the end**. To play straight through again, click **Step Through** again to turn it off; the scrub bar comes back.
 
-Holding on a line adds no time to the reel: the clock stops, so the time under the picture stays where the line ended. Dragging the scrub bar leaves the wait and plays on from where you drop it. With VoiceOver, Staged reads the words on screen each time it stops.
+Holding on a line adds no time to the reel: the clock stops where the line ended. To jump around in the reel, turn **Step Through** off and drag the scrub bar. With VoiceOver, Staged reads the words on screen each time it stops, and finds **Last Words**, the count and **Next Words** in the reading bar.
 
 ## Change the shot
 

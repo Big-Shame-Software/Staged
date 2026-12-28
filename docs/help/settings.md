@@ -21,8 +21,8 @@ Open **Staged ▸ Settings…**, or press **⌘,**.
 ## Step through the words
 
 - Off by default: the reel plays straight through.
-- When it is on, each title card, balloon and caption waits on screen until you press **Space** or click the picture. Anything that moves between the words plays on its own. See [Quick Start](quick-start.html).
-- One choice for every reel, kept when you quit. The same switch is in **Playback ▸ Step Through Words**. It has no keyboard shortcut.
+- When it is on, each title card, balloon and caption waits on screen until you press **Space** or click the picture, and a reading bar takes the scrub bar's place. **Shift-Space** goes back to the last words. Anything that moves between the words plays on its own. See [Quick Start](quick-start.html).
+- One choice for every reel, kept when you quit. The same switch is **Step Through** in the player's toolbar and **Playback ▸ Step Through Words**. It has no keyboard shortcut.
 - A reel exported as a web page plays straight through, and so does the reel maker.
 
 ## Keep playback speed when switching reels

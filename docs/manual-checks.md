@@ -101,8 +101,8 @@ These need a person. Tick a check in Ledger's checks sheet when it passes.
   - Do: play Plan 9's trailer and note the time under the picture when the first balloon goes. Choose **Playback ▸ Reading Speed ▸ Slower**, go back to the start, and play it again. Then choose **Standard**.
   - Look for: with **Slower**, the time shows a longer reel, the picture stays where it was when you change it, and the first balloon stays up longer. **Standard** gives the old length back.
 - [ ] **Step through the words with Space and a click** (added 2026-12-26)
-  - Do: choose **Playback ▸ Step Through Words**, and play Plan 9's trailer from its start. When it stops, press **Space**. At the next stop, click the picture. Choose **Step Through Words** again to turn it off.
-  - Look for: the picture stops on each card or balloon with **Space ▸** in the bottom right corner, and goes on after Space and after the click. Turned off, it plays straight through.
+  - Do: click **Step Through** in the toolbar, and play Plan 9's trailer from its start. When it stops, press **Space**. At the next stop, click the picture, then press **Shift-Space**. Click **Step Through** again to turn it off.
+  - Look for: the reading bar in the scrub bar's place, its count going up at each stop with **Space for the next**; Space and the click go on; Shift-Space plays the last words again and stops at their end. Turned off, the scrub bar is back and the reel plays straight through.
 - [ ] **Export Video… by hand, with its sound, and Cancel** (added 2026-12-26)
   - Do: play Plan 9 and choose **File ▸ Export Video…**. Look at **Length**, **Size** and **Sound** in the save panel, keep **trailer**, **1080p** and **Sound** on, and save to the Desktop. Open the file in QuickTime Player and play it with the sound up. Then export **full** and click **Cancel** in the progress window.
   - Look for: the panel starts on the trailer with 1080p and Sound on; the trailer saves in under a minute; QuickTime plays it with black bars at the sides, the balloons in the picture and a quiet background sound; after Cancel, no file for the full reel is left on the Desktop.

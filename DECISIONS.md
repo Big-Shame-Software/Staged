@@ -2394,3 +2394,36 @@ Made by: lead (Staged Coding, chunk HL1), from the PM's brief; the owner asked f
 - `HouseHoldTests` (11 tests) pass: seated stays seated on the same seat and keeps it, standing stays put, a posed stand's pose is kept, a seated hold keeps the seat's facing, a climber stays at the top of the ladder, a walk after a hold stands up as after the sit, the check refuses `to` and `pose`, staging/1 walks `hold`, and the reel maker reads a sitter as seated through a hold. Seven mutations of the hold code (unseat, keep the stride pose, skip the stand-up, drop the refusal, turn a sitter, drop the ladder layer, read a refused pose in the reel maker) each make a test fail.
 - `scripts/gate.sh` on the code before the review fixes: `792 passed, 0 failed`, `744 of 744 stills identical`, `gate: PASS`. On the final tree: `796 passed, 0 failed`, `744 of 744 stills identical`, `gate: PASS`.
 - The scratch deck `hl1-hold-2026-12-28` shows the same reel at 5 s with `stand` (up) and with `hold` (seated); the owner picked "New: hold" there on 2026-12-28, with no note. Not checked: the reel maker's menus (they don't offer `hold`) and the player window itself.
+
+## D-0095 — Stepping through the words gets a reading bar, a toolbar switch and Last Words (ST1)
+
+Date: 2026-12-27
+Status: Implemented
+Approval: Agent-selected, not user-approved. The owner chose design D, a reading bar, and yes to going back a line with ⇧Space, in deck `st1-options-2026-12-27`; the three small choices below are the lead's.
+Made by: lead (Staged Coding, chunk ST1 part B)
+
+**Decision:**
+- **The switch:** a **Step Through** toggle button (`text.bubble`) in the player's toolbar, beside Playback ▸ Step Through Words and Settings, all one setting (`staged.stepThrough`, D-0075). Still no keyboard shortcut.
+- **The reading bar:** while the mode is on, the scrub bar, the time and the scene ticks give way to **‹ Last Words**, the count and a hint, and **Next Words ›** (the accent button). Off, the scrub bar is back as it was. The Play, scene, speed and shot controls above it don't change.
+- **The count:** "Words N of M", M the reel's holds (all scenes), N the words held now or else the next to come. A reel with no words reads "No words in this reel".
+- **The hint:** at a hold "Space for the next"; at the last hold "Space plays to the end" (choice 2); paused "Space to play"; at the reel's end "The end"; nothing while playing.
+- **Last Words (⇧Space, Playback ▸ Last Words, the ‹ button):** plays the words before those held (or before the next to come) again from their start, and holds at their end as before. Their start is the earliest start of the items that end at that hold, never before the hold ahead of it. It crosses into the previous scene like any other words (choice 3). At the reel's first words it plays them again; before any words have started it does nothing.
+- **Return** does nothing new (choice 1): Next Words is drawn as the prominent button but isn't the default button. Making it one is one modifier (`.keyboardShortcut(.defaultAction)`).
+- **The "Space ▸" cue over the picture is gone.** The reading bar carries what it said, and VoiceOver finds the two buttons and the count. The hold announcement (D-0075) stays.
+- The model is in StageCore (`StepHolds.position/back/start(ofWords:)`, `ReadingBar.state`), so it is tested without the app.
+
+**Why:** the owner found SP1's cue and interface wanting ("the space to continue indicator isn't great either") and picked D from four designs. The choices were kept small: Return as default is easy to add and risks taking Return from other controls; crossing scenes matches the count, which spans the reel.
+
+**Alternatives:** the other three designs in `HouseStyle/staged/ST1-PROPOSAL.md` (the transport, a mark in the balloon, a prompt over the picture); a count per scene; ⇧Space stopping at a scene's first words.
+
+**Consequences:** with the mode on there is no scrub bar; turn the mode off to scrub. Release check R still reads Playback's "Next Words"; its deck questions now ask about the reading bar. The BACKLOG idea `step-cue-hidden-from-accessibility` no longer applies (the cue is gone).
+
+- **Debug launch flags** for the deck: `--no-step-through`, and with `--reel <file> --reel-at S`: `--reel-hold N`, `--reel-back`, `--shot-after S --window-shot <png>` (the whole window, toolbar too). Debug only; none saves a setting.
+- Known and accepted: the reading bar is a little shorter than the scrub bar and its ticks, so the picture changes size by a few points when the mode is switched.
+
+**Verified:**
+- `swift test --filter "ReadingBarTests|StepThroughTests"`: 23 tests, 0 failures. The new `ReadingBarTests` (9) cover the count, Last Words and its edges (the reel's first words, before any words, after the last, merged and overlapping items, into the scene before on Plan 9's trailer), the hint, and no bar with the mode off.
+- `scripts/gate.sh`: `795 passed, 0 failed`, `744 of 744 stills identical`, check-export PASS, check-help PASS (Help rebuilt with `build-help.py`), `gate: PASS`.
+- On screen, Debug build, Plan 9's trailer (23 holds), window shots in deck `st1-built-2026-12-28`: off (the scrub bar as before); on at 0 ("Words 1 of 23 · Space to play", Last Words greyed); held at 88.0 s ("Words 10 of 23 · Space for the next"); held at 146.5 s ("Words 23 of 23 · Space plays to the end"); held at 77.7 s, then Last Words: back to 59.01 s, held at 66.80 s, "Words 7 of 23" (the log shows each step). The owner's saved setting was unchanged after the runs.
+- An independent review (Sonnet, read-only) found no correctness bug in the model or `Player.back()`. Acted on: Help HTML rebuilt, stale "Space ▸" text in Quick Start, `release-checks.sh` and `ReleaseUI.swift`, and Playback ▸ Last Words no longer greys from a value the menu doesn't refresh (it does nothing when there's nowhere to go).
+- Not checked: a real Space, ⇧Space or click typed by a person; VoiceOver speaking the bar; the Release build and release check R; Return.

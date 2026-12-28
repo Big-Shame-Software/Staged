@@ -54,8 +54,11 @@ struct StagedApp: App {
         // own selection, a button takes space), so the transport keys are read here. Keys with a modifier pass through.
         // Only in the player's own window: a space or an arrow typed in another window belongs to that window.
         NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
-            let plain = event.modifierFlags.intersection(.deviceIndependentFlagsMask).isEmpty
-            guard plain, !player.onShelf, let main = player.window, event.window === main else { return event }
+            let mods = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+            guard !player.onShelf, let main = player.window, event.window === main else { return event }
+            // ⇧Space, with step-through on: Last Words, back a line (ST1, D-0095)
+            if mods == .shift, event.keyCode == 49, player.stepThrough { player.back("key"); return nil }
+            guard mods.isEmpty else { return event }
             switch event.keyCode {
             case 49:                                                // space; with step-through on, it moves the words on (SP1)
                 if player.stepThrough { player.press("key") } else { player.togglePlay("key") }
@@ -137,6 +140,10 @@ struct PlaybackCommands: Commands {
                 Button(player.held ? "Next Words" : player.playing ? "Pause" : "Play") { player.press("menu") }
                     .keyboardShortcut(.space, modifiers: [])
                     .disabled(!player.windowIsKey || player.onShelf)
+                // back a line (ST1, D-0095)
+                Button("Last Words") { player.back("menu") }
+                    .keyboardShortcut(.space, modifiers: .shift)
+                    .disabled(!player.windowIsKey || player.onShelf)   // with nowhere to go back to, it does nothing
             } else {
                 Button(player.playing ? "Pause" : "Play") { player.togglePlay("menu") }
                     .keyboardShortcut(.space, modifiers: [])
@@ -464,6 +471,8 @@ final class Player: ObservableObject {
            let r = ReadingSpeed(rawValue: CommandLine.arguments[i + 1]) { readingSpeed = r }
         // `--step-through` turns step-through reading on for this run, without saving it (SP1's deck)
         if CommandLine.arguments.contains("--step-through") { stepThrough = true }
+        // `--no-step-through` turns it off for this run, without saving it (ST1's deck)
+        if CommandLine.arguments.contains("--no-step-through") { stepThrough = false }
         #endif
         var list: [ReelEntry] = []
         if let url = Bundle.main.url(forResource: "the-cabin-on-the-cliff", withExtension: "reel") {
@@ -540,6 +549,29 @@ final class Player: ObservableObject {
             onShelf = false
             // `--reel-play` then presses Play, as a person would (HT2's end-of-reel check)
             if args.contains("--reel-play") { togglePlay("reel-play") }
+            // `--reel-hold N`, with `--step-through`: plays the last moment up to the reel's Nth words and holds there;
+            // `--reel-back` then presses Last Words a second later (ST1's deck)
+            if let j = args.firstIndex(of: "--reel-hold"), args.count > j + 1, let n = Int(args[j + 1]), stepThrough,
+               holds.times.indices.contains(n - 1) {
+                seek(to: max(holds.start(ofWords: n - 1), holds.times[n - 1] - 0.3), "reel-hold")
+                if !playing { togglePlay("reel-hold") }
+                if args.contains("--reel-back") {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.back("reel-back") }
+                }
+            }
+            // `--shot-after S --window-shot <png>`: the whole window, its title bar and toolbar too, S seconds in, then
+            // quit (ST1's deck)
+            if let j = args.firstIndex(of: "--shot-after"), args.count > j + 1, let s = Double(args[j + 1]), s.isFinite,
+               let k = args.firstIndex(of: "--window-shot"), args.count > k + 1 {
+                DispatchQueue.main.asyncAfter(deadline: .now() + s) { [weak self] in
+                    if let frame = self?.window?.contentView?.superview,
+                       let rep = frame.bitmapImageRepForCachingDisplay(in: frame.bounds) {
+                        frame.cacheDisplay(in: frame.bounds, to: rep)
+                        try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: args[k + 1]))
+                    }
+                    exit(0)
+                }
+            }
         }
         #endif
     }
@@ -799,6 +831,28 @@ final class Player: ObservableObject {
         case .playPause:
             togglePlay(source)
         }
+    }
+
+    /// ⇧Space, Last Words or the reading bar's ‹ button, with step-through on (ST1, D-0095): plays the previous words
+    /// again from their start, and holds at their end as before. Crosses into the previous scene; at the reel's first
+    /// words it plays them again; before any words have started it does nothing.
+    func back(_ source: String = "key") {
+        guard stepThrough else { return }
+        catchHold()
+        let t = now(Date())
+        guard let s = holds.back(at: t) else { debugLog("\(source): last words from \(fmt(t)): none"); return }
+        if held { held = false }
+        let date = Date()
+        clock.seek(to: s, at: date)
+        _ = clock.play(at: date)
+        sync()
+        debugLog("\(source): last words, from \(fmt(t)) to \(fmt(s))")
+        persistPosition()
+    }
+
+    /// The reading bar at reel time t (ST1), or nil with step-through off.
+    func readingBar(at t: Double) -> ReadingBar? {
+        ReadingBar.state(stepThrough: stepThrough, holds: holds, at: t, held: held, playing: playing, total: timeline.total)
     }
 
     /// A hold the running clock has already reached, whose stop hasn't run yet (timer jitter), is taken now, so a
@@ -1195,19 +1249,7 @@ struct PlayerView: View {
                         .interpolation(.high)
                         .frame(width: w, height: h)
                         .border(Color.black, width: 2)
-                        // the cue at a hold (SP1): drawn over the player's view only, never into a frame
-                        .overlay(alignment: .bottomTrailing) {
-                            if player.held {
-                                Text("Space ▸")
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(.secondary)
-                                    .padding(.horizontal, 8).padding(.vertical, 3)
-                                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 5))
-                                    .padding(10)
-                                    .accessibilityHidden(true)
-                                    .accessibilityIdentifier("stepThrough.cue")
-                            }
-                        }
+                        // nothing is drawn over the picture at a hold: the reading bar under it says so (ST1, D-0095)
                 } else {
                     Text(player.error ?? "No frame to show.")
                         .foregroundStyle(.secondary)
@@ -1262,6 +1304,49 @@ struct PlayerView: View {
                 .accessibilityLabel("Shot")
                 .accessibilityIdentifier("shot")
             }
+            if let bar = player.readingBar(at: t) {
+                readingBar(bar)
+            } else {
+                scrubBar(t)
+            }
+        }
+    }
+
+    /// The reading bar (ST1, D-0095): with step-through on, in the scrub bar's place. ‹ Last Words, the count and what
+    /// Space does now, Next Words ›. Turning the mode off brings the scrub bar back.
+    private func readingBar(_ bar: ReadingBar) -> some View {
+        HStack(spacing: 12) {
+            Button { player.back("button") } label: { Text("‹ Last Words") }
+                .disabled(!bar.canGoBack)
+                .help("Play the last words again (⇧Space)")
+                .accessibilityLabel("Last words")
+                .accessibilityIdentifier("reading.back")
+            Spacer()
+            HStack(spacing: 10) {
+                Text(bar.count)
+                    .font(.headline)
+                    .monospacedDigit()
+                if !bar.hint.isEmpty {
+                    Text(bar.hint)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            // VoiceOver reads the count and the hint as one: "Words 7 of 41, Space for the next"
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("reading.count")
+            Spacer()
+            Button { player.press("button") } label: { Text("Next Words ›") }
+                .buttonStyle(.borderedProminent)
+                .help("The next words (Space)")
+                .accessibilityLabel("Next words")
+                .accessibilityIdentifier("reading.next")
+        }
+        .frame(minHeight: 36)
+    }
+
+    /// The scrub bar, the time and the scene ticks: with step-through off.
+    private func scrubBar(_ t: Double) -> some View {
+        VStack(spacing: 8) {
             HStack(spacing: 12) {
                 Slider(value: Binding(get: { t }, set: { player.seek(to: $0, "scrub") }), in: 0...max(1, player.timeline.total))
                     .accessibilityLabel("Scrub")

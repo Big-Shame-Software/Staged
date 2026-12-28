@@ -199,7 +199,7 @@ RUI=""
 if want R; then
     build_rc
     name="The Release build's real menus (Accessibility)"
-    person="owner glance pending: the About window, the save panel and the \"Space ▸\" cue in the Release build (stills/release-*.png); a real Space, once"
+    person="owner glance pending: the About window, the save panel and the reading bar at a stop in the Release build (stills/release-*.png); a real Space, once"
     if make_copy "$RELEASE" release; then
         RCOPY="$COPY" RHOME="$OUT/release-home"
         mkdir -p "$RHOME"

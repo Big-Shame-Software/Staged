@@ -57,9 +57,9 @@ targets:
       properties:
         CFBundleName: Staged
         CFBundleDisplayName: Staged
-        CFBundleShortVersionString: "1.1.0"
+        CFBundleShortVersionString: "1.1.1"
         CFBundleIconName: Staged
-        CFBundleVersion: "4"
+        CFBundleVersion: "5"
         LSMinimumSystemVersion: "27.0"
         NSHumanReadableCopyright: "N©! Big Shame Software 2026. No rights reserved."
         NSPrincipalClass: NSApplication

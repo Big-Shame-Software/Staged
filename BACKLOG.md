@@ -1,6 +1,7 @@
 # Staged backlog
 
 ## [x] rel-identity: Identity settings are the BSS ones {area: Release, tags: release, status: done, closed: 2026-11-25}
+1.1.1 (2026-12-28): bss-check --push --app clean on a clean clone of the release tree (17 of 17 ok).
 1.1.0 (2026-12-26): bss-check --push --app clean on a clean clone of the release tree (identity patterns, home paths, bundle IDs, N©! line, Unlicense).
 1.0.0 (2026-12-23): bss-check --push --app clean on a clean clone of the release tree (identity patterns, home paths, bundle IDs, N©! line, Unlicense).
 Closed: bss-check.sh . clean (identity patterns, home paths, bundle IDs, N©! line, Unlicense).
@@ -13,6 +14,7 @@ Closed: local git config shows the big-shame-bot noreply email, user.name Big Sh
 Source: bss-release SKILL.md §A
 
 ## [x] rel-sanitize: Source, fixtures, comments and sample data sanitized {area: Release, tags: release, status: done, closed: 2026-11-25}
+1.1.1 (2026-12-28): bss-check clean on the release tree; no new art.
 1.1.0 (2026-12-26): bss-check clean on the release tree; the new screenshots carry only IHDR, sRGB, pHYs, IDAT and IEND, and the save panel's folder name was kept out of them.
 1.0.0 (2026-12-23): bss-check clean on the release tree: no identity strings or home paths in contents, names or binaries.
 Closed: bss-check.sh . clean: no identity strings or home paths in contents, names or binaries.
@@ -20,6 +22,7 @@ No personal names, paths, real data or private notes (Spikes/, notes, PROJECT_ST
 Source: bss-release SKILL.md §B.2
 
 ## [x] rel-backlog: Backlog is clear for release {area: Release, tags: release, status: done, closed: 2026-11-28}
+1.1.1 (2026-12-28): no blocker or major bug open; the same six minor bugs as 1.1.0 stay open.
 1.1.0 (2026-12-26): no blocker or major bug open; bug-fallback-log-grows, bug-render-id-path, bug-birds-night, rm2-problem-piece-number, rm3-vehicle-start-check and sth-graze-turnover are minor and stay open.
 1.0.0 (2026-12-23): no blocker or major bug open; bug-fallback-log-grows, bug-render-id-path and bug-birds-night are minor and stay open.
 Closed: no blocker or major bug open (2026-11-28); bug-fallback-log-grows and bug-render-id-path are minor and stay open.
@@ -32,6 +35,7 @@ Shelf confirmed and registered, icon, About window with the N©! line, empty sta
 Source: bss-brand
 
 ## [x] rel-version: Version bumped and changelog written {area: Release, tags: release, status: done, closed: 2026-11-25}
+1.1.1 (2026-12-28): CFBundleShortVersionString 1.1.1, CFBundleVersion 5 (project.yml and Info.plist); CHANGELOG [1.1.1] - 2026-12-28, no [Unreleased] left; barker lint finds nothing in the new lines (the 4 long-sentence nits are 1.1.0's).
 1.1.0 (2026-12-26): CFBundleShortVersionString 1.1.0, CFBundleVersion 4 (project.yml and Info.plist); the web page's "Made with Staged" line follows (1.1); CHANGELOG [1.1.0] - 2026-12-26 "Home and Main Street", no [Unreleased] left; barker lint 4 long-sentence nits, all item lists.
 1.0.0 (2026-12-23): CFBundleShortVersionString 1.0.0, CFBundleVersion 3 (project.yml and Info.plist); CHANGELOG [1.0.0] - 2026-12-23, no [Unreleased] left; barker-check 0 findings.
 Closed: MARKETING_VERSION 1.0.0 in project.yml; CHANGELOG [1.0.0] dated; [Unreleased] empty.
@@ -39,6 +43,7 @@ MARKETING_VERSION and build number, CHANGELOG.md entry, no Unreleased section le
 Source: bss-version
 
 ## [x] rel-tests: Tests pass in Debug {area: Release, tags: release, status: done, closed: 2026-11-25}
+1.1.1 (2026-12-28): scripts/gate.sh PASS: 786 passed, 0 failed; parity 744 of 744; examples; Debug build; web export; Help current.
 1.1.0 (2026-12-26): scripts/gate.sh PASS: 693 passed, 0 failed; parity 744 of 744; examples; Debug build; web export; Help current. The gate now fails when no tests ran.
 1.0.0 (2026-12-23): scripts/gate.sh PASS: 350 tests passed, 0 failed; parity 744 of 744; examples; Debug build succeeded.
 Closed: 58 StageCore tests pass (swift test); Debug and Release builds succeed.
@@ -46,6 +51,7 @@ All unit tests green, no new warnings.
 Source: bss-release SKILL.md §B.5
 
 ## [x] rel-build: Release build from a neutral path {area: Release, tags: release, status: done, closed: 2026-11-25}
+1.1.1 (2026-12-28): scripts/release-build.sh --clean: BUILD SUCCEEDED, 1.1.1 (5), check-product PASS; its closing bss-check failed only on the worktree artifacts, and bss-check --push --app on a clean clone is clean.
 1.1.0 (2026-12-26): scripts/release-build.sh --clean: BUILD SUCCEEDED, 1.1.0 (4), every built-app check passed; its closing bss-check failed only on the worktree artifacts, and bss-check --push --app on a clean clone is clean.
 1.0.0 (2026-12-23): scripts/release-build.sh --clean: BUILD SUCCEEDED and every built-app check passed. Its closing bss-check failed only on worktree artifacts (the .git pointer file, an ignored .claude/.DS_Store); bss-check --push --app on a clean clone of the same tree is clean.
 Closed: scripts/release-build.sh --clean exit 0 on 2026-11-25 (Release, Staged.app bundle check passed).
@@ -67,6 +73,7 @@ Source only, requirements, what it doesn't do yet, how to help (issues only), cr
 Source: bss-release SKILL.md §B.7
 
 ## [x] rel-commit: One bot commit in UTC {area: Release, tags: release, status: done, closed: 2026-11-29}
+1.1.1 (2026-12-29): one commit, "Release 1.1.1", by the bot, +0000.
 1.1.0 (2026-12-27): one commit, "Release 1.1.0", by the bot, +0000.
 1.0.0 (2026-12-23): one commit, "Release 1.0.0", by the bot, +0000.
 Closed: one commit, "Staged 1.0.0", by the bot, +0000 (2026-11-29).
@@ -74,6 +81,7 @@ TZ=UTC git commit. Lightweight tag vX.Y.Z only.
 Source: bss-release SKILL.md §B.8
 
 ## [x] rel-gate: bss-check.sh --push is clean {area: Release, tags: release, status: done, closed: 2026-11-25}
+1.1.1 (2026-12-28): bss-check --push --app clean on a clean clone of the release tree (17 of 17 ok); in the worktree it fails only on worktree artifacts.
 1.1.0 (2026-12-26): bss-check --push --app clean on a clean clone of the release tree (17 of 17 ok); in the worktree it fails only on worktree artifacts.
 1.0.0 (2026-12-23): bss-check --push --app clean on a clean clone of the release tree; in the worktree it fails only on worktree artifacts.
 Closed: bss-check.sh . --push clean; only warning: no origin remote yet (2026-11-25).
@@ -81,6 +89,7 @@ The identity gate passes with no findings (source, settings, git, built app).
 Source: bss-release SKILL.md §B.9
 
 ## [x] rel-push: Owner approved the push; gh user is big-shame-bot {area: Release, tags: release, lane: then, status: done, closed: 2026-12-23}
+1.1.1 (2026-12-29): pushed with the owner's yes ("Yes, all four steps"), tag v1.1.1, after the owner passed the five walkthrough checks ("All five pass"). The push also carries GL1 (bc7aa0d), on the owner's same yes.
 1.1.0 (2026-12-27): pushed with the owner's yes ("commit, push, tag v1.1.0, make the GitHub release…"), tag v1.1.0. The owner chose to release with the manual checks of sections 5 and 6 unticked; the gate, the 16 release checks and the clean-clone bss-check had passed.
 Closed: 1.0.0 was pushed with the owner's yes in chunk 9 (7cd379a, tag v1.0.0); closed in HT1's first commit as its brief asks.
 Public action: ask first.
@@ -886,3 +895,7 @@ Source: AC6, check R
 ## [idea] release-checks-display-sleep: A run on an idle Mac fails when the display sleeps {area: Release, tags: release, checks, opened: 2026-12-27}
 In AC6's third full run the display turned off (25-minute display sleep, nobody at the Mac) during check 11. The Plan 9 page "painted no frames" and timed out, and Street Scene's page export didn't finish in 300 s (22 s in the run before). Rerun under `caffeinate -du`, check 11 passed. Worth having: the runner holds the display awake for its own run (`caffeinate -d -w $$`) and says so, or refuses to start when the display is asleep or the screen is locked.
 Source: AC6's full runs
+
+## [idea] release-checks-video-temp-watcher: Check 10's temporary-folder watcher can miss a short cancelled export {area: Release, tags: release, checks, opened: 2026-12-28}
+In R12 (1.1.1), check 10 failed on a quiet Mac only with "no temporary folder was seen during the export, so its removal proves nothing": the cancelled full-length run lasted about 2.6 s (closed at 57%), and the watcher, which lists `NSIRD_Staged_*` every 0.2 s (`release-checks.sh`, check 10 part 3), logged nothing. Everything else in the check passed. On a loaded Mac the same watcher saw the folders, but the export's own 60 s stall guard stopped the first export. Worth having: poll faster (or watch the folder with an event stream), or make the cancel run long enough to be seen (a longer `--export-video-limit`, or close at a later point), so one run proves both that the folder exists and that it goes.
+Source: R12 release checks, 2026-12-28; the PM's ruling

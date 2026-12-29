@@ -2,7 +2,9 @@
 
 All notable changes to Staged are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the version numbers follow the Big Shame Software rules in `bss-version`.
 
-## [Unreleased]
+## [1.1.1] - 2026-12-28
+
+1.1.0 shipped with two Help items we had built for ourselves, which wrote notes into your source folder instead of telling us anything. This release swaps them for one that opens a GitHub issue, and adds the privacy page we should have written first.
 
 ### Added
 
@@ -11,6 +13,10 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 ### Fixed
 
 - **Help ▸ Report an Issue…** replaces **Report a Problem…** and **Suggest an Idea…**. It opens a new issue on Staged's GitHub page in your browser, with Staged's version and your macOS version filled in, and nothing is sent unless you submit it. The old items saved notes into a `.statusque` folder in a source folder you picked, and edited its git exclude file; they were meant for our own use, not yours (D-0091).
+
+### Known issues
+
+- The known issues listed under 1.1.0 still apply.
 
 ## [1.1.0] - 2026-12-26
 

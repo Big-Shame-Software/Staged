@@ -1,6 +1,6 @@
 ---
 title: Manual checks
-verified_version: 1.1.0
+verified_version: 1.1.1
 macos: "27.0.1"
 status: reviewed
 ---
@@ -28,7 +28,7 @@ These need a person. Tick a check in Ledger's checks sheet when it passes.
   - Do: open `Resources/the-window.reel` and play its first three scenes.
   - Look for: the moon keeps moving from one scene into the next, with no jump back to the start.
 
-- [ ] **Typing in another window leaves the film alone** (added 2026-11-28; passed 2026-11-28; steps changed 2026-12-27, FB1: the Report a Problem window is gone)
+- [x] **Typing in another window leaves the film alone** (added 2026-11-28; passed 2026-11-28; steps changed 2026-12-27, FB1: the Report a Problem window is gone; passed again 2026-12-29)
   - Do: start a reel playing, choose **File ▸ New Reel**, and type a few words with spaces in the reel title box. Use the arrow keys to move the cursor. Close the window, click the picture, and press Space.
   - Look for: the spaces are typed, the cursor moves, and the film never pauses or jumps while you type. Back in the main window, Space pauses and plays, and the arrow keys change scenes.
 - [x] **A listed reel that stops reading says so** (added 2026-11-28; passed 2026-11-28)
@@ -121,3 +121,20 @@ These need a person. Tick a check in Ledger's checks sheet when it passes.
 - [ ] **Sink and swim in house reels** (added 2026-12-27)
   - Do: choose **File ▸ Open…** and open `Tests/house/reels/sw1-sink.reel`. Play its first two scenes. Then open `Tests/house/reels/sw1-swim.reel` and play both its scenes.
   - Look for: the steamer goes down bow first and tips as it settles, and the submarine goes down level; a short wave line crosses each where it meets the water, and nothing of it shows below. Ned jumps from the stone quay, swims across, says "Cold, but fine.", treads water and walks out onto the landing stage; Robin wades in from the shore and swims. Each swimmer is in to the shoulders, bobbing, and nobody is shown hurt.
+
+## 7. Before 1.1.1
+
+Run these in the release build, the one `scripts/release-build.sh` made.
+
+- [x] **About says 1.1.1** (added 2026-12-28; passed 2026-12-29)
+  - Do: choose **Staged ▸ About Staged**.
+  - Look for: Version 1.1.1 (5), the one-line description and the N©! line.
+- [x] **Help ▸ Report an Issue… opens a filled-in GitHub issue** (added 2026-12-28; passed 2026-12-29)
+  - Do: choose **Help ▸ Report an Issue…**. When the browser opens, read the page, then close the tab without submitting.
+  - Look for: the browser opens at a new issue on Big-Shame-Software/Staged on GitHub. The text box starts with "**App:** Staged 1.1.1 (5)" and "**macOS:**" with this Mac's macOS version, then the headings What happened, What you expected and Steps to see it again. Nothing else from the Mac is in it.
+- [x] **The Help menu has no old feedback items** (added 2026-12-28; passed 2026-12-29)
+  - Do: open the **Help** menu.
+  - Look for: **Staged Help**, **Credits** and **Report an Issue…**, and no **Report a Problem…**, **Suggest an Idea…** or **Manual Checks…**.
+- [x] **Help and the README point to the privacy page** (added 2026-12-28; passed 2026-12-29)
+  - Do: choose **Help ▸ Staged Help** and open **Limitations**. Then open the README on Staged's GitHub page.
+  - Look for: Limitations has a **Privacy** line that describes Report an Issue… and names `PRIVACY.md`; the README's "It does not change your files" line links to PRIVACY.md, and the link opens Staged's privacy policy.

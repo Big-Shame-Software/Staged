@@ -1,6 +1,6 @@
 # Staged privacy policy
 
-Written for Staged 1.1.0. Staged collects nothing about you. There is no account, no analytics, no crash reporting, no ads and no update check. We wouldn't know what to do with the data anyway.
+Written for Staged 1.1.1. Staged collects nothing about you. There is no account, no analytics, no crash reporting, no ads and no update check. We wouldn't know what to do with the data anyway.
 
 ## What goes over the network
 
@@ -30,6 +30,8 @@ Staged reads the reel files you open and does not change them, with these except
 - **Save in the reel maker** writes over the reel you opened in it. A reel inside a reel file or inside Staged is only ever saved as a copy. There is no autosave.
 - **Export as Web Page…** and **Export Video…** write a new file where you choose.
 - Staged writes no notes or reports into your folders, and no `.statusque` folder.
+
+If you still have Staged 1.1.0: its **Help ▸ Report a Problem…** and **Suggest an Idea…** send nothing. They save your note, with the app's version and macOS version (and a screenshot only if you tick the box), into a `.statusque` folder inside a Staged source folder you choose; if that folder is a git repository, they also add `.statusque/` to its `.git/info/exclude` file. Staged 1.1.1 removes both.
 
 ## Contact
 

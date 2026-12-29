@@ -384,6 +384,20 @@ final class HouseMotionTests: XCTestCase {
     /// `testOpenIsCheapForABigReel`. Measured: 0.9 s.
     let bigReelBudget = 5.0
 
+    /// Seconds of CPU the test process has used, all its threads together. Unlike the wall clock it doesn't run on while
+    /// other jobs hold the cores, so a busy Mac doesn't fail a work budget measured with it (VT1).
+    static func cpuSeconds() -> Double {
+        var t = timespec()
+        clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &t)
+        return Double(t.tv_sec) + Double(t.tv_nsec) / 1e9
+    }
+
+    /// CPU seconds the big reel may take to open (debug build). Measured: 1.14 to 1.19 s, at load 41 to 52 (VT1). It is the guard against work
+    /// that grows faster than the reel (a loop over every earlier action for each action, as the gives once copied every
+    /// segment): such work on 5000 actions costs many times this. Generous, as CPU time still grows on a loaded Mac
+    /// (slower cores, shared caches); the reaches themselves are counted, not timed.
+    let bigReelCPUBudget = 5.0
+
     func testReachesAreBoundedForABigReel() throws {
         // 498 props in a row, one scene, 2 actors: tai takes them in a different order each time round (2500 takes), and elvira
         // gives to tai 2500 times; every take is somewhere new to reach to
@@ -403,10 +417,13 @@ final class HouseMotionTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: d) }
         let path = d.appendingPathComponent("big.reel").path
         try JSONSerialization.data(withJSONObject: top).write(to: URL(fileURLWithPath: path))
-        let t0 = Date()
+        let t0 = Self.cpuSeconds()
         let r = try HouseReel(path: path)
-        let took = Date().timeIntervalSince(t0)
-        XCTAssertLessThan(took, bigReelBudget)
+        let took = Self.cpuSeconds() - t0
+        print("BIG-REEL reaches: \(r.reachSolves) searches, \(took) CPU s")
+        // the reaches are bounded by count: the cap is reached and no search runs past it
+        XCTAssertEqual(r.reachSolves, HouseReel.maxReachSolves, "reach searches run")
+        XCTAssertLessThan(took, bigReelCPUBudget, "CPU seconds to open")
         // past the cap it is a note, not a problem, once
         XCTAssertEqual(r.notes.filter { $0.contains("reaches to work out") },
                        ["note: the reel has more than \(HouseReel.maxReachSolves) reaches to work out; the rest reach straight out"])

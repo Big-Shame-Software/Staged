@@ -426,6 +426,8 @@ public final class HouseReel {
     public let reelNotes: Any?
     /// The reel's `rights` notice (FORMAT-2 §6, D-0058), shown on its opening card and in Help ▸ Credits.
     public let rightsNotice: String?
+    /// Reach searches run while the reel was read (at most `maxReachSolves`): for the test that a big reel stays bounded.
+    let reachSolves: Int
     let plans: [Plan]
     let recipes: [String: HouseRecipe]
 
@@ -464,6 +466,7 @@ public final class HouseReel {
         licences = built.licences
         reelNotes = top["notes"]
         rightsNotice = L.notice
+        reachSolves = L.reach.solves
     }
 
     /// The reel checked: its problems and fallbacks, and a draw of every scene's middle.
@@ -2167,6 +2170,8 @@ extension HouseReel {
     final class ReachSolver {
         private var cache: [String: (pose: HousePose, distance: CGFloat)?] = [:]
         private(set) var capped = false
+        /// Searches actually run (not answered from the memo): never more than `maxReachSolves` (VT1's test counts them).
+        private(set) var solves = 0
 
         func solve(_ a: Actor, base: HousePose, pos: CGPoint, flip: Bool, target: CGPoint, crouch: Bool, rig: ReachRig? = nil) -> (pose: HousePose, distance: CGFloat)? {
             func j(_ d: [HouseSide: CGFloat]) -> String { HouseSide.allCases.map { "\(d[$0] ?? 0)" }.joined(separator: ",") }
@@ -2174,6 +2179,7 @@ extension HouseReel {
             if let hit = cache[key] { return hit }
             guard cache.count < HouseReel.maxReachSolves else { capped = true; return nil }
             let r = HouseReel.solveReach(a, base: base, pos: pos, flip: flip, target: target, crouch: crouch, rig: rig)
+            solves += 1
             cache[key] = .some(r)
             return r
         }

@@ -364,41 +364,75 @@ final class VideoExportTests: XCTestCase {
     }
 
     /// The watchdog: a writer that never asks for frames fails the run after the watchdog's time, cleanly, leaving no
-    /// file; a writer that refuses a frame part way fails it at once.
+    /// file; a writer that takes frames slowly but steadily is not stopped; a writer that refuses a frame part way fails
+    /// it at once.
+    ///
+    /// The watchdog reads a `StallClock` here, not the wall clock (VT1): it stands still while the writer takes frames
+    /// (moving on 0.6 s for each frame taken) and runs in real seconds from the moment the writer stops. On a busy Mac
+    /// drawing the first frames can take longer than the 1 s watchdog, which once fired it at "frame 0 of 60" in a
+    /// gate; with this clock only the writer's own stall counts, as it should.
     func testTheWatchdogFiresOnAStuckWriter() throws {
         let reel = try HouseReel(path: Self.coast.path)
         var o = options(limit: 2, sound: false)
         o.watchdogSeconds = 1
         let out = temp("stuck.mp4")
+        // a writer that never takes a frame: stalled from the start, so the clock runs in real seconds throughout
+        let clock = StallClock()
+        clock.stall()
         let stuck = FakeSink(takes: 0)
         let t0 = Date()
+        // a watchdog that never fires would wait forever; Cancel after 30 s on the clock makes that a failure instead
         XCTAssertThrowsError(try VideoExport.write(reel, to: out, options: o, sink: { url in stuck.touch(url); return stuck },
-                                                   progress: nil, cancelled: nil)) { e in
-            XCTAssertTrue((e as? StageError)?.message.contains("stopped taking frames for 1 s") ?? false, "\(e)")
+                                                   progress: nil, cancelled: { clock.now() > 30 }, clock: clock.now)) { e in
+            XCTAssertTrue((e as? StageError)?.message.contains("stopped taking frames for 1 s (frame 0 of 60)") ?? false, "\(e)")
         }
+        // it waited the watchdog's time; the upper bound is only a guard that it didn't wait for something else, so it is
+        // far above the second the run takes, for a Mac under load
         let took = Date().timeIntervalSince(t0)
         XCTAssertGreaterThanOrEqual(took, 1)
-        XCTAssertLessThan(took, 10)
+        XCTAssertLessThan(took, 30)
         XCTAssertTrue(stuck.cancelled, "the writer was cancelled")
         XCTAssertEqual(try left(out), [], "the part removed")
 
-        // ready, then it takes 10 frames and stops asking: the watchdog again
-        let stalls = FakeSink(takes: 10)
+        // ready, then it takes 10 frames and stops asking: the watchdog again, at frame 10. Each frame moves the clock
+        // on 0.6 s, so the 10 take 6 s on the clock against a 1 s watchdog: it fires at frame 10, not 2, only because
+        // each frame taken starts its time again. Each frame also takes a quarter of a real second, longer than the
+        // watchdog's 0.2 s look, so it looks between frames
+        let slow = StallClock()
+        let stalls = FakeSink(takes: 10, clock: slow, step: 0.6, pause: 0.25)
         XCTAssertThrowsError(try VideoExport.write(reel, to: out, options: o, sink: { url in stalls.touch(url); return stalls },
-                                                   progress: nil, cancelled: nil)) { e in
-            XCTAssertTrue((e as? StageError)?.message.contains("frame 10 of 60") ?? false, "\(e)")
+                                                   progress: nil, cancelled: { slow.now() > 36 }, clock: slow.now)) { e in
+            XCTAssertTrue((e as? StageError)?.message.contains("stopped taking frames for 1 s (frame 10 of 60)") ?? false, "\(e)")
         }
+        XCTAssertTrue(stalls.cancelled, "the writer was cancelled")
         XCTAssertEqual(try left(out), [])
 
-        // a refused frame fails at once, not after the watchdog
+        // a refused frame fails at once, not after the watchdog: the clock never moves, so the watchdog can't be what
+        // stopped it, and the words say it was the refusal. The wall-clock bound is a guard against a hang, far under
+        // the 60 s watchdog the run has
+        let still = StallClock()
         let refuses = FakeSink(takes: 5, refuseAfter: true)
         let t1 = Date()
         XCTAssertThrowsError(try VideoExport.write(reel, to: out, options: options(limit: 2, sound: false), sink: { url in refuses.touch(url); return refuses },
-                                                   progress: nil, cancelled: nil)) { e in
+                                                   progress: nil, cancelled: { Date().timeIntervalSince(t1) > 50 }, clock: still.now)) { e in
             XCTAssertTrue((e as? StageError)?.message.contains("couldn't be written") ?? false, "\(e)")
         }
-        XCTAssertLessThan(Date().timeIntervalSince(t1), 10)
+        XCTAssertLessThan(Date().timeIntervalSince(t1), 30)
         XCTAssertEqual(try left(out), [])
+    }
+
+    /// The watchdog test's clock: it stands still, moving on only when told (`advance`), until `stall()`; from then on
+    /// it also runs in real seconds.
+    final class StallClock: @unchecked Sendable {
+        private let lock = NSLock()
+        private var moved = 0.0
+        private var stalledAt: Date? = nil
+        func advance(_ s: Double) { lock.lock(); moved += s; lock.unlock() }
+        func stall() { lock.lock(); if stalledAt == nil { stalledAt = Date() }; lock.unlock() }
+        @Sendable func now() -> Double {
+            lock.lock(); defer { lock.unlock() }
+            return moved + (stalledAt.map { Date().timeIntervalSince($0) } ?? 0)
+        }
     }
 
     /// Finishing has its own watchdog, which waits while the file grows and still hears Cancel. A writer that never
@@ -444,10 +478,15 @@ final class VideoExportTests: XCTestCase {
     /// `soundTakes` it has a sound input too, which takes that many buffers. It never finishes the file.
     final class FakeSink: VideoSink, @unchecked Sendable {
         let takes: Int, refuseAfter: Bool, soundTakes: Int?
+        /// The watchdog test's clock: each frame taken moves it on `step`, and the last one the writer takes stalls it.
+        /// `pause` is real seconds each frame takes, so the watchdog looks in between frames.
+        let clock: StallClock?, step: Double, pause: TimeInterval
         private let lock = NSLock()
         private var count = 0, wasCancelled = false, wasFinishing = false, soundCount = 0
-        init(takes: Int, refuseAfter: Bool = false, soundTakes: Int? = nil) {
+        init(takes: Int, refuseAfter: Bool = false, soundTakes: Int? = nil, clock: StallClock? = nil, step: Double = 0,
+             pause: TimeInterval = 0) {
             self.takes = takes; self.refuseAfter = refuseAfter; self.soundTakes = soundTakes
+            self.clock = clock; self.step = step; self.pause = pause
         }
         var hasSound: Bool { soundTakes != nil }
         func startSound(on queue: DispatchQueue, more: @escaping @Sendable () -> Void) { if (soundTakes ?? 0) > 0 { queue.async(execute: more) } }
@@ -467,9 +506,12 @@ final class VideoExportTests: XCTestCase {
         }
         var isReadyForMoreMediaData: Bool { lock.lock(); defer { lock.unlock() }; return count < takes || refuseAfter }
         func append(_ pb: CVPixelBuffer, frame: Int) -> Bool {
+            if pause > 0 { Thread.sleep(forTimeInterval: pause) }
             lock.lock(); defer { lock.unlock() }
             if count >= takes { return false }
             count += 1
+            clock?.advance(step)
+            if count == takes && !refuseAfter { clock?.stall() }
             return true
         }
         func markAsFinished() {}

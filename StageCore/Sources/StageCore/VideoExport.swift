@@ -129,9 +129,14 @@ public enum VideoExport {
 
     // MARK: the run
 
-    /// The run itself, with the writer made by `sink` (a stand-in in the watchdog's test).
+    /// Seconds, for the watchdogs: the wall clock. Only the watchdogs' tests pass another (VT1).
+    typealias Clock = @Sendable () -> Double
+    static let wallClock: Clock = { Date().timeIntervalSinceReferenceDate }
+
+    /// The run itself, with the writer made by `sink` (a stand-in in the watchdog's test). `clock` is what the watchdogs
+    /// measure idle time by; a test passes its own so a busy Mac can't make them fire early.
     static func write(_ reel: HouseReel, to url: URL, options o: Options, sink makeSink: (URL) throws -> VideoSink,
-                      progress: ((Double) -> Void)?, cancelled: (() -> Bool)?) throws -> Stats {
+                      progress: ((Double) -> Void)?, cancelled: (() -> Bool)?, clock: @escaping Clock = wallClock) throws -> Stats {
         guard [Size.hd1080, .hd720].contains(o.size), (1...60).contains(o.fps) else { throw StageError("that video size can't be made") }
         let W = o.size.width, H = o.size.height, fps = o.fps
         let tl = StageTimeline(durations: (0..<reel.sceneCount).map { max(1, reel.duration(scene: $0)) })
@@ -162,13 +167,13 @@ public enum VideoExport {
             return (tl.index(at: c), tl.localTime(at: c))
         }
         let pump = Pump(sink: sink, frames: n, batch: max(4, 4 * max(1, o.workers)), workers: max(1, o.workers), pool: pool,
-                        hashes: o.hashes) { k, pb in
+                        hashes: o.hashes, clock: clock) { k, pb in
             let at = frameAt(k)
             draw(reel, scene: at.scene, t: at.t, fit: fits[at.scene], into: pb, width: W, height: H)
         }
         let queue = DispatchQueue(label: "staged.video.frames")
         let soundQueue = DispatchQueue(label: "staged.video.sound")
-        let soundPump = sound.flatMap { s in SoundPump(sink: sink, sound: s, done: pump.done) }
+        let soundPump = sound.flatMap { s in SoundPump(sink: sink, sound: s, done: pump.done, clock: clock) }
         if sound != nil && soundPump == nil { throw StageError("the video's sound couldn't be made") }
         try sink.start(on: queue) { pump.more() }
         if let sp = soundPump { sink.startSound(on: soundQueue) { sp.more() } }
@@ -211,12 +216,12 @@ public enum VideoExport {
         // waits while the scratch files still grow (a long reel on a slow disk takes a while); Cancel still works.
         let finished = DispatchSemaphore(value: 0)
         sink.finish(frames: n) { finished.signal() }
-        var lastSize = -1, lastGrowth = Date()
+        var lastSize = -1, lastGrowth = clock()
         while finished.wait(timeout: .now() + 0.2) == .timedOut {
             if cancelled?() == true { throw CancellationError() }   // the writer finishes into a folder that is removed
             let size = folderBytes(work)
-            if size != lastSize { lastSize = size; lastGrowth = Date() }
-            if Date().timeIntervalSince(lastGrowth) > o.watchdogSeconds {
+            if size != lastSize { lastSize = size; lastGrowth = clock() }
+            if clock() - lastGrowth > o.watchdogSeconds {
                 throw StageError("the video writer didn't finish the file: nothing written for \(Int(o.watchdogSeconds)) s")
             }
         }
@@ -426,17 +431,18 @@ final class Pump: @unchecked Sendable {
     private var over = false
     // behind the lock
     private let lock = NSLock()
-    private var taken = 0, lastTaken = Date(), stopped = false, failed: String? = nil, hashes: [UInt64] = [], isEnded = false
+    private var taken = 0, lastTaken: Double, stopped = false, failed: String? = nil, hashes: [UInt64] = [], isEnded = false
+    let clock: VideoExport.Clock
 
     init(sink: VideoSink, frames: Int, batch: Int, workers: Int, pool: CVPixelBufferPool, hashes: Bool,
-         draw: @escaping (Int, CVPixelBuffer) -> Void) {
+         clock: @escaping VideoExport.Clock = VideoExport.wallClock, draw: @escaping (Int, CVPixelBuffer) -> Void) {
         self.sink = sink; self.frames = frames; self.batch = batch; self.workers = workers; self.pool = pool
-        keepHashes = hashes; drawFrame = draw
+        keepHashes = hashes; drawFrame = draw; self.clock = clock; lastTaken = clock()
         if hashes { self.hashes.reserveCapacity(frames) }
     }
 
     var appended: Int { lock.lock(); defer { lock.unlock() }; return taken }
-    var idleSeconds: Double { lock.lock(); defer { lock.unlock() }; return Date().timeIntervalSince(lastTaken) }
+    var idleSeconds: Double { let now = clock(); lock.lock(); defer { lock.unlock() }; return now - lastTaken }
     var failure: String? { lock.lock(); defer { lock.unlock() }; return failed }
     var frameHashes: [UInt64] { lock.lock(); defer { lock.unlock() }; return hashes }
     /// True once the last frame is in, or the pull has failed.
@@ -464,7 +470,8 @@ final class Pump: @unchecked Sendable {
             }
             let (f, pb) = pending.removeFirst()
             guard sink.append(pb, frame: f) else { end(sink.failure ?? "frame \(f) wasn't taken"); return }
-            lock.lock(); taken = f + 1; lastTaken = Date(); lock.unlock()
+            let now = clock()
+            lock.lock(); taken = f + 1; lastTaken = now; lock.unlock()
         }
     }
 
@@ -517,10 +524,12 @@ final class SoundPump: @unchecked Sendable {
     private var over = false
     // behind the lock
     private let lock = NSLock()
-    private var taken = 0, lastTaken = Date(), stopped = false, failed: String? = nil, isEnded = false
+    private var taken = 0, lastTaken: Double, stopped = false, failed: String? = nil, isEnded = false
+    let clock: VideoExport.Clock
 
-    init?(sink: VideoSink, sound: Soundscape, done: DispatchSemaphore) {
+    init?(sink: VideoSink, sound: Soundscape, done: DispatchSemaphore, clock: @escaping VideoExport.Clock = VideoExport.wallClock) {
         self.sink = sink; self.sound = sound; self.done = done; total = sound.sampleCount
+        self.clock = clock; lastTaken = clock()
         // 32-bit float, stereo interleaved, at 48 kHz
         var asbd = AudioStreamBasicDescription(mSampleRate: Soundscape.rate, mFormatID: kAudioFormatLinearPCM,
                                                mFormatFlags: kAudioFormatFlagIsFloat | kAudioFormatFlagIsPacked,
@@ -533,7 +542,7 @@ final class SoundPump: @unchecked Sendable {
     }
 
     var appended: Int { lock.lock(); defer { lock.unlock() }; return taken }
-    var idleSeconds: Double { lock.lock(); defer { lock.unlock() }; return Date().timeIntervalSince(lastTaken) }
+    var idleSeconds: Double { let now = clock(); lock.lock(); defer { lock.unlock() }; return now - lastTaken }
     var failure: String? { lock.lock(); defer { lock.unlock() }; return failed }
     var ended: Bool { lock.lock(); defer { lock.unlock() }; return isEnded }
     func stop() { lock.lock(); stopped = true; lock.unlock() }
@@ -558,7 +567,8 @@ final class SoundPump: @unchecked Sendable {
             let at = sound.position
             guard let b = buffer(sound.next(chunk), at: at) else { end("no sound buffer"); return }
             guard sink.appendSound(b) else { end(sink.failure ?? "the sound at \(at) wasn't taken"); return }
-            lock.lock(); taken = sound.position; lastTaken = Date(); lock.unlock()
+            let now = clock()
+            lock.lock(); taken = sound.position; lastTaken = now; lock.unlock()
         }
     }
 

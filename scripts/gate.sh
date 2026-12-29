@@ -8,8 +8,20 @@
 #      and the app's export byte for byte against StageRender's (HT2);
 #   6. Help is current (scripts/check-help.sh): build-help.py would change nothing (HP1).
 # Ends with one line: "gate: PASS" or "gate: FAIL at <step>". Logs go to a temporary folder named in the output.
+# The whole run holds the Mac's shared heavy-job lock (scripts/heavy-lock.sh): it waits for the lock (up to 60 minutes)
+# and prints "gate: BUSY (held by ...)" with exit 75 if it can't get it. --no-lock is for a caller that already holds
+# the lock (STAGED_HEAVY_LOCK_OWNER is the holder's "pid|started", as heavy-lock.sh sets it), so the gate doesn't wait
+# on its own lock. A caller holding an old-style hand-made lock (no owner.json) can't use --no-lock.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+holder="$("$ROOT/scripts/heavy-lock.sh" holder-id)"
+if [ -n "$holder" ] && [ "${STAGED_HEAVY_LOCK_OWNER:-}" = "$holder" ]; then
+    :   # the lock is already held for this run (by the caller, or by the helper that started us)
+elif [ "${1:-}" = "--no-lock" ]; then
+    echo "gate: --no-lock needs STAGED_HEAVY_LOCK_OWNER to match the lock's holder" >&2; exit 2
+else
+    exec "$ROOT/scripts/heavy-lock.sh" run --job gate --busy-line "gate: BUSY" -- "$0" "$@"
+fi
 LOGS="$(mktemp -d)"
 fail() { echo "gate: FAIL at $1 (logs in $LOGS)"; exit 1; }
 

@@ -2312,3 +2312,60 @@ Made by: lead (Staged Coding, chunk FB1), from the PM's brief and the feedback-m
 - Debug build (`xcodegen generate`, then `xcodebuild … Debug build`): `BUILD SUCCEEDED`. Launched in the background, its Help menu read by System Events is `Staged Help, Credits, Report an Issue…`. The binary holds `Report an Issue` and `Big-Shame-Software/Staged`, and no `Report a Problem`, `Suggest an Idea` or `statusque`. The menu item was not clicked, so the browser page was not opened.
 - `scripts/gate.sh`: `786 passed, 0 failed`, `744 of 744 stills identical`, check-export PASS, `gate: PASS`.
 - Not checked: a Release build, and the GitHub page itself in a browser (the skill's step 3).
+
+## D-0092 — The gate holds the Mac's shared heavy-job lock (GL1)
+
+Date: 2026-12-29
+Status: Implemented
+Approval: User-approved (works, 2026-12-29). The stale-lock clearing rule is the owner's choice, 2026-12-28.
+Made by: implementation-specialist (Sonnet) from the lead's brief GL1, with the lead's fix for a second signal during a stop
+
+**Decision:**
+- `scripts/gate.sh` runs itself again under `scripts/heavy-lock.sh run`, which holds the shared lock for the gate's whole run. The lock is a folder at `/private/tmp/staged-heavy.lock`.
+- **Waiting:** the gate waits for the lock, naming the holder every 5 minutes, and gives up after 60 minutes. It then prints `gate: BUSY (held by …)` and exits 75. The gate's steps and its `gate: PASS` / `gate: FAIL at <step>` line are unchanged.
+- **The owner file:** `owner.json`, format `staged-heavy-lock/1`, holding job, pid, started (from `ps -o lstart=`), dir (relative to `BigShame/`) and since (UTC).
+- **Release:** the lock is released on exit and on a signal, and only while `owner.json` still names this process.
+- **Stopping:**
+  - The command runs in its own process group. INT, TERM, HUP and QUIT go to the whole group, followed by TERM after 1 s and KILL after 10 s for anything left.
+  - A second signal during a stop kills the group at once.
+  - In every case the lock is released only after the group is gone. The exit codes are 130, 143, 129 and 131.
+- **Terminal reads:** the command runs with TTIN and TTOU ignored, so a read from the terminal fails at once instead of hanging with the lock held. The terminal is never handed over.
+- **Stale locks** (the owner's choice, 2026-12-28): the helper clears a lock only when it can prove it stale. That means `owner.json` is valid with pid and started, and either `kill -0` finds no such process or the process's `ps` start time differs.
+  - If the process can't be checked, or the owner file is missing, unreadable or in another format, the lock counts as live. The helper waits and times out.
+  - A folder holding only a plain `owner` file is an old hand-made lock. It is described as such and never cleared.
+- **Clearing** runs under a short mutex folder, `<lock>.clearing`. The helper logs "cleared" only once the folder is really gone. If it can't remove the folder, it treats the lock as held.
+- **`--no-lock`** is for a caller that already holds the lock, and works only when `STAGED_HEAVY_LOCK_OWNER` equals the holder's `pid|started`. A caller holding an old-style hand-made lock can't use it.
+- `STAGED_HEAVY_LOCK_PATH` and `STAGED_HEAVY_LOCK_TIMEOUT` are for tests only.
+
+**Why:** parallel sessions started gates at the same time and waited on each other by hand, and the timing checks then failed under load. ReelBacklot's busy check (its D-0014) reads the same folder, so the folder, its path and what its existence means are unchanged.
+
+**Alternatives:**
+- `fcntl.flock`, as in HouseStyle's own lock. Rejected: ReelBacklot reads the folder, and other briefs use the `mkdir` convention.
+- Never clearing a dead owner's lock. Rejected by the owner.
+- Clearing any lock with no live-looking owner. Rejected: it would remove locks the helper can't vouch for.
+
+**Consequences:**
+- A gate may now wait up to 60 minutes.
+- A hand-made lock makes the helper wait and, if it is never released, exit 75.
+- SIGKILL of the helper itself leaves its job running without the lock. The next taker then clears the lock as stale, because the owner process is gone.
+- A signal between the `mkdir` and the helper noting that it holds the lock can leave an empty lock folder. It has no owner file, so it is never cleared automatically.
+- Ctrl-C takes about a second, because the group gets TERM 1 s after INT.
+
+**Verified:**
+- `scripts/test-heavy-lock.sh` passes 45 checks. They cover:
+  - one holder, and three takers with no overlap;
+  - a timeout giving exit 75, and SIGKILL followed by stale clearing;
+  - no, bad or old-style owner files never cleared, a reused PID cleared, and a live owner kept;
+  - a holder leaving another's lock alone;
+  - INT, TERM, HUP and QUIT killing a grandchild within 3 s, and a TERM-ignoring command killed after the grace period;
+  - a second signal mid-stop keeping the lock until the group is gone. This test fails on the code before the fix.
+  - an unremovable stale lock and an orphaned mutex, each without spinning;
+  - pseudo-terminal Ctrl-C, hang-up and terminal-read checks;
+  - the gate's BUSY line and the `--no-lock` handshake.
+- `grep -nE 'pgrep|ps .*\| *grep'` on both scripts prints nothing.
+- The real gate ran through the real lock, on the final code:
+  - it waited behind another session's hand-made lock and left it alone;
+  - it printed `gate: PASS`, with 785 passed, 0 failed and 744 of 744 stills identical;
+  - afterwards the lock was free.
+- ReelBacklot's tests passed through the lock in the first round. They were not re-run after the later signal changes, which don't touch the folder protocol.
+- Not tested: Ctrl-C at a real terminal window. A pseudo-terminal was used.

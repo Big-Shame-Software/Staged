@@ -5,8 +5,8 @@ public struct StageMove: Equatable, Sendable {
     /// Which code reads the word. `everyReel` words are the 0.1.0 verbs: every reel reads them as written, and the
     /// verb table and typo match resolve other words to them (StagePlay.resolveVerb). The rest are house-reel words,
     /// read as written and never by typo, each by its own code: say and think (HouseText), the vehicle and rider words
-    /// (M3), climb (M5), fly (M6), coast (SL1), sink and swim (SW1).
-    public enum Family: Sendable { case everyReel, text, vehicle, rider, climb, fly, coast, sink, swim }
+    /// (M3), climb (M5), fly (M6), coast (SL1), sink and swim (SW1), hold (HL1).
+    public enum Family: Sendable { case everyReel, text, vehicle, rider, climb, fly, coast, sink, swim, hold }
 
     public let move: String
     public let family: Family
@@ -27,7 +27,7 @@ public struct StageMove: Equatable, Sendable {
 extension StageKit {
     /// Every move `StageRender --check` accepts as written, in the order Staged declares them, with no duplicates.
     /// The checker reads its words from here (knownVerbs, HouseReel.vehicleVerbs and riderVerbs, the climb, fly,
-    /// coast, sink and swim words, and say and think), and `StageRender --moves` prints it (`stagerender-moves/1`).
+    /// coast, sink, swim and hold words, and say and think), and `StageRender --moves` prints it (`stagerender-moves/1`).
     /// A new move lands here first; then its own code draws it.
     public static let allMoves: [StageMove] = [
         // the 0.1.0 verbs, in knownVerbs' order (the typo match takes the first nearest)
@@ -57,6 +57,8 @@ extension StageKit {
         StageMove(move: "swim", family: .swim, kinds: ["person"], spec: "FORMAT-2 §18.3"),
         StageMove(move: "bathe", family: .swim, kinds: ["person"], spec: "FORMAT-2 §18.3"),
         StageMove(move: "tread-water", family: .swim, kinds: ["person"], spec: "FORMAT-2 §18.3"),
+        // a wait that keeps the pose they are in: seated stays seated (HL1, D-0094)
+        StageMove(move: "hold", family: .hold, kinds: ["person", "animal", "vehicle", "still", "flier"], spec: "FORMAT-2 §21"),
     ]
 
     /// The words of one family, in the list's order.

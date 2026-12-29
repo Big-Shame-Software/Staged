@@ -117,7 +117,7 @@ public final class HouseReel {
     /// Whether an action can happen inside a vehicle (M3): a say, a think, or a wait (a stand, or another verb that
     /// stays put, with no pose). `verb` is as written or as resolved.
     static func waitsInside(_ verb: String, posed: Bool) -> Bool {
-        if verb == "say" || verb == "think" { return true }
+        if verb == "say" || verb == "think" || isHold(verb) { return true }
         if posed || vehicleVerbs.contains(verb) || riderVerbs.contains(verb) || isClimb(verb) || isFly(verb) || HouseCoast.isCoast(verb)
             || HouseWater.isSink(verb) || HouseWater.isSwim(verb) || walks(verb) { return false }
         return !["sit", "take", "give"].contains(StagePlay.resolveVerb(verb).0)
@@ -126,12 +126,16 @@ public final class HouseReel {
     /// Whether a verb walks: what it resolves to (by StagePlay.resolveVerb) is walk, enter or run. A `climb` is its own
     /// word in a house reel (M5), never a walk.
     static func walks(_ verb: String) -> Bool {
-        !isClimb(verb) && !HouseWater.isSink(verb) && !HouseWater.isSwim(verb) && ["walk", "enter", "run"].contains(StagePlay.resolveVerb(verb).0)
+        !isClimb(verb) && !isHold(verb) && !HouseWater.isSink(verb) && !HouseWater.isSwim(verb) && ["walk", "enter", "run"].contains(StagePlay.resolveVerb(verb).0)
     }
 
     /// The climbing word (FORMAT-2 §14.1, M5, D-0056), read as written and never by typo. staging/1 keeps reading
     /// `climb` as a walk.
     static func isClimb(_ verb: String) -> Bool { StageKit.houseMove(verb)?.family == .climb }
+
+    /// The holding word (FORMAT-2 §21, HL1, D-0094), read as written and never by typo: a wait that keeps the pose the
+    /// actor is in (seated stays seated). staging/1 doesn't know it, and walks it as any verb it lacks.
+    static func isHold(_ verb: String) -> Bool { StageKit.houseMove(verb)?.family == .hold }
 
     /// The flying word (FORMAT-2 §15.2, M6, D-0057), read as written and never by typo.
     static func isFly(_ verb: String) -> Bool { StageKit.houseMove(verb)?.family == .fly }
@@ -1773,7 +1777,8 @@ extension HouseReel {
                 let coastVerb = HouseCoast.isCoast(word)
                 let sinkVerb = HouseWater.isSink(word), swimVerb = HouseWater.isSwim(word)
                 let waterVerb = sinkVerb || swimVerb
-                let walking = !textVerb && !carVerb && !climbVerb && !flyVerb && !coastVerb && !waterVerb && HouseReel.walks(verb)
+                let holdVerb = HouseReel.isHold(word)
+                let walking = !holdVerb && !textVerb && !carVerb && !climbVerb && !flyVerb && !coastVerb && !waterVerb && HouseReel.walks(verb)
                 var given: Double? = nil
                 if let sv = d["seconds"] {
                     guard let n = num(sv), n >= 0, n <= CGFloat(StagePlay.maxActionSeconds) else {
@@ -1801,6 +1806,10 @@ extension HouseReel {
                     if given != nil, let m = HouseText.readingNote(label, balloons: ps) { note(m) }
                     act.balloon = ps; act.think = word == "think"
                     act.secs = given ?? (ps.last?.to ?? 0)
+                } else if holdVerb {
+                    // the holding word (HL1, FORMAT-2 §21): it keeps the pose they are in and never moves anyone
+                    if d["to"] != nil { problem("\(label): \"to\" is not used on hold; a hold never moves anyone (walk first, then hold); it is ignored") }
+                    if d["pose"] != nil { problem("\(label): \"pose\" is not used on hold; a hold keeps the pose \(name) is in (use stand with a pose to change it); it is ignored") }
                 } else if walking {
                     guard let arr = d["to"] as? [Any], arr.count == 2, let x = num(arr[0]), let y = num(arr[1]) else {
                         problem("\(label): a walk needs a \"to\" of [x, y]; it is left out"); continue
@@ -1983,7 +1992,7 @@ extension HouseReel {
                 if !carVerb {
                     for k in ["into", "from"] where d[k] != nil { problem("\(label): \"\(k)\" is for \(k == "into" ? "board" : "alight"); it is ignored") }
                 }
-                if !walking, !carVerb, !climbVerb, !flyVerb, !coastVerb, !waterVerb, recipe != nil, let pv = d["pose"] {
+                if !walking, !holdVerb, !carVerb, !climbVerb, !flyVerb, !coastVerb, !waterVerb, recipe != nil, let pv = d["pose"] {
                     guard let rc = recipe, let q = pose(pv, recipe: rc, label: label) else { continue }
                     act.pose = q
                 }
@@ -2026,7 +2035,7 @@ extension HouseReel {
                     for k in ["say", "caption"] where d[k] != nil { problem("\(label): \"\(k)\" is not used on \(resolved); it is ignored") }
                 } else {
                     for k in ["text", "offstage"] where d[k] != nil { problem("\(label): \"\(k)\" is for say and think; it is ignored") }
-                    if d["to"] is String, !walking, !carVerb, !climbVerb, !flyVerb, !coastVerb, !waterVerb, resolved != "give" {
+                    if d["to"] is String, !walking, !holdVerb, !carVerb, !climbVerb, !flyVerb, !coastVerb, !waterVerb, resolved != "give" {
                         problem("\(label): \"to\" as an actor's name is for say, think and give; it is ignored")
                     }
                     if let sv = d["say"] {
@@ -3273,6 +3282,19 @@ extension HouseReel {
                     let tm = (rs + t1) / 2
                     if let pi = prop { b.takes.append((tm, n, pi)); holding = .near }
                     if let ri = receiver { b.gives.append((tm, n, ri, rs, t1)); if !gestured.contains(key(a, n)) { holding = nil } }
+                    shown = target; held = target; afterWalk = false
+
+                case "hold":
+                    // a wait that keeps the pose they are in (HL1, FORMAT-2 §21): seated stays seated on the same seat
+                    // (its claim stays open), standing stays standing, on a ladder stays on it, facing it; never moves
+                    let target = held
+                    if onLadder == nil, let f = act.face {
+                        // a sitter keeps the seat's facing: turning in place would slide the hips off the seat point
+                        if seated { if f != flip { b.problems.append("\(lbl(n)): \(a.name) is seated; a hold keeps their facing (sit again with facing to turn them); facing is ignored") } }
+                        else { flip = f }
+                    }
+                    still(t, t1, at: pos, flip, from: shown, to: target, window: ease(t, t1, shown, target, at: false))
+                    if let l = onLadder { b.segs[b.segs.count - 1].layer = l.layer }
                     shown = target; held = target; afterWalk = false
 
                 default:

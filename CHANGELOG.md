@@ -2,6 +2,12 @@
 
 All notable changes to Staged are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the version numbers follow the Big Shame Software rules in `bss-version`.
 
+## [Unreleased]
+
+### Added
+
+- A `hold` move for house reels: `{ "actor": "len", "verb": "hold", "seconds": 6 }` waits in the pose the actor is in, so someone who sits stays seated on the same seat instead of standing up, as a `stand` would. It never moves anyone, and `--check` reports a `to` or a `pose` on it. `stand` and every reel written before it play exactly as they did (D-0094).
+
 ## [1.1.1] - 2026-12-28
 
 1.1.0 shipped with two Help items we had built for ourselves, which wrote notes into your source folder instead of telling us anything. This release swaps them for one that opens a GitHub issue, and adds the privacy page we should have written first.

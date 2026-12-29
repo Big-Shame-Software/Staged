@@ -285,7 +285,7 @@ extension ReelDraft {
             let w = Self.resolved(bar.verb)
             if w == "sit" { return true }
             if Self.standers.contains(w) { return false }
-            if w == "take" || w == "give" { continue }
+            if w == "take" || w == "give" || HouseReel.isHold(w) { continue }   // a hold's pose is refused, so it keeps them as they were
             if fields(scene, bar.index)["pose"] != nil { return false }
         }
         return false
@@ -299,7 +299,7 @@ extension ReelDraft {
     static func resolved(_ verb: String) -> String {
         let w = verb.lowercased().trimmingCharacters(in: .whitespaces)
         if textVerbs.contains(w) || HouseReel.vehicleVerbs.contains(w) || HouseReel.riderVerbs.contains(w) || w == "climb" || w == "fly"
-            || HouseWater.isSink(w) || HouseWater.isSwim(w) { return w }      // in the water (SW1): never read as a sit
+            || HouseWater.isSink(w) || HouseWater.isSwim(w) || HouseReel.isHold(w) { return w }   // in the water (SW1): never a sit; a hold (HL1) keeps them as they were
         return StagePlay.resolveVerb(w).0
     }
 

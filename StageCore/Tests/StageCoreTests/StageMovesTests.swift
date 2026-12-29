@@ -119,7 +119,7 @@ final class StageMovesTests: XCTestCase {
         }
         candidates.formUnion(["look-out", "lean-out", "appear", "run", "swims", "drives", "flying", "tread", "water",
                               "treadwater", "tread water", "coasts", "sinks", "climbs", "says", "thinks", "hover", "jump",
-                              "wade", "plunge", "dive", "ride", "sled"])
+                              "wade", "plunge", "dive", "ride", "sled", "hold", "holds", "keep"])
         let words = candidates.sorted()
         let refused = notAsWritten(words)
         let accepted = Set(words).subtracting(refused)

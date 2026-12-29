@@ -2369,3 +2369,28 @@ Made by: implementation-specialist (Sonnet) from the lead's brief GL1, with the 
   - afterwards the lock was free.
 - ReelBacklot's tests passed through the lock in the first round. They were not re-run after the later signal changes, which don't touch the folder protocol.
 - Not tested: Ctrl-C at a real terminal window. A pseudo-terminal was used.
+
+## D-0094 — A `hold` move: a wait that keeps the pose the actor is in (HL1)
+
+Date: 2026-12-28
+Status: Implemented
+Approval: User-approved (works, 2026-12-28)
+Made by: lead (Staged Coding, chunk HL1), from the PM's brief; the owner asked for the move in deck `sa1-seats-2026-12-28` ("yes add the hold")
+
+**Decision:**
+- `hold` is a new house-reel move (`staging/2` only), in `StageKit.allMoves` under its own family `.hold`, spec FORMAT-2 §21, for every actor kind but voice. `StageRender --moves` lists it. It is read only as written, never by meaning or typo, and `staging/1` doesn't know it (it walks it, with the usual `no near verb` fallback, as any verb it lacks).
+- In a person's or animal's build it keeps the held pose for its seconds: a sitter stays seated and keeps the seat's claim (no `unseat`), someone standing stays where they are, a climber stays on the ladder facing it. `facing` turns someone standing, swimming or flying; a sitter keeps the seat's facing (`--check` reports `facing` on a seated hold, since turning in place would slide the hips off the seat point), and a climber or rider keeps theirs. It counts as a wait (`waitsInside`), so riders on a sled or in a vehicle, swimmers and fliers keep doing what they were doing. It ends with `afterWalk = false`, so a walk after it stands up first, as after the sit.
+- `--check` reports a `to` or a `pose` on a hold as a problem, and both are ignored.
+- The reel maker's timeline reads `hold` as written (`ReelDraft.resolved`), so it knows the actor is still seated after one. Its menus don't offer `hold` yet.
+- `stand` and every other verb are unchanged.
+
+**Why:** a wait written as `stand` stands a sitter up, so a person who sits and then waits bobs down and up (SR1 counted 39 `sit-cut-short`). The owner wants seated people to stay seated, and asked for a new move rather than a change to `stand`.
+
+**Alternatives:** changing `stand` to keep a sitter seated (would change every existing reel and parity); a `pose: "sit"` on the stand (puts the sit pose where they stand, off the seat, and frees the seat).
+
+**Consequences:** HouseStyle can write `hold` for waits after a sit (SA1 part B, later); until it does, no shipped reel changes. FORMAT-2 needs a §21 (drafted in the HL1 hand-back for the PM).
+
+**Verified:**
+- `HouseHoldTests` (11 tests) pass: seated stays seated on the same seat and keeps it, standing stays put, a posed stand's pose is kept, a seated hold keeps the seat's facing, a climber stays at the top of the ladder, a walk after a hold stands up as after the sit, the check refuses `to` and `pose`, staging/1 walks `hold`, and the reel maker reads a sitter as seated through a hold. Seven mutations of the hold code (unseat, keep the stride pose, skip the stand-up, drop the refusal, turn a sitter, drop the ladder layer, read a refused pose in the reel maker) each make a test fail.
+- `scripts/gate.sh` on the code before the review fixes: `792 passed, 0 failed`, `744 of 744 stills identical`, `gate: PASS`. On the final tree: `796 passed, 0 failed`, `744 of 744 stills identical`, `gate: PASS`.
+- The scratch deck `hl1-hold-2026-12-28` shows the same reel at 5 s with `stand` (up) and with `hold` (seated); the owner picked "New: hold" there on 2026-12-28, with no note. Not checked: the reel maker's menus (they don't offer `hold`) and the player window itself.

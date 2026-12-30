@@ -99,7 +99,7 @@ final class HouseSeatTests: XCTestCase {
         refused([] as [Any], "a list of 1 to 8")
         refused(Array(repeating: ok, count: 9), "a list of 1 to 8")
         refused([ok, "chair"], "seat 2: not an object")
-        refused([["at": [505, 950], "height": 3]], "seat 1 height: only at, face, feet and inside")
+        refused([["at": [505, 950], "height": 3]], "seat 1 height: only at, face, feet, inside and step")
         refused([["face": "right"]], "seat 1 at")
         refused([["at": [505]]], "seat 1 at")
         refused([["at": ["505", 950]]], "seat 1 at")
@@ -113,10 +113,16 @@ final class HouseSeatTests: XCTestCase {
         refused([["at": [505, 950], "feet": "980"]], "seat 1 feet")
         refused([["at": [505, 950], "inside": "yes"]], "inside: true or false")
         refused([["at": [505, 950], "inside": 1]], "inside: true or false")
+        refused([["at": [505, 950], "feet": 970, "step": "yes"]], "seat 1 step: true or false")
+        refused([["at": [505, 950], "feet": 970, "step": 1]], "seat 1 step: true or false")
+        refused([["at": [505, 950], "step": true]], "seat 1 step: true needs feet")
         // the edges are inside: a point on the canvas's edge, feet level with the seat, eight seats
         var o = base
         o["seats"] = [["at": [0, 1000], "feet": 1000, "inside": false, "face": "left"]] + Array(repeating: ok, count: 7)
         XCTAssertEqual(try HouseRecipe(json: o).seats?.count, 8)
+        // step (§20.7): false is the default, and is fine with or without feet; true needs feet
+        o["seats"] = [["at": [505, 950], "step": false], ["at": [505, 950], "feet": 970, "step": true], ["at": [505, 950], "feet": 970]]
+        XCTAssertEqual(try HouseRecipe(json: o).seats?.map(\.step), [false, true, false])
     }
 
     func testCheckNamesADrawingWhoseSeatsAreRefusedAndSaysFrontIsNotSupportedYet() throws {
@@ -189,6 +195,100 @@ final class HouseSeatTests: XCTestCase {
         XCTAssertTrue(over(r, a.index, throne, 4.5), "standing up on the step: still in front")
         let gone = HouseReel.frameItems(r.plans[0], t: 8)[a.index]
         XCTAssertNil(gone["_depth"], "walked away: sorted by its own feet again")
+    }
+
+    // MARK: 3b. standing up from a raised seat (SU1, FORMAT-2 §20.7)
+
+    /// The bunk's upper seat has its feet 50 up. Robin walks in and sits there for 4 s (so he's seated from 3.9 s on),
+    /// then `after` happens, from 4 s.
+    func raised(_ after: [[String: Any]], use: String = "fixture/interiors/bunk", seat: Int? = 2) throws -> HouseReel {
+        try reel(pieces: [("bunk", use, 1000, 1500, false)],
+                 actors: [("robin", Self.robin, CGPoint(x: 800, y: 1500), 1)],
+                 actions: [sit("robin", on: "bunk", seat: seat, seconds: 4)] + after)
+    }
+    func stand(_ s: Double) -> [String: Any] { ["actor": "robin", "verb": "stand", "seconds": s] }
+    func walk(_ x: Double, _ s: Double) -> [String: Any] { ["actor": "robin", "verb": "walk", "to": [x, 1500], "seconds": s] }
+    /// The walk away after the sit (the first walk is the one into the seat).
+    func walkAway(_ a: HouseReel.Actor) -> HouseReel.Seg { a.segs.first { $0.walk && $0.t0 >= 4 }! }
+
+    func testStandingFromARaisedSeatEasesDownToTheGroundAtTheSameX() throws {
+        let r = try raised([stand(3)])
+        XCTAssertEqual(r.problems, [])
+        let a = actor(r, "robin"), up = HouseReel.state(a, 3.9)
+        XCTAssertEqual(up.pos.y, 1450, accuracy: 1e-9, "seated: the feet 50 up, as before")
+        let mid = HouseReel.state(a, 4 + HouseReel.poseEase / 2), end = HouseReel.state(a, 4 + HouseReel.poseEase + 0.1)
+        XCTAssertEqual(mid.pos.y, 1475, accuracy: 1e-6, "halfway through a smoothstep: on the way down, not a jump")
+        XCTAssertEqual(end.pos.y, 1500, accuracy: 1e-9, "the drawing's ground")
+        XCTAssertEqual(end.pos.x, up.pos.x, accuracy: 1e-9, "straight down")
+        XCTAssertEqual(HouseReel.state(a, 6.5).pos.y, 1500, accuracy: 1e-9, "and it stays there")
+    }
+
+    func testAWalkAfterStandingFromARaisedSeatStartsOnTheGround() throws {
+        let r = try raised([walk(600, 4)])      // no stand: the walk stands them up first
+        let a = actor(r, "robin"), w = walkAway(a)
+        XCTAssertEqual(HouseReel.state(a, 3.9).pos.y, 1450, accuracy: 1e-9)
+        XCTAssertEqual(w.from.y, 1500, accuracy: 1e-9, "the walk starts from the ground line")
+        XCTAssertEqual(HouseReel.state(a, w.t0 - 0.2).pos.y, 1475, accuracy: 1e-6, "eased down in the stand-up before it")
+        // and after an explicit stand, the walk starts there too
+        let r2 = try raised([stand(1), walk(600, 4)])
+        XCTAssertEqual(walkAway(actor(r2, "robin")).from.y, 1500, accuracy: 1e-9)
+    }
+
+    func testASeatWhoseFeetAreOnTheGroundIsUnchangedAndSoIsAPieceWithNoSeats() throws {
+        for (use, seat) in [("fixture/interiors/level-bench", nil), ("fixture/interiors/bunk", 1), ("stock/interiors/kitchen-chair", nil)] as [(String, Int?)] {
+            let r = try raised([stand(3), walk(600, 3)], use: use, seat: seat)
+            let a = actor(r, "robin")
+            XCTAssertFalse(a.segs.contains { $0.drop != nil }, "\(use): nothing eases down")
+            for t in [3.9, 4.1, 4.3, 5] { XCTAssertEqual(HouseReel.state(a, t).pos.y, 1500, accuracy: 1e-9, "\(use) t \(t)") }
+        }
+    }
+
+    func testAStepSeatKeepsTheStanderOnItsFeetLine() throws {
+        let ruler = "fixture/interiors/ruler-s-seat"
+        let r = try raised([stand(1), walk(600, 3)], use: ruler, seat: nil)
+        let a = actor(r, "robin")
+        XCTAssertFalse(a.segs.contains { $0.drop != nil })
+        for t in [3.9, 4.2, 4.6, 4.99] { XCTAssertEqual(HouseReel.state(a, t).pos.y, 1482, accuracy: 1e-9, "t \(t): on the step, 18 up") }
+        XCTAssertEqual(walkAway(a).from.y, 1482, accuracy: 1e-9, "the walk starts from the step")
+        // the stand-up before a walk does the same
+        let r2 = try raised([walk(600, 4)], use: ruler, seat: nil)
+        XCTAssertEqual(walkAway(actor(r2, "robin")).from.y, 1482, accuracy: 1e-9)
+    }
+
+    func testAWalkUpToARaisedSeatIsDrawnInFrontOfThePieceTheWholeWay() throws {
+        let r = try raised([])
+        XCTAssertEqual(r.problems, [])
+        let a = actor(r, "robin"), bunk = pieceIndex(r, "bunk"), w = a.segs.first { $0.walk }!
+        XCTAssertGreaterThan(w.from.y - w.to.y, 40, "it does climb to the seat's feet line (50 up)")
+        for t in stride(from: w.t0 + 0.1, to: w.t1, by: 0.4) { XCTAssertTrue(over(r, a.index, bunk, t), "walking in, t \(t): in front of the bunk") }
+        XCTAssertTrue(over(r, a.index, bunk, 3.95), "and seated")
+    }
+
+    func testSittingAgainOnARaisedSeatWalksUpInFrontAndEndsSeated() throws {
+        let r = try raised([stand(3), sit("robin", on: "bunk", seat: 2, seconds: 4)])
+        XCTAssertEqual(r.problems, [])
+        let a = actor(r, "robin"), bunk = pieceIndex(r, "bunk")
+        let up = a.segs.first { $0.walk && $0.t0 >= 7 }!        // stood from 4 s, the sit again from 7 s
+        XCTAssertEqual(up.from.y, 1500, accuracy: 1e-9, "from the floor under the seat")
+        XCTAssertEqual(up.to.y, 1450, accuracy: 1e-9, "to the seat")
+        for t in stride(from: up.t0 + 0.1, to: up.t1, by: 0.4) { XCTAssertTrue(over(r, a.index, bunk, t), "climbing back, t \(t): in front") }
+        XCTAssertEqual(HouseReel.state(a, 10.9).pos.y, 1450, accuracy: 1e-9, "ends seated on the seat")
+        XCTAssertTrue(over(r, a.index, bunk, 10.9))
+    }
+
+    func testTheWalkAwayFromARaisedSeatStartsOnTheFloorInFront() throws {
+        let r = try raised([walk(600, 4)])
+        let a = actor(r, "robin"), bunk = pieceIndex(r, "bunk"), w = walkAway(a)
+        XCTAssertEqual(w.from.y, 1500, accuracy: 1e-9, "on the floor line")
+        XCTAssertNil(w.depth, "a walk out of a seat carries no seat depth")
+        XCTAssertTrue(over(r, a.index, bunk, w.t0 + 1), "drawn in front of the piece (not behind it as the feet-line walk was)")
+    }
+
+    func testAWalkThatDoesNotEndOnASeatIsUnchanged() throws {
+        let r = try raised([stand(1), walk(600, 3)])
+        for s in actor(r, "robin").segs where s.walk && s.t0 >= 4 { XCTAssertNil(s.depth) }
+        let level = try raised([], use: "fixture/interiors/level-bench", seat: nil)
+        XCTAssertNil(actor(level, "robin").segs.first { $0.walk }!.depth, "a seat on the floor: the walk in is as before")
     }
 
     func testThreeSitInsideTheBoatUnderItsSideTheirFeetOnItsFloor() throws {

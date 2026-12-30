@@ -2427,3 +2427,39 @@ Made by: lead (Staged Coding, chunk ST1 part B)
 - On screen, Debug build, Plan 9's trailer (23 holds), window shots in deck `st1-built-2026-12-28`: off (the scrub bar as before); on at 0 ("Words 1 of 23 · Space to play", Last Words greyed); held at 88.0 s ("Words 10 of 23 · Space for the next"); held at 146.5 s ("Words 23 of 23 · Space plays to the end"); held at 77.7 s, then Last Words: back to 59.01 s, held at 66.80 s, "Words 7 of 23" (the log shows each step). The owner's saved setting was unchanged after the runs.
 - An independent review (Sonnet, read-only) found no correctness bug in the model or `Player.back()`. Acted on: Help HTML rebuilt, stale "Space ▸" text in Quick Start, `release-checks.sh` and `ReleaseUI.swift`, and Playback ▸ Last Words no longer greys from a value the menu doesn't refresh (it does nothing when there's nowhere to go).
 - Not checked: a real Space, ⇧Space or click typed by a person; VoiceOver speaking the bar; the Release build and release check R; Return.
+## D-0097 — Standing up from a raised seat lands on the floor; `step`; a walk up to a raised seat stays in front (SU1)
+
+Date: 2026-12-29
+Status: Implemented
+Approval: Agent-selected, not user-approved as a whole. The owner chose each behaviour from pictures (see Decision); the code that carries them was not yet seen running in the app.
+Made by: lead (Staged worker session, SU1), from the owner's four deck answers via the PM; independent-reviewer (Sonnet) reviewed the diff
+
+**Decision:**
+- **Floor rule.** A seat block (FORMAT-2 §20) can give `feet` above the drawing's ground. Standing up from such a seat (a `stand`, or a walk or pose that unseats) now eases the actor straight down to the drawing's ground, at the same x, over 0.4 s (smoothstep), and a walk after it starts on the ground. Before, the stander was left at the `feet` line in midair (Ethan Frome u42, Horsehair sofa, feet 966, 14 up). Implemented as `Seg.drop` on the stand-up still segment, and `floorPoint()` in the plan builder (the floor is kept from the sit until the stand-up uses it once).
+- **`step`.** New seat key, `step: true` (FORMAT-2 §20.7): the seat's `feet` line is a surface to stand on (a throne's step), so standing keeps the actor there. It must be a boolean; `step: true` without `feet` is refused. Allowed seat keys are now `at, face, feet, inside, step`.
+- **Walk-in (owner's pick A).** A walk that ends at a raised seat (the seat's `feet` line above the piece's ground; `step` seats included) carries the seat's draw depth for the whole walk, so the walker is drawn in front of the piece and never passes behind it. Sorting is by feet y, so a walker above the ground line used to go behind it. This covers walks into a seat and sitting again on the seat just left (a walk from the floor point up to the seat, in front, ending seated). It does not apply to seats on the ground, or to walks that do not end on a seat. A walk out of a seat needs nothing more: the floor rule makes it start on the floor, in front.
+- **The owner's answers (2026-12-29, from Lightbox decks):** floor rule ACCEPT; Ruler "On the step, as today" (so `step`); sitting again, two decks: "neither" to both (a climb in the walking pose, a rise into the seat; the second deck showed the walk passing behind the sofa); walking up to a raised seat, deck `su1-walkin-2026-12-29`: A, "Walks in front of the sofa all the way" (over B walk to the floor then rise, C step in from the side, D as it was).
+
+**Why:** a stander in midair is plainly wrong, and it blocked HouseStyle's SA1B (iron bedstead feet 970, steamer trunk feet 958). The Ruler's step is a real surface, so it needs its own switch. The walk behind the sofa was the same sorting that the seated draw already avoided.
+
+**Alternatives:**
+- Treat every raised seat as a step, or never: rejected, the Ruler stands on his step and a sofa is sat on.
+- Sit-again as a separate rise (B), a side approach (C), or the walk as it was (D): the owner chose A.
+- Reject standing up from a raised seat in `--check`: not wanted.
+
+**Consequences:**
+- The bundled Plan 9 pack's Ruler (`ruler-s-seat`, feet 962, ground 980) has no `step` yet, so he now steps down 18 units from the throne's step (u23, u35); HouseStyle must add `step: true` to its drawing (task SU1H, the PM's). The boat seats (feet 968) will lower sitters to the ground too, until they have `step`.
+- A pack that uses `step` needs a Staged that reads it; an older Staged refuses the seat block ("only at, face, feet and inside"). So a pack using it needs this version or later.
+- Known limits, not fixed:
+  - A walker coming from behind the piece pops to the front when the depth applies.
+  - The depth covers the whole walk. A walker who starts in front of another piece (further down the frame than the seat piece's ground) is drawn behind that piece for the whole walk.
+  - A raised `inside` seat (the rowboat): the walk in is drawn behind the piece, like the seated draw.
+  - A `take` or `give` with a pose that unseats leaves the actor at the `feet` line (no drop); a `sit` with no `on` from a raised seat leaves it raised. Both are as before.
+  - The stander lands at the same x, so on a low seat (a trunk or bed) the stander overlaps the piece (noted for SA1B).
+- Files overlapping main since 05127aa: `HouseReel.swift`, `StageReference.swift`, `Help/make-your-own-reel.html`, `docs/MAKING-A-REEL.md`, `DECISIONS.md`.
+
+**Verified:**
+- `swift test --filter HouseSeatTests`: 27 tests, 0 failures. Mutations: the floor rule off, 6 failures; `step` ignored, 8; the walk-in depth off, 2 (the walk-in and the sit-again tests).
+- Gate, once, on the final tree: `gate: PASS`, 793 tests, `check-parity: 744 of 744 stills identical`, Debug app build, web export, `check-help` current.
+- Stills (HouseStyle reports, SU1): before and after of u42, the walk-in clips, and the Ruler in u23 (seated, standing, on the floor beside the step).
+- Not verified: the running app, and a test that fails without the position guard added in `floorPoint()` after the review.

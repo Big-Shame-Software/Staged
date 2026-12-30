@@ -254,8 +254,10 @@ public struct HouseSeat: Equatable {
     /// The canvas y the feet rest on; nil: the drawing's ground.
     public var feet: CGFloat? = nil
     public var inside = false
+    /// True when the `feet` line is a surface to stand on (a throne's step): standing up keeps the feet there (§20.7, SU1).
+    public var step = false
 
-    /// Reads a `seats` block strictly (§20.1): 1 to 8 objects of `at`, `face`, `feet` and `inside`, inside the canvas,
+    /// Reads a `seats` block strictly (§20.1): 1 to 8 objects of `at`, `face`, `feet`, `inside` and `step`, inside the canvas,
     /// the feet never above the seat. `face: front` waits for a front-facing seated pose (FP1).
     static func seats(json v: Any, canvas: CGSize) throws -> [HouseSeat] {
         guard let list = v as? [Any], (1...maxSeats).contains(list.count) else { throw HouseRecipeError.bad("seats: a list of 1 to \(maxSeats) seats") }
@@ -266,7 +268,7 @@ public struct HouseSeat: Equatable {
         return try list.enumerated().map { i, e in
             let at = "seat \(i + 1)"
             guard let d = e as? [String: Any] else { throw HouseRecipeError.bad("\(at): not an object") }
-            for k in d.keys.sorted() where !["at", "face", "feet", "inside"].contains(k) { throw HouseRecipeError.bad("\(at) \(k): only at, face, feet and inside") }
+            for k in d.keys.sorted() where !["at", "face", "feet", "inside", "step"].contains(k) { throw HouseRecipeError.bad("\(at) \(k): only at, face, feet, inside and step") }
             guard let a = d["at"] as? [Any], a.count == 2 else { throw HouseRecipeError.bad("\(at) at: two numbers [x, y]") }
             let p = CGPoint(x: try coord(a[0], "\(at) at"), y: try coord(a[1], "\(at) at"))
             guard p.x >= 0, p.x <= canvas.width, p.y >= 0, p.y <= canvas.height else { throw HouseRecipeError.bad("\(at) at: outside the canvas") }
@@ -287,6 +289,11 @@ public struct HouseSeat: Equatable {
             if let iv = d["inside"] {
                 guard isBool(iv), let b = iv as? Bool else { throw HouseRecipeError.bad("\(at) inside: true or false") }
                 s.inside = b
+            }
+            if let sv = d["step"] {
+                guard isBool(sv), let b = sv as? Bool else { throw HouseRecipeError.bad("\(at) step: true or false") }
+                guard !b || s.feet != nil else { throw HouseRecipeError.bad("\(at) step: true needs feet (the line to stand on)") }
+                s.step = b
             }
             return s
         }

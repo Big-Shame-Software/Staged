@@ -160,6 +160,9 @@ public final class HouseReel {
         /// A pose that eases from `poseFrom` to `pose` between `e0` and `e1` (smoothstep); none when `e1 <= e0`.
         var poseFrom: ActorPose? = nil
         var e0 = 0.0, e1 = 0.0
+        /// Standing up from a raised seat (SU1): the actor goes from `from` down to `to` (the drawing's ground) over this
+        /// window, eased with the pose; before it the actor is at `from`, after it at `to`.
+        var drop: (from: Double, to: Double)? = nil
         /// The reach of a take or a give: the near arm swings out and back between these times.
         var reach: (from: Double, to: Double)? = nil
         /// Where the reach goes: the pose at full reach (a take's hand on the prop). None: the near arm swings out a fixed way.
@@ -620,7 +623,11 @@ public final class HouseReel {
             let f = c.at((t - s.t0) / (s.t1 - s.t0))
             out = (f.pos, s.flip, .person(f.pose))
         }
-        else if !s.walk { out = (s.from, s.flip, pose(s, t, overlay: reach ? a.overlays.first { $0.from < t && t < $0.to } : nil, reach: reach)) }
+        else if !s.walk {
+            var at = s.from
+            if let d = s.drop { at.y += (s.to.y - s.from.y) * CGFloat(d.to > d.from ? smoothstep(max(0, min(1, (t - d.from) / (d.to - d.from)))) : 1) }
+            out = (at, s.flip, pose(s, t, overlay: reach ? a.overlays.first { $0.from < t && t < $0.to } : nil, reach: reach))
+        }
         else {
             let u = progress(s, (t - s.t0) / (s.t1 - s.t0))
             out = (CGPoint(x: s.from.x + (s.to.x - s.from.x) * u.x, y: s.from.y + (s.to.y - s.from.y) * u.y), s.flip,
@@ -2675,6 +2682,17 @@ extension HouseReel {
             // on a drawing's seat point (SEAT-S): the spot, and the depth the sitter is sorted at while there (seated, or
             // standing up on the seat's feet line before walking away)
             var seatHold: (spot: CGPoint, layer: CGFloat, y: CGFloat)? = nil
+            // the drawing's ground under a raised seat (SU1): where the sitter's feet land on standing up; nil when the
+            // seat's feet are on the ground (or there is no seat block)
+            var seatFloor: (y: CGFloat, at: CGPoint)? = nil      // the floor's y, and where on the raised seat the sitter is
+            /// The point on the ground under `pos`, once, if the actor sits on a raised seat; clears it.
+            func floorPoint() -> CGPoint? {
+                guard let f = seatFloor else { return nil }
+                seatFloor = nil
+                // only from the seat itself: an actor that left it some other way (taking with a pose, say) is not lowered later, elsewhere
+                guard hypot(f.at.x - pos.x, f.at.y - pos.y) <= 0.01, abs(f.y - pos.y) > 0.01 else { return nil }
+                return CGPoint(x: pos.x, y: f.y)
+            }
             // the hand that holds something: what it starts with, its takes, its gives that the last pass 2 let through,
             // and what it was handed then (applied from its first action that starts after the hand-over)
             var holding: HouseSide? = nil
@@ -2700,8 +2718,9 @@ extension HouseReel {
                 if animal || once || from == to || end <= start { return (start, start) }
                 return (start, start + min(length, end - start))
             }
-            func still(_ t0: Double, _ t1: Double, at p: CGPoint, _ f: Bool, from: ActorPose?, to: ActorPose?, window w: (Double, Double), reach: (from: Double, to: Double)? = nil, reachPose: HousePose? = nil) {
-                var s = Seg(t0: t0, t1: t1, from: p, to: p, walk: false, dist0: walked, length: 0, flip: f, pose: to, poseFrom: from, e0: w.0, e1: w.1, reach: reach, reachPose: reachPose)
+            func still(_ t0: Double, _ t1: Double, at p: CGPoint, _ f: Bool, from: ActorPose?, to: ActorPose?, window w: (Double, Double), reach: (from: Double, to: Double)? = nil, reachPose: HousePose? = nil, dropTo: CGPoint? = nil) {
+                var s = Seg(t0: t0, t1: t1, from: p, to: dropTo ?? p, walk: false, dist0: walked, length: 0, flip: f, pose: to, poseFrom: from, e0: w.0, e1: w.1, reach: reach, reachPose: reachPose)
+                if dropTo != nil { s.drop = (t0, min(t0 + HouseReel.poseEase, t1)) }
                 if let h = seatHold, h.spot == p { s.depth = (h.layer, h.y) }
                 b.segs.append(s)
             }
@@ -2735,10 +2754,12 @@ extension HouseReel {
                 guard standsUpFirst() else { return }
                 let target = carried(shown)
                 let su = min(HouseReel.poseEase, (end - c) / 2)       // the walk keeps at least half of what is left
+                let down = floorPoint()
                 if su > 0 {
-                    still(c, c + su, at: pos, flip, from: shown, to: target, window: (c, c + su))
+                    still(c, c + su, at: pos, flip, from: shown, to: target, window: (c, c + su), dropTo: down)
                     c += su
                 }
+                if let d = down { pos = d }
                 shown = target
             }
             func standsUpFirst() -> Bool { !animal && !afterWalk && !Self.standing(shown) && shown != carried(shown) }
@@ -3131,7 +3152,7 @@ extension HouseReel {
 
                 case "sit":
                     var spot = pos, spotFlip = act.face ?? flip, seat: Int? = nil, want: Int? = nil
-                    var hold: (spot: CGPoint, layer: CGFloat, y: CGFloat)? = nil
+                    var hold: (spot: CGPoint, layer: CGFloat, y: CGFloat)? = nil, floor: CGFloat? = nil, raised = false
                     if let on = act.on, on != "ground" {
                         if animal { b.problems.append("\(lbl(n)): an animal sits where it is; \"on\" is ignored") }
                         else {
@@ -3166,6 +3187,8 @@ extension HouseReel {
                                     spotFlip = act.face ?? pt.facesLeft
                                     spot = CGPoint(x: pt.hip.x - (spotFlip ? a.hipR : a.hipL), y: pt.feet)
                                     hold = (spot, pc.layer, pc.y + (pt.inside ? -HouseReel.seatDepth : HouseReel.seatDepth))
+                                    raised = abs(pt.feet - pc.y) > 0.01
+                                    if raised, !pc.recipe.seats![slot].step { floor = pc.y }     // a step seat keeps them on its feet line (§20.7)
                                     // the seat's top against the sit pose's thighs (§20.4), when the sit pose is the one drawn
                                     if act.pose == nil, let th = HouseCoast.thighHeight(a.recipe, variants: a.variants) {
                                         let off = (pt.feet - th * a.scale) - pt.hip.y
@@ -3200,14 +3223,20 @@ extension HouseReel {
                         if let s = seat { b.claims.append(Claim(seat: s, t0: t, n: n, want: want)) }
                     }
                     var c = t
-                    if su > 0 { let up = carried(shown); still(c, c + su, at: pos, flip, from: shown, to: up, window: (c, c + su)); c += su; shown = up }
+                    let down = floorPoint()
+                    if su > 0 { let up = carried(shown); still(c, c + su, at: pos, flip, from: shown, to: up, window: (c, c + su), dropTo: down); c += su; shown = up }
+                    if let d = down { pos = d }
                     seatHold = hold
-                    if walking { walkSeg(c, c + walkLen, to: spot, face: nil, n); c += walkLen }
+                    if walking {
+                        walkSeg(c, c + walkLen, to: spot, face: nil, n); c += walkLen
+                        // a walk up to a raised seat is drawn at the seat's depth, so the walker stays in front of the piece (SU1)
+                        if raised, let h = hold { b.segs[b.segs.count - 1].depth = (h.layer, h.y) }
+                    }
                     flip = spotFlip; pos = spot
                     let once = t == 0 && !moved && !walking         // a sit in effect at time 0 is there at once
                     let w = ease(c, t1, shown, sitPose, length: easeLen, at: once)
                     still(c, t1, at: spot, spotFlip, from: shown, to: sitPose, window: w)
-                    shown = sitPose; held = sitPose; seated = true; afterWalk = false
+                    shown = sitPose; held = sitPose; seated = true; afterWalk = false; seatFloor = floor.map { (y: $0, at: spot) }
 
                 case "take", "give":
                     if animal { b.problems.append("\(lbl(n)): an animal cannot \(act.verb); it is left out"); continue }
@@ -3306,7 +3335,10 @@ extension HouseReel {
                     if onLadder != nil {}
                     else if let f = act.face { flip = f } else if act.toName != nil, let f = faces[key(a, n)] { flip = f }
                     let once = t == 0 && !moved && act.pose != nil
-                    still(t, t1, at: pos, flip, from: shown, to: target, window: ease(t, t1, shown, target, at: once))
+                    // standing up from a raised seat lands on the ground (SU1), eased with the pose
+                    let down = !seated && onLadder == nil && (isStand || act.pose != nil) ? floorPoint() : nil
+                    still(t, t1, at: pos, flip, from: shown, to: target, window: ease(t, t1, shown, target, at: once), dropTo: down)
+                    if let d = down { pos = d }
                     if let l = onLadder { b.segs[b.segs.count - 1].layer = l.layer }
                     shown = target; held = target; afterWalk = false
                 }

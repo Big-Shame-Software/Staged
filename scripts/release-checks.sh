@@ -459,7 +459,8 @@ fi
 #   the balloon frame: AC3's window tolerance (MAX_MEAN, MAX_OVER above); the first runs gave a mean of 0.50 and no
 #     pixel over 32, once the frame's own numbers are compared (ExportCheck.frame says why);
 #   the time: StageRender's release export of the same trailer, wall time, under 60 s. AC4's runs: 11 s, on a busy Mac.
-# RELEASE_CHECKS_BREAK=10-panel|10-size|10-bars|10-frame|10-sound|10-cancel|10-time breaks one group on purpose.
+# RELEASE_CHECKS_BREAK=10-panel|10-size|10-bars|10-frame|10-sound|10-cancel|10-leave|10-time breaks one group on purpose
+# (10-leave puts the cancelled export's working folder back after the run, as if Cancel had left it).
 RMS_MIN=-36 RMS_MAX=-24 VIDEO_SECONDS=60
 if want 10; then
     name="Export Video, with its sound, and Cancel"
@@ -490,22 +491,29 @@ if want 10; then
         if [ $? -eq 0 ]; then said="$said; ${v#video: PASS: }"; else problems="$problems${problems:+; }${v#video: FAIL: }"; fi
     fi
     # 3. Cancel at about 50%: the full length, cut to 20 s so half way comes soon, closed by the window's close box.
-    # The export works in a folder of its own beside the system's temporary items (FileManager's item replacement
-    # folder, NSIRD_<app>_…); it is watched during the run, so the check knows it looked in the right place.
+    # The export works in a folder of its own: FileManager's item replacement folder (TemporaryItems/NSIRD_<app>_…),
+    # or, if that can't be made, ${TMPDIR}staged-video-<UUID> (VideoExport.swift). The Debug app logs the one it made and
+    # its removal (VT1b, D-0096); a watcher records that folder while it exists, so the check knows the folder it finds
+    # gone after Cancel is the one the export used. VT1b: R12's quiet runs saw no NSIRD_Staged_* folder at all; the
+    # cause is inferred (the watcher couldn't list TemporaryItems, or the export fell back), so both now say so.
     TI="$(getconf DARWIN_USER_TEMP_DIR)TemporaryItems"
-    nsird() { ls -d "$TI"/NSIRD_Staged_* 2>/dev/null | LC_ALL=C sort; }
-    nsird >"$OUT/logs/video-nsird-before.txt"
-    ( while :; do nsird; sleep 0.2; done ) >"$OUT/logs/video-nsird-during.txt" 2>/dev/null &
+    ls "$TI" >/dev/null 2>"$OUT/logs/video-ti-list.txt" || problems="$problems${problems:+; }cannot list TemporaryItems ($TI): $(head -1 "$OUT/logs/video-ti-list.txt")"
+    clog="$OUT/logs/video-cancel.log"
+    workdir() { sed -n 's/.* video: working folder made //p' "$clog" 2>/dev/null | head -1; }
+    ( while :; do w="$(workdir)"; [ -n "$w" ] && [ -d "$w" ] && echo "$w"; sleep 0.2; done ) >"$OUT/logs/video-workdir-during.txt" 2>/dev/null &
     watcher=$!
     closeat=(--export-video-close-at 0.5); broken 10-cancel && closeat=()   # not cancelled: the file is written
-    run_debug 600 "$OUT/logs/video-cancel.log" --export-video "$PLAN9_PACK" --export-video-to "$V/cancel/Plan 9 from Outer Space (full).mp4" \
+    run_debug 600 "$clog" --export-video "$PLAN9_PACK" --export-video-to "$V/cancel/Plan 9 from Outer Space (full).mp4" \
         --export-video-length full --export-video-limit 20 ${closeat[@]+"${closeat[@]}"}
     cs=$?
     kill "$watcher" 2>/dev/null; wait "$watcher" 2>/dev/null
     sleep 1
-    nsird >"$OUT/logs/video-nsird-after.txt"
-    seen="$(LC_ALL=C sort -u "$OUT/logs/video-nsird-during.txt" | LC_ALL=C comm -13 "$OUT/logs/video-nsird-before.txt" - | head -1)"
-    left_tmp="$(LC_ALL=C comm -13 "$OUT/logs/video-nsird-before.txt" "$OUT/logs/video-nsird-after.txt" | tr '\n' ' ')"
+    work="$(workdir)"
+    broken 10-leave && [ -n "$work" ] && mkdir -p "$work"      # as if Cancel had left the folder
+    seen=""; [ -n "$work" ] && grep -qxF "$work" "$OUT/logs/video-workdir-during.txt" && seen="$work"
+    left_tmp=""; [ -n "$work" ] && [ -e "$work" ] && left_tmp="$work"
+    broken 10-leave && [ -n "$work" ] && rmdir "$work" 2>/dev/null
+    fellback=""; grep -q ' video: working folder fallback ' "$clog" && fellback=" (the fallback folder: the item replacement folder couldn't be made)"
     left_files="$(cd "$V/cancel" && ls -A | tr '\n' ' ')"
     at="$(sed -n 's/.* video: closing the window at \([0-9]*\)%.*/\1/p' "$OUT/logs/video-cancel.log" | head -1)"
     [ -n "$at" ] && [ "$at" -ge 45 ] && [ "$at" -le 60 ] || problems="$problems${problems:+; }the window was not closed at about 50% (\"${at:-never}\")"
@@ -515,9 +523,10 @@ if want 10; then
     grep -q ' video: wrote ' "$OUT/logs/video-cancel.log" && problems="$problems${problems:+; }the export finished writing although it was cancelled"
     [ "$cs" -eq 1 ] || problems="$problems${problems:+; }the cancelled run quit with $cs, not 1 (stopped)"
     [ -z "$left_files" ] || problems="$problems${problems:+; }Cancel left: $left_files"
-    [ -z "$left_tmp" ] || problems="$problems${problems:+; }Cancel left the temporary folder $left_tmp"
-    [ -n "$seen" ] || problems="$problems${problems:+; }no temporary folder was seen during the export, so its removal proves nothing"
-    [ -n "$at" ] && [ -z "$left_files$left_tmp" ] && [ -n "$seen" ] && said="$said; Cancel at $at% left no (full) file and no temporary folder (seen during the run: $(basename "$seen"))"
+    [ -n "$work" ] || problems="$problems${problems:+; }the log names no working folder for the cancelled export"
+    [ -z "$left_tmp" ] || problems="$problems${problems:+; }Cancel left the working folder $left_tmp"
+    [ -z "$work" ] || [ -n "$seen" ] || problems="$problems${problems:+; }the working folder $work was never seen during the export, so its removal proves nothing"
+    [ -n "$at" ] && [ -z "$left_files$left_tmp" ] && [ -n "$seen" ] && said="$said; Cancel at $at% left no (full) file, and its working folder $(basename "$seen"), seen during the run, is gone$fellback"
     # 4. the time, on the release StageRender (never judged from the Debug app)
     limit_s="$VIDEO_SECONDS"; broken 10-time && limit_s=1
     /usr/bin/time -p "$SR" --export-video "$PLAN9_PACK" --length trailer -o "$V/stagerender-trailer.mp4" \

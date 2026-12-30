@@ -129,6 +129,16 @@ public enum VideoExport {
 
     // MARK: the run
 
+    /// What happens to an export's working folder: made (where), made after the item replacement folder couldn't be
+    /// (`fallback`), and removed. For the Debug app's release check only (VT1b, D-0096): it logs each one, so check 10
+    /// knows which folder to watch. Not part of StageCore's interface, and nothing is told unless the hook is set.
+    @_spi(StagedDebug) public enum WorkFolderEvent: Sendable {
+        case made(URL, fallback: Bool)
+        case removed(URL)
+    }
+    /// Set once by the Debug app at launch; nil (nothing told) everywhere else.
+    @_spi(StagedDebug) public static var workFolderEvents: (@Sendable (WorkFolderEvent) -> Void)? = nil
+
     /// Seconds, for the watchdogs: the wall clock. Only the watchdogs' tests pass another (VT1).
     typealias Clock = @Sendable () -> Double
     static let wallClock: Clock = { Date().timeIntervalSinceReferenceDate }
@@ -150,10 +160,16 @@ public enum VideoExport {
 
         // the file is written in a folder of its own on the same disk (AVAssetWriter keeps its own scratch file beside
         // it while it moves the index to the front), then moved into place; the folder goes in every case
-        let work = (try? FileManager.default.url(for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: url, create: true))
+        let replacement = try? FileManager.default.url(for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: url, create: true)
+        let work = replacement
             ?? FileManager.default.temporaryDirectory.appendingPathComponent("staged-video-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: work) }
+        let told = workFolderEvents
+        told?(.made(work, fallback: replacement == nil))
+        defer {
+            try? FileManager.default.removeItem(at: work)
+            if !FileManager.default.fileExists(atPath: work.path) { told?(.removed(work)) }   // told only once it is really gone
+        }
         let temp = work.appendingPathComponent("video.part.mp4")
 
         let sink = try makeSink(temp)

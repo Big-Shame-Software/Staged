@@ -2,6 +2,9 @@ import SwiftUI
 import AppKit
 import UniformTypeIdentifiers
 import StageCore
+#if DEBUG
+@_spi(StagedDebug) import StageCore
+#endif
 import BSSFeedback
 
 // Staged: the app. One window plays a reel (the bundled first reel, or a staging file the owner opens): a reel list
@@ -70,6 +73,16 @@ struct StagedApp: App {
         }
         #if DEBUG
         Remembered.isolateWindows()                         // `--isolated` (AC1): before any window, and quits without --store
+        // an export's working folder, as it is made and removed: release check 10 watches the one named here (VT1b, D-0096)
+        VideoExport.workFolderEvents = { e in
+            switch e {
+            case .made(let u, let fallback):
+                if fallback { debugLog("video: working folder fallback \(u.path) (the item replacement folder couldn't be made)") }
+                debugLog("video: working folder made \(u.path)")
+            case .removed(let u):
+                debugLog("video: working folder removed \(u.path)")
+            }
+        }
         if CommandLine.arguments.contains("--ax-dump") { AXDump.start() }
         else if CommandLine.arguments.contains("--selftest") { SelfTest.start() }
         else if CommandLine.arguments.contains("--end-probe") { EndProbe.start() }

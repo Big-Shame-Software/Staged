@@ -2427,6 +2427,41 @@ Made by: lead (Staged Coding, chunk ST1 part B)
 - On screen, Debug build, Plan 9's trailer (23 holds), window shots in deck `st1-built-2026-12-28`: off (the scrub bar as before); on at 0 ("Words 1 of 23 · Space to play", Last Words greyed); held at 88.0 s ("Words 10 of 23 · Space for the next"); held at 146.5 s ("Words 23 of 23 · Space plays to the end"); held at 77.7 s, then Last Words: back to 59.01 s, held at 66.80 s, "Words 7 of 23" (the log shows each step). The owner's saved setting was unchanged after the runs.
 - An independent review (Sonnet, read-only) found no correctness bug in the model or `Player.back()`. Acted on: Help HTML rebuilt, stale "Space ▸" text in Quick Start, `release-checks.sh` and `ReleaseUI.swift`, and Playback ▸ Last Words no longer greys from a value the menu doesn't refresh (it does nothing when there's nowhere to go).
 - Not checked: a real Space, ⇧Space or click typed by a person; VoiceOver speaking the bar; the Release build and release check R; Return.
+
+## D-0096 — Release check 10 follows the export's own working folder, named in the Debug log (VT1b)
+
+Date: 2026-12-29
+Status: Implemented
+Approval: Agent-selected, not user-approved
+Made by: lead (Staged worker, brief VT1b), the approach chosen by the PM
+
+**Decision:**
+- `VideoExport` tells a hook when it makes its working folder (with the path, and whether it is the fallback `$TMPDIR/staged-video-<UUID>` because the item replacement folder couldn't be made) and when it removes it. The hook is `VideoExport.workFolderEvents`, behind `@_spi(StagedDebug)`, nil by default. Only the Debug app sets it, at launch, and writes three lines through its `debugLog`: `video: working folder made <path>`, `… removed <path>`, and, before them, `… fallback <path>` when it fell back.
+- Release check 10, part 3 (Cancel), no longer guesses at `TemporaryItems/NSIRD_Staged_*`. It reads the path from the cancelled export's log, and passes only if that path was logged, the watcher saw it as a folder during the run, and it is gone after Cancel. If `TemporaryItems` can't be listed, it fails with "cannot list TemporaryItems" and says why.
+- A new break, `10-leave`, puts the working folder back after the run. It and `10-cancel` must each make check 10 fail.
+
+**Why:** in R12's three quiet runs check 10 failed with "no temporary folder was seen during the export", though the export itself passed and nothing was left. The cause is **inferred, not proven**:
+- R12's shell listed `TemporaryItems` fine with the same `TMPDIR`, and its loaded run did see two `NSIRD_Staged_*` folders, so a shell that can't read the folder is unlikely.
+- Here, with a 5 ms tracer and in two full check 10 runs, the folder was always `TemporaryItems/NSIRD_Staged_*`, lived 2.7 to 2.9 s, and the old watcher saw it.
+- The stronger lead is that the app took a different folder in those runs (the fallback, or another path the guess didn't cover). Now the check names the folder from the app's own word, so either way it watches the right one, and the log says when it fell back.
+
+**Alternatives:**
+- (a) Widen the guess to more folders. Rejected: still a guess. Only its loud "cannot list" failure was kept.
+- A literally `internal` callback, as the brief first said. Not possible: StageCore is a separate module, and the app can't see its internal symbols. `@_spi(StagedDebug)` is invisible to a plain `import StageCore`, so the public interface is unchanged.
+- A notification posted by StageCore, or a public property. Rejected: either is public interface.
+- Weakening the check to "nothing left". Ruled out by the brief: the check must prove the folder it watched existed and is gone.
+
+**Consequences:**
+- Exports behave as before for users. The hook is nil in Release and costs one optional read per export.
+- Check 10 now depends on the Debug log's wording of those three lines.
+- The fallback path itself was not exercised in an app run, only by the unit test's tolerance of it.
+
+**Verified:**
+- `testTheWorkingFolderIsToldMadeAndRemoved` (new): made then removed, same path, existing then gone. `VideoExportTests`: 16 tests, 0 failures.
+- Debug `xcodebuild`: BUILD SUCCEEDED. `release-checks.sh --only 10` on that build, under the shared lock, three normal runs (load 6 to 28): each exit 0, "Cancel at 50 to 54% left no (full) file, and its working folder NSIRD_Staged_…, seen during the run, is gone", the log naming the folder made and removed 2.5 to 2.8 s apart.
+- Breaks: `10-cancel` exit 1 (the window never closed, the file was left, and more); `10-leave` exit 1, "Cancel left the working folder …", and the folder it put back was removed after.
+- After the review, "removed" is told only once the folder is really gone. The check runs above came before that one-line change; check 10 doesn't read that line.
+
 ## D-0097 — Standing up from a raised seat lands on the floor; `step`; a walk up to a raised seat stays in front (SU1)
 
 Date: 2026-12-29

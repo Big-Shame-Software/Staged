@@ -2,7 +2,7 @@ import AVFoundation
 import CoreGraphics
 import CoreVideo
 import XCTest
-@testable import StageCore
+@_spi(StagedDebug) @testable import StageCore
 
 /// Export Video (VX1a, D-0077). The files are read back with AVFoundation, not with the exporter's code: their tracks,
 /// frame count, length and size, and decoded frames against StageRender's stills.
@@ -418,6 +418,39 @@ final class VideoExportTests: XCTestCase {
             XCTAssertTrue((e as? StageError)?.message.contains("couldn't be written") ?? false, "\(e)")
         }
         XCTAssertLessThan(Date().timeIntervalSince(t1), 30)
+        XCTAssertEqual(try left(out), [])
+    }
+
+    /// The Debug app's hook (VT1b, D-0096): a run tells it its working folder once when made, which then exists, and once
+    /// when removed, which is then gone; a run that fails part way tells both too. Unset, nothing is told.
+    func testTheWorkingFolderIsToldMadeAndRemoved() throws {
+        let reel = try HouseReel(path: Self.coast.path)
+        final class Heard: @unchecked Sendable {
+            let lock = NSLock(); var lines: [String] = []
+            func add(_ s: String) { lock.lock(); lines.append(s); lock.unlock() }
+        }
+        let heard = Heard()
+        VideoExport.workFolderEvents = { e in
+            switch e {
+            case .made(let u, let fallback): heard.add("made \(fallback) \(FileManager.default.fileExists(atPath: u.path)) \(u.path)")
+            case .removed(let u): heard.add("removed \(FileManager.default.fileExists(atPath: u.path)) \(u.path)")
+            }
+        }
+        defer { VideoExport.workFolderEvents = nil }
+        let out = temp("told.mp4")
+        let refuses = FakeSink(takes: 5, refuseAfter: true)
+        XCTAssertThrowsError(try VideoExport.write(reel, to: out, options: options(limit: 2, sound: false), sink: { url in refuses.touch(url); return refuses },
+                                                   progress: nil, cancelled: nil))
+        XCTAssertEqual(heard.lines.count, 2, "\(heard.lines)")
+        guard heard.lines.count == 2 else { return }
+        let made = heard.lines[0].split(separator: " ", maxSplits: 3).map(String.init)
+        let removed = heard.lines[1].split(separator: " ", maxSplits: 2).map(String.init)
+        XCTAssertEqual([made[0], made[2]], ["made", "true"], "made, and it exists: \(heard.lines[0])")
+        XCTAssertEqual(removed[0...1], ["removed", "false"], "removed, and it is gone: \(heard.lines[1])")
+        XCTAssertEqual(made[3], removed[2], "the same folder")
+        // the item replacement folder, or, where that can't be made, the fallback, and the flag says which
+        if made[1] == "true" { XCTAssertTrue(made[3].contains("/staged-video-"), made[3]) }
+        else { XCTAssertTrue(made[3].contains("/TemporaryItems/NSIRD_"), made[3]) }
         XCTAssertEqual(try left(out), [])
     }
 

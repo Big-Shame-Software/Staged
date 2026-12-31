@@ -2498,3 +2498,53 @@ Made by: lead (Staged worker session, SU1), from the owner's four deck answers v
 - Gate, once, on the final tree: `gate: PASS`, 793 tests, `check-parity: 744 of 744 stills identical`, Debug app build, web export, `check-help` current.
 - Stills (HouseStyle reports, SU1): before and after of u42, the walk-in clips, and the Ruler in u23 (seated, standing, on the floor beside the step).
 - Not verified: the running app, and a test that fails without the position guard added in `floorPoint()` after the review.
+
+## D-0099 — The shared heavy-job lock gets a second slot and two modes (GL2)
+
+Date: 2026-12-30
+Status: Implemented
+Approval: The two-slot rule is User-approved (2026-12-30, "Yes, go", relayed from the coordinating session). The hold-slot-1-while-waiting choice and the `wants-slot-2` marker are Agent-selected, not user-approved.
+Made by: lead (this session, Sonnet) from the PM's brief GL2
+
+**Decision:**
+- **Two slots**, each a folder with the same mechanics and the same `owner.json` (format `staged-heavy-lock/1`, unchanged): slot 1 is `/private/tmp/staged-heavy.lock` as before, slot 2 is `/private/tmp/staged-heavy-2.lock`.
+- **The Mac-wide rule:** one slot for builds, gates, correctness tests, exports and identity renders, at a 5-minute load under 40; both slots for timing-sensitive checks and big-memory jobs, at a load under 20. The load figures stay working rules; the script only prints the load.
+- **`heavy-lock.sh run --slots one|both`.**
+  - `one`, the default and what `gate.sh` uses: slot 1 if free, else slot 2.
+  - `both`: slot 1, then slot 2, in that order only.
+  - A both-slots job **holds slot 1 while it waits for slot 2**, so a stream of one-slot jobs can't keep taking slot 1 from under it. No deadlock: nobody holds slot 2 while waiting for slot 1, and a one-slot job never waits while holding a slot.
+  - **The marker:** while it waits for slot 2, the both-slots job keeps a file, `wants-slot-2`, in slot 1's folder beside `owner.json`. A one-slot job that finds slot 1 held with the marker present leaves slot 2 alone and waits, so a stream of one-slot jobs can't keep slot 2 from it either. The job removes the marker once it has slot 2, and it goes with the folder when slot 1 is released or cleared as stale, so a crash can't leave it behind. `owner.json` is unchanged. Old scripts never take slot 2, so they are unaffected.
+  - Every exit path releases what was taken (slot 2 first): success, failure, signals, the timeout. The timeout covers the whole wait; exit 75 as before.
+  - Stale-lock rules are unchanged and apply to each slot alike.
+- **Readers.**
+  - `status` prints slot 1's lines as before, then `slot 2: free` or `slot 2: held by …`, then the load.
+  - `holder-pid` and `holder-id` with no option print exactly what they printed before: slot 1's value only, nothing if slot 1 has no owner, never a second line. `--slot 1|2` gives one slot's value, bare; `--all` gives slot 1's value, then `slot 2: <value>` when slot 2 has an owner.
+  - A both-slots job writes the same pid and started in both owner files.
+- **`gate.sh`** runs under `--slots one`. Its `--no-lock` check passes when `STAGED_HEAVY_LOCK_OWNER` matches the holder of either slot.
+- `STAGED_HEAVY_LOCK_PATH_2` moves slot 2 in tests; set but empty, there is no slot 2 and `--slots both` is refused (exit 2). Tests only.
+
+**Why:** one slot made every gate wait behind a long Kokoro or render job. Two slots let a build run beside one heavy job, while timing-sensitive and big-memory jobs still get the Mac to themselves.
+
+**Alternatives:**
+- A both-slots job that waits without holding slot 1. Rejected: one-slot jobs could starve it.
+- A different owner format for slot 2. Rejected: ReelBacklot reads slot 1's `owner.json`, which stays exactly as it was.
+
+**Consequences:**
+- Old scripts that take only slot 1 stay correct, but a one-slot job from this script may now run on slot 2 while they hold slot 1. That is the point of the rule.
+- A both-slots job's wait blocks all other both-slots and one-slot work on slot 1.
+- A one-slot job can wait for a free slot 2 while a both-slots job is waiting for it. That is the marker's purpose.
+
+**Verified:**
+- `scripts/test-heavy-lock.sh`: the earlier checks run unchanged with no slot 2; the new section 14 covers:
+  - one-slot with slot 1 held taking slot 2, and with both held waiting then exit 75;
+  - the negative test: both-slots waiting while slot 1 is held, while slot 2 is held (holding slot 1 meanwhile) and while both are held, never running its command;
+  - both-slots taking both and releasing both on success, failure and TERM, and releasing slot 1 on TERM while waiting for slot 2;
+  - order: slot 2 never held without slot 1;
+  - `status`; `holder-pid` and `holder-id` byte-identical to before by default, with slot 2 held and slot 1 free or held; `--slot` and `--all`;
+  - the marker: a one-slot job waits instead of taking a free slot 2 while it is present, takes slot 2 when it is not, and it goes with a TERM or a stale clear;
+  - a stale slot 2 cleared;
+  - bad options refused;
+  - `gate.sh --no-lock` with the holder in slot 1 or slot 2, and the gate taking slot 2 when slot 1 is held.
+- Four mutations on a scratch copy each fail the new tests: a both-slots job that takes only slot 1, a one-slot job that tries only slot 1, a one-slot job that ignores the marker, and a default `holder-pid`/`holder-id` that prints the slot 2 line.
+- The gate ran once on the final tree through the real lock (see the hand-back for the result).
+- Not verified: a real both-slots job run on the real locks.

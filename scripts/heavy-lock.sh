@@ -1,16 +1,32 @@
 #!/bin/bash
-# The Mac's shared heavy-job lock (a folder at /private/tmp/staged-heavy.lock; ReelBacklot's busy check reads it).
-#   heavy-lock.sh run [--job NAME] [--timeout SECONDS] [--busy-line PREFIX] -- COMMAND [ARGS...]
-#       waits for the lock, takes it, runs COMMAND with it held, always releases it, exits with COMMAND's status.
-#       Exit 75 if the lock isn't free within the timeout (default 3600 seconds).
-#   heavy-lock.sh status     prints the holder or "free", and the load average. Exit 0.
-#   heavy-lock.sh holder-pid prints the PID in the lock's readable owner file (nothing if none). Exit 0.
-#   heavy-lock.sh holder-id  prints "pid|started" of that owner (nothing if none). Exit 0.
+# The Mac's shared heavy-job lock: two slots, each a folder. Slot 1 is /private/tmp/staged-heavy.lock (ReelBacklot's
+# busy check and other projects' scripts read it); slot 2 is /private/tmp/staged-heavy-2.lock, same mechanics and the
+# same owner.json. The Mac-wide rule (owner-approved 2026-12-30, D-0099):
+#   one slot  (--slots one, the default): builds, gates, correctness tests, exports, identity renders; at a 5-minute
+#             load under 40. Takes whichever slot is free, slot 1 first.
+#   both slots (--slots both): timing-sensitive checks and big-memory jobs; at a load under 20. Takes slot 1, then
+#             slot 2, and holds slot 1 while it waits for slot 2 (so one-slot jobs can't take slot 1 from under it).
+#             While it waits it keeps a file, wants-slot-2, in slot 1's folder beside owner.json (owner.json is
+#             unchanged); a one-slot job that finds slot 1 held with that file leaves slot 2 alone and waits. The file
+#             goes with the folder when slot 1 is released or cleared as stale.
+#             Nobody ever holds slot 2 while waiting for slot 1, so there is no deadlock. Order is always 1 then 2.
+# The load figures are working rules for the person or session starting the job; this script only prints the load.
+#   heavy-lock.sh run [--job NAME] [--timeout SECONDS] [--busy-line PREFIX] [--slots one|both] -- COMMAND [ARGS...]
+#       waits for the slot(s), takes them, runs COMMAND with them held, always releases them, exits with COMMAND's status.
+#       Exit 75 if the slot(s) aren't free within the timeout (default 3600 seconds), which covers the whole wait.
+#   heavy-lock.sh status     prints slot 1's holder or "free" (as before), then "slot 2: free" or "slot 2: held by ...",
+#                            then the load average. Exit 0.
+#   heavy-lock.sh holder-pid prints the PID in slot 1's readable owner file (nothing if none), exactly as before the
+#                            second slot existed. Exit 0.
+#   heavy-lock.sh holder-id  the same with "pid|started" in place of the PID.
+#   holder-pid and holder-id take --slot 1 or --slot 2 (that slot only, unprefixed, nothing if none) or --all (slot 1's
+#   value, then "slot 2: value" if slot 2 has an owner).
 # COMMAND runs in its own process group. INT, TERM, HUP or QUIT sent to the helper goes to that whole group (then TERM
 # after 1 s and KILL after 10 s if anything is left); the lock is released only after the group is gone.
 # Exit 130 / 143 / 129 / 131.
 # The holder's "pid|started" is put in STAGED_HEAVY_LOCK_OWNER for COMMAND, so a child that finds it matching the
-# lock's owner knows the lock is already held for it (gate.sh --no-lock). A hand-made lock without owner.json can't
+# owner of either slot knows the lock is already held for it (gate.sh --no-lock). A both-slots job's two owner files
+# carry the same pid and started. A hand-made lock without owner.json can't
 # be used that way.
 # The lock folder holds owner.json (format staged-heavy-lock/1: job, pid, started, dir, since). A lock is cleared
 # automatically only when owner.json is valid with pid and started, and that PID is not running or its start time
@@ -22,15 +38,24 @@
 # Limits: a signal between the mkdir and the helper noting that it holds the lock can leave an empty lock folder; it
 # has no owner file, so it is never cleared automatically. SIGKILL of the helper itself leaves its COMMAND running
 # without the lock; the next taker then clears the lock as stale (its owner process is gone).
-# STAGED_HEAVY_LOCK_PATH points the lock elsewhere, and STAGED_HEAVY_LOCK_TIMEOUT sets the default timeout. Tests only.
+# STAGED_HEAVY_LOCK_PATH points slot 1 elsewhere, STAGED_HEAVY_LOCK_PATH_2 points slot 2 elsewhere (set but empty:
+# there is no slot 2, and --slots both is refused), and STAGED_HEAVY_LOCK_TIMEOUT sets the default timeout. Tests only.
 # Bash (3.2 is fine) plus the system python3 (only to read the small owner file). No process-table searching.
 set -u
 export LC_ALL=C
-LOCK="${STAGED_HEAVY_LOCK_PATH:-/private/tmp/staged-heavy.lock}"
-OWNER="$LOCK/owner.json"
+LOCK1="${STAGED_HEAVY_LOCK_PATH:-/private/tmp/staged-heavy.lock}"
+LOCK2="${STAGED_HEAVY_LOCK_PATH_2-/private/tmp/staged-heavy-2.lock}"
 FORMAT="staged-heavy-lock/1"
+MARKER="wants-slot-2"   # a file in slot 1's folder, beside owner.json, while a both-slots job waits for slot 2
 SEP=$'\x1f'
-HELD=0
+HELD=""         # the slots this helper holds, in the order taken: "", "1", "2" or "1 2"
+LOCK="$LOCK1"; OWNER="$LOCK/owner.json"; SLOT=1
+# use_slot N: point LOCK and OWNER (which the functions below use) at slot N.
+use_slot() {
+    SLOT="$1"
+    if [ "$1" = 2 ]; then LOCK="$LOCK2"; else LOCK="$LOCK1"; fi
+    OWNER="$LOCK/owner.json"
+}
 
 started_of() { ps -o lstart= -p "$1" 2>/dev/null | sed 's/^ *//; s/ *$//'; }
 say() { echo "heavy-lock: $*" >&2; }
@@ -136,10 +161,17 @@ write_owner() {
         "$(clean "$(job_dir)")" "$FORMAT" > "$tmp" && mv "$tmp" "$OWNER" || { rm -f "$tmp"; return 1; }
 }
 
+# release: let go of every slot held, slot 2 first, then slot 1.
 release() {
-    rm -f "$LOCK.owner.$$"
-    [ "$HELD" = 1 ] || return 0
-    HELD=0
+    local s
+    rm -f "$LOCK1.owner.$$"; [ -n "$LOCK2" ] && rm -f "$LOCK2.owner.$$"
+    for s in 2 1; do
+        case " $HELD " in *" $s "*) release_slot "$s" ;; esac
+    done
+    HELD=""
+}
+release_slot() {
+    use_slot "$1"
     read_owner
     if [ "$O_STATE" = ok ] && [ "$O_PID" = "$$" ] && [ "$O_STARTED" = "$(started_of $$)" ]; then
         rm -r "$LOCK"
@@ -177,19 +209,86 @@ stop_group() {
 }
 CHILD=""; SPAWNING=0; LASTBG=""
 
+# try_take N: take slot N if it is free (clearing a provably stale one first).
+# Returns 0 taken, 1 busy, 2 busy but it changed under a clearer (look again soon).
+try_take() {
+    use_slot "$1"
+    local rc
+    while true; do
+        if mkdir "$LOCK" 2>/dev/null; then
+            HELD="${HELD:+$HELD }$1"
+            write_owner || { say "couldn't write the owner file"; exit 1; }
+            return 0
+        fi
+        read_owner
+        if is_stale; then
+            clear_stale; rc=$?
+            [ $rc -eq 0 ] && continue          # really gone: take it now
+            [ $rc -eq 2 ] && return 2
+        fi
+        return 1
+    done
+}
+
+# attempt: one pass over the slots this MODE needs. Returns 0 when everything needed is held. Sets NAP.
+# one: slot 1, else slot 2. both: slot 1 (kept while waiting), then slot 2; slot 2 is never tried without slot 1.
+attempt() {
+    local s r
+    NAP=5
+    if [ "$MODE" = one ]; then
+        for s in 1 2; do
+            [ "$s" = 2 ] && [ -z "$LOCK2" ] && continue
+            # a both-slots job holds slot 1 and waits for slot 2: leave slot 2 for it
+            [ "$s" = 2 ] && [ -e "$LOCK1/$MARKER" ] && continue
+            try_take "$s"; r=$?
+            [ $r -eq 0 ] && return 0
+            [ $r -eq 2 ] && NAP=1
+        done
+        return 1
+    fi
+    case " $HELD " in
+        *" 1 "*) ;;
+        *) try_take 1; r=$?; [ $r -eq 2 ] && NAP=1; [ $r -eq 0 ] || return 1 ;;
+    esac
+    : > "$LOCK1/$MARKER" 2>/dev/null       # "waiting for slot 2": one-slot jobs leave slot 2 alone
+    try_take 2; r=$?; [ $r -eq 2 ] && NAP=1
+    [ $r -eq 0 ] && rm -f "$LOCK1/$MARKER"
+    [ $r -eq 0 ]
+}
+
+# blockers: who is in the way, for the messages. One slot 1 holder reads as it always did.
+blockers() {
+    local d1 d2
+    if [ "$MODE" = both ] && case " $HELD " in *" 1 "*) true ;; *) false ;; esac; then
+        use_slot 2; read_owner; echo "$(describe) (slot 2; this job already holds slot 1)"
+        return
+    fi
+    use_slot 1; read_owner; d1=$(describe)
+    if [ -e "$LOCK1/$MARKER" ]; then d1="$d1 (a both-slots job is waiting for slot 2, which is kept for it)"; fi
+    if [ -n "$LOCK2" ]; then
+        use_slot 2; read_owner; d2=$(describe)
+        echo "$d1; slot 2: $d2"
+    else
+        echo "$d1"
+    fi
+}
+
 cmd_run() {
-    JOB="job"; local timeout_s="${STAGED_HEAVY_LOCK_TIMEOUT:-3600}" busy_prefix=""
+    JOB="job"; MODE=one; local timeout_s="${STAGED_HEAVY_LOCK_TIMEOUT:-3600}" busy_prefix=""
     while [ $# -gt 0 ]; do
         case "$1" in
             --job) JOB="$2"; shift 2 ;;
             --timeout) timeout_s="$2"; shift 2 ;;
             --busy-line) busy_prefix="$2"; shift 2 ;;
+            --slots) MODE="$2"; shift 2 ;;
             --) shift; break ;;
             *) say "unknown option $1"; exit 2 ;;
         esac
     done
     [ $# -gt 0 ] || { say "run needs a command after --"; exit 2; }
-    local t0 last_said=-1 now nap left rc
+    case "$MODE" in one|both) ;; *) say "bad --slots (one or both)"; exit 2 ;; esac
+    [ "$MODE" = both ] && [ -z "$LOCK2" ] && { say "--slots both needs a slot 2"; exit 2; }
+    local t0 last_said=-1 now nap left
     case "$timeout_s" in ''|*[!0-9]*) say "bad --timeout (whole seconds)"; exit 2 ;; esac
     t0=$SECONDS
     trap release EXIT
@@ -198,27 +297,16 @@ cmd_run() {
     trap 'exit 129' HUP
     trap 'exit 131' QUIT
     while true; do
-        if mkdir "$LOCK" 2>/dev/null; then
-            HELD=1
-            write_owner || { say "couldn't write the owner file"; exit 1; }
-            break
-        fi
-        read_owner
-        nap=5
-        if is_stale; then
-            clear_stale; rc=$?
-            [ $rc -eq 0 ] && continue          # really gone: take it now
-            [ $rc -eq 2 ] && nap=1             # it changed under us: look again soon
-        fi
+        attempt && break
+        nap=$NAP
         now=$((SECONDS - t0))
         if [ "$now" -ge "$timeout_s" ]; then
-            read_owner
-            say "gave up after ${timeout_s} s: the lock is held by $(describe)"
-            [ -n "$busy_prefix" ] && echo "$busy_prefix (held by $(describe))"
+            say "gave up after ${timeout_s} s: the lock is held by $(blockers)"
+            [ -n "$busy_prefix" ] && echo "$busy_prefix (held by $(blockers))"
             exit 75
         fi
         if [ "$last_said" -lt 0 ] || [ $((now - last_said)) -ge 300 ]; then
-            say "waiting for the shared heavy-job lock, held by $(describe) (gives up after ${timeout_s} s)"
+            say "waiting for the shared heavy-job lock, held by $(blockers) (gives up after ${timeout_s} s)"
             last_said=$now
         fi
         left=$((timeout_s - now))
@@ -249,23 +337,51 @@ cmd_run() {
 }
 
 cmd_status() {
-    read_owner
+    use_slot 1; read_owner
     if [ "$O_STATE" = free ]; then echo "free"; else
         echo "held by $(describe)"
         is_stale && echo "(that process is gone: the next taker clears this lock)"
+    fi
+    if [ -n "$LOCK2" ]; then
+        use_slot 2; read_owner
+        if [ "$O_STATE" = free ]; then echo "slot 2: free"; else
+            echo "slot 2: held by $(describe)"
+            is_stale && echo "(slot 2: that process is gone: the next taker clears this lock)"
+        fi
     fi
     echo "load average: $(sysctl -n vm.loadavg | tr -d '{}' | sed 's/^ *//; s/ *$//')"
     exit 0
 }
 
-cmd_holder_pid() { read_owner; [ "$O_STATE" = ok ] && echo "$O_PID"; exit 0; }
-cmd_holder_id() { read_owner; [ "$O_STATE" = ok ] && echo "$O_PID|$O_STARTED"; exit 0; }
+# holder_of KIND [--slot N | --all]: KIND pid or id. No option: slot 1 only, exactly as before the second slot.
+# --slot N: that slot's value, bare. --all: slot 1's value bare, then slot 2's with a "slot 2: " prefix.
+holder_of() {
+    local kind="$1" only="" all=0; shift
+    case "${1:-}" in
+        --slot) only="${2:-}"; case "$only" in 1|2) ;; *) echo "usage: --slot 1 or 2" >&2; exit 2 ;; esac ;;
+        --all) all=1 ;;
+        "") only=1 ;;
+        *) echo "usage: [--slot 1|2 | --all]" >&2; exit 2 ;;
+    esac
+    local s
+    for s in 1 2; do
+        [ -n "$only" ] && [ "$only" != "$s" ] && continue
+        [ "$s" = 2 ] && [ -z "$LOCK2" ] && continue
+        use_slot "$s"; read_owner
+        [ "$O_STATE" = ok ] || continue
+        local v="$O_PID"; [ "$kind" = id ] && v="$O_PID|$O_STARTED"
+        if [ "$s" = 2 ] && [ "$all" = 1 ]; then echo "slot 2: $v"; else echo "$v"; fi
+    done
+    exit 0
+}
+cmd_holder_pid() { holder_of pid "$@"; }
+cmd_holder_id() { holder_of id "$@"; }
 
 sub="${1:-}"; [ $# -gt 0 ] && shift
 case "$sub" in
     run) cmd_run "$@" ;;
     status) cmd_status ;;
-    holder-pid) cmd_holder_pid ;;
-    holder-id) cmd_holder_id ;;
-    *) echo "usage: heavy-lock.sh run [--job NAME] [--timeout SECONDS] [--busy-line PREFIX] -- COMMAND... | status | holder-pid | holder-id" >&2; exit 2 ;;
+    holder-pid) cmd_holder_pid "$@" ;;
+    holder-id) cmd_holder_id "$@" ;;
+    *) echo "usage: heavy-lock.sh run [--job NAME] [--timeout SECONDS] [--busy-line PREFIX] [--slots one|both] -- COMMAND... | status | holder-pid [--slot N|--all] | holder-id [--slot N|--all]" >&2; exit 2 ;;
 esac

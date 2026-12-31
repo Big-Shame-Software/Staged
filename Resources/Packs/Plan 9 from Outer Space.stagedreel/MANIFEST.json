@@ -24,7 +24,7 @@
   "catalogue/recipes/plan-9/interiors/instrument-panel.json": "987b0fa0f783048247815979b02f4a8fed0596047f95e5dca7a7e56d30fc5eed",
   "catalogue/recipes/plan-9/interiors/narrator-s-desk.json": "c1ae4a8e94cab38f33d35378e4b75835b234d3a1c17d51eb758d2b6f2ca09e7d",
   "catalogue/recipes/plan-9/interiors/pilot-s-seat.json": "6e57f093249554392877de54065913e1554330b564315c54a3027d6f17e15c2c",
-  "catalogue/recipes/plan-9/interiors/ruler-s-seat.json": "9d6e64d99bc77b5974bbd31dd384cb16081bd474508146b6ee595704cd6ec190",
+  "catalogue/recipes/plan-9/interiors/ruler-s-seat.json": "6602e45b09868ecc40c9c0b35124f0887232e6f480eed77c3cd5ff81b4d3ff70",
   "catalogue/recipes/plan-9/interiors/star-port.json": "135788211b2d045c42c2fd81de3313732ba0800e92c670f67e185b58b93e87b0",
   "catalogue/recipes/plan-9/settings/cemetery-hill.json": "5dd02444393b36ef29406a8fc08a82013a8718b0a1c2df2445482c4a8a719259",
   "catalogue/recipes/plan-9/settings/flying-saucer.json": "a0040e6f6abce8357167c6cd5e538f6525acf96057c9bde75ee3bcec51be49e0",
@@ -35,9 +35,9 @@
   "catalogue/recipes/plan-9/settings/ranch-house.json": "bd05701612a09a06a067e491dd46abf8c9c25dfff6faef6ff4c19810c0decb61",
   "catalogue/recipes/stock/settings/crash-barrier.json": "fe215dd0bfc1756f1dcdab442939cd29cbe91ce52c40a9c113b355bc48f7d89f",
   "cover.png": "61c9112e8975b5f76af100ca133baf714079996c20a22507de8ee1cba63baa42",
-  "pack.json": "e241f7ac141c55483c8e1835a670ca5c0320fa7fa0bffe5de82e69684ff7a7ed",
-  "reels/abridged.reel": "26bfdf424d19f051ba89f806f13874f79a657598d56eb77c76ec234f8fbccccd",
-  "reels/full.reel": "3e48016d72d4b6ee3dd2b4b5376d433d39a4eecf6239ed99b1536ce5139e94af",
+  "pack.json": "8562a8fe5417fbbf4f568731c5ced98b962095b46a736821abc4b5255e7d8de9",
+  "reels/abridged.reel": "c74aba5ddf30f2b53d16023534c5c3cfd22364ebe0cab95dd091108772060fb0",
+  "reels/full.reel": "54e1413f7c0e718f8be13a70d1de2c9954aec6acc1768c3a6451013afa0db48f",
   "reels/summary.reel": "38dff5f593c121301634dcf734a910a5824d97c8baec09ab45aff45cc89ec446",
   "reels/trailer.reel": "3799b552d9d4a67d986abdc8ffaed5a197d82378216811f853ee6129ff191e8d"
  }

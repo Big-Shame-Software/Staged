@@ -1,6 +1,6 @@
 {
  "format": "house-export/1",
- "built": "2026-12-27T12:24:30-07:00",
+ "built": "2026-12-30T15:04:00-07:00",
  "left_out": {
   "licensed productions": [
    "ant-king"
@@ -10,8 +10,8 @@
   ]
  },
  "files": {
-  "catalogue/FORMAT.md": "a988c7e2030e39d45b74f96285127bb871994301a2cfda5240ab0a704bb2f978",
-  "catalogue/catalogue.json": "312ec40038df48e9e34c6d494d4b410c5540042de5311db52d359ea3ca81ac39",
+  "catalogue/FORMAT.md": "a9df58dc96294cd02b67e6baab856c6876f6ca61102281edfaac63ef3443d30c",
+  "catalogue/catalogue.json": "8ff317eda5eaa97f1f83cea0a08290b2e3038f7c11f33ab1ce39dbbb1bf4c33c",
   "catalogue/recipes/bremen/animals/cat.json": "b350ae7e95406a7341714278c47d273357fab113d2a2d50af8015b5bdf71683e",
   "catalogue/recipes/bremen/animals/donkey.json": "c1a972d270a00749f111b61a10e3d45ac7601aca229a99b0ebbc9699b22e14f7",
   "catalogue/recipes/bremen/animals/hound.json": "75c598f51891b49e772508c023de6876a7d69b45083a604215f8d30ad12d4838",
@@ -194,7 +194,7 @@
   "catalogue/recipes/plan-9/interiors/narrator-s-desk.json": "c1ae4a8e94cab38f33d35378e4b75835b234d3a1c17d51eb758d2b6f2ca09e7d",
   "catalogue/recipes/plan-9/interiors/pilot-s-seat.json": "6e57f093249554392877de54065913e1554330b564315c54a3027d6f17e15c2c",
   "catalogue/recipes/plan-9/interiors/relay-cabinet.json": "c9a81a027b747dfa4af8ba6fa97b023b9bf09efbceefd2cf2868e88576d7a633",
-  "catalogue/recipes/plan-9/interiors/ruler-s-seat.json": "9d6e64d99bc77b5974bbd31dd384cb16081bd474508146b6ee595704cd6ec190",
+  "catalogue/recipes/plan-9/interiors/ruler-s-seat.json": "6602e45b09868ecc40c9c0b35124f0887232e6f480eed77c3cd5ff81b4d3ff70",
   "catalogue/recipes/plan-9/interiors/saucer-hatch.json": "8064a98253b84b087c7408ced029e124e1d86663cecea80195840c20e72a6a00",
   "catalogue/recipes/plan-9/interiors/service-revolver.json": "d116b065d34cf48cd6a81538a9024c5b6eefd95789c45540e63be1dc83707e8d",
   "catalogue/recipes/plan-9/interiors/star-port.json": "135788211b2d045c42c2fd81de3313732ba0800e92c670f67e185b58b93e87b0",

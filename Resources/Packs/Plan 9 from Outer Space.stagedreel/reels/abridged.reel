@@ -2910,6 +2910,14 @@
     "y": 1381.4,
     "w": 913.0
    },
+   "pieces": [
+    {
+     "id": "desk-chair",
+     "use": "plan-9/interiors/desk-chair",
+     "x": 303,
+     "y": 1780
+    }
+   ],
    "actors": {
     "colonel-edwards": {
      "use": "plan-9/cast/colonel-edwards"
@@ -2948,7 +2956,7 @@
      "verb": "enter",
      "seconds": 5.7,
      "to": [
-      300,
+      306.0,
       1780
      ]
     },
@@ -2968,6 +2976,7 @@
     {
      "actor": "colonel-edwards",
      "verb": "sit",
+     "on": "desk-chair",
      "seconds": 2.0
     },
     {
@@ -3215,9 +3224,9 @@
     {
      "actor": "colonel-edwards",
      "verb": "walk",
-     "seconds": 4.8,
+     "seconds": 4.7,
      "to": [
-      650,
+      650.0,
       1780
      ]
     },
@@ -3305,7 +3314,7 @@
     {
      "actor": "eros",
      "verb": "stand",
-     "seconds": 110.3
+     "seconds": 110.2
     }
    ]
   },
@@ -5009,7 +5018,7 @@
    "actions": [
     {
      "actor": "tanna",
-     "verb": "sit",
+     "verb": "stand",
      "seconds": 2.0
     },
     {

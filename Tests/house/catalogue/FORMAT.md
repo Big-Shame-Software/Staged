@@ -171,6 +171,10 @@ have one board each.
 - `feet` (optional, the drawing's `ground`): a canvas `y`, the line the sitter's feet rest on: a throne's step, a boat's
   floor, or feet dangling from a high seat. Never above `at` (a smaller y).
 - `inside` (optional, `false`): `true` when the sitter sits inside the piece (a boat), so its front hides their legs.
+- `step` (optional, `false`; FORMAT-2 §20.7, Staged D-0097): `true` or `false`. `true` says the `feet` line is a
+  surface to stand on, such as a throne's step: standing up keeps the feet there. Without it, standing up from a seat
+  whose `feet` is not the drawing's ground puts the feet on the piece's ground line, at the same `x`. It is valid only
+  with `feet`. A Staged that doesn't know `step` refuses the drawing, so a pack that uses it needs a Staged that reads it.
 - 1 to 8 seats, numbered from 1 in the order written, written left to right as drawn. A flipped piece keeps the
   numbers on the same seats, mirrored.
 - Staged places the points with the piece, as it places a slope line: its left edge at the piece's `x`, its `ground`
@@ -180,7 +184,8 @@ have one board each.
   chair is a separate piece, 6 units behind the desk's ground line.
 - Refused by `catalogue.py`, as Staged refuses it: not a list, or 0 or more than 8 seats; a seat not an object or with
   any other key; `at` missing or not two finite numbers; a point outside the canvas; `face` not `left` or `right`;
-  `feet` not a finite number, outside the canvas or above `at`; `inside` not `true` or `false`.
+  `feet` not a finite number, outside the canvas or above `at`; `inside` not `true` or `false`; `step` not `true` or
+  `false`, or `step: true` without `feet`.
 HouseStyle keeps each production's blocks in `productions/<production>/seats.json`, by drawing name, beside the runs
 (house stock's in `productions/stock/seats.json`); `catalogue.py` copies them in. `the house style's seat_points.py`
 estimates the points from each drawing's geometry and draws a sheet per drawing with them ringed, for the owner's deck.

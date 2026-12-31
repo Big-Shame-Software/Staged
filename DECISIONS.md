@@ -2499,6 +2499,32 @@ Made by: lead (Staged worker session, SU1), from the owner's four deck answers v
 - Stills (HouseStyle reports, SU1): before and after of u42, the walk-in clips, and the Ruler in u23 (seated, standing, on the floor beside the step).
 - Not verified: the running app, and a test that fails without the position guard added in `floorPoint()` after the review.
 
+## D-0098 — Plan 9 pack 15 bundled, with Staged's house copies refreshed (SU1S)
+
+Date: 2026-12-30
+Status: Implemented
+Approval: Agent-selected, not user-approved
+Made by: lead (Staged worker, brief SU1S), from the PM's brief
+
+**Decision:**
+- `Resources/Packs/Plan 9 from Outer Space.stagedreel` is HouseStyle's version 15 (`needs` 1.2), copied by `scripts/bundle-packs.py` exactly as written. Version 14 (HouseStyle D-0175: stands for people who sat on nothing, the Colonel's seat, the sled) was never bundled, so 15 brings it in along with HouseStyle D-0177 (the Ruler's seat has `"step": true`, so he stays on the step as D-0097 allows). Street Scene is still version 5 in the export, so it is unchanged.
+- `Tests/house/catalogue/` and `Tests/house/MANIFEST.json` are re-copied from HouseStyle's `export/staged/` by D-0090's rule. Only four files differ: Plan 9's `ruler-s-seat.json` (adds `step: true`), `catalogue.json`'s `built` stamp, `FORMAT.md` (text on `step`) and MANIFEST.json. `productions/` and `reference/recipes/` were already identical.
+- Tests that pin Plan 9's version were moved from 13 to 15 (`ReelLengthsTests`, `StarterSetTests`); the "newer copy wins" test now uses version 16 as the newer one. Nothing else in them changed.
+
+**Why:** HouseStyle's chain check fails until Staged's copies match its export.
+
+**Alternatives:** bundling 14 first (it was never a pack Staged needed, and 15 supersedes it).
+
+**Consequences:**
+- A `needs: 1.2` pack means older Staged versions refuse it; it ships in the app, not as a download. Plan 9 is not in Get More Reels, so no pack list is made. Any pack list waits for Staged 1.2.0.
+- No still changed, so parity was not rebaselined and there is no parity deck.
+
+**Verified:**
+- `bundle-packs.py --verify`: 2 packs, 0 refused; `diff -r` with HouseStyle's packs: identical for both.
+- `diff -r` of Tests/house catalogue, productions and reference/recipes, and MANIFEST.json, with `export/staged/`: identical.
+- `scripts/gate.sh`: `814 passed, 0 failed`, `check-parity: 744 of 744 stills identical`, examples, Debug build, web export and Help current all pass; `gate: PASS`.
+- Not verified: the running app on Plan 9's changed scenes.
+
 ## D-0099 — The shared heavy-job lock gets a second slot and two modes (GL2)
 
 Date: 2026-12-30

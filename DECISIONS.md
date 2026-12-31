@@ -2574,3 +2574,45 @@ Made by: lead (this session, Sonnet) from the PM's brief GL2
 - Four mutations on a scratch copy each fail the new tests: a both-slots job that takes only slot 1, a one-slot job that tries only slot 1, a one-slot job that ignores the marker, and a default `holder-pid`/`holder-id` that prints the slot 2 line.
 - The gate ran once on the final tree through the real lock (see the hand-back for the result).
 - Not verified: a real both-slots job run on the real locks.
+
+## D-0100 — `heavy-lock.sh` honours DotLift's priority file (GL3)
+
+Date: 2026-12-31
+Status: Implemented
+Approval: The rule is User-approved: the owner's word, relayed by the handover PM on 2026-12-30, "dotlift is supposed to be all the slots. only run other things if they don't interfere", and, asked whether to enforce it in the script, "whatever's most reliable" (2026-12-31, in the PM's session). The hold-slot-1 choice is Agent-selected, not user-approved (the PM's design).
+Made by: lead (this session, Sonnet) from the PM's brief GL3
+
+**Decision:**
+- DotLift's session writes `/private/tmp/staged-heavy.priority` by hand while it has heavy work running or queued, and removes it itself. DotLift's repo never calls `heavy-lock.sh`.
+- While the file exists, `heavy-lock.sh run` takes **no free slot**, in either mode. It waits inside the same overall timeout (exit 75 as before), re-checking the file on every poll, so the job goes ahead soon after the file is removed.
+- **A both-slots job that already holds slot 1 keeps it** and takes no slot 2 while the file exists (agent-selected: DotLift doesn't use the slots, so holding one doesn't interfere). A job that already holds its slots and is running is never touched.
+- It prints one line per wait saying it is waiting for the priority file, with the path.
+- **The file's text is opaque.** If a line says `pid: N` or `pid=N` and that process isn't running (`kill -0`, the stale-lock code's check, no name matching), it prints one warning naming the pid and "Tell the handover PM", and keeps waiting. A file with no pid, or one that can't be parsed, is simply honoured.
+- The script **never writes, moves or deletes** the priority file, whatever it contains.
+- `status` gains one line before the load line: `priority file: absent`, or `priority file: present (first line: …)`. Slot 1 and slot 2 lines are unchanged.
+- `STAGED_HEAVY_PRIORITY_PATH` moves the file in tests. `gate.sh` is unchanged: it goes through `run --slots one`, so it waits behind the file, and `--no-lock` with a matching owner still runs.
+- Unchanged: `owner.json` and its format, the stale-lock rules, the default `holder-pid` and `holder-id` output, and the `wants-slot-2` marker.
+
+**Why:** the owner's rule was enforced by every worker checking by hand; enforcing it in the script is more reliable. Prior art: UrbanWalker's `detail-shots.sh` refuses to take a free slot while the file exists and keeps a slot it holds.
+
+**Alternatives:**
+- Clearing the file when its pid is dead. Rejected: only DotLift's session removes it.
+- Releasing slot 1 while the file exists. Rejected: it gives the slot away and the job then queues behind others.
+
+**Consequences:**
+- A gate or any heavy job can now wait up to its whole timeout behind DotLift. A forgotten file blocks every new job until someone removes it; the stale-pid warning is the only signal.
+- A job already past the lock is never stopped, so DotLift's work can briefly overlap a job that started just before the file appeared.
+- Anything that reads the folders directly, not through this script, is not affected.
+
+**Verified:**
+- `scripts/test-heavy-lock.sh`: all of the 76 earlier checks pass, plus 15 on the priority file, at temporary paths. They cover:
+  - file present with both slots free: one-slot and both-slots take nothing, exit 75, the file is kept;
+  - the file removed mid-wait: the job then runs;
+  - a held slot stays held when the file appears;
+  - a both-slots job holding slot 1 takes no free slot 2 meanwhile;
+  - a stale pid (in both forms) warns once and the file is untouched; a live pid, no pid and an unparseable pid warn about nothing and are honoured;
+  - `status`;
+  - `gate.sh --no-lock`, and the gate waiting behind the file.
+- Three mutations on a scratch copy each fail them: no priority check, a check only on the first pass, and deleting the file when its pid is dead.
+- The gate ran once on the final tree (see the hand-back for the result).
+- Not verified: a real DotLift session writing the real file.

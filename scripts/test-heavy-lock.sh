@@ -6,6 +6,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 H="${HEAVY_LOCK_SCRIPT:-$ROOT/scripts/heavy-lock.sh}"
 T="$(mktemp -d "${TMPDIR:-/tmp}/heavylock-test.XXXXXX")"
 export STAGED_HEAVY_LOCK_PATH="$T/lock"
+export STAGED_HEAVY_PRIORITY_PATH="$T/priority"   # never the real priority file; absent unless a check makes it
 export STAGED_HEAVY_LOCK_PATH_2=""   # checks 1-13 are the one-slot tests: no slot 2. Section 14 gives it a path.
 cleanup() {
     chmod -R u+rwx "$T" 2>/dev/null
@@ -410,6 +411,66 @@ printf '#!/bin/sh\nls "%s" >> "%s/slotsseen"\nexit 1\n' "$T" "$T" > "$F/bin/swif
 out=$(PATH="$F/bin:$PATH" STAGED_HEAVY_LOCK_TIMEOUT=5 "$F/scripts/gate.sh" 2>&1); code=$?
 check "14s gate with slot 1 held takes slot 2 (one slot) and runs" "[ $code -eq 1 ] && echo '$out' | grep -q 'gate: FAIL at swift test' && grep -q '^lock2$' '$T/slotsseen' && [ ! -e '$L2' ] && grep -q s1 '$L/owner.json'"
 rm -rf "$L" "$L2"
+
+# 15 DotLift's priority file (a temporary path; the real one is never touched)
+P="$STAGED_HEAVY_PRIORITY_PATH"
+# 15a/b negative tests: file present, both slots free: nothing is taken, exit 75, the file is still there
+printf 'dotlift: heavy work queued\n' > "$P"
+for mode in one both; do
+    rm -f "$T/ran15"
+    t0=$(now); "$H" run --job prio --slots $mode --timeout 3 -- sh -c "echo RAN > '$T/ran15'" 2>"$T/e15$mode"; code=$?; t1=$(now)
+    el=$(python3 -I -c "print(round($t1-$t0,1))")
+    check "15 $mode-slot, priority file present, both slots free: exit 75 ($el s), no slot taken, never ran, file kept, one waiting line" "[ $code -eq 75 ] && [ ! -e '$L' ] && [ ! -e '$L2' ] && [ ! -e '$T/ran15' ] && [ -f '$P' ] && [ \"\$(cat '$P')\" = 'dotlift: heavy work queued' ] && [ \$(grep -c \"waiting for DotLift's priority file $P\" '$T/e15$mode') -eq 1 ] && python3 -I -c 'import sys; sys.exit(0 if float(sys.argv[1]) >= 2.5 else 1)' $el"
+done
+# 15c the file is removed mid-wait: the job then takes a slot and runs
+rm -f "$T/ran15"
+"$H" run --job prio --timeout 30 -- sh -c "echo RAN > '$T/ran15'" 2>/dev/null & B=$!
+sleep 1.5; [ -e "$T/ran15" ] && early=yes || early=no; rm -f "$P"
+t0=$(now); wait $B; code=$?; t1=$(now); el=$(python3 -I -c "print(round($t1-$t0,1))")
+check "15c file removed mid-wait: not run before (early=$early), then takes a slot and runs ($el s after removal), releases" "[ $early = no ] && [ $code -eq 0 ] && [ -f '$T/ran15' ] && [ ! -e '$L' ] && [ ! -e '$L2' ] && python3 -I -c 'import sys; sys.exit(0 if float(sys.argv[1]) < 9 else 1)' $el"
+# 15d a held slot stays held: a job that holds slot 1 when the file appears finishes normally and releases
+"$H" run --job prio -- sh -c "sleep 3; echo done > '$T/done15d'" 2>/dev/null & B=$!
+waitfor "[ -f '$L/owner.json' ]"; printf 'dotlift\n' > "$P"; sleep 0.5
+held_during=no; [ -f "$L/owner.json" ] && held_during=yes
+wait $B; code=$?
+check "15d holder when the file appears: kept its slot ($held_during), finished (exit 0), released, file kept" "[ $held_during = yes ] && [ $code -eq 0 ] && [ -f '$T/done15d' ] && [ ! -e '$L' ] && [ -f '$P' ]"
+rm -f "$P"
+# 15e a both-slots job holding slot 1 takes no free slot 2 while the file exists
+live2 "$L2" s2
+"$H" run --job prio --slots both --timeout 40 -- sh -c "echo RAN > '$T/ran15e'" 2>/dev/null & B=$!
+waitfor "[ -f '$L/wants-slot-2' ]"
+printf 'dotlift\n' > "$P"; rm -r "$L2"
+sleep 7
+still=no; kill -0 $B 2>/dev/null && still=yes
+check "15e both-slots holding slot 1, slot 2 freed, file present: slot 2 not taken (running=$still), slot 1 kept" "[ $still = yes ] && [ ! -e '$L2' ] && [ -f '$L/owner.json' ] && [ ! -e '$T/ran15e' ]"
+rm -f "$P"; wait $B; code=$?
+check "15e2 file removed: the both-slots job takes slot 2, runs, releases both" "[ $code -eq 0 ] && [ -f '$T/ran15e' ] && [ ! -e '$L' ] && [ ! -e '$L2' ]"
+# 15f stale pid in the file (pid: and pid= forms): warning once naming the pid, still waits, exit 75, file never cleared
+for body in 'pid: 999999' 'dotlift pid=999999 queued'; do
+    printf '%s\nline two\n' "$body" > "$P"; cp "$P" "$T/p.before"
+    "$H" run --job prio --timeout 7 -- true 2>"$T/e15f"; code=$?
+    check "15f stale pid ($body): exit 75, one warning naming it with 'handover PM', file untouched" "[ $code -eq 75 ] && [ \$(grep -c 'names process 999999, which is not running' '$T/e15f') -eq 1 ] && grep -q 'handover PM' '$T/e15f' && cmp -s '$P' '$T/p.before'"
+done
+# 15g a live pid, no pid, and an unparseable pid: honoured, no warning
+for body in "pid: $$" 'just some text' 'pid: banana'; do
+    printf '%s\n' "$body" > "$P"
+    "$H" run --job prio --timeout 2 -- true 2>"$T/e15g"; code=$?
+    check "15g file with '$body': honoured (exit 75), no stale-pid warning, file kept" "[ $code -eq 75 ] && ! grep -q 'not running' '$T/e15g' && [ -f '$P' ] && [ ! -e '$L' ]"
+done
+# 15h status
+printf 'dotlift: queued heavy work\nsecond\n' > "$P"
+check "15h status: priority line with the first line; slot lines unchanged; load last" "'$H' status | grep -qx 'priority file: present (first line: dotlift: queued heavy work)' && '$H' status | sed -n 1p | grep -qx free && '$H' status | sed -n 2p | grep -qx 'slot 2: free' && '$H' status | tail -1 | grep -q '^load average'"
+rm -f "$P"
+check "15h2 status: priority file absent" "'$H' status | grep -qx 'priority file: absent'"
+# 15i gate.sh --no-lock is unaffected by the file; the gate goes through run --slots one (so it honours it)
+live2 "$L" caller; printf 'dotlift\n' > "$P"
+printf '#!/bin/sh\nexit 1\n' > "$F/bin/swift"; chmod +x "$F/bin/swift"
+out=$(PATH="$F/bin:$PATH" STAGED_HEAVY_LOCK_OWNER="$$|$st" STAGED_HEAVY_LOCK_TIMEOUT=2 "$F/scripts/gate.sh" --no-lock 2>&1); code=$?
+check "15i gate --no-lock with a matching owner still runs with the file present (stub reached)" "[ $code -eq 1 ] && echo '$out' | grep -q 'gate: FAIL at swift test'"
+rm -rf "$L"
+PATH="$F/bin:$PATH" STAGED_HEAVY_LOCK_TIMEOUT=2 "$F/scripts/gate.sh" > "$T/o15j" 2>&1; code=$?
+check "15j the gate itself waits behind the file: BUSY naming it, exit 75, no slot taken" "[ $code -eq 75 ] && grep -q 'gate: BUSY (held by DotLift' '$T/o15j' && [ ! -e '$L' ] && [ ! -e '$L2' ]"
+rm -f "$P"
 
 # 6 no process-table searching
 check "6 no pgrep or ps|grep" "! grep -nE 'pgrep|ps .*\\| *grep' '$ROOT/scripts/heavy-lock.sh' '$ROOT/scripts/gate.sh'"

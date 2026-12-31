@@ -10,12 +10,19 @@
 #             unchanged); a one-slot job that finds slot 1 held with that file leaves slot 2 alone and waits. The file
 #             goes with the folder when slot 1 is released or cleared as stale.
 #             Nobody ever holds slot 2 while waiting for slot 1, so there is no deadlock. Order is always 1 then 2.
+# DotLift's priority file, /private/tmp/staged-heavy.priority (D-0100): DotLift's session writes it by hand while it has
+# heavy work running or queued, and removes it itself. While it exists, `run` takes no free slot (in either mode,
+# including a both-slots job's slot 2 while it holds slot 1): it waits, re-checking on every poll, inside the same
+# timeout (exit 75 as ever), and prints one line saying so. A job that already holds its slots and is running is never
+# touched. This script never writes, moves or deletes the file. The file's text is opaque; if a line says `pid: N` or
+# `pid=N` and that process is gone, one warning is printed and the job keeps waiting (the file is never cleared).
 # The load figures are working rules for the person or session starting the job; this script only prints the load.
 #   heavy-lock.sh run [--job NAME] [--timeout SECONDS] [--busy-line PREFIX] [--slots one|both] -- COMMAND [ARGS...]
 #       waits for the slot(s), takes them, runs COMMAND with them held, always releases them, exits with COMMAND's status.
 #       Exit 75 if the slot(s) aren't free within the timeout (default 3600 seconds), which covers the whole wait.
 #   heavy-lock.sh status     prints slot 1's holder or "free" (as before), then "slot 2: free" or "slot 2: held by ...",
-#                            then the load average. Exit 0.
+#                            then "priority file: absent" or "priority file: present (first line: ...)", then the
+#                            load average. Exit 0.
 #   heavy-lock.sh holder-pid prints the PID in slot 1's readable owner file (nothing if none), exactly as before the
 #                            second slot existed. Exit 0.
 #   heavy-lock.sh holder-id  the same with "pid|started" in place of the PID.
@@ -38,13 +45,15 @@
 # Limits: a signal between the mkdir and the helper noting that it holds the lock can leave an empty lock folder; it
 # has no owner file, so it is never cleared automatically. SIGKILL of the helper itself leaves its COMMAND running
 # without the lock; the next taker then clears the lock as stale (its owner process is gone).
-# STAGED_HEAVY_LOCK_PATH points slot 1 elsewhere, STAGED_HEAVY_LOCK_PATH_2 points slot 2 elsewhere (set but empty:
+# STAGED_HEAVY_PRIORITY_PATH points the priority file elsewhere. STAGED_HEAVY_LOCK_PATH points slot 1 elsewhere, STAGED_HEAVY_LOCK_PATH_2 points slot 2 elsewhere (set but empty:
 # there is no slot 2, and --slots both is refused), and STAGED_HEAVY_LOCK_TIMEOUT sets the default timeout. Tests only.
 # Bash (3.2 is fine) plus the system python3 (only to read the small owner file). No process-table searching.
 set -u
 export LC_ALL=C
 LOCK1="${STAGED_HEAVY_LOCK_PATH:-/private/tmp/staged-heavy.lock}"
 LOCK2="${STAGED_HEAVY_LOCK_PATH_2-/private/tmp/staged-heavy-2.lock}"
+PRIORITY="${STAGED_HEAVY_PRIORITY_PATH:-/private/tmp/staged-heavy.priority}"
+PRIO_SAID=0; PRIO_PID_SAID=0
 FORMAT="staged-heavy-lock/1"
 MARKER="wants-slot-2"   # a file in slot 1's folder, beside owner.json, while a both-slots job waits for slot 2
 SEP=$'\x1f'
@@ -230,11 +239,32 @@ try_take() {
     done
 }
 
+# priority_notes: the priority file exists. Say so once, and warn once if it names a pid that is not running.
+# Read only: the file is never written, moved or deleted. The pid check is the stale-lock code's (kill -0, no names).
+priority_notes() {
+    local first pid err
+    if [ "$PRIO_SAID" = 0 ]; then
+        say "waiting for DotLift's priority file $PRIORITY to go (no slot is taken while it exists)"
+        PRIO_SAID=1
+    fi
+    [ "$PRIO_PID_SAID" = 0 ] || return 0
+    pid=$(grep -E -o -m1 '(^|[^[:alnum:]_])pid[[:space:]]*[:=][[:space:]]*[0-9]+' "$PRIORITY" 2>/dev/null | head -n 1 | sed -E 's/^[^0-9]*([0-9]+)$/\1/')
+    [ -n "$pid" ] && [ "$pid" -gt 0 ] 2>/dev/null || return 0
+    err=$(kill -0 "$pid" 2>&1) && err=""
+    case "$err" in
+        *"No such process"*)
+            say "the priority file $PRIORITY names process $pid, which is not running; still waiting, and not clearing it. Tell the handover PM."
+            PRIO_PID_SAID=1 ;;
+    esac
+}
+
 # attempt: one pass over the slots this MODE needs. Returns 0 when everything needed is held. Sets NAP.
 # one: slot 1, else slot 2. both: slot 1 (kept while waiting), then slot 2; slot 2 is never tried without slot 1.
 attempt() {
     local s r
     NAP=5
+    # DotLift's priority file: no free slot is taken while it exists (slots already held are kept)
+    if [ -e "$PRIORITY" ]; then priority_notes; return 1; fi
     if [ "$MODE" = one ]; then
         for s in 1 2; do
             [ "$s" = 2 ] && [ -z "$LOCK2" ] && continue
@@ -258,6 +288,16 @@ attempt() {
 
 # blockers: who is in the way, for the messages. One slot 1 holder reads as it always did.
 blockers() {
+    local rest
+    if [ -e "$PRIORITY" ]; then
+        rest=$(slot_blockers)
+        case "$rest" in "nobody"|"nobody; slot 2: nobody") rest="" ;; esac
+        echo "DotLift's priority file ($PRIORITY)${rest:+; $rest}"
+        return
+    fi
+    slot_blockers
+}
+slot_blockers() {
     local d1 d2
     if [ "$MODE" = both ] && case " $HELD " in *" 1 "*) true ;; *) false ;; esac; then
         use_slot 2; read_owner; echo "$(describe) (slot 2; this job already holds slot 1)"
@@ -348,6 +388,11 @@ cmd_status() {
             echo "slot 2: held by $(describe)"
             is_stale && echo "(slot 2: that process is gone: the next taker clears this lock)"
         fi
+    fi
+    if [ -e "$PRIORITY" ]; then
+        echo "priority file: present (first line: $(head -n 1 "$PRIORITY" 2>/dev/null | tr -d '[:cntrl:]' | sed 's/^ *//; s/ *$//' | cut -c1-80))"
+    else
+        echo "priority file: absent"
     fi
     echo "load average: $(sysctl -n vm.loadavg | tr -d '{}' | sed 's/^ *//; s/ *$//')"
     exit 0

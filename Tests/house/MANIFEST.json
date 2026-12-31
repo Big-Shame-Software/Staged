@@ -1,6 +1,6 @@
 {
  "format": "house-export/1",
- "built": "2026-12-30T15:04:00-07:00",
+ "built": "2026-12-31T08:05:41-07:00",
  "left_out": {
   "licensed productions": [
    "ant-king"
@@ -11,7 +11,7 @@
  },
  "files": {
   "catalogue/FORMAT.md": "a9df58dc96294cd02b67e6baab856c6876f6ca61102281edfaac63ef3443d30c",
-  "catalogue/catalogue.json": "8ff317eda5eaa97f1f83cea0a08290b2e3038f7c11f33ab1ce39dbbb1bf4c33c",
+  "catalogue/catalogue.json": "f7442c79d088ed666ac93cbdc60df6d9fecee7fc78b9964d67253a2fdd867b93",
   "catalogue/recipes/bremen/animals/cat.json": "b350ae7e95406a7341714278c47d273357fab113d2a2d50af8015b5bdf71683e",
   "catalogue/recipes/bremen/animals/donkey.json": "c1a972d270a00749f111b61a10e3d45ac7601aca229a99b0ebbc9699b22e14f7",
   "catalogue/recipes/bremen/animals/hound.json": "75c598f51891b49e772508c023de6876a7d69b45083a604215f8d30ad12d4838",
@@ -298,7 +298,7 @@
   "catalogue/recipes/stock/interiors/fridge.json": "81a8e8c50a0a7a17326cac1248f9887c98ca86c9448adef69636b09cedc4a238",
   "catalogue/recipes/stock/interiors/glass-desk.json": "621fd4b33f678593e70ca226f9292a56b1b38a09b51c53d43585deb71b284a62",
   "catalogue/recipes/stock/interiors/golf-bag.json": "b3c86bd4b71c47898732797aa3498753e1f059f60af1ae5293bd4c84cabcc65a",
-  "catalogue/recipes/stock/interiors/iron-bedstead.json": "3e9d34aaeea635249527426dc71b9257da7e2b613bb1186c5b8ca8d0386bbcfd",
+  "catalogue/recipes/stock/interiors/iron-bedstead.json": "aa45271a5ebedf3dfa3c09e2da7b89e8f23f434a21393c41a18424c09835a180",
   "catalogue/recipes/stock/interiors/kitchen-chair.json": "465510664dd3f40a74fdd94da446dc84a3c5557d4fe820d5b14449b9f882d99d",
   "catalogue/recipes/stock/interiors/kitchen-stove.json": "f72c97f2fab37ace9c642bd74d542503f488e16afc5d3c2055816ba4888f9bdb",
   "catalogue/recipes/stock/interiors/kitchen-table.json": "6308f88f9878460a78daeb489b802619209c634260cbb6106d011f374c0d5ac3",
@@ -312,7 +312,7 @@
   "catalogue/recipes/stock/interiors/shopping-basket.json": "910a125c248613fcb5cee049f58bdacefaee8964d1ed48d037b90614a58ca418",
   "catalogue/recipes/stock/interiors/sink-unit.json": "f7457f7e0179885a41bece01b39ae3eada04030b4b1078d48f4a32484213a3ed",
   "catalogue/recipes/stock/interiors/sofa.json": "a1ba9b92af26a183fcddc7202e2bff870a0fbf5443bcd67c5c78857895dbd684",
-  "catalogue/recipes/stock/interiors/steamer-trunk.json": "03624dec2e5619d8ddaed18f12f6819487d9ec6bacf0897b649261572ed5f3ec",
+  "catalogue/recipes/stock/interiors/steamer-trunk.json": "c711c4c0eced7dda401114694e6c9b541347ac5adc4a4afdfe56b94a52e3345f",
   "catalogue/recipes/stock/interiors/storage-shelves.json": "17fe5427107492f9cb5ea09b1c0ffcbf63bde19a99a1cc4554734d59f365a9ee",
   "catalogue/recipes/stock/interiors/swivel-stool.json": "b588cce086dd670e11f86dc5e55dcf4702399d23e71b7f1b6a5770ae0c9910bf",
   "catalogue/recipes/stock/interiors/television.json": "966116a7fb9e71e86eb50a4b8216630097f990f46108bb5319eae0a944150ba6",

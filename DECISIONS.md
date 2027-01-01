@@ -2528,7 +2528,7 @@ Made by: lead (Staged worker, brief SU1S), from the PM's brief
 ## D-0099 — The shared heavy-job lock gets a second slot and two modes (GL2)
 
 Date: 2026-12-30
-Status: Implemented
+Status: Implemented; its hold-slot-1-while-waiting choice and the `wants-slot-2` marker are superseded by D-0101
 Approval: The two-slot rule is User-approved (2026-12-30, "Yes, go", relayed from the coordinating session). The hold-slot-1-while-waiting choice and the `wants-slot-2` marker are Agent-selected, not user-approved.
 Made by: lead (this session, Sonnet) from the PM's brief GL2
 
@@ -2578,7 +2578,7 @@ Made by: lead (this session, Sonnet) from the PM's brief GL2
 ## D-0100 — `heavy-lock.sh` honours DotLift's priority file (GL3)
 
 Date: 2026-12-31
-Status: Implemented
+Status: Implemented; its hold-slot-1 choice is superseded by D-0101
 Approval: The rule is User-approved: the owner's word, relayed by the handover PM on 2026-12-30, "dotlift is supposed to be all the slots. only run other things if they don't interfere", and, asked whether to enforce it in the script, "whatever's most reliable" (2026-12-31, in the PM's session). The hold-slot-1 choice is Agent-selected, not user-approved (the PM's design).
 Made by: lead (this session, Sonnet) from the PM's brief GL3
 
@@ -2616,3 +2616,38 @@ Made by: lead (this session, Sonnet) from the PM's brief GL3
 - Three mutations on a scratch copy each fail them: no priority check, a check only on the first pass, and deleting the file when its pid is dead.
 - The gate ran once on the final tree (see the hand-back for the result).
 - Not verified: a real DotLift session writing the real file.
+
+## D-0101 — `--slots both` is all-or-nothing, holds nothing while it waits, and drains after a long wait (GL4)
+
+Date: 2026-12-31
+Status: Implemented
+Approval: The rule is User-approved: "Yes, start GL4", the owner in the PM's session on 2026-12-31, for a both-slots job that takes slot 1, tries slot 2 at once, gives slot 1 back if slot 2 is busy, and is tested with slot 2 held and slot 1 staying free. The no-reservation choice, the drain (after 1200 s, its bounded idling, one drain at a time, other both-slots jobs also waiting behind a live drain) and the known gap are Agent-selected, not user-approved (the PM's design; the drain idea is the handover PM's).
+Made by: lead (this session, Sonnet) from the PM's brief GL4
+
+**Decision:**
+- On each poll, `heavy-lock.sh run --slots both` does this: if the priority file exists, take nothing; otherwise take slot 1, try slot 2 straight away, and if slot 2 is busy release slot 1 at once and wait for the next poll. Order stays slot 1 then slot 2, so nobody holds slot 2 without slot 1. The timeout, exit 75, stale-lock clearing and the once-per-wait message are as before.
+- **No reservation of any kind.** The `wants-slot-2` marker is retired: nothing writes it, one-slot jobs no longer leave slot 2 alone because of it, and the text about it is gone from `blockers` and the header. A marker left in a slot 1 folder by an old run is ignored and goes with the folder.
+- `--slots one` is unchanged apart from the marker branch going. `owner.json`, the stale-lock rules, the default `holder-pid`/`holder-id`/`status` lines and the priority-file rules (D-0100) are unchanged, except that a both-slots job no longer holds slot 1 while the priority file exists (it holds nothing).
+- **The drain, after a long wait.** A both-slots job that has waited longer than `--drain-after` seconds (default 1200, `0` = never; `STAGED_HEAVY_DRAIN_AFTER` sets the default in tests) writes `/private/tmp/staged-heavy.drain` (`STAGED_HEAVY_DRAIN_PATH` in tests): a folder made by `mkdir` (atomic, one writer) holding an `owner.json` in the existing `staged-heavy-lock/1` format, unchanged.
+  - While a live drain exists, no new job through `heavy-lock.sh` takes a slot: a one-slot job waits within its timeout and says once that it waits for a drain, naming the job. Another both-slots job also waits and writes no second drain (agent-selected: otherwise it could take both slots ahead of the drain's owner). Jobs already running are never touched.
+  - The drain's owner takes both slots on the first poll that finds both free, and removes the drain at once; it also removes it on every exit path (timeout, failure, signals). A drain whose owner is gone is cleared by the stale-lock rules, as for a slot. The priority file beats the drain: while it exists the drain's owner takes nothing, and no new drain is written.
+  - **An empty drain folder** (its writer was interrupted between the `mkdir` and writing `owner.json`, or killed) would block every job for ever, since it has no owner to judge stale. So a drain folder with no readable `owner.json` that is older than 60 s is removed by the next job, by `rmdir` only (a non-empty folder is never removed), with a message. Agent-selected (the PM's choice). It applies to the drain only; the slots' rules are unchanged. `status` flags such a folder.
+- **The same rule for the slots.** A slot folder with no readable `owner.json` that is empty and older than 60 s is removed by `rmdir` only, with a message naming it; a folder holding anything (even a hidden temp file) is never touched, and the existing stale rules are unchanged. Agent-selected (the PM's choice, lifting the brief's "stale-lock rules must not change" for this one addition). Why: GL4 takes slot 1 on every poll, so a TERM landing between the `mkdir` and the helper noting it holds the folder (looped test 16h: 1 in 50 runs) leaves an empty slot 1 that would otherwise block the Mac for ever. Checked first, read only: every outside script that takes a slot by `mkdir` writes its owner file in the same shell step (UrbanWalker's `detail-shots.sh`, `perf-run.sh`, ReelWorld's `ondemand.sh` and `run-locked-1cd.sh`, the old VT1 and SA1 job scripts); ReelBacklot only reads; no lock script was found in SR, SimMarvels or DotLift (DotLift's hand-made lock is typed by its session). `status` flags an empty slot folder like an empty drain.
+- A both-slots job that loses the race to write the drain (its `mkdir` fails) waits for the next poll and takes nothing on that poll.
+- `status` gains `drain: absent` or `drain: present (JOB, process PID, draining for N s)` after the priority line.
+- **Supersedes** D-0099's hold-slot-1-while-waiting choice and the marker, and D-0100's "a both-slots job holding slot 1 keeps it".
+
+**Why:** on 2026-12-31 a both-slots job (UrbanWalker's streaming test) held slot 1 and left it idle while DotLift held slot 2, which DotLift takes by hand with an old-style lock. D-0100's premise, that DotLift never uses the slots, was wrong. Holding a slot while waiting idles it, which is the problem the owner raised.
+
+**Alternatives:**
+- Pure all-or-nothing with no drain. Rejected after the handover PM's note: ReelWorld's both-slots jobs waited all afternoon and SR's and UrbanWalker's are queued the same way, so on a busy day they might never run.
+- Keep holding slot 1 (D-0099). Rejected: it idles a slot for the whole wait.
+- Keep a marker or any other reservation, so one-slot jobs leave a slot for the both-slots job. Rejected: it would idle a slot too.
+
+**Consequences:**
+- **Accepted cost:** before the drain starts (the first 1200 s) a both-slots job reserves nothing, so under steady one-slot traffic it may wait that long. After the drain starts, one slot can sit idle until the other job finishes; that idling lasts at most as long as the job still running. A drain written by a job that then times out is removed with it.
+- **Known gap:** scripts that take a slot without `heavy-lock.sh` ignore the drain: DotLift's hand-made slot 2 lock, and other projects' own scripts (UrbanWalker's `detail-shots.sh` `take_slot()`, ReelBacklot's, SimMarvels', SR's, ReelWorld's) that take slot 1 or 2 by folder. In Staged only `gate.sh` calls `heavy-lock.sh`.
+- A both-slots job's poll takes slot 1 for a few tens of milliseconds every 5 seconds; a one-slot job that tries slot 1 in that moment moves to slot 2 or waits one poll. Readers of slot 1's folder (ReelBacklot and others) can see it briefly held by a both-slots job that is waiting.
+- Outside readers: a search of the BigShame folder and the projects folder found no reader of `wants-slot-2` outside this script, its tests and the docs.
+
+**Verified:** `scripts/test-heavy-lock.sh` exit 0, 120 checks; seven mutations each fail the new tests (see the GL4 hand-back). `scripts/gate.sh` result: see the GL4 hand-back. Test 14e had a day-1-to-9 date bug since GL2 (an unquoted `echo $STAGED_HEAVY_LOCK_OWNER` collapsed the padded day in `ps -o lstart`); its expansion is now quoted.

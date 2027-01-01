@@ -4,25 +4,34 @@
 # same owner.json. The Mac-wide rule (owner-approved 2026-12-30, D-0099):
 #   one slot  (--slots one, the default): builds, gates, correctness tests, exports, identity renders; at a 5-minute
 #             load under 40. Takes whichever slot is free, slot 1 first.
-#   both slots (--slots both): timing-sensitive checks and big-memory jobs; at a load under 20. Takes slot 1, then
-#             slot 2, and holds slot 1 while it waits for slot 2 (so one-slot jobs can't take slot 1 from under it).
-#             While it waits it keeps a file, wants-slot-2, in slot 1's folder beside owner.json (owner.json is
-#             unchanged); a one-slot job that finds slot 1 held with that file leaves slot 2 alone and waits. The file
-#             goes with the folder when slot 1 is released or cleared as stale.
-#             Nobody ever holds slot 2 while waiting for slot 1, so there is no deadlock. Order is always 1 then 2.
+#   both slots (--slots both): timing-sensitive checks and big-memory jobs; at a load under 20. All or nothing (D-0101):
+#             on each poll it takes slot 1, tries slot 2 at once, and if slot 2 is busy gives slot 1 straight back. While
+#             it waits it holds nothing and reserves nothing, so a free slot never idles for it. The cost: under steady
+#             one-slot traffic it may never find both free and end at its timeout (exit 75). Order is always 1 then 2,
+#             so nobody holds slot 2 without slot 1. (The wants-slot-2 marker of D-0099 is retired; a leftover one in a
+#             slot 1 folder is ignored and goes with the folder.)
+# The drain (D-0101): a both-slots job that has waited longer than --drain-after seconds (default 1200; 0 = never)
+# writes /private/tmp/staged-heavy.drain, a folder with an owner.json (format staged-heavy-lock/1, made by mkdir so only
+# one job writes it). While a live drain exists no new job that goes through this script takes a slot (one-slot jobs wait and
+# say so once; another both-slots job waits too); jobs already running are never touched; the drain's owner takes both
+# slots the moment both are free. The owner removes it on every exit path (signals included). A drain whose owner is gone
+# is cleared like a stale slot (valid owner.json, pid gone or reused). A drain folder with no readable owner.json (a job
+# interrupted between its mkdir and writing the owner file) is removed, by rmdir only, once it is older than 60 s; this
+# applies to the slots too (see Limits below). The priority file beats the drain. Known gap: scripts that
+# take a slot without this script (DotLift's hand-made slot 2 lock, some other projects' own scripts) ignore the drain.
 # DotLift's priority file, /private/tmp/staged-heavy.priority (D-0100): DotLift's session writes it by hand while it has
 # heavy work running or queued, and removes it itself. While it exists, `run` takes no free slot (in either mode,
-# including a both-slots job's slot 2 while it holds slot 1): it waits, re-checking on every poll, inside the same
+# including a both-slots job's slot 1): it waits, re-checking on every poll, inside the same
 # timeout (exit 75 as ever), and prints one line saying so. A job that already holds its slots and is running is never
 # touched. This script never writes, moves or deletes the file. The file's text is opaque; if a line says `pid: N` or
 # `pid=N` and that process is gone, one warning is printed and the job keeps waiting (the file is never cleared).
 # The load figures are working rules for the person or session starting the job; this script only prints the load.
-#   heavy-lock.sh run [--job NAME] [--timeout SECONDS] [--busy-line PREFIX] [--slots one|both] -- COMMAND [ARGS...]
+#   heavy-lock.sh run [--job NAME] [--timeout SECONDS] [--busy-line PREFIX] [--slots one|both] [--drain-after SECONDS] -- COMMAND [ARGS...]
 #       waits for the slot(s), takes them, runs COMMAND with them held, always releases them, exits with COMMAND's status.
 #       Exit 75 if the slot(s) aren't free within the timeout (default 3600 seconds), which covers the whole wait.
 #   heavy-lock.sh status     prints slot 1's holder or "free" (as before), then "slot 2: free" or "slot 2: held by ...",
-#                            then "priority file: absent" or "priority file: present (first line: ...)", then the
-#                            load average. Exit 0.
+#                            then "priority file: absent" or "priority file: present (first line: ...)", then
+#                            "drain: absent" or "drain: present (...)", then the load average. Exit 0.
 #   heavy-lock.sh holder-pid prints the PID in slot 1's readable owner file (nothing if none), exactly as before the
 #                            second slot existed. Exit 0.
 #   heavy-lock.sh holder-id  the same with "pid|started" in place of the PID.
@@ -42,27 +51,34 @@
 # described as such and never cleared.
 # A command that reads the terminal gets an error at once instead
 # of stopping (TTIN and TTOU are ignored for it). The helper is never handed the terminal.
-# Limits: a signal between the mkdir and the helper noting that it holds the lock can leave an empty lock folder; it
-# has no owner file, so it is never cleared automatically. SIGKILL of the helper itself leaves its COMMAND running
+# Limits: a signal between the mkdir and the helper noting that it holds the lock can leave an empty lock folder. With no
+# owner file it can't be judged stale, so it is cleared only by the empty-folder rule (D-0101): empty and older than
+# 60 s, removed by rmdir only, for a slot or the drain; a folder holding anything is never touched by it. SIGKILL of the helper itself leaves its COMMAND running
 # without the lock; the next taker then clears the lock as stale (its owner process is gone).
-# STAGED_HEAVY_PRIORITY_PATH points the priority file elsewhere. STAGED_HEAVY_LOCK_PATH points slot 1 elsewhere, STAGED_HEAVY_LOCK_PATH_2 points slot 2 elsewhere (set but empty:
-# there is no slot 2, and --slots both is refused), and STAGED_HEAVY_LOCK_TIMEOUT sets the default timeout. Tests only.
+# Environment variables (tests only):
+#   STAGED_HEAVY_LOCK_PATH       points slot 1 elsewhere.
+#   STAGED_HEAVY_LOCK_PATH_2     points slot 2 elsewhere (set but empty: there is no slot 2, and --slots both is refused).
+#   STAGED_HEAVY_PRIORITY_PATH   points the priority file elsewhere.
+#   STAGED_HEAVY_DRAIN_PATH      points the drain elsewhere.
+#   STAGED_HEAVY_DRAIN_AFTER     sets the default drain threshold.
+#   STAGED_HEAVY_LOCK_TIMEOUT    sets the default timeout.
 # Bash (3.2 is fine) plus the system python3 (only to read the small owner file). No process-table searching.
 set -u
 export LC_ALL=C
 LOCK1="${STAGED_HEAVY_LOCK_PATH:-/private/tmp/staged-heavy.lock}"
 LOCK2="${STAGED_HEAVY_LOCK_PATH_2-/private/tmp/staged-heavy-2.lock}"
 PRIORITY="${STAGED_HEAVY_PRIORITY_PATH:-/private/tmp/staged-heavy.priority}"
+DRAIN="${STAGED_HEAVY_DRAIN_PATH:-/private/tmp/staged-heavy.drain}"
+DRAIN_AFTER="${STAGED_HEAVY_DRAIN_AFTER:-1200}"; DRAIN_MINE=0; DRAIN_SAID=0; T0=0; DRAIN_STATE=none; DRAIN_WHO=
 PRIO_SAID=0; PRIO_PID_SAID=0
 FORMAT="staged-heavy-lock/1"
-MARKER="wants-slot-2"   # a file in slot 1's folder, beside owner.json, while a both-slots job waits for slot 2
 SEP=$'\x1f'
 HELD=""         # the slots this helper holds, in the order taken: "", "1", "2" or "1 2"
 LOCK="$LOCK1"; OWNER="$LOCK/owner.json"; SLOT=1
 # use_slot N: point LOCK and OWNER (which the functions below use) at slot N.
 use_slot() {
     SLOT="$1"
-    if [ "$1" = 2 ]; then LOCK="$LOCK2"; else LOCK="$LOCK1"; fi
+    case "$1" in 2) LOCK="$LOCK2" ;; d) LOCK="$DRAIN" ;; *) LOCK="$LOCK1" ;; esac
     OWNER="$LOCK/owner.json"
 }
 
@@ -173,11 +189,18 @@ write_owner() {
 # release: let go of every slot held, slot 2 first, then slot 1.
 release() {
     local s
-    rm -f "$LOCK1.owner.$$"; [ -n "$LOCK2" ] && rm -f "$LOCK2.owner.$$"
+    rm -f "$LOCK1.owner.$$" "$DRAIN.owner.$$"; [ -n "$LOCK2" ] && rm -f "$LOCK2.owner.$$"
+    release_drain
     for s in 2 1; do
         case " $HELD " in *" $s "*) release_slot "$s" ;; esac
     done
     HELD=""
+}
+# release_drain: remove the drain if this job wrote it (and it is still ours)
+release_drain() {
+    [ "$DRAIN_MINE" = 1 ] || return 0
+    DRAIN_MINE=0
+    release_slot d
 }
 release_slot() {
     use_slot "$1"
@@ -218,6 +241,18 @@ stop_group() {
 }
 CHILD=""; SPAWNING=0; LASTBG=""
 
+# clear_empty: LOCK (already pointed at a slot or the drain) is a folder with no owner file at all. If it is empty and
+# older than 60 s, remove it by rmdir only (a folder holding anything, even a hidden temp file, is never touched) and say
+# so. Returns 0 when it is gone. The writer was interrupted between its mkdir and writing the owner file; every outside
+# script checked writes its owner file within the same shell step (D-0101).
+clear_empty() {
+    [ "$O_STATE" = nofile ] || return 1
+    [ -n "$(find "$LOCK" -maxdepth 0 -mmin +1 2>/dev/null)" ] || return 1
+    rmdir "$LOCK" 2>/dev/null || return 1
+    say "cleared an empty lock folder $LOCK left by an interrupted job (older than 60 s)"
+    return 0
+}
+
 # try_take N: take slot N if it is free (clearing a provably stale one first).
 # Returns 0 taken, 1 busy, 2 busy but it changed under a clearer (look again soon).
 try_take() {
@@ -230,6 +265,7 @@ try_take() {
             return 0
         fi
         read_owner
+        clear_empty && continue                # an empty folder left by an interrupted job: gone, take it now
         if is_stale; then
             clear_stale; rc=$?
             [ $rc -eq 0 ] && continue          # really gone: take it now
@@ -258,37 +294,82 @@ priority_notes() {
     esac
 }
 
+# drain_state: look at the drain. Sets DRAIN_STATE = none | mine | other, and DRAIN_WHO (a description) when other.
+# A drain whose owner is provably gone is cleared here, like a stale slot.
+drain_state() {
+    DRAIN_STATE=none; DRAIN_WHO=
+        local rc
+    while true; do
+        use_slot d; read_owner
+        [ "$O_STATE" = free ] && return 0
+        clear_empty && continue      # an empty drain folder older than 60 s: its writer was interrupted
+        if is_stale; then
+            clear_stale; rc=$?
+            [ $rc -eq 0 ] && continue
+        fi
+        if [ "$O_STATE" = ok ] && [ "$O_PID" = "$$" ] && [ "$O_STARTED" = "$(started_of $$)" ]; then
+            DRAIN_STATE=mine
+        else
+            DRAIN_STATE=other; DRAIN_WHO=$(describe)
+        fi
+        return 0
+    done
+}
+
+# write_drain: try to become the drain's owner (mkdir is the atomic step). Quiet when someone else got there first.
+write_drain() {
+    use_slot d
+    mkdir "$LOCK" 2>/dev/null || return 1
+    DRAIN_MINE=1
+    write_owner || { say "couldn't write the drain's owner file"; release_drain; return 1; }
+    say "waited more than ${DRAIN_AFTER} s for both slots: draining (no new job takes a slot until this one has run)"
+    return 0
+}
+
 # attempt: one pass over the slots this MODE needs. Returns 0 when everything needed is held. Sets NAP.
-# one: slot 1, else slot 2. both: slot 1 (kept while waiting), then slot 2; slot 2 is never tried without slot 1.
+# one: slot 1, else slot 2. both: slot 1, then slot 2 at once; if slot 2 is busy, slot 1 is given back (nothing is held
+# while waiting); slot 2 is never tried without slot 1.
 attempt() {
     local s r
     NAP=5
     # DotLift's priority file: no free slot is taken while it exists (slots already held are kept)
     if [ -e "$PRIORITY" ]; then priority_notes; return 1; fi
+    drain_state
+    if [ "$DRAIN_STATE" = other ]; then
+        if [ "$DRAIN_SAID" = 0 ]; then
+            say "waiting for a drain ($DRAIN_WHO): no job takes a slot while it exists"
+            DRAIN_SAID=1
+        fi
+        return 1     # one-slot jobs and other both-slots jobs wait for the drain's owner
+    fi
+    if [ "$MODE" = both ] && [ "$DRAIN_STATE" = none ] && [ "$DRAIN_AFTER" -gt 0 ] && [ $((SECONDS - T0)) -gt "$DRAIN_AFTER" ]; then
+        write_drain || return 1     # someone else's mkdir won (or no owner file): wait for the next poll
+    fi
     if [ "$MODE" = one ]; then
         for s in 1 2; do
             [ "$s" = 2 ] && [ -z "$LOCK2" ] && continue
-            # a both-slots job holds slot 1 and waits for slot 2: leave slot 2 for it
-            [ "$s" = 2 ] && [ -e "$LOCK1/$MARKER" ] && continue
             try_take "$s"; r=$?
             [ $r -eq 0 ] && return 0
             [ $r -eq 2 ] && NAP=1
         done
         return 1
     fi
-    case " $HELD " in
-        *" 1 "*) ;;
-        *) try_take 1; r=$?; [ $r -eq 2 ] && NAP=1; [ $r -eq 0 ] || return 1 ;;
-    esac
-    : > "$LOCK1/$MARKER" 2>/dev/null       # "waiting for slot 2": one-slot jobs leave slot 2 alone
-    try_take 2; r=$?; [ $r -eq 2 ] && NAP=1
-    [ $r -eq 0 ] && rm -f "$LOCK1/$MARKER"
-    [ $r -eq 0 ]
+    try_take 1; r=$?; [ $r -eq 2 ] && NAP=1; [ $r -eq 0 ] || return 1
+    try_take 2; r=$?
+    [ $r -eq 0 ] && { release_drain; return 0; }
+    [ $r -eq 2 ] && NAP=1
+    # slot 2 is busy: give slot 1 straight back and hold nothing while we wait
+    HELD=""; release_slot 1
+    return 1
 }
 
 # blockers: who is in the way, for the messages. One slot 1 holder reads as it always did.
 blockers() {
     local rest
+    if [ "$DRAIN_STATE" = other ] && [ ! -e "$PRIORITY" ]; then
+        echo "a drain ($DRAIN_WHO; $DRAIN)"
+        return
+    fi
     if [ -e "$PRIORITY" ]; then
         rest=$(slot_blockers)
         case "$rest" in "nobody"|"nobody; slot 2: nobody") rest="" ;; esac
@@ -299,12 +380,7 @@ blockers() {
 }
 slot_blockers() {
     local d1 d2
-    if [ "$MODE" = both ] && case " $HELD " in *" 1 "*) true ;; *) false ;; esac; then
-        use_slot 2; read_owner; echo "$(describe) (slot 2; this job already holds slot 1)"
-        return
-    fi
     use_slot 1; read_owner; d1=$(describe)
-    if [ -e "$LOCK1/$MARKER" ]; then d1="$d1 (a both-slots job is waiting for slot 2, which is kept for it)"; fi
     if [ -n "$LOCK2" ]; then
         use_slot 2; read_owner; d2=$(describe)
         echo "$d1; slot 2: $d2"
@@ -321,6 +397,7 @@ cmd_run() {
             --timeout) timeout_s="$2"; shift 2 ;;
             --busy-line) busy_prefix="$2"; shift 2 ;;
             --slots) MODE="$2"; shift 2 ;;
+            --drain-after) DRAIN_AFTER="$2"; shift 2 ;;
             --) shift; break ;;
             *) say "unknown option $1"; exit 2 ;;
         esac
@@ -330,7 +407,8 @@ cmd_run() {
     [ "$MODE" = both ] && [ -z "$LOCK2" ] && { say "--slots both needs a slot 2"; exit 2; }
     local t0 last_said=-1 now nap left
     case "$timeout_s" in ''|*[!0-9]*) say "bad --timeout (whole seconds)"; exit 2 ;; esac
-    t0=$SECONDS
+    case "$DRAIN_AFTER" in ''|*[!0-9]*) say "bad --drain-after (whole seconds, 0 = never)"; exit 2 ;; esac
+    t0=$SECONDS; T0=$SECONDS
     trap release EXIT
     trap 'exit 143' TERM
     trap 'exit 130' INT
@@ -376,23 +454,42 @@ cmd_run() {
     exit $?
 }
 
+# drain_age ISO8601Z: whole seconds since then ("?" if unreadable)
+drain_age() {
+    local t
+    t=$(date -ju -f %Y-%m-%dT%H:%M:%SZ "$1" +%s 2>/dev/null) || { echo "?"; return; }
+    echo $(( $(date +%s) - t ))
+}
+
 cmd_status() {
     use_slot 1; read_owner
     if [ "$O_STATE" = free ]; then echo "free"; else
         echo "held by $(describe)"
         is_stale && echo "(that process is gone: the next taker clears this lock)"
+        [ "$O_STATE" = nofile ] && echo "(no owner file: the next taker clears this folder if it is empty and older than 60 s)"
     fi
     if [ -n "$LOCK2" ]; then
         use_slot 2; read_owner
         if [ "$O_STATE" = free ]; then echo "slot 2: free"; else
             echo "slot 2: held by $(describe)"
             is_stale && echo "(slot 2: that process is gone: the next taker clears this lock)"
+            [ "$O_STATE" = nofile ] && echo "(slot 2: no owner file: the next taker clears this folder if it is empty and older than 60 s)"
         fi
     fi
     if [ -e "$PRIORITY" ]; then
         echo "priority file: present (first line: $(head -n 1 "$PRIORITY" 2>/dev/null | tr -d '[:cntrl:]' | sed 's/^ *//; s/ *$//' | cut -c1-80))"
     else
         echo "priority file: absent"
+    fi
+    use_slot d; read_owner
+    if [ "$O_STATE" = free ]; then echo "drain: absent"; else
+        if [ "$O_STATE" = ok ]; then
+            echo "drain: present ($O_JOB, process $O_PID, draining for $(drain_age "$O_SINCE") s)"
+        else
+            echo "drain: present ($(describe))"
+        fi
+        is_stale && echo "(the drain's owner is gone: the next job clears it)"
+        [ "$O_STATE" = nofile ] && echo "(the drain folder has no owner file: the next job clears it once it is older than 60 s)"
     fi
     echo "load average: $(sysctl -n vm.loadavg | tr -d '{}' | sed 's/^ *//; s/ *$//')"
     exit 0
@@ -428,5 +525,5 @@ case "$sub" in
     status) cmd_status ;;
     holder-pid) cmd_holder_pid "$@" ;;
     holder-id) cmd_holder_id "$@" ;;
-    *) echo "usage: heavy-lock.sh run [--job NAME] [--timeout SECONDS] [--busy-line PREFIX] [--slots one|both] -- COMMAND... | status | holder-pid [--slot N|--all] | holder-id [--slot N|--all]" >&2; exit 2 ;;
+    *) echo "usage: heavy-lock.sh run [--job NAME] [--timeout SECONDS] [--busy-line PREFIX] [--slots one|both] [--drain-after SECONDS] -- COMMAND... | status | holder-pid [--slot N|--all] | holder-id [--slot N|--all]" >&2; exit 2 ;;
 esac

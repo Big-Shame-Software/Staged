@@ -6,6 +6,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 H="${HEAVY_LOCK_SCRIPT:-$ROOT/scripts/heavy-lock.sh}"
 T="$(mktemp -d "${TMPDIR:-/tmp}/heavylock-test.XXXXXX")"
 export STAGED_HEAVY_LOCK_PATH="$T/lock"
+export STAGED_HEAVY_DRAIN_PATH="$T/drain"   # never the real drain; absent unless a check makes it
 export STAGED_HEAVY_PRIORITY_PATH="$T/priority"   # never the real priority file; absent unless a check makes it
 export STAGED_HEAVY_LOCK_PATH_2=""   # checks 1-13 are the one-slot tests: no slot 2. Section 14 gives it a path.
 cleanup() {
@@ -286,17 +287,22 @@ t0=$(now); "$H" run --job both --slots both --timeout 3 -- sh -c "echo RAN > '$T
 el=$(python3 -I -c "print(round($t1-$t0,1))")
 check "14d1 both-slots, slot 1 held: waits ($el s), exit 75, never ran, slot 2 untouched, slot 1 kept" "[ $code -eq 75 ] && [ ! -e '$T/ran14' ] && [ ! -e '$L2' ] && grep -q s1 '$L/owner.json' && python3 -I -c 'import sys; sys.exit(0 if float(sys.argv[1]) >= 2.5 else 1)' $el"
 rm -r "$L"
-# slot 2 held: it takes slot 1 and holds it while it waits (checked from outside during the wait)
+# slot 2 held (GL4, D-0101): the owner's test. A both-slots job holds NOTHING while it waits: slot 1 stays free, sampled
+# several times during the wait (a poll's brief take-and-give-back of slot 1 is sampled at 0.1 s steps, so most samples
+# see it absent; a held slot 1 for the whole wait, as before GL4, fails the "most samples" part)
 live2 "$L2" s2
-"$H" run --job both --slots both --timeout 6 -- sh -c "echo RAN > '$T/ran14'" 2>"$T/e14d2" & B=$!
-waitfor "[ -f '$L/owner.json' ]"
+"$H" run --job both --slots both --timeout 12 -- sh -c "echo RAN > '$T/ran14'" 2>"$T/e14d2" & B=$!
 sleep 1
-check "14d2 both-slots, slot 2 held: holds slot 1 while it waits, command not run" "grep -q '\"job\": \"both\"' '$L/owner.json' && grep -q s2 '$L2/owner.json' && [ ! -e '$T/ran14' ] && grep -q 'slot 2; this job already holds slot 1' '$T/e14d2'"
-# a one-slot job can't get in meanwhile: slot 1 is held by the both-job, slot 2 by s2
-"$H" run --job intruder --timeout 2 -- true 2>/dev/null; code=$?
-check "14d2b a one-slot job waits meanwhile (exit 75)" "[ $code -eq 75 ]"
+seen_absent=0; seen_total=0
+for i in 1 2 3 4 5 6 7 8 9 10; do
+    seen_total=$((seen_total+1)); [ ! -e "$L" ] && seen_absent=$((seen_absent+1)); sleep 0.3
+done
+check "14d2 both-slots, slot 2 held: slot 1 stays free during the wait ($seen_absent of $seen_total samples absent), command not run, slot 2's holder kept" "[ $seen_absent -ge 9 ] && [ ! -e '$T/ran14' ] && grep -q s2 '$L2/owner.json'"
+# a one-slot job takes slot 1 at once during the wait
+out=$("$H" run --job intruder --timeout 3 -- sh -c "echo took1" 2>/dev/null); code=$?
+check "14d2b a one-slot job takes slot 1 at once while the both-slots job waits" "[ $code -eq 0 ] && [ '$out' = took1 ]"
 wait $B; code=$?
-check "14d2c the both-slots job gave up with 75 and released slot 1; slot 2's holder kept" "[ $code -eq 75 ] && [ ! -e '$L' ] && [ ! -e '$T/ran14' ] && grep -q s2 '$L2/owner.json'"
+check "14d2c the both-slots job gave up with 75, holding nothing; slot 2's holder kept" "[ $code -eq 75 ] && [ ! -e '$L' ] && [ ! -e '$T/ran14' ] && grep -q s2 '$L2/owner.json'"
 rm -r "$L2"
 # both held
 live2 "$L" s1; live2 "$L2" s2
@@ -304,7 +310,7 @@ live2 "$L" s1; live2 "$L2" s2
 check "14d3 both-slots, both held: exit 75, never ran, both holders kept" "[ $code -eq 75 ] && [ ! -e '$T/ran14' ] && grep -q s1 '$L/owner.json' && grep -q s2 '$L2/owner.json'"
 rm -r "$L" "$L2"
 # 14e both-slots with both free takes both (same pid and started in each, as the child sees them) and releases both
-out=$("$H" run --job both --slots both -- sh -c "echo \$STAGED_HEAVY_LOCK_OWNER; '$H' holder-id --slot 1; '$H' holder-id --slot 2; '$H' holder-id --all; grep -c staged-heavy-lock/1 '$L/owner.json' '$L2/owner.json'" 2>&1); code=$?
+out=$("$H" run --job both --slots both -- sh -c "echo \"\$STAGED_HEAVY_LOCK_OWNER\"; '$H' holder-id --slot 1; '$H' holder-id --slot 2; '$H' holder-id --all; grep -c staged-heavy-lock/1 '$L/owner.json' '$L2/owner.json'" 2>&1); code=$?
 mine=$(printf '%s\n' "$out" | sed -n 1p)
 check "14e both-slots takes both: env owner = slot 1's id = slot 2's id; releases both" "[ $code -eq 0 ] && [ \"\$(printf '%s\n' \"\$out\" | sed -n 2p)\" = \"\$mine\" ] && [ \"\$(printf '%s\n' \"\$out\" | sed -n 3p)\" = \"\$mine\" ] && [ \"\$(printf '%s\n' \"\$out\" | sed -n 4p)\" = \"\$mine\" ] && [ \"\$(printf '%s\n' \"\$out\" | sed -n 5p)\" = \"slot 2: \$mine\" ] && [ ! -e '$L' ] && [ ! -e '$L2' ]"
 # on failure
@@ -325,8 +331,8 @@ live2 "$L2" s2
 set -m
 "$H" run --job both --slots both --timeout 30 -- true 2>/dev/null & G=$!
 set +m
-waitfor "[ -f '$L/owner.json' ]"; kill -TERM $G; wait $G; code=$?
-check "14h both-slots, TERM while waiting for slot 2: exit 143, slot 1 released, slot 2's holder kept" "[ $code -eq 143 ] && [ ! -e '$L' ] && grep -q s2 '$L2/owner.json'"
+sleep 1; kill -TERM $G; wait $G; code=$?
+check "14h both-slots, TERM while waiting for slot 2: exit 143, slot 1 not held, slot 2's holder kept" "[ $code -eq 143 ] && [ ! -e '$L' ] && grep -q s2 '$L2/owner.json'"
 rm -r "$L2"
 # 14i order: a both-slots job never holds slot 2 without slot 1. Sample while it waits for a held slot 1, and
 # while a one-slot job holds slot 1 and the both-job queues behind it.
@@ -334,6 +340,16 @@ live2 "$L" s1
 "$H" run --job both --slots both --timeout 3 -- true 2>/dev/null & B=$!
 viol=0; for i in 1 2 3 4 5 6 7 8; do sleep 0.3; [ -e "$L2" ] && viol=1; done; wait $B
 check "14i both-slots waiting on slot 1 never touched slot 2" "[ $viol -eq 0 ]"
+rm -r "$L"
+# 14i2 (GL4) the same, sampled tightly: a sampler already spinning when the both-slots job starts sees slot 2's folder
+# at no moment while slot 1 is held by someone else (a job that takes slot 2 first and gives it back would show)
+live2 "$L" s1
+rm -f "$T/hit14i2" "$T/stop14i2"
+( while [ ! -e "$T/stop14i2" ]; do [ -e "$L2" ] && : > "$T/hit14i2"; sleep 0.002; done ) & SP=$!
+sleep 0.2
+"$H" run --job both --slots both --timeout 2 -- true 2>/dev/null; code=$?
+: > "$T/stop14i2"; wait $SP
+check "14i2 slot 1 held by another, slot 2 free: the both-slots job's one attempt never touched slot 2 (exit $code)" "[ $code -eq 75 ] && [ ! -e '$T/hit14i2' ] && [ ! -e '$L2' ]"
 rm -r "$L"
 # sampling a real take: slot 1's folder exists whenever slot 2's does
 "$H" run --job both --slots both -- sh -c 'sleep 1' & B=$!
@@ -343,12 +359,12 @@ while kill -0 $B 2>/dev/null && [ $n -lt 60 ]; do
     sleep 0.05; n=$((n+1))
 done; wait $B
 check "14j sampled while it ran: slot 2 held ($seen2) only ever alongside slot 1" "[ $seen2 -eq 1 ] && [ $viol -eq 0 ]"
-# 14k both-slots takes slot 1 when a one-slot job is done with it; waits for a one-slot job on slot 2 then proceeds
+# 14k slot 2 is released mid-wait: the both-slots job then takes both and runs
 live2 "$L2" s2
 "$H" run --job both --slots both --timeout 20 -- sh -c "echo RAN > '$T/ran14k'" 2>/dev/null & B=$!
-waitfor "[ -f '$L/owner.json' ]"; sleep 0.5; rm -r "$L2"
+sleep 1; [ ! -e "$T/ran14k" ] && rm -r "$L2"
 wait $B; code=$?
-check "14k both-slots waited for slot 2, then ran with both and released both" "[ $code -eq 0 ] && [ -f '$T/ran14k' ] && [ ! -e '$L' ] && [ ! -e '$L2' ]"
+check "14k slot 2 released mid-wait: the both-slots job took both, ran, released both" "[ $code -eq 0 ] && [ -f '$T/ran14k' ] && [ ! -e '$L' ] && [ ! -e '$L2' ]"
 # 14l status, holder-pid, holder-id report both slots; slot 1 as before
 live2 "$L" s1; live2 "$L2" s2
 check "14l status: slot 1 line as before, then slot 2, then load" "'$H' status | sed -n 1p | grep -q '^held by s1, process $$' && '$H' status | grep -q '^slot 2: held by s2, process $$' && '$H' status | tail -1 | grep -q '^load average'"
@@ -363,33 +379,32 @@ rm -r "$L"
 "$H" holder-pid > "$T/got-pid"; "$H" holder-id > "$T/got-id"
 check "14o slot 1 free, slot 2 held: default holder-pid and holder-id print nothing; status says slot 1 free; --all shows slot 2" "[ ! -s '$T/got-pid' ] && [ ! -s '$T/got-id' ] && [ \"\$('$H' status | sed -n 1p)\" = free ] && [ \"\$('$H' holder-pid --all)\" = 'slot 2: $$' ] && [ -z \"\$('$H' holder-id --slot 1)\" ]"
 rm -r "$L2"
-# 14o2 the marker: a both-slots job holding slot 1 and waiting for slot 2 keeps wants-slot-2 in slot 1's folder; a
-# one-slot job then leaves a free slot 2 alone. (Here slot 2 is held by s2 while the both-job waits; it is then freed
-# by hand and a one-slot job races the both-job: the one-slot job must not take it.)
+# 14o2 no reservation (GL4, D-0101): while a both-slots job waits for slot 2 it writes no wants-slot-2 marker and holds
+# no slot, so a one-slot job takes slot 1 or slot 2 as it would anyway. Slot 2 held by s2, the both-job waiting:
 live2 "$L2" s2
 "$H" run --job both --slots both --timeout 20 -- sh -c "sleep 2" 2>/dev/null & B=$!
-waitfor "[ -f '$L/wants-slot-2' ]"
-check "14o2 both-slots waiting for slot 2: marker beside owner.json, owner.json unchanged format" "[ -f '$L/wants-slot-2' ] && [ -f '$L/owner.json' ] && grep -q 'staged-heavy-lock/1' '$L/owner.json'"
-# freeze the both-job (STOP) so slot 2 can be freed with the marker still present, then see what a one-slot job does
-kill -STOP $B; rm -r "$L2"
-"$H" run --job intruder --timeout 3 -- sh -c "echo RAN > '$T/ran14o'" 2>"$T/e14o"; code=$?
-check "14o3 marker present, slot 2 free: a one-slot job waits and gives up (exit 75), does not take slot 2" "[ $code -eq 75 ] && [ ! -e '$T/ran14o' ] && [ ! -e '$L2' ] && grep -q 'kept for it' '$T/e14o'"
-kill -CONT $B; wait $B; code=$?
-check "14o4 the both-slots job then takes slot 2, runs, releases both; marker gone with the folder" "[ $code -eq 0 ] && [ ! -e '$L' ] && [ ! -e '$L2' ]"
-# marker absent: a one-slot job takes slot 2 (this is 14a again, with a plain held slot 1 and no marker)
+marker=no; for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do [ -e "$L/wants-slot-2" ] && marker=yes; sleep 0.1; done
+check "14o2 both-slots waiting for slot 2: no wants-slot-2 marker is ever written (marker=$marker)" "[ $marker = no ]"
+# the both-job waits with nothing held; a one-slot job holding slot 1 then slot 2 freed: the one-slot job may take slot 2
+live2 "$L" s1; rm -r "$L2"
+out=$("$H" run --job one --timeout 5 -- sh -c "echo took2" 2>/dev/null); code=$?
+check "14o3 slot 2 free while a both-slots job waits (slot 1 held by s1): a one-slot job takes slot 2, no reservation" "[ $code -eq 0 ] && [ '$out' = took2 ]"
+kill -TERM $B 2>/dev/null; wait $B 2>/dev/null
+rm -rf "$L" "$L2"
+# 14o5 the one-slot job with slot 1 held and slot 2 free takes slot 2 (as 14a)
 live2 "$L" s1
 out=$("$H" run --job one --timeout 5 -- sh -c "echo took2" 2>/dev/null); code=$?
-check "14o5 no marker, slot 1 held, slot 2 free: a one-slot job takes slot 2" "[ $code -eq 0 ] && [ '$out' = took2 ]"
+check "14o5 slot 1 held, slot 2 free: a one-slot job takes slot 2" "[ $code -eq 0 ] && [ '$out' = took2 ]"
 rm -rf "$L" "$L2"
-# the marker doesn't outlive the both-job: TERM while waiting, and a stale slot 1 cleared
+# 14o6 TERM while waiting leaves nothing behind (slot 1 not held, no marker)
 live2 "$L2" s2
 set -m; "$H" run --job both --slots both --timeout 30 -- true 2>/dev/null & G=$!; set +m
-waitfor "[ -f '$L/wants-slot-2' ]"; kill -TERM $G; wait $G
-check "14o6 TERM while waiting: marker and slot 1 gone" "[ ! -e '$L' ]"
+sleep 1; kill -TERM $G; wait $G
+check "14o6 TERM while waiting: nothing of the both-job left (no slot 1, no marker)" "[ ! -e '$L' ]"
 rm -r "$L2"
 mkdir "$L"; printf '{"job": "gone", "pid": 999999, "since": "2020-01-01T00:00:00Z", "started": "Mon Jan  1 00:00:00 2001", "dir": "x", "format": "staged-heavy-lock/1"}\n' > "$L/owner.json"; : > "$L/wants-slot-2"
 "$H" run --job one -- sh -c "[ ! -e '$L/wants-slot-2' ] && echo ok" 2>/dev/null > "$T/o14o7"
-check "14o7 a stale slot 1 with a marker is cleared with its marker; the next job takes slot 1" "[ \"\$(cat '$T/o14o7')\" = ok ] && [ ! -e '$L' ]"
+check "14o7 a leftover marker from an old run is ignored: a stale slot 1 with one is cleared with it; the next job takes slot 1" "[ \"\$(cat '$T/o14o7')\" = ok ] && [ ! -e '$L' ]"
 # 14p a stale slot 2 is cleared like a stale slot 1; a both-slots job takes it
 mkdir "$L2"; printf '{"job": "gone", "pid": 999999, "since": "2020-01-01T00:00:00Z", "started": "Mon Jan  1 00:00:00 2001", "dir": "x", "format": "staged-heavy-lock/1"}\n' > "$L2/owner.json"
 "$H" run --job both --slots both -- true 2>"$T/e14p"; code=$?
@@ -435,16 +450,14 @@ held_during=no; [ -f "$L/owner.json" ] && held_during=yes
 wait $B; code=$?
 check "15d holder when the file appears: kept its slot ($held_during), finished (exit 0), released, file kept" "[ $held_during = yes ] && [ $code -eq 0 ] && [ -f '$T/done15d' ] && [ ! -e '$L' ] && [ -f '$P' ]"
 rm -f "$P"
-# 15e a both-slots job holding slot 1 takes no free slot 2 while the file exists
-live2 "$L2" s2
+# 15e (GL4) with the priority file present a both-slots job takes neither slot: slot 1 free stays free, slot 2 free stays free
+printf 'dotlift\n' > "$P"
 "$H" run --job prio --slots both --timeout 40 -- sh -c "echo RAN > '$T/ran15e'" 2>/dev/null & B=$!
-waitfor "[ -f '$L/wants-slot-2' ]"
-printf 'dotlift\n' > "$P"; rm -r "$L2"
-sleep 7
+viol=0; for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do [ -e "$L" ] && viol=1; [ -e "$L2" ] && viol=1; sleep 0.3; done
 still=no; kill -0 $B 2>/dev/null && still=yes
-check "15e both-slots holding slot 1, slot 2 freed, file present: slot 2 not taken (running=$still), slot 1 kept" "[ $still = yes ] && [ ! -e '$L2' ] && [ -f '$L/owner.json' ] && [ ! -e '$T/ran15e' ]"
+check "15e both-slots, file present, both free: takes neither (running=$still, held-seen=$viol), file kept" "[ $still = yes ] && [ $viol -eq 0 ] && [ ! -e '$T/ran15e' ] && [ -f '$P' ]"
 rm -f "$P"; wait $B; code=$?
-check "15e2 file removed: the both-slots job takes slot 2, runs, releases both" "[ $code -eq 0 ] && [ -f '$T/ran15e' ] && [ ! -e '$L' ] && [ ! -e '$L2' ]"
+check "15e2 file removed: the both-slots job takes both, runs, releases both" "[ $code -eq 0 ] && [ -f '$T/ran15e' ] && [ ! -e '$L' ] && [ ! -e '$L2' ]"
 # 15f stale pid in the file (pid: and pid= forms): warning once naming the pid, still waits, exit 75, file never cleared
 for body in 'pid: 999999' 'dotlift pid=999999 queued'; do
     printf '%s\nline two\n' "$body" > "$P"; cp "$P" "$T/p.before"
@@ -471,6 +484,113 @@ rm -rf "$L"
 PATH="$F/bin:$PATH" STAGED_HEAVY_LOCK_TIMEOUT=2 "$F/scripts/gate.sh" > "$T/o15j" 2>&1; code=$?
 check "15j the gate itself waits behind the file: BUSY naming it, exit 75, no slot taken" "[ $code -eq 75 ] && grep -q 'gate: BUSY (held by DotLift' '$T/o15j' && [ ! -e '$L' ] && [ ! -e '$L2' ]"
 rm -f "$P"
+
+# 16 the drain (GL4, D-0101): a both-slots job that waited longer than --drain-after writes a drain; temporary paths only
+D="$STAGED_HEAVY_DRAIN_PATH"; rm -rf "$L" "$L2" "$D"
+# 16a-d: a one-slot runner holds slot 1 (9 s); a both-job (drain after 2 s) waits; polls come every 5 s
+"$H" run --job runner -- sleep 9 2>/dev/null & R=$!
+waitfor "[ -f '$L/owner.json' ]"
+"$H" run --job dr1 --slots both --drain-after 2 --timeout 40 -- sh -c "echo RAN > '$T/ran16'" 2>"$T/e16" & B=$!
+sleep 1.5
+check "16a before the threshold no drain exists" "[ ! -e '$D' ]"
+waitfor "[ -f '$D/owner.json' ]"
+check "16b after the threshold the drain exists: owner.json in staged-heavy-lock/1, job dr1" "grep -q 'staged-heavy-lock/1' '$D/owner.json' && grep -q '\"job\": \"dr1\"' '$D/owner.json'"
+"$H" run --job intruder --timeout 2 -- sh -c "echo RAN > '$T/ran16i'" 2>"$T/e16i"; code=$?
+check "16c live drain, slot 2 free: a new one-slot job takes no slot (exit 75), says it waits for a drain naming dr1" "[ $code -eq 75 ] && [ ! -e '$T/ran16i' ] && [ ! -e '$L2' ] && grep -q 'waiting for a drain' '$T/e16i' && grep -q 'dr1' '$T/e16i'"
+"$H" run --job dr2 --slots both --drain-after 1 --timeout 2 -- true 2>/dev/null; code=$?
+check "16d a second both-slots job writes no second drain (exit 75); the first drain is still dr1's" "[ $code -eq 75 ] && grep -q '\"job\": \"dr1\"' '$D/owner.json'"
+check "16d2 status shows the drain with its job" "'$H' status | grep -q '^drain: present (dr1, process '"
+wait $R; wait $B; code=$?
+check "16e the running job finished untouched; the drain's owner then took both, ran, released; the drain is gone" "[ $code -eq 0 ] && [ -f '$T/ran16' ] && [ ! -e '$D' ] && [ ! -e '$L' ] && [ ! -e '$L2' ]"
+check "16e2 status: drain absent" "'$H' status | grep -qx 'drain: absent'"
+# 16f removed on timeout
+live2 "$L2" s2
+"$H" run --job dr3 --slots both --drain-after 1 --timeout 7 -- true 2>/dev/null; code=$?
+check "16f timeout (exit 75): the drain it wrote is gone, slot 1 free, slot 2's holder kept" "[ $code -eq 75 ] && [ ! -e '$D' ] && [ ! -e '$L' ] && grep -q s2 '$L2/owner.json'"
+# 16g removed on failure of the command (slot 2 freed mid-wait, then the command fails)
+"$H" run --job dr4 --slots both --drain-after 1 --timeout 30 -- sh -c 'exit 9' 2>/dev/null & B=$!
+waitfor "[ -f '$D/owner.json' ]"; rm -r "$L2"
+wait $B; code=$?
+check "16g command fails after the drain: exit 9, drain gone, both slots gone" "[ $code -eq 9 ] && [ ! -e '$D' ] && [ ! -e '$L' ] && [ ! -e '$L2' ]"
+# 16h removed on a signal while waiting
+live2 "$L2" s2
+set -m; "$H" run --job dr5 --slots both --drain-after 1 --timeout 60 -- true 2>/dev/null & G=$!; set +m
+waitfor "[ -f '$D/owner.json' ]"; kill -TERM $G; wait $G; code=$?
+# Exit 143 and the drain gone are strict. Slot 1 may be absent, or left behind by the TERM landing inside a poll's brief
+# take-and-give-back of slot 1: holding dr5's (now dead) owner, or empty (the documented mkdir-before-HELD window). Either
+# leftover must be cleared by the next job (stale owner; empty and older than 60 s), which then runs. Anything else fails.
+s1=absent; [ -d "$L" ] && { if [ -f "$L/owner.json" ]; then s1="owner $(grep -o '"job": "[^"]*"' "$L/owner.json" | head -n 1)"; elif [ -z "$(ls -A "$L")" ]; then s1=empty; else s1="other content: $(ls -A "$L" | tr '\n' ' ')"; fi; }
+d16=gone; [ -e "$D" ] && d16=present
+check "16h TERM while the drain exists: exit 143, drain gone (code=$code, drain=$d16, slot 1=$s1)" "[ $code -eq 143 ] && [ ! -e '$D' ] && case '$s1' in absent|empty|'owner \"job\": \"dr5\"') true ;; *) false ;; esac"
+if [ "$s1" = empty ]; then touch -t "$(date -v-2M +%Y%m%d%H%M)" "$L"; fi
+if [ "$s1" != absent ]; then
+    out=$("$H" run --job after16h --timeout 10 -- echo ran 2>/dev/null); cc=$?
+    check "16h2 the leftover slot 1 ($s1) is cleared by the next job, which runs" "[ $cc -eq 0 ] && [ '$out' = ran ] && [ ! -e '$L' ]"
+fi
+rm -rf "$L"    # slot 2's holder (s2) stays for 16i
+# 16i the priority file beats the drain: the drain's owner takes nothing; the drain stays; then it runs when the file goes
+"$H" run --job dr6 --slots both --drain-after 1 --timeout 60 -- sh -c "echo RAN > '$T/ran16p'" 2>/dev/null & B=$!
+waitfor "[ -f '$D/owner.json' ]"; printf 'dotlift\n' > "$P"; rm -r "$L2"
+sleep 7
+still=no; kill -0 $B 2>/dev/null && still=yes
+check "16i priority file present, slots free: the drain's owner takes nothing (running=$still), drain kept" "[ $still = yes ] && [ ! -e '$L' ] && [ ! -e '$L2' ] && [ -f '$D/owner.json' ] && [ ! -e '$T/ran16p' ]"
+rm -f "$P"; wait $B; code=$?
+check "16i2 file gone: it takes both, runs, drain gone" "[ $code -eq 0 ] && [ -f '$T/ran16p' ] && [ ! -e '$D' ]"
+# 16j a drain whose owner is gone is cleared by the next job
+mkdir "$D"; printf '{"job": "gone", "pid": 999999, "since": "2020-01-01T00:00:00Z", "started": "Mon Jan  1 00:00:00 2001", "dir": "x", "format": "staged-heavy-lock/1"}\n' > "$D/owner.json"
+"$H" run --job one -- echo ok 2>"$T/e16j" >"$T/o16j"; code=$?
+check "16j a drain with a dead owner is cleared (named in the message) and the one-slot job runs" "[ $code -eq 0 ] && [ \"\$(cat '$T/o16j')\" = ok ] && grep -q 'cleared a stale lock left by gone, process 999999' '$T/e16j' && [ ! -e '$D' ]"
+# 16k --drain-after 0 never writes a drain
+live2 "$L2" s2
+"$H" run --job dr7 --slots both --drain-after 0 --timeout 8 -- true 2>/dev/null & B=$!
+seen=no; for i in $(seq 1 30); do [ -e "$D" ] && seen=yes; sleep 0.3; done
+wait $B; code=$?
+check "16k --drain-after 0: no drain ever written (seen=$seen), exit 75" "[ $seen = no ] && [ $code -eq 75 ]"
+rm -r "$L2"
+# 16n a drain owned by another job, both slots free: a both-slots job takes neither (sampled, as 15e does)
+live2 "$D" other
+"$H" run --job dr8 --slots both --timeout 6 -- sh -c "echo RAN > '$T/ran16n'" 2>/dev/null & B=$!
+viol=0; for i in $(seq 1 18); do [ -e "$L" ] && viol=1; [ -e "$L2" ] && viol=1; sleep 0.3; done
+wait $B; code=$?
+check "16n drain owned by another, both slots free: both-slots job takes neither (held-seen=$viol), exit 75, drain kept" "[ $viol -eq 0 ] && [ $code -eq 75 ] && [ ! -e '$T/ran16n' ] && grep -q other '$D/owner.json'"
+rm -r "$D"
+# 16o an empty drain folder (writer interrupted before owner.json): fresh one still blocks; one older than 60 s is cleared
+mkdir "$D"
+"$H" run --job one --timeout 3 -- true 2>/dev/null; code=$?
+check "16o fresh empty drain folder still blocks (exit 75), not removed" "[ $code -eq 75 ] && [ -d '$D' ]"
+check "16o2 status flags the empty drain folder" "'$H' status | grep -q 'drain folder has no owner file'"
+touch -t "$(date -v-2M +%Y%m%d%H%M)" "$D"
+"$H" run --job one -- echo ok 2>"$T/e16o" >"$T/o16o"; code=$?
+check "16o3 empty drain folder 2 minutes old: cleared (named), the one-slot job runs" "[ $code -eq 0 ] && [ \"\$(cat '$T/o16o')\" = ok ] && grep -q 'cleared an empty lock folder' '$T/e16o' && [ ! -e '$D' ]"
+# a non-empty folder without owner.json is never removed (rmdir only)
+mkdir "$D"; : > "$D/stray"; touch -t "$(date -v-2M +%Y%m%d%H%M)" "$D"
+"$H" run --job one --timeout 2 -- true 2>/dev/null; code=$?
+check "16o4 old drain folder holding a stray file is not removed (rmdir only), still blocks" "[ $code -eq 75 ] && [ -e '$D/stray' ]"
+rm -r "$D"
+# 16p the same empty-folder rule for the slots (slot 1 and slot 2): an empty folder older than 60 s is cleared by rmdir and
+# the job runs; a fresh one blocks; an old one holding anything is never removed. (Slot 1 is checked first, then slot 2
+# with slot 1 held by a live owner so the one-slot job must use slot 2.)
+old16() { touch -t "$(date -v-2M +%Y%m%d%H%M)" "$1"; }
+for slot in 1 2; do
+    if [ $slot = 1 ]; then X="$L"; live2 "$L2" s2; else X="$L2"; live2 "$L" s1; fi   # the other slot is held
+    mkdir "$X"
+    "$H" run --job one --timeout 3 -- true 2>/dev/null; code=$?
+    check "16p$slot fresh empty slot $slot folder blocks (exit 75), not removed" "[ $code -eq 75 ] && [ -d '$X' ]"
+    check "16p${slot}b status flags the empty slot $slot folder" "'$H' status | grep -q 'no owner file: the next taker clears this folder'"
+    old16 "$X"
+    out=$("$H" run --job one -- sh -c "[ -f '$X/owner.json' ] && echo took$slot" 2>"$T/e16p$slot"); code=$?
+    check "16p${slot}c empty slot $slot folder 2 minutes old: cleared (named), the one-slot job takes slot $slot and runs" "[ $code -eq 0 ] && [ '$out' = took$slot ] && grep -q 'cleared an empty lock folder' '$T/e16p$slot' && [ ! -e '$X' ]"
+    mkdir "$X"; : > "$X/.stray"; old16 "$X"
+    "$H" run --job one --timeout 2 -- true 2>/dev/null; code=$?
+    check "16p${slot}d old slot $slot folder holding a stray file is never removed, still blocks" "[ $code -eq 75 ] && [ -e '$X/.stray' ]"
+    rm -rf "$L" "$L2"
+done
+# 16l a live drain by someone else shows in status; usage error
+live2 "$D" other
+check "16l status: drain present with job and age" "'$H' status | grep -Eq '^drain: present \(other, process $$, draining for [0-9?]+ s\)'"
+rm -r "$D"
+"$H" run --drain-after x -- true 2>/dev/null; code=$?
+check "16m bad --drain-after refused (exit 2)" "[ $code -eq 2 ]"
 
 # 6 no process-table searching
 check "6 no pgrep or ps|grep" "! grep -nE 'pgrep|ps .*\\| *grep' '$ROOT/scripts/heavy-lock.sh' '$ROOT/scripts/gate.sh'"

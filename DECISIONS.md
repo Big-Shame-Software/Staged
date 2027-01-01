@@ -2651,3 +2651,38 @@ Made by: lead (this session, Sonnet) from the PM's brief GL4
 - Outside readers: a search of the BigShame folder and the projects folder found no reader of `wants-slot-2` outside this script, its tests and the docs.
 
 **Verified:** `scripts/test-heavy-lock.sh` exit 0, 120 checks; seven mutations each fail the new tests (see the GL4 hand-back). `scripts/gate.sh` result: see the GL4 hand-back. Test 14e had a day-1-to-9 date bug since GL2 (an unquoted `echo $STAGED_HEAVY_LOCK_OWNER` collapsed the padded day in `ps -o lstart`); its expansion is now quoted.
+
+## D-0102 — A pack's stock drawing may differ from the installed copy by `seats` alone (PK2)
+
+Date: 2027-01-01
+Status: Implemented
+Approval: The rule: User-approved (2026-12-29, the owner's PK1 answers, HouseStyle `staged/PK1-PROPOSAL.md`). The comparison and the replace: Agent-selected, not user-approved
+Made by: the rule, the owner; the way it is built, lead (Staged worker, brief PK2)
+
+**Decision:**
+- **The rule (owner).** A stock id (`stock/…` or `house/…`) already installed, with a pack copy that differs by hash:
+  - the pack's copy has `seats` and the installed one has none: the pack's copy **replaces** the installed one;
+  - the installed copy has `seats` and the pack's has none: the installed copy is **kept** and the pack installs;
+  - anything else is refused with the message D-0042 always gave, and nothing is copied (both have `seats` but different, a difference outside `seats`, any other added block).
+- **The comparison (agent).** `ReelPack.stockRelation` parses both recipes, removes the top-level `seats` key from each and compares what is left as JSON values, not bytes, with a recursive comparison (`sameJSON`): `true` and `false` are kept apart from 1 and 0 (Foundation's `isEqual` doesn't), numbers compare by value so 50 equals 50.0 (the PM's choice, agent-selected), and strings, null, arrays (in order) and objects (by key) compare exactly. A `seats` that is null or an empty array or object counts as absent on both sides; no real recipe has one, and `HouseRecipe` refuses an empty `seats` anyway. `seats` is one top-level key in every recipe that has it (checked on HouseStyle's export), so the comparison is well defined. The additive list is one constant, `ReelPack.additiveStockBlocks = ["seats"]`; nothing reads it from a pack or from the format.
+- **Where it applies (agent).** The pack pre-check (`ReelPack.check`, which takes the installed recipe as a new optional closure), the merge (`PackStore.merge`, which also runs for the startup merge of bundled packs and `rebuildFromPacks`), and `StageRender --check --root`. A bundled pack no longer lands in `bundledProblems` because the store holds a plain copy.
+- **The replace (agent).** It happens inside the merge's work folder, in the new `Catalogue` that is swapped in with the same atomic rename as any merge. The recipe file and the index hash are the pack's; the holders list is kept. The index and `catalogue.json` formats are unchanged; no new field.
+- **A plain pack's own reels keep its own copy.** When the installed copy is richer and a plain pack installs, the pack's reels still resolve its own plain copy first (FORMAT-2 13.3), so that pack's chairs have no seats; the shared `Catalogue/` copy, used by other packs and the owner's reels, stays seated. That is consistent with D-0042: the plain pack's pictures don't change.
+- **D-0042 has one exception.** "A stock drawing never changes under a reel that uses it" now holds for every block except `seats`, which only adds places to sit and moves nothing already drawn.
+
+**Why:** 1.1.0 bundled the seated kitchen chair (D-0090), so Ethan Frome version 3, with the plain chair, was refused. The owner chose to let an added `seats` block through rather than give every such change a new id.
+
+**Alternatives:** a version on stock drawings (PK1's rule B: format change, and one pack's edit could change another's pictures); renaming changed stock (PK1's rule A, still the rule for everything but `seats`).
+
+**Consequences:**
+- Get More Reels and the published pack list are unchanged: no pack list was made or uploaded.
+- FORMAT-2 §13.3 (HouseStyle's) needs one sentence, reported to the PM.
+- An installed pack's own `catalogue/` copy of a replaced drawing is not rewritten; the shared `Catalogue/` copy is the one that changes, and a pack's own copy is still read first for that pack's reels.
+
+**Verified:**
+- `PackSeatsTests` (12 tests) on planted temporary stores: replace (file byte-equal to the pack's, index hash the pack's), keep-richer (same bytes and hash, pack installs), a change outside `seats` refused with today's exact message and the folder listing unchanged, both `seats` different refused, an added `foo` refused, both orders of a bundled pack meeting an installed one, the pre-check with and without the installed recipe, and a pack with the plain kitchen chair installing on a store holding the bundled seated chair.
+- The plain chair in that test is the bundled Street Scene's chair with `seats` removed, and that equals HouseStyle's kitchen chair from git history before SEAT-H (its `source` block aside). No Ethan Frome 3 download was available or fetched.
+- After review: `PackSeatsTests` is 20 tests (true vs 1, false vs 0, 50 vs 50.0, a nested array change, null and empty `seats`, holders kept on a replace and added on a keep, a mixed pack where one drawing adds seats and another really clashes is refused whole with the folder byte-identical and `.work` empty, and the index rebuilt from the installed packs in both orders).
+- Mutations, each on a scratch copy: exception removed, 15 tests fail; plain copy replaces the richer one, 7 fail; byte comparison in place of the JSON comparison, 15 fail; Foundation's `isEqual` back in place of `sameJSON`, 1 fails (the true-vs-1 test).
+- `StageRender --check <seated pack> --root <store with the plain copy>` by hand: `ok … no problems`; with an extra `foo` key: the D-0042 message.
+- Not verified: an install into a real store, and the running app.

@@ -43,13 +43,15 @@ if args.count >= 2, let (count, usage) = packUsage[args[1]], args.count != count
 var isFolder: ObjCBool = false
 if args.count >= 3 && args[1] == "--check" && FileManager.default.fileExists(atPath: args[2], isDirectory: &isFolder) && isFolder.boolValue {
     var installed: [String: String] = [:]
+    var installedRecipe: (String) -> Data? = { _ in nil }
     if args.count > 3 {
         guard let root = rootArg(Array(args.dropFirst(3))) else { fail2("usage: StageRender --check <pack> [--root <folder>]") }
         // read only: the store's index, with nothing created, locked or cleared
         guard let stock = PackStore.installedStock(root: root) else { fail2("no pack store at \(root.path)") }
         installed = stock
+        installedRecipe = { PackStore.installedRecipe(root: root, id: $0) }
     }
-    let r = ReelPack.check(URL(fileURLWithPath: args[2], isDirectory: true), installedStock: installed)
+    let r = ReelPack.check(URL(fileURLWithPath: args[2], isDirectory: true), installedStock: installed, installedRecipe: installedRecipe)
     printProblems(r.problems)
     for n in r.notes { print("note: \(n)") }
     let stock = r.drawings.filter { $0.share == .stock }.count

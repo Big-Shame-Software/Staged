@@ -294,7 +294,64 @@ public enum ReelPack {
 
     // MARK: the checks
 
-    public static func check(_ pack: URL, limits: Limits = .standard, installedStock: [String: String] = [:]) -> Report {
+    /// The top-level recipe blocks a stock drawing may gain without getting a new id (PK2, D-0102). Exactly this list:
+    /// nothing reads it from a pack or from the format.
+    public static let additiveStockBlocks: [String] = ["seats"]
+
+    /// How a pack's copy of a stock drawing relates to the installed copy when their hashes differ.
+    public enum StockRelation: Equatable {
+        /// The pack's copy has the additive blocks and the installed one has none: the pack's copy replaces it.
+        case incomingAdds
+        /// The installed copy has them and the pack's has none: the installed copy stays.
+        case installedRicher
+        /// Anything else: refused (D-0042).
+        case differs
+    }
+
+    /// Whether a recipe really has an additive block: a value that is neither null nor an empty array or object.
+    /// A null or empty one counts as absent.
+    static func hasAdditiveBlock(_ o: [String: Any]) -> Bool {
+        additiveStockBlocks.contains { key in
+            guard let v = o[key], !(v is NSNull) else { return false }
+            if let a = v as? [Any] { return !a.isEmpty }
+            if let d = v as? [String: Any] { return !d.isEmpty }
+            return true
+        }
+    }
+
+    /// JSON value equality that keeps `true` and `false` apart from 1 and 0 (NSDictionary's `isEqual` doesn't). Numbers
+    /// compare by value, so 50 equals 50.0; strings and null exactly; arrays in order; objects by key.
+    static func sameJSON(_ a: Any, _ b: Any) -> Bool {
+        switch (a, b) {
+        case (is NSNull, is NSNull): return true
+        case let (x as NSNumber, y as NSNumber):
+            let xb = CFGetTypeID(x) == CFBooleanGetTypeID(), yb = CFGetTypeID(y) == CFBooleanGetTypeID()
+            return xb == yb && x.isEqual(to: y)
+        case let (x as String, y as String): return x == y
+        case let (x as [Any], y as [Any]): return x.count == y.count && zip(x, y).allSatisfy { sameJSON($0, $1) }
+        case let (x as [String: Any], y as [String: Any]):
+            return x.count == y.count && x.allSatisfy { k, v in y[k].map { sameJSON(v, $0) } ?? false }
+        default: return false
+        }
+    }
+
+    /// Compares two recipes as JSON values with `additiveStockBlocks` removed from the top level (see `sameJSON`). If
+    /// what is left differs in any way, or the additive blocks are not "one side has them, the other has none", it is
+    /// `.differs`.
+    public static func stockRelation(installed: Data, incoming: Data) -> StockRelation {
+        guard let a = (try? JSONSerialization.jsonObject(with: installed)) as? [String: Any],
+              let b = (try? JSONSerialization.jsonObject(with: incoming)) as? [String: Any] else { return .differs }
+        func stripped(_ o: [String: Any]) -> [String: Any] { o.filter { !additiveStockBlocks.contains($0.key) } }
+        guard sameJSON(stripped(a), stripped(b)) else { return .differs }
+        switch (hasAdditiveBlock(a), hasAdditiveBlock(b)) {
+        case (false, true): return .incomingAdds
+        case (true, false): return .installedRicher
+        default: return .differs
+        }
+    }
+
+    public static func check(_ pack: URL, limits: Limits = .standard, installedStock: [String: String] = [:],
+                             installedRecipe: (String) -> Data? = { _ in nil }) -> Report {
         var p = Problems()
         var report = Report()
         func done() -> Report { report.problems = p.final; return report }
@@ -328,7 +385,7 @@ public enum ReelPack {
         guard let packID = parsed.id else { return done() }
 
         // 4. the catalogue
-        let cat = checkCatalogue(root, packID, w, hashes, limits, installedStock, &p)
+        let cat = checkCatalogue(root, packID, w, hashes, limits, installedStock, installedRecipe, &p)
         report.drawings = cat.drawings
 
         // 5. the reels
@@ -359,7 +416,8 @@ public enum ReelPack {
     }
 
     static func checkCatalogue(_ root: String, _ packID: String, _ w: Walk, _ hashes: [String: String], _ limits: Limits,
-                               _ installedStock: [String: String], _ p: inout Problems) -> (drawings: [Drawing], ids: Set<String>?) {
+                               _ installedStock: [String: String], _ installedRecipe: (String) -> Data?,
+                               _ p: inout Problems) -> (drawings: [Drawing], ids: Set<String>?) {
         guard let obj = readSmall(root, "catalogue/catalogue.json", w, limits, &p) else { return ([], nil) }
         guard let top = obj as? [String: Any], top["format"] as? String == catalogueFormat,
               let productions = top["productions"] as? [Any] else {
@@ -404,7 +462,8 @@ public enum ReelPack {
                 let sha = hashes[rel] ?? ""
                 if share == .stock {
                     if licensed { p.add("the stock drawing \(id) carries a licence; stock is free of licences") }
-                    if let have = installedStock[id], have != sha {
+                    if let have = installedStock[id], have != sha,
+                       !(installedRecipe(id).map { stockRelation(installed: $0, incoming: data) != .differs } ?? false) {
                         p.add("the stock drawing \(id) is already installed with different contents; a changed drawing needs a new id")
                     }
                 }

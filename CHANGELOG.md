@@ -10,6 +10,7 @@ All notable changes to Staged are recorded here. The format follows [Keep a Chan
 
 ### Changed
 
+- A reel pack whose stock drawing differs from the one already in Staged only by its seat positions now installs. An older pack, such as Ethan Frome version 3, whose chair lacks seats, installs again and keeps the seated chair. A pack that adds seats to a drawing gives every pack the seated copy. Any other change to a shared drawing is still refused (D-0102).
 - Plan 9 from Outer Space is version 15, which needs Staged 1.2. People now stand or sit where the earlier cuts left them sitting on nothing (the Colonel's seat, the sled), and the Ruler, when he stands, stays on his throne's step instead of dropping to the floor (D-0098).
 - Stepping through the words has a reading bar. Turn it on with **Step Through** in the player's toolbar (still also in **Playback** and Settings). While it's on, the scrub bar gives way to **‹ Last Words**, a count such as **Words 7 of 41** with what **Space** does next, and **Next Words ›**. **Shift-Space** plays the last words again, even back into the scene before. The small **Space ▸** in the picture's corner is gone, and VoiceOver now finds the two buttons and the count (D-0095).
 

@@ -57,7 +57,7 @@ public final class PackStore: @unchecked Sendable {
             if (try? readIndex()) == nil { try rebuildFromPacks() }
             for url in bundledPacks {
                 let key = url.lastPathComponent
-                let report = ReelPack.check(url, limits: limits, installedStock: try installedStock())
+                let report = ReelPack.check(url, limits: limits, installedStock: try installedStock(), installedRecipe: installedRecipeData)
                 guard report.ok, let info = report.info else { bundledProblems[key] = report.problems; continue }
                 do { try merge(report.drawings.filter { $0.share == .stock }, from: url, packID: info.id) }
                 catch let r as Refused { bundledProblems[key] = r.problems; continue }
@@ -162,7 +162,7 @@ public final class PackStore: @unchecked Sendable {
             if !copier.problems.isEmpty { throw Refused(problems: copier.problems.final) }
 
             let stock = try installedStock()
-            let report = ReelPack.check(copy, limits: limits, installedStock: stock)
+            let report = ReelPack.check(copy, limits: limits, installedStock: stock, installedRecipe: installedRecipeData)
             guard report.ok, let info = report.info else { throw Refused(problems: report.problems) }
 
             let existing = installedEntries().first { $0.id == info.id }
@@ -268,6 +268,15 @@ public final class PackStore: @unchecked Sendable {
         try data.write(to: dir.appendingPathComponent("catalogue.json"), options: .atomic)
     }
 
+    /// The installed copy of a stock drawing, for the seats-only exception (PK2). Nil if the id isn't a safe path or isn't there.
+    func installedRecipeData(_ id: String) -> Data? { Self.installedRecipe(root: root, id: id) }
+
+    /// The same, read only, from a store folder (for `StageRender --check`).
+    public static func installedRecipe(root: URL, id: String) -> Data? {
+        guard isCataloguePath(id) else { return nil }
+        return FileManager.default.contents(atPath: root.appendingPathComponent("Catalogue/recipes/\(id).json").path)
+    }
+
     func installedStock() throws -> [String: String] {
         Dictionary(try readIndex().map { ($0.id, $0.sha256) }, uniquingKeysWith: { a, _ in a })
     }
@@ -278,7 +287,15 @@ public final class PackStore: @unchecked Sendable {
     private func merge(_ drawings: [ReelPack.Drawing], from pack: URL, packID: String, work existingWork: URL? = nil) throws -> Bool {
         let fm = FileManager.default
         var index = Dictionary(try readIndex().map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        let needs = drawings.contains { d in index[d.id].map { $0.sha256 != d.sha256 || !$0.packs.contains(packID) } ?? true }
+        // a drawing whose installed copy is richer (PK2) needs no replacement, only the pack's name on it
+        func relation(_ d: ReelPack.Drawing) -> ReelPack.StockRelation {
+            guard let old = installedRecipeData(d.id), let new = FileManager.default.contents(atPath: pack.appendingPathComponent(d.path).path)
+            else { return .differs }
+            return ReelPack.stockRelation(installed: old, incoming: new)
+        }
+        let needs = drawings.contains { d in
+            index[d.id].map { $0.sha256 != d.sha256 ? !($0.packs.contains(packID) && relation(d) == .installedRicher) : !$0.packs.contains(packID) } ?? true
+        }
         if !needs { return false }
         let work = existingWork ?? workDir.appendingPathComponent(UUID().uuidString, isDirectory: true)
         if existingWork == nil { try fm.createDirectory(at: work, withIntermediateDirectories: false) }
@@ -286,14 +303,26 @@ public final class PackStore: @unchecked Sendable {
         let new = work.appendingPathComponent("Catalogue", isDirectory: true)
         try fm.copyItem(at: catalogueDir, to: new)
         for d in drawings {
+            var replace = false
             if let have = index[d.id], have.sha256 != d.sha256 {
-                throw Refused(problems: ["the stock drawing \(d.id) is already installed with different contents; a changed drawing needs a new id"])
+                switch relation(d) {
+                case .differs:
+                    throw Refused(problems: ["the stock drawing \(d.id) is already installed with different contents; a changed drawing needs a new id"])
+                case .installedRicher:
+                    var e = have
+                    if !e.packs.contains(packID) { e.packs.append(packID) }
+                    index[d.id] = e
+                    continue
+                case .incomingAdds:
+                    replace = true
+                    index[d.id] = IndexEntry(id: d.id, sha256: d.sha256, packs: have.packs)
+                }
             }
             let dest = new.appendingPathComponent("recipes/\(d.id).json")
             if case .missing = ReelPack.kind(of: dest.path) {
                 try fm.createDirectory(at: dest.deletingLastPathComponent(), withIntermediateDirectories: true)
                 try fm.copyItem(at: pack.appendingPathComponent(d.path), to: dest)
-            } else if ReelPack.sha256(of: dest.path) != d.sha256 {
+            } else if replace || ReelPack.sha256(of: dest.path) != d.sha256 {
                 try fm.removeItem(at: dest)    // a stray file the index doesn't know
                 try fm.copyItem(at: pack.appendingPathComponent(d.path), to: dest)
             }

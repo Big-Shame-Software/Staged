@@ -211,19 +211,89 @@ final class ReelExportTests: XCTestCase {
         try FileManager.default.copyItem(at: Self.plan9, to: pack)
         let r = try export(pack, length: "trailer", fps: 6, to: folder.appendingPathComponent("out.html"))
         let json = String(data: try JSONSerialization.data(withJSONObject: r.data), encoding: .utf8)!
-        var needles = [home.path, folder.lastPathComponent, "My Copy", NSUserName(), "/Users/", "/private/", "file:"]
-        needles += NSFullUserName().split(separator: " ").map(String.init).filter { $0.count > 2 }
-        if let host = Host.current().localizedName, host.count > 2 { needles.append(host) }
-        needles.append(ProcessInfo.processInfo.hostName.split(separator: ".").first.map(String.init) ?? "")
+        // paths and markers, and the dates below, match anywhere; names match as whole words, so a host
+        // called "mac" is not found inside "mackerel" in the reel's own text
+        var needles = [home.path, folder.lastPathComponent, "My Copy", "/Users/", "/private/", "file:"].map { Needle($0, asWord: false) }
+        var names = [NSUserName()]
+        names += NSFullUserName().split(separator: " ").map(String.init).filter { $0.count > 2 }
+        if let host = Host.current().localizedName, host.count > 2 { names.append(host) }
+        names.append(ProcessInfo.processInfo.hostName.split(separator: ".").first.map(String.init) ?? "")
+        needles += names.map { Needle($0, asWord: true) }
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
         for fmt in ["yyyy-MM-dd", "yyyy/MM/dd", "dd/MM/yyyy", "MM/dd/yyyy", "MMMM d", "d MMMM", "yyyyMMdd"] {
-            f.dateFormat = fmt; needles.append(f.string(from: Date()))
+            f.dateFormat = fmt; needles.append(Needle(f.string(from: Date()), asWord: false))
         }
-        for n in needles where n.count > 2 {
-            XCTAssertFalse(r.page.contains(n), "the page holds \(n)")
-            XCTAssertFalse(json.contains(n), "the data holds \(n)")
+        for n in needles where n.text.count > 2 {
+            XCTAssertFalse(n.found(in: r.page), "the page holds \(n.text)")
+            XCTAssertFalse(n.found(in: json), "the data holds \(n.text)")
         }
+    }
+
+    /// One thing the privacy test looks for: a path, marker or date is found anywhere; a name is found unless a letter
+    /// touches it on either side (digits, "_", punctuation and the ends of the text don't count). Case counts, as it always has.
+    struct Needle {
+        let text: String
+        let asWord: Bool
+        init(_ text: String, asWord: Bool) { self.text = text; self.asWord = asWord }
+
+        func found(in page: String) -> Bool {
+            guard !text.isEmpty else { return false }
+            guard asWord else { return page.contains(text) }
+            var from = page.startIndex
+            while from < page.endIndex, let r = page.range(of: text, options: .literal, range: from..<page.endIndex) {
+                let before = r.lowerBound == page.startIndex || !page[page.index(before: r.lowerBound)].isLetter
+                let after = r.upperBound == page.endIndex || !page[r.upperBound].isLetter
+                if before && after { return true }
+                from = page.index(after: r.lowerBound)
+            }
+            return false
+        }
+    }
+
+    /// A name is not found where a letter touches it, so "mac" is not in "mackerel".
+    func testANameNeedleIsNotFoundInsideALongerWord() {
+        let mac = Needle("mac", asWord: true)
+        XCTAssertFalse(mac.found(in: "mackerel"), "mackerel")
+        XCTAssertFalse(mac.found(in: "a tin of mackerel"), "a tin of mackerel")
+        XCTAssertFalse(mac.found(in: "imac"), "imac")
+        XCTAssertFalse(mac.found(in: "Tarmac"), "Tarmac")
+        XCTAssertFalse(Needle("Mac", asWord: true).found(in: "built on mac today"), "case counts")
+    }
+
+    /// Every way a name can sit in text without a letter touching it is still caught.
+    func testANameNeedleCatchesEveryPlantedLeak() {
+        let mac = Needle("mac", asWord: true)
+        XCTAssertTrue(mac.found(in: "built on mac today"), "built on mac today")
+        XCTAssertTrue(mac.found(in: "mac"), "mac alone")
+        XCTAssertTrue(mac.found(in: "mac."), "mac.")
+        XCTAssertTrue(mac.found(in: "(mac)"), "(mac)")
+        XCTAssertTrue(mac.found(in: "mac's"), "mac's")
+        XCTAssertTrue(mac.found(in: "/x/mac/y"), "/x/mac/y")
+        XCTAssertTrue(mac.found(in: "mac@host"), "mac@host")
+        XCTAssertTrue(mac.found(in: "mac_2"), "mac_2")
+        XCTAssertTrue(mac.found(in: "mac2"), "mac2")
+        XCTAssertTrue(mac.found(in: "2mac"), "2mac")
+        XCTAssertTrue(mac.found(in: "mackerel, then mac"), "a later mac after mackerel")
+        XCTAssertTrue(Needle("Mac", asWord: true).found(in: "Mac-mini"), "Mac-mini")
+    }
+
+    /// Paths, markers and dates stay substring matches.
+    func testPathAndDateNeedlesMatchAnywhere() {
+        XCTAssertTrue(Needle("/Users/", asWord: false).found(in: "/Users/someone/y"), "/Users/someone/y")
+        XCTAssertTrue(Needle("20270101", asWord: false).found(in: "20270101x"), "a date inside a longer run")
+        XCTAssertTrue(Needle("mac", asWord: false).found(in: "mackerel"), "a substring needle matches anywhere")
+    }
+
+    /// The host-name needle, planted in a page, is reported: whole-word matching still catches a real leak.
+    func testAPlantedHostNameIsFound() throws {
+        let r = try export(Self.plan9, length: "trailer")
+        let host = ProcessInfo.processInfo.hostName.split(separator: ".").first.map(String.init) ?? ""
+        let needle = Needle(host.count > 2 ? host : "planted-host", asWord: true)
+        XCTAssertFalse(needle.found(in: r.page), "the page holds the host name before planting")
+        let planted = r.page.replacingOccurrences(of: "</body>", with: "<p>made on \(needle.text)</p></body>")
+        XCTAssertNotEqual(planted, r.page, "the plant went in")
+        XCTAssertTrue(needle.found(in: planted), "a planted host name is found")
     }
 
     /// A pack or a drawing with a licence is refused, quoting it; nothing is written.
